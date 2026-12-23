@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confidentialité de Lalinette</title>
+<link rel="canonical" href="https://aukmind.com/privacy/lalinette-fr.html">
+<link rel="alternate" hreflang="en" href="https://aukmind.com/privacy/lalinette.html">
+<link rel="alternate" hreflang="fr" href="https://aukmind.com/privacy/lalinette-fr.html">
+<link rel="alternate" hreflang="nl" href="https://aukmind.com/privacy/lalinette-nl.html">
+<link rel="alternate" hreflang="es" href="https://aukmind.com/privacy/lalinette-es.html">
+<link rel="alternate" hreflang="it" href="https://aukmind.com/privacy/lalinette-it.html">
+<link rel="alternate" hreflang="pt" href="https://aukmind.com/privacy/lalinette-pt.html">
+<link rel="alternate" hreflang="ja" href="https://aukmind.com/privacy/lalinette-ja.html">
+<link rel="alternate" hreflang="ko" href="https://aukmind.com/privacy/lalinette-ko.html">
+<link rel="alternate" hreflang="de" href="https://aukmind.com/privacy/lalinette-de.html">
+<meta name="description" content="Politique de confidentialité de Lalinette, une app pour chanter des comptines. Pas de compte, pas de publicité, pas de statistiques. Vos enregistrements restent sur votre appareil.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Aukmind">
+<meta property="og:title" content="Confidentialité de Lalinette">
+<meta property="og:description" content="Politique de confidentialité de Lalinette, une app pour chanter des comptines. Pas de compte, pas de publicité, pas de statistiques. Vos enregistrements restent sur votre appareil.">
+<meta property="og:url" content="https://aukmind.com/privacy/lalinette-fr.html">
+<meta property="og:image" content="https://aukmind.com/android-chrome-512x512.png">
+<meta name="twitter:card" content="summary">
+<meta name="author" content="Aukmind">
+<meta name="theme-color" content="#137C7A">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --teal: #137C7A;
+    --orange: #F08B3E;
+    --bg: #f7f5f0;
+    --surface: #fff;
+    --ink: #17191c;
+    --ink-2: #3b3f45;
+    --muted: #6d7077;
+    --line: #dedad2;
+    --callout: #e6f2f1;
+    --warn: #fdf0e5;
+    --warn-line: #f0b98c;
+    --link: #0f6664;
+    --font: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #161b26; --surface: #1e2433; --ink: #e8ebf0; --ink-2: #c3c8d2; --muted: #8e95a3; --line: #2e3647;
+        --callout: #17363a; --warn: #3a2a1d; --warn-line: #8a5a33; --link: #6fd0cc;
+    }
+}
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161b26; --surface: #1e2433; --ink: #e8ebf0; --ink-2: #c3c8d2; --muted: #8e95a3; --line: #2e3647;
+    --callout: #17363a; --warn: #3a2a1d; --warn-line: #8a5a33; --link: #6fd0cc;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+    margin: 0; background: var(--bg); color: var(--ink-2);
+    font-family: var(--font); font-size: 16.5px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-underline-offset: 2px; }
+.page { max-width: 720px; margin: 0 auto; padding: 48px 16px 72px; }
+header { display: flex; align-items: center; gap: 18px; margin-bottom: 28px; }
+header svg { width: 64px; height: 64px; flex: none; }
+h1, h2 { font-family: var(--serif); color: var(--ink); font-weight: 600; line-height: 1.25; }
+h1 { font-size: 2rem; margin: 0; }
+.updated { margin: 2px 0 0; color: var(--muted); font-size: .92rem; }
+h2 { font-size: 1.35rem; margin: 2.4rem 0 .6rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+p, ul { margin: 0 0 1rem; }
+ul { padding-left: 1.2rem; }
+li { margin-bottom: .55rem; }
+strong { color: var(--ink); font-weight: 600; }
+.lede { font-size: 1.08rem; color: var(--ink); }
+.nothing {
+    background: var(--callout); border-left: 4px solid var(--teal);
+    padding: 14px 18px; border-radius: 4px; margin: 0 0 1rem;
+}
+.nothing strong { font-family: var(--serif); font-size: 1.5rem; display: block; line-height: 1.2; margin-bottom: 4px; }
+.warn {
+    background: var(--warn); border: 1px solid var(--warn-line);
+    padding: 12px 16px; border-radius: 4px;
+}
+footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main class="page">
+    <header>
+        <svg viewBox="0 0 1000 1000" aria-hidden="true"><defs><clipPath id="tile"><rect width="1000" height="1000" rx="250"/></clipPath></defs><g clip-path="url(#tile)"><defs><linearGradient id="l0" x1="0" y1="0" x2="0" y2="1"><stop offset="0.0" stop-color="#232864" stop-opacity="1"/><stop offset="0.5" stop-color="#3E4590" stop-opacity="1"/><stop offset="1.0" stop-color="#8361A8" stop-opacity="1"/></linearGradient><radialGradient id="l1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF3DC" stop-opacity="0.45"/><stop offset="0.45" stop-color="#FFF3DC" stop-opacity="0.18000000000000002"/><stop offset="1" stop-color="#FFF3DC" stop-opacity="0"/></radialGradient></defs><g><rect x="0" y="0" width="1000" height="1000" rx="0" fill="url(#l0)"/></g><g><ellipse cx="500" cy="540" rx="520" ry="520" fill="url(#l1)"/><path d="M150 206Q157 243 194 250Q157 257 150 294Q143 257 106 250Q143 243 150 206Z" fill="#FFF3DC"/><path d="M860 664Q865.8 694.2 896 700Q865.8 705.8 860 736Q854.2 705.8 824 700Q854.2 694.2 860 664Z" fill="#FFF3DC"/><path d="M170 764Q174.2 785.8 196 790Q174.2 794.2 170 816Q165.8 794.2 144 790Q165.8 785.8 170 764Z" fill="#FFF3DC"/><ellipse cx="470" cy="586.5" rx="290" ry="290" fill="#1D2154" opacity=".16"/><ellipse cx="470" cy="570" rx="290" ry="290" fill="#FFF3DC"/><ellipse cx="298.6" cy="701.8" rx="26.4" ry="26.4" fill="#EBD9B4"/><ellipse cx="529.3" cy="774.3" rx="19.8" ry="19.8" fill="#EBD9B4"/><g transform="translate(470 570) rotate(0) scale(2.900 2.900)"><path d="M-47 -2C-44.4 -0.1 -39.2 7.5 -34 7.5C-28.8 7.5 -23.6 -0.1 -21 -2" fill="none" stroke="#2B2350" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 -2C23.6 -0.1 28.8 7.5 34 7.5C39.2 7.5 44.4 -0.1 47 -2" fill="none" stroke="#2B2350" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-58" cy="20" rx="15" ry="10.8" fill="#F59C9A" opacity=".75"/><ellipse cx="58" cy="20" rx="15" ry="10.8" fill="#F59C9A" opacity=".75"/><ellipse cx="0" cy="34" rx="14" ry="16.8" fill="#8C2F45"/><ellipse cx="0" cy="42.4" rx="9.2" ry="7" fill="#F59C9A"/></g><path d="M222.8 408.5C207 388 306.3 269.6 371.1 230.6C436 191.6 551.2 155.2 628.2 164.7C705.2 174.2 813.3 250.3 852.3 289.9C891.3 329.4 881 397.6 872 411.8C863.1 426.1 823.1 382 796.2 378.9C769.4 375.7 756.2 395.2 704 392C651.8 388.9 547 356.5 470 359.1C393 361.7 238.7 429.1 222.8 408.5Z" transform="translate(0 11.534090909090908)" fill="#1D2154" opacity=".16"/><path d="M222.8 408.5C207 388 306.3 269.6 371.1 230.6C436 191.6 551.2 155.2 628.2 164.7C705.2 174.2 813.3 250.3 852.3 289.9C891.3 329.4 881 397.6 872 411.8C863.1 426.1 823.1 382 796.2 378.9C769.4 375.7 756.2 395.2 704 392C651.8 388.9 547 356.5 470 359.1C393 361.7 238.7 429.1 222.8 408.5Z" fill="#2A9D8F"/><path d="M437 268.5L444.1 280.2L457.4 283.3L448.5 293.6L449.6 307.2L437 301.9L424.5 307.2L425.6 293.6L416.7 283.3L430 280.2Z" fill="#FFC857" stroke="#FFC857" stroke-width="5.6" stroke-linejoin="round"/><path d="M588.6 225.6L595.7 237.3L609 240.4L600 250.8L601.2 264.4L588.6 259L576 264.4L577.2 250.8L568.3 240.4L581.6 237.3Z" fill="#FFC857" stroke="#FFC857" stroke-width="5.6" stroke-linejoin="round"/><path d="M707.3 288.2L714.3 300L727.6 303L718.7 313.4L719.9 327L707.3 321.7L694.7 327L695.9 313.4L686.9 303L700.2 300Z" fill="#FFC857" stroke="#FFC857" stroke-width="5.6" stroke-linejoin="round"/><path d="M216.2 418.4C263.7 401.9 354 338 453.5 336C553 334 661.8 394 713.9 408.5" fill="none" stroke="#FFFBF2" stroke-width="61" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="858.9" cy="439.8" rx="47.8" ry="47.8" fill="#1D2154" opacity=".16"/><ellipse cx="858.9" cy="431.6" rx="47.8" ry="47.8" fill="#FFC857"/></g></g></svg>
+        <div>
+            <h1>Confidentialité de Lalinette</h1>
+            <p class="updated">Mise à jour : 24 décembre 2026 · <a href="lalinette">English</a> · <a href="lalinette-nl">Nederlands</a> · <a href="lalinette-es">Español</a> · <a href="lalinette-it">Italiano</a> · <a href="lalinette-pt">Português</a> · <a href="lalinette-ja">日本語</a> · <a href="lalinette-ko">한국어</a> · <a href="lalinette-de">Deutsch</a></p>
+        </div>
+    </header>
+
+    <p class="lede">Lalinette aide les parents à chanter des comptines : elle joue la musique et montre la partition et les paroles. Il n’y a ni compte ni publicité, et ce que vous faites dans l’app reste sur votre appareil. « Nous » désigne Aukmind, l’éditeur de Lalinette.</p>
+
+    <h2>Ce que nous collectons</h2>
+    <div class="nothing"><strong>Rien depuis l’app.</strong>Pas de compte, pas de publicité, pas de statistiques, pas de rapports de plantage.</div>
+    <p>Deux choses peuvent nous parvenir : la trace d’un achat conservée par la boutique, et un e-mail si vous nous écrivez. Elles sont décrites ci-dessous.</p>
+
+    <h2>Les chansons et internet</h2>
+    <p>Toutes les chansons sont dans l’app. Lalinette ne se connecte pas elle-même à internet. Les liens vers notre site s’ouvrent dans votre navigateur, seulement quand vous les touchez. Notre site est hébergé par GitHub, qui voit votre adresse IP quand vous le visitez et la traite selon la <a href="https://docs.github.com/fr/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">déclaration de confidentialité de GitHub</a>.</p>
+
+    <h2>Le micro</h2>
+    <p>L’app utilise le micro uniquement quand vous enregistrez votre voix sur une chanson. Il s’allume au début de l’enregistrement et s’éteint dès la pause ou la fin. Votre téléphone vous demande l’autorisation la première fois. Vous pouvez la refuser ou la retirer, tout le reste de l’app continue de fonctionner.</p>
+    <p>Les enregistrements sont gardés sur votre appareil, dans l’espace réservé à l’app. Nous ne les recevons jamais. Ils ne quittent l’appareil que si vous en partagez ou en exportez un vous-même. L’app ou la personne à qui vous l’envoyez décide alors de ce qu’elle en fait.</p>
+
+    <h2>Ce qui reste sur votre appareil</h2>
+    <ul>
+        <li>Vos favoris, vos listes et vos réglages.</li>
+        <li>Les fichiers MIDI que vous avez ajoutés et les paroles que vous avez écrites.</li>
+        <li>Vos enregistrements, leurs noms et leurs dates.</li>
+        <li>Le nombre de jours où vous avez essayé les fonctions premium, et si premium est à vous.</li>
+    </ul>
+    <p>Vous pouvez supprimer les enregistrements et les chansons ajoutées dans l’app. La désinstaller efface tout, et nous ne pouvons rien récupérer puisque nous n’avons jamais rien eu. Selon les réglages de votre téléphone, Android peut inclure certaines données de l’app dans votre propre sauvegarde Google. Les enregistrements n’en font pas partie.</p>
+
+    <h2>L’achat de premium</h2>
+    <p>Premium est vendu par Google Play, qui encaisse le paiement selon les <a href="https://policies.google.com/privacy" rel="noopener">règles de confidentialité de Google</a>. Nous ne voyons jamais votre carte. Comme tout vendeur, nous recevons la trace de la vente : un numéro de commande, le produit, la date, le prix et le pays. Elle nous sert pour la comptabilité, les taxes et les remboursements, et nous la gardons aussi longtemps que la loi l’exige.</p>
+    <p>L’app demande au Play Store de votre appareil si premium est à vous. Cette réponse reste sur l’appareil.</p>
+
+    <h2>Si vous nous écrivez</h2>
+    <p>« Signaler un problème » ouvre votre app d’e-mail avec un message adressé à <a href="mailto:lalinette@aukmind.com">lalinette@aukmind.com</a>. Il contient la version de l’app et celle de votre système et, si vous êtes parti d’une chanson, son titre, son nom dans nos fichiers et sa langue. Pour une chanson que vous avez ajoutée, il dit seulement qu’elle est à vous. Vous pouvez lire et modifier le message avant de l’envoyer, ou ne pas l’envoyer. Si vous l’envoyez, nous utilisons votre adresse et votre message pour vous répondre, et nous les supprimons quand ils ne servent plus.</p>
+
+    <h2>Les autorisations</h2>
+    <ul>
+        <li><strong>Micro</strong> : pour enregistrer votre voix, seulement quand vous lancez un enregistrement.</li>
+        <li><strong>Lecture en arrière-plan</strong> : pour que la musique continue écran éteint, avec une notification pour la mettre en pause ou l’arrêter.</li>
+    </ul>
+    <p>Les fichiers que vous ajoutez sont choisis dans le sélecteur de votre système : l’app n’a pas accès à vos autres fichiers.</p>
+
+    <h2>Les enfants</h2>
+    <p>Lalinette est faite pour être utilisée par un parent, avec un enfant. Nous ne collectons aucune donnée personnelle, ni sur les enfants ni sur les adultes. L’achat de premium et les liens vers l’extérieur demandent d’abord un adulte.</p>
+
+    <h2>Vos droits</h2>
+    <p>Nous ne détenons aucune donnée personnelle venant de l’app : nous n’avons donc rien à vous montrer, à corriger ou à supprimer. Pour un e-mail que vous nous avez envoyé, demandez-nous et nous vous en enverrons une copie ou le supprimerons. Si vous êtes dans l’Union européenne et pensez que nous avons mal traité vos données, vous pouvez vous plaindre auprès de l’autorité de votre pays. La nôtre est l’<a href="https://www.autoriteprotectiondonnees.be/" rel="noopener">Autorité de protection des données</a>, en Belgique.</p>
+
+    <h2>Modifications</h2>
+    <p>Si cette politique change, la nouvelle version sera publiée ici, avec sa date en haut.</p>
+
+    <h2>Contact</h2>
+    <p><a href="mailto:privacy@aukmind.com">privacy@aukmind.com</a><br>
+    Aukmind, Belgique, TVA BE1018.808.618</p>
+
+    <footer>Lalinette est éditée par <a href="https://aukmind.com/">Aukmind</a>. Voir aussi les <a href="../terms/lalinette-fr">conditions d’utilisation</a>.</footer>
+</main>
+</body>
+</html>
