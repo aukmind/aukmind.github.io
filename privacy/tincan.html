@@ -93,7 +93,7 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line
         </svg>
         <div>
             <h1>Tincan privacy policy</h1>
-            <p class="updated">Last updated: 14 October 2026</p>
+            <p class="updated">Last updated: 24 December 2026</p>
         </div>
     </header>
 
@@ -113,32 +113,39 @@ footer { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line
         <li><strong>Your contacts.</strong> The peers you accepted or blocked.</li>
         <li><strong>Your settings</strong>, including any relay of your own you configured.</li>
     </ul>
-    <p>All of it is encrypted on the device with a key held nowhere else. On first launch you choose what unlocks that key: your device’s biometrics or screen lock, a password only you know, or no lock at all.</p>
+    <p>All of it is encrypted on the device with a key held nowhere else. On first launch you choose what unlocks that key: your device’s biometrics or screen lock, or a password only you know. Tincan also opts out of Android’s cloud backup, so your data is not copied to a Google account.</p>
     <ul>
         <li>A <strong>password cannot be recovered</strong>. Forgetting it means losing the messages, because there is no server holding a copy.</li>
-        <li>With <strong>no lock</strong>, the key is still kept in your device’s keystore rather than beside the files, so a copy of the storage cannot be read, but anyone who can open the device can.</li>
+        <li>Early versions offered <strong>no lock</strong>. If you chose that, it keeps working: the key sits in your device’s keystore rather than beside the files, but anyone who can open the device can read your chats. You can switch to a real lock in Settings.</li>
     </ul>
-    <p>The names of files someone sends you are the exception: they stay readable on disk even though the contents do not. While the app is open, decrypted copies of pictures and videos you view are written to a cache so they can be displayed; that cache is wiped every time the app starts. Everything is removed when you uninstall.</p>
-    <p class="warn">Backups you export are plain files under your control. <strong>The account backup contains your private key</strong>: anyone holding it can be you. Keep it as carefully as a password.</p>
+    <p>The names of files someone sends you are the exception: they stay readable on disk even though the contents do not. While the app is open, decrypted copies of pictures and videos you view are written to a cache so they can be displayed; that cache is wiped when you lock or close the app, when it has been in the background for as long as you let it receive there, and every time it starts. Everything is removed when you uninstall.</p>
+    <p>With a <strong>disappearing timer</strong> on a chat, new messages are deleted from both devices when their time is up. That relies on your contact’s app doing its part, and cannot undo a copy or a screenshot.</p>
+    <p class="warn">Backups you export are files under your control, sealed with a password if you set one and readable by anyone if you don’t. <strong>The account backup contains your private key</strong>: anyone who can open it can be you. Keep it as carefully as a password.</p>
 
     <h2>What leaves your device</h2>
-    <p><strong>Messages and media</strong> go to the peer you are talking to, encrypted end to end with WireGuard. Tincan prefers a direct connection between the two devices, which means <strong>the peer’s device learns your IP address</strong>, as with any direct connection. When a network blocks a direct path, the encrypted traffic is relayed instead.</p>
-    <p><strong>Relays</strong> carry ciphertext they cannot read. A relay does see what any network intermediary sees: your IP address, the size and timing of traffic, and the fact that two addresses are talking. By default Tincan uses the public DERP relays operated by Tailscale, under <a href="https://tailscale.com/privacy-policy" rel="noopener">their own terms</a>. You can point the app at a relay you run yourself, in Settings.</p>
-    <p><strong>Relay discovery.</strong> On first launch the app fetches the list of relays over HTTPS and measures the latency to each region to pick the nearest. This reveals your IP address to whoever serves that list and to the relays it measures. Setting your own relay avoids the default list.</p>
-    <p><strong>Your profile</strong> is sent to peers you are connected to, so they see the name, status, description and picture you chose. Nothing else about you is transmitted.</p>
+    <p><strong>Messages and media</strong> go to the peer you are talking to, encrypted end to end with WireGuard. Tincan prefers a direct connection between the two devices, which means <strong>the peer’s device learns your IP address</strong>, as with any direct connection. When a network blocks a direct path, the encrypted traffic is relayed instead. A setting lets you chat over direct connections only; a relay then just introduces the two devices.</p>
+    <p><strong>Receipts.</strong> Once a message is saved on your device, the app tells the sender it was delivered. It does not tell them whether you read it.</p>
+    <p><strong>Relays</strong> carry ciphertext they cannot read. A relay does see what any network intermediary sees: your IP address, the size and timing of traffic, and the fact that two addresses are talking. By default Tincan uses the public DERP relays operated by Tailscale, under <a href="https://tailscale.com/privacy-policy" rel="noopener">their own terms</a>. You can point the app at a relay you run yourself, in Settings. Reaching a contact also goes through the relay their address names.</p>
+    <p><strong>Relay discovery.</strong> When it starts, the app fetches the list of relays over HTTPS, and the first time it measures the latency to each region to pick the nearest. This reveals your IP address to whoever serves that list and to the relays it measures. Setting your own relay by hostname avoids this.</p>
+    <p><strong>Your profile</strong> is sent to peers you are connected to, so they see the name, status, description and picture you chose. The app also sends them what the connection needs: your address, which kind of path you are on and its delay, and a random number that changes each time the app starts, used to notice one identity running on two devices.</p>
+    <p><strong>Bug reports.</strong> “Report a bug” opens your mail app with the app version and platform filled in. Nothing is sent unless you send that mail.</p>
     <p>Tincan makes no other network requests. Fonts and images are bundled in the app rather than fetched.</p>
 
     <h2>Who can reach you</h2>
     <p>Anyone who has your address can send you a chat request. You accept or refuse it, and a refusal stands until you undo it. Blocked peers are dropped silently; to them your device looks offline.</p>
+    <p>To check that a contact is who they say, compare the 96-digit safety number in their profile with the one they see. It is worked out on each device from both public keys; comparing it sends us nothing.</p>
     <p>To become unreachable at an address you have shared, generate a new one. The old address stops working immediately and for good.</p>
 
     <h2>Permissions</h2>
     <ul>
         <li><strong>Internet and network state</strong>: to reach your peers and notice when the network changes.</li>
         <li><strong>Camera</strong>: only while you are scanning a peer’s QR code. No image is stored or transmitted.</li>
-        <li><strong>Notifications and background service</strong>: only if you turn on background receiving, and only to keep the connection alive for the time you chose, at most an hour.</li>
+        <li><strong>Biometrics</strong>: only if you choose them to unlock the app. The check is done by your device; the app never sees your fingerprint or face.</li>
+        <li><strong>Notifications</strong>: asked for when the app starts, to alert you to new messages and chat requests. They are shown by your device and go nowhere else.</li>
+        <li><strong>Background service</strong>: only if you turn on background receiving, and only to keep the connection alive for the time you chose, at most an hour.</li>
     </ul>
-    <p>Photos and videos you send are chosen through your system’s file picker, so the app never gets access to your library.</p>
+    <p>Photos, videos and files you send are chosen through your system’s file picker or pasted from the clipboard, so the app never gets access to your library. The clipboard is read only when you paste into a chat.</p>
+    <p>When you share something out of the app, such as your address, it goes through your system’s share sheet to the app you pick, under that app’s terms.</p>
 
     <h2>Your data, your control</h2>
     <p>We do not have, and cannot obtain, a way to read your messages. There is no key escrow and no recovery: that is a deliberate trade, and it is why losing a password loses the data. Since we hold no personal data, there is nothing for us to access, correct or delete on your behalf; you can do all of that directly in the app, or by uninstalling it.</p>
