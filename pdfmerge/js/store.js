@@ -2,12 +2,14 @@ import { PDFHandler, PDF_MIME, baseName } from './pdf/handler.js';
 import { TOOLS, toolById } from './tools.js';
 import { appendDocuments, imagesToPdf, DEFAULT_IMAGE_OPTIONS } from './pdf/ops.js';
 import { prepareImage } from './pdf/images.js';
+import { isHeic } from './pdf/heic.js';
+import { decryptPdf } from './pdf/qpdf.js';
 import { mapLimit } from './util.js';
 
 const { reactive, markRaw } = Vue;
 
 const THUMB_CONCURRENCY = 4;
-const IMAGE_TYPES = /^image\/(jpeg|png|webp|gif|bmp)$/;
+const IMAGE_TYPES = /^image\/(jpeg|png|webp|gif|bmp|avif)$/;
 
 function readStored(key, fallback) {
     try {
@@ -28,7 +30,7 @@ export function isPdf(file) {
 }
 
 export function isImage(file) {
-    return IMAGE_TYPES.test(file.type) || /\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name);
+    return IMAGE_TYPES.test(file.type) || isHeic(file) || /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(file.name);
 }
 
 export function createStore(message) {
@@ -70,6 +72,9 @@ export function createStore(message) {
     let nextImage = 0;
     // Image pages' originals, by the tag stored in the page, so they can be rebuilt with other options.
     const imageSources = new Map();
+    // What the current tool shows but hasn't written into the document yet: { dirty(), apply() }.
+    let draft = null;
+    let savedRevision = null;
 
     const renameKeys = (from, to) => {
         for (const map of [state.thumbs, state.revisions]) {
@@ -94,7 +99,7 @@ export function createStore(message) {
         for (const [page, url] of Object.entries(state.thumbs[name] || {})) if (page <= keepPages) kept[page] = url;
         state.thumbs[name] = kept;
         const pages = requested.get(name);
-        if (pages) for (const page of pages) if (page > keepPages) pages.delete(page);
+        if (pages) for (const page of pages) if (!(page in kept)) pages.delete(page); // a render cut short is asked for again
         state.revisions[name] = (state.revisions[name] || 0) + 1;
         refresh();
     };
@@ -140,6 +145,17 @@ export function createStore(message) {
         return bytes ? handler.add(new File([bytes], `${files[0].name.replace(/\.[^.]+$/, '')}.pdf`, { type: PDF_MIME })) : null;
     };
 
+    // Many statements and forms only restrict editing: they open without a password, so don't ask for one.
+    const opensWithoutPassword = async (name) => {
+        try {
+            const bytes = new Uint8Array(await handler.file(name).arrayBuffer());
+            await handler.replace(name, await decryptPdf(bytes, ''), { history: false });
+            return true;
+        } catch {
+            return false;
+        }
+    };
+
     const store = {
         state,
         message,
@@ -154,7 +170,26 @@ export function createStore(message) {
             return state.files.filter(f => f.name !== state.doc && f.status !== 'ok');
         },
 
-        setTool(id, params = null) {
+        setDraft(next) {
+            draft = next;
+        },
+        clearDraft(old) {
+            if (draft === old) draft = null;
+        },
+
+        // Writes pending work into the document. False when that failed (the user has been told why).
+        async flushDraft() {
+            if (!state.doc || !draft?.dirty()) return true;
+            return !!(await draft.apply());
+        },
+
+        get unsaved() {
+            const doc = store.docInfo;
+            return !!doc && (!!draft?.dirty() || (doc.edits > 0 && savedRevision !== `${doc.name}#${state.revisions[doc.name] || 0}`));
+        },
+
+        async setTool(id, params = null) {
+            if (id !== state.tool && !(await store.flushDraft())) return;
             state.tool = id;
             state.toolChosen = true;
             state.toolParams = params;
@@ -191,6 +226,7 @@ export function createStore(message) {
                     const name = await handler.add(file);
                     const { status } = handler.info(name);
                     if (status === 'ok') ready.push(name);
+                    else if (status === 'locked' && await opensWithoutPassword(name)) ready.push(name);
                     else if (status === 'locked') message.warning(`${name} is password-protected. Enter its password to add it`);
                     else message.error(`${name} looks damaged. Repair it to add it`);
                 } catch (err) {
@@ -214,11 +250,13 @@ export function createStore(message) {
         async append(names) {
             names = [...names];
             if (!state.doc && names.length) {
-                if (!state.toolChosen) store.setTool('organize');
+                if (!state.toolChosen) await store.setTool('organize');
                 state.doc = names.shift();
                 if (!names.length) message.success(`Opened ${state.doc}`);
             }
             if (!names.length) return;
+            // Organize merges new pages into its unsaved board; every other tool restarts when the document grows.
+            if (state.tool !== 'organize') await store.flushDraft();
             const doc = state.doc;
             const before = handler.info(doc).pageCount;
             const ok = await store.run('Adding pages', async () => {
@@ -258,7 +296,8 @@ export function createStore(message) {
             refresh();
         },
 
-        closeDocument() {
+        async closeDocument() {
+            await store.flushDraft();
             const name = state.doc;
             const file = handler.file(name);
             discard(name);
@@ -274,15 +313,14 @@ export function createStore(message) {
             });
         },
 
-        rename(name, wanted) {
+        async rename(name, wanted) {
+            if (!(await store.flushDraft())) return name;
             const next = handler.rename(name, wanted);
             if (!next) return name;
             renameKeys(name, next);
             refresh();
             return next;
         },
-
-
 
         thumb(name, page) {
             if (!requested.has(name)) requested.set(name, new Set());
@@ -304,8 +342,11 @@ export function createStore(message) {
             }
         },
 
-        download(name) {
+        async download() {
+            if (!(await store.flushDraft())) return;
+            const name = state.doc;
             saveAs(handler.file(name));
+            savedRevision = `${name}#${state.revisions[name] || 0}`;
         },
 
         saveBytes(bytes, name, type = PDF_MIME) {
@@ -336,7 +377,6 @@ export function createStore(message) {
             }
         },
 
-
         // Rewrites the document in place. fn returns the new bytes. Returns true on success.
         async edit(label, fn, summary = null) {
             const name = state.doc;
@@ -358,7 +398,20 @@ export function createStore(message) {
             const ok = await store.run('Undoing', () => handler.undo(name));
             if (!ok) return;
             invalidate(name);
-            message.success(`Undid the last change to ${name}`);
+            store.notify('Undid the last change', 'Redo', () => {
+                state.notice = null;
+                store.redoEdit(name);
+            });
+        },
+
+        async redoEdit(name) {
+            const ok = await store.run('Redoing', () => handler.redo(name));
+            if (!ok) return;
+            invalidate(name);
+            store.notify('Redone', 'Undo', () => {
+                state.notice = null;
+                store.undoEdit(name);
+            });
         },
 
         // A brand-new file (extract, images → PDF, protected copy) goes straight to Downloads.

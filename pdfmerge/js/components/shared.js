@@ -110,12 +110,16 @@ const PageCard = defineComponent({
         onMounted(() => observer.watch(el.value, () => { visible.value = true; }));
         onBeforeUnmount(() => observer.unwatch(el.value));
 
-        const thumb = computed(() => (visible.value ? store.thumb(props.item.name, props.item.page) : null));
+        const thumb = computed(() => (visible.value && !props.item.blank ? store.thumb(props.item.name, props.item.page) : null));
         const aspect = computed(() => {
             void store.state.revisions[props.item.name]; // in-place edits change page sizes
-            return store.pageAspect(props.item.name, props.item.page);
+            const { blank } = props.item;
+            return blank ? blank.width / blank.height : store.pageAspect(props.item.name, props.item.page);
         });
-        const sheetStyle = computed(() => ({ aspectRatio: props.item.rotation % 180 ? 1 / aspect.value : aspect.value }));
+        const sheetStyle = computed(() => ({
+            aspectRatio: props.item.rotation % 180 ? 1 / aspect.value : aspect.value,
+            background: props.item.blank ? 'var(--paper)' : null,
+        }));
         const imgStyle = computed(() => {
             const r = props.item.rotation || 0;
             if (!r) return null;
@@ -135,7 +139,7 @@ const PageCard = defineComponent({
              @click="$emit('pick', index, $event)">
             <div class="page-card__sheet" :style="sheetStyle">
                 <img v-if="thumb" :src="thumb" :style="imgStyle" class="page-card__img" draggable="false" :alt="'Page ' + (index + 1)"/>
-                <div v-else class="page-card__loading"><n-spin size="small"/></div>
+                <div v-else-if="!item.blank" class="page-card__loading"><n-spin size="small"/></div>
                 <slot v-if="visible" name="overlay"></slot>
                 <span v-if="selectable" class="page-card__check"><icon :d="ICONS.check" :size="14"/></span>
                 <div class="page-card__tools" @click.stop>
@@ -247,7 +251,12 @@ export const PageStage = defineComponent({
             const keep = renderedPage === page;
             // The old image is gone now, so flipping back to that page mid-render must not count as rendered.
             if (!keep) renderedPage = null;
-            const shown = await image.load(() => store.handler.renderUrl(props.name, page, scale), { keep });
+            const revision = store.state.revisions[props.name];
+            const shown = await image.load(() => store.handler.renderUrl(props.name, page, scale), { keep }).catch((err) => {
+                // An edit replaced the document mid-render; the revision watcher draws the new one.
+                if (store.state.revisions[props.name] === revision && !/destroyed/i.test(err.message)) console.error(err);
+                return false;
+            });
             if (shown) {
                 renderedScale = scale;
                 renderedPage = page;

@@ -10,6 +10,8 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 
 - **One document, built in memory.** No tabs. The first PDF added becomes the document (`state.doc`); every later PDF is appended at the end as one undoable edit. Organize always shows all of its pages.
 - **Documents are edited in place.** Tools that modify the document replace it under the same name. Each edit is undoable (up to 20 versions, `Undo change` in the header, plus a short bottom toast with Undo after each edit). There is no result banner: it was removed as clutter. An edited document shows an amber dot.
+- **What you see is what you download.** A tool with work not yet written registers `store.setDraft({ dirty, apply })`; Download, tool switches, rename, close and appends call `flushDraft()` first. New editing tools must register one. `useLeaveGuard` (`/shared/unsaved.js`) asks before leaving with unsaved edits.
+- **Files that only restrict editing** (empty open password) are unlocked and added without asking.
 - **Locked/damaged files wait** in a notice strip (`PendingFiles`) with "Unlock & add" / "Repair & add"; they never become the document until readable.
 - **Dropped images are converted and appended** right away (size of the image, no margin). Image pages carry a `/PdfEditorImage` tag in the page dict (survives `copyPages`); the store keeps the original image per tag so Organize → Image options can rebuild those pages. Only the To PDF tool keeps its own image list (`accepts: 'images'`).
 - **Download is a split button**: the main part downloads; the arrow opens a small menu (Download, Sign, Protect with a password). Plain buttons in an `n-popover`, not `n-dropdown`.
@@ -23,7 +25,7 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 - **Zoom in the page stage** (Crop, Edit, Sign, Redact): ctrl/⌘ + wheel (trackpad pinch), Safari gesture events, two-finger touch pinch and a −/%/+ pill; the page re-renders at the zoomed resolution (capped at 36 MP). Browser zoom is intercepted on the stage because it only stretched a low-res render.
 - **Header is one row**: tool icon, name and hint on the left, document on the right; slim 52 px app bar.
 - **Compare** compares the document with its version before your changes, or a PDF picked inside the tool (never appended).
-- **Tools live in a right rail**, labelled icons, grouped like iLovePDF except Watermark (user wants it under Security): Organize / Edit (Edit, Crop, Page numbers, Fill form) / Convert (From PDF, To PDF) / Security (Protect, Sign, Redact, Watermark, Compare). Every icon keeps a visible label ("clearer than Adobe").
+- **Tools live in a right rail**, labelled icons, grouped like iLovePDF except Watermark (user wants it under Security): Organize / Edit (Edit, Crop, Page numbers, Fill form) / Convert (Compress, From PDF, To PDF) / Security (Protect, Sign, Redact, Watermark, Compare). Every icon keeps a visible label ("clearer than Adobe").
 - **Convert is two tools with a format picker**, not one tool per format. Old hash links (`#to-images`, `#scan`, `#convert`, …) are mapped in `store.js` (`LEGACY`).
 - **Crop is page by page**: big current page, small previous/next on the sides; "Crop page N & next" keeps the same box; after the last page (or Crop all) it switches to Organize.
 - **Redaction must be real**: boxes render fully black; applying rasterizes redacted pages (or all pages) so text can't be copied. The notice explaining this is always visible in Redact (no layout shift when the first box appears). Black/white boxes drawn in Edit trigger a warning pointing to Redact.
@@ -54,6 +56,9 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 
 - **pdf.js takes ownership of the buffer** it is given; always pass a fresh copy and share one load per document (`_pdf()`).
 - **pdf-lib `getPage(i)` walks the whole page tree** — O(N). Call `getPages()` once; geometry is cached per document.
+- **Reordering edits the original in place** (`structure.js` `rearrange`): a fresh document would lose the form, bookmarks and metadata. pdf-lib writes every object it parsed, so deleted pages must be blanked, unhooked (fields, bookmarks, structure tree) and swept with `dropUnreachable`, or their contents stay in the file.
+- **pdf-lib `copyPages` gives links a hidden copy of their target page** and forgets the form: `appendPages` redirects the links and adopts the fields (renamed on a clash).
+- **Always open pdf.js documents with `openPdf`**: 3.11 runs code from crafted fonts unless `isEvalSupported` is false (CVE-2024-4367), and needs the cmaps for some CJK files.
 - **pdf-lib `copyPages` follows links into other pages**, leaking content of pages that were "removed" or redacted. `copySource` blanks unused pages first; keep using it.
 - **pdf-lib "loads" junk without error** (no page tree); `add()` checks `getPageCount()`.
 - **The qpdf-wasm build cannot repair damaged files**; Repair uses pdf-lib re-save, then pdf.js rasterization as fallback.

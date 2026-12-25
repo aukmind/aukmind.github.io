@@ -1,8 +1,9 @@
 import { geometryOfPage, toPdfPoint, toPdfRect, placement, centeredPlacement } from './geometry.js';
-import { renderPageToCanvas, canvasToBytes, releaseCanvas } from './handler.js';
+import { renderPageToCanvas, canvasToBytes, releaseCanvas, openPdf } from './handler.js';
 import { fontBytes, loadFontkit } from './fonts.js';
+import { rearrange, appendPages, blankPage, dropUnreachable } from './structure.js';
 
-const { PDFDocument, PDFName, PDFString, StandardFonts, BlendMode, degrees, rgb, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup } = PDFLib;
+const { PDFDocument, PDFName, PDFString, StandardFonts, BlendMode, degrees, rgb, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup, PDFBool } = PDFLib;
 
 // Must match the editor's CSS (line-height 1.2) so text lands where it was previewed.
 export const TEXT_LINE_HEIGHT = 1.2;
@@ -57,63 +58,27 @@ function paint(el) {
     };
 }
 
-const KEPT_PAGE_KEYS = new Set(['Type', 'Parent', 'MediaBox', 'CropBox', 'Rotate'].map(key => PDFName.of(key)));
-
-// copyPages follows links and annotation /P refs into other pages, so pages left out must hold nothing worth copying.
-function blankPages(doc, keep) {
-    doc.getPages().forEach((page, i) => {
-        if (keep.has(i)) return;
-        for (const key of page.node.keys()) if (!KEPT_PAGE_KEYS.has(key)) page.node.delete(key);
-        page.node.set(PDFName.of('Resources'), doc.context.obj({}));
-    });
-}
-
 // Source to copy `used` page indices from; a private parse with the other pages blanked when only some are used.
 async function copySource(handler, name, used) {
     const doc = handler.doc(name);
     if (used.size === doc.getPageCount()) return doc;
     const fresh = await handler.freshDoc(name);
-    blankPages(fresh, used);
+    fresh.getPages().forEach((page, i) => used.has(i) || blankPage(page.node, fresh.context));
     return fresh;
 }
 
-export async function composePages(handler, pages) {
-    const out = await PDFDocument.create();
-    const byName = new Map();
-    for (const p of pages) {
-        if (!byName.has(p.name)) byName.set(p.name, new Set());
-        byName.get(p.name).add(p.index);
-    }
-    const sources = new Map();
-    const copied = new Map();
-    for (const [name, used] of byName) {
-        const src = await copySource(handler, name, used);
-        sources.set(name, src);
-        const indices = [...used];
-        const pdfPages = await out.copyPages(src, indices);
-        indices.forEach((index, i) => copied.set(`${name}#${index}`, pdfPages[i]));
-    }
-    // copyPages returns one object per index, so re-copy duplicates instead of adding the same page twice.
-    const added = new Set();
-    for (const p of pages) {
-        const key = `${p.name}#${p.index}`;
-        let page = copied.get(key);
-        if (added.has(key)) [page] = await out.copyPages(sources.get(p.name), [p.index]);
-        added.add(key);
-        if (p.rotation) page.setRotation(degrees((page.getRotation().angle + p.rotation) % 360));
-        out.addPage(page);
-    }
-    return out.save();
+// pages: board items ({ index, rotation } or { blank }) of one document. See rearrange for `standalone`.
+export async function composePages(handler, name, pages, options) {
+    const doc = await handler.freshDoc(name);
+    rearrange(doc, pages, options);
+    return doc.save();
 }
 
 // Keeps the base document's own structure (outline, form) and adds every page of the others after it.
 export async function appendDocuments(handler, base, names) {
     const out = await handler.freshDoc(base);
-    for (const name of names) {
-        const src = handler.doc(name);
-        const pages = await out.copyPages(src, src.getPageIndices());
-        pages.forEach(page => out.addPage(page));
-    }
+    for (const name of names) await appendPages(out, await handler.freshDoc(name));
+    dropUnreachable(out);
     return out.save();
 }
 
@@ -275,18 +240,29 @@ export async function drawAnnotations(doc, elements, assets) {
     return doc.save();
 }
 
+// One unreadable field (rich text, odd widgets) is skipped, not the whole form.
 export function readFormFields(doc) {
-    return doc.getForm().getFields().map(field => {
-        const base = { name: field.getName(), readOnly: field.isReadOnly() };
-        if (field instanceof PDFTextField) return { ...base, type: 'text', value: field.getText() || '', multiline: field.isMultiline() };
-        if (field instanceof PDFCheckBox) return { ...base, type: 'checkbox', value: field.isChecked() };
-        if (field instanceof PDFDropdown) return { ...base, type: 'select', options: field.getOptions(), value: field.getSelected()[0] ?? null };
-        if (field instanceof PDFOptionList) return { ...base, type: 'multiselect', options: field.getOptions(), value: field.getSelected() };
-        if (field instanceof PDFRadioGroup) return { ...base, type: 'radio', options: field.getOptions(), value: field.getSelected() ?? null };
-        return { ...base, type: 'unsupported' };
+    return doc.getForm().getFields().map((field) => {
+        try {
+            return describeField(field);
+        } catch (err) {
+            console.warn('Unreadable form field', err);
+            return { name: field.getName(), type: 'unsupported' };
+        }
     });
 }
 
+function describeField(field) {
+    const base = { name: field.getName(), readOnly: field.isReadOnly() };
+    if (field instanceof PDFTextField) return { ...base, type: 'text', value: field.getText() || '', multiline: field.isMultiline(), maxLength: field.getMaxLength() };
+    if (field instanceof PDFCheckBox) return { ...base, type: 'checkbox', value: field.isChecked() };
+    if (field instanceof PDFDropdown) return { ...base, type: 'select', options: field.getOptions(), value: field.getSelected()[0] ?? null };
+    if (field instanceof PDFOptionList) return { ...base, type: 'multiselect', options: field.getOptions(), value: field.getSelected() };
+    if (field instanceof PDFRadioGroup) return { ...base, type: 'radio', options: field.getOptions(), value: field.getSelected() ?? null };
+    return { ...base, type: 'unsupported' };
+}
+
+// values: only the fields that changed, so untouched ones keep the look the form's author gave them.
 export async function fillForm(doc, values, flatten) {
     const form = doc.getForm();
     for (const [name, value] of Object.entries(values)) {
@@ -297,6 +273,15 @@ export async function fillForm(doc, values, flatten) {
         else if (field instanceof PDFDropdown) value ? field.select(value) : field.clear();
         else if (field instanceof PDFOptionList) value?.length ? field.select(value) : field.clear();
         else if (field instanceof PDFRadioGroup) value ? field.select(value) : field.clear();
+    }
+    try {
+        form.updateFieldAppearances();
+    } catch (err) {
+        if (!/cannot encode/i.test(err.message)) throw err;
+        if (flatten) throw new Error('Some answers use characters the form\'s font can\'t draw, so they can\'t be locked in. Turn off "Lock fields after filling"');
+        // The values are stored; the reader that opens the file draws them with its own fonts.
+        form.acroForm.dict.set(PDFName.of('NeedAppearances'), PDFBool.True);
+        return doc.save({ updateFieldAppearances: false });
     }
     if (flatten) form.flatten();
     return doc.save();
@@ -395,7 +380,7 @@ export async function repairPdf(file) {
 
     let pdf;
     try {
-        pdf = await pdfjsLib.getDocument({ data: bytes.slice() }).promise;
+        pdf = await openPdf(bytes.slice());
     } catch {
         throw new Error('This file is too damaged to recover');
     }

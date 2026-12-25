@@ -1,8 +1,10 @@
 import { canvasToBytes, releaseCanvas } from './handler.js';
+import { decodable } from './heic.js';
 
 // Decodes any browser-supported image into JPEG/PNG bytes pdf-lib can embed,
 // applying EXIF orientation, an extra rotation and optional scan cleanup.
 export async function prepareImage(blob, { rotation = 0, enhance = false, maxSide = 4000 } = {}) {
+    blob = await decodable(blob);
     const bitmap = await createImageBitmap(blob);
     const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
     const w = Math.round(bitmap.width * scale);

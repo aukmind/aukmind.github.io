@@ -123,7 +123,7 @@ export const CropTool = defineComponent({
                             </div>
                         </div>
                     </page-stage>
-                    <p class="tool__note">Drag the box or its handles · Enter crops this page and moves to the next · ← → to browse</p>
+                    <p class="tool__note">Drag the box or its handles · Enter crops this page and moves to the next · ← → to browse<br>Cropping hides the edges, it doesn't delete them: use Redact for anything private</p>
                 </div>
                 <neighbor :name="name" :page="page < count ? page + 1 : 0" label="Next" :icon="ICONS.right" @go="go(page + 1)"/>
             </div>

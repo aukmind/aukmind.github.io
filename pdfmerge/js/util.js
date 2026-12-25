@@ -1,3 +1,9 @@
+export function formatSize(bytes) {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
 // Like Promise.all over items, but with at most `limit` calls of fn in flight.
 export async function mapLimit(items, limit, fn) {
     const results = new Array(items.length);

@@ -9,9 +9,13 @@ import { FormsTool } from './components/forms.js';
 import { CompareTool } from './components/compare.js';
 import { ConvertTool } from './components/convert.js';
 import { SecurityTool } from './components/security.js';
+import { CompressTool } from './components/compress.js';
 import { PendingFiles } from './components/pending.js';
+import { canvasToBlob } from './pdf/handler.js';
 import { takeHandoff } from '/shared/handoff.js';
 import { useFileDrop } from '/shared/dom.js';
+import { useLeaveGuard } from '/shared/unsaved.js';
+import { formatSize } from './util.js';
 import { useNaiveTheme, useNaiveOverrides } from '/shared/theme.js';
 
 const { createApp, defineComponent, provide, inject, computed, ref, watch, nextTick, onMounted, h } = Vue;
@@ -28,16 +32,11 @@ const TOOL_VIEWS = {
     forms: () => h(FormsTool),
     'from-pdf': () => h(ConvertTool, { direction: 'from' }),
     'to-pdf': () => h(ConvertTool, { direction: 'to' }),
+    compress: () => h(CompressTool),
     security: () => h(SecurityTool),
 };
 
-function formatSize(bytes) {
-    if (bytes < 1024) return `${bytes} B`;
-    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-}
-
-const ACCEPT = '.pdf,application/pdf,image/*';
+const ACCEPT = '.pdf,application/pdf,image/*,.heic,.heif';
 
 // The one document being built: rename (click the name), undo, download, close.
 const DocBar = defineComponent({
@@ -68,7 +67,7 @@ const DocBar = defineComponent({
         ];
         const onSave = (key) => {
             menuOpen.value = false;
-            if (key === 'download') store.download(doc.value.name);
+            if (key === 'download') store.download();
             else if (key === 'sign') store.setTool('sign');
             else store.setTool('security', { tab: 'protect' });
         };
@@ -88,7 +87,7 @@ const DocBar = defineComponent({
                     <template #icon><icon :d="ICONS.undo"/></template>Undo change
                 </n-button>
                 <n-button-group size="small" class="docbar__download">
-                    <n-button type="primary" secondary @click="store.download(doc.name)">
+                    <n-button type="primary" secondary @click="store.download()">
                         <template #icon><icon :d="ICONS.download"/></template><span class="docbar__download-label">Download</span>
                     </n-button>
                     <n-popover trigger="click" placement="bottom-end" :show="menuOpen" @update:show="v => menuOpen = v" raw :show-arrow="false">
@@ -141,6 +140,14 @@ const ToolRail = defineComponent({
         </nav>`,
 });
 
+async function blankUrl({ width, height }) {
+    const canvas = Object.assign(document.createElement('canvas'), { width, height });
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, width, height);
+    return URL.createObjectURL(await canvasToBlob(canvas, 'image/png'));
+}
+
 const PageViewer = defineComponent({
     components: { Icon },
     setup() {
@@ -152,7 +159,7 @@ const PageViewer = defineComponent({
         watch(() => [v.show, v.index, v.items], () => {
             const item = current.value;
             if (!v.show || !item) return image.clear();
-            image.load(() => store.handler.renderUrl(item.name, item.page, 2)).catch(err => console.error(err));
+            image.load(() => (item.blank ? blankUrl(item.blank) : store.handler.renderUrl(item.name, item.page, 2))).catch(err => console.error(err));
         });
 
         const step = (d) => {
@@ -278,6 +285,8 @@ const AppShell = defineComponent({
         const empty = computed(() => !store.state.doc && !store.pending.length);
         // With nothing loaded, only the image tools have something to show; the rest get the landing page.
         const landing = computed(() => empty.value && tool.value.accepts !== 'images');
+
+        useLeaveGuard(() => store.unsaved);
 
         const addFiles = async () => store.loadFiles(await pickFiles({ accept: ACCEPT, multiple: true }));
 

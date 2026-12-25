@@ -1,5 +1,6 @@
 import { Icon, ICONS, useSortable, useUpload, pickFiles } from './shared.js';
 import { prepareImage, cleanUpScan } from '../pdf/images.js';
+import { decodable } from '../pdf/heic.js';
 import { imagesToPdf } from '../pdf/ops.js';
 import { canvasToBlob, releaseCanvas } from '../pdf/handler.js';
 import { isImage } from '../store.js';
@@ -9,7 +10,7 @@ const { defineComponent, inject, ref, reactive, watch, onBeforeUnmount, nextTick
 
 // Small JPEG preview so a stack of 12 MP photos doesn't keep full-size bitmaps alive in the grid.
 async function previewUrl(file) {
-    const bitmap = await createImageBitmap(file, { resizeWidth: 480, resizeQuality: 'medium' });
+    const bitmap = await createImageBitmap(await decodable(file), { resizeWidth: 480, resizeQuality: 'medium' });
     const canvas = document.createElement('canvas');
     canvas.width = bitmap.width;
     canvas.height = bitmap.height;
@@ -208,7 +209,7 @@ export const ImagesTool = defineComponent({
 
             <div class="image-sources">
                 <n-button v-if="mode === 'scan'" type="primary" size="large" @click="cameraOpen = true"><template #icon><icon :d="ICONS.camera"/></template>Open camera</n-button>
-                <n-upload v-else multiple accept="image/*" :show-file-list="false" :default-upload="false" :file-list="upload.list" @change="upload.onChange">
+                <n-upload v-else multiple accept="image/*,.heic,.heif" :show-file-list="false" :default-upload="false" :file-list="upload.list" @change="upload.onChange">
                     <n-button type="primary" size="large"><template #icon><icon :d="ICONS.image"/></template>Add images</n-button>
                 </n-upload>
             </div>

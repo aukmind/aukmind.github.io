@@ -1392,3 +1392,8 @@ a { color: var(--primary); }
 }
 
 .app--landing { --rail-h: 0px; --bar-h: 0px; }
+
+.compress-levels { display: flex; flex-direction: column; gap: 10px; }
+.pdf-meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 13px; }
+.pdf-meta dt { color: var(--text-muted); }
+.pdf-meta dd { margin: 0; overflow-wrap: anywhere; }

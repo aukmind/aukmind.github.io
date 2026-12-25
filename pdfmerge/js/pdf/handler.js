@@ -4,7 +4,20 @@ import { mapLimit } from '../util.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
+const PDFJS_DATA = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
+
 export const PDF_MIME = 'application/pdf';
+
+// isEvalSupported: a crafted font could run code in this page otherwise (CVE-2024-4367, fixed only in pdf.js 4.2).
+// The cmaps and fonts are for files that rely on them instead of embedding theirs (common in CJK documents).
+export function openPdf(data) {
+    return pdfjsLib.getDocument({
+        data, isEvalSupported: false, cMapUrl: `${PDFJS_DATA}cmaps/`, cMapPacked: true, standardFontDataUrl: `${PDFJS_DATA}standard_fonts/`,
+    }).promise;
+}
+
+// updateMetadata would stamp pdf-lib's name and today's date into every file opened.
+const parse = (bytes) => PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
 
 export function baseName(name) {
     return name.replace(/\.pdf$/i, '');
@@ -35,7 +48,7 @@ export class PDFHandler {
         let status = 'ok';
         this.pending.add(name);
         try {
-            doc = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+            doc = await parse(await file.arrayBuffer());
             // pdf-lib happily "loads" junk with no page tree; that only blows up on first use.
             if (doc.getPageCount() < 1) throw new Error('No pages');
         } catch (err) {
@@ -45,7 +58,7 @@ export class PDFHandler {
             this.pending.delete(name);
         }
 
-        this.items.set(name, { file, doc, status, versions: [], generation: 0, pdfPromise: null, thumbnails: new Map(), texts: new Map(), geometries: null });
+        this.items.set(name, { file, doc, status, versions: [], undone: [], generation: 0, pdfPromise: null, thumbnails: new Map(), texts: new Map(), geometries: null });
         this.order.push(name);
         return name;
     }
@@ -91,8 +104,11 @@ export class PDFHandler {
     async replace(name, bytes, { history = true, keepPages = 0 } = {}) {
         const item = this._require(name);
         const file = new File([bytes], name, { type: PDF_MIME });
-        const doc = await PDFLib.PDFDocument.load(bytes);
-        if (history) item.versions = [...item.versions.slice(-19), item.file];
+        const doc = await parse(bytes);
+        if (history) {
+            item.versions = [...item.versions.slice(-19), item.file];
+            item.undone = [];
+        }
         this._swap(item, file, doc, keepPages);
     }
 
@@ -101,15 +117,24 @@ export class PDFHandler {
         return item.versions[0] || null;
     }
 
-    async undo(name) {
+    undo(name) {
+        return this._step(name, 'versions', 'undone');
+    }
+
+    redo(name) {
+        return this._step(name, 'undone', 'versions');
+    }
+
+    async _step(name, from, to) {
         const item = this._require(name);
-        const file = item.versions.at(-1);
+        const file = item[from].at(-1);
         if (!file) return false;
         let doc = null;
         try {
-            doc = await PDFLib.PDFDocument.load(await file.arrayBuffer());
+            doc = await parse(await file.arrayBuffer());
         } catch {}
-        item.versions = item.versions.slice(0, -1);
+        item[to] = [...item[to], item.file];
+        item[from] = item[from].slice(0, -1);
         this._swap(item, file, doc);
         return true;
     }
@@ -146,7 +171,7 @@ export class PDFHandler {
 
     async freshDoc(name) {
         this.doc(name);
-        return PDFLib.PDFDocument.load(await this.file(name).arrayBuffer());
+        return parse(await this.file(name).arrayBuffer());
     }
 
     // pdf-lib's getPage() walks the whole page tree, so compute every page once.
@@ -166,7 +191,13 @@ export class PDFHandler {
         const item = this._require(name);
         if (item.thumbnails.has(pageNumber)) return item.thumbnails.get(pageNumber);
         const generation = item.generation;
-        const canvas = await this.renderCanvas(name, pageNumber, 0.8);
+        let canvas;
+        try {
+            canvas = await this.renderCanvas(name, pageNumber, 0.8);
+        } catch (err) {
+            if (item.removed || item.generation !== generation) return null;
+            throw err;
+        }
         const blob = await canvasToBlob(canvas, 'image/jpeg', 0.85);
         releaseCanvas(canvas);
         // Removed, or edited in place while rendering: this image shows old contents.
@@ -270,7 +301,7 @@ export class PDFHandler {
     _pdf(name) {
         const item = this._require(name);
         // pdf.js takes ownership of the buffer it's given, so every caller shares one load.
-        item.pdfPromise ??= item.file.arrayBuffer().then(data => pdfjsLib.getDocument({ data }).promise);
+        item.pdfPromise ??= item.file.arrayBuffer().then(openPdf);
         return item.pdfPromise;
     }
 }

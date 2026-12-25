@@ -2,6 +2,7 @@ import { encryptPdf } from '../pdf/qpdf.js';
 import { repairPdf } from '../pdf/ops.js';
 import { readFileBytes } from './shared.js';
 import { PendingFiles } from './pending.js';
+import { MetadataPanel } from './metadata.js';
 
 const { defineComponent, inject, ref, reactive, computed, watch } = Vue;
 
@@ -11,7 +12,7 @@ function randomPassword() {
 }
 
 export const SecurityTool = defineComponent({
-    components: { PendingFiles },
+    components: { PendingFiles, MetadataPanel },
     setup() {
         const store = inject('store');
         const info = computed(() => store.docInfo);
@@ -99,6 +100,10 @@ export const SecurityTool = defineComponent({
                         </template>
                         <p v-else-if="!waiting('broken')">Add a PDF first.</p>
                     </div>
+                </n-tab-pane>
+                <n-tab-pane name="metadata" tab="Metadata">
+                    <metadata-panel v-if="info" :key="info.name + '|' + store.state.revisions[info.name]"/>
+                    <div v-else class="security-card"><p>Add a PDF first.</p></div>
                 </n-tab-pane>
             </n-tabs>
         </div>`,

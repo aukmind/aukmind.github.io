@@ -43,6 +43,7 @@ export const ICONS = {
     info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01',
     arrow: 'M5 19L19 5M9 5h10v10',
     file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6',
+    split: 'M12 3v18M8 8l-4 4 4 4M16 8l4 4-4 4',
     zip: 'M21 8v13H3V3h12zM10 3v2M10 7v2M10 11v2M9 15h2v3H9z',
 };
 

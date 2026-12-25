@@ -1,6 +1,6 @@
 import { readFormFields, fillForm } from '../pdf/ops.js';
 
-const { defineComponent, inject, ref, reactive } = Vue;
+const { defineComponent, inject, ref, reactive, onBeforeUnmount } = Vue;
 
 // "topmostSubform[0].Page1[0].first_name[0]" -> "first name"
 function prettyName(name) {
@@ -25,8 +25,13 @@ export const FormsTool = defineComponent({
         const values = reactive(Object.fromEntries(editable.map(f => [f.name, f.value])));
         const toOptions = (opts) => opts.map(o => ({ label: o, value: o }));
 
+        const changed = () => Object.fromEntries(editable
+            .filter(f => JSON.stringify(values[f.name]) !== JSON.stringify(f.value)).map(f => [f.name, values[f.name]]));
         const save = () => store.edit('Filling form',
-            async () => fillForm(await store.handler.freshDoc(name), { ...values }, flatten.value), 'Form filled');
+            async () => fillForm(await store.handler.freshDoc(name), changed(), flatten.value), 'Form filled');
+        const draft = { dirty: () => Object.keys(changed()).length > 0, apply: save };
+        store.setDraft(draft);
+        onBeforeUnmount(() => store.clearDraft(draft));
 
         return { store, editable, values, flatten, toOptions, save };
     },
@@ -49,7 +54,7 @@ export const FormsTool = defineComponent({
                 <div class="form-grid">
                     <label v-for="f in editable" :key="f.name" :class="['form-field', { 'form-field--wide': f.multiline || f.type === 'multiselect' }]" :title="f.name">
                         <span class="field__label">{{ f.label }}<em v-if="f.readOnly"> · read-only</em></span>
-                        <n-input v-if="f.type === 'text'" v-model:value="values[f.name]" :type="f.multiline ? 'textarea' : 'text'" :disabled="f.readOnly"
+                        <n-input v-if="f.type === 'text'" v-model:value="values[f.name]" :type="f.multiline ? 'textarea' : 'text'" :disabled="f.readOnly" :maxlength="f.maxLength"
                             :autosize="f.multiline ? { minRows: 2, maxRows: 8 } : false"/>
                         <n-checkbox v-else-if="f.type === 'checkbox'" v-model:checked="values[f.name]" :disabled="f.readOnly">Checked</n-checkbox>
                         <n-select v-else-if="f.type === 'select'" v-model:value="values[f.name]" :options="toOptions(f.options)" clearable :disabled="f.readOnly"/>

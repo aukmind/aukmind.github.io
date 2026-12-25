@@ -351,6 +351,9 @@ export const AnnotateTool = defineComponent({
                 drawAnnotations(await store.handler.freshDoc(name), elements.value.map(el => ({ ...el })), assets), mode.done);
         };
 
+        const draft = { dirty: () => elements.value.length > 0, apply: save };
+        store.setDraft(draft);
+
         useKeydown((e) => {
             const el = selectedEl.value;
             if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
@@ -385,6 +388,7 @@ export const AnnotateTool = defineComponent({
             }
         });
 
+        onBeforeUnmount(() => store.clearDraft(draft));
         onBeforeUnmount(() => Object.values(assets).forEach(a => URL.revokeObjectURL(a.url)));
 
         // Styles: everything is in % of the page box; sizes in pt scale with the rendered width.

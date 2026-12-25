@@ -2,19 +2,20 @@ import { PageGrid, SelectionBar, Icon, ICONS, useKeydown, keysToPositions } from
 import { OptionsToggle, OptionsPanel } from './options.js';
 import { NumberFields, numberOptions, useNumberPreview } from './numbers.js';
 import { ImageOptionFields } from './images.js';
+import { SplitFields, splitOptions, splitParts } from './split.js';
 import { composePages, addPageNumbers, imagesToPdf, replacePages, DEFAULT_IMAGE_OPTIONS } from '../pdf/ops.js';
 import { prepareImage } from '../pdf/images.js';
 import { pagesToRangeString } from '../pdf/ranges.js';
-import { baseName } from '../pdf/handler.js';
+import { baseName, PDF_MIME } from '../pdf/handler.js';
 
-const { defineComponent, inject, ref, reactive, shallowRef, computed, watch, markRaw } = Vue;
+const { defineComponent, inject, ref, reactive, shallowRef, computed, watch, markRaw, onBeforeUnmount } = Vue;
 
 let nextId = 0;
 
 const NUMBERS_ICON = 'M4 4h16v16H4zM9 9h2v6M9 15h4';
 
 export const OrganizeTool = defineComponent({
-    components: { PageGrid, SelectionBar, Icon, OptionsToggle, OptionsPanel, NumberFields, ImageOptionFields },
+    components: { PageGrid, SelectionBar, Icon, OptionsToggle, OptionsPanel, NumberFields, ImageOptionFields, SplitFields },
     setup() {
         const store = inject('store');
         const name = store.state.doc;
@@ -77,24 +78,54 @@ export const OrganizeTool = defineComponent({
             board.value.splice(to, 0, item);
         };
 
-        const compose = (items) => () => composePages(store.handler, items);
+        const insertAfter = (key, make) => {
+            snapshot();
+            const at = board.value.findIndex(i => i.key === key);
+            board.value.splice(at + 1, 0, { ...make(board.value[at]), key: `p${nextId++}` });
+        };
+        const copyPage = (item) => insertAfter(item.key, i => ({ ...i }));
+        // After the last picked page (or at the end), the size that page is shown at.
+        const addBlank = () => {
+            const last = [...board.value].reverse().find(i => selected.value.includes(i.key)) || board.value.at(-1);
+            insertAfter(last.key, i => ({ name, page: 0, rotation: 0, blank: { ...shownSize(i) } }));
+        };
+        const shownSize = (item) => {
+            const g = item.blank || store.handler.geometry(item.name, item.page);
+            return item.rotation % 180 ? { width: g.height, height: g.width } : { width: g.width, height: g.height };
+        };
+
+        const compose = (items, options) => () => composePages(store.handler, name, items, options);
         const save = () => store.edit('Saving pages', compose(board.value), 'Pages updated');
         const extract = () => {
             const keys = new Set(selected.value);
             const range = pagesToRangeString(keysToPositions(board.value, selected.value)).replace(/\s+/g, '');
-            store.output('Extracting pages', `${baseName(name)}-pages-${range}.pdf`, compose(board.value.filter(i => keys.has(i.key))));
+            store.output('Extracting pages', `${baseName(name)}-pages-${range}.pdf`, compose(board.value.filter(i => keys.has(i.key)), { standalone: true }));
         };
+        const splitting = splitOptions();
+        const split = () => store.run('Splitting', async (progress) => {
+            const parts = splitParts(splitting, board.value.length);
+            const files = [];
+            for (const [i, { start, end }] of parts.entries()) {
+                const bytes = await compose(board.value.slice(start - 1, end), { standalone: true })();
+                files.push({ name: `${baseName(name)}-pages-${start === end ? start : `${start}-${end}`}.pdf`, blob: new Blob([bytes], { type: PDF_MIME }) });
+                progress((i + 1) / parts.length);
+            }
+            // The same range twice would overwrite itself in the ZIP.
+            const names = new Map(files.map(f => [f.name, f]));
+            if (names.size === 1) return saveAs(files[0].blob, files[0].name);
+            await store.saveZip([...names.values()], `${baseName(name)}-split.zip`);
+        });
+        const draft = { dirty: () => history.value.length > 0, apply: save };
+        store.setDraft(draft);
+        onBeforeUnmount(() => store.clearDraft(draft));
 
         const numbers = numberOptions();
         const numbered = computed(() => (selected.value.length ? keysToPositions(board.value, selected.value) : board.value.map((_, i) => i + 1)));
-        const displaySizes = computed(() => board.value.map((item) => {
-            const g = store.handler.geometry(item.name, item.page);
-            return item.rotation % 180 ? { width: g.height, height: g.width } : g;
-        }));
+        const displaySizes = computed(() => board.value.map(shownSize));
         const { targetIndex, numberStyle, numberText } = useNumberPreview(numbers, displaySizes, numbered);
         // Unsaved reordering is applied in the same step, so page edits follow the board's order.
         const boardDoc = async () => (history.value.length
-            ? PDFLib.PDFDocument.load(await composePages(store.handler, board.value))
+            ? PDFLib.PDFDocument.load(await composePages(store.handler, name, board.value))
             : store.handler.freshDoc(name));
 
         const addNumbers = async () => {
@@ -104,7 +135,7 @@ export const OrganizeTool = defineComponent({
         };
 
         // Pages made from a dropped image can be rebuilt from the original with other options.
-        const sourceOf = (item) => store.imageSource(store.handler.imageTag(item.name, item.page));
+        const sourceOf = (item) => !item.blank && store.imageSource(store.handler.imageTag(item.name, item.page));
         const imagePages = computed(() => board.value.filter(sourceOf));
         // Image options show only image pages, with their place in the document, and nothing can be moved meanwhile.
         const imageMode = computed(() => panel.value === 'image' && imagePages.value.length > 0);
@@ -178,7 +209,7 @@ export const OrganizeTool = defineComponent({
         const n = computed(() => selected.value.length);
 
         return {
-            store, board, selected, rotate, remove, reorder, undo, history, n, save, extract, preview, panel,
+            store, board, selected, copyPage, addBlank, splitting, split, rotate, remove, reorder, undo, history, n, save, extract, preview, panel,
             numbers, numbered, targetIndex, numberStyle, numberText, addNumbers, NUMBERS_ICON, ICONS,
             sourceOf, imagePages, imageMode, imageTargets, imageOptions, editImage, updateImages, gridItems, gridSelected, setGridSelected,
         };
@@ -192,9 +223,11 @@ export const OrganizeTool = defineComponent({
                         <n-button size="small" :disabled="imageMode" @click="rotate(-90)" title="Rotate left"><template #icon><icon :d="ICONS.rotateLeft"/></template></n-button>
                         <n-button size="small" :disabled="imageMode" @click="rotate(90)" title="Rotate right"><template #icon><icon :d="ICONS.rotateRight"/></template></n-button>
                         <n-button size="small" :disabled="imageMode || !n || n >= board.length" @click="remove()" title="Delete selected (Del)"><template #icon><icon :d="ICONS.trash"/></template>Delete</n-button>
+                        <n-button size="small" :disabled="imageMode" @click="addBlank" title="Add a blank page after the last picked page, or at the end"><template #icon><icon :d="ICONS.plus"/></template>Blank page</n-button>
                         <n-button size="small" :disabled="imageMode || !history.length" @click="undo" title="Undo (Ctrl+Z)"><template #icon><icon :d="ICONS.undo"/></template>Undo</n-button>
                     </div>
                     <options-toggle v-model="panel" value="numbers" label="Page numbers" :icon="NUMBERS_ICON"/>
+                    <options-toggle v-if="board.length > 1" v-model="panel" value="split" label="Split" :icon="ICONS.split"/>
                     <options-toggle v-if="imagePages.length" v-model="panel" value="image" label="Image options" :icon="ICONS.image"/>
                     <div class="tool__primary">
                         <span class="tool__summary">{{ imageMode ? imagePages.length + ' of ' + board.length : board.length }} {{ board.length === 1 ? 'page' : 'pages' }}{{ history.length ? ' · unsaved changes' : '' }}</span>
@@ -209,6 +242,9 @@ export const OrganizeTool = defineComponent({
                             Add numbers to {{ n ? numbered.length + (numbered.length === 1 ? ' page' : ' pages') : 'all pages' }}
                         </n-button>
                     </div>
+                </options-panel>
+                <options-panel :open="panel === 'split'">
+                    <split-fields :options="splitting" :count="board.length" :busy="!!store.state.busy" @split="split"/>
                 </options-panel>
                 <options-panel :open="panel === 'image' && imagePages.length > 0">
                     <image-option-fields :options="imageOptions"/>
@@ -229,6 +265,7 @@ export const OrganizeTool = defineComponent({
                 <template v-if="!imageMode" #actions="{ item }">
                     <button v-if="sourceOf(item)" class="page-card__tool" type="button" title="Image options" @click="editImage(item)"><icon :d="ICONS.settings"/></button>
                     <button class="page-card__tool" type="button" title="Rotate" @click="rotate(90, item.key)"><icon :d="ICONS.rotateRight"/></button>
+                    <button class="page-card__tool" type="button" title="Duplicate" @click="copyPage(item)"><icon :d="ICONS.copy"/></button>
                     <button v-if="board.length > 1" class="page-card__tool page-card__tool--danger" type="button" title="Delete" @click="remove(item.key)"><icon :d="ICONS.trash"/></button>
                 </template>
             </page-grid>

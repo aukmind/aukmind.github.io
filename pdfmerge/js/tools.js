@@ -5,7 +5,7 @@ import { ICONS } from './components/shared.js';
 // accepts: 'images' marks tools that take dropped images themselves (otherwise they're converted and appended).
 export const TOOLS = [
     { id: 'organize', keepsState: true, group: 'Organize', label: 'Organize', needs: 'doc',
-      hint: 'Reorder, rotate, delete or extract pages, and number them. PDFs you add are appended at the end.',
+      hint: 'Reorder, rotate, duplicate, delete, extract or split pages, and number them. PDFs you add are appended at the end.',
       icon: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z' },
 
     { id: 'edit', group: 'Edit', label: 'Edit', needs: 'doc',
@@ -18,6 +18,9 @@ export const TOOLS = [
       hint: 'Fill in the PDF\'s form fields.',
       icon: 'M4 4h16v16H4zM8 9h8M8 13h8M8 17h4' },
 
+    { id: 'compress', group: 'Convert', label: 'Compress', needs: 'doc', keepsState: true,
+      hint: 'Make the file smaller for email or uploads.',
+      icon: 'M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7' },
     { id: 'from-pdf', group: 'Convert', label: 'From PDF', needs: 'doc',
       hint: 'Save a PDF as JPG or PNG images, Markdown or plain text.',
       icon: 'M13 3H6v18h7M13 3l5 5v3M13 3v5h5M15 17h7M19 14l3 3-3 3' },
@@ -26,7 +29,7 @@ export const TOOLS = [
       icon: 'M11 3h7v18H6v-7M11 3L6 8v1M11 3v5H6M2 14h7M6 11l3 3-3 3' },
 
     { id: 'security', keepsState: true, group: 'Security', label: 'Protect', needs: 'none',
-      hint: 'Add a password, unlock protected PDFs, or repair a damaged one.',
+      hint: 'Add a password, unlock or repair a PDF, or see and remove its metadata.',
       icon: ICONS.lock },
     { id: 'sign', group: 'Security', label: 'Sign', needs: 'doc',
       hint: 'Draw, type or upload your signature and place it on the page.',
