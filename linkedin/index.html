@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LinkedIn Post Editor</title>
     <link rel="canonical" href="https://aukmind.com/linkedin/">
@@ -18,15 +19,16 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/shared/theme.css" />
     <link rel="stylesheet" href="styles.css" />
 
     <!-- Vue 3 & Naive UI -->
-    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
-    <script src="https://unpkg.com/naive-ui"></script>
+    <script src="https://unpkg.com/vue@3.5.43/dist/vue.global.prod.js"></script>
+    <script src="https://unpkg.com/naive-ui@2.45.3/dist/index.prod.js"></script>
   </head>
   <body>
     <div id="app" v-cloak>
-      <n-config-provider :theme-overrides="theme">
+      <n-config-provider :theme="theme" :theme-overrides="overrides">
         <n-message-provider>
           <linkedin-app></linkedin-app>
         </n-message-provider>
@@ -37,7 +39,7 @@
       <div class="container">
         <header class="app-header">
           <h1>LinkedIn Post Editor</h1>
-          <p class="subtitle">Write bold and italic posts for LinkedIn.</p>
+          <p class="subtitle">Bold, lists and emoji for your posts, with a preview. Your draft stays on this device.</p>
         </header>
 
         <n-card class="post-card">
@@ -58,6 +60,11 @@
             @beforeinput="handleBeforeInput"
             @input="handleInput"
             @keydown="handleKeydown"
+            @pointerdown="navigated = true"
+            @compositionend="handleComposition"
+            role="textbox"
+            aria-multiline="true"
+            aria-label="Post text"
           ></div>
 
           <div class="toolbar">
@@ -69,16 +76,33 @@
                 :secondary="!pendingFormatting[f.flag]"
                 @click.prevent="toggleFormat(f.type)"
                 :title="f.title"
+                :aria-label="f.title"
+                :aria-pressed="pendingFormatting[f.flag]"
               ><span v-html="f.label"></span></n-button>
+            </n-button-group>
+            <n-button-group>
+              <n-button title="Bullet list" aria-label="Bullet list" @mousedown.prevent @click="makeList(false)">•&thinsp;—</n-button>
+              <n-button title="Numbered list" aria-label="Numbered list" @mousedown.prevent @click="makeList(true)">1.&thinsp;—</n-button>
+              <n-popover trigger="click" placement="bottom">
+                <template #trigger><n-button title="Emoji" aria-label="Emoji" @mousedown.prevent>🙂</n-button></template>
+                <div class="emoji-grid">
+                  <button v-for="e in emoji" :key="e" type="button" @mousedown.prevent @click="insertEmoji(e)">{{ e }}</button>
+                </div>
+              </n-popover>
             </n-button-group>
             <n-button quaternary size="small" @click.prevent="clearFormatting">
               Clear formatting
             </n-button>
           </div>
 
+          <div v-if="hasMarkdown" class="markdown-hint" role="status">
+            <span>This looks like Markdown, which LinkedIn shows as plain symbols.</span>
+            <n-button size="small" type="primary" secondary @click="convertMarkdown">Format it</n-button>
+          </div>
+
           <div class="actions">
             <div class="char-counter">
-              <span :class="charCountClass">{{ charCount }}</span> characters
+              <span :class="charCountClass">{{ charCount }}</span> / 3000 characters
             </div>
             <n-space>
               <n-button @click="clearEditor">Clear</n-button>
@@ -87,6 +111,21 @@
               </n-button>
             </n-space>
           </div>
+        </n-card>
+
+        <n-card v-if="!isEmpty" class="post-card" size="small">
+          <div class="preview-head">
+            <h2>Preview</h2>
+            <n-radio-group v-model:value="previewWidth" size="small">
+              <n-radio-button value="phone">Phone</n-radio-button>
+              <n-radio-button value="desktop">Desktop</n-radio-button>
+            </n-radio-group>
+          </div>
+          <div :class="['preview', 'preview--' + previewWidth]">
+            <div ref="previewRef" :class="['preview__text', { 'preview__text--folded': !expanded }]"><template v-for="(p, i) in previewParts" :key="i"><span v-if="p.link" class="preview__link">{{ p.text }}</span><template v-else>{{ p.text }}</template></template></div>
+            <button v-if="folds" type="button" class="preview__more" @click="expanded = !expanded">{{ expanded ? 'show less' : '…more' }}</button>
+          </div>
+          <p class="preview-note">Readers see about three lines before “…more”, so lead with your point. Screen readers often skip or spell out styled letters: keep names, links and hashtags plain.</p>
         </n-card>
 
         <n-collapse>
@@ -110,7 +149,6 @@
       </div>
     </template>
 
-    <script src="unicode.js"></script>
     <script type="module" src="app.js"></script>
   </body>
 </html>

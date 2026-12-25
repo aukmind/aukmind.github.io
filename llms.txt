@@ -58,4 +58,4 @@ Browser-only tools at https://aukmind.com/tools.html. Files never leave the devi
 
 - Image Toolbox (tools.html#image): convert HEIC, compress, resize, crop, blur, metadata, watermark
 - PDF Editor (tools.html#pdf): merge, reorder, edit, sign, convert PDFs
-- LinkedIn Text (tools.html#linkedin): bold and italic text for LinkedIn posts
+- LinkedIn Text (tools.html#linkedin): bold, italic, lists and emoji for LinkedIn posts, with a preview

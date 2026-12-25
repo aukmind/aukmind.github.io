@@ -1,5 +1,5 @@
 // Start codepoints in Mathematical Alphanumeric Symbols: letters are A..Z then a..z, digits 0..9.
-const STYLES = {
+export const STYLES = {
   bold:               { label: "Serif",         letters: 0x1d400, digits: 0x1d7ce, isBold: true },
   "sans-bold":        { label: "Sans-serif",    letters: 0x1d5d4, digits: 0x1d7ec, isBold: true },
   italic:             { label: "Serif",         letters: 0x1d434, digits: 0x1d7ce, isItalic: true },
@@ -11,6 +11,7 @@ const STYLES = {
   "bold-fraktur":     { label: "Bold Fraktur",  letters: 0x1d56c, digits: 0x1d7ce, isScript: true },
   fraktur:            { label: "Fraktur",       letters: 0x1d504, digits: 0x1d7ce, isScript: true },
   "double-struck":    { label: "Double-struck", letters: 0x1d538, digits: 0x1d7d8, isScript: true },
+  monospace:          { label: "Monospace",     letters: 0x1d670, digits: 0x1d7f6, isScript: true },
 };
 
 // These slots are reserved because Letterlike Symbols (U+2100) already had the glyph.
@@ -40,28 +41,96 @@ for (const [key, { letters, digits }] of Object.entries(STYLES)) {
 
 const MATH_CHAR = new RegExp(`[\\u{1D400}-\\u{1D7FF}${String.fromCodePoint(...Object.values(HOLES))}]`, "gu");
 
-function convert(text, styleKey) {
+const MARKS = "\u0300-\u036f";
+const LINES = { isUnderline: "\u0332", isStrike: "\u0336" };
+const LINE_CHARS = /[\u0332\u0336]/g;
+// A letter with everything stacked on it.
+const LETTER = new RegExp(`[^\\s${MARKS}][${MARKS}]*`, "gu");
+
+// "é" has no bold twin, but bold "e" + a combining accent does.
+export function convert(text, styleKey) {
   const map = STYLED[styleKey];
-  return map ? Array.from(text, (c) => map.get(c) ?? c).join("") : text;
+  if (!map) return text;
+  return Array.from(text, (c) => {
+    if (map.has(c)) return map.get(c);
+    const [base, ...accents] = c.normalize("NFD");
+    return accents.length && map.has(base) ? map.get(base) + accents.join("") : c;
+  }).join("");
 }
 
-// NFKC maps every math alphanumeric back to plain, but only apply it there: it also rewrites … ™ ﬁ etc.
-function normalize(text) {
-  return text.replace(MATH_CHAR, (c) => c.normalize("NFKC"));
+// Underline and strikethrough are combining characters after each letter. Emoji are left alone: a mark breaks them apart.
+export function addLines(text, state) {
+  const marks = Object.entries(LINES).filter(([flag]) => state[flag]).map(([, mark]) => mark).join("");
+  return marks ? text.replace(LETTER, (c) => (/[\p{Extended_Pictographic}\p{Regional_Indicator}\u200d\ufe0f\u{1f3fb}-\u{1f3ff}]/u.test(c) ? c : c + marks)) : text;
+}
+
+// Back to plain text. NFKC maps every math alphanumeric back, but only apply it there: it also rewrites … ™ ﬁ etc.
+const STYLED_LETTER = new RegExp(`${MATH_CHAR.source}[${MARKS}]*`, "gu");
+export function normalize(text) {
+  return text.replace(LINE_CHARS, "").replace(STYLED_LETTER, (c) => c.normalize("NFKC"));
 }
 
 // Shared digits are ambiguous, so a letter decides when there is one.
-function getFormattingState(text) {
+export function getFormattingState(text) {
+  text ||= "";
+  const lines = { isUnderline: text.includes(LINES.isUnderline), isStrike: text.includes(LINES.isStrike) };
   let digitStyle;
-  for (const c of text || "") {
+  for (const c of text) {
     const key = STYLE_OF.get(c);
     if (key && /\d/.test(c.normalize("NFKC"))) digitStyle ??= key;
-    else if (key) return stateOf(key);
+    else if (key) return { ...stateOf(key), ...lines };
   }
-  return stateOf(digitStyle);
+  return { ...stateOf(digitStyle), ...lines };
 }
 
-function stateOf(styleKey) {
+export function stateOf(styleKey) {
   const { isBold = false, isItalic = false, isScript = false } = STYLES[styleKey] || {};
-  return { isBold, isItalic, isScript };
+  return { isBold, isItalic, isScript, isUnderline: false, isStrike: false };
+}
+
+// The last letter before the caret, with its marks: what new text should look like.
+export function lastLetter(text) {
+  return text.match(new RegExp(`([^\\s${MARKS}][${MARKS}]*)\\s*$`, "u"))?.[1] ?? "";
+}
+
+const BULLET = /^(\s*)[•▪-] /;
+const NUMBER = /^(\s*)(\d+)[.)] /;
+
+// Turns lines into a list, or back when they all are one already.
+export function toggleList(text, ordered) {
+  const lines = text.split("\n");
+  const own = ordered ? NUMBER : BULLET;
+  const filled = lines.filter((l) => l.trim());
+  const strip = (l) => l.replace(BULLET, "$1").replace(NUMBER, "$1");
+  if (filled.length && filled.every((l) => own.test(l))) return lines.map(strip).join("\n");
+  let n = 0;
+  return lines.map((l) => (l.trim() || lines.length === 1 ? (ordered ? `${++n}. ` : "• ") + strip(l) : l)).join("\n");
+}
+
+// What Enter should start the next line with: null outside a list, "" to end one (Enter on an empty item).
+export function nextListItem(line) {
+  const number = line.match(NUMBER);
+  const prefix = number?.[0] ?? line.match(BULLET)?.[0];
+  if (!prefix) return null;
+  if (line === prefix) return "";
+  return number ? `${number[1]}${Number(number[2]) + 1}. ` : prefix;
+}
+
+const MARKDOWN = /\*\*[^*\n]+\*\*|__[^_\n]+__|^#{1,6} |^[*+-] |~~[^~\n]+~~|\[[^\]\n]+\]\(https?:[^)\s]+\)/m;
+export const looksLikeMarkdown = (text) => MARKDOWN.test(text);
+
+// Markdown (what AI assistants and notes apps give) as styled Unicode. style(text, state) applies a look.
+export function fromMarkdown(text, style) {
+  const inline = (line) => line
+    .replace(/\[([^\]\n]+)\]\((https?:[^)\s]+)\)/g, (m, label, url) => (label === url ? url : `${label} (${url})`))
+    .replace(/(\*\*\*|___)(?=\S)(.+?)(?<=\S)\1/g, (m, _, t) => style(t, { isBold: true, isItalic: true }))
+    .replace(/(\*\*|__)(?=\S)(.+?)(?<=\S)\1/g, (m, _, t) => style(t, { isBold: true }))
+    .replace(/(?<![\w*])\*(?=[^\s*])([^*\n]+?)(?<=\S)\*(?![\w*])|(?<![\w_])_(?=[^\s_])([^_\n]+?)(?<=\S)_(?![\w_])/g, (m, a, b) => style(a ?? b, { isItalic: true }))
+    .replace(/~~(?=\S)(.+?)(?<=\S)~~/g, (m, t) => style(t, { isStrike: true }))
+    .replace(/`([^`\n]+)`/g, "$1");
+  return text.split("\n").map((line) => {
+    const heading = line.match(/^#{1,6} +(.*?)\s*#*$/);
+    if (heading) return style(inline(heading[1].replace(/\*\*|__/g, "")), { isBold: true });
+    return inline(line.replace(/^(\s*)[*+-] +/, "$1• "));
+  }).join("\n");
 }

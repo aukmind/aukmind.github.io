@@ -1,12 +1,15 @@
-import { aukmindTheme } from "/shared/theme.js";
-const { createApp, defineComponent, ref, computed, reactive, nextTick, watch } = Vue;
+import { useNaiveTheme, useNaiveOverrides } from "/shared/theme.js";
+import {
+  STYLES, convert, normalize, addLines, getFormattingState, stateOf, lastLetter, toggleList, nextListItem, fromMarkdown, looksLikeMarkdown,
+} from "./unicode.js";
+const { createApp, defineComponent, ref, computed, reactive, nextTick, watch, onMounted } = Vue;
 const naive = window.naive;
 
 const FONT_SETTINGS = [
   { field: "bold", label: "Bold", styles: ["sans-bold", "bold"] },
   { field: "italic", label: "Italic", styles: ["sans-italic", "italic"] },
   { field: "boldItalic", label: "Bold + italic", styles: ["sans-bold-italic", "bold-italic"] },
-  { field: "script", label: "Script", styles: ["bold-script", "script", "bold-fraktur", "fraktur", "double-struck"] },
+  { field: "script", label: "Script", styles: ["bold-script", "script", "bold-fraktur", "fraktur", "double-struck", "monospace"] },
 ].map((s) => ({
   ...s,
   options: s.styles.map((key) => ({ value: key, label: convert(STYLES[key].label, key) })),
@@ -16,10 +19,16 @@ const FORMATS = [
   { type: "bold", flag: "isBold", hotkey: "b", label: "<strong>B</strong>", title: "Bold (Ctrl+B)" },
   { type: "italic", flag: "isItalic", hotkey: "i", label: "<em>I</em>", title: "Italic (Ctrl+I)" },
   { type: "script", flag: "isScript", hotkey: "s", label: "𝒮", title: "Script (Ctrl+S)" },
+  { type: "underline", flag: "isUnderline", hotkey: "u", label: "<u>U</u>", title: "Underline (Ctrl+U)" },
+  { type: "strike", flag: "isStrike", label: "<s>S</s>", title: "Strikethrough" },
 ];
 
+const EMOJI = "👋 👉 👇 ✅ ❌ ⭐ 🔥 🚀 💡 🎯 📈 📉 📊 📌 📣 📅 ⏰ 💼 🤝 🙏 👏 💪 🙌 🎉 🏆 ❤️ 😀 😅 😂 🤔 😍 🤯 👀 🧠 🛠️ ⚙️ 🤖 💻 📱 🌍 🌱 💰 🔒 🔗 📝 📚 ❓ ⚡ ➡️".split(" ");
+const DRAFT_KEY = "linkedin.draft";
+const NAV_KEYS = /^(Arrow|Home|End|Page)/;
+
 const blankState = () => stateOf();
-const hasPending = (s) => s.isBold || s.isItalic || s.isScript;
+const hasPending = (s) => Object.values(s).some(Boolean);
 
 function applyToggleToState(state, formatType) {
   const next = { ...state };
@@ -88,6 +97,31 @@ const LinkedinApp = defineComponent({
     );
 
     const pendingFormatting = reactive(blankState());
+    const navigated = ref(false);
+
+    const previewRef = ref(null);
+    const previewWidth = ref("phone");
+    const expanded = ref(false);
+    const folds = ref(false);
+    const previewParts = computed(() => editorContent.value.trim().split(/(https?:\/\/\S+|(?<![\p{L}\p{N}_])[#@][\p{L}\p{N}_]+)/u)
+      .map((text, i) => ({ text, link: i % 2 === 1 })).filter((p) => p.text));
+    watch([previewParts, previewWidth, previewRef], async () => {
+      await nextTick();
+      const el = previewRef.value;
+      if (!el) return;
+      const was = expanded.value;
+      el.classList.add("preview__text--folded");
+      folds.value = el.scrollHeight > el.clientHeight + 2;
+      if (was) el.classList.remove("preview__text--folded");
+    }, { flush: "post" });
+
+    onMounted(() => {
+      let saved = "";
+      try { saved = localStorage.getItem(DRAFT_KEY) || ""; } catch {}
+      if (!saved) return;
+      editorRef.value.textContent = saved;
+      syncEditorContent();
+    });
 
     let savedConfig = {};
     try { savedConfig = JSON.parse(localStorage.getItem("typographyConfig")) || {}; } catch {}
@@ -103,12 +137,17 @@ const LinkedinApp = defineComponent({
       return null;
     }
 
+    const restyled = (text, state) => addLines(convert(normalize(text), styleFor(state)), state);
+
     function inferStateFromContext(node, offset) {
-      return getFormattingState(textBefore(editorRef.value, node, offset).match(/(\S)\s*$/u)?.[1]);
+      return getFormattingState(lastLetter(textBefore(editorRef.value, node, offset)));
     }
 
     function syncEditorContent() {
       editorContent.value = editorRef.value.innerText;
+      try {
+        isEmpty.value ? localStorage.removeItem(DRAFT_KEY) : localStorage.setItem(DRAFT_KEY, editorContent.value);
+      } catch {}
     }
 
     // Any DOM update during the input event closes Chrome's typing group, making undo go char by char.
@@ -116,16 +155,52 @@ const LinkedinApp = defineComponent({
       setTimeout(syncEditorContent);
     }
 
+    const caretOffset = () => {
+      const range = window.getSelection().getRangeAt(0);
+      return textBefore(editorRef.value, range.startContainer, range.startOffset).length;
+    };
+
+    function continueList(e) {
+      const range = window.getSelection().getRangeAt(0);
+      if (!range.collapsed) return;
+      const line = textBefore(editorRef.value, range.startContainer, range.startOffset).split("\n").at(-1);
+      const item = nextListItem(normalize(line));
+      if (item === null) return;
+      e.preventDefault();
+      if (item) return insertText("\n" + item);
+      const end = caretOffset();
+      selectOffsets(editorRef.value, end - line.length, end);
+      document.execCommand("delete");
+    }
+
+    // Phone keyboards compose whole words, which can't be changed while they're typed: restyle each one once it's done.
+    function handleComposition(e) {
+      if (!e.data || !hasPending(pendingFormatting)) return;
+      const styled = restyled(e.data, pendingFormatting);
+      setTimeout(() => {
+        const root = editorRef.value;
+        const end = caretOffset();
+        const start = end - e.data.length;
+        if (styled === e.data || start < 0) return;
+        selectOffsets(root, start, end);
+        if (window.getSelection().toString() !== e.data) return selectOffsets(root, end, end);
+        insertText(styled);
+        syncEditorContent();
+      });
+    }
+
     function handleBeforeInput(e) {
+      if (e.inputType === "insertLineBreak" || e.inputType === "insertParagraph") return continueList(e);
       if (e.inputType !== "insertText" || !e.data || !e.cancelable || !hasPending(pendingFormatting)) return;
-      const converted = convert(e.data, styleFor(pendingFormatting));
+      const converted = restyled(e.data, pendingFormatting);
       if (converted === e.data) return;
       e.preventDefault();
       insertText(converted);
     }
 
     function handleKeydown(e) {
-      if (!(e.ctrlKey || e.metaKey)) return;
+      if (NAV_KEYS.test(e.key)) navigated.value = true;
+      if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.altKey) return;
       const fmt = FORMATS.find((f) => f.hotkey === e.key.toLowerCase());
       if (fmt) { e.preventDefault(); toggleFormat(fmt.type); }
     }
@@ -138,9 +213,6 @@ const LinkedinApp = defineComponent({
       const inside = root.contains(range.commonAncestorContainer);
 
       if (range.collapsed || !inside) {
-        if (inside && !hasPending(pendingFormatting)) {
-          Object.assign(pendingFormatting, inferStateFromContext(range.startContainer, range.startOffset));
-        }
         Object.assign(pendingFormatting, applyToggleToState(pendingFormatting, formatType));
         root.focus();
         return;
@@ -166,10 +238,49 @@ const LinkedinApp = defineComponent({
       root.focus();
       if (whole) sel.selectAllChildren(root);
       const text = sel.getRangeAt(0).toString();
-      const styled = convert(normalize(text), styleFor(target));
+      const styled = restyled(text, target);
       if (styled !== text) replaceSelection(root, styled);
       if (whole) selectOffsets(root, caret ?? styled.length, caret ?? styled.length);
       syncEditorContent();
+    }
+
+    function makeList(ordered) {
+      const root = editorRef.value;
+      root.focus();
+      const range = window.getSelection().getRangeAt(0);
+      const all = document.createRange();
+      all.selectNodeContents(root);
+      const text = all.toString();
+      let start = textBefore(root, range.startContainer, range.startOffset).length;
+      let end = textBefore(root, range.endContainer, range.endOffset).length;
+      const collapsed = start === end;
+      // Selecting whole lines often includes the line break after the last one.
+      if (!collapsed && text[end - 1] === "\n") end--;
+      start = text.lastIndexOf("\n", start - 1) + 1;
+      const next = text.indexOf("\n", end);
+      end = next < 0 ? text.length : next;
+      const listed = toggleList(text.slice(start, end), ordered);
+      if (end > start) selectOffsets(root, start, end);
+      insertText(listed);
+      if (!collapsed) selectOffsets(root, start, start + listed.length);
+      syncEditorContent();
+    }
+
+    function insertEmoji(e) {
+      editorRef.value.focus();
+      insertText(e);
+      syncEditorContent();
+    }
+
+    const hasMarkdown = computed(() => looksLikeMarkdown(editorContent.value));
+    function convertMarkdown() {
+      const root = editorRef.value;
+      root.focus();
+      const text = editorContent.value.replace(/\n$/, "");
+      window.getSelection().selectAllChildren(root);
+      insertText(fromMarkdown(text, restyled));
+      syncEditorContent();
+      message.info("Formatted. Press Ctrl+Z to undo.");
     }
 
     function clearEditor() {
@@ -188,7 +299,9 @@ const LinkedinApp = defineComponent({
 
       let next;
       if (range.collapsed) {
-        if (hasPending(pendingFormatting)) return;
+        // Typing keeps the look you chose; moving the caret takes on the look of the text there.
+        if (!navigated.value) return;
+        navigated.value = false;
         next = inferStateFromContext(range.startContainer, range.startOffset);
       } else {
         const text = range.toString();
@@ -229,7 +342,8 @@ const LinkedinApp = defineComponent({
     }
 
     return {
-      editorRef,
+      editorRef, previewRef, previewWidth, previewParts, expanded, folds, navigated,
+      emoji: EMOJI, insertEmoji, makeList, hasMarkdown, convertMarkdown, handleComposition,
       charCount,
       charCountClass,
       isEmpty,
@@ -251,7 +365,8 @@ const LinkedinApp = defineComponent({
 
 const app = createApp({
   setup() {
-    return { theme: aukmindTheme };
+    const theme = useNaiveTheme();
+    return { theme, overrides: useNaiveOverrides(theme) };
   },
 });
 app.use(naive);
