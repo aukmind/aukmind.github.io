@@ -6,6 +6,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const EXEMPT = ['partner', 'child', 'grandchild'];
   const RELS = ['partner', 'child', 'grandchild', 'sibling', 'nephew', 'relative', 'other'];
   const SOURCES = [
+    ['cis1', 'https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/selo1.aspx'],
+    ['cis6', 'https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/selo/Pages/selo6.aspx'],
     ['simula', 'https://simula.pt/simuladores/simulador_herancas_doacoes'],
     ['occ', 'https://occ.pt/pt-pt/noticias/imposto-do-selo-em-doacao-de-imovel-de-avos-para-neta'],
     ['piv', 'https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/informacoes_vinculativas/patrimonio/selo/Documents/PIV_26029.pdf'],
@@ -33,7 +35,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const plain = { share: 0, property: 0, gift: false };
 
   return {
-    GAPS: ['deFacto', 'estate', 'vpt', 'abroad', 'smallGifts', 'insurance'],
+    GAPS: ['next', 'deFacto', 'estate', 'vpt', 'abroad', 'smallGifts', 'insurance'],
     SOURCES,
     state: { share: 200000, rel: 'child', property: 0, gift: false },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS], property: ['property', 'num'], gift: ['gift', 'bool'] },

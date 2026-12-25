@@ -22,10 +22,18 @@ window.TAX_STRINGS = {
     fr: 'La valeur de ce que vous recevez. Pour un bien immobilier, l\'ITP se calcule sur ce qu\'il rapporterait vraiment à la vente (sa valeur de marché).',
   },
   from: { en: 'From', nl: 'Van', fr: 'De la part de' },
-  'rel.partner': { en: 'Spouse', nl: 'Echtgeno(o)t(e)', fr: 'Conjoint marié' },
+  'rel.partner': {
+    en: `Spouse or registered partner`,
+    nl: `Echtgeno(o)t(e) of geregistreerde partner`,
+    fr: `Conjoint ou partenaire enregistré`,
+  },
   'rel.child': { en: 'Parent, grandparent, child, grandchild', nl: 'Ouder, grootouder, kind, kleinkind', fr: 'Parent, grand-parent, enfant, petit-enfant' },
   'rel.sibling': { en: 'Sibling, uncle, aunt, nephew, niece', nl: 'Broer, zus, oom, tante, neef, nicht', fr: 'Frère, sœur, oncle, tante, neveu, nièce' },
-  'rel.other': { en: 'Anyone else (cousin, in-law, unmarried partner, friend…)', nl: 'Iemand anders (neef, aangetrouwd, ongehuwde partner, vriend…)', fr: 'Quelqu\'un d\'autre (cousin, belle-famille, partenaire non marié, ami…)' },
+  'rel.other': {
+    en: `Anyone else (cousin, in-law, unregistered partner, friend…)`,
+    nl: `Iemand anders (kozijn, aangetrouwd, niet-geregistreerde partner, vriend…)`,
+    fr: `Quelqu'un d'autre (cousin, belle-famille, partenaire non enregistré, ami…)`,
+  },
   more: { en: 'More options', nl: 'Meer opties', fr: 'Plus d\'options' },
   totalTax: { en: 'Tax due', nl: 'Verschuldigde belasting', fr: 'Impôt dû' },
   otherRels: { en: 'Same amount, from someone else', nl: 'Hetzelfde bedrag, van iemand anders', fr: 'Même montant, d\'une autre personne' },
@@ -48,14 +56,14 @@ window.TAX_STRINGS = {
     fr: 'Il n\'y a aucun impôt sur les successions ni sur les dons. Ce que vous héritez ou recevez ne compte pas non plus comme un revenu pour l\'impôt sur le revenu (IRPF). Vous payez seulement les frais de notaire et de registre foncier.',
   },
   'rule.itp': {
-    en: 'The property transfer tax (ITP) applies when property in Andorra is sold or given away by a living person, not when it is inherited. The person who receives it pays about 4% of what it is really worth. Part goes to the state and part to the local parish (comú).',
-    nl: 'De overdrachtsbelasting op vastgoed (ITP) geldt als vastgoed in Andorra verkocht of door een levende persoon weggeschonken wordt, niet als het geërfd wordt. Wie het ontvangt, betaalt ongeveer 4% van wat het echt waard is. Een deel gaat naar de staat, een deel naar de parochie (comú).',
-    fr: 'La taxe sur les transferts immobiliers (ITP) s\'applique quand un bien situé en Andorre est vendu ou donné par une personne vivante, pas quand il est hérité. Celui qui le reçoit paie environ 4% de sa valeur réelle. Une part va à l\'État, une part à la paroisse (comú).',
+    en: `The property transfer tax (ITP) applies when property in Andorra is sold or given away by a living person, not when it is inherited. The person who receives it pays 4% of what it is really worth: 1% for the state and 3% for the parish (comú), the same in every parish.`,
+    nl: `De overdrachtsbelasting op vastgoed (ITP) geldt als vastgoed in Andorra verkocht of door een levende persoon weggeschonken wordt, niet als het geërfd wordt. Wie het ontvangt, betaalt 4% van wat het echt waard is: 1% voor de staat en 3% voor de parochie (comú), overal hetzelfde.`,
+    fr: `La taxe sur les transferts immobiliers (ITP) s'applique quand un bien situé en Andorre est vendu ou donné par une personne vivante, pas quand il est hérité. Celui qui le reçoit paie 4% de sa valeur réelle : 1% pour l'État et 3% pour la paroisse (comú), partout pareil.`,
   },
   'rule.family': {
-    en: 'Gifts of property are tax-free between spouses, between parents, grandparents, children and grandchildren (any number of generations), and between siblings, uncles, aunts, nephews and nieces. In-laws and unmarried partners don\'t get this.',
-    nl: 'Schenkingen van vastgoed zijn belastingvrij tussen echtgenoten, tussen ouders, grootouders, kinderen en kleinkinderen (over alle generaties), en tussen broers, zussen, ooms, tantes, neven en nichten. Aangetrouwde familie en ongehuwde partners krijgen dat niet.',
-    fr: 'Les dons immobiliers sont libres d\'impôt entre époux, entre parents, grands-parents, enfants et petits-enfants (sur toutes les générations), et entre frères, sœurs, oncles, tantes, neveux et nièces. La belle-famille et les partenaires non mariés n\'y ont pas droit.',
+    en: `Gifts of property are tax-free between spouses, between registered partners, between parents, grandparents, children and grandchildren (any number of generations), and between siblings, uncles, aunts, nephews and nieces. In-laws and unregistered partners don't get this.`,
+    nl: `Schenkingen van vastgoed zijn belastingvrij tussen echtgenoten, tussen geregistreerde partners, tussen ouders, grootouders, kinderen en kleinkinderen (over alle generaties), en tussen broers, zussen, ooms, tantes, neven en nichten. Aangetrouwde familie en niet-geregistreerde partners krijgen dat niet.`,
+    fr: `Les dons immobiliers sont libres d'impôt entre époux, entre partenaires enregistrés, entre parents, grands-parents, enfants et petits-enfants (sur toutes les générations), et entre frères, sœurs, oncles, tantes, neveux et nièces. La belle-famille et les partenaires non enregistrés n'y ont pas droit.`,
   },
   'rule.gains': {
     en: 'If someone gives away property while alive and it is now worth more than they paid, the giver may owe tax on that gain, in their own income tax (IRPF). Since 2024 this gain is part of the IRPF, not a separate tax. An inheritance creates no such tax.',
@@ -72,10 +80,10 @@ window.TAX_STRINGS = {
     nl: 'Erfgenamen die in een ander land wonen (Frankrijk, Spanje), moeten daar mogelijk toch erfbelasting betalen op wat ze uit Andorra krijgen.',
     fr: 'Les héritiers qui vivent dans un autre pays (France, Espagne) peuvent quand même devoir y payer des droits de succession sur ce qu\'ils reçoivent d\'Andorre.',
   },
-  refNote: {
-    en: 'Not confirmed: the exact ITP rate in 2026 and the size of the llegítima. The 4% total comes from secondary sources; the 2000 law set 1.25% for the state plus 0.5% to 1.25% for the parish, and these were raised later. Not counted: gifts of shares in companies that own property (same rules as property), and notary fees.',
-    nl: 'Niet bevestigd: het precieze ITP-tarief in 2026 en de grootte van de llegítima. De 4% in totaal komt uit secundaire bronnen; de wet van 2000 legde 1,25% voor de staat vast plus 0,5% tot 1,25% voor de parochie, en die zijn later verhoogd. Niet meegerekend: schenkingen van aandelen in bedrijven die vastgoed bezitten (zelfde regels als vastgoed), en notariskosten.',
-    fr: 'Non confirmés : le taux exact de l\'ITP en 2026 et la taille de la llegítima. Les 4% au total viennent de sources secondaires ; la loi de 2000 fixait 1,25% pour l\'État plus 0,5% à 1,25% pour la paroisse, relevés depuis. Non comptés : les dons de parts de sociétés qui possèdent des biens immobiliers (mêmes règles que l\'immobilier), et les frais de notaire.',
+  'refNote': {
+    en: `Not counted: gifts of shares in companies that own property (same rules as property), and notary fees.`,
+    nl: `Niet meegerekend: schenkingen van aandelen in bedrijven die vastgoed bezitten (zelfde regels als vastgoed), en notariskosten.`,
+    fr: `Non comptés : les dons de parts de sociétés qui possèdent des biens immobiliers (mêmes règles que l'immobilier), et les frais de notaire.`,
   },
   'line.inherit': { en: 'Inheritance received', nl: 'Ontvangen erfenis', fr: 'Héritage reçu' },
   'line.gift': { en: 'Gift received', nl: 'Ontvangen schenking', fr: 'Don reçu' },
@@ -84,8 +92,31 @@ window.TAX_STRINGS = {
   'line.familyExempt': { en: 'No ITP: gift of property within the close family', nl: 'Geen ITP: schenking van vastgoed binnen de naaste familie', fr: 'Pas d\'ITP : don immobilier dans la famille proche' },
   'line.itp': { en: 'Real estate transfer tax (ITP)', nl: 'Overdrachtsbelasting op vastgoed (ITP)', fr: 'Impôt sur les transmissions immobilières (ITP)' },
   'src.itpLaw': { en: 'Consell General: ITP law (2000)', nl: 'Consell General: ITP-wet (2000)', fr: 'Consell General : loi sur l\'ITP (2000)' },
-  'src.itpRate': { en: 'Andorra Guides: buying property', nl: 'Andorra Guides: vastgoed kopen', fr: 'Andorra Guides : acheter un bien' },
-  'src.noTax': { en: 'Hagnere: wealth planning in Andorra', nl: 'Hagnere: vermogensplanning in Andorra', fr: 'Hagnere : gestion de patrimoine en Andorre' },
+  'src.itpRate': {
+    en: `Govern: what ITP taxes and its rate`,
+    nl: `Govern: wat de ITP belast en het tarief`,
+    fr: `Govern : ce que taxe l'ITP et son taux`,
+  },
+  'src.itpExempt': {
+    en: `Govern: other taxes, ITP exemptions`,
+    nl: `Govern: andere belastingen, vrijstellingen ITP`,
+    fr: `Govern : autres impôts, exemptions de l'ITP`,
+  },
+  'src.itpRuling': {
+    en: `Govern: ruling on a gift between siblings (2022)`,
+    nl: `Govern: ruling over een schenking tussen broer en zussen (2022)`,
+    fr: `Govern : avis sur un don entre frère et sœurs (2022)`,
+  },
+  'src.firstHome': {
+    en: `Govern: ITP exemption for a first home`,
+    nl: `Govern: ITP-vrijstelling voor een eerste woning`,
+    fr: `Govern : exemption d'ITP pour un premier logement`,
+  },
+  'src.succession': {
+    en: `Law 46/2014 on inheritance`,
+    nl: `Wet 46/2014 op de erfopvolging`,
+    fr: `Loi 46/2014 sur les successions`,
+  },
   disclaimer: {
     en: 'This is only an estimate. It leaves out notary and registry fees, debts, and how an estate is split between heirs.',
     nl: 'Dit is enkel een schatting. Notaris- en registratiekosten, schulden en de verdeling van een nalatenschap tussen erfgenamen zijn niet meegerekend.',
@@ -93,10 +124,15 @@ window.TAX_STRINGS = {
   },
 
   // Known gaps and caveats
-  'gap.itpRate': {
-    en: `The 4% tax on gifts of property comes from secondary sources (2.5% for the government plus 1.5% for the parish), not from the law. The 2000 law set lower rates that have been raised since; we could not check the 2026 rate in the law.`,
-    nl: `De belasting van 4% op schenkingen van vastgoed komt uit secundaire bronnen (2,5% voor de regering plus 1,5% voor de parochie), niet uit de wet. De wet van 2000 legde lagere tarieven vast die sindsdien verhoogd zijn; het tarief voor 2026 konden we niet in de wet nakijken.`,
-    fr: `La taxe de 4% sur les dons immobiliers vient de sources secondaires (2,5% pour le gouvernement plus 1,5% pour la paroisse), pas de la loi. La loi de 2000 fixait des taux plus bas, relevés depuis ; nous n'avons pas pu vérifier le taux 2026 dans la loi.`,
+  'gap.noTax': {
+    en: `No law says in so many words that inheritances are untaxed. We rely on the government's list of taxes, which has no inheritance or gift tax, and on the ITP law, which only covers transfers between living people.`,
+    nl: `Geen enkele wet zegt letterlijk dat erfenissen onbelast zijn. We steunen op de lijst van belastingen van de regering, waar geen erf- of schenkbelasting in staat, en op de ITP-wet, die alleen over overdrachten tussen levenden gaat.`,
+    fr: `Aucune loi ne dit mot pour mot que les successions ne sont pas imposées. Nous nous appuyons sur la liste des impôts du gouvernement, qui ne contient ni droits de succession ni droits de donation, et sur la loi de l'ITP, qui ne vise que les transferts entre vivants.`,
+  },
+  'gap.firstHome': {
+    en: `The ITP can be waived for your first home, worth up to €600,000, if your income is under four times the minimum wage, you will live there, and you are Andorran or have lived there for five years. You must ask before signing. We don't count this.`,
+    nl: `De ITP kan wegvallen voor je eerste woning, tot € 600.000 waard, als je inkomen onder vier keer het minimumloon ligt, je er gaat wonen, en je Andorrees bent of er vijf jaar woont. Je moet het vragen voor je tekent. We rekenen dit niet mee.`,
+    fr: `L'ITP peut être supprimé pour votre premier logement, jusqu'à 600 000 € de valeur, si votre revenu est sous quatre fois le salaire minimum, si vous allez y vivre, et si vous êtes andorran ou y vivez depuis cinq ans. Il faut le demander avant de signer. Nous ne le comptons pas.`,
   },
   'gap.itpBase': {
     en: `The tax is worked out on the amount you type in. By law it is due on what the property is really worth, which can differ from the price written in the deed.`,
@@ -107,11 +143,6 @@ window.TAX_STRINGS = {
     en: `When someone gives away property while alive, they may owe income tax on the rise in its value since they bought it. That tax is paid by the giver, so it isn't counted here.`,
     nl: `Wie vastgoed wegschenkt terwijl die leeft, kan inkomstenbelasting verschuldigd zijn op de waardestijging sinds de aankoop. Die belasting betaalt de schenker, dus ze telt hier niet mee.`,
     fr: `Quand quelqu'un donne un bien de son vivant, il peut devoir un impôt sur le revenu sur la hausse de sa valeur depuis l'achat. Cet impôt est payé par le donateur, il n'est donc pas compté ici.`,
-  },
-  'gap.legitima': {
-    en: `The children's guaranteed share (the llegítima, a quarter of the estate) comes from secondary sources. We could not check it in the 2014 inheritance law.`,
-    nl: `Het gegarandeerde deel van de kinderen (de llegítima, een kwart van de nalatenschap) komt uit secundaire bronnen. We konden het niet nakijken in de erfwet van 2014.`,
-    fr: `La part garantie aux enfants (la llegítima, un quart de la succession) vient de sources secondaires. Nous n'avons pas pu la vérifier dans la loi successorale de 2014.`,
   },
   'gap.notModelled': {
     en: `Gifts of shares in companies that own property, and notary fees, are not counted. See the note under the rules.`,

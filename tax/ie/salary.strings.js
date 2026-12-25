@@ -2,22 +2,26 @@ window.TAX_STRINGS = {
   title: { en: `Irish Buying Power`, nl: `Ierse koopkracht`, fr: `Pouvoir d'achat en Irlande` },
   eyebrow: { en: `Ireland · income year 2026 · private-sector employee`, nl: `Ierland · inkomstenjaar 2026 · werknemer in de privésector`, fr: `Irlande · revenus 2026 · salarié du privé` },
   eyebrowMinister: { en: `Ireland · income year 2026 · member of government`, nl: `Ierland · inkomstenjaar 2026 · regeringslid`, fr: `Irlande · revenus 2026 · membre du gouvernement` },
-  lead: {
-    en: `Every tax on an Irish salary in 2026, from what your employer pays to what you can buy. For a normal employee taxed through the payroll (PAYE), with standard social insurance (PRSI Class A).`,
-    nl: `Alle belastingen op een Iers loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. Voor een gewone werknemer die via de loonlijst belast wordt (PAYE), met de standaard sociale verzekering (PRSI-klasse A).`,
-    fr: `Tous les prélèvements sur un salaire irlandais en 2026, de ce que paie votre employeur à ce que vous pouvez acheter. Pour un salarié ordinaire imposé via la paie (PAYE), avec l'assurance sociale standard (PRSI classe A).`,
+  'f.eyebrow': { en: `Ireland · income year 2026 · freelancer`, nl: `Ierland · inkomstenjaar 2026 · zelfstandige`, fr: `Irlande · revenus 2026 · indépendant` },
+  'lead': {
+    en: `Every tax on Irish work in 2026, from what an employer or client pays to what you can buy. For an ordinary employee taxed through the payroll (PAYE, PRSI Class A) or a self-employed sole trader (PRSI Class S).`,
+    nl: `Alle belastingen op werk in Ierland in 2026, van wat een werkgever of klant betaalt tot wat jij ermee kunt kopen. Voor een gewone werknemer die via de loonlijst belast wordt (PAYE, PRSI-klasse A) of een zelfstandige met een eenmanszaak (PRSI-klasse S).`,
+    fr: `Tous les prélèvements sur le travail en Irlande en 2026, de ce que paie un employeur ou un client à ce que vous pouvez acheter. Pour un salarié ordinaire imposé via la paie (PAYE, PRSI classe A) ou un indépendant en entreprise individuelle (PRSI classe S).`,
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
-  coupleHint: { en: `Married or civil partners: taxed together as one household.`, nl: `Gehuwd of geregistreerd partner: samen belast als één gezin.`, fr: `Mariés ou partenaires civils : imposés ensemble comme un seul foyer.` },
+  'coupleHint': {
+    en: `Married or civil partners: taxed together as one household. A second income makes the part taxed at 20% bigger.`,
+    nl: `Gehuwd of geregistreerd partner: samen belast als één gezin. Een tweede inkomen maakt het deel aan 20% groter.`,
+    fr: `Mariés ou partenaires civils : imposés ensemble comme un seul foyer. Un second revenu agrandit la partie taxée à 20%.`,
+  },
   'partsHint.single': {
-    en: `Single parent: the first €48 000 is taxed at the lower 20% rate, and you get €1 900 off your tax as a single parent.`,
+    en: `Single parent: the first 48 000 € is taxed at the lower 20% rate, and you get 1 900 € off your tax as a single parent.`,
     nl: `Alleenstaande ouder: de eerste € 48.000 wordt belast aan het lagere tarief van 20%, en je krijgt € 1.900 korting op je belasting als alleenstaande ouder.`,
     fr: `Parent seul : les premiers 48 000 € sont taxés au taux bas de 20%, et vous avez 1 900 € d'impôt en moins comme parent isolé.`,
   },
   'partsHint.couple': {
-    en: `Children don't lower your tax by themselves. But a parent who stays at home and earns under €11 100 can get the "home carer" tax credit (money off the tax).`,
+    en: `Children don't lower your tax by themselves. But a parent who stays at home and earns under 11 100 € can get the "home carer" tax credit (money off the tax).`,
     nl: `Kinderen verlagen je belasting op zich niet. Maar een ouder die thuisblijft en minder dan € 11.100 verdient, kan het "home carer"-belastingkrediet krijgen (korting op de belasting).`,
     fr: `Les enfants ne réduisent pas l'impôt en eux-mêmes. Mais un parent qui reste au foyer et gagne moins de 11 100 € peut obtenir le crédit d'impôt « home carer » (une réduction d'impôt).`,
   },
@@ -41,14 +45,14 @@ window.TAX_STRINGS = {
     fr: `Salaire annuel de membre du Dáil (TD) + indemnité pour la fonction de ministre. C'est toute la rémunération imposée. Par défaut, le montant au 1er juin 2026.`,
   },
   'tip.ministerRules': {
-    en: `Ministers are also members of the Dáil (TDs). They get the TD salary (€119 467 from 1 June 2026) plus an allowance from their department: €97 669 for a minister, €48 292 for a Minister of State and €136 844 for the Taoiseach (prime minister). All of it is taxed through the payroll like a salary. As office holders they pay PRSI Class K (4.2%, 4.35% from October). Their employer pays nothing on top, and it doesn't give them social welfare cover. They also pay a pension contribution and the Additional Superannuation Contribution (ASC, a levy on public pay); no income tax is due on either. Since 2019 Cabinet members have given back about 10% of their pay; that is voluntary and not counted. Not confirmed: the pension rate (6% for members first elected before 2013, used here, or 13% after), and how the ASC applies to the minister's allowance.`,
+    en: `Ministers are also members of the Dáil (TDs). They get the TD salary (119 467 € from 1 June 2026) plus an allowance from their department: 97 669 € for a minister, 48 292 € for a Minister of State and 136 844 € for the Taoiseach (prime minister). All of it is taxed through the payroll like a salary. As office holders they pay PRSI Class K (4.2%, 4.35% from October). Their employer pays nothing on top, and it doesn't give them social welfare cover. They also pay a pension contribution and the Additional Superannuation Contribution (ASC, a levy on public pay); no income tax is due on either. Since 2019 Cabinet members have given back about 10% of their pay; that is voluntary and not counted. Not confirmed: the pension rate (6% for members first elected before 2013, used here, or 13% after), and how the ASC applies to the minister's allowance.`,
     nl: `Ministers zijn ook lid van de Dáil (TD). Ze krijgen het TD-loon (€ 119.467 vanaf 1 juni 2026) plus een toelage van hun departement: € 97.669 voor een minister, € 48.292 voor een staatsminister en € 136.844 voor de Taoiseach (premier). Alles wordt via de loonlijst belast zoals een loon. Als ambtsdragers betalen ze PRSI-klasse K (4,2%, 4,35% vanaf oktober). Hun werkgever betaalt niets bovenop, en het geeft hun geen recht op sociale uitkeringen. Ze betalen ook een pensioenbijdrage en de Additional Superannuation Contribution (ASC, een heffing op overheidslonen); op beide is geen inkomstenbelasting verschuldigd. Sinds 2019 geven kabinetsleden ongeveer 10% van hun loon terug; dat is vrijwillig en telt niet mee. Niet bevestigd: het pensioentarief (6% voor wie voor 2013 voor het eerst verkozen werd, hier gebruikt, of 13% daarna), en hoe de ASC op de ministertoelage toegepast wordt.`,
     fr: `Les ministres sont aussi membres du Dáil (TD). Ils touchent le salaire de TD (119 467 € au 1er juin 2026) plus une indemnité de leur ministère : 97 669 € pour un ministre, 48 292 € pour un ministre d'État et 136 844 € pour le Taoiseach (Premier ministre). Tout est imposé via la paie comme un salaire. Comme titulaires de charge, ils paient le PRSI classe K (4,2%, 4,35% à partir d'octobre). Leur employeur ne paie rien en plus, et cela ne leur ouvre pas droit aux prestations sociales. Ils paient aussi une cotisation de retraite et l'Additional Superannuation Contribution (ASC, un prélèvement sur les salaires publics) ; aucun impôt sur le revenu n'est dû sur ces deux montants. Depuis 2019, les membres du Cabinet rendent environ 10% de leur rémunération ; c'est volontaire et non compté. Non confirmé : le taux de retraite (6% pour les élus avant 2013, retenu ici, ou 13% après), et l'application de l'ASC à l'indemnité de ministre.`,
   },
   'bd.minGross': { en: `Taxable pay (TD salary + allowance)`, nl: `Belastbaar loon (TD-loon + toelage)`, fr: `Rémunération imposable (salaire de TD + indemnité)` },
   'comp.pen': { en: `Pension contribution and ASC`, nl: `Pensioenbijdrage en ASC`, fr: `Cotisation retraite et ASC` },
   'tip.minPrsi': {
-    en: `Office holders pay a special social insurance class (PRSI Class K): 4.2% of all pay (4.35% from 1 October 2026) once they earn over €100 a week. Their employer pays nothing on top, and it gives no right to social welfare payments.`,
+    en: `Office holders pay a special social insurance class (PRSI Class K): 4.2% of all pay (4.35% from 1 October 2026) once they earn over 100 € a week. Their employer pays nothing on top, and it gives no right to social welfare payments.`,
     nl: `Ambtsdragers betalen een aparte klasse sociale verzekering (PRSI-klasse K): 4,2% van het hele loon (4,35% vanaf 1 oktober 2026) zodra ze meer dan € 100 per week verdienen. Hun werkgever betaalt niets bovenop, en het geeft geen recht op sociale uitkeringen.`,
     fr: `Les titulaires de charge paient une classe spéciale d'assurance sociale (PRSI classe K) : 4,2% de toute la rémunération (4,35% dès le 1er octobre 2026) au-delà de 100 € par semaine. Leur employeur ne paie rien en plus, et cela ne donne pas droit aux prestations sociales.`,
   },
@@ -76,7 +80,7 @@ window.TAX_STRINGS = {
     fr: `Les élus avant 2013 versent 6% de leur salaire à la retraite des membres de l'Oireachtas (parlement) ; les suivants 13%. Pas d'impôt sur le revenu dessus, mais l'USC et le PRSI restent dus.`,
   },
   'tip.asc': {
-    en: `An extra levy on public pay that counts for a pension: nothing on the first €34 500, 10% up to €60 000, 10.5% above (pre-2013 members). No income tax is due on it.`,
+    en: `An extra levy on public pay that counts for a pension: nothing on the first 34 500 €, 10% up to 60 000 €, 10.5% above (pre-2013 members). No income tax is due on it.`,
     nl: `Een extra heffing op overheidsloon dat meetelt voor een pensioen: niets op de eerste € 34.500, 10% tot € 60.000, 10,5% daarboven (leden van voor 2013). Daarop is geen inkomstenbelasting verschuldigd.`,
     fr: `Un prélèvement en plus sur la rémunération publique qui compte pour la retraite : rien sur les premiers 34 500 €, 10% jusqu'à 60 000 €, 10,5% au-delà (élus d'avant 2013). Pas d'impôt sur le revenu dessus.`,
   },
@@ -89,13 +93,13 @@ window.TAX_STRINGS = {
   'stat.td': { en: `TD (member of the Dáil)`, nl: `TD (lid van de Dáil)`, fr: `TD (député du Dáil)` },
   'stat.senator': { en: `Senator`, nl: `Senator`, fr: `Sénateur` },
   'stat.ceann': { en: `Ceann Comhairle`, nl: `Ceann Comhairle`, fr: `Ceann Comhairle` },
-  'pol.stat.taoiseach': { en: `Head of government: TD salary + €136 844`, nl: `Regeringsleider: TD-loon + € 136.844`, fr: `Chef du gouvernement : salaire de TD + 136 844 €` },
-  'pol.stat.tanaiste': { en: `Deputy head of government: TD salary + €116 960`, nl: `Vicepremier: TD-loon + € 116.960`, fr: `Vice-Premier ministre : salaire de TD + 116 960 €` },
-  'pol.stat.minister': { en: `Cabinet minister: TD salary + €97 669`, nl: `Kabinetsminister: TD-loon + € 97.669`, fr: `Ministre du Cabinet : salaire de TD + 97 669 €` },
-  'pol.stat.mos': { en: `Junior minister: TD salary + €48 292 (+€13 814 when they sit at Cabinet)`, nl: `Staatsminister: TD-loon + € 48.292 (+€ 13.814 als die in het kabinet zit)`, fr: `Ministre d'État : salaire de TD + 48 292 € (+13 814 € s'il siège au Cabinet)` },
+  'pol.stat.taoiseach': { en: `Head of government: TD salary + 136 844 €`, nl: `Regeringsleider: TD-loon + € 136.844`, fr: `Chef du gouvernement : salaire de TD + 136 844 €` },
+  'pol.stat.tanaiste': { en: `Deputy head of government: TD salary + 116 960 €`, nl: `Vicepremier: TD-loon + € 116.960`, fr: `Vice-Premier ministre : salaire de TD + 116 960 €` },
+  'pol.stat.minister': { en: `Cabinet minister: TD salary + 97 669 €`, nl: `Kabinetsminister: TD-loon + € 97.669`, fr: `Ministre du Cabinet : salaire de TD + 97 669 €` },
+  'pol.stat.mos': { en: `Junior minister: TD salary + 48 292 € (+13 814 € when they sit at Cabinet)`, nl: `Staatsminister: TD-loon + € 48.292 (+€ 13.814 als die in het kabinet zit)`, fr: `Ministre d'État : salaire de TD + 48 292 € (+13 814 € s'il siège au Cabinet)` },
   'pol.stat.td': { en: `Basic salary of a member of the Dáil, without money for expenses`, nl: `Basisloon van een lid van de Dáil, zonder geld voor onkosten`, fr: `Salaire de base d'un membre du Dáil, sans l'argent pour frais` },
   'pol.stat.senator': { en: `Basic salary of a member of the Seanad, without money for expenses`, nl: `Basisloon van een lid van de Seanad, zonder geld voor onkosten`, fr: `Salaire de base d'un membre du Seanad, sans l'argent pour frais` },
-  'pol.stat.ceann': { en: `Chair of the Dáil: TD salary + €149 055`, nl: `Voorzitter van de Dáil: TD-loon + € 149.055`, fr: `Président du Dáil : salaire de TD + 149 055 €` },
+  'pol.stat.ceann': { en: `Chair of the Dáil: TD salary + 149 055 €`, nl: `Voorzitter van de Dáil: TD-loon + € 149.055`, fr: `Président du Dáil : salaire de TD + 149 055 €` },
   'polTitle.gov': { en: `Other public offices, gross pay`, nl: `Andere openbare ambten, brutoloon`, fr: `Autres fonctions publiques, rémunération brute` },
   'polTitle.corp': { en: `Heads of commercial semi-state companies, gross salary`, nl: `Topmensen van commerciële staatsbedrijven, brutoloon`, fr: `Dirigeants d'entreprises semi-publiques, salaire brut` },
   'pol.cbi': { en: `Governor, Central Bank of Ireland (2025)`, nl: `Gouverneur, Central Bank of Ireland (2025)`, fr: `Gouverneur de la Central Bank of Ireland (2025)` },
@@ -117,12 +121,12 @@ window.TAX_STRINGS = {
     fr: `Salaire de TD + indemnité du Ceann Comhairle (président du Dáil), montants au 1er juin 2026.`,
   },
   'polTipNote.cbi': {
-    en: `Pay for 2025 from the Central Bank's annual report, up from €331 369 in 2024 after the public-sector pay deals.`,
+    en: `Pay for 2025 from the Central Bank's annual report, up from 331 369 € in 2024 after the public-sector pay deals.`,
     nl: `Loon voor 2025 uit het jaarverslag van de Centrale Bank, meer dan de € 331.369 van 2024 na de loonakkoorden in de openbare sector.`,
     fr: `Rémunération 2025 tirée du rapport annuel de la Banque centrale, en hausse par rapport aux 331 369 € de 2024 après les accords salariaux du secteur public.`,
   },
   'polTipNote.esb': {
-    en: `Salary of €318 083 in 2025 (€372 822 with pension and car). In 2026 the Government approved a 29% raise to €410 000.`,
+    en: `Salary of 318 083 € in 2025 (372 822 € with pension and car). In 2026 the Government approved a 29% raise to 410 000 €.`,
     nl: `Loon van € 318.083 in 2025 (€ 372.822 met pensioen en auto). In 2026 keurde de regering een opslag van 29% tot € 410.000 goed.`,
     fr: `Salaire de 318 083 € en 2025 (372 822 € avec retraite et voiture). En 2026, le gouvernement a approuvé une hausse de 29% à 410 000 €.`,
   },
@@ -147,24 +151,177 @@ window.TAX_STRINGS = {
   'src.pol.esb': { en: `Irish Times: ESB chief's pay rise`, nl: `Irish Times: loonsverhoging van de ESB-topman`, fr: `Irish Times : hausse de salaire du PDG d'ESB` },
   'src.pol.bnm': { en: `RTÉ: semi-state CEO pay`, nl: `RTÉ: loon van CEO's van staatsbedrijven`, fr: `RTÉ : salaires des PDG semi-publics` },
 
-  bracketTop: { en: `40% rate`, nl: `tarief van 40%`, fr: `taux de 40%` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: { en: (a, b) => `Why the jumps between ${a} and ${b}?`, nl: (a, b) => `Waarom de sprongen tussen ${a} en ${b}?`, fr: (a, b) => `Pourquoi ces sauts entre ${a} et ${b} ?` },
-  trapBody: {
-    en: (a, b, wfp, ee, er) => `Three limits apply to your whole pay, not just the part above them. At ${a} you stop being exempt from USC (a second income tax; exempt up to €13 000 a year), so it starts on every euro. Above ${ee} a week you pay social insurance (PRSI) on all your pay, softened by a credit that is gone by €424. Above ${er} a week your employer pays 11.25% instead of 9% on the whole wage, which is why ${b} is just above the full-time minimum wage.${wfp ? ` The Working Family Payment (a weekly top-up for families) drops by 60 cents for each extra net euro and stops at ${wfp}, where its last €20 a week disappears at once.` : ''}`,
-    nl: (a, b, wfp, ee, er) => `Drie grenzen gelden voor je hele loon, niet alleen voor wat erboven ligt. Bij ${a} ben je niet langer vrijgesteld van de USC (een tweede inkomstenbelasting; vrijgesteld tot € 13.000 per jaar), dus die begint op elke euro. Boven ${ee} per week betaal je sociale verzekering (PRSI) op je hele loon, verzacht door een krediet dat tegen € 424 verdwenen is. Boven ${er} per week betaalt je werkgever 11,25% in plaats van 9% op het hele loon; daarom ligt ${b} net boven het voltijdse minimumloon.${wfp ? ` De Working Family Payment (een wekelijkse aanvulling voor gezinnen) daalt met 60 cent per extra netto euro en stopt bij ${wfp}, waar de laatste € 20 per week in één keer wegvalt.` : ''}`,
-    fr: (a, b, wfp, ee, er) => `Trois seuils s'appliquent à tout le salaire, pas seulement à la partie au-dessus. À ${a}, vous n'êtes plus exonéré d'USC (un second impôt sur le revenu ; exonéré jusqu'à 13 000 € par an) : il s'applique alors à chaque euro. Au-delà de ${ee} par semaine, vous payez l'assurance sociale (PRSI) sur tout votre salaire, adoucie par un crédit qui disparaît à 424 €. Au-delà de ${er} par semaine, votre employeur paie 11,25% au lieu de 9% sur tout le salaire : c'est pourquoi ${b} est juste au-dessus du salaire minimum à temps plein.${wfp ? ` Le Working Family Payment (un complément hebdomadaire pour les familles) baisse de 60 centimes par euro net en plus et s'arrête à ${wfp}, où ses derniers 20 € par semaine disparaissent d'un coup.` : ''}`,
+  'zone.usc': { en: `USC starts`, nl: `USC begint`, fr: `Début de l'USC` },
+  'zoneTitle.usc': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi ce pic à ${z.from} ?`,
   },
-  topTitle: {
-    en: (top, usc) => `Why the step at ${top}${usc ? ` and again at ${usc}` : ''}?`,
-    nl: (top, usc) => `Waarom de sprong bij ${top}${usc ? ` en opnieuw bij ${usc}` : ''}?`,
-    fr: (top, usc) => `Pourquoi la marche à ${top}${usc ? ` et encore à ${usc}` : ''} ?`,
+  'zoneBody.usc': {
+    en: (z, lim, due) => `Up to ${lim} a year you pay no USC (a second income tax). One euro more and it applies to all your income from the first euro: about ${due} a year at once. A raise that crosses the line is taxed at up to ${z.peak}. Past it, USC grows slowly.`,
+    nl: (z, lim, due) => `Tot ${lim} per jaar betaal je geen USC (een tweede inkomstenbelasting). Eén euro meer en ze geldt voor je hele inkomen vanaf de eerste euro: in één keer ongeveer ${due} per jaar. Opslag die over de grens gaat, wordt tot ${z.peak} belast. Daarna stijgt de USC traag.`,
+    fr: (z, lim, due) => `Jusqu'à ${lim} par an, vous ne payez pas d'USC (un second impôt sur le revenu). Un euro de plus et il s'applique à tout votre revenu dès le premier euro : environ ${due} par an d'un coup. Une hausse qui passe la limite est taxée jusqu'à ${z.peak}. Ensuite, l'USC monte lentement.`,
   },
-  topBody: {
-    en: (top, usc, band) => `From ${top}, your household's income goes above the part taxed at the lower 20% rate (${band}). Every euro above that is taxed at 40%.${usc ? ` At ${usc} (€70 044 a year) the USC on each extra euro goes from 3% to 8%.` : ''}`,
-    nl: (top, usc, band) => `Vanaf ${top} komt het inkomen van je gezin boven het deel dat aan het lagere tarief van 20% belast wordt (${band}). Elke euro daarboven wordt belast aan 40%.${usc ? ` Bij ${usc} (€ 70.044 per jaar) gaat de USC op elke extra euro van 3% naar 8%.` : ''}`,
-    fr: (top, usc, band) => `À partir de ${top}, le revenu de votre foyer dépasse la partie taxée au taux bas de 20% (${band}). Chaque euro au-dessus est imposé à 40%.${usc ? ` À ${usc} (70 044 € par an), l'USC sur chaque euro en plus passe de 3% à 8%.` : ''}`,
+  'zone.prsi': { en: `PRSI starts`, nl: `PRSI begint`, fr: `Début du PRSI` },
+  'zoneTitle.prsi': {
+    en: z => `Why the bump between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom de bult tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi cette bosse entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.prsi': {
+    en: (z, lo, hi, cr) => `You pay no social insurance (PRSI) up to ${lo} a week. Above it, PRSI is due on your whole wage, not just the part above. A weekly credit of ${cr} softens the start, but you lose 1 € of it for every 6 € you earn more. At ${hi} a week the credit is gone and a raise costs less again.`,
+    nl: (z, lo, hi, cr) => `Tot ${lo} per week betaal je geen sociale verzekering (PRSI). Daarboven betaal je PRSI op je hele loon, niet alleen op het deel erboven. Een wekelijks krediet van ${cr} verzacht de start, maar je verliest er € 1 van per € 6 die je meer verdient. Bij ${hi} per week is het krediet op en kost opslag weer minder.`,
+    fr: (z, lo, hi, cr) => `Jusqu'à ${lo} par semaine, vous ne payez pas d'assurance sociale (PRSI). Au-dessus, le PRSI porte sur tout votre salaire, pas seulement sur la partie au-delà. Un crédit de ${cr} par semaine adoucit le départ, mais vous en perdez 1 € pour chaque tranche de 6 € gagnés en plus. À ${hi} par semaine, le crédit a disparu et une hausse coûte de nouveau moins.`,
+  },
+  'zone.erJump': { en: `Employer PRSI jumps`, nl: `Werkgevers-PRSI springt`, fr: `Saut du PRSI patronal` },
+  'zoneTitle.erJump': {
+    en: z => `Why the big spike at ${z.from}?`,
+    nl: z => `Waarom de grote piek bij ${z.from}?`,
+    fr: z => `Pourquoi ce grand pic à ${z.from} ?`,
+  },
+  'zoneBody.erJump': {
+    en: (z, thr, more, tax) => `Above ${thr} a week your employer pays the higher PRSI rate on your whole wage, not only on the part above. That adds about ${more} a year to your cost at once, so a raise that crosses the line is taxed at up to ${z.peak}. Your net pay doesn't drop: the extra bill is your employer's. A full-time minimum wage sits just below this line.${tax ? ` Right after it, at ${tax}, your tax credits run out and income tax starts at 20%, so the line stays higher.` : ''}`,
+    nl: (z, thr, more, tax) => `Boven ${thr} per week betaalt je werkgever het hogere PRSI-tarief op je hele loon, niet alleen op het deel erboven. Dat maakt je in één keer ongeveer ${more} per jaar duurder, dus opslag die over de grens gaat, wordt tot ${z.peak} belast. Je netto daalt niet: de extra rekening is voor je werkgever. Een voltijds minimumloon ligt net onder deze grens.${tax ? ` Vlak erna, bij ${tax}, zijn je belastingkredieten op en begint de inkomstenbelasting aan 20%, dus de lijn blijft hoger.` : ''}`,
+    fr: (z, thr, more, tax) => `Au-delà de ${thr} par semaine, votre employeur paie le taux de PRSI plus élevé sur tout votre salaire, pas seulement sur la partie au-dessus. Votre coût augmente d'un coup d'environ ${more} par an : une hausse qui passe la limite est taxée jusqu'à ${z.peak}. Votre net ne baisse pas : c'est l'employeur qui paie. Un salaire minimum à temps plein est juste sous cette limite.${tax ? ` Juste après, à ${tax}, vos crédits d'impôt sont épuisés et l'impôt à 20% commence : la ligne reste donc plus haute.` : ''}`,
+  },
+  'zone.taxStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, yr, couple, two) => two ? `Up to about ${yr} a year, your work adds no income tax to the household: the credits it brings cover it. Above that, each extra euro is taxed at 20%.` : `Up to about ${yr} a year, ${couple ? `the couple's` : `your`} tax credits wipe out the income tax. Above that, each extra euro is taxed at 20%.`,
+    nl: (z, yr, couple, two) => two ? `Tot ongeveer ${yr} per jaar voegt je werk geen inkomstenbelasting toe voor het gezin: de kredieten die het opbrengt, dekken die. Daarboven wordt elke extra euro belast aan 20%.` : `Tot ongeveer ${yr} per jaar vegen ${couple ? `de belastingkredieten van het koppel` : `je belastingkredieten`} de inkomstenbelasting weg. Daarboven wordt elke extra euro belast aan 20%.`,
+    fr: (z, yr, couple, two) => two ? `Jusqu'à environ ${yr} par an, votre travail n'ajoute pas d'impôt au foyer : les crédits qu'il apporte le couvrent. Au-delà, chaque euro de plus est taxé à 20%.` : `Jusqu'à environ ${yr} par an, ${couple ? `les crédits d'impôt du couple` : `vos crédits d'impôt`} effacent l'impôt sur le revenu. Au-delà, chaque euro de plus est taxé à 20%.`,
+  },
+  'zone.band40': { en: `40% rate`, nl: `Tarief van 40%`, fr: `Taux de 40%` },
+  'zoneTitle.band40': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.band40': {
+    en: (z, band, who, max) => `${who === 'single' ? `The first ${band} of your income is` : `The first ${band} of the couple's income is`} taxed at 20%. From here, every extra euro is taxed at 40%.${who === 'one' ? ` A partner with their own pay would add up to ${max} to the 20% part.` : who === 'two' ? ` The lower of your two incomes adds at most ${max} to the 20% part, so a second pay is not always taxed at 20%.` : ''}`,
+    nl: (z, band, who, max) => `${who === 'single' ? `De eerste ${band} van je inkomen wordt` : `De eerste ${band} van het inkomen van het koppel wordt`} belast aan 20%. Vanaf hier wordt elke extra euro belast aan 40%.${who === 'one' ? ` Een partner met een eigen loon zou tot ${max} toevoegen aan het deel aan 20%.` : who === 'two' ? ` Het laagste van jullie twee inkomens voegt hoogstens ${max} toe aan het deel aan 20%, dus een tweede loon wordt niet altijd aan 20% belast.` : ''}`,
+    fr: (z, band, who, max) => `${who === 'single' ? `Les premiers ${band} de votre revenu sont taxés` : `Les premiers ${band} du revenu du couple sont taxés`} à 20%. À partir d'ici, chaque euro de plus est taxé à 40%.${who === 'one' ? ` Un partenaire avec son propre salaire ajouterait jusqu'à ${max} à la partie à 20%.` : who === 'two' ? ` Le plus bas de vos deux revenus ajoute au maximum ${max} à la partie à 20% : un second salaire n'est donc pas toujours taxé à 20%.` : ''}`,
+  },
+  'zone.usc8': { en: `8% USC`, nl: `USC van 8%`, fr: `USC à 8%` },
+  'zoneTitle.usc8': {
+    en: z => `Why another step at ${z.from}?`,
+    nl: z => `Waarom nog een sprong bij ${z.from}?`,
+    fr: z => `Pourquoi une autre marche à ${z.from} ?`,
+  },
+  'zoneBody.usc8': {
+    en: (z, lim) => `Above ${lim} a year, USC on each extra euro goes from 3% to 8%. USC looks at each person alone, so a partner changes nothing here.`,
+    nl: (z, lim) => `Boven ${lim} per jaar gaat de USC op elke extra euro van 3% naar 8%. De USC kijkt naar elke persoon apart, dus een partner verandert hier niets.`,
+    fr: (z, lim) => `Au-delà de ${lim} par an, l'USC sur chaque euro de plus passe de 3% à 8%. L'USC se calcule par personne : un partenaire n'y change rien.`,
+  },
+  'zone.uscSelf': { en: `Extra USC, self-employed`, nl: `Extra USC, zelfstandigen`, fr: `USC en plus, indépendants` },
+  'zoneTitle.uscSelf': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.uscSelf': {
+    en: (z, lim) => `Self-employed income above ${lim} a year pays 3% more USC: 11% instead of 8%. Employees don't pay this extra part.`,
+    nl: (z, lim) => `Op inkomen als zelfstandige boven ${lim} per jaar betaal je 3% meer USC: 11% in plaats van 8%. Werknemers betalen dit extra deel niet.`,
+    fr: (z, lim) => `Le revenu d'indépendant au-delà de ${lim} par an paie 3% d'USC de plus : 11% au lieu de 8%. Les salariés ne paient pas ce supplément.`,
+  },
+  'zone.prsiMin': { en: `Minimum PRSI`, nl: `Minimale PRSI`, fr: `PRSI minimum` },
+  'zoneTitle.prsiMin': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi ce pic à ${z.from} ?`,
+  },
+  'zoneBody.prsiMin': {
+    en: (z, lim, min) => `Below ${lim} a year, a self-employed person pays no social insurance (PRSI). From there, the minimum of ${min} a year is due at once. After that it stays the same for a while, whatever you invoice.`,
+    nl: (z, lim, min) => `Onder ${lim} per jaar betaalt een zelfstandige geen sociale verzekering (PRSI). Vanaf daar is in één keer het minimum van ${min} per jaar verschuldigd. Daarna blijft dat een tijd gelijk, wat je ook factureert.`,
+    fr: (z, lim, min) => `Sous ${lim} par an, un indépendant ne paie pas d'assurance sociale (PRSI). À partir de là, le minimum de ${min} par an est dû d'un coup. Il reste ensuite le même un moment, quel que soit votre chiffre d'affaires.`,
+  },
+  'zone.prsiFull': { en: `PRSI on each euro`, nl: `PRSI op elke euro`, fr: `PRSI sur chaque euro` },
+  'zoneTitle.prsiFull': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.prsiFull': {
+    en: (z, yr, min) => `Up to about ${yr} a year, the minimum of ${min} covers all your social insurance (PRSI). Above that, PRSI is a percentage of your income, so each extra euro pays its share. There is no ceiling.`,
+    nl: (z, yr, min) => `Tot ongeveer ${yr} per jaar dekt het minimum van ${min} al je sociale verzekering (PRSI). Daarboven is de PRSI een percentage van je inkomen, dus elke extra euro betaalt mee. Er is geen plafond.`,
+    fr: (z, yr, min) => `Jusqu'à environ ${yr} par an, le minimum de ${min} couvre toute votre assurance sociale (PRSI). Au-delà, le PRSI est un pourcentage de votre revenu : chaque euro de plus en paie sa part. Il n'y a pas de plafond.`,
+  },
+  'zone.carer': { en: `Home carer credit fades`, nl: `Home carer-krediet daalt`, fr: `Fin du crédit home carer` },
+  'zoneTitle.carer': {
+    en: z => `Why the bump between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom de bult tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi cette bosse entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.carer': {
+    en: (z, cr, lim) => `With children and one partner at home or on low pay, the couple gets the home carer credit: ${cr} off the tax. Once you earn more than ${lim} a year, you lose half a euro of it for every extra euro. At the end of this stretch it is gone, or the couple does better with the bigger 20% part for two incomes.`,
+    nl: (z, cr, lim) => `Met kinderen en één partner thuis of met een laag loon krijgt het koppel het home carer-krediet: ${cr} minder belasting. Verdien je meer dan ${lim} per jaar, dan verlies je er een halve euro van per extra euro. Aan het einde van dit stuk is het op, of is het koppel beter af met het grotere deel aan 20% voor twee inkomens.`,
+    fr: (z, cr, lim) => `Avec des enfants et un partenaire au foyer ou à bas salaire, le couple a le crédit home carer : ${cr} d'impôt en moins. Dès que vous gagnez plus de ${lim} par an, vous en perdez un demi-euro par euro de plus. À la fin de cette zone, il a disparu, ou le couple gagne plus avec la partie à 20% agrandie pour deux revenus.`,
+  },
+  'zone.wfp': { en: `Working Family Payment`, nl: `Working Family Payment`, fr: `Working Family Payment` },
+  'zoneTitle.wfp': {
+    en: (z, starts) => starts ? `What happens between ${z.from} and ${z.to}?` : `Why is a raise taxed so much up to ${z.to}?`,
+    nl: (z, starts) => starts ? `Wat gebeurt er tussen ${z.from} en ${z.to}?` : `Waarom wordt opslag zo zwaar belast tot ${z.to}?`,
+    fr: (z, starts) => starts ? `Que se passe-t-il entre ${z.from} et ${z.to} ?` : `Pourquoi une hausse est-elle si taxée jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.wfp': {
+    en: (z, starts, min) => `${starts ? `From ${z.from} we assume the household works enough hours as employees (38 every two weeks) to get this weekly top-up for families, so the line dips there. ` : `Your partner's job already gives the household this weekly top-up for families. `}Then it shrinks by 60 cents for each extra euro the household takes home. With the other taxes, a raise loses up to ${z.peak}. At ${z.to} only the minimum of ${min} a week is left.`,
+    nl: (z, starts, min) => `${starts ? `Vanaf ${z.from} gaan we ervan uit dat het gezin genoeg uren als werknemer werkt (38 per twee weken) voor deze wekelijkse aanvulling voor gezinnen, dus de lijn duikt daar omlaag. ` : `Door de job van je partner krijgt het gezin deze wekelijkse aanvulling al. `}Daarna krimpt ze met 60 cent per extra euro die het gezin netto overhoudt. Samen met de andere belastingen gaat tot ${z.peak} van opslag verloren. Bij ${z.to} blijft enkel het minimum van ${min} per week over.`,
+    fr: (z, starts, min) => `${starts ? `À partir de ${z.from}, nous supposons que le foyer travaille assez d'heures comme salarié (38 toutes les deux semaines) pour toucher ce complément hebdomadaire pour les familles : la ligne plonge à cet endroit. ` : `L'emploi de votre partenaire donne déjà au foyer ce complément hebdomadaire pour les familles. `}Ensuite, il baisse de 60 centimes par euro net de plus pour le foyer. Avec les autres prélèvements, une hausse perd jusqu'à ${z.peak}. À ${z.to}, il ne reste que le minimum de ${min} par semaine.`,
+  },
+  'zone.wfpEnd': { en: `Last 20 € a week stop`, nl: `Laatste € 20 per week weg`, fr: `Fin des 20 € par semaine` },
+  'zoneTitle.wfpEnd': {
+    en: z => `Why can a raise leave you with less near ${z.to}?`,
+    nl: z => `Waarom kun je met opslag minder overhouden rond ${z.to}?`,
+    fr: z => `Pourquoi une hausse peut-elle vous laisser moins vers ${z.to} ?`,
+  },
+  'zoneBody.wfpEnd': {
+    en: (z, min) => `The Working Family Payment never pays less than ${min} a week. From ${z.from} it stays at that minimum, so a raise is taxed a bit less. At ${z.to} your household goes over the income limit and the last ${min} a week stop at once. With the other taxes, a raise that crosses that point loses up to ${z.peak}.`,
+    nl: (z, min) => `De Working Family Payment is nooit lager dan ${min} per week. Vanaf ${z.from} blijft ze op dat minimum, dus opslag wordt iets minder belast. Bij ${z.to} gaat je gezin over de inkomensgrens en valt de laatste ${min} per week in één keer weg. Samen met de andere belastingen gaat van opslag over dat punt tot ${z.peak} verloren.`,
+    fr: (z, min) => `Le Working Family Payment n'est jamais inférieur à ${min} par semaine. À partir de ${z.from}, il reste à ce minimum : une hausse est donc un peu moins taxée. À ${z.to}, votre foyer dépasse le plafond de revenu et les derniers ${min} par semaine s'arrêtent d'un coup. Avec les autres prélèvements, une hausse qui passe ce point perd jusqu'à ${z.peak}.`,
+  },
+  'comp.sf': { en: `PRSI Class S (self-employed)`, nl: `PRSI-klasse S (zelfstandigen)`, fr: `PRSI classe S (indépendants)` },
+  'fl.sole': { en: `Sole trader`, nl: `Eenmanszaak`, fr: `Entreprise individuelle` },
+  'flHint.sole': {
+    en: `Sole trader taxed on profits (self-assessment), no business expenses.`,
+    nl: `Eenmanszaak, belast op de winst (zelf aangeven), zonder beroepskosten.`,
+    fr: `Entrepreneur individuel imposé sur son bénéfice (déclaration par vous-même), sans frais professionnels.`,
+  },
+  'flTip.sole': {
+    en: `You pay the same income tax and USC as an employee, with a credit of the same size (the earned income credit). Your social insurance is PRSI Class S. No employer adds anything on top, and you get no automatic pension savings. You must charge VAT once you invoice more than 42 500 € of services a year.`,
+    nl: `Je betaalt dezelfde inkomstenbelasting en USC als een werknemer, met een even groot krediet (het earned income credit). Je sociale verzekering is PRSI-klasse S. Geen werkgever legt er iets bij, en je krijgt geen automatisch pensioensparen. Je moet btw aanrekenen zodra je meer dan € 42.500 aan diensten per jaar factureert.`,
+    fr: `Vous payez le même impôt sur le revenu et la même USC qu'un salarié, avec un crédit du même montant (l'earned income credit). Votre assurance sociale est le PRSI classe S. Aucun employeur n'ajoute rien, et il n'y a pas d'épargne retraite automatique. Vous devez facturer la TVA dès que vous dépassez 42 500 € de services par an.`,
+  },
+  'tip.sf': {
+    en: (lim, min) => `Social insurance for the self-employed (PRSI Class S). Nothing below ${lim} a year, then a percentage of all your income, and at least ${min}. The rate goes from 4.2% to 4.35% on 1 October 2026; for the year 2026, the official average rate of 4.2375% applies. It pays for the State pension and some benefits, but not for sick pay.`,
+    nl: (lim, min) => `Sociale verzekering voor zelfstandigen (PRSI-klasse S). Niets onder ${lim} per jaar, daarna een percentage van je hele inkomen, en minstens ${min}. Het tarief gaat op 1 oktober 2026 van 4,2% naar 4,35%; voor het jaar 2026 geldt het officiële gemiddelde van 4,2375%. Het betaalt het staatspensioen en sommige uitkeringen, maar geen ziekte-uitkering.`,
+    fr: (lim, min) => `Assurance sociale des indépendants (PRSI classe S). Rien sous ${lim} par an, puis un pourcentage de tout votre revenu, avec un minimum de ${min}. Le taux passe de 4,2% à 4,35% le 1er octobre 2026 ; pour l'année 2026, le taux moyen officiel de 4,2375% s'applique. Elle paie la pension de l'État et certaines prestations, mais pas les indemnités de maladie.`,
+  },
+  'tip.uscSelf': {
+    en: (lim, rate) => `Self-employed income above ${lim} a year pays ${rate} more.`,
+    nl: (lim, rate) => `Op inkomen als zelfstandige boven ${lim} per jaar betaal je ${rate} meer.`,
+    fr: (lim, rate) => `Le revenu d'indépendant au-delà de ${lim} par an paie ${rate} de plus.`,
+  },
+  'tip.uscExtra': { en: `Extra for the self-employed`, nl: `Extra voor zelfstandigen`, fr: `Supplément pour indépendants` },
+  'tip.itSelf': {
+    en: cr => `The first part of your income is taxed at 20%, the rest at 40%. Then tax credits come off the tax. Instead of the employee credit you get the earned income credit: 20% of your income, up to ${cr}. PRSI and USC are not deductible.`,
+    nl: cr => `Het eerste deel van je inkomen wordt belast aan 20%, de rest aan 40%. Daarna gaan belastingkredieten van de belasting af. In plaats van het werknemerskrediet krijg je het earned income credit: 20% van je inkomen, tot ${cr}. PRSI en USC zijn niet aftrekbaar.`,
+    fr: cr => `La première partie de votre revenu est taxée à 20%, le reste à 40%. Ensuite, les crédits d'impôt sont retirés de l'impôt. Au lieu du crédit salarié, vous avez l'earned income credit : 20% de votre revenu, jusqu'à ${cr}. PRSI et USC ne sont pas déductibles.`,
+  },
+  'tip.wfpSelf': {
+    en: `Freelance work alone gives no right to this payment, because only hours worked as an employee count. If your partner is an employee with enough hours, the household can get it, and what you earn then lowers it.`,
+    nl: `Freelancewerk alleen geeft geen recht op deze uitkering, want alleen uren als werknemer tellen. Is je partner werknemer met genoeg uren, dan kan het gezin ze krijgen, en dan verlaagt jouw inkomen ze.`,
+    fr: `Le travail indépendant seul n'y donne pas droit : seules les heures de travail salarié comptent. Si votre partenaire est salarié avec assez d'heures, le foyer peut le toucher, et vos revenus le font alors baisser.`,
+  },
+  'tip.netSelf': {
+    en: calc => `What you keep over the year${calc}. Turnover − PRSI − USC − income tax, with any effect on the Working Family Payment if you count it.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − PRSI − USC − inkomstenbelasting, met het effect op de Working Family Payment als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − PRSI − USC − impôt sur le revenu, avec l'effet sur le Working Family Payment si vous le comptez.`,
   },
   'comp.er': { en: `Employer PRSI`, nl: `Werkgevers-PRSI`, fr: `PRSI patronal` },
   'comp.ee': { en: `Employee PRSI`, nl: `Werknemers-PRSI`, fr: `PRSI salarié` },
@@ -173,7 +330,11 @@ window.TAX_STRINGS = {
   'comp.wfp': { en: `Working Family Payment`, nl: `Working Family Payment`, fr: `Working Family Payment` },
   'comp.ae': { en: `Auto-enrolment pension savings`, nl: `Pensioensparen via auto-enrolment`, fr: `Épargne retraite auto-enrolment` },
   wfpReceived: { en: `+ Working Family Payment, from Social Protection`, nl: `+ Working Family Payment, van Social Protection`, fr: `+ Working Family Payment, versé par Social Protection` },
-  wfpLost: { en: `Working Family Payment your pay costs the household`, nl: `Working Family Payment die je loon het gezin kost`, fr: `Working Family Payment que votre salaire fait perdre au foyer` },
+  'wfpLost': {
+    en: `Working Family Payment your work costs the household`,
+    nl: `Working Family Payment die je werk het gezin kost`,
+    fr: `Working Family Payment que votre travail fait perdre au foyer`,
+  },
   'bd.aeEe': { en: `Your auto-enrolment contribution (1.5%)`, nl: `Jouw auto-enrolmentbijdrage (1,5%)`, fr: `Votre cotisation auto-enrolment (1,5%)` },
   'bd.aeEr': { en: `Employer auto-enrolment contribution (1.5%)`, nl: `Auto-enrolmentbijdrage van de werkgever (1,5%)`, fr: `Cotisation auto-enrolment de l'employeur (1,5%)` },
 
@@ -184,9 +345,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Joint assessment`, nl: `Gezamenlijke aanslag`, fr: `Imposition commune` },
   'tip.joint': {
-    en: `Married couples and civil partners are taxed together. The first €53 000 is taxed at the lower 20% rate, plus up to €35 000 more if the second partner earns that much. They get €4 000 off their tax for being a couple. With children and a partner at home, the "home carer" credit (€1 950 off the tax) can be used instead of that extra €35 000. Here, your tax = the couple's tax − what the couple would pay if you earned nothing. Unmarried couples living together are taxed as two single people.`,
-    nl: `Gehuwden en geregistreerde partners worden samen belast. De eerste € 53.000 wordt belast aan het lagere tarief van 20%, plus tot € 35.000 extra als de tweede partner zoveel verdient. Ze krijgen € 4.000 korting op hun belasting als koppel. Met kinderen en een partner thuis kan het "home carer"-krediet (€ 1.950 korting) gebruikt worden in plaats van die extra € 35.000. Hier is jouw belasting = de belasting van het koppel − wat het koppel zou betalen als jij niets verdiende. Ongehuwde samenwonenden worden als twee alleenstaanden belast.`,
-    fr: `Les couples mariés et les partenaires civils sont imposés ensemble. Les premiers 53 000 € sont taxés au taux bas de 20%, plus jusqu'à 35 000 € de plus si le second partenaire gagne autant. Ils ont 4 000 € d'impôt en moins comme couple. Avec des enfants et un partenaire au foyer, le crédit « home carer » (1 950 € d'impôt en moins) peut remplacer ces 35 000 € de plus. Ici, votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien. Les couples non mariés sont imposés comme deux célibataires.`,
+    en: `Married couples and civil partners are taxed together. The first 53 000 € is taxed at the lower 20% rate, plus the lower of the two incomes, up to 35 000 €. They get 4 000 € off their tax as a couple, and each partner who works gets up to 2 000 € more. With children and a partner at home, the "home carer" credit (1 950 € off the tax) can be used instead of that extra 35 000 €. Here, your tax = the couple's tax − what the couple would pay if you earned nothing. Unmarried couples living together are taxed as two single people.`,
+    nl: `Gehuwden en geregistreerde partners worden samen belast. De eerste € 53.000 wordt belast aan het lagere tarief van 20%, plus het laagste van de twee inkomens, tot € 35.000. Ze krijgen € 4.000 korting op hun belasting als koppel, en elke partner die werkt krijgt tot € 2.000 extra. Met kinderen en een partner thuis kan het "home carer"-krediet (€ 1.950 korting) gebruikt worden in plaats van die extra € 35.000. Hier is jouw belasting = de belasting van het koppel − wat het koppel zou betalen als jij niets verdiende. Ongehuwde samenwonenden worden als twee alleenstaanden belast.`,
+    fr: `Les couples mariés et les partenaires civils sont imposés ensemble. Les premiers 53 000 € sont taxés au taux bas de 20%, plus le plus bas des deux revenus, jusqu'à 35 000 €. Ils ont 4 000 € d'impôt en moins comme couple, et chaque partenaire qui travaille a jusqu'à 2 000 € de plus. Avec des enfants et un partenaire au foyer, le crédit « home carer » (1 950 € d'impôt en moins) peut remplacer ces 35 000 € de plus. Ici, votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien. Les couples non mariés sont imposés comme deux célibataires.`,
   },
   'tip.wfpToggle': {
     en: `Extra money each week for working families with children, paid by the Department of Social Protection. You have to ask for it, and as a couple you must work at least 38 hours every two weeks.`,
@@ -194,7 +355,7 @@ window.TAX_STRINGS = {
     fr: `De l'argent en plus chaque semaine pour les familles qui travaillent et ont des enfants, versé par le Department of Social Protection. Il faut le demander, et travailler à deux au moins 38 heures toutes les deux semaines.`,
   },
   'tip.aeToggle': {
-    en: `Since 1 January 2026, employees aged 23 to 60 who earn over €20 000 and have no pension through work are signed up automatically to a pension savings plan. You can leave after six months.`,
+    en: `Since 1 January 2026, employees aged 23 to 60 who earn over 20 000 € and have no pension through work are signed up automatically to a pension savings plan. You can leave after six months.`,
     nl: `Sinds 1 januari 2026 worden werknemers van 23 tot 60 die meer dan € 20.000 verdienen en geen pensioen via het werk hebben, automatisch ingeschreven in een pensioenspaarplan. Na zes maanden mag je stoppen.`,
     fr: `Depuis le 1er janvier 2026, les salariés de 23 à 60 ans qui gagnent plus de 20 000 € sans retraite par leur travail sont inscrits automatiquement à un plan d'épargne retraite. On peut en sortir après six mois.`,
   },
@@ -204,9 +365,9 @@ window.TAX_STRINGS = {
     fr: `Salaire brut + ce que votre employeur paie en plus à l'assurance sociale (PRSI) (+ épargne retraite si vous êtes inscrit).`,
   },
   'tip.er': {
-    en: thr => `Social insurance (PRSI, Class A) your employer pays on top of your pay. It is 9% if you earn ${thr} a week or less, and 11.25% on the whole wage if you earn more. Both go up by 0.15 points on 1 October 2026, so the year averages 9.04% and 11.29%. This includes 0.8% for the National Training Fund.`,
-    nl: thr => `Sociale verzekering (PRSI, klasse A) die je werkgever bovenop je loon betaalt. Het is 9% als je ${thr} per week of minder verdient, en 11,25% op het hele loon als je meer verdient. Beide stijgen op 1 oktober 2026 met 0,15 punt, dus het jaar komt gemiddeld op 9,04% en 11,29%. Hierin zit 0,8% voor het National Training Fund.`,
-    fr: thr => `Assurance sociale (PRSI, classe A) que votre employeur paie en plus de votre salaire. C'est 9% si vous gagnez ${thr} par semaine ou moins, et 11,25% sur tout le salaire si vous gagnez plus. Les deux augmentent de 0,15 point le 1er octobre 2026 : l'année revient à 9,04% et 11,29% en moyenne. Cela comprend 0,8% pour le National Training Fund.`,
+    en: thr => `Social insurance (PRSI, Class A) your employer pays on top of your pay. It is 9% if you earn ${thr} a week or less, and 11.25% on the whole wage if you earn more. Both go up by 0.15 points on 1 October 2026, so the year averages 9.04% and 11.29%. This includes a small levy for the National Training Fund.`,
+    nl: thr => `Sociale verzekering (PRSI, klasse A) die je werkgever bovenop je loon betaalt. Het is 9% als je ${thr} per week of minder verdient, en 11,25% op het hele loon als je meer verdient. Beide stijgen op 1 oktober 2026 met 0,15 punt, dus het jaar komt gemiddeld op 9,04% en 11,29%. Hierin zit een kleine heffing voor het National Training Fund.`,
+    fr: thr => `Assurance sociale (PRSI, classe A) que votre employeur paie en plus de votre salaire. C'est 9% si vous gagnez ${thr} par semaine ou moins, et 11,25% sur tout le salaire si vous gagnez plus. Les deux augmentent de 0,15 point le 1er octobre 2026 : l'année revient à 9,04% et 11,29% en moyenne. Cela comprend un petit prélèvement pour le National Training Fund.`,
   },
   'tip.erM': {
     en: `We assume you earn the same each week all year. There are no discounts for small firms or certain sectors.`,
@@ -214,7 +375,7 @@ window.TAX_STRINGS = {
     fr: `Nous supposons que vous gagnez la même chose chaque semaine toute l'année. Il n'y a pas de réduction pour les petites entreprises ou certains secteurs.`,
   },
   'tip.ee': {
-    en: (floor, end) => `Social insurance (PRSI, Class A): 4.2% of all your pay (4.35% from 1 October 2026) once you earn more than ${floor} a week. A weekly credit of up to €12 makes it lighter at first and is gone by ${end}. It pays for the State pension and other social benefits.`,
+    en: (floor, end) => `Social insurance (PRSI, Class A): 4.2% of all your pay (4.35% from 1 October 2026) once you earn more than ${floor} a week. A weekly credit of up to 12 € makes it lighter at first and is gone by ${end}. It pays for the State pension and other social benefits.`,
     nl: (floor, end) => `Sociale verzekering (PRSI, klasse A): 4,2% van je hele loon (4,35% vanaf 1 oktober 2026) zodra je meer dan ${floor} per week verdient. Een wekelijks krediet tot € 12 maakt het in het begin lichter en is weg bij ${end}. Het betaalt het staatspensioen en andere sociale uitkeringen.`,
     fr: (floor, end) => `Assurance sociale (PRSI, classe A) : 4,2% de tout votre salaire (4,35% dès le 1er octobre 2026) dès que vous gagnez plus de ${floor} par semaine. Un crédit hebdomadaire jusqu'à 12 € l'allège au début et disparaît à ${end}. Elle paie la pension de l'État et d'autres prestations sociales.`,
   },
@@ -252,7 +413,7 @@ window.TAX_STRINGS = {
   'tip.aeState': { en: `State top-up (0.5%)`, nl: `Aanvulling van de staat (0,5%)`, fr: `Abondement de l'État (0,5%)` },
   'tip.aePot': { en: `Into your pot this year`, nl: `Dit jaar naar je pot`, fr: `Versé sur votre compte cette année` },
   'tip.wfp': {
-    en: `There is an income limit for each family size. You get 60% of the gap between that limit and your household's weekly pay after tax, USC, PRSI and pension contributions. At least €20 a week if you qualify. Child Benefit is not counted as income.`,
+    en: `There is an income limit for each family size. You get 60% of the gap between that limit and your household's weekly pay after tax, USC, PRSI and pension contributions. At least 20 € a week if you qualify. Child Benefit is not counted as income.`,
     nl: `Er is een inkomensgrens voor elke gezinsgrootte. Je krijgt 60% van het verschil tussen die grens en het weekloon van je gezin na belasting, USC, PRSI en pensioenbijdragen. Minstens € 20 per week als je in aanmerking komt. Kinderbijslag telt niet als inkomen.`,
     fr: `Il y a un plafond de revenu pour chaque taille de famille. Vous recevez 60% de l'écart entre ce plafond et le salaire hebdomadaire du foyer après impôt, USC, PRSI et cotisations retraite. Au moins 20 € par semaine si vous y avez droit. Les allocations familiales ne comptent pas comme revenu.`,
   },
@@ -284,8 +445,8 @@ window.TAX_STRINGS = {
   },
   'ref.prsi': {
     en: { h: `1 · Social insurance (PRSI Class A)`, li: [
-      `Employer pays on top: <span class="num">9%</span> if you earn up to €552 a week, <span class="num">11.25%</span> on the whole wage above. From 1 October 2026: 9.15% and 11.40%.`,
-      `You pay: <span class="num">4.2%</span> of all your pay once you earn more than €352 a week, 4.35% from 1 October 2026. A credit of up to €12 a week lowers it, minus a sixth of your pay above €352.`,
+      `Employer pays on top: <span class="num">9%</span> if you earn up to 552 € a week, <span class="num">11.25%</span> on the whole wage above. From 1 October 2026: 9.15% and 11.40%.`,
+      `You pay: <span class="num">4.2%</span> of all your pay once you earn more than 352 € a week, 4.35% from 1 October 2026. A credit of up to 12 € a week lowers it, minus a sixth of your pay above 352 €.`,
     ] },
     nl: { h: `1 · Sociale verzekering (PRSI klasse A)`, li: [
       `Werkgever betaalt bovenop: <span class="num">9%</span> als je tot € 552 per week verdient, <span class="num">11,25%</span> op het hele loon daarboven. Vanaf 1 oktober 2026: 9,15% en 11,40%.`,
@@ -298,8 +459,8 @@ window.TAX_STRINGS = {
   },
   'ref.usc': {
     en: { h: `2 · Universal Social Charge (a second income tax)`, li: [
-      `Nothing to pay if your total income is <span class="num">€13 000</span> or less.`,
-      `Otherwise: 0.5% up to €12 012, 2% up to €28 700, 3% up to €70 044, 8% above.`,
+      `Nothing to pay if your total income is <span class="num">13 000 €</span> or less.`,
+      `Otherwise: 0.5% up to 12 012 €, 2% up to 28 700 €, 3% up to 70 044 €, 8% above.`,
     ] },
     nl: { h: `2 · Universal Social Charge (een tweede inkomstenbelasting)`, li: [
       `Niets te betalen als je totale inkomen <span class="num">€ 13.000</span> of minder is.`,
@@ -313,9 +474,9 @@ window.TAX_STRINGS = {
   'ref.it': {
     en: br => ({ h: `3 · Income tax`, li: [
       `Single person, 2026. The first part of income is taxed at 20%, the rest at 40%:${br}`,
-      `Single parent: 20% on the first €48 000. Married or civil partners: €53 000, plus the lower income up to €35 000.`,
-      `Tax credits (money off the tax): personal €2 000 (€4 000 for a couple), employee €2 000 each, single parent €1 900.`,
-      `Budget 2027 raises the 20% part to €46 500 from 2027; not used here.`,
+      `Single parent: 20% on the first 48 000 €. Married or civil partners: 53 000 €, plus the lower income up to 35 000 €.`,
+      `Tax credits (money off the tax): personal 2 000 € (4 000 € for a couple), employee 2 000 € each, single parent 1 900 €.`,
+      `Budget 2027 raises the 20% part to 46 500 € from 2027; not used here.`,
     ] }),
     nl: br => ({ h: `3 · Inkomstenbelasting`, li: [
       `Alleenstaande, 2026. Het eerste deel van het inkomen wordt belast aan 20%, de rest aan 40%:${br}`,
@@ -333,7 +494,7 @@ window.TAX_STRINGS = {
   'ref.couple': {
     en: { h: `4 · Couples`, li: [
       `Your tax = the couple's tax − the couple's tax without your income. USC and PRSI are always per person.`,
-      `Home carer credit: €1 950 off the tax if the partner at home earns €7 200 or less, cut by half of what they earn above that. Used instead of the bigger 20% part when it saves more.`,
+      `Home carer credit: 1 950 € off the tax if the partner at home earns 7 200 € or less, cut by half of what they earn above that. Used instead of the bigger 20% part when it saves more.`,
     ] },
     nl: { h: `4 · Koppels`, li: [
       `Jouw belasting = de belasting van het koppel − de belasting van het koppel zonder jouw inkomen. USC en PRSI zijn altijd per persoon.`,
@@ -346,8 +507,8 @@ window.TAX_STRINGS = {
   },
   'ref.wfp': {
     en: { h: `5 · Working Family Payment`, li: [
-      `Weekly net income limits: €765 (1 child), €866, €967, €1 058, €1 184, €1 300, €1 436, €1 532 (8 or more).`,
-      `Pays 60% of the gap, at least €20 a week. You must work 38 hours every two weeks; here we take that as 19 hours a week at the minimum wage.`,
+      `Weekly net income limits: 765 € (1 child), 866 €, 967 €, 1 058 €, 1 184 €, 1 300 €, 1 436 €, 1 532 € (8 or more).`,
+      `Pays 60% of the gap, at least 20 € a week. You must work 38 hours every two weeks; here we take that as 19 hours a week at the minimum wage.`,
     ] },
     nl: { h: `5 · Working Family Payment`, li: [
       `Wekelijkse netto-inkomensgrenzen: € 765 (1 kind), € 866, € 967, € 1.058, € 1.184, € 1.300, € 1.436, € 1.532 (8 of meer).`,
@@ -360,7 +521,7 @@ window.TAX_STRINGS = {
   },
   'ref.ae': {
     en: { h: `6 · Automatic pension savings`, li: [
-      `1.5% from you + 1.5% from your employer + 0.5% from the State, on gross pay up to €80 000, if you earn over €20 000 a year. Rates go up to 3% in 2029.`,
+      `1.5% from you + 1.5% from your employer + 0.5% from the State, on gross pay up to 80 000 €, if you earn over 20 000 € a year. Rates go up to 3% in 2029.`,
       `It doesn't lower your tax. Shown as savings, never as tax.`,
     ] },
     nl: { h: `6 · Automatisch pensioensparen`, li: [
@@ -379,7 +540,7 @@ window.TAX_STRINGS = {
   },
   'ref.minister': {
     en: { h: `8 · Minister mode`, li: [
-      `TD salary €119 467 + allowance for the job (Taoiseach €136 844, minister €97 669, Minister of State €48 292), from 1 June 2026.`,
+      `TD salary 119 467 € + allowance for the job (Taoiseach 136 844 €, minister 97 669 €, Minister of State 48 292 €), from 1 June 2026.`,
       `Office holders' social insurance (PRSI Class K: 4.2%, 4.35% from October), 6% pension, public-pay levy (ASC); the State pays nothing on top.`,
     ] },
     nl: { h: `8 · Ministermodus`, li: [
@@ -389,6 +550,20 @@ window.TAX_STRINGS = {
     fr: { h: `8 · Mode ministre`, li: [
       `Salaire de TD 119 467 € + indemnité de fonction (Taoiseach 136 844 €, ministre 97 669 €, ministre d'État 48 292 €), au 1er juin 2026.`,
       `Assurance sociale des titulaires de charge (PRSI classe K : 4,2%, 4,35% dès octobre), retraite 6%, prélèvement sur les salaires publics (ASC) ; l'État ne paie rien en plus.`,
+    ] },
+  },
+  'ref.self': {
+    en: { h: `9 · Freelancer (sole trader)`, li: [
+      `Social insurance (PRSI Class S): <span class="num">4.2375%</span> of all income in 2026 (4.2%, then 4.35% from 1 October), at least 650 € a year, nothing below 5 000 €.`,
+      `Same income tax and USC as an employee, plus 3% USC on self-employed income above 100 000 €. The earned income credit (up to 2 000 €) replaces the employee credit.`,
+    ] },
+    nl: { h: `9 · Zelfstandige (eenmanszaak)`, li: [
+      `Sociale verzekering (PRSI-klasse S): <span class="num">4,2375%</span> van het hele inkomen in 2026 (4,2%, dan 4,35% vanaf 1 oktober), minstens € 650 per jaar, niets onder € 5.000.`,
+      `Dezelfde inkomstenbelasting en USC als een werknemer, plus 3% USC op inkomen als zelfstandige boven € 100.000. Het earned income credit (tot € 2.000) vervangt het werknemerskrediet.`,
+    ] },
+    fr: { h: `9 · Indépendant (entreprise individuelle)`, li: [
+      `Assurance sociale (PRSI classe S) : <span class="num">4,2375%</span> de tout le revenu en 2026 (4,2%, puis 4,35% dès le 1er octobre), au moins 650 € par an, rien sous 5 000 €.`,
+      `Même impôt sur le revenu et même USC qu'un salarié, plus 3% d'USC sur le revenu d'indépendant au-delà de 100 000 €. L'earned income credit (jusqu'à 2 000 €) remplace le crédit salarié.`,
     ] },
   },
   'ref.notIncl': {
@@ -410,39 +585,47 @@ window.TAX_STRINGS = {
     nl: `Wat je zou betalen op wat je erft, volgens verwantschap →`,
     fr: `Ce que vous paieriez sur un héritage, selon le lien de parenté →`,
   },
-  disclaimer: {
-    en: `Estimate only, for a PAYE employee with a steady weekly wage. Check your payslip and Revenue's myAccount for your real figures.`,
-    nl: `Enkel een schatting, voor een PAYE-werknemer met een constant weekloon. Controleer je loonstrook en myAccount van Revenue voor je echte cijfers.`,
-    fr: `Estimation uniquement, pour un salarié PAYE au salaire hebdomadaire constant. Vérifiez votre fiche de paie et myAccount de Revenue pour vos vrais chiffres.`,
+  'disclaimer': {
+    en: `Estimate only, for an employee with a steady weekly wage or a sole trader without expenses. Check your payslip, or Revenue's myAccount or ROS, for your real figures.`,
+    nl: `Enkel een schatting, voor een werknemer met een constant weekloon of een eenmanszaak zonder kosten. Controleer je loonstrook, of myAccount of ROS van Revenue, voor je echte cijfers.`,
+    fr: `Estimation uniquement, pour un salarié au salaire hebdomadaire constant ou un indépendant sans frais. Vérifiez votre fiche de paie, ou myAccount ou ROS de Revenue, pour vos vrais chiffres.`,
   },
   'src.taxCharts': { en: `Revenue: tax rates, bands and credits`, nl: `Revenue: tarieven, schijven en kredieten`, fr: `Revenue : taux, tranches et crédits` },
   'src.usc': { en: `Revenue: USC rates`, nl: `Revenue: USC-tarieven`, fr: `Revenue : taux de l'USC` },
-  'src.prsi': { en: `BrightPay: PRSI 2026`, nl: `BrightPay: PRSI 2026`, fr: `BrightPay : PRSI 2026` },
+  'src.prsi': {
+    en: `gov.ie: PRSI Class A rates`,
+    nl: `gov.ie: PRSI-tarieven klasse A`,
+    fr: `gov.ie : taux du PRSI classe A`,
+  },
   'src.taxFacts': { en: `Zellis: Irish tax facts 2026`, nl: `Zellis: Ierse belastingfeiten 2026`, fr: `Zellis : fiscalité irlandaise 2026` },
   'src.budget2026': { en: `BrightPay: Budget 2026 for employers`, nl: `BrightPay: begroting 2026 voor werkgevers`, fr: `BrightPay : budget 2026 pour les employeurs` },
   'src.ae': { en: `gov.ie: auto-enrolment`, nl: `gov.ie: auto-enrolment`, fr: `gov.ie : auto-enrolment` },
   'src.wfp': { en: `gov.ie: Working Family Payment`, nl: `gov.ie: Working Family Payment`, fr: `gov.ie : Working Family Payment` },
-  'src.wfpRules': { en: `INOU: how WFP is calculated`, nl: `INOU: berekening van WFP`, fr: `INOU : calcul du WFP` },
+  'src.wfpRules': {
+    en: `gov.ie: how WFP is decided`,
+    nl: `gov.ie: hoe WFP wordt beslist`,
+    fr: `gov.ie : comment le WFP est attribué`,
+  },
   'src.minWage': { en: `Low Pay Commission: minimum wage 2026`, nl: `Low Pay Commission: minimumloon 2026`, fr: `Low Pay Commission : salaire minimum 2026` },
   'src.cso': { en: `CSO: earnings 2025`, nl: `CSO: lonen 2025`, fr: `CSO : salaires 2025` },
   'src.vat': { en: `Revenue: VAT rates`, nl: `Revenue: btw-tarieven`, fr: `Revenue : taux de TVA` },
   'src.oirPay': { en: `Oireachtas: TD and Senator salaries`, nl: `Oireachtas: lonen van TD's en senatoren`, fr: `Oireachtas : salaires des TD et sénateurs` },
   'src.oirGuide': { en: `Oireachtas: guide to salary and allowances`, nl: `Oireachtas: gids over lonen en vergoedingen`, fr: `Oireachtas : guide des salaires et indemnités` },
   'src.asc': { en: `BrightPay: ASC 2026`, nl: `BrightPay: ASC 2026`, fr: `BrightPay : ASC 2026` },
-  'gap.classK': {
-    en: `Office holders' social insurance (PRSI Class K): we assume it goes from 4.2% to 4.35% on 1 Oct 2026, like Class A. A payroll guide says all rates go up; not confirmed for Class K on its own.`,
-    nl: `Sociale verzekering van ambtsdragers (PRSI-klasse K): we gaan ervan uit dat ze op 1 okt 2026 van 4,2% naar 4,35% gaat, zoals klasse A. Een loongids zegt dat alle tarieven stijgen; voor klasse K apart niet bevestigd.`,
-    fr: `Assurance sociale des titulaires de charge (PRSI classe K) : nous supposons qu'elle passe de 4,2% à 4,35% le 1er oct. 2026, comme la classe A. Un guide de paie dit que tous les taux montent ; non confirmé pour la classe K seule.`,
+  'src.prsiSelf': { en: `gov.ie: PRSI Class S rates`, nl: `gov.ie: PRSI-tarieven klasse S`, fr: `gov.ie : taux du PRSI classe S` },
+  'src.uscSelf': { en: `Revenue: extra USC above 100 000 €`, nl: `Revenue: extra USC boven € 100.000`, fr: `Revenue : USC en plus au-delà de 100 000 €` },
+  'src.earned': { en: `Revenue: earned income credit`, nl: `Revenue: earned income credit`, fr: `Revenue : earned income credit` },
+  'src.homeCarer': { en: `Revenue: home carer credit`, nl: `Revenue: home carer-krediet`, fr: `Revenue : crédit home carer` },
+  'src.booklet': { en: `Citizens Information: benefits and taxes 2026`, nl: `Citizens Information: uitkeringen en belastingen 2026`, fr: `Citizens Information : prestations et impôts 2026` },
+  'gap.self': {
+    en: `Freelancer: no business expenses, no private pension and a full year of trading. A limited company or an umbrella company follows other rules and is not modelled.`,
+    nl: `Zelfstandige: geen beroepskosten, geen privépensioen en een volledig jaar activiteit. Een vennootschap (limited company) of umbrella company volgt andere regels en is niet uitgewerkt.`,
+    fr: `Indépendant : sans frais professionnels, sans retraite privée et avec une année complète d'activité. Une société (limited company) ou une umbrella company suit d'autres règles et n'est pas calculée.`,
   },
-  'gap.homeCarer': {
-    en: `Home carer credit: €1 950, with the carer's income limits (€7 200, then halved, gone at €11 100) written from memory, not from Revenue.`,
-    nl: `Home carer-krediet: € 1.950, met de inkomensgrenzen van de verzorger (€ 7.200, daarna gehalveerd, weg bij € 11.100) uit het geheugen geschreven, niet van Revenue.`,
-    fr: `Crédit home carer : 1 950 €, avec les plafonds de revenu de l'aidant (7 200 €, puis réduit de moitié, nul à 11 100 €) écrits de mémoire, pas tirés de Revenue.`,
-  },
-  'gap.empCap': {
-    en: `The employee tax credit can't be more than 20% of your pay: this limit comes from a payroll guide, not confirmed by Revenue.`,
-    nl: `Het werknemerskrediet kan niet meer zijn dan 20% van je loon: die grens komt uit een loongids, niet bevestigd door Revenue.`,
-    fr: `Le crédit d'impôt salarié ne peut pas dépasser 20% de votre salaire : cette limite vient d'un guide de paie, non confirmée par Revenue.`,
+  'gap.selfWfp': {
+    en: `Freelancer with an employed partner and children: the Working Family Payment is worked out from your income after tax, PRSI and USC, like a wage. How the Department works out freelance income in detail is not confirmed.`,
+    nl: `Zelfstandige met een partner in loondienst en kinderen: de Working Family Payment is berekend op je inkomen na belasting, PRSI en USC, zoals een loon. Hoe het departement een freelance-inkomen precies berekent, is niet bevestigd.`,
+    fr: `Indépendant avec un partenaire salarié et des enfants : le Working Family Payment est calculé sur votre revenu après impôt, PRSI et USC, comme un salaire. La méthode exacte du Department pour un revenu d'indépendant n'est pas confirmée.`,
   },
   'gap.wfpHours': {
     en: `Working Family Payment needs 38 hours of work every two weeks. The page assumes you meet this once the household earns 19 hours a week at the minimum wage; it doesn't know your real hours.`,
@@ -450,9 +633,9 @@ window.TAX_STRINGS = {
     fr: `Le Working Family Payment exige 38 heures de travail toutes les deux semaines. La page suppose que c'est le cas dès que le foyer gagne 19 heures par semaine au salaire minimum ; elle ne connaît pas vos vraies heures.`,
   },
   'gap.wfpAssess': {
-    en: `Working Family Payment: worked out from this year's net pay. In real life it is based on your average pay when you apply, and then fixed for 52 weeks.`,
-    nl: `Working Family Payment: berekend op het nettoloon van dit jaar. In werkelijkheid hangt het af van je gemiddelde loon bij de aanvraag, en ligt het dan 52 weken vast.`,
-    fr: `Working Family Payment : calculé sur le salaire net de cette année. En réalité, il dépend de votre salaire moyen au moment de la demande, puis reste fixe 52 semaines.`,
+    en: `Working Family Payment: worked out from this year's net pay. In real life it is based on your average pay when you apply, and then fixed for 52 weeks. We also take your automatic pension savings off that income; not confirmed.`,
+    nl: `Working Family Payment: berekend op het nettoloon van dit jaar. In werkelijkheid hangt het af van je gemiddelde loon bij de aanvraag, en ligt het dan 52 weken vast. We trekken ook je automatische pensioensparen van dat inkomen af; niet bevestigd.`,
+    fr: `Working Family Payment : calculé sur le salaire net de cette année. En réalité, il dépend de votre salaire moyen au moment de la demande, puis reste fixe 52 semaines. Nous retirons aussi votre épargne retraite automatique de ce revenu ; non confirmé.`,
   },
   'gap.ministerPension': {
     en: `Ministers and TDs: treated as members from before 2013 (6% pension contribution plus the standard public-pay levy). Members who joined later pay a different rate, and which one each person pays isn't public.`,
@@ -475,24 +658,24 @@ window.TAX_STRINGS = {
     fr: `Le PRSI suppose le même salaire chaque semaine : 9 mois à l'ancien taux et 3 au nouveau. Les primes ou les semaines au salaire différent changent le crédit PRSI et le taux de l'employeur.`,
   },
   'gap.autoEnrol': {
-    en: `Automatic pension savings: when switched on, it applies from €20 000. We don't check the age rule (23 to 60), whether you already have a pension through work, or leaving after 6 months.`,
+    en: `Automatic pension savings: when switched on, it applies from 20 000 €. We don't check the age rule (23 to 60), whether you already have a pension through work, or leaving after 6 months.`,
     nl: `Automatisch pensioensparen: als het aanstaat, geldt het vanaf € 20.000. We controleren de leeftijdsregel (23 tot 60) niet, noch of je al een pensioen via het werk hebt, noch stoppen na 6 maanden.`,
     fr: `Épargne retraite automatique : une fois activée, elle s'applique dès 20 000 €. Nous ne vérifions pas la condition d'âge (23 à 60 ans), une retraite déjà prévue par le travail, ni la sortie après 6 mois.`,
   },
   'gap.wages': {
-    en: `Typical pay: CSO 2025 weekly earnings for all jobs, part-time included, so they are below a full-time wage. Half of employees earn more than the median; the mean is the average.`,
-    nl: `Gangbare lonen: weeklonen van het CSO voor 2025 over alle banen, deeltijds inbegrepen, dus lager dan een voltijds loon. De helft van de werknemers verdient meer dan de mediaan; het gemiddelde is het gemiddelde.`,
-    fr: `Salaires courants : gains hebdomadaires 2025 du CSO sur tous les emplois, temps partiel compris, donc sous un salaire à temps plein. La moitié des salariés gagnent plus que le médian ; le moyen est la moyenne.`,
+    en: `Typical pay: CSO 2025 weekly earnings for all jobs, part-time included, so they are below a full-time wage. Half of employees earn more than the median.`,
+    nl: `Gangbare lonen: weeklonen van het CSO voor 2025 over alle banen, deeltijds inbegrepen, dus lager dan een voltijds loon. De helft van de werknemers verdient meer dan de mediaan.`,
+    fr: `Salaires courants : gains hebdomadaires 2025 du CSO sur tous les emplois, temps partiel compris, donc sous un salaire à temps plein. La moitié des salariés gagnent plus que le médian.`,
   },
   'gap.publicCos': {
-    en: `Pay at the Central Bank, ESB and Bord na Móna: 2025 figures from the press. ESB is shown as a range up to the new €410 000.`,
-    nl: `Lonen bij de Centrale Bank, ESB en Bord na Móna: cijfers van 2025 uit de pers. ESB staat als een vork tot de nieuwe € 410.000.`,
-    fr: `Rémunérations à la Banque centrale, chez ESB et Bord na Móna : chiffres 2025 tirés de la presse. ESB est affiché en fourchette jusqu'aux nouveaux 410 000 €.`,
+    en: `Pay at the Central Bank, ESB and Bord na Móna: 2025 figures from the press. ESB is shown as a range up to the new 410 000 €. No newer figure was found for Bord na Móna.`,
+    nl: `Lonen bij de Centrale Bank, ESB en Bord na Móna: cijfers van 2025 uit de pers. ESB staat als een vork tot de nieuwe € 410.000. Voor Bord na Móna is geen recenter cijfer gevonden.`,
+    fr: `Rémunérations à la Banque centrale, chez ESB et Bord na Móna : chiffres 2025 tirés de la presse. ESB est affiché en fourchette jusqu'aux nouveaux 410 000 €. Aucun chiffre plus récent trouvé pour Bord na Móna.`,
   },
   'gap.budget2027': {
-    en: `Budget 2027 makes the part taxed at 20% bigger, €46 500 for a single person, from 2027. Not used here: this page is about 2026 income.`,
-    nl: `Begroting 2027 maakt het deel dat aan 20% belast wordt groter, € 46.500 voor een alleenstaande, vanaf 2027. Hier niet gebruikt: deze pagina gaat over inkomen van 2026.`,
-    fr: `Le budget 2027 agrandit la partie taxée à 20%, 46 500 € pour une personne seule, dès 2027. Non utilisé ici : cette page porte sur les revenus 2026.`,
+    en: `Voted for 2027, not used here: 20% part up to 46 500 €, credits of 2 125 € (home carer 2 050 €), 2% USC up to 30 300 €, minimum wage of 14.94 € an hour.`,
+    nl: `Goedgekeurd voor 2027, hier niet gebruikt: deel aan 20% tot € 46.500, kredieten van € 2.125 (home carer € 2.050), USC van 2% tot € 30.300, minimumloon van € 14,94 per uur.`,
+    fr: `Voté pour 2027, non utilisé ici : partie à 20% jusqu'à 46 500 €, crédits de 2 125 € (home carer 2 050 €), USC à 2% jusqu'à 30 300 €, salaire minimum de 14,94 € de l'heure.`,
   },
   'gap.notIncl': {
     en: `Credits for rent and mortgage interest, medical costs, other pensions, Child Benefit and the lower USC rates: see What's not included.`,

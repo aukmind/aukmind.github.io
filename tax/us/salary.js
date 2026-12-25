@@ -19,7 +19,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       th: [10860, 23890, 23890, 23890], end: [19540, 51593, 58629, 62974],
       thM: [18140, 31160, 31160, 31160], endM: [26820, 58863, 65899, 70244] },
     ss: { rate: .062, base: 184500 }, med: .0145, addl: { rate: .009, s: 200000, h: 200000, m: 250000 },
-    futa: { rate: .006, base: 7000 },
+    futa: { rate: .006, base: 7000, extra: { CA: .015 } },
+    // Self-employment tax: both halves of FICA on 92.35% of the profit, half of it deductible.
+    se: { share: .9235, ss: .124, med: .029, min: 400 },
+    // Qualified business income deduction of a specified service business: gone at the end of the range.
+    qbi: { rate: .20, thr: { s: 201750, h: 201750, m: 403500 }, range: { s: 75000, h: 75000, m: 150000 }, min: 400, from: 1000 },
+    // States that don't let you deduct half the self-employment tax, and those that keep the business income deduction.
+    noHalfSe: ['PA', 'NJ', 'MA'], stQbi: ['CO', 'IA', 'ID', 'MT', 'ND'],
+    maFica: 2000, ohBiz: { free: 250000, rate: .03 },
     // FERS-FRAE: 4.4% from the member, agency rate from the first pay period of October 2026.
     fers: { ee: .044, er: .159 },
     // Employee payroll programs by state: [key, rate, wage cap, yearly maximum].
@@ -29,23 +36,23 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       NJ: [['uiw', .00425, 44800, null], ['tdi', .0019, 171100, null], ['fli', .0023, 171100, null]],
       MA: [['pfml', .0046, 184500, null]],
       WA: [['pfml', .00807, 184500, null], ['cares', .0058, null, null]],
-      OR: [['pfml', .006, 132900, null]],
+      OR: [['pfml', .006, 184500, null], ['transit', .001, null, null]],
       CO: [['pfml', .0044, 184500, null]],
       CT: [['pfml', .005, 184500, null]],
       DE: [['pfml', .004, 184500, null]],
-      MN: [['pfml', .0044, 184500, null]],
+      MN: [['pfml', .0044, 185000, null]],
       ME: [['pfml', .005, 184500, null]],
-      RI: [['tdi', .012, 89200, null]],
+      RI: [['tdi', .011, 100000, null]],
       PA: [['uiw', .0007, null, null]],
-      AK: [['uiw', .005, 51700, null]],
+      AK: [['uiw', .005, 54200, null]],
     },
   };
   const MIN_WAGE = 7.25 * 40 * 52 / 12;
 
-  // Monthly gross: federal minimum wage at 40 h/week, BLS median full-time weekly earnings (Q2 2026), OEWS mean wage (May 2025).
+  // Monthly gross: federal minimum wage at 40 h/week, BLS median full-time weekly earnings (Q3 2026), OEWS mean wage (May 2025).
   const REF_WAGES = [
     { key: 'min', m: MIN_WAGE, year: 2026, color: '--w-min' },
-    { key: 'med', m: 1251 * 52 / 12, year: 2026, color: '--w-med' },
+    { key: 'med', m: 1232 * 52 / 12, year: 2026, color: '--w-med' },
     { key: 'avg', m: 69770 / 12, year: 2025, color: '--w-avg' },
   ];
 
@@ -68,20 +75,27 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     irs2026: 'https://www.irs.gov/newsroom/irs-releases-tax-inflation-adjustments-for-tax-year-2026-including-amendments-from-the-one-big-beautiful-bill',
     ctc: 'https://www.irs.gov/credits-deductions/individuals/child-tax-credit',
     eitc: 'https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit-eitc',
+    qbi: 'https://www.irs.gov/newsroom/qualified-business-income-deduction',
+    se: 'https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes',
     fica: 'https://www.ssa.gov/oact/cola/cbb.html',
     addl: 'https://www.irs.gov/taxtopics/tc560',
     futa: 'https://www.irs.gov/individuals/international-taxpayers/federal-unemployment-tax',
+    futaCa: 'https://www.paylocity.com/resources/tax-compliance/alerts/2026-futa-credit-reduction-states-announced/',
     states: 'https://taxfoundation.org/data/all/state/state-income-tax-rates-2026/',
-    sales: 'https://taxfoundation.org/data/all/state/sales-tax-rates/',
+    cuts: 'https://taxfoundation.org/blog/arkansas-income-tax-cut-rates/',
+    ca: 'https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html',
+    sales: 'https://taxfoundation.org/data/all/state/2026-sales-tax-rates-midyear/',
     local: 'https://taxfoundation.org/research/all/state/local-income-taxes-2023/',
     md: 'https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/alerts/tax-alert-changes-to-standard-and-itemized-deductions-and-to-state-and-local-income-tax-rates-from-the-2025-legislative-session.pdf',
     sdi: 'https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/',
     nypfl: 'https://paidfamilyleave.ny.gov/2026',
+    paid: 'https://taxnews.ey.com/news/2026-0131-2026-state-disability-paid-family-and-medical-leave-and-long-term-care-insurance-wage-base-and-rates',
     nj: 'https://www.nj.gov/labor/ea/employer-services/rate-info/',
     minWage: 'https://www.dol.gov/agencies/whd/minimum-wage',
-    median: 'https://www.bls.gov/news.release/archives/wkyeng_07212026.htm',
+    median: 'https://www.bls.gov/news.release/archives/wkyeng_10212026.htm',
     oews: 'https://www.bls.gov/news.release/archives/ocwage_05152026.htm',
     ex: DOC_EX,
+    freeze: 'https://federalnewsnetwork.com/federal-newscast/2026/02/pay-freeze-to-remain-for-some-political-officials/',
     crs: DOC_CRS,
     pres: DOC_PRES,
     fers: 'https://www.opm.gov/retirement-center/publications-forms/benefits-administration-letters/2026/26-307.pdf',
@@ -108,15 +122,29 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { credit: Math.max(0, phaseIn - cut), k, th, end, max: e.max[k], inRate: e.max[k] / e.ei[k], outRate: e.max[k] / (end - th) };
   }
 
-  function federal(agi, status, kids, pa) {
-    const sd = P.sd[status], taxable = Math.max(0, agi - sd);
+  function selfTax(G) {
+    const base = P.se.share * G, on = base >= P.se.min;
+    const ss = on ? P.se.ss * Math.min(base, P.ss.base) : 0, med = on ? P.se.med * base : 0;
+    return { base, ss, med, tax: ss + med, half: (ss + med) / 2 };
+  }
+
+  // Inside the range the income counted and the missing-payroll limit both shrink the deduction, so it falls with the square.
+  function qbiDeduction(qbi, ti, status) {
+    if (qbi <= 0 || ti <= 0) return 0;
+    const q = P.qbi, keep = 1 - Math.min(1, Math.max(0, ti - q.thr[status]) / q.range[status]);
+    const v = Math.min(q.rate * qbi * keep * keep, q.rate * ti);
+    return Math.min(ti, qbi * keep >= q.from ? Math.max(v, q.min) : v);
+  }
+
+  function federal({ agi, qbi, medBase }, status, kids, pa) {
+    const sd = P.sd[status], before = Math.max(0, agi - sd), qd = qbiDeduction(qbi, before, status), taxable = before - qd;
     const sl = slices(taxable, P.br[status]), gross = sum(sl);
     const c = P.ctc, ctcMax = Math.max(0, kids * c.amt - c.cut * Math.max(0, agi - c.po[status]));
     const nonref = Math.min(gross, ctcMax);
     const actc = Math.min(ctcMax - nonref, kids * c.ref, c.rate * Math.max(0, agi - c.floor));
     const ei = pa ? eitc(agi, kids, status) : null;
-    const addl = P.addl.rate * Math.max(0, agi - P.addl[status]);
-    return { agi, sd, taxable, slices: sl, gross, nonref, ctcMax, actc, eitc: ei ? ei.credit : 0, ei, addl, tax: gross - nonref, refund: actc + (ei ? ei.credit : 0) };
+    const addl = P.addl.rate * Math.max(0, medBase - P.addl[status]);
+    return { agi, sd, before, qd, taxable, slices: sl, gross, nonref, ctcMax, actc, eitc: ei ? ei.credit : 0, ei, addl, tax: gross - nonref, refund: actc + (ei ? ei.credit : 0) };
   }
 
   // Linear phase-out from a to b, down to the floor f; a == b is a cliff.
@@ -127,7 +155,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return f + (v - f) * (b - agi) / (b - a);
   };
 
-  function stateTax(code, status, agi, kids, fedTax) {
+  function stateTax(code, status, agi, kids, fedTax, less = 0) {
     const st = STATES[code];
     if (!st || st.none) return { code, none: true, tax: 0, taxable: 0, slices: [], sd: 0, ex: 0, cr: 0, fedDed: 0 };
     const mar = status === 'm', i = mar ? 1 : 0;
@@ -147,10 +175,18 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       cr = Math.max(0, u.base[i] + u.rate * u.dep * kids - u.po * Math.max(0, agi - u.a[i]));
     }
     const fedDed = st.fedDed ? fedTax : 0;
-    const taxable = Math.max(0, agi - sd - exP - exD - fedDed);
+    const taxable = Math.max(0, agi - sd - exP - exD - fedDed - less);
     const br = fromBottoms(mar && st.m ? st.m : st.s);
-    const sl = slices(taxable, br), gross = sum(sl);
-    return { code, taxable, slices: sl, gross, sd, ex: exP + exD, cr: Math.min(gross, cr), fedDed, tax: Math.max(0, gross - cr) };
+    let sl = slices(taxable, br), gross = sum(sl), flat = 0;
+    // Arkansas: a cheaper table for lower incomes, caught up over a short range.
+    if (st.low && taxable < st.low.end) {
+      const low = slices(taxable, fromBottoms(st.low.s)), k = Math.max(0, taxable - st.low.to) / (st.low.end - st.low.to);
+      const v = sum(low) + (gross - sum(low)) * k;
+      flat = v - sum(low); sl = low; gross = v;
+    }
+    // Ohio: a fixed amount as soon as the untaxed band is passed.
+    if (st.base && taxable > st.base[0]) { flat = st.base[1]; gross += flat; }
+    return { code, taxable, slices: sl, flat, less, gross, sd, ex: exP + exD, cr: Math.min(gross, cr), fedDed, tax: Math.max(0, gross - cr) };
   }
 
   function localTax(id, code, ctx) {
@@ -178,19 +214,24 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const fica = G => P.ss.rate * Math.min(G, P.ss.base) + P.med * G;
 
-  // Every household tax for given wages; your share is the household with your pay minus without it.
-  function household(wages, s, couple) {
-    const agi = wages.reduce((a, b) => a + b, 0), status = statusOf(s, couple), kids = s.children;
-    const fed = federal(agi, status, kids, !!s.pa && s.regime !== 'minister');
-    const st = stateTax(s.region, status, agi, kids, fed.tax);
-    const loc = localTax(s.commune, s.region, { wages: agi, agi, status, kids, sti: st.taxable, stax: st.tax });
-    return { agi, status, fed, st, loc };
+  // Every household tax for your pay (or profit) and your partner's wages; your share is the household with you minus without you.
+  function household(G, pG, s, couple, fl) {
+    const se = fl ? selfTax(G) : null, wages = (fl ? 0 : G) + pG;
+    const agi = wages + (fl ? G - se.half : 0), status = statusOf(s, couple), kids = s.children, code = s.region;
+    const fed = federal({ agi, qbi: fl ? G - se.half : 0, medBase: wages + (fl ? se.base : 0) }, status, kids, !!s.pa && s.regime !== 'minister');
+    const stAgi = agi + (fl && P.noHalfSe.includes(code) ? se.half : 0);
+    const biz = fl && code === 'OH';
+    const less = code === 'MA' ? Math.min(P.maFica, fl ? se.tax : fica(G)) + Math.min(P.maFica, fica(pG)) : P.stQbi.includes(code) ? fed.qd : 0;
+    const st = stateTax(code, status, stAgi, kids, fed.tax, biz ? agi - pG : less);
+    if (biz) { st.biz = P.ohBiz.rate * Math.max(0, agi - pG - P.ohBiz.free); st.tax += st.biz; }
+    const loc = localTax(s.commune, code, { wages: G + pG, agi, status, kids, sti: st.taxable, stax: st.tax });
+    return { agi, stAgi, status, fed, st, loc };
   }
 
   function incomeTaxes(G, s, env) {
-    const couple = s.household === 'joint', pG = couple ? env.partner : 0;
-    const hh = household(couple ? [G, pG] : [G], s, couple);
-    const wo = household(couple ? [0, pG] : [0], s, couple);
+    const couple = s.household === 'joint', pG = couple ? env.partner : 0, fl = s.regime === 'freelance';
+    const hh = household(G, pG, s, couple, fl);
+    const wo = household(0, pG, s, couple, fl);
     return {
       hh, wo,
       fed: hh.fed.tax - wo.fed.tax,
@@ -217,25 +258,34 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const erFica = fica(G), erPen = fers ? P.fers.er * G : 0;
     const net = G - ee - tax.addl - pen - sp.total - tax.fed - tax.cr - tax.st - tax.loc;
     return finish(G, s, { G, cost: G + erFica + erPen, net, tax, sp, ee, pen, erFica, erPen, role, regime: 'minister',
-      parts: { er: erFica + erPen, ee: ee + tax.addl + pen, sp: sp.total, fed: tax.fed, cr: tax.cr, st: tax.st, loc: tax.loc } });
+      parts: { er: erFica + erPen, se: 0, ee: ee + tax.addl + pen, sp: sp.total, fed: tax.fed, cr: tax.cr, st: tax.st, loc: tax.loc } });
+  }
+
+  // Sole proprietor or single-member LLC; state disability and leave programs only cover employees.
+  function computeFreelance(G, s, env) {
+    const tax = incomeTaxes(G, s, env), se = selfTax(G);
+    const net = G - se.tax - tax.addl - tax.fed - tax.cr - tax.st - tax.loc;
+    return finish(G, s, { G, m: G / 12, cost: G, net, tax, se, sp: { lines: [], total: 0 }, ee: 0, pen: 0, erFica: 0, futa: 0, regime: 'freelance',
+      parts: { er: 0, se: se.tax + tax.addl, ee: 0, sp: 0, fed: tax.fed, cr: tax.cr, st: tax.st, loc: tax.loc } });
   }
 
   function compute(G, s, env) {
     if (s.regime === 'minister') return computeMinister(G, s, env);
+    if (s.regime === 'freelance') return computeFreelance(G, s, env);
     const tax = incomeTaxes(G, s, env);
     const sp = payroll(G, s.region);
     const ee = fica(G);
-    const erFica = fica(G), futa = P.futa.rate * Math.min(G, P.futa.base);
+    const erFica = fica(G), futaRate = P.futa.rate + (P.futa.extra[s.region] || 0), futa = futaRate * Math.min(G, P.futa.base);
     const net = G - ee - tax.addl - sp.total - tax.fed - tax.cr - tax.st - tax.loc;
-    return finish(G, s, { G, m: G / s.factor, cost: G + erFica + futa, net, tax, sp, ee, pen: 0, erFica, futa,
-      parts: { er: erFica + futa, ee: ee + tax.addl, sp: sp.total, fed: tax.fed, cr: tax.cr, st: tax.st, loc: tax.loc } });
+    return finish(G, s, { G, m: G / s.factor, cost: G + erFica + futa, net, tax, sp, ee, pen: 0, erFica, futa, futaRate,
+      parts: { er: erFica + futa, se: 0, ee: ee + tax.addl, sp: sp.total, fed: tax.fed, cr: tax.cr, st: tax.st, loc: tax.loc } });
   }
 
-  const COMP_KEYS = ['er', 'ee', 'sp', 'fed', 'cr', 'st', 'loc', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sp: 'var(--k-vm)', fed: 'var(--k-fed)', cr: 'var(--k-pa)', st: 'var(--k-reg)', loc: 'var(--k-com)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'se', 'ee', 'sp', 'fed', 'cr', 'st', 'loc', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', se: 'var(--k-ee)', ee: 'var(--k-ee)', sp: 'var(--k-vm)', fed: 'var(--k-fed)', cr: 'var(--k-pa)', st: 'var(--k-reg)', loc: 'var(--k-com)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
     { key: 'full', color: 'var(--c-full)', set: COMP_KEYS, base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sp', 'fed', 'cr', 'st', 'loc'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'se', 'ee', 'sp', 'fed', 'cr', 'st', 'loc'], base: 'cost' },
     { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'sp', 'fed', 'cr', 'st', 'loc'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
@@ -258,7 +308,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       cr: () => `<h4>${t('comp.cr')}</h4><p>${t('tip.minCr')}</p>${sources('ctc')}`,
     };
     const tipBuilders = {
-      ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('ex', 'crs', 'pres', 'fers')}`,
+      ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('ex', 'freeze', 'crs', 'pres', 'fers')}`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('irs2026')}`,
       paToggle: () => `<h4>${t('comp.eitc')}</h4><p>${t('tip.paToggle')}</p>${sources('eitc')}`,
@@ -270,9 +320,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       er: r => `<h4>${t('comp.er')}</h4><p>${t('tip.er', eur(P.ss.base))}</p>${r && r.futa != null ? `<table>
           ${row(`6.2% × ${eur(Math.min(r.G, P.ss.base))}`, P.ss.rate * Math.min(r.G, P.ss.base))}
           ${row(`1.45% × ${eur(r.G)}`, P.med * r.G)}
-          ${row(`${t('bd.futa')} 0.6% × ${eur(Math.min(r.G, P.futa.base))}`, r.futa)}
-          ${tot(`${t('total')} ${pct(r.parts.er / r.G, 2)}`, r.parts.er)}</table>` : ''}<p class="m">${t('tip.suta')}</p>${sources('fica', 'futa')}`,
-      futa: () => `<h4>${t('bd.futa')}</h4><p>${t('tip.futa')}</p><p class="m">${t('tip.suta')}</p>${sources('futa')}`,
+          ${row(`${t('bd.futa')} ${pct(r.futaRate, 1)} × ${eur(Math.min(r.G, P.futa.base))}`, r.futa)}
+          ${tot(`${t('total')} ${pct(r.parts.er / r.G, 2)}`, r.parts.er)}</table>` : ''}<p class="m">${t('tip.suta')}</p>${sources('fica', 'futa', 'futaCa')}`,
+      futa: () => `<h4>${t('bd.futa')}</h4><p>${t('tip.futa')}</p><p class="m">${t('tip.suta')}</p>${sources('futa', 'futaCa')}`,
       ee: r => `<h4>${t('comp.ee')}</h4><p>${t('tip.ee', eur(P.ss.base))}</p>${r ? `<table>
           ${row(`6.2% × ${eur(Math.min(r.G, P.ss.base))}`, P.ss.rate * Math.min(r.G, P.ss.base))}
           ${row(`1.45% × ${eur(r.G)}`, P.med * r.G)}
@@ -281,10 +331,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       addl: r => `<h4>${t('bd.addl')}</h4><p>${t('tip.addl')}</p>${r ? `<p>${eur(r.tax.addl)}</p>` : ''}${sources('addl')}`,
       sp: r => {
         const L = r ? r.sp.lines : [];
-        return `<h4>${t('comp.sp')}</h4><p>${t('tip.sp')}</p>${L.length ? `<table>${L.map(l => row(`${t('sp.' + l.key)} ${pct(l.rate, 3)}${l.cap ? ' ≤ ' + eur(l.cap) : ''}`, l.v)).join('')}${tot(t('youPay'), r.sp.total)}</table>` : ''}${sources('sdi', 'nypfl', 'nj')}`;
+        return `<h4>${t('comp.sp')}</h4><p>${t('tip.sp')}</p>${L.length ? `<table>${L.map(l => row(`${t('sp.' + l.key)} ${pct(l.rate, 3)}${l.cap ? ' ≤ ' + eur(l.cap) : ''}`, l.v)).join('')}${tot(t('youPay'), r.sp.total)}</table>` : ''}${sources('paid', 'sdi', 'nypfl', 'nj')}`;
       },
       sd: r => `<h4>${t('bd.sd')}</h4><p>${t('tip.sd', eur(P.sd.s), eur(P.sd.m), eur(P.sd.h))}</p>${r ? `<p>${t('tip.status.' + r.tax.hh.status)}: <b>${eur(r.tax.hh.fed.sd)}</b></p>` : ''}${sources('rp')}`,
-      taxable: r => `<h4>${t('bd.taxable')}</h4><p>${t('tip.taxable')}</p>${r ? `<p>${eur(r.tax.hh.agi)} − ${eur(r.tax.hh.fed.sd)} = <b>${eur(r.tax.hh.fed.taxable)}</b></p>` : ''}`,
+      taxable: r => `<h4>${t('bd.taxable')}</h4><p>${t('tip.taxable')}</p>${r ? `<p>${eur(r.tax.hh.agi)} − ${eur(r.tax.hh.fed.sd)} = <b>${eur(r.tax.hh.fed.taxable)}</b></p>` : ''}${sources('rp')}`,
       fed: r => {
         if (!r) return `<h4>${t('comp.fed')}</h4><p>${t('tip.fedShort')}</p>${sources('rp')}`;
         const f = r.tax.hh.fed;
@@ -303,18 +353,20 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           ${yours(r.tax.hh, r.tax.wo, h => h.fed.refund)}</table>` : ''}<p class="m">${t('tip.crM')}</p>${sources('ctc', 'eitc')}`;
       },
       st: r => {
-        if (!r) return `<h4>${t('comp.st')}</h4><p>${t('tip.stShort')}</p>${sources('states')}`;
+        if (!r) return `<h4>${t('comp.st')}</h4><p>${t('tip.stShort')}</p>${sources('states', 'cuts')}`;
         const st = r.tax.hh.st;
         if (st.none) return `<h4>${t('comp.st')}</h4><p>${t('tip.stNone', stName(s.region))}</p>${sources('states')}`;
         return `<h4>${t('comp.st')} · ${esc(stName(s.region))}</h4><table>
-          ${row(t('tip.agi'), r.tax.hh.agi)}
+          ${row(t('tip.agi'), r.tax.hh.stAgi)}
           ${st.sd ? row('− ' + t('tip.stSd'), -st.sd) : ''}
           ${st.ex ? row('− ' + t('tip.stEx'), -st.ex) : ''}
           ${st.fedDed ? row('− ' + t('tip.stFed'), -st.fedDed) : ''}
-          ${tot(t('tip.stTaxable'), st.taxable)}${brRows(st.slices)}
+          ${st.less > .5 ? row('− ' + t(s.region === 'MA' ? 'tip.stFica' : s.region === 'OH' ? 'tip.stBiz' : 'bd.qbi'), -st.less) : ''}
+          ${tot(t('tip.stTaxable'), st.taxable)}${brRows(st.slices)}${st.flat > .5 ? row(t('tip.stFlat'), st.flat) : ''}
           ${st.cr ? row('− ' + t('tip.stCr'), -st.cr) : ''}
+          ${st.biz > .5 ? row(t('tip.stBizTax', pct(P.ohBiz.rate, 0), eur(P.ohBiz.free)), st.biz) : ''}
           ${tot(t('tip.stTax'), st.tax)}
-          ${yours(r.tax.hh, r.tax.wo, h => h.st.tax)}</table><p class="m">${t('tip.stM')}</p>${sources('states')}`;
+          ${yours(r.tax.hh, r.tax.wo, h => h.st.tax)}</table><p class="m">${t('tip.stM')}</p>${s.region === 'CA' ? sources('ca') : sources('states', 'cuts')}`;
       },
       loc: r => {
         const c = x.commune();
@@ -332,11 +384,42 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const freelanceTips = {
+      gross: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      cost: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      se: r => `<h4>${t('comp.se')}</h4><p>${t('tip.se', eur(P.ss.base))}</p>${r ? `<table>
+          ${row(`92.35% × ${eur(r.G)}`, r.se.base)}
+          ${row(`12.4% × ${eur(Math.min(r.se.base, P.ss.base))}`, r.se.ss)}
+          ${row(`2.9% × ${eur(r.se.base)}`, r.se.med)}
+          ${r.tax.addl ? row(t('bd.addl'), r.tax.addl) : ''}
+          ${tot(t('youPay'), r.parts.se)}</table>` : ''}${sources('se', 'addl')}`,
+      half: r => `<h4>${t('bd.half')}</h4><p>${t('tip.half')}</p>${r ? `<p>${eur(r.se.tax)} ÷ 2 = <b>${eur(r.se.half)}</b></p>` : ''}${sources('se')}`,
+      qbi: r => `<h4>${t('bd.qbi')}</h4><p>${t('tip.qbi', eur(P.qbi.thr.s), eur(P.qbi.thr.s + P.qbi.range.s), eur(P.qbi.thr.m), eur(P.qbi.thr.m + P.qbi.range.m))}</p>${r ? `<p><b>${eur(r.tax.hh.fed.qd)}</b></p>` : ''}${sources('qbi', 'rp')}`,
+      taxable: r => `<h4>${t('bd.taxable')}</h4><p>${t('f.tip.taxable')}</p>${r ? `<table>${row(t('tip.agi'), r.tax.hh.agi)}${row('− ' + t('bd.sd'), -Math.min(r.tax.hh.agi, r.tax.hh.fed.sd))}${row('− ' + t('bd.qbi'), -r.tax.hh.fed.qd)}${tot(t('bd.taxable'), r.tax.hh.fed.taxable)}</table>` : ''}${sources('rp', 'qbi')}`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('f.tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
+      yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('f.yourNetPay')}</h4><p>${s.vat ? t('f.tip.yoursVat') : t('f.tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
   }
 
   function breakdown(r, x) {
     const p = r.parts, min = r.regime === 'minister', f = r.tax.hh.fed, c = x.commune();
+    const taxLines = L => {
+      L.push({ op: '−', k: 'fed', label: t('comp.fed'), v: p.fed, tax: p.fed });
+      if (Math.abs(p.cr) > .5) L.push({ op: p.cr < 0 ? '+' : '−', k: 'cr', label: t(p.cr < 0 ? 'comp.cr' : 'crLostShort'), v: Math.abs(p.cr), tax: p.cr });
+      L.push({ op: '−', k: 'st', label: `${t('comp.st')} (${stName(x.s.region)})`, v: p.st, tax: p.st });
+      if (Math.abs(p.loc) > .5) L.push({ op: '−', k: 'loc', label: `${t('comp.loc')}${c && c.city ? ' (' + c.name + ')' : ''}`, v: p.loc, tax: p.loc });
+      L.push({ op: '=', k: 'net', label: t(r.regime === 'freelance' ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
+      return L;
+    };
+    if (r.regime === 'freelance') return taxLines([
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      { op: '−', k: 'se', label: t('comp.se'), v: p.se, tax: p.se },
+      { op: '', k: 'half', label: t('bd.half'), v: r.se.half, cls: 'sub' },
+      { op: '', k: 'sd', label: t('bd.sd'), v: f.sd, cls: 'sub' },
+      { op: '', k: 'qbi', label: t('bd.qbi'), v: f.qd, cls: 'sub' },
+      { op: '=', k: 'taxable', label: t('bd.taxable'), v: f.taxable, cls: 'sub' },
+    ]);
     const L = [{ op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G }];
     L.push({ op: '+', k: 'er', label: t('tip.erFica'), v: r.erFica, tax: r.erFica, cls: 'sub' });
     if (min) { if (r.erPen) L.push({ op: '+', k: 'er', label: t('tip.erPen'), v: r.erPen, tax: r.erPen, cls: 'sub' }); }
@@ -352,34 +435,41 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     L.push(
       { op: '', k: 'sd', label: t('bd.sd'), v: f.sd, cls: 'sub' },
       { op: '=', k: 'taxable', label: t('bd.taxable'), v: f.taxable, cls: 'sub' },
-      { op: '−', k: 'fed', label: t('comp.fed'), v: p.fed, tax: p.fed },
     );
-    if (Math.abs(p.cr) > .5) L.push({ op: p.cr < 0 ? '+' : '−', k: 'cr', label: t(p.cr < 0 ? 'comp.cr' : 'crLostShort'), v: Math.abs(p.cr), tax: p.cr });
-    L.push({ op: '−', k: 'st', label: `${t('comp.st')} (${stName(x.s.region)})`, v: p.st, tax: p.st });
-    if (Math.abs(p.loc) > .5) L.push({ op: '−', k: 'loc', label: `${t('comp.loc')}${c && c.city ? ' (' + c.name + ')' : ''}`, v: p.loc, tax: p.loc });
-    L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
-    return L;
+    return taxLines(L);
   }
 
-  // Low-wage zone: where the Earned Income Tax Credit is withdrawn.
-  function trap(x) {
-    const s = x.s, lo = MIN_WAGE * 12 / s.factor;
-    const couple = s.household === 'joint', status = statusOf(s, couple);
-    if (!s.pa || s.regime === 'minister') return { band: [lo, lo], text: [x.fmtM(lo, 10), null, null, null] };
-    const e = eitc(0, s.children, status), pG = couple ? x.env().partner : 0;
-    const m0 = Math.max(0, e.th - pG) / s.factor, m1 = Math.max(0, e.end - pG) / s.factor;
-    if (m1 <= 0) return { band: [lo, lo], text: [x.fmtM(lo, 10), null, null, null] };
-    return { band: [m0, m1], text: [x.fmtM(m0, 10), x.fmtM(m1, 10) + x.perUnit(), pct(e.outRate, 2), eur(e.max)] };
-  }
-
-  // Above the Social Security wage base the 6.2% employee and employer tax stops.
-  function top(x) {
-    const s = x.s, at = P.ss.base / s.factor;
-    return { at, text: [x.fmtM(at, 50) + x.perUnit(), eur(P.addl[statusOf(s, s.household === 'joint')])] };
+  // Every threshold is on household income, so the pay that reaches it is searched on the model.
+  function zones(x) {
+    const s = x.s, n = x.months(), fl = s.regime === 'freelance', kids = s.children;
+    const couple = s.household === 'joint', status = statusOf(s, couple), pG = couple ? x.env().partner : 0;
+    const at = test => { const m = x.firstMonthly(k => test(household(k * n, pG, s, couple, fl))); return m != null && m > 100 ? m : null; };
+    const point = (k, kind, test, ...args) => { const m = at(test); return m && { k, kind, band: [m, m], args }; };
+    const range = (k, from, to, ...args) => { const b = at(to); return b && b > 500 && { k, kind: 'trap', band: [at(from) || 0, b], args }; };
+    const br = P.br[status], who = t('tip.status.' + status), c = P.ctc, q = P.qbi, st = STATES[s.region] || {}, i = couple ? 1 : 0;
+    const ei = eitc(0, kids, status), stTop = st.none ? 0 : Math.max(...(i && st.m ? st.m : st.s || [[0, 0]]).map(b => b[1]));
+    const state = stName(s.region);
+    return [
+      s.pa && point('eitcMax', 'step', h => h.agi > P.eitc.ei[Math.min(3, kids)], eur(ei.max), pct(ei.inRate, 0)),
+      s.pa && range('eitc', h => h.agi > ei.th, h => h.agi > ei.end, eur(ei.max), pct(ei.outRate, 0), fl),
+      kids > 0 && point('actcMax', 'step', h => c.rate * (h.agi - c.floor) > kids * c.ref, eur(kids * c.ref), pct(c.rate, 0)),
+      point('taxStart', 'step', h => h.fed.gross > kids * (c.amt - c.ref), eur(P.sd[status]), who, kids, eur(kids * c.amt)),
+      ...[1, 3].map(j => point('br' + br[j + 1][1] * 100, 'step', h => h.fed.taxable > br[j][0], pct(br[j][1], 0), pct(br[j + 1][1], 0), eur(br[j][0]), who, fl && (j === 1 ? 'on' : 'going'))),
+      { k: 'ssCap', kind: 'relief', band: Array(2).fill(P.ss.base / (fl ? P.se.share : 1) / n), args: [eur(P.ss.base), fl, eur(P.addl[status])] },
+      kids > 0 && range('ctc', h => h.agi > c.po[status], h => h.agi > c.po[status] + kids * c.amt / c.cut, eur(c.po[status]), kids, eur(kids * c.amt)),
+      fl && range('qbi', h => h.fed.before > q.thr[status] && h.fed.qd < q.rate * h.fed.before - 1, h => h.fed.before > q.thr[status] + q.range[status], eur(q.thr[status]), eur(q.thr[status] + q.range[status])),
+      st.base && point('stBase', 'cliff', h => h.st.taxable > st.base[0], state, eur(st.base[0]), eur(st.base[1])),
+      st.low && range('stTable', h => h.st.taxable > st.low.to, h => h.st.taxable > st.low.end, state, eur(st.low.to), eur(st.low.end)),
+      ...(st.po || []).filter(p => p.a[i] === p.b[i]).map(p => point('stCliff', 'cliff', h => h.stAgi > p.a[i], state, eur(p.a[i]))),
+      ...(st.po || []).filter((p, j, all) => p.b[i] > p.a[i] && all.findIndex(o => o.a[i] === p.a[i]) === j).map(p => {
+        const same = st.po.filter(o => o.a[i] === p.a[i]).reduce((v, o) => v + ({ sd: st.sd[i], ex: st.ex[i] + st.ex[2] * kids }[o.k] || 0) - o.f[i], 0);
+        return same / (p.b[i] - p.a[i]) * stTop >= .02 && range('stPhase', h => h.stAgi > p.a[i], h => h.stAgi > p.b[i], state, eur(p.a[i]), eur(p.b[i]));
+      }),
+    ];
   }
 
   return {
-    GAPS: ['statePayroll', 'hohState', 'stateRules', 'localTax', 'salesTax', 'futa', 'minWage', 'wages', 'payFreeze', 'fers', 'fedChair', 'notIncl'],
+    GAPS: ['health', 'fl', 'flState', 'statePayroll', 'hohState', 'stateRules', 'stateLate', 'localTax', 'salesTax', 'minWage', 'wages', 'fers', 'fedChair', 'next', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'USD', nextStep: 100,
     regions: [], sizes: [], minRoles: MIN_ROLES, factors: [12], factorDigits: 0,
@@ -411,7 +501,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: p => 'polTipNote.' + p.role,
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'ex',
-    refKeys: ['er', 'ee', 'fed', 'cr', 'st', 'loc', 'sp', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['er', 'ee', 'fl', 'fed', 'cr', 'st', 'loc', 'sp', 'vat', 'minister', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['sole'], src: { sole: ['se', 'qbi'] } },
   };
 };

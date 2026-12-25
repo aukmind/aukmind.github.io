@@ -9,11 +9,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
-  coupleHint: {
-    en: `Married, registered, or living together with children. Each of you is taxed on your own pay. Only the tax discounts for children are shared.`,
-    nl: `Getrouwd, geregistreerd, of samenwonend met kinderen. Ieder betaalt belasting op het eigen loon. Alleen de belastingkortingen voor kinderen worden gedeeld.`,
-    fr: `Mariés, partenaires enregistrés, ou en couple avec enfants. Chacun est imposé sur son propre salaire. Seules les réductions d'impôt pour enfants sont partagées.`,
+  'coupleHint': {
+    en: `Married, registered, or living together for more than half the year. Each of you is taxed on your own income. Without children, being a couple changes nothing. With children, the child discounts are shared, and a couple living on one income gets an extra credit.`,
+    nl: `Getrouwd, geregistreerd, of meer dan een half jaar samenwonend. Ieder betaalt belasting op het eigen inkomen. Zonder kinderen verandert een koppel niets. Met kinderen worden de kinderkortingen gedeeld, en een koppel met één inkomen krijgt een extra korting.`,
+    fr: `Mariés, partenaires enregistrés, ou en couple depuis plus de la moitié de l'année. Chacun est imposé sur ses propres revenus. Sans enfant, vivre en couple ne change rien. Avec enfants, les réductions pour enfants sont partagées, et un couple qui vit sur un seul revenu a un crédit en plus.`,
   },
   region: { en: `Federal state (employer)`, nl: `Deelstaat (werkgever)`, fr: `Land (employeur)` },
   'region.b': { en: `Burgenland`, nl: `Burgenland`, fr: `Burgenland` },
@@ -61,9 +60,17 @@ window.TAX_STRINGS = {
     nl: `Het loon, plus het deel van de ziekte- en pensioenverzekering dat de staat erbovenop betaalt.`,
     fr: `La rémunération, plus la part des assurances maladie et retraite que l'État paie en plus.`,
   },
-  'tip.minEr': { en: `The State pays the employer's part of health and pension insurance.`, nl: `De staat betaalt het werkgeversdeel van de ziekte- en pensioenverzekering.`, fr: `L'État paie la part employeur des assurances maladie et retraite.` },
+  'tip.minEr': {
+    en: `The State pays 3.535% for health, and the rest of the 22.8% due for pension.`,
+    nl: `De staat betaalt 3,535% voor ziekte, en de rest van de 22,8% die voor pensioen verschuldigd is.`,
+    fr: `L'État paie 3,535% pour la maladie, et le reste des 22,8% dus pour la retraite.`,
+  },
   'tip.minPay': { en: `None: the State pays no payroll taxes for political offices.`, nl: `Geen: de staat betaalt geen loonheffingen voor politieke functies.`, fr: `Aucune : l'État ne paie pas de taxes sur les salaires pour les fonctions politiques.` },
-  'tip.minEe': { en: `Health 3.87% and pension 10.25%, on pay up to the upper limit.`, nl: `Ziekte 3,87% en pensioen 10,25%, op het loon tot de bovengrens.`, fr: `Maladie 3,87% et retraite 10,25%, sur la paie jusqu'au plafond.` },
+  'tip.minEe': {
+    en: `Health 4.1% (the civil servants' rate) and pension 11.08%, on pay up to the upper limit. The pension rate depends on the year of birth: we use 1970.`,
+    nl: `Ziekte 4,1% (het tarief van ambtenaren) en pensioen 11,08%, op het loon tot de bovengrens. Het pensioentarief hangt af van het geboortejaar: wij rekenen met 1970.`,
+    fr: `Maladie 4,1% (le taux des fonctionnaires) et retraite 11,08%, sur la paie jusqu'au plafond. Le taux de retraite dépend de l'année de naissance : nous prenons 1970.`,
+  },
 
   // Politicians on the chart
   'stat.president': { en: `Federal President`, nl: `Bondspresident`, fr: `Président fédéral` },
@@ -97,29 +104,8 @@ window.TAX_STRINGS = {
   'src.pol.minister': { en: `Pay 2026 (eXXpress)`, nl: `Lonen 2026 (eXXpress)`, fr: `Rémunérations 2026 (eXXpress)` },
   'src.pol.ss': { en: `Bundesbezügegesetz`, nl: `Bundesbezügegesetz`, fr: `Bundesbezügegesetz` },
   'src.pol.mp': { en: `Pay 2026 (eXXpress)`, nl: `Lonen 2026 (eXXpress)`, fr: `Rémunérations 2026 (eXXpress)` },
-  bracketTop: { en: `48% bracket`, nl: `schijf van 48%`, fr: `tranche à 48%` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => `What happens between ${a} and ${b}?`,
-    nl: (a, b) => `Wat gebeurt er tussen ${a} en ${b}?`,
-    fr: (a, b) => `Que se passe-t-il entre ${a} et ${b} ?`,
-  },
-  trapBody: {
-    en: (a, b) => `Up to ${a} a month counts as a small side job (geringfügig): you pay no contributions at all. One euro more and you suddenly pay about 15% on your whole salary (health, pension, chamber and housing): a clear jump. Then unemployment insurance comes in, 1 point at a time, until ${b}. Much of this comes back as "negative tax": at low pay your tax credits are bigger than your income tax, and 55% of your contributions are paid back, up to 1 300 € a year.`,
-    nl: (a, b) => `Tot ${a} per maand telt als een kleine bijbaan (geringfügig): je betaalt helemaal geen bijdragen. Eén euro meer en je betaalt plots zo'n 15% op je hele loon (ziekte, pensioen, kamer en woningbouw): een duidelijke sprong. Daarna komt de werkloosheidsverzekering erbij, telkens 1 punt, tot ${b}. Veel daarvan krijg je terug als "negatieve belasting": bij een laag loon zijn je belastingkortingen groter dan je inkomstenbelasting, en 55% van je bijdragen wordt terugbetaald, tot € 1.300 per jaar.`,
-    fr: (a, b) => `Jusqu'à ${a} par mois, c'est un petit emploi d'appoint (geringfügig) : vous ne payez aucune cotisation. Un euro de plus et vous payez d'un coup environ 15% sur tout votre salaire (maladie, retraite, chambre et logement) : un saut net. Puis l'assurance chômage arrive, un point à la fois, jusqu'à ${b}. Une grande partie vous revient en « impôt négatif » : à bas salaire, vos réductions d'impôt dépassent votre impôt, et 55% de vos cotisations sont remboursés, jusqu'à 1 300 € par an.`,
-  },
-  topTitle: {
-    en: top => `What changes from ${top}?`,
-    nl: top => `Wat verandert er vanaf ${top}?`,
-    fr: top => `Qu'est-ce qui change à partir de ${top} ?`,
-  },
-  topBody: {
-    en: (top, cap, rate) => `From about ${top} (single, no children), each extra euro of income is taxed at ${rate}. Contributions go the other way: they stop at ${cap} of monthly pay (and twice that on the 13th and 14th months), so the share taken from the next euro drops there. The 50% rate starts at 104 859 € of income, and 55% above 1 million €. The 13th and 14th months stay at 6% up to 25 000 €.`,
-    nl: (top, cap, rate) => `Vanaf ongeveer ${top} (alleenstaand, zonder kinderen) wordt elke extra euro inkomen belast aan ${rate}. De bijdragen gaan de andere kant op: ze stoppen bij ${cap} maandloon (en het dubbele op de 13de en 14de maand), dus daar daalt het deel dat van de volgende euro afgaat. Het tarief van 50% begint bij € 104.859 inkomen, en 55% boven € 1 miljoen. De 13de en 14de maand blijven aan 6% tot € 25.000.`,
-    fr: (top, cap, rate) => `À partir d'environ ${top} (seul, sans enfant), chaque euro de revenu en plus est imposé à ${rate}. Les cotisations vont dans l'autre sens : elles s'arrêtent à ${cap} de salaire mensuel (et le double sur les 13e et 14e mois), donc la part prise sur l'euro suivant baisse à ce niveau. Le taux de 50% commence à 104 859 € de revenu, et 55% au-delà d'un million. Les 13e et 14e mois restent à 6% jusqu'à 25 000 €.`,
-  },
 
   // Tax components
   'comp.er': { en: `Employer contributions`, nl: `Werkgeversbijdragen`, fr: `Cotisations employeur` },
@@ -159,9 +145,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In Austria each person is taxed alone, so your rates don't mix with your partner's. What a couple does share: the Familienbonus Plus child tax discount (one takes it all, or each takes half), the single earner credit if the partner earns at most 7 411 € a year, and the child top-up. Here, your tax is the couple's tax minus what it would pay if you earned nothing. So a credit your partner loses because you work counts as your tax.`,
-    nl: `In Oostenrijk wordt ieder apart belast, dus jouw tarieven mengen niet met die van je partner. Wat een koppel wel deelt: de kinderkorting Familienbonus Plus (één neemt alles, of elk de helft), de alleenverdienerskorting als de partner hoogstens € 7.411 per jaar verdient, en de kindertoeslag. Hier is jouw belasting die van het koppel min wat het zou betalen als jij niets verdiende. Een korting die je partner verliest omdat jij werkt, telt dus als jouw belasting.`,
-    fr: `En Autriche, chacun est imposé seul, donc vos taux ne se mélangent pas avec ceux de votre partenaire. Ce que le couple partage : la réduction pour enfants Familienbonus Plus (l'un la prend en entier, ou chacun la moitié), le crédit de soutien unique si le partenaire gagne au plus 7 411 € par an, et le complément enfant. Ici, votre impôt est celui du couple moins ce qu'il paierait si vous ne gagniez rien. Un crédit que votre partenaire perd parce que vous travaillez compte donc comme votre impôt.`,
+    en: `In Austria each person is taxed alone, so your rates don't mix with your partner's. Only children bring something to share. The Familienbonus Plus discount goes to one of you, or half to each. The single earner credit goes to the one with the higher income, if the other has at most 7 411 € of income a year. The child top-up is for couples with very little income tax. Here, your tax is the couple's tax minus what it would pay if you earned nothing. So a credit your partner loses because you work counts as your tax.`,
+    nl: `In Oostenrijk wordt ieder apart belast, dus jouw tarieven mengen niet met die van je partner. Alleen met kinderen valt er iets te delen. De korting Familienbonus Plus gaat naar één van jullie, of naar elk voor de helft. De alleenverdienerskorting gaat naar wie het hoogste inkomen heeft, als de ander hoogstens € 7.411 inkomen per jaar heeft. De kindertoeslag is voor koppels die heel weinig inkomstenbelasting betalen. Hier is jouw belasting die van het koppel min wat het zou betalen als jij niets verdiende. Een korting die je partner verliest omdat jij werkt, telt dus als jouw belasting.`,
+    fr: `En Autriche, chacun est imposé seul, donc vos taux ne se mélangent pas avec ceux de votre partenaire. Il n'y a quelque chose à partager qu'avec des enfants. La réduction Familienbonus Plus va à l'un de vous, ou moitié-moitié. Le crédit de soutien unique va à celui qui a le revenu le plus élevé, si l'autre a au plus 7 411 € de revenu par an. Le complément enfant est pour les couples qui paient très peu d'impôt. Ici, votre impôt est celui du couple moins ce qu'il paierait si vous ne gagniez rien. Un crédit que votre partenaire perd parce que vous travaillez compte donc comme votre impôt.`,
   },
   'tip.reg': {
     en: `Tax and social insurance are the same in all of Austria. The state where your employer is based sets only one thing: a small extra the employer pays to the business chamber (Zuschlag zum Dienstgeberbeitrag), from 0.31% in Upper Austria to 0.40% in Burgenland, on all wages.`,
@@ -268,14 +254,14 @@ window.TAX_STRINGS = {
     fr: (a, b) => `Quand vos réductions d'impôt dépassent votre impôt, le fisc vous rembourse le crédit de soutien unique ou de parent isolé, plus 55% de vos cotisations jusqu'à ${a} (${b} de plus avec le supplément bas revenus). Il ne rembourse jamais plus que cet « impôt négatif ».`,
   },
   'tip.kmb': {
-    en: a => `If your tax at the normal rates is less than ${a} per child, you get the difference paid out. You need the single earner or single parent credit, or both partners must be under that limit.`,
-    nl: a => `Is je belasting tegen de gewone tarieven lager dan ${a} per kind, dan krijg je het verschil uitbetaald. Je hebt de korting voor alleenverdiener of alleenstaande ouder nodig, of beide partners moeten onder die grens zitten.`,
-    fr: a => `Si votre impôt aux taux normaux est inférieur à ${a} par enfant, la différence vous est versée. Il faut le crédit de soutien unique ou de parent isolé, ou que les deux partenaires soient sous cette limite.`,
+    en: a => `If your tax at the normal rates, before any credit, is under ${a}, you are paid ${a} per child minus that tax. From ${a} of tax on, you get nothing. You need the single earner or single parent credit, or both partners must work and both be under that limit.`,
+    nl: a => `Is je belasting tegen de gewone tarieven, vóór alle kortingen, lager dan ${a}, dan krijg je ${a} per kind min die belasting. Vanaf ${a} belasting krijg je niets. Je hebt de korting voor alleenverdiener of alleenstaande ouder nodig, of beide partners moeten werken en allebei onder die grens zitten.`,
+    fr: a => `Si votre impôt aux taux normaux, avant tout crédit, est inférieur à ${a}, on vous verse ${a} par enfant moins cet impôt. À partir de ${a} d'impôt, vous n'avez rien. Il faut le crédit de soutien unique ou de parent isolé, ou que les deux partenaires travaillent et soient tous deux sous cette limite.`,
   },
   'tip.sz': {
-    en: (a, b) => `Holiday and Christmas pay, after their own contributions: the first ${a} is tax-free, then 6% up to 25 000 €, 27% up to 50 000 €, 35.75% up to 83 333 €, and the normal rates above. No tax at all if a sixth of your yearly pay is under ${b}.`,
-    nl: (a, b) => `Vakantie- en kerstgeld, na hun eigen bijdragen: de eerste ${a} is belastingvrij, daarna 6% tot € 25.000, 27% tot € 50.000, 35,75% tot € 83.333, en de gewone tarieven daarboven. Helemaal geen belasting als een zesde van je jaarloon onder ${b} ligt.`,
-    fr: (a, b) => `Primes de vacances et de Noël, après leurs propres cotisations : les premiers ${a} sont sans impôt, puis 6% jusqu'à 25 000 €, 27% jusqu'à 50 000 €, 35,75% jusqu'à 83 333 €, et les taux normaux au-delà. Aucun impôt si un sixième de votre salaire annuel est sous ${b}.`,
+    en: (a, b, c) => `Holiday and Christmas pay, after their own contributions: the first ${a} is tax-free, then 6% up to 25 000 €, 27% up to 50 000 €, 35.75% up to 83 333 €, and the normal rates above. No tax at all if the two together are at most ${b} before contributions. Just above, the tax is at most 30% of what exceeds ${c}, so it starts gently.`,
+    nl: (a, b, c) => `Vakantie- en kerstgeld, na hun eigen bijdragen: de eerste ${a} is belastingvrij, daarna 6% tot € 25.000, 27% tot € 50.000, 35,75% tot € 83.333, en de gewone tarieven daarboven. Helemaal geen belasting als de twee samen hoogstens ${b} zijn vóór bijdragen. Net daarboven is de belasting hoogstens 30% van wat boven ${c} komt, zodat ze zacht begint.`,
+    fr: (a, b, c) => `Primes de vacances et de Noël, après leurs propres cotisations : les premiers ${a} sont sans impôt, puis 6% jusqu'à 25 000 €, 27% jusqu'à 50 000 €, 35,75% jusqu'à 83 333 €, et les taux normaux au-delà. Aucun impôt si les deux font ensemble au plus ${b} avant cotisations. Juste au-dessus, l'impôt est d'au plus 30% de ce qui dépasse ${c} : il démarre donc en douceur.`,
   },
   'tip.szGross': { en: `13th and 14th month`, nl: `13de en 14de maand`, fr: `13e et 14e mois` },
   'tip.szNet': { en: `Base for the fixed rates`, nl: `Basis voor de vaste tarieven`, fr: `Base des taux fixes` },
@@ -328,15 +314,15 @@ window.TAX_STRINGS = {
   'ref.sz': {
     en: { h: `3 · 13th and 14th month`, li: [
       `After their contributions: <span class="num">620 €</span> tax-free, <span class="num">6%</span> up to 25 000 €, <span class="num">27%</span> up to 50 000 €, <span class="num">35.75%</span> up to 83 333 €, then the normal rates. For up to a sixth of the yearly pay.`,
-      `No tax at all if that sixth is under <span class="num">2 615 €</span>.`,
+      `No tax at all if the two together are at most <span class="num">2 615 €</span>. Just above, at most 30% of what exceeds <span class="num">2 490 €</span>.`,
     ] },
     nl: { h: `3 · 13de en 14de maand`, li: [
       `Na hun bijdragen: <span class="num">€ 620</span> belastingvrij, <span class="num">6%</span> tot € 25.000, <span class="num">27%</span> tot € 50.000, <span class="num">35,75%</span> tot € 83.333, daarna de gewone tarieven. Voor hoogstens een zesde van het jaarloon.`,
-      `Helemaal geen belasting als dat zesde onder <span class="num">€ 2.615</span> ligt.`,
+      `Helemaal geen belasting als de twee samen hoogstens <span class="num">€ 2.615</span> zijn. Net daarboven hoogstens 30% van wat boven <span class="num">€ 2.490</span> komt.`,
     ] },
     fr: { h: `3 · 13e et 14e mois`, li: [
       `Après leurs cotisations : <span class="num">620 €</span> sans impôt, <span class="num">6%</span> jusqu'à 25 000 €, <span class="num">27%</span> jusqu'à 50 000 €, <span class="num">35,75%</span> jusqu'à 83 333 €, puis les taux normaux. Pour au plus un sixième du salaire annuel.`,
-      `Aucun impôt si ce sixième est sous <span class="num">2 615 €</span>.`,
+      `Aucun impôt si les deux font ensemble au plus <span class="num">2 615 €</span>. Juste au-dessus, au plus 30% de ce qui dépasse <span class="num">2 490 €</span>.`,
     ] },
   },
   'ref.ir': {
@@ -359,15 +345,15 @@ window.TAX_STRINGS = {
   'ref.kids': {
     en: { h: `5 · Children`, li: [
       `Familienbonus Plus: <span class="num">2 000.16 €</span> a year off your tax per child under 18. Not raised for inflation in 2026.`,
-      `Single earner or single parent credit <span class="num">612 €</span> (1 child), <span class="num">828 €</span> (2), <span class="num">+273 €</span> for each child after that. Child top-up of up to <span class="num">700 €</span> per child when your tax is low.`,
+      `Single earner or single parent credit <span class="num">612 €</span> (1 child), <span class="num">828 €</span> (2), <span class="num">+273 €</span> for each child after that. Child top-up of up to <span class="num">700 €</span> per child when your tax before credits is under 700 €.`,
     ] },
     nl: { h: `5 · Kinderen`, li: [
       `Familienbonus Plus: <span class="num">€ 2.000,16</span> per jaar korting op je belasting per kind jonger dan 18. Niet verhoogd met de inflatie in 2026.`,
-      `Korting alleenverdiener of alleenstaande ouder <span class="num">€ 612</span> (1 kind), <span class="num">€ 828</span> (2), <span class="num">+€ 273</span> voor elk kind daarna. Kindertoeslag tot <span class="num">€ 700</span> per kind als je belasting laag is.`,
+      `Korting alleenverdiener of alleenstaande ouder <span class="num">€ 612</span> (1 kind), <span class="num">€ 828</span> (2), <span class="num">+€ 273</span> voor elk kind daarna. Kindertoeslag tot <span class="num">€ 700</span> per kind als je belasting vóór kortingen onder € 700 ligt.`,
     ] },
     fr: { h: `5 · Enfants`, li: [
       `Familienbonus Plus : <span class="num">2 000,16 €</span> par an d'impôt en moins par enfant de moins de 18 ans. Pas relevé avec l'inflation en 2026.`,
-      `Crédit soutien unique ou parent isolé <span class="num">612 €</span> (1 enfant), <span class="num">828 €</span> (2), <span class="num">+273 €</span> pour chaque enfant suivant. Complément enfant jusqu'à <span class="num">700 €</span> par enfant quand votre impôt est faible.`,
+      `Crédit soutien unique ou parent isolé <span class="num">612 €</span> (1 enfant), <span class="num">828 €</span> (2), <span class="num">+273 €</span> pour chaque enfant suivant. Complément enfant jusqu'à <span class="num">700 €</span> par enfant quand votre impôt avant crédits est sous 700 €.`,
     ] },
   },
   'ref.vat': {
@@ -430,37 +416,21 @@ window.TAX_STRINGS = {
   'src.sv': { en: `WKO: contributions 2026`, nl: `WKO: bijdragen 2026`, fr: `WKO : cotisations 2026` },
   'src.fb': { en: `BMF: Familienbonus Plus`, nl: `BMF: Familienbonus Plus`, fr: `BMF : Familienbonus Plus` },
   'src.kmb': { en: `oesterreich.gv.at: Kindermehrbetrag`, nl: `oesterreich.gv.at: Kindermehrbetrag`, fr: `oesterreich.gv.at : Kindermehrbetrag` },
-  'src.stat': { en: `Statistik Austria: wage tax statistics 2024`, nl: `Statistik Austria: loonbelastingstatistiek 2024`, fr: `Statistik Austria : statistique de l'impôt sur les salaires 2024` },
+  'src.stat': {
+    en: `Statistik Austria: yearly incomes 2025`,
+    nl: `Statistik Austria: jaarinkomens 2025`,
+    fr: `Statistik Austria : revenus annuels 2025`,
+  },
   'src.vat': { en: `UStG §10: VAT rates`, nl: `UStG §10: btw-tarieven`, fr: `UStG §10 : taux de TVA` },
   'src.bbezg': { en: `the Bundesbezügegesetz`, nl: `het Bundesbezügegesetz`, fr: `le Bundesbezügegesetz` },
   'src.polPay': { en: `eXXpress: political pay 2026`, nl: `eXXpress: politieke lonen 2026`, fr: `eXXpress : rémunérations politiques 2026` },
   'src.freeze': { en: `ORF: 2026 pay freeze`, nl: `ORF: loonstop 2026`, fr: `ORF : gel 2026` },
 
   // Known gaps
-  'gap.noCheck': {
-    en: `No net pay was compared with the finance ministry's gross-to-net calculator (Brutto-Netto-Rechner). The rules come only from the law and the business chamber (WKO) tables.`,
-    nl: `Geen enkel nettoloon is vergeleken met de bruto-nettocalculator van het ministerie van Financiën (Brutto-Netto-Rechner). De regels komen alleen uit de wet en de tabellen van de kamer van koophandel (WKO).`,
-    fr: `Aucun net n'a été comparé au simulateur brut-net du ministère des Finances (Brutto-Netto-Rechner). Les règles viennent seulement de la loi et des tableaux de la chambre économique (WKO).`,
-  },
   'gap.assessment': {
     en: `Income tax is the final tax for the year (Arbeitnehmerveranlagung), with pay spread evenly over the year. The negative tax (contributions paid back, up to 1 300 €) and the child top-up are only paid if you file a tax return.`,
     nl: `De inkomstenbelasting is de definitieve belasting voor het jaar (Arbeitnehmerveranlagung), met het loon gelijk over het jaar gespreid. De negatieve belasting (terugbetaalde bijdragen, tot € 1.300) en de kindertoeslag krijg je alleen als je aangifte doet.`,
     fr: `L'impôt est l'impôt définitif de l'année (Arbeitnehmerveranlagung), avec un salaire réparti également sur l'année. L'impôt négatif (cotisations remboursées, jusqu'à 1 300 €) et le complément enfant ne sont versés que si vous faites une déclaration.`,
-  },
-  'gap.dz': {
-    en: `The business chamber extra by state (0.31% to 0.40%) comes from a WKO table titled "Umlage 2". We are fairly, not fully, sure it is the rate employers pay.`,
-    nl: `De extra voor de kamer van koophandel per deelstaat (0,31% tot 0,40%) komt uit een WKO-tabel met de titel "Umlage 2". We zijn er redelijk, maar niet helemaal zeker van dat het het tarief is dat werkgevers betalen.`,
-    fr: `Le supplément chambre économique par Land (0,31% à 0,40%) vient d'un tableau de la WKO intitulé « Umlage 2 ». Nous sommes assez, mais pas tout à fait, sûrs que c'est le taux payé par les employeurs.`,
-  },
-  'gap.fixed': {
-    en: `Three figures weren't checked again for 2026: the 132 € flat amount for work costs, the 3% town tax on wages and the 1.53% leaving-pay fund. All three have stayed the same for years.`,
-    nl: `Drie bedragen zijn voor 2026 niet opnieuw nagekeken: het vaste bedrag van € 132 voor werkkosten, de gemeentebelasting van 3% op lonen en het fonds voor vertrekpremie van 1,53%. Alle drie zijn al jaren gelijk.`,
-    fr: `Trois valeurs n'ont pas été revérifiées pour 2026 : le forfait de 132 € pour frais de travail, la taxe communale de 3% sur les salaires et la caisse d'indemnité de départ à 1,53%. Toutes trois sont stables depuis des années.`,
-  },
-  'gap.kmb': {
-    en: `Child top-up (Kindermehrbetrag, up to 700 € per child): its conditions come from oesterreich.gv.at and the finance ministry's payroll guide, not the law text. For a couple without the single earner credit, both must owe under 700 € and only one of them gets it; that is our reading.`,
-    nl: `Kindertoeslag (Kindermehrbetrag, tot € 700 per kind): de voorwaarden komen van oesterreich.gv.at en de loonrichtlijnen van het ministerie van Financiën, niet uit de wettekst. Voor een koppel zonder alleenverdienerskorting moeten beiden minder dan € 700 verschuldigd zijn en krijgt maar één van hen de toeslag; dat is onze lezing.`,
-    fr: `Complément enfant (Kindermehrbetrag, jusqu'à 700 € par enfant) : ses conditions viennent d'oesterreich.gv.at et du guide de paie du ministère des Finances, pas du texte de loi. Pour un couple sans crédit de soutien unique, les deux doivent devoir moins de 700 € et un seul le reçoit ; c'est notre lecture.`,
   },
   'gap.kidsAge': {
     en: `All children are taken as under 18, with the full Familienbonus Plus of 2 000.16 €. From 18 it drops to 700.08 €, and only if you get child benefit.`,
@@ -468,9 +438,9 @@ window.TAX_STRINGS = {
     fr: `Tous les enfants sont comptés comme ayant moins de 18 ans, avec le Familienbonus Plus complet de 2 000,16 €. Dès 18 ans, il tombe à 700,08 €, et seulement si vous touchez les allocations familiales.`,
   },
   'gap.household': {
-    en: `A single person with children counts as a single parent (612 € credit for one child). A couple counts as married or living together for more than half the year. The Familienbonus split (all, half or none) is the one that costs the couple least.`,
-    nl: `Een alleenstaande met kinderen telt als alleenstaande ouder (korting van € 612 voor één kind). Een koppel telt als getrouwd of meer dan een half jaar samenwonend. De verdeling van de Familienbonus (alles, de helft of niets) is die waarbij het koppel het minst betaalt.`,
-    fr: `Une personne seule avec enfants compte comme parent isolé (crédit de 612 € pour un enfant). Un couple compte comme marié ou vivant ensemble plus de la moitié de l'année. Le partage du Familienbonus (tout, moitié ou rien) est celui qui coûte le moins au couple.`,
+    en: `A single person with children counts as a single parent (612 € credit for one child). A couple counts as married or living together for more than half the year. The Familienbonus split (all, half or none) is the one that costs the couple least. With two incomes and four children or more, the best split changes along the chart and moves the line a little.`,
+    nl: `Een alleenstaande met kinderen telt als alleenstaande ouder (korting van € 612 voor één kind). Een koppel telt als getrouwd of meer dan een half jaar samenwonend. De verdeling van de Familienbonus (alles, de helft of niets) is die waarbij het koppel het minst betaalt. Met twee inkomens en vier of meer kinderen verandert de beste verdeling langs de grafiek, wat de lijn wat doet verspringen.`,
+    fr: `Une personne seule avec enfants compte comme parent isolé (crédit de 612 € pour un enfant). Un couple compte comme marié ou vivant ensemble plus de la moitié de l'année. Le partage du Familienbonus (tout, moitié ou rien) est celui qui coûte le moins au couple. Avec deux revenus et quatre enfants ou plus, le meilleur partage change le long du graphique, ce qui décale un peu la courbe.`,
   },
   'gap.sz': {
     en: `The 13th and 14th months are each one normal monthly salary, taxed at the fixed rates after their own contributions. Other bonuses, and the limit of a sixth of yearly pay when pay changes during the year, aren't calculated.`,
@@ -483,23 +453,456 @@ window.TAX_STRINGS = {
     fr: `Les petits emplois d'appoint (jusqu'à 551,10 € par mois) sont traités comme votre seul emploi : vous ne payez rien, l'employeur ne paie que l'assurance accidents. Plusieurs petits emplois, ou un à côté d'un emploi complet, changent cela.`,
   },
   'gap.refWages': {
-    en: `Median (54 143 €: half of workers earn more, half less) and average (63 918 €) yearly gross pay are Statistik Austria figures for 2024, for people working full-time all year. They aren't 2026 figures.`,
-    nl: `Het mediane (€ 54.143: de helft van de werknemers verdient meer, de helft minder) en gemiddelde (€ 63.918) jaarbrutoloon zijn cijfers van Statistik Austria voor 2024, voor wie het hele jaar voltijds werkte. Het zijn geen cijfers voor 2026.`,
-    fr: `Les salaires bruts annuels médian (54 143 € : la moitié des salariés gagne plus, l'autre moitié moins) et moyen (63 918 €) sont des chiffres de Statistik Austria pour 2024, pour les personnes à temps plein toute l'année. Ce ne sont pas des chiffres de 2026.`,
+    en: `Median (57 791 €: half of workers earn more, half less) and average (68 370 €) yearly gross pay are Statistik Austria figures for 2025, for people working full-time all year, published in December 2026. They aren't 2026 figures.`,
+    nl: `Het mediane (€ 57.791: de helft van de werknemers verdient meer, de helft minder) en gemiddelde (€ 68.370) jaarbrutoloon zijn cijfers van Statistik Austria voor 2025, voor wie het hele jaar voltijds werkte, gepubliceerd in december 2026. Het zijn geen cijfers voor 2026.`,
+    fr: `Les salaires bruts annuels médian (57 791 € : la moitié des salariés gagne plus, l'autre moitié moins) et moyen (68 370 €) sont des chiffres de Statistik Austria pour 2025, pour les personnes à temps plein toute l'année, publiés en décembre 2026. Ce ne sont pas des chiffres de 2026.`,
   },
   'gap.polPay': {
-    en: `Politicians' 2026 pay comes from one news article (eXXpress) and the ORF report on the freeze, not from the official gazette. The State Secretary's 17 165 € is our own math: 180% of a 9 536 € base amount.`,
-    nl: `De lonen van politici voor 2026 komen uit één nieuwsartikel (eXXpress) en het ORF-bericht over de bevriezing, niet uit het staatsblad. De € 17.165 van de staatssecretaris is onze eigen berekening: 180% van een basisbedrag van € 9.536.`,
-    fr: `Les paies 2026 des élus viennent d'un seul article (eXXpress) et du reportage de l'ORF sur le gel, pas du journal officiel. Les 17 165 € du secrétaire d'État sont notre propre calcul : 180% d'un montant de base de 9 536 €.`,
+    en: `Politicians' 2026 amounts in euros come from one news article (eXXpress). The percentages are in the law, and they match. The State Secretary's 17 165 € is our own math: 180% of a base of 9 536 €.`,
+    nl: `De bedragen in euro van politici voor 2026 komen uit één nieuwsartikel (eXXpress). De percentages staan in de wet, en ze kloppen met elkaar. De € 17.165 van de staatssecretaris is onze eigen berekening: 180% van een basis van € 9.536.`,
+    fr: `Les montants 2026 des élus en euros viennent d'un seul article (eXXpress). Les pourcentages sont dans la loi, et ils concordent. Les 17 165 € du secrétaire d'État sont notre propre calcul : 180% d'une base de 9 536 €.`,
   },
   'gap.polSv': {
-    en: `We assume politicians pay only health (3.87%) and pension (10.25%) insurance, with no unemployment or chamber fees, and that the State pays no taxes on their wages. This is our reading of the 1997 pay reform; it isn't confirmed.`,
-    nl: `We nemen aan dat politici alleen ziekte- (3,87%) en pensioenverzekering (10,25%) betalen, zonder werkloosheids- of kamerbijdrage, en dat de staat geen belastingen op hun loon betaalt. Dat is onze lezing van de loonhervorming van 1997; het is niet bevestigd.`,
-    fr: `On suppose que les élus ne paient que les assurances maladie (3,87%) et retraite (10,25%), sans chômage ni cotisation à la chambre, et que l'État ne paie pas de taxes sur leur paie. C'est notre lecture de la réforme de 1997 ; ce n'est pas confirmé.`,
+    en: `Politicians' pension contribution runs from 10.35% (born from 1985) to 11.82% (born in 1955), and 12.55% before that. We use 11.08% (born in 1970) for everyone. That the State pays no taxes on their wages is our reading of the law. Its small accident insurance contribution is left out.`,
+    nl: `De pensioenbijdrage van politici gaat van 10,35% (geboren vanaf 1985) tot 11,82% (geboren in 1955), en 12,55% daarvoor. We nemen voor iedereen 11,08% (geboren in 1970). Dat de staat geen belastingen op hun loon betaalt, is onze lezing van de wet. De kleine bijdrage van de staat voor de ongevallenverzekering is weggelaten.`,
+    fr: `La cotisation retraite des élus va de 10,35% (nés à partir de 1985) à 11,82% (nés en 1955), et 12,55% avant. Nous prenons 11,08% (nés en 1970) pour tous. Que l'État ne paie pas de taxes sur leur paie est notre lecture de la loi. Sa petite cotisation d'assurance accidents est laissée de côté.`,
   },
   'gap.notIncl': {
     en: `Commuting tax breaks, church contribution, overtime tax breaks, child benefit and the rest listed under "What's not included" are left out.`,
     nl: `Belastingvoordelen voor woon-werkverkeer, kerkbijdrage, voordelen op overuren, kinderbijslag en de rest onder "Wat niet is meegerekend" zijn weggelaten.`,
     fr: `Les avantages pour les trajets, la contribution à l'Église, les avantages sur les heures supplémentaires, les allocations familiales et le reste listé sous « Ce qui n'est pas inclus » sont laissés de côté.`,
+  },
+  'src.sz41': {
+    en: `EStG §41: yearly assessment`,
+    nl: `EStG §41: jaarlijkse aanslag`,
+    fr: `EStG §41 : régularisation annuelle`,
+  },
+  'src.svs': {
+    en: `WKO: self-employed contributions 2026`,
+    nl: `WKO: bijdragen zelfstandigen 2026`,
+    fr: `WKO : cotisations des indépendants 2026`,
+  },
+  'src.svsBase': {
+    en: `WKO: how the base is set`,
+    nl: `WKO: hoe de basis wordt bepaald`,
+    fr: `WKO : calcul de la base`,
+  },
+  'src.flat17': {
+    en: `EStG §17: flat-rate expenses`,
+    nl: `EStG §17: forfaitaire kosten`,
+    fr: `EStG §17 : frais forfaitaires`,
+  },
+  'src.gfb10': {
+    en: `EStG §10: profit allowance`,
+    nl: `EStG §10: winstvrijstelling`,
+    fr: `EStG §10 : abattement sur le bénéfice`,
+  },
+  'src.advice': {
+    en: `VwGH Ro 2014/13/0028: what counts as advice`,
+    nl: `VwGH Ro 2014/13/0028: wat als advies telt`,
+    fr: `VwGH Ro 2014/13/0028 : ce qui compte comme conseil`,
+  },
+  'src.klein': {
+    en: `USP: small business flat rate`,
+    nl: `USP: forfait kleine ondernemers`,
+    fr: `USP : forfait petites entreprises`,
+  },
+  'src.polPension': {
+    en: `Bundesbezügegesetz §12: pension`,
+    nl: `Bundesbezügegesetz §12: pensioen`,
+    fr: `Bundesbezügegesetz §12 : retraite`,
+  },
+  'src.polHealth': {
+    en: `B-KUVG §22: health insurance`,
+    nl: `B-KUVG §22: ziekteverzekering`,
+    fr: `B-KUVG §22 : assurance maladie`,
+  },
+  'gap.next': {
+    en: `Already decided for 2027: tax slices and credits up 2.27% (tax-free up to 13 846 €), a higher contribution ceiling (7 410 € a month expected), smaller reductions of unemployment insurance on low pay, and 1% more for federal politicians. In 2028 the family fund contribution drops from 3.7% to 2.7%.`,
+    nl: `Al beslist voor 2027: belastingschijven en kortingen 2,27% hoger (belastingvrij tot € 13.846), een hogere bijdragegrens (naar verwachting € 7.410 per maand), minder korting op de werkloosheidsverzekering bij lage lonen, en 1% meer voor federale politici. In 2028 daalt de bijdrage aan het gezinsfonds van 3,7% naar 2,7%.`,
+    fr: `Déjà décidé pour 2027 : tranches et crédits d'impôt relevés de 2,27% (sans impôt jusqu'à 13 846 €), un plafond de cotisation plus haut (7 410 € par mois attendus), une réduction moindre de l'assurance chômage sur les bas salaires, et 1% de plus pour les élus fédéraux. En 2028, la contribution au fonds familial passe de 3,7% à 2,7%.`,
+  },
+  'gap.flSvs': {
+    en: `Freelance: we use the final contributions for this year's income, as if you paid them this year. In reality the SVS bills on your income of three years ago, or on the minimum in your first three years, and asks for the rest later. In the first two years with a trade licence, health insurance stays at the minimum. That isn't counted.`,
+    nl: `Zelfstandige: we rekenen met de definitieve bijdragen op het inkomen van dit jaar, alsof je ze dit jaar betaalt. In werkelijkheid rekent de SVS op je inkomen van drie jaar geleden, of op het minimum in je eerste drie jaar, en vraagt ze de rest later. In de eerste twee jaar met een handelsvergunning blijft de ziekteverzekering op het minimum. Dat is niet meegerekend.`,
+    fr: `Indépendant : nous prenons les cotisations définitives sur le revenu de l'année, comme si vous les payiez cette année. En réalité, la SVS se base sur votre revenu d'il y a trois ans, ou sur le minimum les trois premières années, et réclame le reste plus tard. Les deux premières années avec une licence commerciale, l'assurance maladie reste au minimum. Ce n'est pas compté.`,
+  },
+  'gap.flFlat': {
+    en: `Freelance: real expenses, the allowance for new investments (not possible with a flat rate), the home office amount and the business chamber's membership fee are left out. Whether your work is pure advice (6%) or more than that (15%) is decided case by case by the tax office. We found no official text that names software developers.`,
+    nl: `Zelfstandige: echte kosten, de vrijstelling voor nieuwe investeringen (kan niet met een forfait), het bedrag voor thuiswerk en het lidgeld van de kamer van koophandel zijn weggelaten. Of je werk zuiver advies is (6%) of meer dan dat (15%), beslist de fiscus geval per geval. We vonden geen officiële tekst die softwareontwikkelaars vermeldt.`,
+    fr: `Indépendant : les frais réels, l'abattement pour nouveaux investissements (impossible avec un forfait), le montant pour bureau à domicile et la cotisation à la chambre économique sont laissés de côté. Savoir si votre travail est du pur conseil (6%) ou davantage (15%) se décide au cas par cas par le fisc. Nous n'avons trouvé aucun texte officiel qui cite les développeurs de logiciels.`,
+  },
+  'gap.flSmall': {
+    en: `Freelance: we always count the minimum contributions. Without a trade licence (Neue Selbständige), you only have to be insured above 6 613.20 € of yearly income. With a licence, some very small businesses can ask to be exempt.`,
+    nl: `Zelfstandige: we rekenen altijd de minimumbijdragen. Zonder handelsvergunning (Neue Selbständige) ben je pas verplicht verzekerd boven € 6.613,20 inkomen per jaar. Met een vergunning kunnen sommige heel kleine zaken een vrijstelling vragen.`,
+    fr: `Indépendant : nous comptons toujours les cotisations minimales. Sans licence commerciale (Neue Selbständige), l'assurance n'est obligatoire qu'au-delà de 6 613,20 € de revenu par an. Avec une licence, certaines très petites entreprises peuvent demander une exemption.`,
+  },
+
+  // Freelance
+  'f.eyebrow': {
+    en: `Austria · income 2026 · freelancer`,
+    nl: `Oostenrijk · inkomen 2026 · zelfstandige`,
+    fr: `Autriche · revenus 2026 · indépendant`,
+  },
+  'f.lead': {
+    en: `Every tax and contribution on a freelancer's turnover in Austria in 2026, from what your clients pay to what you can buy. You pay your own social insurance (SVS) and then income tax. There is no 13th or 14th month at a low rate.`,
+    nl: `Alle belastingen en bijdragen op de omzet van een zelfstandige in Oostenrijk in 2026, van wat je klanten betalen tot wat jij ermee kunt kopen. Je betaalt je eigen sociale verzekering (SVS) en daarna inkomstenbelasting. Er is geen 13de of 14de maand aan een laag tarief.`,
+    fr: `Tous les prélèvements sur le chiffre d'affaires d'un indépendant en Autriche en 2026, de ce que paient vos clients à ce que vous pouvez acheter. Vous payez votre propre assurance sociale (SVS), puis l'impôt. Il n'y a pas de 13e ni de 14e mois à taux réduit.`,
+  },
+  'fl.gew': {
+    en: `15% flat`,
+    nl: `15% forfait`,
+    fr: `Forfait 15%`,
+  },
+  'fl.kons': {
+    en: `Advice, 6% flat`,
+    nl: `Advies, 6% forfait`,
+    fr: `Conseil, forfait 6%`,
+  },
+  'fl.klein': {
+    en: `Small, 20% flat`,
+    nl: `Klein, 20% forfait`,
+    fr: `Petit, forfait 20%`,
+  },
+  'flHint.gew': {
+    en: `Developer, designer, craft: 15% of turnover counts as expenses. Last year's turnover up to 420 000 €.`,
+    nl: `Ontwikkelaar, ontwerper, ambacht: 15% van de omzet telt als kosten. Omzet vorig jaar tot € 420.000.`,
+    fr: `Développeur, designer, artisan : 15% du chiffre d'affaires compte comme frais. CA de l'an dernier jusqu'à 420 000 €.`,
+  },
+  'flHint.kons': {
+    en: `Pure advice, teaching or writing: 6% counts as expenses. Last year's turnover up to 420 000 €.`,
+    nl: `Zuiver advies, lesgeven of schrijven: 6% telt als kosten. Omzet vorig jaar tot € 420.000.`,
+    fr: `Pur conseil, enseignement ou écriture : 6% compte comme frais. CA de l'an dernier jusqu'à 420 000 €.`,
+  },
+  'flHint.klein': {
+    en: `Small service business: 20% counts as expenses. Turnover up to 55 000 €.`,
+    nl: `Kleine dienstverlener: 20% telt als kosten. Omzet tot € 55.000.`,
+    fr: `Petite activité de services : 20% compte comme frais. Chiffre d'affaires jusqu'à 55 000 €.`,
+  },
+  'flTip.gew': {
+    en: `The general flat rate (Basispauschalierung). You take 15% of your turnover off as expenses, at most 63 000 €, with no receipts. Your social insurance comes off on top. It is for work that goes further than giving advice, such as building something for the client.`,
+    nl: `Het algemene forfait (Basispauschalierung). Je trekt 15% van je omzet af als kosten, hoogstens € 63.000, zonder bonnetjes. Je sociale verzekering gaat er nog bovenop af. Het is voor werk dat verder gaat dan advies geven, zoals iets bouwen voor de klant.`,
+    fr: `Le forfait général (Basispauschalierung). Vous retirez 15% de votre chiffre d'affaires comme frais, au plus 63 000 €, sans justificatifs. Votre assurance sociale se retire en plus. Il vaut pour un travail qui va au-delà du conseil, comme construire quelque chose pour le client.`,
+  },
+  'flTip.kons': {
+    en: `The same flat rate, but only 6% (at most 25 200 €) for pure business or technical advice, writing, lecturing, science and teaching. If you do more than advise, the 15% rate applies.`,
+    nl: `Hetzelfde forfait, maar slechts 6% (hoogstens € 25.200) voor zuiver zakelijk of technisch advies, schrijven, lezingen, wetenschap en onderwijs. Doe je meer dan adviseren, dan geldt de 15%.`,
+    fr: `Le même forfait, mais seulement 6% (au plus 25 200 €) pour le pur conseil commercial ou technique, l'écriture, les conférences, la science et l'enseignement. Si vous faites plus que conseiller, c'est 15%.`,
+  },
+  'flTip.klein': {
+    en: `The flat rate for small businesses (Kleinunternehmerpauschalierung), open while you can be exempt from charging VAT: up to 55 000 € a year. Service businesses take 20% off as expenses, at most 11 000 €. For trade and production it is 45%, not calculated here.`,
+    nl: `Het forfait voor kleine ondernemers (Kleinunternehmerpauschalierung), zolang je vrijgesteld kunt zijn van btw: tot € 55.000 per jaar. Dienstverleners trekken 20% af als kosten, hoogstens € 11.000. Voor handel en productie is het 45%, hier niet berekend.`,
+    fr: `Le forfait des petites entreprises (Kleinunternehmerpauschalierung), ouvert tant que vous pouvez être exempté de TVA : jusqu'à 55 000 € par an. Les services retirent 20% comme frais, au plus 11 000 €. Pour le commerce et la production, c'est 45%, non calculé ici.`,
+  },
+  'comp.sf': {
+    en: `Social insurance (SVS)`,
+    nl: `Sociale verzekering (SVS)`,
+    fr: `Assurance sociale (SVS)`,
+  },
+  'bd.flat': {
+    en: `Flat-rate expenses`,
+    nl: `Forfaitaire kosten`,
+    fr: `Frais forfaitaires`,
+  },
+  'bd.gfb': {
+    en: `Tax-free part of profit (Gewinnfreibetrag)`,
+    nl: `Belastingvrij deel van de winst (Gewinnfreibetrag)`,
+    fr: `Part du bénéfice sans impôt (Gewinnfreibetrag)`,
+  },
+  'tip.sf': {
+    en: (lo, hi) => `You pay it all yourself: pension, health, a fund that saves for you, and a fixed amount for accidents. The base is your taxable income with the pension and health contributions added back. It is never below ${lo} nor above ${hi} a year. Unemployment insurance is optional and not counted.`,
+    nl: (lo, hi) => `Je betaalt alles zelf: pensioen, ziekte, een fonds dat voor je spaart, en een vast bedrag voor ongevallen. De basis is je belastbaar inkomen plus de bijdragen voor pensioen en ziekte. Ze is nooit lager dan ${lo} of hoger dan ${hi} per jaar. De werkloosheidsverzekering is vrijwillig en niet meegerekend.`,
+    fr: (lo, hi) => `Vous payez tout vous-même : retraite, maladie, un fonds qui épargne pour vous, et un montant fixe pour les accidents. La base est votre revenu imposable plus les cotisations retraite et maladie. Elle n'est jamais sous ${lo} ni au-dessus de ${hi} par an. L'assurance chômage est facultative et non comptée.`,
+  },
+  'tip.sfBase': {
+    en: `Contribution base`,
+    nl: `Basis voor de bijdragen`,
+    fr: `Base de cotisation`,
+  },
+  'tip.sfPv': {
+    en: r => `Pension ${r}`,
+    nl: r => `Pensioen ${r}`,
+    fr: r => `Retraite ${r}`,
+  },
+  'tip.sfKv': {
+    en: r => `Health ${r}`,
+    nl: r => `Ziekte ${r}`,
+    fr: r => `Maladie ${r}`,
+  },
+  'tip.sfSv': {
+    en: r => `Savings fund ${r}`,
+    nl: r => `Spaarfonds ${r}`,
+    fr: r => `Fonds d'épargne ${r}`,
+  },
+  'tip.sfUv': {
+    en: m => `Accidents, ${m} a month`,
+    nl: m => `Ongevallen, ${m} per maand`,
+    fr: m => `Accidents, ${m} par mois`,
+  },
+  'tip.gfb': {
+    en: (r, base, top) => `${r} of the first ${base} of profit is tax-free, so at most ${top}. You need no proof and no investment. It also lowers your SVS contributions.`,
+    nl: (r, base, top) => `${r} van de eerste ${base} winst is belastingvrij, dus hoogstens ${top}. Je hebt geen bewijs of investering nodig. Het verlaagt ook je SVS-bijdragen.`,
+    fr: (r, base, top) => `${r} des premiers ${base} de bénéfice sont sans impôt, donc au plus ${top}. Sans justificatif ni investissement. Cela réduit aussi vos cotisations SVS.`,
+  },
+  'tip.profit': {
+    en: `Profit after SVS and flat-rate expenses`,
+    nl: `Winst na SVS en forfaitaire kosten`,
+    fr: `Bénéfice après SVS et frais forfaitaires`,
+  },
+  'tip.einkommenFl': {
+    en: `Your turnover − your SVS contributions − the flat-rate expenses − the tax-free part of profit. Income tax is worked out on this.`,
+    nl: `Je omzet − je SVS-bijdragen − de forfaitaire kosten − het belastingvrije deel van de winst. Hierop wordt de inkomstenbelasting berekend.`,
+    fr: `Votre chiffre d'affaires − vos cotisations SVS − les frais forfaitaires − la part du bénéfice sans impôt. L'impôt se calcule là-dessus.`,
+  },
+  'tip.refundFl': {
+    en: `When your credits are bigger than your tax, the tax office pays you the single earner or single parent credit. The refund of contributions is only for employees.`,
+    nl: `Zijn je kortingen groter dan je belasting, dan betaalt de fiscus je de korting voor alleenverdiener of alleenstaande ouder uit. De terugbetaling van bijdragen is alleen voor werknemers.`,
+    fr: `Quand vos crédits dépassent votre impôt, le fisc vous verse le crédit de soutien unique ou de parent isolé. Le remboursement de cotisations est réservé aux salariés.`,
+  },
+  'tip.netFl': {
+    en: calc => `What is left of your turnover after your SVS contributions and income tax${calc}. If you really have expenses, they still come out of this.`,
+    nl: calc => `Wat er van je omzet overblijft na je SVS-bijdragen en inkomstenbelasting${calc}. Heb je echte kosten, dan gaan die hier nog af.`,
+    fr: calc => `Ce qui reste de votre chiffre d'affaires après vos cotisations SVS et l'impôt${calc}. Si vous avez de vrais frais, ils sont encore à payer avec cela.`,
+  },
+  'ref.fl': {
+    en: { h: `8 · Freelancer`, li: [
+      `SVS contributions: pension <span class="num">18.5%</span>, health <span class="num">6.8%</span>, savings fund <span class="num">1.53%</span>, plus <span class="num">12.95 €</span> a month for accidents. Base from <span class="num">551.10 €</span> to <span class="num">8 085 €</span> a month.`,
+      `Off the income: SVS, flat-rate expenses of <span class="num">15%</span>, <span class="num">6%</span> (advice) or <span class="num">20%</span> (small service business), then <span class="num">15%</span> of the first <span class="num">33 000 €</span> of profit. Same tax slices as employees, without the employee credits.`,
+    ] },
+    nl: { h: `8 · Zelfstandige`, li: [
+      `SVS-bijdragen: pensioen <span class="num">18,5%</span>, ziekte <span class="num">6,8%</span>, spaarfonds <span class="num">1,53%</span>, plus <span class="num">€ 12,95</span> per maand voor ongevallen. Basis van <span class="num">€ 551,10</span> tot <span class="num">€ 8.085</span> per maand.`,
+      `Af van het inkomen: SVS, forfaitaire kosten van <span class="num">15%</span>, <span class="num">6%</span> (advies) of <span class="num">20%</span> (kleine dienstverlener), daarna <span class="num">15%</span> van de eerste <span class="num">€ 33.000</span> winst. Dezelfde schijven als werknemers, zonder de werknemerskortingen.`,
+    ] },
+    fr: { h: `8 · Indépendant`, li: [
+      `Cotisations SVS : retraite <span class="num">18,5%</span>, maladie <span class="num">6,8%</span>, fonds d'épargne <span class="num">1,53%</span>, plus <span class="num">12,95 €</span> par mois pour les accidents. Base de <span class="num">551,10 €</span> à <span class="num">8 085 €</span> par mois.`,
+      `À retirer du revenu : la SVS, des frais forfaitaires de <span class="num">15%</span>, <span class="num">6%</span> (conseil) ou <span class="num">20%</span> (petite activité de services), puis <span class="num">15%</span> des premiers <span class="num">33 000 €</span> de bénéfice. Mêmes tranches que les salariés, sans les crédits réservés aux salariés.`,
+    ] },
+  },
+
+  // Zones
+  'zone.side': {
+    en: `Side job limit`,
+    nl: `Grens bijbaan`,
+    fr: `Seuil petit emploi`,
+  },
+  'zoneTitle.side': {
+    en: z => `Why the jump at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi le saut à ${z.from} ?`,
+  },
+  'zoneBody.side': {
+    en: (z, ee, uv) => `Up to this pay it is a small side job (geringfügig). You pay no contributions, and your employer pays ${uv} for accidents. One euro more, and both of you pay normal contributions on the whole salary. For you that is ${ee} on monthly pay. Part of yours comes back once a year as negative tax.`,
+    nl: (z, ee, uv) => `Tot dit loon is het een kleine bijbaan (geringfügig). Jij betaalt geen bijdragen en je werkgever ${uv} voor ongevallen. Eén euro meer, en jullie betalen allebei de gewone bijdragen op het hele loon. Voor jou is dat ${ee} van het maandloon. Een deel van jouw bijdragen krijg je één keer per jaar terug als negatieve belasting.`,
+    fr: (z, ee, uv) => `Jusqu'à ce salaire, c'est un petit emploi d'appoint (geringfügig). Vous ne payez aucune cotisation, et votre employeur ${uv} pour les accidents. Un euro de plus, et vous payez tous deux les cotisations normales sur tout le salaire. Pour vous, c'est ${ee} du salaire mensuel. Une partie des vôtres revient une fois par an en impôt négatif.`,
+  },
+  'zone.partner': {
+    en: `Partner loses a credit`,
+    nl: `Partner verliest korting`,
+    fr: `Crédit perdu`,
+  },
+  'zoneTitle.partner': {
+    en: z => `Why does the couple lose money at ${z.from}?`,
+    nl: z => `Waarom verliest het koppel geld bij ${z.from}?`,
+    fr: z => `Pourquoi le couple perd-il de l'argent à ${z.from} ?`,
+  },
+  'zoneBody.partner': {
+    en: (z, drop, lim) => `While your taxable income is at most ${lim} a year, your partner counts as the single earner and gets a credit for the children. Above it, the credit is gone at once: ${drop} a year. It counts here as tax on your work.`,
+    nl: (z, drop, lim) => `Zolang je belastbaar inkomen hoogstens ${lim} per jaar is, telt je partner als alleenverdiener en krijgt die een korting voor de kinderen. Daarboven valt de korting in één keer weg: ${drop} per jaar. Ze telt hier als belasting op jouw werk.`,
+    fr: (z, drop, lim) => `Tant que votre revenu imposable ne dépasse pas ${lim} par an, votre partenaire compte comme soutien unique et reçoit un crédit pour les enfants. Au-delà, il disparaît d'un coup : ${drop} par an. Il compte ici comme un impôt sur votre travail.`,
+  },
+  'zone.kmb': {
+    en: `Child top-up shrinks`,
+    nl: `Kindertoeslag krimpt`,
+    fr: `Complément enfant baisse`,
+  },
+  'zoneTitle.kmb': {
+    en: z => `Why does a raise bring so little between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom levert opslag zo weinig op tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle si peu entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.kmb': {
+    en: (z, lim, max, left) => `The child top-up (Kindermehrbetrag) pays you up to ${max} a year, minus your tax before credits. Here that tax starts, and each euro of it takes a euro off the top-up. Once it reaches ${lim}, the top-up stops.${left ? ` At that point there is still ${left} a year left, and you lose it all at once.` : ''}`,
+    nl: (z, lim, max, left) => `De kindertoeslag (Kindermehrbetrag) betaalt je tot ${max} per jaar, min je belasting vóór kortingen. Hier begint die belasting, en elke euro ervan gaat van de toeslag af. Zodra ze ${lim} bereikt, stopt de toeslag.${left ? ` Op dat punt blijft er nog ${left} per jaar over, en die verlies je in één keer.` : ''}`,
+    fr: (z, lim, max, left) => `Le complément enfant (Kindermehrbetrag) vous verse jusqu'à ${max} par an, moins votre impôt avant crédits. C'est ici que cet impôt commence, et chaque euro d'impôt retire un euro au complément. Dès qu'il atteint ${lim}, le complément s'arrête.${left ? ` À ce moment, il en reste ${left} par an, et vous les perdez d'un coup.` : ''}`,
+  },
+  'zone.taxStart': {
+    en: `Income tax bites`,
+    nl: `Belasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.taxStart': {
+    en: z => `Why does a raise cost more from ${z.from}?`,
+    nl: z => `Waarom kost opslag meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, free, fb, fl) => `${fb ? 'Up to here, the Familienbonus Plus for your children wipes out the whole income tax. From here on it is used up' : `The first ${free} of taxable income is free of income tax. From here on it is used up`}, so each extra euro is taxed.${fl ? '' : ' You may still owe nothing at first: the employee credits are bigger than the tax. But each euro of tax makes your yearly refund a euro smaller, which feels the same.'}`,
+    nl: (z, free, fb, fl) => `${fb ? 'Tot hier veegt de Familienbonus Plus voor je kinderen de hele inkomstenbelasting weg. Vanaf hier is die op' : `De eerste ${free} belastbaar inkomen is vrij van inkomstenbelasting. Vanaf hier is dat op`}, dus wordt elke extra euro belast.${fl ? '' : ' Misschien betaal je eerst nog niets: de werknemerskortingen zijn groter dan de belasting. Maar elke euro belasting maakt je jaarlijkse terugbetaling een euro kleiner, en dat voelt hetzelfde.'}`,
+    fr: (z, free, fb, fl) => `${fb ? 'Jusqu\'ici, le Familienbonus Plus pour vos enfants efface tout l\'impôt sur le revenu. À partir d\'ici, il est épuisé' : `Les premiers ${free} de revenu imposable sont sans impôt. À partir d'ici, ils sont épuisés`}, donc chaque euro en plus est imposé.${fl ? '' : ' Au début, vous ne devez peut-être encore rien : les crédits des salariés dépassent l\'impôt. Mais chaque euro d\'impôt réduit d\'un euro votre remboursement annuel, ce qui revient au même.'}`,
+  },
+  'zone.szStart': {
+    en: `13th/14th month taxed`,
+    nl: `13de/14de maand belast`,
+    fr: `13e/14e mois imposés`,
+  },
+  'zoneTitle.szStart': {
+    en: z => `What starts between ${z.from} and ${z.to}?`,
+    nl: z => `Wat begint er tussen ${z.from} en ${z.to}?`,
+    fr: z => `Qu'est-ce qui commence entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.szStart': {
+    en: (z, lim) => `Your 13th and 14th months start to be taxed. After contributions, the part of them above ${lim} pays 30%, until the tax has caught up with the normal 6% rate. After that, only 6% is added.`,
+    nl: (z, lim) => `Je 13de en 14de maand worden voor het eerst belast. Na bijdragen betaalt het deel boven ${lim} 30%, tot de belasting het gewone tarief van 6% heeft ingehaald. Daarna komt er maar 6% bij.`,
+    fr: (z, lim) => `Vos 13e et 14e mois commencent à être imposés. Après cotisations, la part au-dessus de ${lim} paie 30%, jusqu'à ce que l'impôt ait rattrapé le taux normal de 6%. Ensuite, seuls 6% s'ajoutent.`,
+  },
+  'zone.zus': {
+    en: `Low-pay credit shrinks`,
+    nl: `Korting laag loon daalt`,
+    fr: `Crédit bas salaire baisse`,
+  },
+  'zoneTitle.zus': {
+    en: z => `Why do raises cost more between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom kost opslag meer tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi les hausses coûtent-elles plus entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.zus': {
+    en: (z, amt, lo, hi, taxed, fbOut) => `Employees with a low income get ${amt} more off their tax. That extra shrinks from ${lo} of taxable income and is gone at ${hi}, so each raise costs you some of it. In the same stretch ${taxed ? 'the tax rate also goes from 20% to 30%, and ' : ''}unemployment insurance comes in, which causes the highest peaks.${fbOut ? ` Around ${fbOut}, the Familienbonus Plus is used up too, and income tax starts to count.` : ''}`,
+    nl: (z, amt, lo, hi, taxed, fbOut) => `Werknemers met een laag inkomen krijgen ${amt} extra korting. Die extra krimpt vanaf ${lo} belastbaar inkomen en is weg bij ${hi}, dus elke opslag kost je een stukje ervan. In hetzelfde stuk ${taxed ? 'stijgt het belastingtarief ook van 20% naar 30%, en ' : ''}komt de werkloosheidsverzekering erbij, en die geeft de hoogste pieken.${fbOut ? ` Rond ${fbOut} is ook de Familienbonus Plus op, en begint de inkomstenbelasting mee te tellen.` : ''}`,
+    fr: (z, amt, lo, hi, taxed, fbOut) => `Les salariés à bas revenu ont ${amt} d'impôt en moins. Ce supplément diminue à partir de ${lo} de revenu imposable et disparaît à ${hi} : chaque hausse vous en coûte un morceau. Dans la même zone, ${taxed ? 'le taux d\'impôt passe aussi de 20% à 30%, et ' : ''}l'assurance chômage arrive et cause les pics les plus hauts.${fbOut ? ` Vers ${fbOut}, le Familienbonus Plus est épuisé lui aussi, et l'impôt sur le revenu commence à compter.` : ''}`,
+  },
+  'zone.av': {
+    en: `Unemployment insurance`,
+    nl: `Werkloosheidsverzekering`,
+    fr: `Assurance chômage`,
+  },
+  'zoneTitle.av': {
+    en: z => `Why the three spikes between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom de drie pieken tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi trois pics entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.av': {
+    en: (z, st) => `Below ${st[0]} a month you pay no unemployment insurance. The rate then goes up at ${st[0]}, ${st[1]} and ${st[2]}, until the full 2.95%. Each time, the higher rate applies to your whole salary and not only to the part above. A small raise that crosses one of these points can be mostly lost.`,
+    nl: (z, st) => `Onder ${st[0]} per maand betaal je geen werkloosheidsverzekering. Daarna stijgt het tarief bij ${st[0]}, ${st[1]} en ${st[2]}, tot de volle 2,95%. Telkens geldt het hogere tarief voor je hele loon en niet alleen voor het deel erboven. Een kleine opslag over zo'n grens kun je grotendeels kwijt zijn.`,
+    fr: (z, st) => `Sous ${st[0]} par mois, vous ne payez pas d'assurance chômage. Le taux monte ensuite à ${st[0]}, ${st[1]} et ${st[2]}, jusqu'aux 2,95% complets. Chaque fois, le taux plus élevé vaut pour tout votre salaire, pas seulement la part au-dessus. Une petite hausse qui franchit un de ces seuils peut être presque perdue.`,
+  },
+  'zone.b30': {
+    en: `30% rate`,
+    nl: `Tarief van 30%`,
+    fr: `Taux de 30%`,
+  },
+  'zoneTitle.b30': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b30': {
+    en: (z, b) => `Your taxable income passes ${b}. Each extra euro of it is now taxed at 30% instead of 20%.`,
+    nl: (z, b) => `Je belastbaar inkomen gaat voorbij ${b}. Elke extra euro ervan wordt nu belast aan 30% in plaats van 20%.`,
+    fr: (z, b) => `Votre revenu imposable dépasse ${b}. Chaque euro en plus est maintenant imposé à 30% au lieu de 20%.`,
+  },
+  'zone.b40': {
+    en: `40% rate`,
+    nl: `Tarief van 40%`,
+    fr: `Taux de 40%`,
+  },
+  'zoneTitle.b40': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b40': {
+    en: (z, b) => `Your taxable income passes ${b}. Each extra euro of it is now taxed at 40% instead of 30%. This slice is wide, so the rate then stays flat for a long stretch.`,
+    nl: (z, b) => `Je belastbaar inkomen gaat voorbij ${b}. Elke extra euro ervan wordt nu belast aan 40% in plaats van 30%. Deze schijf is breed, dus het tarief blijft daarna lang gelijk.`,
+    fr: (z, b) => `Votre revenu imposable dépasse ${b}. Chaque euro en plus est maintenant imposé à 40% au lieu de 30%. Cette tranche est large : le taux reste ensuite longtemps stable.`,
+  },
+  'zone.b48': {
+    en: `48% rate`,
+    nl: `Tarief van 48%`,
+    fr: `Taux de 48%`,
+  },
+  'zoneTitle.b48': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b48': {
+    en: (z, b, c) => `Your taxable income passes ${b}. Each extra euro of it is now taxed at 48% instead of 40%. Above ${c} it is 50%, and above 1 million € it is 55%.`,
+    nl: (z, b, c) => `Je belastbaar inkomen gaat voorbij ${b}. Elke extra euro ervan wordt nu belast aan 48% in plaats van 40%. Boven ${c} is het 50%, en boven € 1 miljoen 55%.`,
+    fr: (z, b, c) => `Votre revenu imposable dépasse ${b}. Chaque euro en plus est maintenant imposé à 48% au lieu de 40%. Au-delà de ${c}, c'est 50%, et au-delà d'un million, 55%.`,
+  },
+  'zone.cap': {
+    en: `Contribution ceiling`,
+    nl: `Bijdragegrens`,
+    fr: `Plafond de cotisation`,
+  },
+  'zoneTitle.cap': {
+    en: z => `Why does a raise cost less from ${z.from}?`,
+    nl: z => `Waarom kost opslag minder vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle moins à partir de ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, c, sz) => `Social insurance is only due on monthly pay up to ${c}${sz ? ', and on twice that for the 13th and 14th months together' : ''}. On pay above that, neither you nor your employer pays more, except for the leaving-pay fund and the taxes on wages.`,
+    nl: (z, c, sz) => `Sociale verzekering is alleen verschuldigd op maandloon tot ${c}${sz ? ', en op het dubbele voor de 13de en 14de maand samen' : ''}. Op het loon daarboven betalen jij en je werkgever niets extra, behalve voor het fonds voor vertrekpremie en de belastingen op lonen.`,
+    fr: (z, c, sz) => `Les assurances sociales ne sont dues que sur le salaire mensuel jusqu'à ${c}${sz ? ', et sur le double pour les 13e et 14e mois ensemble' : ''}. Au-delà, ni vous ni votre employeur ne payez plus, sauf pour la caisse d'indemnité de départ et les taxes sur les salaires.`,
+  },
+  'zone.sz27': {
+    en: `13th/14th month at 27%`,
+    nl: `13de/14de maand aan 27%`,
+    fr: `13e/14e mois à 27%`,
+  },
+  'zoneTitle.sz27': {
+    en: z => `What changes at ${z.from}?`,
+    nl: z => `Wat verandert er bij ${z.from}?`,
+    fr: z => `Qu'est-ce qui change à ${z.from} ?`,
+  },
+  'zoneBody.sz27': {
+    en: (z, a, b) => `Your 13th and 14th months together pass ${a} after contributions. The part above that is taxed at 27% instead of 6%. Above ${b} it is 35.75%.`,
+    nl: (z, a, b) => `Je 13de en 14de maand samen gaan na bijdragen voorbij ${a}. Het deel daarboven wordt belast aan 27% in plaats van 6%. Boven ${b} is het 35,75%.`,
+    fr: (z, a, b) => `Vos 13e et 14e mois dépassent ensemble ${a} après cotisations. La part au-dessus est imposée à 27% au lieu de 6%. Au-delà de ${b}, c'est 35,75%.`,
+  },
+  'zone.svsMin': {
+    en: `Minimum SVS ends`,
+    nl: `Einde minimum SVS`,
+    fr: `Fin du minimum SVS`,
+  },
+  'zoneTitle.svsMin': {
+    en: z => `Why does extra turnover cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra omzet meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi le chiffre d'affaires en plus coûte-t-il plus dès ${z.from} ?`,
+  },
+  'zoneBody.svsMin': {
+    en: (z, base, amt) => `SVS contributions are at least ${amt} a year, worked out on a base of ${base}. Below that point they stay the same whatever you invoice. From here on they grow with your income.`,
+    nl: (z, base, amt) => `De SVS-bijdragen zijn minstens ${amt} per jaar, berekend op een basis van ${base}. Onder dat punt blijven ze gelijk, wat je ook factureert. Vanaf hier groeien ze mee met je inkomen.`,
+    fr: (z, base, amt) => `Les cotisations SVS sont d'au moins ${amt} par an, calculées sur une base de ${base}. En dessous, elles ne changent pas, quoi que vous facturiez. À partir d'ici, elles augmentent avec votre revenu.`,
+  },
+  'zone.gfb': {
+    en: `Profit allowance full`,
+    nl: `Winstvrijstelling op`,
+    fr: `Abattement atteint`,
+  },
+  'zoneTitle.gfb': {
+    en: z => `Why the small step at ${z.from}?`,
+    nl: z => `Waarom de kleine sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la petite marche à ${z.from} ?`,
+  },
+  'zoneBody.gfb': {
+    en: (z, base, top) => `Until here, 15% of each extra euro of profit was free of income tax and lowered your SVS too. That stops at ${base} of profit, when the allowance reaches its top of ${top}. From here on the whole euro counts.`,
+    nl: (z, base, top) => `Tot hier was 15% van elke extra euro winst vrij van inkomstenbelasting, en dat verlaagde ook je SVS. Dat stopt bij ${base} winst, als de vrijstelling haar maximum van ${top} bereikt. Vanaf hier telt de hele euro mee.`,
+    fr: (z, base, top) => `Jusqu'ici, 15% de chaque euro de bénéfice en plus étaient sans impôt et réduisaient aussi la SVS. Cela s'arrête à ${base} de bénéfice, quand l'abattement atteint son maximum de ${top}. À partir d'ici, l'euro entier compte.`,
+  },
+  'zone.svsMax': {
+    en: `SVS ceiling`,
+    nl: `SVS-plafond`,
+    fr: `Plafond SVS`,
+  },
+  'zoneTitle.svsMax': {
+    en: z => `Why does extra turnover cost less from ${z.from}?`,
+    nl: z => `Waarom kost extra omzet minder vanaf ${z.from}?`,
+    fr: z => `Pourquoi le chiffre d'affaires en plus coûte-t-il moins dès ${z.from} ?`,
+  },
+  'zoneBody.svsMax': {
+    en: (z, c) => `SVS contributions are only due on a base of up to ${c} a year. Once you reach it they stop growing, and only income tax is left on extra turnover.`,
+    nl: (z, c) => `SVS-bijdragen zijn alleen verschuldigd op een basis tot ${c} per jaar. Eenmaal daar groeien ze niet meer, en blijft op extra omzet alleen inkomstenbelasting over.`,
+    fr: (z, c) => `Les cotisations SVS ne sont dues que sur une base allant jusqu'à ${c} par an. Une fois atteinte, elles n'augmentent plus, et seul l'impôt reste sur le chiffre d'affaires en plus.`,
   },
 };

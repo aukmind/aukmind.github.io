@@ -7,7 +7,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['pwc', 'https://taxsummaries.pwc.com/canada/individual/other-taxes'],
     ['incl', 'https://taxsummaries.pwc.com/canada/individual/income-determination'],
     ['eat', 'https://www.ontario.ca/page/estate-administration-tax'],
-    ['t4127', 'https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html'],
+    ['probate', 'https://www.taxtips.ca/willsandestates/probate-fees-by-province-territory.htm'],
+    ['nb', 'https://www.gnb.ca/content/cour/en/probate-court.html'],
+    ['t4127', 'https://www.canada.ca/content/dam/cra-arc/formspubs/pub/t4127-jan/t4127-01-26e.pdf'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -50,15 +52,15 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     AB: E => tiers(E, [[10000, 35], [25000, 135], [125000, 275], [250000, 400]], () => 525),
     BC: E => E <= 25000 ? 0 : 200 + .006 * (Math.min(E, 50000) - 25000) + .014 * Math.max(0, E - 50000),
     MB: () => 0,
-    NB: E => tiers(E, [[5000, 25], [10000, 50], [15000, 75], [20000, 100]], x => .005 * x),
+    NB: E => 200 + .005 * Math.max(0, Math.min(E, 100000) - 20000) + .015 * Math.max(0, E - 100000),
     NL: E => 60 + .006 * Math.max(0, E - 1000),
     NS: E => tiers(E, [[10000, 85.60], [25000, 215.20], [50000, 358.15], [100000, 1002.65]], x => 1002.65 + .01695 * (x - 100000)),
-    NT: E => tiers(E, [[10000, 30], [25000, 110], [125000, 220], [250000, 340]], () => 440),
-    NU: E => tiers(E, [[10000, 30], [25000, 110], [125000, 220], [250000, 340]], () => 440),
+    NT: E => tiers(E, [[10000, 30], [25000, 110], [125000, 215], [250000, 325]], () => 435),
+    NU: E => tiers(E, [[10000, 30], [25000, 110], [125000, 215], [250000, 325]], () => 425),
     ON: E => .015 * Math.max(0, E - 50000),
     PE: E => tiers(E, [[10000, 50], [25000, 100], [50000, 200], [100000, 400]], x => 400 + .004 * (x - 100000)),
     QC: () => 0,
-    SK: E => .007 * E,
+    SK: E => 200 + .007 * E,
     YT: E => E > 25000 ? 140 : 0,
   };
 
@@ -91,7 +93,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   };
 
   return {
-    GAPS: ['probateFees', 'nunavut', 'finalReturn', 'oneHeir', 'notCounted'],
+    GAPS: ['probateFees', 'finalReturn', 'oneHeir', 'notCounted'],
     SOURCES, currency: 'CAD', nextStep: 1000,
     state: { share: 1000000, rel: 'child', prov: 'ON', gains: 200000, rrsp: 300000 },
     urlFields: {

@@ -23,9 +23,9 @@ window.TAX_STRINGS = {
   'cls.III': { en: 'Class III', nl: 'Klasse III', fr: 'Classe III' },
   age: { en: 'Your age', nl: 'Je leeftijd', fr: 'Votre âge' },
   ageHint: {
-    en: 'Children up to 27 get an extra tax-free amount to help pay for their living, from 52 000 € (age 5 or under) down to 10 300 €.',
-    nl: 'Kinderen tot 27 krijgen een extra vrijgesteld bedrag om in hun levensonderhoud te voorzien, van € 52.000 (5 jaar of jonger) tot € 10.300.',
-    fr: 'Les enfants jusqu\'à 27 ans ont un montant sans impôt en plus pour leurs frais de vie, de 52 000 € (5 ans ou moins) à 10 300 €.',
+    en: 'Children under 27 get an extra tax-free amount to help pay for their living, from 52 000 € (age 5 or under) down to 10 300 €.',
+    nl: 'Kinderen jonger dan 27 krijgen een extra vrijgesteld bedrag om in hun levensonderhoud te voorzien, van € 52.000 (5 jaar of jonger) tot € 10.300.',
+    fr: 'Les enfants de moins de 27 ans ont un montant sans impôt en plus pour leurs frais de vie, de 52 000 € (5 ans ou moins) à 10 300 €.',
   },
   rep: { en: 'My parent (their child) died before them', nl: 'Mijn ouder (hun kind) overleed vóór hen', fr: 'Mon parent (leur enfant) est décédé avant eux' },
   repHint: {
@@ -86,11 +86,11 @@ window.TAX_STRINGS = {
     fr: 'Classe I : conjoint, enfants et beaux-enfants, leurs enfants et petits-enfants, parents et grands-parents. Classe II : frères et sœurs, neveux et nièces, beaux-parents, belle-famille, ex-conjoint. Classe III : tous les autres, un concubin aussi.',
   },
   'allow.partner': { en: 'Spouse or registered partner: 500 000 €, plus 256 000 € extra for their living.', nl: 'Echtgeno(o)t(e) of geregistreerde partner: € 500.000, plus € 256.000 extra voor het levensonderhoud.', fr: 'Conjoint ou partenaire enregistré : 500 000 €, plus 256 000 € en plus pour les frais de vie.' },
-  'allow.child': { en: 'Child or stepchild: 400 000 €, plus 10 300 € to 52 000 € up to age 27.', nl: 'Kind of stiefkind: € 400.000, plus € 10.300 tot € 52.000 tot 27 jaar.', fr: 'Enfant ou beau-fils, belle-fille : 400 000 €, plus 10 300 € à 52 000 € jusqu\'à 27 ans.' },
+  'allow.child': { en: 'Child or stepchild: 400 000 €, plus 10 300 € to 52 000 € while under 27.', nl: 'Kind of stiefkind: € 400.000, plus € 10.300 tot € 52.000 zolang het jonger is dan 27.', fr: 'Enfant ou beau-fils, belle-fille : 400 000 €, plus 10 300 € à 52 000 € avant 27 ans.' },
   'allow.grandchild': { en: 'Grandchild: 200 000 € (400 000 € if their parent died first). Parents and grandparents: 100 000 €.', nl: 'Kleinkind: € 200.000 (€ 400.000 als hun ouder eerst overleed). Ouders en grootouders: € 100.000.', fr: 'Petit-enfant : 200 000 € (400 000 € si son parent est décédé avant). Parents et grands-parents : 100 000 €.' },
   'allow.other': { en: 'Classes II and III, an unmarried partner too: 20 000 €.', nl: 'Klassen II en III, ook een ongehuwde partner: € 20.000.', fr: 'Classes II et III, un concubin aussi : 20 000 €.' },
   'allow.vers': { en: 'The extra amounts for living are lowered by the total value of tax-free pensions you get because of the death.', nl: 'De extra bedragen voor levensonderhoud gaan omlaag met de totale waarde van belastingvrije pensioenen die je door het overlijden krijgt.', fr: 'Les montants en plus pour les frais de vie baissent de la valeur totale des pensions non imposées reçues à cause du décès.' },
-  'allow.home': { en: 'Family home: tax-free for a spouse, and for a child up to 200 m², if they live in it for 10 years. Household goods up to 41 000 € (class I) are tax-free too.', nl: 'Gezinswoning: belastingvrij voor een partner, en voor een kind tot 200 m², als ze er 10 jaar wonen. Huisraad tot € 41.000 (klasse I) is ook belastingvrij.', fr: 'Logement familial : sans impôt pour le conjoint, et pour un enfant jusqu\'à 200 m², s\'il y vit 10 ans. Le mobilier jusqu\'à 41 000 € (classe I) est aussi sans impôt.' },
+  'allow.home': { en: 'Family home: tax-free for a spouse, and for a child (or a grandchild whose parent died first) up to 200 m², if they live in it for 10 years. Household goods up to 41 000 € (class I) are tax-free too.', nl: 'Gezinswoning: belastingvrij voor een partner, en voor een kind (of een kleinkind wiens ouder eerst overleed) tot 200 m², als ze er 10 jaar wonen. Huisraad tot € 41.000 (klasse I) is ook belastingvrij.', fr: 'Logement familial : sans impôt pour le conjoint, et pour un enfant (ou un petit-enfant dont le parent est décédé avant) jusqu\'à 200 m², s\'il y vit 10 ans. Le mobilier jusqu\'à 41 000 € (classe I) est aussi sans impôt.' },
   'allow.relief': { en: 'If you are just above a band limit, the extra tax can\'t be more than half (or three quarters, when the rate is above 30%) of the amount over that limit.', nl: 'Zit je net boven een schijfgrens, dan kan de extra belasting niet meer zijn dan de helft (of drie vierde, als het tarief boven 30% ligt) van het bedrag boven die grens.', fr: 'Si vous êtes juste au-dessus d\'un seuil, l\'impôt en plus ne peut pas dépasser la moitié (ou les trois quarts, quand le taux dépasse 30%) du montant au-delà de ce seuil.' },
   refNote: {
     en: 'The tax-free amounts haven\'t changed since 2009. No new law for 2026. In October 2026 the Constitutional Court heard cases about the tax break for businesses.',

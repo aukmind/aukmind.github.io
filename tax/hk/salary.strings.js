@@ -1,6 +1,11 @@
 window.TAX_STRINGS = {
   title: { en: `Hong Kong Buying Power`, nl: `Koopkracht in Hongkong`, fr: `Pouvoir d'achat à Hong Kong` },
   eyebrow: { en: `Hong Kong SAR · 2026/27 · employee`, nl: `Hongkong · 2026/27 · werknemer`, fr: `Hong Kong · 2026/27 · salarié` },
+  'f.eyebrow': {
+    en: `Hong Kong SAR · 2026/27 · freelancer`,
+    nl: `Hongkong · 2026/27 · zelfstandige`,
+    fr: `Hong Kong · 2026/27 · indépendant`,
+  },
   eyebrowMinister: { en: `Hong Kong SAR · 2026/27 · public office`, nl: `Hongkong · 2026/27 · openbaar ambt`, fr: `Hong Kong · 2026/27 · fonction publique` },
   lead: {
     en: `Everything the law takes from a salary in Hong Kong for the 2026/27 tax year, from what your employer pays to what you can buy. Income tax is low and can never go above a fixed 15%. You and your employer each put 5% into a retirement fund (the MPF), up to a limit. There is no VAT.`,
@@ -9,7 +14,6 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
     en: `Married. Each spouse can be taxed alone, or both together. The page uses whichever costs less.`,
     nl: `Gehuwd. Elke echtgenoot kan apart belast worden, of jullie samen. De pagina neemt wat het minst kost.`,
@@ -37,18 +41,18 @@ window.TAX_STRINGS = {
     fr: `Salaire annuel. Le montant officiel est rempli par défaut.`,
   },
   'tip.ministerRules': {
-    en: `Monthly pay, as told to the Legislative Council (LegCo) in December 2024: Chief Executive HK$469,495, Chief Secretary HK$417,330, Financial Secretary HK$403,215, Secretary for Justice HK$389,580, Deputy Secretaries HK$382,990. These were frozen for 2025-26. Nobody has confirmed a change for 2026-27. A LegCo member earns HK$110,530 a month and its President HK$221,060 (October 2026). They also get a 15% bonus at the end of their term, which is not counted here. All of them pay income tax like any employee. Officials are shown paying into the MPF retirement fund, LegCo members are not.`,
-    nl: `Maandloon zoals meegedeeld aan de Legislative Council (LegCo) in december 2024: Chief Executive HK$ 469.495, Chief Secretary HK$ 417.330, Financial Secretary HK$ 403.215, Secretary for Justice HK$ 389.580, adjunct-secretarissen HK$ 382.990. Die lonen werden bevroren voor 2025-26. Niemand heeft een wijziging voor 2026-27 bevestigd. Een LegCo-lid verdient HK$ 110.530 per maand en de voorzitter HK$ 221.060 (oktober 2026). Ze krijgen ook een premie van 15% op het einde van hun mandaat, die hier niet meetelt. Ze betalen allemaal inkomstenbelasting zoals elke werknemer. Ambtenaren storten hier in het MPF-pensioenfonds, LegCo-leden niet.`,
-    fr: `Salaire mensuel communiqué au Legislative Council (LegCo) en décembre 2024 : Chef de l'exécutif 469 495 HK$, Secrétaire en chef 417 330 HK$, Secrétaire aux Finances 403 215 HK$, Secrétaire à la Justice 389 580 HK$, secrétaires adjoints 382 990 HK$. Ces salaires ont été gelés pour 2025-26. Aucune hausse n'est confirmée pour 2026-27. Un membre du LegCo touche 110 530 HK$ par mois et son président 221 060 HK$ (octobre 2026). Ils reçoivent aussi une prime de 15% en fin de mandat, non comptée ici. Tous paient l'impôt sur le revenu comme un salarié. Les responsables cotisent ici au fonds de retraite MPF, les membres du LegCo non.`,
+    en: `Monthly pay since 1 July 2026: Chief Executive HK$475,598, Chief Secretary HK$422,755, Financial Secretary HK$408,457, Secretary for Justice HK$394,645, Deputy Secretaries HK$387,969. That is the December 2024 pay told to the Legislative Council (LegCo), frozen in 2025-26, plus the 1.3% rise of July 2026. A LegCo member earns HK$110,530 a month and its President HK$221,060 (October 2026). They also get a 15% bonus at the end of their term, which is not counted here. All of them pay income tax like any employee. The government pays into the MPF retirement fund for its officials. LegCo members have no MPF.`,
+    nl: `Maandloon sinds 1 juli 2026: Chief Executive HK$ 475.598, Chief Secretary HK$ 422.755, Financial Secretary HK$ 408.457, Secretary for Justice HK$ 394.645, adjunct-secretarissen HK$ 387.969. Dat is het loon van december 2024 dat aan de Legislative Council (LegCo) werd meegedeeld, bevroren in 2025-26, plus de verhoging van 1,3% in juli 2026. Een LegCo-lid verdient HK$ 110.530 per maand en de voorzitter HK$ 221.060 (oktober 2026). Ze krijgen ook een premie van 15% op het einde van hun mandaat, die hier niet meetelt. Ze betalen allemaal inkomstenbelasting zoals elke werknemer. De overheid stort voor haar bewindslieden in het MPF-pensioenfonds. LegCo-leden hebben geen MPF.`,
+    fr: `Salaire mensuel depuis le 1er juillet 2026 : Chef de l'exécutif 475 598 HK$, Secrétaire en chef 422 755 HK$, Secrétaire aux Finances 408 457 HK$, Secrétaire à la Justice 394 645 HK$, secrétaires adjoints 387 969 HK$. C'est la paie de décembre 2024 communiquée au Legislative Council (LegCo), gelée en 2025-26, plus la hausse de 1,3% de juillet 2026. Un membre du LegCo touche 110 530 HK$ par mois et son président 221 060 HK$ (octobre 2026). Ils reçoivent aussi une prime de 15% en fin de mandat, non comptée ici. Tous paient l'impôt sur le revenu comme un salarié. L'État cotise au fonds de retraite MPF pour ses responsables. Les membres du LegCo n'ont pas de MPF.`,
   },
   'bd.minGross': { en: `Salary`, nl: `Salaris`, fr: `Rémunération` },
   'bd.minEr': { en: `Government MPF contribution`, nl: `MPF-bijdrage van de overheid`, fr: `Cotisation MPF de l'État` },
   'bd.minEe': { en: `Your MPF contribution`, nl: `Jouw MPF-bijdrage`, fr: `Votre cotisation MPF` },
   'bd.stateCost': { en: `Total paid by the government`, nl: `Totaal betaald door de overheid`, fr: `Total payé par l'État` },
   'tip.minGross': {
-    en: `The monthly salary of the job, as told to LegCo in December 2024, times 12. It was frozen in 2025-26.`,
-    nl: `Het maandloon van de functie, zoals meegedeeld aan de LegCo in december 2024, maal 12. Het werd bevroren in 2025-26.`,
-    fr: `Le salaire mensuel du poste, communiqué au LegCo en décembre 2024, fois 12. Il a été gelé en 2025-26.`,
+    en: `The monthly salary of the job since 1 July 2026, times 12: the December 2024 amount plus 1.3%.`,
+    nl: `Het maandloon van de functie sinds 1 juli 2026, maal 12: het bedrag van december 2024 plus 1,3%.`,
+    fr: `Le salaire mensuel du poste depuis le 1er juillet 2026, fois 12 : le montant de décembre 2024 plus 1,3%.`,
   },
   'tip.minGrossLegco': {
     en: `The monthly pay of a member of the eighth LegCo, times 12. It goes up with prices every October. The 15% end-of-term bonus and the medical allowance are left out.`,
@@ -61,9 +65,9 @@ window.TAX_STRINGS = {
     fr: `Rémunération + ce que l'État verse en plus au MPF. Les taux « travail » et « total » sont calculés sur ce montant.`,
   },
   'tip.minEr': {
-    en: `Shown like any employer pays it: 5% of pay, counting at most HK$30,000 a month. Nobody has confirmed this for political appointees.`,
-    nl: `Berekend zoals elke werkgever het betaalt: 5% van het loon, met hoogstens HK$ 30.000 per maand meegeteld. Niemand heeft dit bevestigd voor politiek benoemde bewindslieden.`,
-    fr: `Calculée comme pour tout employeur : 5% de la paie, avec au plus 30 000 HK$ par mois pris en compte. Ce n'est pas confirmé pour les responsables nommés politiquement.`,
+    en: `The government pays into the MPF for its officials, like any employer: 5% of pay, counting at most HK$30,000 a month.`,
+    nl: `De overheid stort voor haar bewindslieden in het MPF, zoals elke werkgever: 5% van het loon, met hoogstens HK$ 30.000 per maand meegeteld.`,
+    fr: `L'État cotise au MPF pour ses responsables, comme tout employeur : 5% de la paie, avec au plus 30 000 HK$ par mois pris en compte.`,
   },
   'tip.minErLegco': {
     en: `LegCo members are not employees, so there is no MPF. Their 15% end-of-term bonus takes its place.`,
@@ -71,9 +75,9 @@ window.TAX_STRINGS = {
     fr: `Les membres du LegCo ne sont pas salariés, donc pas de MPF. Leur prime de fin de mandat de 15% en tient lieu.`,
   },
   'tip.minEe': {
-    en: `5% of pay, counting at most HK$30,000 a month, so HK$1,500 a month. Nobody has confirmed this for political appointees.`,
-    nl: `5% van het loon, met hoogstens HK$ 30.000 per maand meegeteld, dus HK$ 1.500 per maand. Niemand heeft dit bevestigd voor politiek benoemde bewindslieden.`,
-    fr: `5% de la paie, avec au plus 30 000 HK$ par mois pris en compte, soit 1 500 HK$ par mois. Ce n'est pas confirmé pour les responsables nommés politiquement.`,
+    en: `5% of pay, counting at most HK$30,000 a month, so HK$1,500 a month.`,
+    nl: `5% van het loon, met hoogstens HK$ 30.000 per maand meegeteld, dus HK$ 1.500 per maand.`,
+    fr: `5% de la paie, avec au plus 30 000 HK$ par mois pris en compte, soit 1 500 HK$ par mois.`,
   },
   'tip.minEeLegco': {
     en: `LegCo members pay no MPF.`,
@@ -90,11 +94,31 @@ window.TAX_STRINGS = {
   'stat.dsec': { en: `Deputy Secretary`, nl: `Adjunct-secretaris`, fr: `Secrétaire adjoint` },
   'stat.pres': { en: `LegCo President`, nl: `Voorzitter van de LegCo`, fr: `Président du LegCo` },
   'stat.legco': { en: `LegCo member`, nl: `Lid van de LegCo`, fr: `Membre du LegCo` },
-  'pol.stat.ce': { en: `Monthly salary × 12 (December 2024, frozen in 2025-26)`, nl: `Maandloon × 12 (december 2024, bevroren in 2025-26)`, fr: `Salaire mensuel × 12 (décembre 2024, gelé en 2025-26)` },
-  'pol.stat.cs': { en: `Monthly salary × 12 (December 2024, frozen in 2025-26)`, nl: `Maandloon × 12 (december 2024, bevroren in 2025-26)`, fr: `Salaire mensuel × 12 (décembre 2024, gelé en 2025-26)` },
-  'pol.stat.fs': { en: `Monthly salary × 12 (December 2024, frozen in 2025-26)`, nl: `Maandloon × 12 (december 2024, bevroren in 2025-26)`, fr: `Salaire mensuel × 12 (décembre 2024, gelé en 2025-26)` },
-  'pol.stat.sj': { en: `Monthly salary × 12 (December 2024, frozen in 2025-26)`, nl: `Maandloon × 12 (december 2024, bevroren in 2025-26)`, fr: `Salaire mensuel × 12 (décembre 2024, gelé en 2025-26)` },
-  'pol.stat.dsec': { en: `Monthly salary × 12 (December 2024, frozen in 2025-26)`, nl: `Maandloon × 12 (december 2024, bevroren in 2025-26)`, fr: `Salaire mensuel × 12 (décembre 2024, gelé en 2025-26)` },
+  'pol.stat.ce': {
+    en: `Monthly salary × 12 (since July 2026)`,
+    nl: `Maandloon × 12 (sinds juli 2026)`,
+    fr: `Salaire mensuel × 12 (depuis juillet 2026)`,
+  },
+  'pol.stat.cs': {
+    en: `Monthly salary × 12 (since July 2026)`,
+    nl: `Maandloon × 12 (sinds juli 2026)`,
+    fr: `Salaire mensuel × 12 (depuis juillet 2026)`,
+  },
+  'pol.stat.fs': {
+    en: `Monthly salary × 12 (since July 2026)`,
+    nl: `Maandloon × 12 (sinds juli 2026)`,
+    fr: `Salaire mensuel × 12 (depuis juillet 2026)`,
+  },
+  'pol.stat.sj': {
+    en: `Monthly salary × 12 (since July 2026)`,
+    nl: `Maandloon × 12 (sinds juli 2026)`,
+    fr: `Salaire mensuel × 12 (depuis juillet 2026)`,
+  },
+  'pol.stat.dsec': {
+    en: `Monthly salary × 12 (since July 2026)`,
+    nl: `Maandloon × 12 (sinds juli 2026)`,
+    fr: `Salaire mensuel × 12 (depuis juillet 2026)`,
+  },
   'pol.stat.pres': { en: `Monthly pay × 12 (October 2026)`, nl: `Maandvergoeding × 12 (oktober 2026)`, fr: `Rémunération mensuelle × 12 (octobre 2026)` },
   'pol.stat.legco': { en: `Monthly pay × 12 (October 2026)`, nl: `Maandvergoeding × 12 (oktober 2026)`, fr: `Rémunération mensuelle × 12 (octobre 2026)` },
   'polNote.pao': {
@@ -112,50 +136,195 @@ window.TAX_STRINGS = {
     nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Het loon is per jaar, op de grafiek gedeeld door 12. Elk staat waar een werknemer evenveel netto zou overhouden. Zie ${links}.`,
     fr: links => `Survolez un nom pour les détails, cliquez pour zoomer. La paie est annuelle, divisée par 12 sur le graphique. Chacun est placé là où un salarié toucherait le même net. Voir ${links}.`,
   },
-  'src.pol.ce': { en: `The Standard: top officials' salaries (2024)`, nl: `The Standard: lonen van topambtenaren (2024)`, fr: `The Standard : salaires des hauts responsables (2024)` },
-  'src.pol.cs': { en: `The Standard: top officials' salaries (2024)`, nl: `The Standard: lonen van topambtenaren (2024)`, fr: `The Standard : salaires des hauts responsables (2024)` },
-  'src.pol.fs': { en: `The Standard: top officials' salaries (2024)`, nl: `The Standard: lonen van topambtenaren (2024)`, fr: `The Standard : salaires des hauts responsables (2024)` },
-  'src.pol.sj': { en: `The Standard: top officials' salaries (2024)`, nl: `The Standard: lonen van topambtenaren (2024)`, fr: `The Standard : salaires des hauts responsables (2024)` },
-  'src.pol.dsec': { en: `The Standard: top officials' salaries (2024)`, nl: `The Standard: lonen van topambtenaren (2024)`, fr: `The Standard : salaires des hauts responsables (2024)` },
+  'src.pol.ce': {
+    en: `SCMP: 1.3% pay rise for top officials (2026)`,
+    nl: `SCMP: 1,3% opslag voor topambtenaren (2026)`,
+    fr: `SCMP : hausse de 1,3% pour les hauts responsables (2026)`,
+  },
+  'src.pol.cs': {
+    en: `SCMP: 1.3% pay rise for top officials (2026)`,
+    nl: `SCMP: 1,3% opslag voor topambtenaren (2026)`,
+    fr: `SCMP : hausse de 1,3% pour les hauts responsables (2026)`,
+  },
+  'src.pol.fs': {
+    en: `SCMP: 1.3% pay rise for top officials (2026)`,
+    nl: `SCMP: 1,3% opslag voor topambtenaren (2026)`,
+    fr: `SCMP : hausse de 1,3% pour les hauts responsables (2026)`,
+  },
+  'src.pol.sj': {
+    en: `SCMP: 1.3% pay rise for top officials (2026)`,
+    nl: `SCMP: 1,3% opslag voor topambtenaren (2026)`,
+    fr: `SCMP : hausse de 1,3% pour les hauts responsables (2026)`,
+  },
+  'src.pol.dsec': {
+    en: `SCMP: 1.3% pay rise for top officials (2026)`,
+    nl: `SCMP: 1,3% opslag voor topambtenaren (2026)`,
+    fr: `SCMP : hausse de 1,3% pour les hauts responsables (2026)`,
+  },
   'src.pol.pres': { en: `LegCo: Members' remuneration package (2026)`, nl: `LegCo: vergoedingen van de leden (2026)`, fr: `LegCo : rémunération des membres (2026)` },
   'src.pol.legco': { en: `LegCo: Members' remuneration package (2026)`, nl: `LegCo: vergoedingen van de leden (2026)`, fr: `LegCo : rémunération des membres (2026)` },
-  bracketTop: { en: `standard rate`, nl: `standaardtarief`, fr: `taux standard` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why the steps between ${a} and ${b}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom de trappen tussen ${a} en ${b}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi des marches entre ${a} et ${b} ?` : `Que se passe-t-il aux bas salaires ?`,
+  'zone.wfa0': {
+    en: `Allowance: 3/4 rate`,
+    nl: `Toelage: 3/4`,
+    fr: `Allocation : 3/4`,
   },
-  trapBody: {
-    en: (a, b, mpf) => (b
-      ? `The Working Family Allowance pays low-income working households a fixed amount each month, plus more per child. It only counts household income after the MPF, and the limits depend on how many people live in the home. Above set limits it drops to 3/4, then half, then nothing. So earning one dollar more can cost you hundreds a month. It stops at ${b}. `
-      : `At the minimum wage (${a}, for 44 hours a week) your household already gets no Working Family Allowance, or you turned it off. `)
-      + `Income tax only starts well above that, once the tax-free amounts are used up. You start paying 5% into the MPF at ${mpf} a month, and then on your whole salary at once. Below that, only your employer pays in.`,
-    nl: (a, b, mpf) => (b
-      ? `De Working Family Allowance geeft werkende gezinnen met een laag inkomen elke maand een vast bedrag, plus meer per kind. Ze kijkt naar het gezinsinkomen na MPF, en de grenzen hangen af van hoeveel mensen er in het gezin wonen. Boven vaste grenzen zakt ze naar 3/4, dan de helft, dan niets. Eén dollar meer verdienen kan je dus honderden per maand kosten. Ze stopt bij ${b}. `
-      : `Bij het minimumloon (${a}, voor 44 uur per week) krijgt jouw gezin al geen Working Family Allowance meer, of je hebt ze uitgezet. `)
-      + `Inkomstenbelasting begint pas ruim daarboven, als de belastingvrije bedragen op zijn. Je begint 5% in het MPF te storten bij ${mpf} per maand, en dan meteen op je hele loon. Daaronder stort enkel je werkgever.`,
-    fr: (a, b, mpf) => (b
-      ? `La Working Family Allowance verse chaque mois un montant fixe aux foyers modestes qui travaillent, plus un supplément par enfant. Elle regarde le revenu du foyer après MPF, et les plafonds dépendent du nombre de personnes dans le foyer. Au-delà de seuils fixes, elle passe à 3/4, puis à la moitié, puis à rien. Gagner un dollar de plus peut donc vous coûter des centaines par mois. Elle s'arrête à ${b}. `
-      : `Au salaire minimum (${a}, pour 44 heures par semaine), votre foyer n'a déjà plus droit à la Working Family Allowance, ou vous l'avez désactivée. `)
-      + `L'impôt sur le revenu ne commence que bien plus haut, une fois les montants exonérés épuisés. Vous commencez à verser 5% au MPF à ${mpf} par mois, et alors d'un coup sur tout le salaire. En dessous, seul l'employeur cotise.`,
+  'zoneTitle.wfa0': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
   },
-  topTitle: {
-    en: top => `Why does the rate flatten from ${top}?`,
-    nl: top => `Waarom vlakt het tarief af vanaf ${top}?`,
-    fr: top => `Pourquoi le taux s'aplatit-il dès ${top} ?`,
+  'zoneBody.wfa0': {
+    en: (z, lost, limit, n) => `Your household (${n} ${n > 1 ? 'people' : 'person'}) passes the income limit of ${limit} a month. The Working Family Allowance drops from the full amount to 3/4, which is ${lost} a month less. So a small raise that crosses this point costs more than it brings in. The Working Family Allowance looks at household income after the MPF, and the limit depends on the number of people in the home.`,
+    nl: (z, lost, limit, n) => `Je gezin (${n} ${n > 1 ? 'personen' : 'persoon'}) gaat over de inkomensgrens van ${limit} per maand. De Working Family Allowance zakt van het volle bedrag naar 3/4, dat is ${lost} per maand minder. Een kleine opslag die dit punt overschrijdt, kost dus meer dan hij opbrengt. De Working Family Allowance kijkt naar het gezinsinkomen na het MPF, en de grens hangt af van het aantal mensen in huis.`,
+    fr: (z, lost, limit, n) => `Votre foyer (${n} ${n > 1 ? 'personnes' : 'personne'}) dépasse le plafond de revenu de ${limit} par mois. La Working Family Allowance passe du montant plein aux 3/4, soit ${lost} de moins par mois. Une petite hausse qui franchit ce point coûte donc plus qu'elle ne rapporte. La Working Family Allowance regarde le revenu du foyer après le MPF, et le plafond dépend du nombre de personnes dans le foyer.`,
   },
-  topBody: {
-    en: (top, std, cap) => `Income tax can never be more than 15% of your income before the tax-free amounts (16% on the part above ${std}). From ${top}, that 15% is less than the normal step-by-step tax, so it is what you pay. Each extra dollar is then taxed at 15% instead of 17%. Before that, the MPF stops growing once your pay passes ${cap} a month.`,
-    nl: (top, std, cap) => `Inkomstenbelasting kan nooit meer zijn dan 15% van je inkomen vóór de belastingvrije bedragen (16% op het deel boven ${std}). Vanaf ${top} is die 15% minder dan de gewone belasting per schijf, dus betaal je die. Elke extra dollar wordt dan belast tegen 15% in plaats van 17%. Al eerder stijgt het MPF niet meer zodra je loon boven ${cap} per maand gaat.`,
-    fr: (top, std, cap) => `L'impôt sur le revenu ne peut jamais dépasser 15% du revenu avant les montants exonérés (16% sur la part au-delà de ${std}). Dès ${top}, ces 15% sont inférieurs à l'impôt normal par tranches, c'est donc ce que vous payez. Chaque dollar en plus est alors taxé à 15% au lieu de 17%. Plus tôt déjà, le MPF cesse d'augmenter quand la paie dépasse ${cap} par mois.`,
+  'zone.wfa1': {
+    en: `Allowance: half rate`,
+    nl: `Toelage: de helft`,
+    fr: `Allocation : moitié`,
+  },
+  'zoneTitle.wfa1': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.wfa1': {
+    en: (z, lost, limit, n) => `Your household (${n} ${n > 1 ? 'people' : 'person'}) passes the income limit of ${limit} a month. The Working Family Allowance drops from 3/4 to half, which is ${lost} a month less. So a small raise that crosses this point costs more than it brings in. The Working Family Allowance looks at household income after the MPF, and the limit depends on the number of people in the home.`,
+    nl: (z, lost, limit, n) => `Je gezin (${n} ${n > 1 ? 'personen' : 'persoon'}) gaat over de inkomensgrens van ${limit} per maand. De Working Family Allowance zakt van 3/4 naar de helft, dat is ${lost} per maand minder. Een kleine opslag die dit punt overschrijdt, kost dus meer dan hij opbrengt. De Working Family Allowance kijkt naar het gezinsinkomen na het MPF, en de grens hangt af van het aantal mensen in huis.`,
+    fr: (z, lost, limit, n) => `Votre foyer (${n} ${n > 1 ? 'personnes' : 'personne'}) dépasse le plafond de revenu de ${limit} par mois. La Working Family Allowance passe des 3/4 à la moitié, soit ${lost} de moins par mois. Une petite hausse qui franchit ce point coûte donc plus qu'elle ne rapporte. La Working Family Allowance regarde le revenu du foyer après le MPF, et le plafond dépend du nombre de personnes dans le foyer.`,
+  },
+  'zone.wfa2': {
+    en: `Allowance stops`,
+    nl: `Toelage stopt`,
+    fr: `Fin de l'allocation`,
+  },
+  'zoneTitle.wfa2': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.wfa2': {
+    en: (z, lost, limit, n) => `Your household (${n} ${n > 1 ? 'people' : 'person'}) passes the income limit of ${limit} a month. The Working Family Allowance stops completely, which is ${lost} a month less. So a small raise that crosses this point costs more than it brings in. The Working Family Allowance looks at household income after the MPF, and the limit depends on the number of people in the home.`,
+    nl: (z, lost, limit, n) => `Je gezin (${n} ${n > 1 ? 'personen' : 'persoon'}) gaat over de inkomensgrens van ${limit} per maand. De Working Family Allowance stopt helemaal, dat is ${lost} per maand minder. Een kleine opslag die dit punt overschrijdt, kost dus meer dan hij opbrengt. De Working Family Allowance kijkt naar het gezinsinkomen na het MPF, en de grens hangt af van het aantal mensen in huis.`,
+    fr: (z, lost, limit, n) => `Votre foyer (${n} ${n > 1 ? 'personnes' : 'personne'}) dépasse le plafond de revenu de ${limit} par mois. La Working Family Allowance s'arrête complètement, soit ${lost} de moins par mois. Une petite hausse qui franchit ce point coûte donc plus qu'elle ne rapporte. La Working Family Allowance regarde le revenu du foyer après le MPF, et le plafond dépend du nombre de personnes dans le foyer.`,
+  },
+  'zone.mpfStart': {
+    en: `Your MPF starts`,
+    nl: `Jouw MPF begint`,
+    fr: `Votre MPF commence`,
+  },
+  'zoneTitle.mpfStart': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.mpfStart': {
+    en: (z, amt, fl) => `Below this ${fl ? 'income' : 'pay'} you put nothing into the MPF retirement fund${fl ? '' : ' (your employer already does)'}. From here you pay 5% on everything at once, not only on the part above. So ${amt} a month goes to your retirement account in one step.`,
+    nl: (z, amt, fl) => `Onder dit ${fl ? 'inkomen' : 'loon'} stort je niets in het MPF-pensioenfonds${fl ? '' : ' (je werkgever wel al)'}. Vanaf hier betaal je 5% op alles ineens, niet enkel op het deel erboven. Zo gaat er in één keer ${amt} per maand naar je pensioenrekening.`,
+    fr: (z, amt, fl) => `En dessous de ce ${fl ? 'revenu' : 'salaire'}, vous ne versez rien au fonds de retraite MPF${fl ? '' : ' (votre employeur, si)'}. À partir d'ici, vous payez 5% sur tout d'un coup, pas seulement sur la part au-dessus. ${amt} par mois partent donc d'un seul coup vers votre compte retraite.`,
+  },
+  'zone.together': {
+    en: `Taxed as a couple`,
+    nl: `Samen belast`,
+    fr: `Imposés ensemble`,
+  },
+  'zoneTitle.together': {
+    en: z => `Why the bump between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom de bult tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi la bosse entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.together': {
+    en: (z, allow, fl, start) => `While you earn little, it is cheaper to be taxed together${fl ? ' (joint personal assessment)' : ''}. The couple then shares ${allow} a year of tax-free income. From ${start} that is used up, and your ${fl ? 'profit' : 'pay'} goes through the tax steps on top of your spouse's income. From ${z.to} it is cheaper to be taxed apart: you get your own tax-free amount and start again at the lowest step.`,
+    nl: (z, allow, fl, start) => `Zolang je weinig verdient, is samen belast worden goedkoper${fl ? ' (gezamenlijke personal assessment)' : ''}. Het koppel deelt dan ${allow} per jaar aan belastingvrij inkomen. Vanaf ${start} is dat op, en gaat je ${fl ? 'winst' : 'loon'} door de schijven bovenop het inkomen van je partner. Vanaf ${z.to} is apart belast worden goedkoper: je krijgt je eigen belastingvrije bedrag en begint weer in de laagste schijf.`,
+    fr: (z, allow, fl, start) => `Tant que vous gagnez peu, être imposés ensemble coûte moins${fl ? ' (personal assessment commun)' : ''}. Le couple partage alors ${allow} par an de revenu exonéré. À partir de ${start}, ce montant est épuisé, et votre ${fl ? 'bénéfice' : 'salaire'} passe dans les tranches au-dessus du revenu de votre conjoint. À partir de ${z.to}, être imposés séparément coûte moins : vous avez votre propre montant exonéré et repartez de la tranche la plus basse.`,
+  },
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Belasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.taxStart': {
+    en: z => `Why the climb between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom de klim tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi la montée entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, allow, lo, hi, joint, fl, start) => `The first ${allow} a year ${joint ? 'you and your spouse earn together ' : ''}is tax-free${fl ? ' under personal assessment' : ''}. From ${start}, tax climbs in steps, from ${lo} to ${hi}. The top step only applies to the part above, not to all your income.`,
+    nl: (z, allow, lo, hi, joint, fl, start) => `De eerste ${allow} per jaar ${joint ? 'die jij en je partner samen verdienen, ' : ''}is belastingvrij${fl ? ' met personal assessment' : ''}. Vanaf ${start} klimt de belasting in schijven, van ${lo} tot ${hi}. De hoogste schijf geldt enkel voor het deel erboven, niet voor je hele inkomen.`,
+    fr: (z, allow, lo, hi, joint, fl, start) => `Les premiers ${allow} par an ${joint ? 'gagnés à deux avec votre conjoint ' : ''}ne sont pas imposés${fl ? ' avec le personal assessment' : ''}. À partir de ${start}, l'impôt monte par tranches, de ${lo} à ${hi}. La tranche la plus haute ne touche que la part au-dessus, pas tout votre revenu.`,
+  },
+  'zone.mpfCap': {
+    en: `MPF ceiling`,
+    nl: `Plafond MPF`,
+    fr: `Plafond du MPF`,
+  },
+  'zoneTitle.mpfCap': {
+    en: z => `Why does tax on a raise drop at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`,
+    fr: z => `Pourquoi l'impôt sur une hausse baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.mpfCap': {
+    en: (z, cap, max, fl) => `The MPF only counts the first ${cap} a month. Above it, ${fl ? 'your contribution stays' : 'you and your employer each stay'} at ${max} a month, so the MPF takes nothing from extra ${fl ? 'income' : 'pay'}. Only income tax is left.`,
+    nl: (z, cap, max, fl) => `Het MPF telt enkel de eerste ${cap} per maand mee. Daarboven ${fl ? 'blijft je bijdrage' : 'blijven jij en je werkgever elk'} op ${max} per maand, dus van extra ${fl ? 'inkomen' : 'loon'} gaat er niets meer naar het MPF. Enkel de inkomstenbelasting blijft over.`,
+    fr: (z, cap, max, fl) => `Le MPF ne compte que les premiers ${cap} par mois. Au-delà, ${fl ? 'votre cotisation reste' : 'vous et votre employeur restez chacun'} à ${max} par mois : le MPF ne prend plus rien sur ${fl ? 'un revenu' : 'un salaire'} en plus. Il ne reste que l'impôt sur le revenu.`,
+  },
+  'zone.std': {
+    en: `Flat rate cap`,
+    nl: `Vast tarief als grens`,
+    fr: `Taux fixe maximum`,
+  },
+  'zoneTitle.std': {
+    en: z => `Why does tax on a raise drop at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`,
+    fr: z => `Pourquoi l'impôt sur une hausse baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.std': {
+    en: (z, std, std2, lim, top) => `Income tax can never be more than a flat ${std} of your income before the tax-free amounts. From here that flat rate costs less than the normal steps, so it is what you pay. An extra dollar is taxed at ${std} instead of ${top}. Income above ${lim} a year is taxed at ${std2}.`,
+    nl: (z, std, std2, lim, top) => `Inkomstenbelasting kan nooit meer zijn dan een vaste ${std} van je inkomen vóór de belastingvrije bedragen. Vanaf hier kost dat vaste tarief minder dan de gewone schijven, dus betaal je dat. Een extra dollar wordt belast tegen ${std} in plaats van ${top}. Inkomen boven ${lim} per jaar wordt belast tegen ${std2}.`,
+    fr: (z, std, std2, lim, top) => `L'impôt sur le revenu ne peut jamais dépasser ${std} fixes du revenu avant les montants exonérés. À partir d'ici, ce taux fixe coûte moins que les tranches normales, c'est donc lui que vous payez. Un dollar en plus est taxé à ${std} au lieu de ${top}. Le revenu au-delà de ${lim} par an est taxé à ${std2}.`,
+  },
+  'zone.profits': {
+    en: `Profits tax wins`,
+    nl: `Profits tax wint`,
+    fr: `Profits tax gagnant`,
+  },
+  'zoneTitle.profits': {
+    en: z => `Why does tax on extra income drop at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op extra inkomen bij ${z.from}?`,
+    fr: z => `Pourquoi l'impôt sur un revenu en plus baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.profits': {
+    en: (z, low, top) => `Below this point you pay less with personal assessment, because of the tax-free amounts. Above it, plain profits tax is cheaper: ${low} on the whole profit, with nothing tax-free. So an extra dollar is taxed at ${low} instead of ${top}. The page switches for you. In real life you pay profits tax unless you ask for personal assessment on your tax return.`,
+    nl: (z, low, top) => `Onder dit punt betaal je minder met personal assessment, dankzij de belastingvrije bedragen. Erboven is de gewone profits tax goedkoper: ${low} op de hele winst, zonder belastingvrij deel. Een extra dollar wordt dus belast tegen ${low} in plaats van ${top}. De pagina wisselt voor jou. In het echt betaal je profits tax, tenzij je in je aangifte personal assessment vraagt.`,
+    fr: (z, low, top) => `En dessous de ce point, vous payez moins avec le personal assessment, grâce aux montants exonérés. Au-dessus, la profits tax simple coûte moins : ${low} sur tout le bénéfice, sans part exonérée. Un dollar en plus est donc taxé à ${low} au lieu de ${top}. La page choisit pour vous. En vrai, vous payez la profits tax, sauf si vous demandez le personal assessment dans votre déclaration.`,
+  },
+  'zone.twoTier': {
+    en: `Second profits rate`,
+    nl: `Tweede winsttarief`,
+    fr: `Second taux`,
+  },
+  'zoneTitle.twoTier': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.twoTier': {
+    en: (z, lim, low, high) => `Only the first ${lim} of profit a year is taxed at the reduced ${low}. The part above pays the normal ${high}.`,
+    nl: (z, lim, low, high) => `Enkel de eerste ${lim} winst per jaar wordt belast tegen het verlaagde tarief van ${low}. Het deel erboven betaalt de gewone ${high}.`,
+    fr: (z, lim, low, high) => `Seuls les premiers ${lim} de bénéfice par an sont taxés au taux réduit de ${low}. La part au-dessus paie le taux normal de ${high}.`,
   },
 
   // Components
   'comp.er': { en: `Employer MPF contribution`, nl: `MPF-bijdrage werkgever`, fr: `Cotisation MPF employeur` },
   'comp.ee': { en: `Your MPF contribution`, nl: `Jouw MPF-bijdrage`, fr: `Votre cotisation MPF` },
   'comp.ir': { en: `Salaries tax`, nl: `Loonbelasting`, fr: `Impôt sur les salaires` },
+  'comp.pt': {
+    en: `Profits tax or personal assessment`,
+    nl: `Profits tax of personal assessment`,
+    fr: `Profits tax ou personal assessment`,
+  },
   'comp.wfa': { en: `Working Family Allowance`, nl: `Working Family Allowance`, fr: `Working Family Allowance` },
   wfaReceived: { en: `+ Working Family Allowance`, nl: `+ Working Family Allowance`, fr: `+ Working Family Allowance` },
   wfaLost: { en: `Working Family Allowance your pay costs the household`, nl: `Working Family Allowance die je loon het gezin kost`, fr: `Working Family Allowance que votre salaire fait perdre au foyer` },
@@ -165,6 +334,76 @@ window.TAX_STRINGS = {
   'bd.allow': { en: `Tax-free allowances`, nl: `Belastingvrije bedragen`, fr: `Montants exonérés` },
   'bd.nci': { en: `Taxable income`, nl: `Belastbaar inkomen`, fr: `Revenu imposable` },
   'bd.irStd': { en: `Salaries tax (standard rate)`, nl: `Loonbelasting (standaardtarief)`, fr: `Impôt sur les salaires (taux standard)` },
+  'bd.irProfits': {
+    en: `Profits tax`,
+    nl: `Profits tax (winstbelasting)`,
+    fr: `Profits tax (impôt sur le bénéfice)`,
+  },
+  'bd.irPa': {
+    en: `Tax under personal assessment`,
+    nl: `Belasting met personal assessment`,
+    fr: `Impôt avec le personal assessment`,
+  },
+  'f.bd.netIncome': {
+    en: `Profit after MPF`,
+    nl: `Winst na MPF`,
+    fr: `Bénéfice après MPF`,
+  },
+  'f.bd.netIncomeJoint': {
+    en: `Profit after MPF + your spouse's income`,
+    nl: `Winst na MPF + inkomen van je partner`,
+    fr: `Bénéfice après MPF + revenu du conjoint`,
+  },
+  'fl.sole': {
+    en: `Sole proprietor`,
+    nl: `Eenmanszaak`,
+    fr: `Entreprise individuelle`,
+  },
+  'flHint.sole': {
+    en: `You run the business in your own name. The page takes profits tax or personal assessment, whichever costs less.`,
+    nl: `Je werkt op eigen naam. De pagina neemt profits tax of personal assessment, wat het minst kost.`,
+    fr: `Vous exercez en votre nom propre. La page prend la profits tax ou le personal assessment, selon ce qui coûte le moins.`,
+  },
+  'flTip.sole': {
+    en: `The simplest way to freelance: you register a business in your own name. Your profit normally pays profits tax: 7.5% on the first HK$2,000,000 a year, 15% above, with nothing tax-free. You can ask for personal assessment instead. Your profit is then taxed like a salary, with the same tax-free amounts and steps. You also pay 5% into the MPF yourself. Nobody adds an employer share.`,
+    nl: `De eenvoudigste manier om zelfstandig te werken: je registreert een zaak op je eigen naam. Op je winst betaal je normaal profits tax: 7,5% op de eerste HK$ 2.000.000 per jaar, 15% erboven, zonder belastingvrij deel. Je kunt ook personal assessment vragen. Dan wordt je winst belast zoals loon, met dezelfde belastingvrije bedragen en schijven. Je stort ook zelf 5% in het MPF. Niemand legt daar een werkgeversdeel bij.`,
+    fr: `La façon la plus simple d'être indépendant : vous enregistrez une activité à votre nom. Votre bénéfice paie normalement la profits tax : 7,5% sur les 2 000 000 premiers HK$ par an, 15% au-delà, sans part exonérée. Vous pouvez demander le personal assessment à la place. Le bénéfice est alors imposé comme un salaire, avec les mêmes montants exonérés et les mêmes tranches. Vous versez aussi vous-même 5% au MPF. Personne n'ajoute de part employeur.`,
+  },
+  'f.tip.joint': {
+    en: `Under profits tax your business is taxed alone, and your spouse on a salary can get the married tax-free amount, because you have no salary of your own. Under personal assessment, you can be taxed alone or together with your spouse. Alone, each of you gets the basic amount. Together, both incomes are added up, with one married amount. The page tries every combination and takes the cheapest for the couple.`,
+    nl: `Met profits tax wordt je zaak apart belast, en kan je partner met een loon het belastingvrije bedrag voor gehuwden krijgen, omdat jij geen loon hebt. Met personal assessment kun je apart of samen met je partner belast worden. Apart krijgt elk het basisbedrag. Samen worden beide inkomens opgeteld, met één bedrag voor gehuwden. De pagina probeert elke combinatie en neemt de goedkoopste voor het koppel.`,
+    fr: `Avec la profits tax, votre activité est imposée à part, et votre conjoint salarié peut recevoir le montant exonéré pour personne mariée, car vous n'avez pas de salaire. Avec le personal assessment, vous pouvez être imposé seul ou avec votre conjoint. Seul, chacun a le montant de base. Ensemble, les deux revenus sont additionnés, avec un seul montant pour personne mariée. La page essaie toutes les combinaisons et garde la moins chère pour le couple.`,
+  },
+  'f.tip.ee': {
+    en: (min, max, cap) => `You pay 5% of your income into your own MPF retirement account. Nothing under ${min} a year, and income above ${max} a year doesn't count, so never more than ${cap} a year. It is deducted before tax. It is forced saving more than a tax, but you can't take it out before 65.`,
+    nl: (min, max, cap) => `Je stort 5% van je inkomen op je eigen MPF-pensioenrekening. Niets onder ${min} per jaar, en inkomen boven ${max} per jaar telt niet mee, dus nooit meer dan ${cap} per jaar. Het gaat eraf voor de belasting. Het is eerder verplicht sparen dan belasting, maar je kunt het pas op je 65ste opnemen.`,
+    fr: (min, max, cap) => `Vous versez 5% de votre revenu sur votre propre compte retraite MPF. Rien en dessous de ${min} par an, et le revenu au-delà de ${max} par an ne compte pas : jamais plus de ${cap} par an. C'est déduit avant l'impôt. C'est une épargne forcée plus qu'un impôt, mais vous ne pouvez pas y toucher avant 65 ans.`,
+  },
+  'f.tip.netIncome': {
+    en: `Your turnover minus your own MPF. The page assumes you have no other business costs. This is what gets taxed.`,
+    nl: `Je omzet min je eigen MPF. De pagina neemt aan dat je geen andere beroepskosten hebt. Dit wordt belast.`,
+    fr: `Votre chiffre d'affaires moins votre MPF. La page suppose que vous n'avez pas d'autres frais. C'est ce montant qui est imposé.`,
+  },
+  'f.tip.pt': {
+    en: `There are two ways to be taxed, and the page takes the cheaper one. Profits tax: 7.5% on the first HK$2,000,000 of profit, 15% above, with nothing tax-free. Personal assessment: the same tax-free amounts, steps and 15% upper limit as a salary.`,
+    nl: `Je kunt op twee manieren belast worden, en de pagina neemt de goedkoopste. Profits tax: 7,5% op de eerste HK$ 2.000.000 winst, 15% erboven, zonder belastingvrij deel. Personal assessment: dezelfde belastingvrije bedragen, schijven en bovengrens van 15% als voor een loon.`,
+    fr: `Il y a deux façons d'être imposé, et la page prend la moins chère. Profits tax : 7,5% sur les 2 000 000 premiers HK$ de bénéfice, 15% au-delà, sans part exonérée. Personal assessment : les mêmes montants exonérés, tranches et limite de 15% que pour un salaire.`,
+  },
+  'f.tip.ptM': {
+    en: mode => ({ profits: 'Here, profits tax is cheaper.', pa: 'Here, personal assessment is cheaper.', paJoint: 'Here, personal assessment together with your spouse is cheaper.' })[mode],
+    nl: mode => ({ profits: 'Hier is profits tax goedkoper.', pa: 'Hier is personal assessment goedkoper.', paJoint: 'Hier is personal assessment samen met je partner goedkoper.' })[mode],
+    fr: mode => ({ profits: 'Ici, la profits tax coûte moins.', pa: 'Ici, le personal assessment coûte moins.', paJoint: 'Ici, le personal assessment avec votre conjoint coûte moins.' })[mode],
+  },
+  'f.tip.ptOther': {
+    en: `Profits tax on the same profit`,
+    nl: `Profits tax op dezelfde winst`,
+    fr: `Profits tax sur le même bénéfice`,
+  },
+  'f.tip.net': {
+    en: `Your turnover minus your MPF and tax, plus the Working Family Allowance if you get it. Tax is not taken along the way: you get a bill after the year ends, with an advance for the next one. So set money aside.`,
+    nl: `Je omzet min je MPF en belasting, plus de Working Family Allowance als je die krijgt. Er wordt onderweg geen belasting afgehouden: je krijgt een rekening na het jaar, met een voorschot voor het volgende. Zet dus geld opzij.`,
+    fr: `Votre chiffre d'affaires moins votre MPF et l'impôt, plus la Working Family Allowance si vous y avez droit. Rien n'est retenu en cours de route : vous recevez une facture après la fin de l'année, avec une avance pour la suivante. Mettez donc de l'argent de côté.`,
+  },
 
   // Tooltips
   'tip.f12': {
@@ -316,14 +555,17 @@ window.TAX_STRINGS = {
     en: { h: `3 · Mandatory Provident Fund (MPF, compulsory retirement savings)`, li: [
       `You pay <span class="num">5%</span> and your employer pays <span class="num">5%</span> of your monthly pay, counting at most <span class="num">HK$30,000</span> a month (so HK$1,500 each).`,
       `If you earn under <span class="num">HK$7,100</span> a month you pay nothing, but your employer still pays 5%.`,
+      `Since 1 May 2025, employers can no longer use their compulsory MPF payments to cover severance or long service pay for work done from that date.`,
     ] },
     nl: { h: `3 · Mandatory Provident Fund (MPF, verplicht pensioensparen)`, li: [
       `Jij betaalt <span class="num">5%</span> en je werkgever <span class="num">5%</span> van je maandloon, met hoogstens <span class="num">HK$ 30.000</span> per maand meegeteld (dus elk HK$ 1.500).`,
       `Verdien je minder dan <span class="num">HK$ 7.100</span> per maand, dan betaal jij niets, maar je werkgever wel 5%.`,
+      `Sinds 1 mei 2025 mogen werkgevers hun verplichte MPF-stortingen niet meer gebruiken om een ontslag- of anciënniteitsvergoeding te betalen voor werk vanaf die datum.`,
     ] },
     fr: { h: `3 · Mandatory Provident Fund (MPF, épargne retraite obligatoire)`, li: [
       `Vous payez <span class="num">5%</span> et votre employeur <span class="num">5%</span> de votre salaire mensuel, avec au plus <span class="num">30 000 HK$</span> par mois pris en compte (soit 1 500 HK$ chacun).`,
       `Si vous gagnez moins de <span class="num">7 100 HK$</span> par mois, vous ne payez rien, mais votre employeur paie toujours 5%.`,
+      `Depuis le 1er mai 2025, les employeurs ne peuvent plus utiliser leurs versements MPF obligatoires pour payer les indemnités de licenciement ou d'ancienneté liées au travail fait depuis cette date.`,
     ] },
   },
   'ref.wfa': {
@@ -340,28 +582,45 @@ window.TAX_STRINGS = {
       `Plafonds de revenu pour le montant plein : 12 500 HK$ (1 personne), 16 800 HK$ (2), 21 000 HK$ (3), 26 500 HK$ (4 et 5), 27 600 HK$ (6). La moitié est versée jusqu'à 17 500, 23 500, 29 400, 37 000 et 38 600 HK$.`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `5 · Freelancers (sole proprietors)`, li: [
+      `Profits tax: <span class="num">7.5%</span> on the first HK$2,000,000 of profit a year, <span class="num">15%</span> above. Nothing is tax-free.`,
+      `Or personal assessment, if you ask for it: the same tax-free amounts, steps and upper limit as in 1 and 2. A couple can do it alone or together.`,
+      `Your own MPF: <span class="num">5%</span> of income between HK$85,200 and HK$360,000 a year, counted from the first dollar, so at most HK$18,000. Nothing if you earn less.`,
+    ] },
+    nl: { h: `5 · Zelfstandigen (eenmanszaak)`, li: [
+      `Profits tax: <span class="num">7,5%</span> op de eerste HK$ 2.000.000 winst per jaar, <span class="num">15%</span> erboven. Er is geen belastingvrij deel.`,
+      `Of personal assessment, als je erom vraagt: dezelfde belastingvrije bedragen, schijven en bovengrens als in 1 en 2. Een koppel kan dat apart of samen doen.`,
+      `Je eigen MPF: <span class="num">5%</span> van je inkomen tussen HK$ 85.200 en HK$ 360.000 per jaar, geteld vanaf de eerste dollar, dus hoogstens HK$ 18.000. Niets als je minder verdient.`,
+    ] },
+    fr: { h: `5 · Indépendants (entreprise individuelle)`, li: [
+      `Profits tax : <span class="num">7,5%</span> sur les 2 000 000 premiers HK$ de bénéfice par an, <span class="num">15%</span> au-delà. Rien n'est exonéré.`,
+      `Ou le personal assessment, sur demande : les mêmes montants exonérés, tranches et limite qu'aux points 1 et 2. Un couple peut le faire séparément ou ensemble.`,
+      `Votre propre MPF : <span class="num">5%</span> d'un revenu entre 85 200 HK$ et 360 000 HK$ par an, compté dès le premier dollar, donc au plus 18 000 HK$. Rien si vous gagnez moins.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `5 · No VAT`, li: [
+    en: { h: `6 · No VAT`, li: [
       `Hong Kong has no VAT or sales tax. The slider starts at 0. Move it to compare with a country that has one.`,
     ] },
-    nl: { h: `5 · Geen btw`, li: [
+    nl: { h: `6 · Geen btw`, li: [
       `Hongkong heeft geen btw of omzetbelasting. De schuifregelaar begint op 0. Verschuif hem om te vergelijken met een land dat er wel een heeft.`,
     ] },
-    fr: { h: `5 · Pas de TVA`, li: [
+    fr: { h: `6 · Pas de TVA`, li: [
       `Hong Kong n'a ni TVA ni taxe sur les ventes. Le curseur commence à 0. Déplacez-le pour comparer avec un pays qui en a une.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `6 · Public offices`, li: [
-      `Chief Executive <span class="num">HK$469,495</span> a month, Chief Secretary HK$417,330, Financial Secretary HK$403,215, Secretary for Justice HK$389,580, Deputy Secretaries HK$382,990 (December 2024, frozen in 2025-26).`,
+    en: { h: `7 · Public offices`, li: [
+      `Chief Executive <span class="num">HK$475,598</span> a month, Chief Secretary HK$422,755, Financial Secretary HK$408,457, Secretary for Justice HK$394,645, Deputy Secretaries HK$387,969 (since July 2026).`,
       `LegCo member <span class="num">HK$110,530</span> a month, President HK$221,060 (October 2026), plus a 15% bonus at the end of the term.`,
     ] },
-    nl: { h: `6 · Openbare ambten`, li: [
-      `Chief Executive <span class="num">HK$ 469.495</span> per maand, Chief Secretary HK$ 417.330, Financial Secretary HK$ 403.215, Secretary for Justice HK$ 389.580, adjunct-secretarissen HK$ 382.990 (december 2024, bevroren in 2025-26).`,
+    nl: { h: `7 · Openbare ambten`, li: [
+      `Chief Executive <span class="num">HK$ 475.598</span> per maand, Chief Secretary HK$ 422.755, Financial Secretary HK$ 408.457, Secretary for Justice HK$ 394.645, adjunct-secretarissen HK$ 387.969 (sinds juli 2026).`,
       `LegCo-lid <span class="num">HK$ 110.530</span> per maand, voorzitter HK$ 221.060 (oktober 2026), plus een premie van 15% op het einde van het mandaat.`,
     ] },
-    fr: { h: `6 · Fonctions publiques`, li: [
-      `Chef de l'exécutif <span class="num">469 495 HK$</span> par mois, Secrétaire en chef 417 330 HK$, Secrétaire aux Finances 403 215 HK$, Secrétaire à la Justice 389 580 HK$, secrétaires adjoints 382 990 HK$ (décembre 2024, gelés en 2025-26).`,
+    fr: { h: `7 · Fonctions publiques`, li: [
+      `Chef de l'exécutif <span class="num">475 598 HK$</span> par mois, Secrétaire en chef 422 755 HK$, Secrétaire aux Finances 408 457 HK$, Secrétaire à la Justice 394 645 HK$, secrétaires adjoints 387 969 HK$ (depuis juillet 2026).`,
       `Membre du LegCo <span class="num">110 530 HK$</span> par mois, président 221 060 HK$ (octobre 2026), plus une prime de 15% en fin de mandat.`,
     ] },
   },
@@ -394,33 +653,87 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation pour vous donner une idée. Seul l'avis d'imposition de l'Inland Revenue Department fait foi.`,
   },
 
-  'src.rates': { en: `PwC: Hong Kong salaries tax rates`, nl: `PwC: tarieven loonbelasting Hongkong`, fr: `PwC : barème de l'impôt sur les salaires` },
+  'src.rates': {
+    en: `IRD: allowances, deductions and tax rate table (PAM 61)`,
+    nl: `IRD: tabel met vrijstellingen, aftrekken en tarieven (PAM 61)`,
+    fr: `IRD : tableau des abattements, déductions et taux (PAM 61)`,
+  },
   'src.allow': { en: `IRD: 2026-27 Budget tax measures`, nl: `IRD: belastingmaatregelen begroting 2026-27`, fr: `IRD : mesures fiscales du budget 2026-27` },
-  'src.deduct': { en: `PwC: deductions and allowances`, nl: `PwC: aftrekken en vrijstellingen`, fr: `PwC : déductions et abattements` },
-  'src.joint': { en: `GovHK: allowances and joint assessment`, nl: `GovHK: vrijstellingen en gezamenlijke aanslag`, fr: `GovHK : abattements et imposition commune` },
+  'src.deduct': {
+    en: `GovHK: MPF deduction`,
+    nl: `GovHK: aftrek van het MPF`,
+    fr: `GovHK : déduction du MPF`,
+  },
+  'src.joint': {
+    en: `GovHK: separate or joint assessment for couples`,
+    nl: `GovHK: aparte of gezamenlijke aanslag voor koppels`,
+    fr: `GovHK : imposition séparée ou commune des couples`,
+  },
   'src.mpf': { en: `MPFA: mandatory contributions`, nl: `MPFA: verplichte bijdragen`, fr: `MPFA : cotisations obligatoires` },
   'src.wfa': { en: `WFSFAA: WFA eligibility and income limits`, nl: `WFSFAA: WFA-voorwaarden en inkomensgrenzen`, fr: `WFSFAA : conditions et plafonds de la WFA` },
   'src.wfaNotes': { en: `WFSFAA: WFA guidance notes (8/2026)`, nl: `WFSFAA: WFA-richtlijnen (8/2026)`, fr: `WFSFAA : notice de la WFA (8/2026)` },
   'src.minWage': { en: `Labour Department: minimum wage`, nl: `Labour Department: minimumloon`, fr: `Labour Department : salaire minimum` },
-  'src.wages': { en: `C&SD: monthly wage distribution (2025)`, nl: `C&SD: verdeling maandlonen (2025)`, fr: `C&SD : distribution des salaires mensuels (2025)` },
+  'src.wages': {
+    en: `C&SD: monthly wage distribution (May-June 2025)`,
+    nl: `C&SD: verdeling maandlonen (mei-juni 2025)`,
+    fr: `C&SD : distribution des salaires mensuels (mai-juin 2025)`,
+  },
   'src.noVat': { en: `PwC: other taxes (no VAT)`, nl: `PwC: andere belastingen (geen btw)`, fr: `PwC : autres impôts (pas de TVA)` },
-  'src.pao': { en: `The Standard: top officials' salaries`, nl: `The Standard: lonen van topambtenaren`, fr: `The Standard : salaires des hauts responsables` },
+  'src.pao': {
+    en: `The Standard: top officials' salaries (2024)`,
+    nl: `The Standard: lonen van topambtenaren (2024)`,
+    fr: `The Standard : salaires des hauts responsables (2024)`,
+  },
   'src.legco': { en: `LegCo: Members' remuneration`, nl: `LegCo: vergoeding van de leden`, fr: `LegCo : rémunération des membres` },
-  'src.freeze': { en: `Budget 2025-26: pay freeze`, nl: `Begroting 2025-26: loonstop`, fr: `Budget 2025-26 : gel des salaires` },
-  'gap.noCheck': {
-    en: `This was researched without a web search engine. No result was checked against an official calculator (the IRD salaries tax calculator).`,
-    nl: `Dit werd opgezocht zonder zoekmachine. Geen enkel resultaat is nagekeken met een officiële rekenmodule (die van het IRD voor de loonbelasting).`,
-    fr: `Ces recherches ont été faites sans moteur de recherche. Aucun résultat n'a été vérifié avec un simulateur officiel (celui de l'IRD pour l'impôt sur les salaires).`,
+  'src.paoRise': {
+    en: `SCMP: 1.3% rise from July 2026`,
+    nl: `SCMP: 1,3% opslag vanaf juli 2026`,
+    fr: `SCMP : hausse de 1,3% dès juillet 2026`,
+  },
+  'src.paoMpf': {
+    en: `LegCo paper: pay package of appointed officials (2022)`,
+    nl: `LegCo-nota: loonpakket van benoemde bewindslieden (2022)`,
+    fr: `Note au LegCo : rémunération des responsables nommés (2022)`,
+  },
+  'src.calc': {
+    en: `IRD: salaries tax calculator 2026/27`,
+    nl: `IRD: rekenmodule loonbelasting 2026/27`,
+    fr: `IRD : simulateur de l'impôt sur les salaires 2026/27`,
+  },
+  'src.child2': {
+    en: `IRD: 2026 Policy Address tax measures`,
+    nl: `IRD: belastingmaatregelen Policy Address 2026`,
+    fr: `IRD : mesures fiscales du Policy Address 2026`,
+  },
+  'src.twoTier': {
+    en: `IRD: two-tiered profits tax`,
+    nl: `IRD: profits tax met twee tarieven`,
+    fr: `IRD : profits tax à deux taux`,
+  },
+  'src.pa': {
+    en: `IRD: practice note 18, personal assessment`,
+    nl: `IRD: praktijknota 18, personal assessment`,
+    fr: `IRD : note pratique 18, personal assessment`,
+  },
+  'src.sepMpf': {
+    en: `MPFA: self-employed contributions`,
+    nl: `MPFA: bijdragen van zelfstandigen`,
+    fr: `MPFA : cotisations des indépendants`,
+  },
+  'src.mpfNext': {
+    en: `LegCo paper: review of the MPF income levels (2026)`,
+    nl: `LegCo-nota: herziening van de MPF-grenzen (2026)`,
+    fr: `Note au LegCo : révision des seuils du MPF (2026)`,
+  },
+  'src.wfaLimits': {
+    en: `Government: WFA limits, April 2026 to March 2027`,
+    nl: `Overheid: WFA-grenzen, april 2026 tot maart 2027`,
+    fr: `Gouvernement : plafonds de la WFA, avril 2026 à mars 2027`,
   },
   'gap.paoPay': {
-    en: `Officials' pay is the December 2024 figure given to LegCo (Chief Executive HK$469,495 a month), frozen for 2025-26. Nobody has confirmed a change for 2026-27.`,
-    nl: `Het loon van de bewindslieden is het bedrag dat in december 2024 aan de LegCo werd meegedeeld (Chief Executive HK$ 469.495 per maand), bevroren voor 2025-26. Niemand heeft een wijziging voor 2026-27 bevestigd.`,
-    fr: `La paie des responsables est celle communiquée au LegCo en décembre 2024 (Chef de l'exécutif 469 495 HK$ par mois), gelée pour 2025-26. Aucun changement n'est confirmé pour 2026-27.`,
-  },
-  'gap.paoMpf': {
-    en: `Political appointees are shown paying into the MPF like normal employees (5% each side, at most HK$1,500 a month). Their real pension plan is not confirmed.`,
-    nl: `Politiek benoemde bewindslieden storten hier in het MPF zoals gewone werknemers (5% aan elke kant, hoogstens HK$ 1.500 per maand). Hun echte pensioenregeling is niet bevestigd.`,
-    fr: `Les responsables nommés politiquement cotisent ici au MPF comme des salariés ordinaires (5% de chaque côté, au plus 1 500 HK$ par mois). Leur vrai régime de retraite n'est pas confirmé.`,
+    en: `Officials' pay is the December 2024 figure plus the 1.3% rise of 1 July 2026, over 12 months. Only the Chief Secretary's new amount (HK$422,755) was published. The others are worked out the same way. The Chief Executive's pay is set at 112.5% of the Chief Secretary's.`,
+    nl: `Het loon van de bewindslieden is het bedrag van december 2024 plus de verhoging van 1,3% van 1 juli 2026, over 12 maanden. Enkel het nieuwe bedrag van de Chief Secretary (HK$ 422.755) werd gepubliceerd. De andere zijn op dezelfde manier berekend. Het loon van de Chief Executive ligt vast op 112,5% van dat van de Chief Secretary.`,
+    fr: `La paie des responsables est celle de décembre 2024 plus la hausse de 1,3% du 1er juillet 2026, sur 12 mois. Seul le nouveau montant du Secrétaire en chef (422 755 HK$) a été publié. Les autres sont calculés de la même façon. La paie du Chef de l'exécutif est fixée à 112,5% de celle du Secrétaire en chef.`,
   },
   'gap.legco': {
     en: `LegCo members are shown without MPF because they are not employees (not confirmed). Their 15% end-of-term bonus and their HK$38,500 yearly medical allowance are not counted.`,
@@ -433,9 +746,9 @@ window.TAX_STRINGS = {
     fr: `La page ne demande pas combien d'heures vous travaillez. Pour la Working Family Allowance, un seul actif à temps plein a le niveau moyen (168 à 191 heures par mois). Deux actifs ou un parent seul qui travaille ont le niveau le plus haut.`,
   },
   'gap.wfaLimits': {
-    en: `The Working Family Allowance income limits come from the WFSFAA eligibility page, which has no date on it. The page assumes your savings are under the limit.`,
-    nl: `De inkomensgrenzen van de Working Family Allowance komen van de WFSFAA-pagina over de voorwaarden, waar geen datum op staat. De pagina neemt aan dat je spaargeld onder de grens blijft.`,
-    fr: `Les plafonds de revenu de la Working Family Allowance viennent de la page d'éligibilité du WFSFAA, qui ne porte pas de date. La page suppose que votre épargne reste sous le plafond.`,
+    en: `The Working Family Allowance income limits are those for April 2026 to March 2027. The page assumes your savings are under the limit. The extra month paid once by the 2026-27 budget is not counted.`,
+    nl: `De inkomensgrenzen van de Working Family Allowance gelden van april 2026 tot maart 2027. De pagina neemt aan dat je spaargeld onder de grens blijft. De extra maand die de begroting 2026-27 eenmalig uitbetaalt, telt niet mee.`,
+    fr: `Les plafonds de revenu de la Working Family Allowance valent d'avril 2026 à mars 2027. La page suppose que votre épargne reste sous le plafond. Le mois en plus versé une seule fois par le budget 2026-27 n'est pas compté.`,
   },
   'gap.wfaYear': {
     en: `The Working Family Allowance is worked out month by month, as if your pay were the same every month. In real life you apply for six months at a time, based on the wages you actually got.`,
@@ -443,9 +756,34 @@ window.TAX_STRINGS = {
     fr: `La Working Family Allowance est calculée mois par mois, comme si la paie était la même chaque mois. En réalité, la demande porte sur six mois, selon les salaires réellement reçus.`,
   },
   'gap.kids': {
-    en: `In a couple, the tax-free amounts for children all go to one spouse or all to the other, whichever is cheaper. Other ways of splitting them are not tried. A single person with children always gets the single parent amount (the page assumes the children live mostly with you).`,
-    nl: `Bij een koppel gaan de belastingvrije bedragen voor kinderen volledig naar de ene of volledig naar de andere echtgenoot, wat het goedkoopst is. Andere verdelingen worden niet geprobeerd. Een alleenstaande met kinderen krijgt altijd het bedrag voor alleenstaande ouders (de pagina neemt aan dat de kinderen vooral bij jou wonen).`,
-    fr: `En couple, les montants exonérés pour enfants vont tous à l'un ou tous à l'autre, selon ce qui coûte le moins. Aucun autre partage n'est essayé. Une personne seule avec enfants reçoit toujours le montant pour parent seul (la page suppose que les enfants vivent surtout chez vous).`,
+    en: `A single person with children always gets the single parent amount: the page assumes you have sole or main care of them. Children born in the last two years give twice the amount, which is not counted.`,
+    nl: `Een alleenstaande met kinderen krijgt altijd het bedrag voor alleenstaande ouders: de pagina neemt aan dat jij alleen of vooral voor hen zorgt. Kinderen die de laatste twee jaar geboren zijn, geven recht op het dubbele, wat niet meetelt.`,
+    fr: `Une personne seule avec enfants reçoit toujours le montant pour parent seul : la page suppose que vous en avez la charge seule ou principale. Les enfants nés ces deux dernières années donnent droit au double, ce qui n'est pas compté.`,
+  },
+  'gap.check': {
+    en: `Salaries tax was checked against the IRD's own 2026/27 calculator for ten cases (single, single parent, couples with one or two incomes) and matches to the dollar. The freelancer result was only checked by hand against the IRD's rules and examples.`,
+    nl: `De loonbelasting is vergeleken met de rekenmodule van het IRD voor 2026/27, voor tien gevallen (alleenstaand, alleenstaande ouder, koppels met één of twee inkomens), en klopt tot op de dollar. Het resultaat voor zelfstandigen is enkel met de hand nagerekend met de regels en voorbeelden van het IRD.`,
+    fr: `L'impôt sur les salaires a été comparé au simulateur 2026/27 de l'IRD pour dix cas (seul, parent seul, couples à un ou deux revenus) et correspond au dollar près. Le résultat des indépendants a seulement été vérifié à la main avec les règles et exemples de l'IRD.`,
+  },
+  'gap.sole': {
+    en: `Freelancer: the page assumes one business, no costs, no salary on the side, and that you live in Hong Kong (needed for personal assessment). The MPF is worked out on this year's turnover. In real life it often follows the profit on your last tax bill.`,
+    nl: `Zelfstandige: de pagina gaat uit van één zaak, geen kosten, geen loon ernaast, en dat je in Hongkong woont (nodig voor personal assessment). Het MPF wordt berekend op de omzet van dit jaar. In het echt volgt het vaak de winst op je laatste aanslag.`,
+    fr: `Indépendant : la page suppose une seule activité, aucun frais, pas de salaire à côté, et que vous vivez à Hong Kong (condition du personal assessment). Le MPF est calculé sur le chiffre d'affaires de l'année. En vrai, il suit souvent le bénéfice de votre dernier avis d'imposition.`,
+  },
+  'gap.soleOut': {
+    en: `Freelancer: the yearly business registration fee is not counted. Working through your own limited company is not shown.`,
+    nl: `Zelfstandige: de jaarlijkse kosten voor de bedrijfsregistratie tellen niet mee. Werken via een eigen vennootschap wordt niet getoond.`,
+    fr: `Indépendant : les frais annuels d'enregistrement de l'activité ne sont pas comptés. Le travail via sa propre société n'est pas montré.`,
+  },
+  'gap.child2': {
+    en: `The September 2026 Policy Address proposes HK$160,000 instead of HK$140,000 for a second or later child born from 16 September 2026, already for 2026/27. No sign was found that the law has been passed, so it is not counted.`,
+    nl: `De Policy Address van september 2026 stelt HK$ 160.000 in plaats van HK$ 140.000 voor voor een tweede of volgend kind dat vanaf 16 september 2026 geboren is, al voor 2026/27. Niets wijst erop dat de wet al gestemd is, dus het telt niet mee.`,
+    fr: `Le Policy Address de septembre 2026 propose 160 000 HK$ au lieu de 140 000 HK$ pour un deuxième enfant ou plus né dès le 16 septembre 2026, déjà pour 2026/27. Rien n'indique que la loi soit votée : ce n'est pas compté.`,
+  },
+  'gap.mpfNext': {
+    en: `The MPF limits (HK$7,100 and HK$30,000 a month) may rise to HK$10,500 and HK$40,000. It was still a proposal when this page was checked in December 2026.`,
+    nl: `De MPF-grenzen (HK$ 7.100 en HK$ 30.000 per maand) stijgen misschien naar HK$ 10.500 en HK$ 40.000. Het was nog een voorstel toen deze pagina in december 2026 werd nagekeken.`,
+    fr: `Les seuils du MPF (7 100 HK$ et 30 000 HK$ par mois) pourraient passer à 10 500 HK$ et 40 000 HK$. Ce n'était encore qu'une proposition lors de la vérification de cette page en décembre 2026.`,
   },
   'gap.oneOff': {
     en: `No one-off tax cut is applied for 2026/27. The last known one was for 2025/26 (100% off, up to HK$3,000).`,

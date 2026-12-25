@@ -3,17 +3,16 @@ window.TAX_STRINGS = {
   eyebrow: { en: `Monaco · 2026 · employee`, nl: `Monaco · 2026 · werknemer`, fr: `Monaco · 2026 · salarié` },
   eyebrowMinister: { en: `Monaco · 2026 · public office`, nl: `Monaco · 2026 · openbaar ambt`, fr: `Monaco · 2026 · fonction publique` },
   lead: {
-    en: `Everything that must be paid on a salary in Monaco in 2026, from what your employer pays to what you can actually buy. People who live in Monaco pay no income tax. Two groups do pay French income tax on their salary: French citizens living in Monaco, and anyone who works in Monaco but lives in France.`,
-    nl: `Alles wat er verplicht betaald moet worden op een loon in Monaco in 2026, van wat je werkgever betaalt tot wat jij er echt mee kunt kopen. Wie in Monaco woont, betaalt geen inkomstenbelasting. Twee groepen betalen wel Franse inkomstenbelasting op hun loon: Fransen die in Monaco wonen, en iedereen die in Monaco werkt maar in Frankrijk woont.`,
-    fr: `Tout ce qui est prélevé sur un salaire à Monaco en 2026, de ce que paie votre employeur à ce que vous pouvez vraiment acheter. Les habitants de Monaco ne paient pas d'impôt sur le revenu. Deux groupes paient pourtant l'impôt sur le revenu français sur leur salaire : les Français qui vivent à Monaco, et ceux qui travaillent à Monaco mais habitent en France.`,
+    en: `Everything that must be paid on work income in Monaco in 2026, from what your employer or client pays to what you can actually buy. People who live in Monaco pay no income tax. Two groups do pay French income tax on their salary: French citizens living in Monaco, and anyone who works in Monaco but lives in France.`,
+    nl: `Alles wat er verplicht betaald moet worden op inkomen uit werk in Monaco in 2026, van wat je werkgever of klant betaalt tot wat jij er echt mee kunt kopen. Wie in Monaco woont, betaalt geen inkomstenbelasting. Twee groepen betalen wel Franse inkomstenbelasting op hun loon: Fransen die in Monaco wonen, en iedereen die in Monaco werkt maar in Frankrijk woont.`,
+    fr: `Tout ce qui est prélevé sur le revenu du travail à Monaco en 2026, de ce que paie votre employeur ou votre client à ce que vous pouvez vraiment acheter. Les habitants de Monaco ne paient pas d'impôt sur le revenu. Deux groupes paient pourtant l'impôt sur le revenu français sur leur salaire : les Français qui vivent à Monaco, et ceux qui travaillent à Monaco mais habitent en France.`,
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
-  coupleHint: {
-    en: `Married or in a PACS (French civil partnership). This only matters if France taxes you: then the couple fills in one tax return together, and the tax depends on the size of the family.`,
-    nl: `Gehuwd of met een PACS (Frans geregistreerd partnerschap). Dit telt alleen als Frankrijk je belast: dan doet het koppel samen één aangifte, en de belasting hangt af van de grootte van het gezin.`,
-    fr: `Marié ou pacsé. Cela ne compte que si la France vous impose : le couple fait alors une seule déclaration, et l'impôt dépend de la taille de la famille.`,
+  'coupleHint': {
+    en: `Married or in a PACS (French civil partnership). This only matters if France taxes you: then you fill in one tax return together. If you just live together, France taxes each of you as single.`,
+    nl: `Gehuwd of met een PACS (Frans geregistreerd partnerschap). Dit telt alleen als Frankrijk je belast: dan doen jullie samen één aangifte. Woon je gewoon samen, dan belast Frankrijk elk als alleenstaande.`,
+    fr: `Marié ou pacsé. Cela ne compte que si la France vous impose : vous faites alors une seule déclaration. En union libre, la France impose chacun comme une personne seule.`,
   },
   region: { en: `You are`, nl: `Jij bent`, fr: `Vous êtes` },
   'region.res': { en: `Resident, not French`, nl: `Inwoner, geen Fransman`, fr: `Résident non français` },
@@ -59,7 +58,7 @@ window.TAX_STRINGS = {
     fr: `Rien en plus côté employeur. L'État paie lui-même les retraites et les soins de ses fonctionnaires.`,
   },
   'stat.ms': { en: `Minister of State`, nl: `Minister van Staat`, fr: `Ministre d'État` },
-  'pol.stat.ms': { en: `Head of government, reported pay (2007)`, nl: `Regeringsleider, gemeld loon (2007)`, fr: `Chef du gouvernement, rémunération rapportée (2007)` },
+  'pol.stat.ms': { en: `Head of government (Christophe Mirmand since July 2025), pay reported in 2007`, nl: `Regeringsleider (Christophe Mirmand sinds juli 2025), loon gemeld in 2007`, fr: `Chef du gouvernement (Christophe Mirmand depuis juillet 2025), rémunération rapportée en 2007` },
   'polTitle.gov': { en: `Other public offices, gross pay`, nl: `Andere openbare ambten, brutoloon`, fr: `Autres fonctions publiques, brut` },
   'polTitle.corp': { en: `Heads of state-owned companies, gross pay`, nl: `Topmensen van staatsbedrijven, brutoloon`, fr: `Dirigeants d'entreprises publiques, brut` },
   'polNote.ms': {
@@ -74,30 +73,127 @@ window.TAX_STRINGS = {
   },
   'src.pol.ms': { en: `Wikipedia: Minister of State (Monaco)`, nl: `Wikipedia: Minister van Staat (Monaco)`, fr: `Wikipédia : Ministre d'État (Monaco)` },
 
-  bracketTop: { en: `last step`, nl: `laatste trede`, fr: `dernière marche` },
   chartTitle: { en: `Charges and buying power at each salary level`, nl: `Heffingen en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat selon le salaire` },
   chartAria: { en: `Charge rate per salary chart`, nl: `Grafiek van de heffingsgraad per loon`, fr: `Graphique du taux de prélèvement selon le salaire` },
-  trapTitle: { en: () => `What happens at low pay?`, nl: () => `Wat gebeurt er bij een laag loon?`, fr: () => `Que se passe-t-il pour un bas salaire ?` },
-  trapBody: {
-    en: (min, _, region) => `No hidden jumps here. There is no low-income benefit that you lose when you earn more, and contributions take the same share from the very first euro. The minimum wage is the French one (SMIC) for Monaco's 39-hour week: ${min} a month. On top comes a 5% bonus with no contributions on it (not counted here).` + (region === 'fr' ? ` French income tax is cut for low earners (a reduction called the "décote"), and a tax bill under 61 € is not collected at all.` : ` People living in Monaco pay no income tax, whatever they earn.`),
-    nl: (min, _, region) => `Hier zijn er geen verborgen sprongen. Er is geen uitkering voor lage inkomens die je verliest als je meer verdient, en de bijdragen nemen vanaf de allereerste euro hetzelfde deel. Het minimumloon is het Franse (SMIC) voor de 39-urenweek van Monaco: ${min} per maand. Daar komt een toeslag van 5% bij waarop geen bijdragen gelden (hier niet meegeteld).` + (region === 'fr' ? ` De Franse inkomstenbelasting wordt verlaagd voor lage inkomens (een korting die "décote" heet), en een aanslag onder € 61 wordt helemaal niet geïnd.` : ` Wie in Monaco woont, betaalt geen inkomstenbelasting, hoeveel hij ook verdient.`),
-    fr: (min, _, region) => `Pas de saut caché ici. Il n'y a pas d'aide pour bas revenus que l'on perd en gagnant plus, et les cotisations prennent la même part dès le premier euro. Le salaire minimum est le SMIC français, sur la semaine de 39 heures de Monaco : ${min} par mois. S'y ajoute une indemnité de 5% sans cotisations (non comptée ici).` + (region === 'fr' ? ` L'impôt français est allégé pour les petits revenus (c'est la « décote »), et un impôt de moins de 61 € n'est pas réclamé du tout.` : ` Les habitants de Monaco ne paient pas d'impôt sur le revenu, quel que soit leur salaire.`),
+  // Chart zones
+  'zone.cmrcB': { en: `Extra pension jumps`, nl: `Aanvullend pensioen stijgt`, fr: `Complémentaire plus chère` },
+  'zoneTitle.cmrcB': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.cmrcB': {
+    en: (z, top, a, b) => `The extra pension (CMRC) takes ${a} of your pay up to ${top} a month, and ${b} of the part above. You pay 40% of it and your employer 60%. The part above also earns you more pension.`,
+    nl: (z, top, a, b) => `Het aanvullend pensioen (CMRC) neemt ${a} van je loon tot ${top} per maand, en ${b} van het deel erboven. Jij betaalt er 40% van en je werkgever 60%. Op dat deel bouw je ook meer pensioen op.`,
+    fr: (z, top, a, b) => `La retraite complémentaire (CMRC) prend ${a} de votre salaire jusqu'à ${top} par mois, et ${b} de la partie au-dessus. Vous en payez 40% et votre employeur 60%. Cette partie donne aussi plus de retraite.`,
   },
-  topTitle: {
-    en: (top, b, kind) => kind === 'fr' ? `Why the step at ${top}?` : `Why does the rate fall above ${top}?`,
-    nl: (top, b, kind) => kind === 'fr' ? `Waarom de sprong bij ${top}?` : `Waarom daalt het tarief boven ${top}?`,
-    fr: (top, b, kind) => kind === 'fr' ? `Pourquoi la marche à ${top} ?` : `Pourquoi le taux baisse-t-il au-delà de ${top} ?`,
+  'zone.carCap': { en: `End of basic pension`, nl: `Einde basispensioen`, fr: `Fin de la retraite de base` },
+  'zoneTitle.carCap': { en: z => `Why does the rate drop at ${z.from}?`, nl: z => `Waarom daalt het tarief bij ${z.from}?`, fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?` },
+  'zoneBody.carCap': {
+    en: (z, top, rate) => `The basic pension (CAR) only counts pay up to ${top} a month. Above that, you and your employer stop paying its ${rate}. Your pension from it stops growing too.`,
+    nl: (z, top, rate) => `Het basispensioen (CAR) telt alleen loon tot ${top} per maand. Daarboven betalen jij en je werkgever de ${rate} niet meer. Dat pensioen groeit dan ook niet meer.`,
+    fr: (z, top, rate) => `La retraite de base (CAR) ne compte que le salaire jusqu'à ${top} par mois. Au-delà, vous et votre employeur ne payez plus ses ${rate}. Cette retraite n'augmente plus non plus.`,
   },
-  topBody: {
-    en: (top, b, kind, parts) => kind === 'fr'
-      ? `France splits a household's taxable income into "parts" (here ${parts}) and taxes each part. From ${top}, each part goes above ${b}, so the money above that is taxed at France's highest rate, 45%. On very high incomes an extra 3% (the CEHR) starts at 250 000 € a year (500 000 € for a couple).`
-      : `Each contribution stops at a maximum salary. The employer's health and family contribution (CCSS) stops at ${b}. The last one, the extra pension (CMRC), stops at ${top}. Above that, nothing more is taken, so the share you lose keeps shrinking toward zero.`,
-    nl: (top, b, kind, parts) => kind === 'fr'
-      ? `Frankrijk deelt het belastbaar inkomen van een gezin op in "delen" (hier ${parts}) en belast elk deel. Vanaf ${top} komt elk deel boven ${b}, dus het geld daarboven wordt belast tegen het hoogste Franse tarief, 45%. Op zeer hoge inkomens komt er 3% bij (de CEHR), vanaf € 250.000 per jaar (€ 500.000 voor een koppel).`
-      : `Elke bijdrage stopt bij een maximumloon. De ziekte- en gezinsbijdrage van de werkgever (CCSS) stopt bij ${b}. De laatste, het aanvullend pensioen (CMRC), stopt bij ${top}. Daarboven wordt niets meer afgehouden, dus het deel dat je verliest wordt steeds kleiner, richting nul.`,
-    fr: (top, b, kind, parts) => kind === 'fr'
-      ? `La France divise le revenu imposable du foyer en « parts » (ici ${parts}) et impose chaque part. À partir de ${top}, chaque part dépasse ${b} : l'argent au-dessus est taxé au taux français le plus haut, 45%. Sur les très hauts revenus, 3% de plus (la CEHR) s'ajoutent dès 250 000 € par an (500 000 € pour un couple).`
-      : `Chaque cotisation s'arrête à un salaire maximum. La cotisation maladie et famille de l'employeur (CCSS) s'arrête à ${b}. La dernière, la retraite complémentaire (CMRC), s'arrête à ${top}. Au-delà, plus rien n'est prélevé : la part que vous perdez diminue alors vers zéro.`,
+  'zone.ccssCap': { en: `End of health and family`, nl: `Einde ziekte en gezin`, fr: `Fin maladie et famille` },
+  'zoneTitle.ccssCap': { en: z => `Why does the rate drop at ${z.from}?`, nl: z => `Waarom daalt het tarief bij ${z.from}?`, fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?` },
+  'zoneBody.ccssCap': {
+    en: (z, top, rate) => `Your employer pays ${rate} for health and family (CCSS), but only on pay up to ${top} a month. Above that, this contribution stops.`,
+    nl: (z, top, rate) => `Je werkgever betaalt ${rate} voor ziekte en gezin (CCSS), maar alleen op loon tot ${top} per maand. Daarboven stopt die bijdrage.`,
+    fr: (z, top, rate) => `Votre employeur paie ${rate} pour la maladie et la famille (CCSS), mais seulement sur le salaire jusqu'à ${top} par mois. Au-delà, cette cotisation s'arrête.`,
+  },
+  'zone.chomCap': { en: `End of unemployment`, nl: `Einde werkloosheid`, fr: `Fin du chômage` },
+  'zoneTitle.chomCap': { en: z => `Why does the rate drop at ${z.from}?`, nl: z => `Waarom daalt het tarief bij ${z.from}?`, fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?` },
+  'zoneBody.chomCap': {
+    en: (z, top, rate) => `The unemployment insurance (${rate}, you and your employer together) only counts pay up to ${top} a month. Above that, it stops.`,
+    nl: (z, top, rate) => `De werkloosheidsverzekering (${rate}, jij en je werkgever samen) telt alleen loon tot ${top} per maand. Daarboven stopt ze.`,
+    fr: (z, top, rate) => `L'assurance chômage (${rate}, vous et votre employeur ensemble) ne compte que le salaire jusqu'à ${top} par mois. Au-delà, elle s'arrête.`,
+  },
+  'zone.cmrcEnd': { en: `Last contribution ends`, nl: `Laatste bijdrage stopt`, fr: `Fin de la dernière cotisation` },
+  'zoneTitle.cmrcEnd': { en: z => `Why does the rate drop at ${z.from}?`, nl: z => `Waarom daalt het tarief bij ${z.from}?`, fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?` },
+  'zoneBody.cmrcEnd': {
+    en: (z, top, rate, fr) => `The extra pension (${rate}) was the last contribution still growing. It stops at ${top} a month. ${fr ? 'Above that, only French income tax takes a share of a raise.' : 'Above that, nothing more is taken from a raise: Monaco has no income tax.'}`,
+    nl: (z, top, rate, fr) => `Het aanvullend pensioen (${rate}) was de laatste bijdrage die nog meesteeg. Ze stopt bij ${top} per maand. ${fr ? 'Daarboven neemt alleen de Franse inkomstenbelasting nog een deel van je opslag.' : 'Daarboven gaat er niets meer van je opslag af: Monaco heeft geen inkomstenbelasting.'}`,
+    fr: (z, top, rate, fr) => `La retraite complémentaire (${rate}) était la dernière cotisation à encore augmenter. Elle s'arrête à ${top} par mois. ${fr ? 'Au-delà, seul l\'impôt français prend une part de votre hausse.' : 'Au-delà, plus rien n\'est pris sur une hausse : Monaco n\'a pas d\'impôt sur le revenu.'}`,
+  },
+  'zone.fixed': { en: `Fixed contributions`, nl: `Vaste bijdragen`, fr: `Cotisations fixes` },
+  'zoneTitle.fixed': { en: z => `Why is everything gone up to ${z.to}?`, nl: z => `Waarom is alles weg tot ${z.to}?`, fr: z => `Pourquoi tout part-il jusqu'à ${z.to} ?` },
+  'zoneBody.fixed': {
+    en: (z, sum) => `Freelancers pay a fixed amount for health and pension, whatever they earn: ${sum} a year here. Your first euros all go there. After ${z.to} a month it is paid, and it does not grow with your turnover.`,
+    nl: (z, sum) => `Zelfstandigen betalen een vast bedrag voor ziekte en pensioen, wat ze ook verdienen: hier ${sum} per jaar. Je eerste euro's gaan daar volledig naartoe. Na ${z.to} per maand is het betaald, en het stijgt niet mee met je omzet.`,
+    fr: (z, sum) => `Les indépendants paient un montant fixe pour la maladie et la retraite, quel que soit leur revenu : ici ${sum} par an. Vos premiers euros y passent en entier. Après ${z.to} par mois, c'est payé, et cela n'augmente pas avec votre chiffre d'affaires.`,
+  },
+  'zone.isbStart': { en: `Profit tax starts`, nl: `Winstbelasting begint`, fr: `Début de l'impôt sur les bénéfices` },
+  'zoneTitle.isbStart': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.isbStart': {
+    en: (z, rate, own) => `At this turnover, up to ${own} of your profit counts as your own pay, and that part is not taxed. Your profit now goes above it. The rest is taxed at ${rate}.`,
+    nl: (z, rate, own) => `Bij deze omzet telt tot ${own} van je winst als je eigen loon, en dat deel wordt niet belast. Je winst komt er nu boven. De rest wordt aan ${rate} belast.`,
+    fr: (z, rate, own) => `À ce chiffre d'affaires, jusqu'à ${own} de votre bénéfice comptent comme votre propre rémunération, et cette part n'est pas imposée. Votre bénéfice la dépasse maintenant. Le reste est imposé à ${rate}.`,
+  },
+  'zone.isbAgain': { en: `Profit tax is back`, nl: `Winstbelasting is terug`, fr: `L'impôt revient` },
+  'zoneTitle.isbAgain': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.isbAgain': {
+    en: (z, rate, own) => `The larger amount you may count as your own pay (${own}) is used up too. Profit above it is taxed at ${rate} again.`,
+    nl: (z, rate, own) => `Ook het hogere bedrag dat als je eigen loon mag tellen (${own}) is nu op. De winst erboven wordt weer aan ${rate} belast.`,
+    fr: (z, rate, own) => `Le montant plus élevé que vous pouvez compter comme rémunération (${own}) est épuisé lui aussi. Le bénéfice au-dessus est de nouveau imposé à ${rate}.`,
+  },
+  'zone.isbSlice': { en: `Tax-free pay goes up`, nl: `Onbelast loon stijgt`, fr: `Rémunération admise en hausse` },
+  'zoneTitle.isbSlice': { en: z => `Why does the tax fall at ${z.from}?`, nl: z => `Waarom daalt de belasting bij ${z.from}?`, fr: z => `Pourquoi l'impôt baisse-t-il à ${z.from} ?` },
+  'zoneBody.isbSlice': {
+    en: (z, slice, more, rate) => `The pay you may take off your profit goes up in steps, one for each ${slice} of yearly turnover. Crossing this one lets you take off ${more} more, so your profit tax drops at once. The same happens at every next ${slice}.`,
+    nl: (z, slice, more, rate) => `Het loon dat je van je winst mag aftrekken stijgt in stappen, één per ${slice} omzet per jaar. Voorbij deze stap mag je ${more} meer aftrekken, dus je winstbelasting zakt in één keer. Dat gebeurt opnieuw bij elke volgende ${slice}.`,
+    fr: (z, slice, more, rate) => `La rémunération que vous pouvez déduire de votre bénéfice monte par paliers, un par ${slice} de chiffre d'affaires annuel. Ce palier vous permet de déduire ${more} de plus : votre impôt sur les bénéfices baisse d'un coup. Cela se répète à chaque ${slice} suivant.`,
+  },
+  'zone.isbSlice2': { en: `Tax-free pay goes up`, nl: `Onbelast loon stijgt`, fr: `Rémunération admise en hausse` },
+  'zoneTitle.isbSlice2': { en: z => `Why does the tax fall at ${z.from}?`, nl: z => `Waarom daalt de belasting bij ${z.from}?`, fr: z => `Pourquoi l'impôt baisse-t-il à ${z.from} ?` },
+  'zoneBody.isbSlice2': {
+    en: (z, slice, more, rate) => `The pay you may take off your profit goes up in steps, one for each ${slice} of yearly turnover. Crossing this one lets you take off ${more} more, so your profit tax drops at once. The same happens at every next ${slice}.`,
+    nl: (z, slice, more, rate) => `Het loon dat je van je winst mag aftrekken stijgt in stappen, één per ${slice} omzet per jaar. Voorbij deze stap mag je ${more} meer aftrekken, dus je winstbelasting zakt in één keer. Dat gebeurt opnieuw bij elke volgende ${slice}.`,
+    fr: (z, slice, more, rate) => `La rémunération que vous pouvez déduire de votre bénéfice monte par paliers, un par ${slice} de chiffre d'affaires annuel. Ce palier vous permet de déduire ${more} de plus : votre impôt sur les bénéfices baisse d'un coup. Cela se répète à chaque ${slice} suivant.`,
+  },
+  'zone.microEnd': { en: `Flat deduction ends`, nl: `Vaste aftrek stopt`, fr: `Fin de l'abattement` },
+  'zoneTitle.microEnd': { en: z => `Why the loss at ${z.from}?`, nl: z => `Waarom het verlies bij ${z.from}?`, fr: z => `Pourquoi la perte à ${z.from} ?` },
+  'zoneBody.microEnd': {
+    en: (z, max, cut, real) => `Up to ${max} of turnover a year, France takes ${cut} off before taxing you, with no proof of costs. Above it, you can only take off what you really paid: here ${real} of contributions. More of your income is taxed at once, so you keep less than just before.`,
+    nl: (z, max, cut, real) => `Tot ${max} omzet per jaar trekt Frankrijk ${cut} af voor het je belast, zonder bewijs van kosten. Daarboven mag je alleen aftrekken wat je echt betaald hebt: hier ${real} aan bijdragen. Er wordt ineens meer van je inkomen belast, dus je houdt minder over dan net ervoor.`,
+    fr: (z, max, cut, real) => `Jusqu'à ${max} de chiffre d'affaires par an, la France retire ${cut} avant de vous imposer, sans justificatif de frais. Au-delà, vous ne déduisez que ce que vous avez vraiment payé : ici ${real} de cotisations. Une plus grande part de votre revenu est imposée d'un coup : vous gardez moins que juste avant.`,
+  },
+  'zone.decote': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.decote': { en: z => `Why the step at ${z.from}, up to ${z.to}?`, nl: z => `Waarom de sprong bij ${z.from}, tot ${z.to}?`, fr: z => `Pourquoi la marche à ${z.from}, jusqu'à ${z.to} ?` },
+  'zoneBody.decote': {
+    en: (z, amount, couple, first, parts, many, low, both) => `Income tax starts to be collected at ${z.from}. ${couple ? 'Your couple' : 'Your household'} has ${parts} tax ${many ? 'parts' : 'part'}, with ${first} free of tax in each, and small tax bills get a discount (the décote, up to ${amount}). But that discount shrinks as the tax grows. So each extra euro pays the ${low} bracket plus a bit of lost discount, about ${both} in all. At ${z.to} the discount is gone.`,
+    nl: (z, amount, couple, first, parts, many, low, both) => `Vanaf ${z.from} wordt er inkomstenbelasting geïnd. ${couple ? 'Jullie koppel' : 'Jouw gezin'} heeft ${parts} fiscale ${many ? 'delen' : 'deel'}, met telkens ${first} belastingvrij, en kleine belastingbedragen krijgen een korting (de décote, tot ${amount}). Maar die korting krimpt als de belasting stijgt. Elke extra euro betaalt dus de schijf van ${low} plus een stukje verloren korting, samen ongeveer ${both}. Bij ${z.to} is de korting op.`,
+    fr: (z, amount, couple, first, parts, many, low, both) => `L'impôt sur le revenu est réclamé à partir de ${z.from}. ${couple ? 'Votre couple' : 'Votre foyer'} a ${parts} ${many ? 'parts' : 'part'}, avec ${first} sans impôt pour chacune, et les petits impôts ont une réduction (la décote, jusqu'à ${amount}). Mais elle diminue quand l'impôt monte. Chaque euro en plus paie donc la tranche à ${low} et un peu de décote perdue, soit environ ${both}. À ${z.to}, la décote est épuisée.`,
+  },
+  'zone.b30': { en: `30% bracket`, nl: `Schijf van 30%`, fr: `Tranche à 30%` },
+  'zoneTitle.b30': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.b30': {
+    en: (z, limit, rate, parts, cap, prev) => `${cap ? `Your children's parts can save your household at most ${cap}. From here that limit is reached: extra income is taxed as if there were no children, and it falls in the ${rate} bracket (above ${limit} per adult part).` : `From here, your household's taxable income${parts ? ` divided by its ${parts} parts` : ''} goes above ${limit}. Everything above that is taxed at ${rate}.`} The bracket below is ${prev}, so this is the biggest jump in the scale.`,
+    nl: (z, limit, rate, parts, cap, prev) => `${cap ? `De delen van je kinderen besparen je gezin hoogstens ${cap}. Hier is die grens bereikt: extra inkomen wordt belast alsof er geen kinderen zijn, en valt in de schijf van ${rate} (boven ${limit} per deel van een volwassene).` : `Vanaf hier komt het belastbaar inkomen van je gezin${parts ? `, gedeeld door zijn ${parts} delen,` : ''} boven ${limit}. Alles daarboven wordt aan ${rate} belast.`} De schijf eronder is ${prev}, dus dit is de grootste sprong van het barema.`,
+    fr: (z, limit, rate, parts, cap, prev) => `${cap ? `Les parts de vos enfants font gagner au plus ${cap} à votre foyer. Ici, ce plafond est atteint : le revenu en plus est imposé comme s'il n'y avait pas d'enfants, et il tombe dans la tranche à ${rate} (au-delà de ${limit} par part d'adulte).` : `À partir d'ici, le revenu imposable de votre foyer${parts ? ` divisé par ses ${parts} parts` : ''} dépasse ${limit}. Tout ce qui est au-dessus est imposé à ${rate}.`} La tranche d'avant est à ${prev} : c'est la plus grande marche du barème.`,
+  },
+  'zone.b41': { en: `41% bracket`, nl: `Schijf van 41%`, fr: `Tranche à 41%` },
+  'zoneTitle.b41': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.b41': {
+    en: (z, limit, rate, parts, cap, prev) => `${cap ? `Your children's parts can save your household at most ${cap}. From here that limit is reached: extra income is taxed as if there were no children, and it falls in the ${rate} bracket (above ${limit} per adult part).` : `From here, your household's taxable income${parts ? ` divided by its ${parts} parts` : ''} goes above ${limit}. Everything above that is taxed at ${rate}.`} The bracket below is ${prev}.`,
+    nl: (z, limit, rate, parts, cap, prev) => `${cap ? `De delen van je kinderen besparen je gezin hoogstens ${cap}. Hier is die grens bereikt: extra inkomen wordt belast alsof er geen kinderen zijn, en valt in de schijf van ${rate} (boven ${limit} per deel van een volwassene).` : `Vanaf hier komt het belastbaar inkomen van je gezin${parts ? `, gedeeld door zijn ${parts} delen,` : ''} boven ${limit}. Alles daarboven wordt aan ${rate} belast.`} De schijf eronder is ${prev}.`,
+    fr: (z, limit, rate, parts, cap, prev) => `${cap ? `Les parts de vos enfants font gagner au plus ${cap} à votre foyer. Ici, ce plafond est atteint : le revenu en plus est imposé comme s'il n'y avait pas d'enfants, et il tombe dans la tranche à ${rate} (au-delà de ${limit} par part d'adulte).` : `À partir d'ici, le revenu imposable de votre foyer${parts ? ` divisé par ses ${parts} parts` : ''} dépasse ${limit}. Tout ce qui est au-dessus est imposé à ${rate}.`} La tranche d'avant est à ${prev}.`,
+  },
+  'zone.b45': { en: `45% bracket`, nl: `Schijf van 45%`, fr: `Tranche à 45%` },
+  'zoneTitle.b45': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.b45': {
+    en: (z, limit, rate, parts, cap, prev) => `${cap ? `Your children's parts can save your household at most ${cap}. From here that limit is reached: extra income is taxed as if there were no children, and it falls in the ${rate} bracket (above ${limit} per adult part).` : `From here, your household's taxable income${parts ? ` divided by its ${parts} parts` : ''} goes above ${limit}. Everything above that is taxed at ${rate}.`} It is the highest bracket.`,
+    nl: (z, limit, rate, parts, cap, prev) => `${cap ? `De delen van je kinderen besparen je gezin hoogstens ${cap}. Hier is die grens bereikt: extra inkomen wordt belast alsof er geen kinderen zijn, en valt in de schijf van ${rate} (boven ${limit} per deel van een volwassene).` : `Vanaf hier komt het belastbaar inkomen van je gezin${parts ? `, gedeeld door zijn ${parts} delen,` : ''} boven ${limit}. Alles daarboven wordt aan ${rate} belast.`} Het is de hoogste schijf.`,
+    fr: (z, limit, rate, parts, cap, prev) => `${cap ? `Les parts de vos enfants font gagner au plus ${cap} à votre foyer. Ici, ce plafond est atteint : le revenu en plus est imposé comme s'il n'y avait pas d'enfants, et il tombe dans la tranche à ${rate} (au-delà de ${limit} par part d'adulte).` : `À partir d'ici, le revenu imposable de votre foyer${parts ? ` divisé par ses ${parts} parts` : ''} dépasse ${limit}. Tout ce qui est au-dessus est imposé à ${rate}.`} C'est la tranche la plus haute.`,
+  },
+  'zone.cehr': { en: `High-income surcharge`, nl: `Toeslag hoge inkomens`, fr: `Contribution hauts revenus` },
+  'zoneTitle.cehr': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.cehr': {
+    en: (z, a, b, couple, r1, r2) => `${couple ? 'Your couple\'s' : 'Your'} taxable income goes above ${a}. An extra tax on high incomes (CEHR) then takes ${r1} of what is above, and ${r2} above ${b}.`,
+    nl: (z, a, b, couple, r1, r2) => `Het belastbaar inkomen van ${couple ? 'jullie koppel' : 'je gezin'} komt boven ${a}. Een extra belasting op hoge inkomens (CEHR) neemt dan ${r1} van wat erboven ligt, en ${r2} boven ${b}.`,
+    fr: (z, a, b, couple, r1, r2) => `Le revenu imposable de votre ${couple ? 'couple' : 'foyer'} dépasse ${a}. Une contribution sur les hauts revenus (CEHR) prend alors ${r1} de ce qui dépasse, puis ${r2} au-delà de ${b}.`,
+  },
+  'zone.abat': { en: `10% deduction capped`, nl: `Aftrek van 10% begrensd`, fr: `Abattement de 10% plafonné` },
+  'zoneTitle.abat': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.abat': {
+    en: (z, max) => `Until here, 10% of your pay was left out of income tax for work costs. That deduction can't go above ${max} a year. From here, every extra euro is taxed in full, not nine tenths of it.`,
+    nl: (z, max) => `Tot hier bleef 10% van je loon buiten de inkomstenbelasting, voor beroepskosten. Die aftrek kan niet hoger dan ${max} per jaar. Vanaf hier wordt elke extra euro volledig belast, en niet meer voor negen tiende.`,
+    fr: (z, max) => `Jusqu'ici, 10% de votre salaire échappaient à l'impôt pour frais professionnels. Cet abattement ne peut pas dépasser ${max} par an. À partir d'ici, chaque euro en plus est imposé en entier, et non plus aux neuf dixièmes.`,
   },
 
   // Components
@@ -114,6 +210,108 @@ window.TAX_STRINGS = {
   'bd.taxable': { en: `Taxable in France`, nl: `Belastbaar in Frankrijk`, fr: `Imposable en France` },
   'bd.abat': { en: `10% professional expenses deduction`, nl: `Aftrek van 10% beroepskosten`, fr: `Abattement de 10% pour frais professionnels` },
 
+  // Freelance
+  'f.eyebrow': { en: `Monaco · 2026 · freelancer`, nl: `Monaco · 2026 · zelfstandige`, fr: `Monaco · 2026 · indépendant` },
+  'fl.c2': { en: `Normal`, nl: `Gewoon`, fr: `Classique` },
+  'fl.c1': { en: `Low income`, nl: `Laag inkomen`, fr: `Petit revenu` },
+  'fl.c4': { en: `Max pension`, nl: `Hoogste pensioen`, fr: `Retraite max` },
+  'fl.isb': { en: `Foreign clients`, nl: `Klanten buiten Monaco`, fr: `Clients hors Monaco` },
+  'flHint.c2': {
+    en: `Independent worker with pension class 2, the lowest class open to everyone.`,
+    nl: `Zelfstandige met pensioenklasse 2, de laagste klasse die voor iedereen openstaat.`,
+    fr: `Travailleur indépendant en classe de retraite 2, la plus basse ouverte à tous.`,
+  },
+  'flHint.c1': {
+    en: `Pension class 1: only if your work brings in less than 3 000 € a month on average, or in your first year.`,
+    nl: `Pensioenklasse 1: alleen als je werk gemiddeld minder dan € 3.000 per maand opbrengt, of in je eerste jaar.`,
+    fr: `Classe de retraite 1 : seulement si votre activité rapporte moins de 3 000 € par mois en moyenne, ou la première année.`,
+  },
+  'flHint.c4': {
+    en: `Pension class 4: you pay twice as much as in class 2 and earn twice the pension points.`,
+    nl: `Pensioenklasse 4: je betaalt dubbel zoveel als in klasse 2 en krijgt dubbel zoveel pensioenpunten.`,
+    fr: `Classe de retraite 4 : vous payez deux fois plus qu'en classe 2 et gagnez deux fois plus de points.`,
+  },
+  'flHint.isb': {
+    en: `A commercial business with at least 25% of its turnover outside Monaco: it pays Monaco's profit tax. Pension class 2.`,
+    nl: `Een handelszaak met minstens 25% van de omzet buiten Monaco: die betaalt de winstbelasting van Monaco. Pensioenklasse 2.`,
+    fr: `Une activité commerciale dont au moins 25% du chiffre d'affaires vient d'hors de Monaco : elle paie l'impôt monégasque sur les bénéfices. Classe de retraite 2.`,
+  },
+  'flTip.c2': {
+    en: `You pay a fixed amount each quarter for health (CAMTI) and pension (CARTI), whatever you earn. If you live in Monaco and are not French, there is no income tax on the rest. Class 2 gives 2 pension points a month.`,
+    nl: `Je betaalt elk kwartaal een vast bedrag voor ziekte (CAMTI) en pensioen (CARTI), wat je ook verdient. Woon je in Monaco en ben je geen Fransman, dan is er op de rest geen inkomstenbelasting. Klasse 2 geeft 2 pensioenpunten per maand.`,
+    fr: `Vous payez chaque trimestre un montant fixe pour la maladie (CAMTI) et la retraite (CARTI), quel que soit votre revenu. Si vous vivez à Monaco sans être français, il n'y a pas d'impôt sur le reste. La classe 2 donne 2 points de retraite par mois.`,
+  },
+  'flTip.c1': {
+    en: `Half the pension contribution of class 2, for half the pension points. You have to ask for it and prove your income. The page uses turnover to check the limit of 3 000 € a month.`,
+    nl: `De helft van de pensioenbijdrage van klasse 2, voor de helft van de pensioenpunten. Je moet het aanvragen en je inkomen bewijzen. De pagina gebruikt de omzet om de grens van € 3.000 per maand na te gaan.`,
+    fr: `La moitié de la cotisation retraite de la classe 2, pour moitié moins de points. Il faut la demander et prouver ses revenus. La page se sert du chiffre d'affaires pour vérifier la limite de 3 000 € par mois.`,
+  },
+  'flTip.c4': {
+    en: `The highest pension class. Class 3 sits halfway between 2 and 4. You can change class once a year, between 1 October and 15 November. From age 55 you can only go up one class at a time.`,
+    nl: `De hoogste pensioenklasse. Klasse 3 ligt halverwege tussen 2 en 4. Je kunt één keer per jaar van klasse veranderen, tussen 1 oktober en 15 november. Vanaf 55 jaar kun je maar één klasse tegelijk stijgen.`,
+    fr: `La classe de retraite la plus haute. La classe 3 est à mi-chemin entre la 2 et la 4. Vous pouvez changer de classe une fois par an, entre le 1er octobre et le 15 novembre. Dès 55 ans, on ne monte que d'une classe à la fois.`,
+  },
+  'flTip.isb': {
+    en: `Monaco taxes the profits of businesses that sell enough outside Monaco, sole traders included. You may first take off pay for yourself, up to a scale set by law. Liberal professions (doctors, lawyers…) are not commercial and do not pay it. A consultant should ask the tax office which side they are on.`,
+    nl: `Monaco belast de winst van zaken die genoeg buiten Monaco verkopen, ook eenmanszaken. Je mag er eerst loon voor jezelf van aftrekken, tot een wettelijk maximum. Vrije beroepen (artsen, advocaten…) zijn geen handel en betalen dit niet. Ben je consultant, vraag dan aan de belastingdienst waar je onder valt.`,
+    fr: `Monaco impose les bénéfices des entreprises qui vendent assez hors de Monaco, y compris les entreprises individuelles. Vous pouvez d'abord déduire une rémunération pour vous-même, jusqu'à un barème légal. Les professions libérales (médecins, avocats…) ne sont pas commerciales et ne le paient pas. Un consultant doit demander aux services fiscaux de quel côté il se trouve.`,
+  },
+  'comp.sf': { en: `Your contributions`, nl: `Jouw bijdragen`, fr: `Vos cotisations` },
+  'comp.isb': { en: `Profit tax (ISB)`, nl: `Winstbelasting (ISB)`, fr: `Impôt sur les bénéfices (ISB)` },
+  'bd.camti': { en: `Health and family (CAMTI)`, nl: `Ziekte en gezin (CAMTI)`, fr: `Maladie et famille (CAMTI)` },
+  'bd.carti': { en: `Pension (CARTI)`, nl: `Pensioen (CARTI)`, fr: `Retraite (CARTI)` },
+  'bd.profit': { en: `Profit after contributions`, nl: `Winst na bijdragen`, fr: `Bénéfice après cotisations` },
+  'bd.ownerPay': { en: `Your own pay, not taxed`, nl: `Je eigen loon, niet belast`, fr: `Votre rémunération, non imposée` },
+  'bd.isbBase': { en: `Taxed profit`, nl: `Belaste winst`, fr: `Bénéfice imposé` },
+  'bd.flat': { en: x => `Flat ${x} deduction`, nl: x => `Vaste aftrek van ${x}`, fr: x => `Abattement forfaitaire de ${x}` },
+  'bd.real': { en: `Contributions and profit tax, deducted`, nl: `Bijdragen en winstbelasting, afgetrokken`, fr: `Cotisations et impôt sur les bénéfices déduits` },
+  'bd.flTaxable': { en: `Taxable in France`, nl: `Belastbaar in Frankrijk`, fr: `Imposable en France` },
+  'tip.sf': {
+    en: `Two fixed amounts a year: health and family (CAMTI) and pension (CARTI). They do not depend on what you earn. There is no unemployment insurance.`,
+    nl: `Twee vaste bedragen per jaar: ziekte en gezin (CAMTI) en pensioen (CARTI). Ze hangen niet af van wat je verdient. Een werkloosheidsverzekering is er niet bij.`,
+    fr: `Deux montants fixes par an : maladie et famille (CAMTI) et retraite (CARTI). Ils ne dépendent pas de vos revenus. Il n'y a pas d'assurance chômage.`,
+  },
+  'tip.camti': {
+    en: q => `Pays for health care, accidents, maternity and family allowances. ${q} a quarter for everyone, set each year on 1 October.`,
+    nl: q => `Betaalt ziektezorg, ongevallen, moederschap en kinderbijslag. ${q} per kwartaal voor iedereen, elk jaar vastgelegd op 1 oktober.`,
+    fr: q => `Paie les soins, les accidents, la maternité et les allocations familiales. ${q} par trimestre pour tous, fixés chaque année au 1er octobre.`,
+  },
+  'tip.carti': {
+    en: (lo, hi, lim) => `Your pension. You choose one of four classes, from ${lo} to ${hi} a quarter. A higher class gives more pension points. Class 1 is only for people who earn less than ${lim} a month on average, and for the first year.`,
+    nl: (lo, hi, lim) => `Je pensioen. Je kiest een van vier klassen, van ${lo} tot ${hi} per kwartaal. Een hogere klasse geeft meer pensioenpunten. Klasse 1 is alleen voor wie gemiddeld minder dan ${lim} per maand verdient, en voor het eerste jaar.`,
+    fr: (lo, hi, lim) => `Votre retraite. Vous choisissez une classe sur quatre, de ${lo} à ${hi} par trimestre. Une classe plus haute donne plus de points. La classe 1 est réservée à ceux qui gagnent moins de ${lim} par mois en moyenne, et à la première année.`,
+  },
+  'tip.isb': {
+    en: rate => `Monaco's tax on business profits, ${rate}. You owe it when at least 25% of your turnover comes from outside Monaco. Then all your profit counts, after the pay you may take for yourself.`,
+    nl: rate => `De belasting van Monaco op winst van zaken, ${rate}. Je betaalt ze als minstens 25% van je omzet van buiten Monaco komt. Dan telt je hele winst, na het loon dat je jezelf mag geven.`,
+    fr: rate => `L'impôt monégasque sur les bénéfices des entreprises, ${rate}. Vous le devez quand au moins 25% de votre chiffre d'affaires vient d'hors de Monaco. Tout votre bénéfice compte alors, après la rémunération que vous pouvez vous verser.`,
+  },
+  'tip.ownerPay': {
+    en: (unit, slice, more, extra) => `The part of the profit that counts as pay for your own work. For services, the law allows ${unit} a year up to ${slice} of turnover, then ${more} more for each extra slice (a little more from the eighth). On top comes up to ${extra} for your own work costs, counted here. Monaco has no income tax on this pay.`,
+    nl: (unit, slice, more, extra) => `Het deel van de winst dat telt als loon voor je eigen werk. Voor diensten laat de wet ${unit} per jaar toe tot ${slice} omzet, en dan ${more} meer per extra schijf (iets meer vanaf de achtste). Daar komt tot ${extra} bij voor je eigen beroepskosten, hier meegeteld. Monaco heft geen inkomstenbelasting op dat loon.`,
+    fr: (unit, slice, more, extra) => `La part du bénéfice qui compte comme rémunération de votre travail. Pour les services, la loi admet ${unit} par an jusqu'à ${slice} de chiffre d'affaires, puis ${more} de plus par tranche supplémentaire (un peu plus dès la huitième). S'y ajoutent jusqu'à ${extra} pour vos frais personnels, comptés ici. Monaco n'impose pas cette rémunération.`,
+  },
+  'tip.isbBase': {
+    en: `What is left of your profit once your contributions and your own pay are taken off. This is what the profit tax applies to.`,
+    nl: `Wat er van je winst overblijft na je bijdragen en je eigen loon. Daarop wordt de winstbelasting berekend.`,
+    fr: `Ce qui reste de votre bénéfice après vos cotisations et votre propre rémunération. C'est là-dessus que porte l'impôt sur les bénéfices.`,
+  },
+  'tip.flTaxable': {
+    en: `The part of your turnover France taxes. The page picks the way that leaves less to tax.`,
+    nl: `Het deel van je omzet dat Frankrijk belast. De pagina kiest de manier die het minst te belasten overlaat.`,
+    fr: `La part de votre chiffre d'affaires que la France impose. La page prend la méthode qui laisse le moins à imposer.`,
+  },
+  'tip.flat': {
+    en: (cut, max) => `Up to ${max} of turnover a year, France can take ${cut} off your turnover instead of counting your real costs (the micro scheme). Your contributions are then inside that ${cut}. If your contributions are higher, or your turnover is above ${max}, the real contributions are taken off instead.`,
+    nl: (cut, max) => `Tot ${max} omzet per jaar kan Frankrijk ${cut} van je omzet aftrekken in plaats van je echte kosten (het micro-stelsel). Je bijdragen zitten dan in die ${cut}. Zijn je bijdragen hoger, of ligt je omzet boven ${max}, dan worden je echte bijdragen afgetrokken.`,
+    fr: (cut, max) => `Jusqu'à ${max} de chiffre d'affaires par an, la France peut retirer ${cut} de votre chiffre d'affaires au lieu de compter vos frais réels (régime micro). Vos cotisations sont alors comprises dans ces ${cut}. Si vos cotisations sont plus élevées, ou si votre chiffre d'affaires dépasse ${max}, ce sont les cotisations réelles qui sont déduites.`,
+  },
+  'tip.flNet': {
+    en: calc => `What is left for you over the year${calc}, once contributions and any tax are paid.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}, als de bijdragen en eventuele belasting betaald zijn.`,
+    fr: calc => `Ce qu'il vous reste sur l'année${calc}, une fois payés les cotisations et l'impôt éventuel.`,
+  },
+
   // Tooltips
   'tip.f12': { en: `12 monthly salaries.`, nl: `12 maandlonen.`, fr: `12 salaires mensuels.` },
   'tip.f13': {
@@ -123,9 +321,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Monaco taxes nobody's salary, so if you live there as a non-French person, your family situation changes nothing. If France taxes you, a married or PACS couple fills in one tax return together. France then divides the income into "parts" by family size, which lowers the tax. Your tax is what the couple pays minus what it would pay without your salary. We assume your partner also works in Monaco.`,
-    nl: `Monaco belast niemands loon, dus als je er woont en geen Fransman bent, verandert je gezinssituatie niets. Belast Frankrijk je, dan doet een gehuwd of gePACSt koppel samen één aangifte. Frankrijk verdeelt het inkomen dan in "delen" volgens de gezinsgrootte, wat de belasting verlaagt. Jouw belasting is wat het koppel betaalt min wat het zonder jouw loon zou betalen. We gaan ervan uit dat je partner ook in Monaco werkt.`,
-    fr: `Monaco n'impose aucun salaire : si vous y vivez sans être français, votre situation familiale ne change rien. Si la France vous impose, un couple marié ou pacsé fait une seule déclaration. La France divise alors le revenu en « parts » selon la taille de la famille, ce qui réduit l'impôt. Votre impôt est ce que paie le couple moins ce qu'il paierait sans votre salaire. On suppose que votre partenaire travaille aussi à Monaco.`,
+    en: `Monaco has no tax on people's income, so if you live there as a non-French person, your family situation changes nothing. If France taxes you, a married or PACS couple fills in one tax return together. France then divides the income into "parts" by family size, which lowers the tax. Your tax is what the couple pays minus what it would pay without your income. So with one income you use both partners' parts, and with two incomes your pay stacks on top of your partner's. We assume your partner also works in Monaco.`,
+    nl: `Monaco belast geen inkomen van personen, dus als je er woont en geen Fransman bent, verandert je gezinssituatie niets. Belast Frankrijk je, dan doet een gehuwd of gePACSt koppel samen één aangifte. Frankrijk verdeelt het inkomen dan in "delen" volgens de gezinsgrootte, wat de belasting verlaagt. Jouw belasting is wat het koppel betaalt min wat het zonder jouw inkomen zou betalen. Met één inkomen gebruik je dus de delen van jullie beiden, met twee inkomens komt jouw loon bovenop dat van je partner. We gaan ervan uit dat je partner ook in Monaco werkt.`,
+    fr: `Monaco n'impose pas le revenu des personnes : si vous y vivez sans être français, votre situation familiale ne change rien. Si la France vous impose, un couple marié ou pacsé fait une seule déclaration. La France divise alors le revenu en « parts » selon la taille de la famille, ce qui réduit l'impôt. Votre impôt est ce que paie le couple moins ce qu'il paierait sans votre revenu. Avec un seul revenu, vous profitez donc des parts des deux ; avec deux revenus, le vôtre s'ajoute à celui de votre partenaire. On suppose que votre partenaire travaille aussi à Monaco.`,
   },
   'tip.reg': {
     en: `Monaco has no income tax for people. But a 1963 tax agreement with France says that French citizens who moved to Monaco pay French income tax as if they lived in France. (Those who could prove five years in Monaco by 13 October 1962 are spared.) Anyone who works in Monaco but lives in France pays French tax anyway. Social contributions are the same for everyone working in Monaco.`,
@@ -184,14 +382,14 @@ window.TAX_STRINGS = {
     fr: `Aucun. Monaco n'impose pas le revenu de ceux qui y vivent. Choisissez « Français » pour voir l'impôt français.`,
   },
   'tip.irShort': {
-    en: `French income tax on 2026 pay, using the rates in the 2027 budget plan. The more you earn, the higher the rate on the extra money, worked out per "part" of the household. Low earners get a reduction (the "décote").`,
-    nl: `Franse inkomstenbelasting op het loon van 2026, met de tarieven uit het begrotingsplan 2027. Hoe meer je verdient, hoe hoger het tarief op het extra geld, berekend per "deel" van het gezin. Lage inkomens krijgen een korting (de "décote").`,
-    fr: `Impôt français sur les salaires 2026, avec le barème du projet de budget 2027. Plus vous gagnez, plus le taux sur l'argent en plus est élevé, calculé par « part » du foyer. Les petits revenus ont une réduction (la décote).`,
+    en: `French income tax on 2026 pay, using the rates in the 2027 finance law. The more you earn, the higher the rate on the extra money, worked out per "part" of the household. Low earners get a reduction (the "décote").`,
+    nl: `Franse inkomstenbelasting op het loon van 2026, met de tarieven uit de begrotingswet 2027. Hoe meer je verdient, hoe hoger het tarief op het extra geld, berekend per "deel" van het gezin. Lage inkomens krijgen een korting (de "décote").`,
+    fr: `Impôt français sur les salaires 2026, avec le barème de la loi de finances 2027. Plus vous gagnez, plus le taux sur l'argent en plus est élevé, calculé par « part » du foyer. Les petits revenus ont une réduction (la décote).`,
   },
   'tip.irM': {
-    en: `French tax rates for 2026 income, from the 2027 budget plan (not yet voted). Worked out as for someone living in France.`,
-    nl: `Franse belastingtarieven voor inkomen 2026, uit het begrotingsplan 2027 (nog niet gestemd). Berekend zoals voor iemand die in Frankrijk woont.`,
-    fr: `Barème français des revenus 2026, tiré du projet de budget 2027 (pas encore voté). Calculé comme pour quelqu'un qui vit en France.`,
+    en: `French tax rates for 2026 income, from the 2027 finance law (adopted on 18 December 2026). Worked out as for someone living in France.`,
+    nl: `Franse belastingtarieven voor inkomen 2026, uit de begrotingswet 2027 (aangenomen op 18 december 2026). Berekend zoals voor iemand die in Frankrijk woont.`,
+    fr: `Barème français des revenus 2026, tiré de la loi de finances 2027 (adoptée le 18 décembre 2026). Calculé comme pour quelqu'un qui vit en France.`,
   },
   'tip.irRni': { en: `Household net taxable income`, nl: `Netto belastbaar inkomen van het gezin`, fr: `Revenu net imposable du foyer` },
   'tip.irParts': { en: n => `${n} parts`, nl: n => `${n} delen`, fr: n => `${n} parts` },
@@ -214,27 +412,27 @@ window.TAX_STRINGS = {
   // Reference
   refEyebrow: { en: `Rules used · 2026`, nl: `Gebruikte regels · 2026`, fr: `Règles utilisées · 2026` },
   'ref.noTax': {
-    en: { h: `1 · No income tax for residents`, li: [`Monaco does not tax people's income, whatever their nationality. The French are the exception (next section). Companies pay a tax on profits only if most of their business is outside Monaco; it never touches salaries.`] },
-    nl: { h: `1 · Geen inkomstenbelasting voor inwoners`, li: [`Monaco belast het inkomen van personen niet, wat hun nationaliteit ook is. Fransen zijn de uitzondering (volgend punt). Bedrijven betalen alleen winstbelasting als ze het meeste werk buiten Monaco doen; op lonen komt die nooit.`] },
-    fr: { h: `1 · Pas d'impôt sur le revenu pour les résidents`, li: [`Monaco n'impose pas le revenu des personnes, quelle que soit leur nationalité. Les Français font exception (point suivant). Les entreprises ne paient un impôt sur les bénéfices que si l'essentiel de leur activité est hors de Monaco ; il ne touche jamais les salaires.`] },
+    en: { h: `1 · No income tax for residents`, li: [`Monaco does not tax people's income, whatever their nationality. The French are the exception (next section). Commercial businesses, sole traders included, pay 25% on profits if at least 25% of their turnover comes from outside Monaco. It never touches salaries.`] },
+    nl: { h: `1 · Geen inkomstenbelasting voor inwoners`, li: [`Monaco belast het inkomen van personen niet, wat hun nationaliteit ook is. Fransen zijn de uitzondering (volgend punt). Handelszaken, ook eenmanszaken, betalen 25% op hun winst als minstens 25% van hun omzet van buiten Monaco komt. Op lonen komt die belasting nooit.`] },
+    fr: { h: `1 · Pas d'impôt sur le revenu pour les résidents`, li: [`Monaco n'impose pas le revenu des personnes, quelle que soit leur nationalité. Les Français font exception (point suivant). Les entreprises commerciales, même individuelles, paient 25% sur leurs bénéfices si au moins 25% de leur chiffre d'affaires vient d'hors de Monaco. Cet impôt ne touche jamais les salaires.`] },
   },
   'ref.fr': {
     en: br => ({ h: `2 · French nationals and French residents`, li: [
       `Article 7 of the 1963 tax agreement between France and Monaco says French citizens living in Monaco pay French income tax as if they lived in France. People who work in Monaco and live in France pay French tax anyway.`,
-      `Taxable pay = gross − contributions, then − 10% for work costs (at least <span class="num">520 €</span>, at most <span class="num">14 861 €</span>).`,
-      `Tax rates per part for 2026 income (2027 budget plan):${br}`,
+      `Taxable pay = gross − contributions, then − 10% for work costs (at least <span class="num">520 €</span>, at most <span class="num">14 875 €</span>).`,
+      `Tax rates per part for 2026 income (2027 finance law):${br}`,
       `As in France, the household gets more "parts" with children: +½ part for each of the first two, +1 for each one after. Low earners get a reduction (décote): <span class="num">915 €</span> (single) or <span class="num">1 513 €</span> (couple) minus 45.25% of the tax.`,
     ] }),
     nl: br => ({ h: `2 · Fransen en inwoners van Frankrijk`, li: [
       `Artikel 7 van het belastingakkoord van 1963 tussen Frankrijk en Monaco bepaalt dat Fransen die in Monaco wonen Franse inkomstenbelasting betalen alsof ze in Frankrijk woonden. Wie in Monaco werkt en in Frankrijk woont, betaalt sowieso Franse belasting.`,
-      `Belastbaar loon = bruto − bijdragen, dan − 10% voor beroepskosten (minstens <span class="num">€ 520</span>, hoogstens <span class="num">€ 14.861</span>).`,
-      `Tarieven per deel voor inkomen 2026 (begrotingsplan 2027):${br}`,
+      `Belastbaar loon = bruto − bijdragen, dan − 10% voor beroepskosten (minstens <span class="num">€ 520</span>, hoogstens <span class="num">€ 14.875</span>).`,
+      `Tarieven per deel voor inkomen 2026 (begrotingswet 2027):${br}`,
       `Zoals in Frankrijk krijgt het gezin meer "delen" met kinderen: +½ deel voor elk van de eerste twee, +1 voor elk volgend kind. Lage inkomens krijgen een korting (décote): <span class="num">€ 915</span> (alleenstaande) of <span class="num">€ 1.513</span> (koppel) min 45,25% van de belasting.`,
     ] }),
     fr: br => ({ h: `2 · Français et résidents de France`, li: [
       `L'article 7 de la convention fiscale de 1963 entre la France et Monaco prévoit que les Français qui vivent à Monaco paient l'impôt sur le revenu français comme s'ils vivaient en France. Ceux qui travaillent à Monaco en habitant en France paient de toute façon l'impôt français.`,
-      `Salaire imposable = brut − cotisations, puis − 10% pour frais professionnels (au moins <span class="num">520 €</span>, au plus <span class="num">14 861 €</span>).`,
-      `Barème par part des revenus 2026 (projet de budget 2027) :${br}`,
+      `Salaire imposable = brut − cotisations, puis − 10% pour frais professionnels (au moins <span class="num">520 €</span>, au plus <span class="num">14 875 €</span>).`,
+      `Barème par part des revenus 2026 (loi de finances 2027) :${br}`,
       `Comme en France, le foyer a plus de « parts » avec des enfants : +½ part pour chacun des deux premiers, +1 pour chaque suivant. Les petits revenus ont une réduction (décote) : <span class="num">915 €</span> (seul) ou <span class="num">1 513 €</span> (couple) moins 45,25% de l'impôt.`,
     ] }),
   },
@@ -268,22 +466,42 @@ window.TAX_STRINGS = {
     nl: { h: `8 · Openbare ambten`, li: [`Minister van Staat: <span class="num">€ 180.000</span> per jaar, gemeld in 2007. Het is het enige gevonden bedrag. Wat regeringsraadsleden en leden van de Nationale Raad verdienen, wordt niet bekendgemaakt.`, `Ambtenaren geven 6% van hun loon voor hun pensioen (Wet 1.049 van 1982) en betalen geen Monegaskische inkomstenbelasting.`] },
     fr: { h: `8 · Fonctions publiques`, li: [`Ministre d'État : <span class="num">180 000 €</span> par an, rapportés en 2007. C'est le seul chiffre trouvé. Ce que gagnent les Conseillers de Gouvernement et les élus du Conseil National n'est pas publié.`, `Les fonctionnaires versent 6% de leur paie pour leur retraite (loi n° 1.049 de 1982) et ne paient pas d'impôt monégasque.`] },
   },
+  'ref.freelance': {
+    en: { h: `9 · Freelancers`, li: [
+      `Health and family (CAMTI): <span class="num">1 128 €</span> a quarter for everyone, from 1 October 2026.`,
+      `Pension (CARTI), a quarter: class 1 <span class="num">564.84 €</span>, class 2 <span class="num">1 129.68 €</span>, class 3 <span class="num">1 694.52 €</span>, class 4 <span class="num">2 259.36 €</span>. Class 1 only below <span class="num">3 000 €</span> of income a month, or in the first year.`,
+      `Profit tax (ISB): <span class="num">25%</span>, only for commercial businesses with at least 25% of turnover outside Monaco. For services, the owner may first take off <span class="num">67 680 €</span> of pay up to 125 000 € of turnover, <span class="num">118 440 €</span> up to 250 000 €, and so on, plus up to 15%.`,
+      `If France taxes you: 34% off your turnover (50% for commercial services) up to <span class="num">83 600 €</span> a year, or your real contributions, then the French tax rates of section 2.`,
+    ] },
+    nl: { h: `9 · Zelfstandigen`, li: [
+      `Ziekte en gezin (CAMTI): <span class="num">€ 1.128</span> per kwartaal voor iedereen, vanaf 1 oktober 2026.`,
+      `Pensioen (CARTI), per kwartaal: klasse 1 <span class="num">€ 564,84</span>, klasse 2 <span class="num">€ 1.129,68</span>, klasse 3 <span class="num">€ 1.694,52</span>, klasse 4 <span class="num">€ 2.259,36</span>. Klasse 1 alleen onder <span class="num">€ 3.000</span> inkomen per maand, of in het eerste jaar.`,
+      `Winstbelasting (ISB): <span class="num">25%</span>, alleen voor handelszaken met minstens 25% van de omzet buiten Monaco. Voor diensten mag de eigenaar eerst <span class="num">€ 67.680</span> loon aftrekken tot € 125.000 omzet, <span class="num">€ 118.440</span> tot € 250.000, enzovoort, plus tot 15%.`,
+      `Belast Frankrijk je: 34% van je omzet eraf (50% voor handelsdiensten) tot <span class="num">€ 83.600</span> per jaar, of je echte bijdragen, en dan de Franse tarieven van punt 2.`,
+    ] },
+    fr: { h: `9 · Indépendants`, li: [
+      `Maladie et famille (CAMTI) : <span class="num">1 128 €</span> par trimestre pour tous, au 1er octobre 2026.`,
+      `Retraite (CARTI), par trimestre : classe 1 <span class="num">564,84 €</span>, classe 2 <span class="num">1 129,68 €</span>, classe 3 <span class="num">1 694,52 €</span>, classe 4 <span class="num">2 259,36 €</span>. Classe 1 seulement sous <span class="num">3 000 €</span> de revenu par mois, ou la première année.`,
+      `Impôt sur les bénéfices (ISB) : <span class="num">25%</span>, seulement pour les activités commerciales dont au moins 25% du chiffre d'affaires vient d'hors de Monaco. Pour les services, l'exploitant peut d'abord déduire <span class="num">67 680 €</span> de rémunération jusqu'à 125 000 € de chiffre d'affaires, <span class="num">118 440 €</span> jusqu'à 250 000 €, et ainsi de suite, plus 15% au maximum.`,
+      `Si la France vous impose : 34% en moins sur votre chiffre d'affaires (50% pour les services commerciaux) jusqu'à <span class="num">83 600 €</span> par an, ou vos cotisations réelles, puis le barème français du point 2.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Insurance for accidents at work. Employers must have it, but they buy it from private insurers at a price that depends on how risky the job is.`,
-      `The 5% bonus added to minimum wages, which has no contributions on it. Family allowances, paid by the CCSS to employees with children whatever they earn. The housing aid for Monaco citizens.`,
+      `Insurance for accidents at work. Employers must have it, but they buy it from private insurers at a price that depends on how risky the job is (about 3% of pay on average in 2026).`,
+      `The 5% bonus added to minimum wages, which has no contributions on it (it brings the monthly minimum of 2 114 € to about 2 220 €). Family allowances, paid by the CCSS to employees with children whatever they earn. The housing aid for Monaco citizens.`,
       `For people taxed by France: the minimum tax on very high incomes created in 2025 (CDHR), the social charges on income from savings and investments, and the French tax on large property wealth (IFI) for French citizens in Monaco.`,
       `Rates and maximum salaries change every 1 October (CCSS, CAR, CMRC) and every 1 January (unemployment). The whole year uses those in force from 1 October 2026.`,
     ] },
     nl: { h: `Niet meegerekend`, li: [
-      `De verzekering tegen arbeidsongevallen. Werkgevers moeten ze hebben, maar ze kopen ze bij private verzekeraars, tegen een prijs die afhangt van hoe gevaarlijk het werk is.`,
-      `De toeslag van 5% bovenop de minimumlonen, waarop geen bijdragen gelden. De kinderbijslag, die de CCSS betaalt aan werknemers met kinderen, wat ze ook verdienen. De huisvestingssteun voor Monegaskische burgers.`,
+      `De verzekering tegen arbeidsongevallen. Werkgevers moeten ze hebben, maar ze kopen ze bij private verzekeraars, tegen een prijs die afhangt van hoe gevaarlijk het werk is (gemiddeld ongeveer 3% van het loon in 2026).`,
+      `De toeslag van 5% bovenop de minimumlonen, waarop geen bijdragen gelden (die brengt het maandminimum van € 2.114 op ongeveer € 2.220). De kinderbijslag, die de CCSS betaalt aan werknemers met kinderen, wat ze ook verdienen. De huisvestingssteun voor Monegaskische burgers.`,
       `Voor wie door Frankrijk belast wordt: de minimumbelasting op zeer hoge inkomens die in 2025 werd ingevoerd (CDHR), de sociale heffingen op inkomen uit spaargeld en beleggingen, en de Franse belasting op groot vastgoedvermogen (IFI) voor Fransen in Monaco.`,
       `Tarieven en maximumlonen wijzigen elk jaar op 1 oktober (CCSS, CAR, CMRC) en op 1 januari (werkloosheid). Het hele jaar gebruikt die vanaf 1 oktober 2026.`,
     ] },
     fr: { h: `Non inclus`, li: [
-      `L'assurance accidents du travail. L'employeur doit l'avoir, mais il l'achète à un assureur privé, à un prix qui dépend du risque du métier.`,
-      `L'indemnité de 5% ajoutée aux salaires minimum, sans cotisations. Les prestations familiales, versées par la CCSS aux salariés qui ont des enfants, quel que soit leur salaire. L'aide au logement des Monégasques.`,
+      `L'assurance accidents du travail. L'employeur doit l'avoir, mais il l'achète à un assureur privé, à un prix qui dépend du risque du métier (environ 3% du salaire en moyenne en 2026).`,
+      `L'indemnité de 5% ajoutée aux salaires minimum, sans cotisations (elle porte le minimum mensuel de 2 114 € à environ 2 220 €). Les prestations familiales, versées par la CCSS aux salariés qui ont des enfants, quel que soit leur salaire. L'aide au logement des Monégasques.`,
       `Pour ceux que la France impose : l'impôt minimum sur les très hauts revenus créé en 2025 (CDHR), les prélèvements sociaux sur les revenus de l'épargne et des placements, et l'impôt sur la fortune immobilière (IFI) pour les Français de Monaco.`,
       `Les taux et salaires maximum changent chaque 1er octobre (CCSS, CAR, CMRC) et chaque 1er janvier (chômage). Toute l'année utilise ceux en vigueur au 1er octobre 2026.`,
     ] },
@@ -298,7 +516,7 @@ window.TAX_STRINGS = {
   'src.csm': { en: `Caisses Sociales de Monaco: rates and ceilings`, nl: `Caisses Sociales de Monaco: tarieven en plafonds`, fr: `Caisses Sociales de Monaco : taux et plafonds` },
   'src.csmLetter': { en: `CSM: employer letter, October 2026`, nl: `CSM: werkgeversbrief, oktober 2026`, fr: `CSM : lettre aux employeurs, octobre 2026` },
   'src.cmrc': { en: `CSM: CMRC bands`, nl: `CSM: CMRC-schijven`, fr: `CSM : tranches CMRC` },
-  'src.smic': { en: `Legimonaco: minimum wage from 1 June 2026`, nl: `Legimonaco: minimumloon vanaf 1 juni 2026`, fr: `Legimonaco : SMIC au 1er juin 2026` },
+  'src.smic': { en: `Legimonaco: minimum wage from 1 December 2026`, nl: `Legimonaco: minimumloon vanaf 1 december 2026`, fr: `Legimonaco : SMIC au 1er décembre 2026` },
   'src.wages': { en: `IMSEE: private-sector salaries 2025`, nl: `IMSEE: lonen in de privésector 2025`, fr: `IMSEE : salaires du secteur privé 2025` },
   'src.noTax': { en: `Monaco consulate: tax system`, nl: `Consulaat van Monaco: belastingstelsel`, fr: `Consulat de Monaco : fiscalité` },
   'src.convention': { en: `Franco-Monegasque tax convention of 1963`, nl: `Frans-Monegaskische belastingconventie van 1963`, fr: `Convention fiscale franco-monégasque de 1963` },
@@ -307,11 +525,19 @@ window.TAX_STRINGS = {
   'src.decote': { en: `Service-public.fr: décote`, nl: `Service-public.fr: décote`, fr: `Service-public.fr : décote` },
   'src.civil': { en: `Law 1.049: civil-service pensions`, nl: `Wet 1.049: ambtenarenpensioenen`, fr: `Loi n° 1.049 : pensions des fonctionnaires` },
   'src.vat': { en: `Service-public.fr: VAT rates`, nl: `Service-public.fr: btw-tarieven`, fr: `Service-public.fr : taux de TVA` },
+  'src.lf2027': { en: `French finance law 2027, adopted text`, nl: `Franse begrotingswet 2027, aangenomen tekst`, fr: `Loi de finances 2027, texte adopté` },
+  'src.bofip': { en: `French tax office: French citizens in Monaco`, nl: `Franse belastingdienst: Fransen in Monaco`, fr: `BOFiP : Français résidant à Monaco` },
+  'src.tiRates': { en: `CSM: contributions for the self-employed`, nl: `CSM: bijdragen voor zelfstandigen`, fr: `CSM : cotisations des travailleurs indépendants` },
+  'src.tiLetter': { en: `CSM: letter to the self-employed, October 2026`, nl: `CSM: brief aan zelfstandigen, oktober 2026`, fr: `CSM : lettre aux travailleurs indépendants, octobre 2026` },
+  'src.tiCleiss': { en: `Cleiss: contributions in Monaco`, nl: `Cleiss: bijdragen in Monaco`, fr: `Cleiss : cotisations à Monaco` },
+  'src.micro': { en: `Service-public.fr: micro scheme`, nl: `Service-public.fr: micro-stelsel`, fr: `Service-public.fr : régime micro` },
+  'src.isb': { en: `Ordinance 3.152 of 1964: profit tax`, nl: `Ordonnantie 3.152 van 1964: winstbelasting`, fr: `Ordonnance n° 3.152 de 1964 : impôt sur les bénéfices` },
+  'src.isbPay': { en: `Ordinance 373 of 2006: deductible pay`, nl: `Ordonnantie 373 van 2006: aftrekbaar loon`, fr: `Ordonnance n° 373 de 2006 : rémunération déductible` },
   'src.polPay': { en: `Minister of State's pay`, nl: `loon van de Minister van Staat`, fr: `rémunération du Ministre d'État` },
   'gap.noCheck': {
-    en: `This was researched without a web search engine. No result was checked against an official calculator (from the Caisses Sociales de Monaco, or the French tax calculator for people taxed by France).`,
-    nl: `Dit werd opgezocht zonder zoekmachine. Geen enkel resultaat is nagekeken met een officiële rekenmodule (van de Caisses Sociales de Monaco, of de Franse belastingsimulator voor wie door Frankrijk belast wordt).`,
-    fr: `Ces recherches ont été faites sans moteur de recherche. Aucun résultat n'a été vérifié avec un simulateur officiel (des Caisses Sociales de Monaco, ou celui des impôts français pour ceux que la France impose).`,
+    en: `Contribution rates match the Caisses Sociales de Monaco and Cleiss, the French social security liaison office. We found no official calculator for net pay in Monaco, so the results are worked out by hand from those rates.`,
+    nl: `De bijdragen kloppen met de Caisses Sociales de Monaco en Cleiss, het Franse verbindingsorgaan voor sociale zekerheid. We vonden geen officiële rekenmodule voor nettoloon in Monaco, dus de resultaten zijn zelf berekend met die tarieven.`,
+    fr: `Les taux de cotisation correspondent à ceux des Caisses Sociales de Monaco et du Cleiss. Nous n'avons pas trouvé de simulateur officiel du salaire net à Monaco : les résultats sont calculés à partir de ces taux.`,
   },
   'gap.msPay': {
     en: `The Minister of State's pay, 180 000 € a year, comes from a 2007 book quoted on Wikipedia, so it may well be wrong. It is the only office shown, because what government councillors and the National Council earn is not published.`,
@@ -334,14 +560,29 @@ window.TAX_STRINGS = {
     fr: `Le taux maladie et famille de l'employeur (CCSS), 13,45%, comprend 0,05% pour le fonds qui paie les salaires en cas de faillite. Les employeurs qui ne doivent pas cette part paient 13,40%.`,
   },
   'gap.frBill': {
-    en: `For people taxed by France, the 2026 tax rates come from the 2027 budget plan (PLF 2027). It is not law yet. They are copied from the France page.`,
-    nl: `Voor wie door Frankrijk belast wordt, komen de tarieven voor 2026 uit het begrotingsplan 2027 (PLF 2027). Dat is nog geen wet. Ze zijn overgenomen van de pagina over Frankrijk.`,
-    fr: `Pour ceux que la France impose, le barème 2026 vient du projet de loi de finances pour 2027 (PLF 2027). Il n'est pas encore voté. Il est repris de la page France.`,
+    en: `For people taxed by France, the 2026 rates come from the 2027 finance law, adopted on 18 December 2026. On 25 December it was still before the French constitutional court. The limits of the 10% deduction (520 € and 14 875 €) are not in the text: they are the 2025 ones raised by the same 2.2%.`,
+    nl: `Voor wie door Frankrijk belast wordt, komen de tarieven voor 2026 uit de begrotingswet 2027, aangenomen op 18 december 2026. Op 25 december lag ze nog bij het Franse grondwettelijk hof. De grenzen van de aftrek van 10% (€ 520 en € 14.875) staan niet in de tekst: het zijn die van 2025, met dezelfde 2,2% verhoogd.`,
+    fr: `Pour ceux que la France impose, le barème 2026 vient de la loi de finances 2027, adoptée le 18 décembre 2026. Au 25 décembre, elle était encore devant le Conseil constitutionnel. Les bornes de l'abattement de 10% (520 € et 14 875 €) ne sont pas dans le texte : ce sont celles de 2025, relevées des mêmes 2,2%.`,
   },
   'gap.frRule': {
     en: `Choosing "French, or living in France" applies French income tax, as the 1963 agreement says. French citizens who had already lived in Monaco for five years on 13 October 1962 don't pay it; that case is not handled here. We assume your partner also works in Monaco.`,
     nl: `"Frans, of woont in Frankrijk" kiezen past de Franse inkomstenbelasting toe, zoals het akkoord van 1963 bepaalt. Fransen die op 13 oktober 1962 al vijf jaar in Monaco woonden, betalen ze niet; dat geval wordt hier niet berekend. We gaan ervan uit dat je partner ook in Monaco werkt.`,
     fr: `Choisir « Français, ou résident en France » applique l'impôt français, comme le prévoit la convention de 1963. Les Français qui vivaient déjà à Monaco depuis cinq ans au 13 octobre 1962 ne le paient pas ; ce cas n'est pas calculé ici. On suppose que votre partenaire travaille aussi à Monaco.`,
+  },
+  'gap.flBase': {
+    en: `Freelancers: no business costs. The whole year uses the amounts of 1 October 2026 (before that, health cost 1 101 € a quarter and pension class 2 1 100.16 €). The limit for class 1 is checked on turnover, while the real rule looks at the income of the past year.`,
+    nl: `Zelfstandigen: geen beroepskosten. Het hele jaar gebruikt de bedragen van 1 oktober 2026 (daarvoor kostte ziekte € 1.101 per kwartaal en pensioenklasse 2 € 1.100,16). De grens voor klasse 1 wordt op de omzet nagegaan, terwijl de echte regel naar het inkomen van het voorbije jaar kijkt.`,
+    fr: `Indépendants : aucun frais professionnel. Toute l'année utilise les montants du 1er octobre 2026 (avant, la maladie coûtait 1 101 € par trimestre et la classe de retraite 2, 1 100,16 €). La limite de la classe 1 est vérifiée sur le chiffre d'affaires, alors que la vraie règle regarde le revenu de l'année écoulée.`,
+  },
+  'gap.flFr': {
+    en: `Freelancers taxed by France: we assume a liberal profession (or commercial services under "Foreign clients") and that the flat deduction of 34% (or 50%) is open to work done in Monaco. We found no French text that says so for Monaco by name. In real life you only lose it after two years in a row above 83 600 €.`,
+    nl: `Zelfstandigen die Frankrijk belast: we gaan uit van een vrij beroep (of handelsdiensten bij "Klanten buiten Monaco") en nemen aan dat de vaste aftrek van 34% (of 50%) ook geldt voor werk in Monaco. We vonden geen Franse tekst die dat voor Monaco uitdrukkelijk zegt. In het echt verlies je ze pas na twee jaar op rij boven € 83.600.`,
+    fr: `Indépendants imposés par la France : nous supposons une profession libérale (ou des services commerciaux pour « Clients hors Monaco ») et que l'abattement de 34% (ou 50%) vaut aussi pour une activité à Monaco. Nous n'avons pas trouvé de texte français qui le dise expressément pour Monaco. En réalité, vous ne le perdez qu'après deux années de suite au-dessus de 83 600 €.`,
+  },
+  'gap.flIsb': {
+    en: `Profit tax: the scale for the owner's pay dates from 2005 and we found no newer one. We count the full extra 15% for costs and take your contributions off the profit; the tax office may see it differently. If France taxes you too, we count the profit tax as a cost in France; we found no text that settles this.`,
+    nl: `Winstbelasting: de schaal voor het loon van de eigenaar dateert van 2005 en we vonden geen nieuwere. We tellen de volle 15% extra voor kosten mee en trekken je bijdragen van de winst af; de belastingdienst kan dat anders zien. Belast Frankrijk je ook, dan tellen we de winstbelasting daar als kost; we vonden geen tekst die dit beslist.`,
+    fr: `Impôt sur les bénéfices : le barème de la rémunération de l'exploitant date de 2005 et nous n'en avons pas trouvé de plus récent. Nous comptons les 15% de frais en entier et déduisons vos cotisations du bénéfice ; les services fiscaux peuvent le voir autrement. Si la France vous impose aussi, nous y comptons l'impôt sur les bénéfices comme une charge ; nous n'avons pas trouvé de texte qui tranche.`,
   },
   'gap.wages': {
     en: `Median (3 475 €): half of full-time private-sector employees earn more than this each month, half earn less. Average (5 195 €): all their pay added up and divided by the number of jobs. Both are for 2025 and include bonuses (IMSEE).`,

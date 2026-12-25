@@ -1,19 +1,28 @@
 window.TAX_STRINGS = {
   title: { en: `Lithuanian Buying Power`, nl: `Litouwse koopkracht`, fr: `Pouvoir d'achat en Lituanie` },
   eyebrow: { en: `Lithuania · income 2026 · employee`, nl: `Litouwen · inkomen 2026 · werknemer`, fr: `Lituanie · revenus 2026 · salarié` },
+  'f.eyebrow': {
+    en: `Lithuania · income 2026 · freelancer`,
+    nl: `Litouwen · inkomen 2026 · zelfstandige`,
+    fr: `Lituanie · revenus 2026 · indépendant`,
+  },
   eyebrowMinister: { en: `Lithuania · income 2026 · politician`, nl: `Litouwen · inkomen 2026 · politicus`, fr: `Lituanie · revenus 2026 · politicien` },
   lead: {
     en: `Every tax on a Lithuanian salary in 2026, from what your employer pays to what you can buy. Employees carry almost all of the social contributions, and the 2026 reform added a 25% bracket between 20% and 32%.`,
     nl: `Alle belastingen op een Litouws loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. De werknemer draagt bijna alle sociale bijdragen, en de hervorming van 2026 voegde een schijf van 25% toe tussen 20% en 32%.`,
     fr: `Tous les prélèvements sur un salaire lituanien en 2026, de ce que paie votre employeur à ce que vous pouvez acheter. Le salarié porte presque toutes les cotisations sociales, et la réforme de 2026 a ajouté une tranche à 25% entre 20% et 32%.`,
   },
+  'f.lead': {
+    en: `Every tax on a Lithuanian freelancer's turnover in 2026, from what your clients pay to what you can buy. Small profits pay 5% income tax, and since 2026 the rate climbs to 20% at 42 500 € of profit.`,
+    nl: `Alle belastingen op de omzet van een Litouwse zelfstandige in 2026, van wat je klanten betalen tot wat jij ermee kunt kopen. Kleine winsten betalen 5% inkomstenbelasting, en sinds 2026 klimt het tarief tot 20% bij € 42.500 winst.`,
+    fr: `Tous les prélèvements sur le chiffre d'affaires d'un indépendant lituanien en 2026, de ce que paient vos clients à ce que vous pouvez acheter. Les petits bénéfices paient 5% d'impôt, et depuis 2026 le taux grimpe jusqu'à 20% à 42 500 € de bénéfice.`,
+  },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
-  coupleHint: {
-    en: `Married or not, each partner is taxed on their own in Lithuania, and children don't change the tax. Your partner's pay makes no difference here.`,
-    nl: `Getrouwd of niet, in Litouwen wordt elke partner apart belast, en kinderen veranderen de belasting niet. Het loon van je partner maakt hier geen verschil.`,
-    fr: `Marié ou non, chaque conjoint est imposé séparément en Lituanie, et les enfants ne changent pas l'impôt. Le salaire de votre conjoint ne change rien ici.`,
+  'coupleHint': {
+    en: `Lithuania taxes each partner alone, married or not. Your partner's pay only matters with 1 or 2 children: a low family income then brings extra child benefit.`,
+    nl: `Litouwen belast elke partner apart, getrouwd of niet. Het loon van je partner telt alleen met 1 of 2 kinderen: een laag gezinsinkomen geeft dan extra kinderbijslag.`,
+    fr: `La Lituanie impose chaque conjoint séparément, marié ou non. Le salaire de votre conjoint ne compte qu'avec 1 ou 2 enfants : un petit revenu familial donne alors un supplément d'allocation.`,
   },
   region: { en: `Private pension fund (second pillar)`, nl: `Privé-pensioenfonds (tweede pijler)`, fr: `Fonds de pension privé (deuxième pilier)` },
   'region.none': { en: `Not a member`, nl: `Geen lid`, fr: `Non affilié` },
@@ -27,7 +36,7 @@ window.TAX_STRINGS = {
   ministerOn: { en: `💼 I AM A MINISTER`, nl: `💼 IK BEN MINISTER`, fr: `💼 JE SUIS MINISTRE` },
   'minRole.mp': { en: `Member of the Seimas`, nl: `Lid van de Seimas`, fr: `Membre du Seimas` },
   'minRole.min': { en: `Minister`, nl: `Minister`, fr: `Ministre` },
-  'minRole.pm': { en: `Prime Minister`, nl: `Premier`, fr: `Première ministre` },
+  'minRole.pm': { en: `Prime Minister`, nl: `Premier`, fr: `Premier ministre` },
   'minRole.pres': { en: `President`, nl: `President`, fr: `Président` },
   ministerHint: {
     en: `A base amount of 1 798 € × a multiplier set by law. Taxed like any salary: income tax (GPM), social insurance (VSD) and health insurance (PSD).`,
@@ -42,12 +51,12 @@ window.TAX_STRINGS = {
   'tip.ministerRules': {
     en: `Top politicians get a base amount (1 798 € a month in 2026) times a multiplier: 5.8 for the President, 4.9 for the Prime Minister and the Speaker of the Seimas (Lithuania's parliament), 4.3 for a minister, 3.5 for a member of the Seimas. It is a normal salary: income tax (GPM), social insurance (VSD) and health insurance (PSD) apply as on any pay. Money for expenses comes on top and is not counted.`,
     nl: `Toppolitici krijgen een basisbedrag (€ 1.798 per maand in 2026) maal een vermenigvuldiger: 5,8 voor de president, 4,9 voor de premier en de voorzitter van de Seimas (het Litouwse parlement), 4,3 voor een minister, 3,5 voor een lid van de Seimas. Het is een gewoon loon: inkomstenbelasting (GPM), sociale verzekering (VSD) en ziekteverzekering (PSD) gelden zoals op elk loon. Geld voor onkosten komt erbovenop en telt niet mee.`,
-    fr: `Les hauts responsables politiques touchent un montant de base (1 798 € par mois en 2026) multiplié par un coefficient : 5,8 pour le président, 4,9 pour la Première ministre et le président du Seimas (le parlement lituanien), 4,3 pour un ministre, 3,5 pour un membre du Seimas. C'est un salaire normal : impôt sur le revenu (GPM), assurance sociale (VSD) et assurance maladie (PSD) s'appliquent comme sur toute paie. L'argent pour les frais s'ajoute et n'est pas compté.`,
+    fr: `Les hauts responsables politiques touchent un montant de base (1 798 € par mois en 2026) multiplié par un coefficient : 5,8 pour le président, 4,9 pour le Premier ministre et le président du Seimas (le parlement lituanien), 4,3 pour un ministre, 3,5 pour un membre du Seimas. C'est un salaire normal : impôt sur le revenu (GPM), assurance sociale (VSD) et assurance maladie (PSD) s'appliquent comme sur toute paie. L'argent pour les frais s'ajoute et n'est pas compté.`,
   },
 
   // Politicians on the chart
   'stat.pres': { en: `President`, nl: `President`, fr: `Président` },
-  'stat.pm': { en: `Prime Minister`, nl: `Premier`, fr: `Première ministre` },
+  'stat.pm': { en: `Prime Minister`, nl: `Premier`, fr: `Premier ministre` },
   'stat.min': { en: `Minister`, nl: `Minister`, fr: `Ministre` },
   'stat.mp': { en: `Member of the Seimas`, nl: `Lid van de Seimas`, fr: `Membre du Seimas` },
   'pol.stat.pres': { en: `5.8 × the base amount`, nl: `5,8 × het basisbedrag`, fr: `5,8 × le montant de base` },
@@ -65,9 +74,9 @@ window.TAX_STRINGS = {
     fr: `Gitanas Nausėda : 5,8 × 1 798 € = environ 10 428 € par mois.`,
   },
   'polTipNote.pm': {
-    en: `Inga Ruginienė: 4.9 × 1 798 € = about 8 810 € a month. The Speaker of the Seimas gets the same.`,
-    nl: `Inga Ruginienė: 4,9 × € 1.798 = ongeveer € 8.810 per maand. De voorzitter van de Seimas krijgt hetzelfde.`,
-    fr: `Inga Ruginienė : 4,9 × 1 798 € = environ 8 810 € par mois. Le président du Seimas touche autant.`,
+    en: `Mindaugas Sinkevičius, since July 2026: 4.9 × 1 798 € = about 8 810 € a month. The Speaker of the Seimas gets the same.`,
+    nl: `Mindaugas Sinkevičius, sinds juli 2026: 4,9 × € 1.798 = ongeveer € 8.810 per maand. De voorzitter van de Seimas krijgt hetzelfde.`,
+    fr: `Mindaugas Sinkevičius, depuis juillet 2026 : 4,9 × 1 798 € = environ 8 810 € par mois. Le président du Seimas touche autant.`,
   },
   'polTipNote.min': {
     en: `Each of the 14 ministers: 4.3 × 1 798 € = about 7 731 € a month.`,
@@ -84,28 +93,144 @@ window.TAX_STRINGS = {
     nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Het loon is voor het jaar vóór belasting; de grafiek toont het per maand (÷ 12). Litouwse politici worden belast als gewone werknemers, dus elk staat op het eigen loon vóór belasting. Bronnen: ${links}.`,
     fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. La paie est celle de l'année avant impôts ; le graphique la montre par mois (÷ 12). Les politiciens lituaniens sont imposés comme des salariés ordinaires : chacun est placé à son salaire avant impôts. Sources : ${links}.`,
   },
-  bracketTop: { en: `and above`, nl: `en meer`, fr: `et au-delà` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => `Why is the next euro taxed harder between ${a} and ${b}?`,
-    nl: (a, b) => `Waarom wordt de volgende euro zwaarder belast tussen ${a} en ${b}?`,
-    fr: (a, b) => `Pourquoi l'euro suivant est-il plus taxé entre ${a} et ${b} ?`,
+
+  // Chart zones
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
   },
-  trapBody: {
-    en: (a, b) => `If you earn up to the minimum wage (${a}), you pay no income tax on the first 747 € a month. Above that, this tax-free amount shrinks by 49 cents for each extra euro, and it is gone at ${b}. So in this zone each extra euro pays 20% income tax on itself, plus 20% on the 49 cents of tax-free amount it takes away: 29.8% in total, plus 19.5% social and health insurance. Above ${b}, the rate falls back to 20% + 19.5%.`,
-    nl: (a, b) => `Verdien je tot het minimumloon (${a}), dan betaal je geen inkomstenbelasting op de eerste € 747 per maand. Daarboven krimpt dat belastingvrije bedrag met 49 cent per extra euro, en bij ${b} is het weg. In deze zone betaalt elke extra euro dus 20% inkomstenbelasting op zichzelf, plus 20% op de 49 cent belastingvrij bedrag die hij wegneemt: 29,8% in totaal, plus 19,5% sociale en ziekteverzekering. Boven ${b} zakt het tarief terug naar 20% + 19,5%.`,
-    fr: (a, b) => `Si vous gagnez jusqu'au salaire minimum (${a}), vous ne payez pas d'impôt sur les 747 premiers euros par mois. Au-delà, ce montant libre d'impôt baisse de 49 centimes par euro en plus, et disparaît à ${b}. Dans cette zone, chaque euro en plus paie donc 20% d'impôt sur lui-même, plus 20% sur les 49 centimes de montant libre d'impôt qu'il retire : 29,8% au total, plus 19,5% d'assurance sociale et maladie. Au-delà de ${b}, le taux redescend à 20% + 19,5%.`,
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
   },
-  topTitle: {
-    en: top => `Why the steps at ${top}?`,
-    nl: top => `Waarom de trappen bij ${top}?`,
-    fr: top => `Pourquoi les marches à ${top} ?`,
+  'zoneBody.taxStart': {
+    en: (z, free, rate) => `You pay no income tax on the first ${free} a month (the tax-free amount, NPD). Above it, each extra euro pays ${rate} income tax.`,
+    nl: (z, free, rate) => `Op de eerste ${free} per maand betaal je geen inkomstenbelasting (het belastingvrije bedrag, NPD). Daarboven betaalt elke extra euro ${rate} inkomstenbelasting.`,
+    fr: (z, free, rate) => `Vous ne payez pas d'impôt sur les premiers ${free} par mois (le montant libre d'impôt, NPD). Au-delà, chaque euro en plus paie ${rate} d'impôt.`,
   },
-  topBody: {
-    en: (a, b) => `Since 2026, income tax is 25% on yearly income above 36 average monthly wages (${a}) and 32% above 60 (${b}). At ${b}, the 12.52% social insurance (VSD) stops. So the rate on the next euro goes from 25% + 19.5% to 32% + 6.98% health insurance (PSD).`,
-    nl: (a, b) => `Sinds 2026 is de inkomstenbelasting 25% op jaarinkomen boven 36 gemiddelde maandlonen (${a}) en 32% boven 60 (${b}). Bij ${b} stopt de sociale verzekering (VSD) van 12,52%. Het tarief op de volgende euro gaat dus van 25% + 19,5% naar 32% + 6,98% ziekteverzekering (PSD).`,
-    fr: (a, b) => `Depuis 2026, l'impôt sur le revenu est de 25% sur le revenu annuel au-delà de 36 salaires mensuels moyens (${a}) et de 32% au-delà de 60 (${b}). À ${b}, l'assurance sociale (VSD) de 12,52% s'arrête. Le taux sur l'euro suivant passe donc de 25% + 19,5% à 32% + 6,98% d'assurance maladie (PSD).`,
+  'zone.npd': {
+    en: `Tax-free amount shrinks`,
+    nl: `Belastingvrij bedrag krimpt`,
+    fr: `Montant libre en baisse`,
+  },
+  'zoneTitle.npd': {
+    en: z => `Why does a raise cost more between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom kost opslag meer tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.npd': {
+    en: (z, npd, mma, cents, floor) => `Two things happen at the minimum wage (${mma} a month). The tax-free amount of ${npd} starts to shrink: each extra euro takes ${cents} cents of it away, so you pay income tax on more than the euro you earned. And below the minimum wage, a raise saves your employer the ${floor} in contributions due on the missing part. That saving ends here. At ${z.to} the tax-free amount is gone, and the tax on a raise falls back to ${z.after}.`,
+    nl: (z, npd, mma, cents, floor) => `Er gebeuren twee dingen bij het minimumloon (${mma} per maand). Het belastingvrije bedrag van ${npd} begint te krimpen: elke extra euro neemt er ${cents} cent van weg, dus je betaalt inkomstenbelasting op meer dan de euro die je verdiende. En onder het minimumloon bespaart opslag je werkgever de ${floor} bijdragen op het ontbrekende deel. Dat voordeel stopt hier. Bij ${z.to} is het belastingvrije bedrag weg en zakt de belasting op opslag naar ${z.after}.`,
+    fr: (z, npd, mma, cents, floor) => `Deux choses se passent au salaire minimum (${mma} par mois). Le montant libre d'impôt de ${npd} commence à baisser : chaque euro en plus en retire ${cents} centimes, donc vous payez l'impôt sur plus que l'euro gagné. Et sous le salaire minimum, une hausse épargne à votre employeur les ${floor} de cotisations dues sur la part manquante. Ce gain s'arrête ici. À ${z.to}, le montant libre a disparu et le taux sur une hausse retombe à ${z.after}.`,
+  },
+  'zone.rate25': {
+    en: `25% rate`,
+    nl: `Tarief 25%`,
+    fr: `Taux de 25%`,
+  },
+  'zoneTitle.rate25': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.rate25': {
+    en: (z, lim, a, b, fl) => `Income tax goes from ${a} to ${b} on the part of your yearly ${fl ? 'profit' : 'pay'} above ${lim}, which is 36 average monthly wages.${fl ? ' Your profit is your turnover minus the 30% flat costs.' : ''} What you earn below that keeps the lower rate.`,
+    nl: (z, lim, a, b, fl) => `De inkomstenbelasting gaat van ${a} naar ${b} op het deel van ${fl ? 'je jaarwinst' : 'je jaarloon'} boven ${lim}, dat zijn 36 gemiddelde maandlonen.${fl ? ' Je winst is je omzet min 30% forfaitaire kosten.' : ''} Wat je daaronder verdient, houdt het lagere tarief.`,
+    fr: (z, lim, a, b, fl) => `L'impôt passe de ${a} à ${b} sur la part de votre ${fl ? 'bénéfice annuel' : 'salaire annuel'} au-delà de ${lim}, soit 36 salaires mensuels moyens.${fl ? ' Votre bénéfice est votre chiffre d\'affaires moins 30% de frais forfaitaires.' : ''} Ce que vous gagnez en dessous garde le taux plus bas.`,
+  },
+  'zone.cap': {
+    en: `Social insurance stops`,
+    nl: `Sociale verzekering stopt`,
+    fr: `Fin de l'assurance sociale`,
+  },
+  'zoneTitle.cap': {
+    en: z => `Why does the tax on a raise fall at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`,
+    fr: z => `Pourquoi le taux sur une hausse baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, lim, a, b, vsd, p3) => `Above ${lim} a year (60 average monthly wages) you no longer pay the ${vsd} social insurance (VSD)${p3 ? ' or the pension fund payment' : ''}, and your employer's contributions stop too. Income tax goes up from ${a} to ${b} at the same point, but that is less than what stops. Health insurance (PSD) goes on.`,
+    nl: (z, lim, a, b, vsd, p3) => `Boven ${lim} per jaar (60 gemiddelde maandlonen) betaal je de sociale verzekering (VSD) van ${vsd} niet meer${p3 ? ', en ook niet meer voor het pensioenfonds' : ''}. Ook de werkgeversbijdragen stoppen. De inkomstenbelasting stijgt op hetzelfde punt van ${a} naar ${b}, maar dat is minder dan wat wegvalt. De ziekteverzekering (PSD) loopt door.`,
+    fr: (z, lim, a, b, vsd, p3) => `Au-delà de ${lim} par an (60 salaires mensuels moyens), vous ne payez plus les ${vsd} d'assurance sociale (VSD)${p3 ? ' ni le versement au fonds de pension' : ''}, et les cotisations de votre employeur s'arrêtent aussi. L'impôt monte de ${a} à ${b} au même endroit, mais c'est moins que ce qui s'arrête. L'assurance maladie (PSD) continue.`,
+  },
+  'zone.fam': {
+    en: `Extra child benefit lost`,
+    nl: `Extra kinderbijslag weg`,
+    fr: `Supplément enfants perdu`,
+  },
+  'zoneTitle.fam': {
+    en: z => `What is lost at ${z.from}?`,
+    nl: z => `Wat valt weg bij ${z.from}?`,
+    fr: z => `Que perd-on à ${z.from} ?`,
+  },
+  'zoneBody.fam': {
+    en: (z, amt, kids, lim, n, total) => `Families with 1 or 2 children and a low income get ${amt} a month extra per child. It stops all at once when counted income reaches ${lim} a month per person (${n} people here). For ${kids === 1 ? 'one child' : kids + ' children'} that is ${total} a month gone, so a small raise around this point leaves you with less.`,
+    nl: (z, amt, kids, lim, n, total) => `Gezinnen met 1 of 2 kinderen en een laag inkomen krijgen ${amt} per maand extra per kind. Dat stopt in één keer als het meegetelde inkomen ${lim} per maand per persoon bereikt (hier ${n} personen). Voor ${kids === 1 ? 'één kind' : kids + ' kinderen'} ben je dan ${total} per maand kwijt, dus een kleine opslag rond dit punt laat je met minder achter.`,
+    fr: (z, amt, kids, lim, n, total) => `Les familles avec 1 ou 2 enfants et de petits revenus reçoivent ${amt} de plus par mois et par enfant. Tout s'arrête d'un coup quand le revenu compté atteint ${lim} par mois et par personne (${n} personnes ici). Pour ${kids === 1 ? 'un enfant' : kids + ' enfants'}, cela fait ${total} par mois en moins : une petite hausse autour de ce point vous laisse avec moins.`,
+  },
+  'zone.psdMin': {
+    en: `Above minimum health`,
+    nl: `Boven minimum ziekte`,
+    fr: `Au-delà du minimum maladie`,
+  },
+  'zoneTitle.psdMin': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.psdMin': {
+    en: (z, min, rate) => `Every freelancer pays at least ${min} a month for health insurance (PSD), the amount due on the minimum wage. Below this turnover the amount doesn't move. Above it, you pay ${rate} on 90% of your profit.`,
+    nl: (z, min, rate) => `Elke zelfstandige betaalt minstens ${min} per maand ziekteverzekering (PSD), het bedrag op het minimumloon. Onder deze omzet verandert dat bedrag niet. Daarboven betaal je ${rate} op 90% van je winst.`,
+    fr: (z, min, rate) => `Tout indépendant paie au moins ${min} par mois d'assurance maladie (PSD), le montant dû sur le salaire minimum. Sous ce chiffre d'affaires, il ne bouge pas. Au-delà, vous payez ${rate} sur 90% de votre bénéfice.`,
+  },
+  'zone.credit': {
+    en: `Tax credit fades out`,
+    nl: `Belastingkorting verdwijnt`,
+    fr: `Crédit d'impôt en baisse`,
+  },
+  'zoneTitle.credit': {
+    en: z => `Why does each extra euro cost more and more between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom kost elke extra euro steeds meer tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi chaque euro en plus coûte-t-il de plus en plus entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.credit': {
+    en: (z, a, b, low, full, peak) => `Up to ${a} of yearly profit, a tax credit brings your income tax down to ${low}. The credit then shrinks, and at ${b} of profit it is gone. The higher rate applies to your whole profit, not only to the extra part, so the tax on an extra euro climbs to ${peak}. Past ${z.to} your whole profit pays the normal ${full}, and the tax on an extra euro falls to ${z.after}.`,
+    nl: (z, a, b, low, full, peak) => `Tot ${a} jaarwinst brengt een belastingkorting je inkomstenbelasting terug tot ${low}. Daarna krimpt de korting, en bij ${b} winst is ze weg. Het hogere tarief geldt voor je hele winst, niet alleen voor het extra deel. Daarom klimt de belasting op een extra euro tot ${peak}. Voorbij ${z.to} betaalt je hele winst het gewone tarief van ${full} en zakt de belasting op een extra euro naar ${z.after}.`,
+    fr: (z, a, b, low, full, peak) => `Jusqu'à ${a} de bénéfice annuel, un crédit ramène votre impôt à ${low}. Le crédit baisse ensuite, et à ${b} de bénéfice il a disparu. Le taux plus élevé touche tout votre bénéfice, pas seulement la part en plus : le taux sur un euro de plus grimpe donc à ${peak}. Au-delà de ${z.to}, tout le bénéfice paie le taux normal de ${full}, et le taux sur un euro de plus retombe à ${z.after}.`,
+  },
+  'zone.flCap': {
+    en: `Contributions stop`,
+    nl: `Bijdragen stoppen`,
+    fr: `Fin des cotisations`,
+  },
+  'zoneTitle.flCap': {
+    en: z => `Why does the tax on a raise fall at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`,
+    fr: z => `Pourquoi le taux sur une hausse baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.flCap': {
+    en: (z, lim, rate, p3) => `Social and health insurance (${rate} together)${p3 ? ' and the pension fund payment' : ''} are counted on 90% of your profit, but never on more than ${lim} a year (43 average monthly wages). Above that, only income tax goes up.`,
+    nl: (z, lim, rate, p3) => `De sociale en ziekteverzekering (samen ${rate})${p3 ? ' en de storting voor het pensioenfonds' : ''} worden berekend op 90% van je winst, maar nooit op meer dan ${lim} per jaar (43 gemiddelde maandlonen). Daarboven stijgt alleen de inkomstenbelasting nog.`,
+    fr: (z, lim, rate, p3) => `L'assurance sociale et maladie (${rate} ensemble)${p3 ? ' et le versement au fonds de pension' : ''} se calculent sur 90% de votre bénéfice, mais jamais sur plus de ${lim} par an (43 salaires mensuels moyens). Au-delà, seul l'impôt continue de monter.`,
+  },
+  'zone.rate32': {
+    en: `32% rate`,
+    nl: `Tarief 32%`,
+    fr: `Taux de 32%`,
+  },
+  'zoneTitle.rate32': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.rate32': {
+    en: (z, lim, a, b) => `Income tax goes from ${a} to ${b} on the part of your yearly profit above ${lim}, which is 60 average monthly wages. Your profit is your turnover minus the 30% flat costs.`,
+    nl: (z, lim, a, b) => `De inkomstenbelasting gaat van ${a} naar ${b} op het deel van je jaarwinst boven ${lim}, dat zijn 60 gemiddelde maandlonen. Je winst is je omzet min 30% forfaitaire kosten.`,
+    fr: (z, lim, a, b) => `L'impôt passe de ${a} à ${b} sur la part de votre bénéfice annuel au-delà de ${lim}, soit 60 salaires mensuels moyens. Votre bénéfice est votre chiffre d'affaires moins 30% de frais forfaitaires.`,
   },
 
   // Tax components
@@ -114,6 +239,129 @@ window.TAX_STRINGS = {
   'comp.p2': { en: `Private pension fund, your own savings`, nl: `Privé-pensioenfonds, je eigen spaargeld`, fr: `Fonds de pension privé, votre propre épargne` },
   'comp.ir': { en: `Personal income tax (GPM)`, nl: `Personenbelasting (GPM)`, fr: `Impôt sur le revenu (GPM)` },
   'bd.npd': { en: `Tax-free amount (NPD)`, nl: `Belastingvrije som (NPD)`, fr: `Abattement (NPD)` },
+  'comp.sf': {
+    en: `Social and health insurance (VSD + PSD)`,
+    nl: `Sociale en ziekteverzekering (VSD + PSD)`,
+    fr: `Assurance sociale et santé (VSD + PSD)`,
+  },
+  'comp.fam': {
+    en: `Extra child benefit`,
+    nl: `Extra kinderbijslag`,
+    fr: `Supplément enfants`,
+  },
+  'famLost': {
+    en: `Extra child benefit lost`,
+    nl: `Extra kinderbijslag verloren`,
+    fr: `Supplément enfants perdu`,
+  },
+  'famReceived': {
+    en: `Extra child benefit received`,
+    nl: `Extra kinderbijslag ontvangen`,
+    fr: `Supplément enfants reçu`,
+  },
+  'bd.costs': {
+    en: `Flat 30% costs`,
+    nl: `30% forfaitaire kosten`,
+    fr: `30% de frais forfaitaires`,
+  },
+  'bd.profit': {
+    en: `Taxable profit`,
+    nl: `Belastbare winst`,
+    fr: `Bénéfice imposable`,
+  },
+
+  // Freelance
+  'fl.iv': {
+    en: `Certificate activity`,
+    nl: `Activiteit met attest`,
+    fr: `Activité sur certificat`,
+  },
+  'flHint.iv': {
+    en: `Individuali veikla pagal pažymą, with 30% flat costs.`,
+    nl: `Individuali veikla pagal pažymą, met 30% forfaitaire kosten.`,
+    fr: `Individuali veikla pagal pažymą, avec 30% de frais forfaitaires.`,
+  },
+  'flTip.iv': {
+    en: `The usual way to work for yourself in Lithuania. You take 30% off your turnover as costs, without receipts. Social and health insurance are paid on 90% of what is left. Income tax is 5% on a small profit and 20% from 42 500 € of profit, then 25% and 32%. You must register for VAT above 45 000 € of turnover a year.`,
+    nl: `De gewone manier om in Litouwen voor jezelf te werken. Je trekt 30% van je omzet af als kosten, zonder bewijsstukken. Sociale en ziekteverzekering betaal je op 90% van de rest. De inkomstenbelasting is 5% op een kleine winst en 20% vanaf € 42.500 winst, daarna 25% en 32%. Boven € 45.000 omzet per jaar moet je je registreren voor de btw.`,
+    fr: `La façon habituelle de travailler à son compte en Lituanie. Vous retirez 30% de votre chiffre d'affaires pour les frais, sans justificatifs. L'assurance sociale et maladie se paient sur 90% du reste. L'impôt est de 5% sur un petit bénéfice et de 20% à partir de 42 500 € de bénéfice, puis 25% et 32%. Au-delà de 45 000 € de chiffre d'affaires par an, il faut s'inscrire à la TVA.`,
+  },
+  'tip.sf': {
+    en: (cap, min) => `You pay this yourself. Social insurance (VSD) is 12.52% and health insurance (PSD) 6.98%, both on 90% of your profit, up to ${cap} a year. Health insurance is never less than ${min} a month.`,
+    nl: (cap, min) => `Dit betaal je zelf. De sociale verzekering (VSD) is 12,52% en de ziekteverzekering (PSD) 6,98%, allebei op 90% van je winst, tot ${cap} per jaar. De ziekteverzekering is nooit minder dan ${min} per maand.`,
+    fr: (cap, min) => `Vous le payez vous-même. L'assurance sociale (VSD) est de 12,52% et l'assurance maladie (PSD) de 6,98%, toutes deux sur 90% de votre bénéfice, jusqu'à ${cap} par an. L'assurance maladie n'est jamais inférieure à ${min} par mois.`,
+  },
+  'tip.sfBase': {
+    en: `90% of your profit, up to the limit`,
+    nl: `90% van je winst, tot de grens`,
+    fr: `90% de votre bénéfice, jusqu'à la limite`,
+  },
+  'tip.psdMin': {
+    en: `Health insurance, minimum for a year`,
+    nl: `Ziekteverzekering, minimum voor een jaar`,
+    fr: `Assurance maladie, minimum annuel`,
+  },
+  'tip.costs': {
+    en: `You can take 30% off your turnover as costs without showing receipts. It replaces your real costs and your contributions, so those are not taken off as well.`,
+    nl: `Je mag 30% van je omzet aftrekken als kosten, zonder bewijsstukken. Dat vervangt je echte kosten en je bijdragen, dus die gaan er niet nog eens af.`,
+    fr: `Vous pouvez retirer 30% de votre chiffre d'affaires pour les frais, sans justificatifs. Cela remplace vos frais réels et vos cotisations, qui ne sont donc pas retirés en plus.`,
+  },
+  'tip.profit': {
+    en: `Your turnover minus the 30% flat costs. Income tax is counted on this. The tax-free amount (NPD) is only for employees.`,
+    nl: `Je omzet min 30% forfaitaire kosten. Hierop wordt de inkomstenbelasting berekend. Het belastingvrije bedrag (NPD) is alleen voor werknemers.`,
+    fr: `Votre chiffre d'affaires moins 30% de frais forfaitaires. L'impôt se calcule là-dessus. Le montant libre d'impôt (NPD) est réservé aux salariés.`,
+  },
+  'tip.irFl': {
+    en: (a, b, c, d) => `The rate is 20%, but a tax credit brings it down to 5% up to ${a} of yearly profit. The credit then fades out and is gone at ${b}. Above that, your whole profit pays the normal rates: 20% up to ${c}, 25% up to ${d}, 32% after that.`,
+    nl: (a, b, c, d) => `Het tarief is 20%, maar een belastingkorting brengt het terug tot 5% tot ${a} jaarwinst. Daarna krimpt de korting, en bij ${b} is ze weg. Daarboven betaalt je hele winst de gewone tarieven: 20% tot ${c}, 25% tot ${d}, 32% daarna.`,
+    fr: (a, b, c, d) => `Le taux est de 20%, mais un crédit d'impôt le ramène à 5% jusqu'à ${a} de bénéfice annuel. Le crédit baisse ensuite et disparaît à ${b}. Au-delà, tout le bénéfice paie les taux normaux : 20% jusqu'à ${c}, 25% jusqu'à ${d}, 32% ensuite.`,
+  },
+  'tip.irFull': {
+    en: `Tax before the credit`,
+    nl: `Belasting vóór de korting`,
+    fr: `Impôt avant le crédit`,
+  },
+  'tip.irCredit': {
+    en: `Tax credit`,
+    nl: `Belastingkorting`,
+    fr: `Crédit d'impôt`,
+  },
+  'tip.netFl': {
+    en: calc => `What you keep over the year${calc}. Turnover minus social and health insurance, income tax and, if you joined one, the pension fund.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet min sociale en ziekteverzekering, inkomstenbelasting en, als je lid bent, het pensioenfonds.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires moins assurance sociale et maladie, impôt et, si vous y avez adhéré, le fonds de pension.`,
+  },
+  'tip.regFl': {
+    en: `The second pillar is a private pension account in your name. Joining is your choice. Members pay 3% on the same amount as social insurance. It is your own savings, not a tax, but it does leave your pocket now.`,
+    nl: `De tweede pijler is een privé-pensioenrekening op jouw naam. Je kiest zelf of je meedoet. Leden betalen 3% op hetzelfde bedrag als de sociale verzekering. Het is je eigen spaargeld, geen belasting, maar je bent het nu wel kwijt.`,
+    fr: `Le deuxième pilier est un compte de retraite privé à votre nom. Vous choisissez d'y adhérer. Les membres paient 3% sur le même montant que l'assurance sociale. C'est votre épargne, pas un impôt, mais elle sort de votre poche maintenant.`,
+  },
+  'tip.p2Fl': {
+    en: `3% on the same amount as social insurance, paid into your private pension fund. The money stays yours. We count it because you can't spend it now.`,
+    nl: `3% op hetzelfde bedrag als de sociale verzekering, gestort in je privé-pensioenfonds. Het geld blijft van jou. We tellen het mee omdat je het nu niet kunt uitgeven.`,
+    fr: `3% sur le même montant que l'assurance sociale, versés dans votre fonds de pension privé. L'argent reste à vous. Nous le comptons parce que vous ne pouvez pas le dépenser maintenant.`,
+  },
+
+  'tip.fam': {
+    en: (amt, lim, skip) => `Every child gets 129.50 € a month, whatever you earn. That part is not shown here. Families with 1 or 2 children and a low income get ${amt} a month more per child, as long as their income after tax is under ${lim} a month per person. ${skip} of your pay isn't counted. From 3 children everyone gets the extra, so your pay changes nothing.`,
+    nl: (amt, lim, skip) => `Elk kind krijgt € 129,50 per maand, wat je ook verdient. Dat deel staat hier niet. Gezinnen met 1 of 2 kinderen en een laag inkomen krijgen ${amt} per maand meer per kind, zolang hun inkomen na belasting onder ${lim} per maand per persoon blijft. ${skip} van je loon telt niet mee. Vanaf 3 kinderen krijgt iedereen het extra bedrag, dus dan verandert je loon niets.`,
+    fr: (amt, lim, skip) => `Chaque enfant reçoit 129,50 € par mois, quel que soit votre revenu. Cette part n'est pas montrée ici. Les familles avec 1 ou 2 enfants et de petits revenus reçoivent ${amt} de plus par mois et par enfant, tant que leur revenu après impôt reste sous ${lim} par mois et par personne. ${skip} de votre paie ne compte pas. À partir de 3 enfants, tout le monde reçoit le supplément : votre paie n'y change rien.`,
+  },
+  'tip.famWith': {
+    en: `Paid with your income`,
+    nl: `Uitbetaald met jouw inkomen`,
+    fr: `Versé avec votre revenu`,
+  },
+  'tip.famWithout': {
+    en: `Paid without your income`,
+    nl: `Uitbetaald zonder jouw inkomen`,
+    fr: `Versé sans votre revenu`,
+  },
+  'tip.erFloor': {
+    en: (r, v) => `Under the minimum wage: ${r} × ${v}`,
+    nl: (r, v) => `Onder het minimumloon: ${r} × ${v}`,
+    fr: (r, v) => `Sous le salaire minimum : ${r} × ${v}`,
+  },
 
   // Tooltips
   'tip.f12': {
@@ -123,9 +371,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Lithuania taxes each person on their own. Couples don't file together and there's no tax break for children. Instead, every child gets child benefit (vaiko pinigai), whatever you earn. So your partner and children don't change your tax here.`,
-    nl: `Litouwen belast elke persoon apart. Koppels doen geen gezamenlijke aangifte en er is geen belastingvoordeel voor kinderen. In de plaats krijgt elk kind kinderbijslag (vaiko pinigai), wat je ook verdient. Je partner en kinderen veranderen je belasting hier dus niet.`,
-    fr: `La Lituanie impose chaque personne séparément. Les couples ne déclarent pas ensemble et il n'y a pas d'avantage fiscal pour enfants. À la place, chaque enfant reçoit une allocation (vaiko pinigai), quel que soit votre salaire. Votre conjoint et vos enfants ne changent donc pas votre impôt ici.`,
+    en: `Lithuania taxes each person on their own. Couples don't file together, and in 2026 there's no tax break for children. Every child gets child benefit (vaiko pinigai), whatever you earn. Families with 1 or 2 children and a low income get an extra amount. If your pay makes the family lose it, the page counts that as a tax on your pay.`,
+    nl: `Litouwen belast elke persoon apart. Koppels doen geen gezamenlijke aangifte en in 2026 is er geen belastingvoordeel voor kinderen. Elk kind krijgt kinderbijslag (vaiko pinigai), wat je ook verdient. Gezinnen met 1 of 2 kinderen en een laag inkomen krijgen een extra bedrag. Verliest je gezin dat door jouw loon, dan telt de pagina dat als belasting op jouw loon.`,
+    fr: `La Lituanie impose chaque personne séparément. Les couples ne déclarent pas ensemble et, en 2026, il n'y a pas d'avantage fiscal pour enfants. Chaque enfant reçoit une allocation (vaiko pinigai), quel que soit votre salaire. Les familles avec 1 ou 2 enfants et de petits revenus reçoivent un supplément. Si votre paie le fait perdre à la famille, la page le compte comme un impôt sur votre paie.`,
   },
   'tip.reg': {
     en: `The second pillar is a private pension account in your name. Since 2026 joining is your choice, and until the end of 2027 members can leave and take their money back. Members put 3% of their gross pay into it (more if they want). It is your own savings, not a tax, but it does come out of your take-home pay.`,
@@ -137,11 +385,15 @@ window.TAX_STRINGS = {
     nl: `Bij een vast contract betaalt je werkgever 1,77%: werkloosheid 1,31%, arbeidsongevallen 0,14%, een fonds dat lonen betaalt als de werkgever failliet gaat 0,16%, en een fonds voor langdurig werklozen 0,16%. Bij een tijdelijk contract is het werkloosheidsdeel 2,03%, dus 2,49% in totaal.`,
     fr: `En CDI, votre employeur paie 1,77% : chômage 1,31%, accidents du travail 0,14%, un fonds qui paie les salaires si l'employeur fait faillite 0,16%, et un fonds pour les chômeurs de longue durée 0,16%. En CDD, la part chômage est de 2,03%, soit 2,49% au total.`,
   },
-  'tip.costShort': { en: `Your gross salary plus the 1.77% your employer pays on top.`, nl: `Je brutoloon plus de 1,77% die je werkgever erbovenop betaalt.`, fr: `Votre salaire brut plus les 1,77% que votre employeur paie en plus.` },
+  'tip.costShort': {
+    en: `Your gross salary plus the contributions your employer pays on top.`,
+    nl: `Je brutoloon plus de bijdragen die je werkgever erbovenop betaalt.`,
+    fr: `Votre salaire brut plus les cotisations que votre employeur paie en plus.`,
+  },
   'tip.er': {
-    en: `Your employer pays this on top of your gross salary, on all of it. Since a 2019 reform, employees pay almost all social contributions themselves, so this part is small.`,
-    nl: `Je werkgever betaalt dit bovenop je brutoloon, op het hele bedrag. Sinds een hervorming in 2019 betalen werknemers bijna alle sociale bijdragen zelf, dus dit deel is klein.`,
-    fr: `Votre employeur paie ceci en plus de votre salaire brut, sur la totalité. Depuis une réforme de 2019, les salariés paient eux-mêmes presque toutes les cotisations sociales : cette part est donc faible.`,
+    en: `Your employer pays this on top of your gross salary, up to 60 average monthly wages a year. Since a 2019 reform, employees pay almost all social contributions themselves, so this part is small. If you earn less than the minimum wage, your employer also pays all contributions, yours included, on the missing part.`,
+    nl: `Je werkgever betaalt dit bovenop je brutoloon, tot 60 gemiddelde maandlonen per jaar. Sinds een hervorming in 2019 betalen werknemers bijna alle sociale bijdragen zelf, dus dit deel is klein. Verdien je minder dan het minimumloon, dan betaalt je werkgever ook alle bijdragen op het ontbrekende deel, ook de jouwe.`,
+    fr: `Votre employeur paie ceci en plus de votre salaire brut, jusqu'à 60 salaires mensuels moyens par an. Depuis une réforme de 2019, les salariés paient eux-mêmes presque toutes les cotisations sociales : cette part est donc faible. Si vous gagnez moins que le salaire minimum, votre employeur paie aussi toutes les cotisations, les vôtres comprises, sur la part manquante.`,
   },
   'tip.ee': {
     en: cap => `Taken from your pay. Social insurance (VSD) 12.52% (pension 8.72%, sick and maternity pay 3.80%), on pay up to ${cap} a year (60 average monthly wages), counting all your employers together. Health insurance (PSD) 6.98% on all your pay.`,
@@ -149,9 +401,9 @@ window.TAX_STRINGS = {
     fr: cap => `Pris sur votre paie. Assurance sociale (VSD) 12,52% (retraite 8,72%, indemnités maladie et maternité 3,80%), sur la paie jusqu'à ${cap} par an (60 salaires mensuels moyens), tous employeurs confondus. Assurance maladie (PSD) 6,98% sur toute votre paie.`,
   },
   'tip.p2': {
-    en: `3% of your gross pay goes into your private pension fund; your employer takes it from your pay. The money stays yours. We count it because it leaves your pay, not because the state keeps it. We assume it stops at the same limit as social insurance (VSD).`,
-    nl: `3% van je brutoloon gaat naar je privé-pensioenfonds; je werkgever houdt het af van je loon. Het geld blijft van jou. We tellen het mee omdat het van je loon afgaat, niet omdat de staat het houdt. We gaan ervan uit dat het stopt aan dezelfde grens als de sociale verzekering (VSD).`,
-    fr: `3% de votre salaire brut vont dans votre fonds de pension privé ; votre employeur le prend sur votre paie. L'argent reste à vous. Nous le comptons parce qu'il quitte votre paie, pas parce que l'État le garde. Nous supposons qu'il s'arrête à la même limite que l'assurance sociale (VSD).`,
+    en: `3% of your gross pay goes into your private pension fund; your employer takes it from your pay. It stops at the same limit as social insurance (VSD). The money stays yours. We count it because it leaves your pay, not because the state keeps it.`,
+    nl: `3% van je brutoloon gaat naar je privé-pensioenfonds; je werkgever houdt het af van je loon. Het stopt aan dezelfde grens als de sociale verzekering (VSD). Het geld blijft van jou. We tellen het mee omdat het van je loon afgaat, niet omdat de staat het houdt.`,
+    fr: `3% de votre salaire brut vont dans votre fonds de pension privé ; votre employeur le prend sur votre paie. Cela s'arrête à la même limite que l'assurance sociale (VSD). L'argent reste à vous. Nous le comptons parce qu'il quitte votre paie, pas parce que l'État le garde.`,
   },
   'tip.npd': {
     en: (max, mma) => `If you earn up to the minimum wage (${mma} a month), you pay no income tax on the first ${max} a month. Above that, the tax-free amount = 747 − 0.49 × (monthly pay − 1 153 €). It reaches zero at 2 677.49 €.`,
@@ -169,9 +421,9 @@ window.TAX_STRINGS = {
     fr: (a, b) => `Depuis 2026 : 20% sur le revenu annuel jusqu'à ${a} (36 salaires mensuels moyens), 25% jusqu'à ${b} (60 salaires mensuels moyens), et 32% au-delà. Votre employeur le prend sur votre paie chaque mois ; les taux plus élevés sont réglés dans votre déclaration annuelle.`,
   },
   'tip.vatM': {
-    en: `Medicine, books, heating, passenger transport and some other things have lower VAT. So the real VAT you pay is probably lower than this.`,
-    nl: `Geneesmiddelen, boeken, verwarming, personenvervoer en enkele andere zaken hebben minder btw. De echte btw die je betaalt, ligt dus waarschijnlijk lager.`,
-    fr: `Les médicaments, les livres, le chauffage, les transports de voyageurs et quelques autres choses ont une TVA plus basse. La TVA réelle que vous payez est donc sans doute plus basse.`,
+    en: `Medicines and books have 5% VAT; passenger transport, hotels and culture 12%. So the real VAT you pay is probably lower than this.`,
+    nl: `Geneesmiddelen en boeken hebben 5% btw; personenvervoer, hotels en cultuur 12%. De echte btw die je betaalt, ligt dus waarschijnlijk lager.`,
+    fr: `Les médicaments et les livres ont une TVA de 5% ; les transports de voyageurs, les hôtels et la culture 12%. La TVA réelle que vous payez est donc sans doute plus basse.`,
   },
   'tip.net': {
     en: calc => `What reaches your bank account over the year${calc}. Gross pay minus social insurance (VSD), health insurance (PSD), the private pension fund and income tax (GPM).`,
@@ -182,9 +434,9 @@ window.TAX_STRINGS = {
   // Rules used
   refEyebrow: { en: `Rules used · income 2026`, nl: `Gebruikte regels · inkomen 2026`, fr: `Règles utilisées · revenus 2026` },
   'ref.er': {
-    en: { h: `1 · Employer`, li: [`Sodra (social insurance office): <span class="num">1.77%</span> of all gross pay on a permanent contract, <span class="num">2.49%</span> on a fixed-term one. Accidents at work at the lowest-risk rate (0.14%).`] },
-    nl: { h: `1 · Werkgever`, li: [`Sodra (de sociale verzekering): <span class="num">1,77%</span> van het hele brutoloon bij een vast contract, <span class="num">2,49%</span> bij een tijdelijk contract. Arbeidsongevallen aan het laagste risicotarief (0,14%).`] },
-    fr: { h: `1 · Employeur`, li: [`Sodra (la sécurité sociale) : <span class="num">1,77%</span> de tout le salaire brut en CDI, <span class="num">2,49%</span> en CDD. Accidents du travail au taux de risque le plus bas (0,14%).`] },
+    en: { h: `1 · Employer`, li: [`Sodra (social insurance office): <span class="num">1.77%</span> of gross pay on a permanent contract, <span class="num">2.49%</span> on a fixed-term one. Accidents at work at the lowest-risk rate (0.14%). It stops at <span class="num">138 729 €</span> a year.`, `Pay under the minimum wage: the employer also pays all contributions, 21.27% on a permanent contract, on the missing part.`] },
+    nl: { h: `1 · Werkgever`, li: [`Sodra (de sociale verzekering): <span class="num">1,77%</span> van het brutoloon bij een vast contract, <span class="num">2,49%</span> bij een tijdelijk contract. Arbeidsongevallen aan het laagste risicotarief (0,14%). Het stopt bij <span class="num">€ 138.729</span> per jaar.`, `Loon onder het minimumloon: de werkgever betaalt ook alle bijdragen op het ontbrekende deel, 21,27% bij een vast contract.`] },
+    fr: { h: `1 · Employeur`, li: [`Sodra (la sécurité sociale) : <span class="num">1,77%</span> du salaire brut en CDI, <span class="num">2,49%</span> en CDD. Accidents du travail au taux de risque le plus bas (0,14%). Cela s'arrête à <span class="num">138 729 €</span> par an.`, `Paie sous le salaire minimum : l'employeur paie aussi toutes les cotisations sur la part manquante, 21,27% en CDI.`] },
   },
   'ref.ee': {
     en: { h: `2 · Employee contributions`, li: [
@@ -215,46 +467,56 @@ window.TAX_STRINGS = {
     nl: { h: `5 · Privé-pensioenfonds (tweede pijler)`, li: [`Als je meedoet: <span class="num">3%</span> van het brutoloon naar een privéfonds op jouw naam. Je eigen keuze sinds 2026.`] },
     fr: { h: `5 · Fonds de pension privé (deuxième pilier)`, li: [`Si vous adhérez : <span class="num">3%</span> du salaire brut dans un fonds privé à votre nom. Votre choix depuis 2026.`] },
   },
+  'ref.fam': {
+    en: { h: `6 · Extra child benefit`, li: [`<span class="num">76.22 €</span> a month per child for families with 1 or 2 children, while income after tax is under <span class="num">466 €</span> a month per person. 25% of pay isn't counted for a couple, 35% for a single parent.`, `Not shown: the 129.50 € a month every child gets.`] },
+    nl: { h: `6 · Extra kinderbijslag`, li: [`<span class="num">€ 76,22</span> per maand per kind voor gezinnen met 1 of 2 kinderen, zolang het inkomen na belasting onder <span class="num">€ 466</span> per maand per persoon blijft. 25% van het loon telt niet mee voor een koppel, 35% voor een alleenstaande ouder.`, `Niet getoond: de € 129,50 per maand die elk kind krijgt.`] },
+    fr: { h: `6 · Supplément enfants`, li: [`<span class="num">76,22 €</span> par mois et par enfant pour les familles avec 1 ou 2 enfants, tant que le revenu après impôt reste sous <span class="num">466 €</span> par mois et par personne. 25% de la paie ne compte pas pour un couple, 35% pour un parent seul.`, `Non montrés : les 129,50 € par mois que reçoit chaque enfant.`] },
+  },
+  'ref.fl': {
+    en: { h: `7 · Freelancers (certificate activity)`, li: [`Profit = turnover minus <span class="num">30%</span> flat costs.`, `VSD 12.52% and PSD 6.98% on 90% of profit, up to <span class="num">99 422 €</span> a year (43 average monthly wages). PSD is at least <span class="num">80.48 €</span> a month.`, `Income tax: 20% minus a credit of 15% of profit up to <span class="num">20 000 €</span>. Above that the credit is profit × (0.15 − 2/300 000 × (profit − 20 000)). No credit above <span class="num">42 500 €</span>: the whole profit pays 20%, 25% and 32%.`] },
+    nl: { h: `7 · Zelfstandigen (activiteit met attest)`, li: [`Winst = omzet min <span class="num">30%</span> forfaitaire kosten.`, `VSD 12,52% en PSD 6,98% op 90% van de winst, tot <span class="num">€ 99.422</span> per jaar (43 gemiddelde maandlonen). PSD is minstens <span class="num">€ 80,48</span> per maand.`, `Inkomstenbelasting: 20% min een korting van 15% van de winst tot <span class="num">€ 20.000</span>. Daarboven is de korting winst × (0,15 − 2/300.000 × (winst − 20.000)). Geen korting boven <span class="num">€ 42.500</span>: de hele winst betaalt 20%, 25% en 32%.`] },
+    fr: { h: `7 · Indépendants (activité sur certificat)`, li: [`Bénéfice = chiffre d'affaires moins <span class="num">30%</span> de frais forfaitaires.`, `VSD 12,52% et PSD 6,98% sur 90% du bénéfice, jusqu'à <span class="num">99 422 €</span> par an (43 salaires mensuels moyens). La PSD est d'au moins <span class="num">80,48 €</span> par mois.`, `Impôt : 20% moins un crédit de 15% du bénéfice jusqu'à <span class="num">20 000 €</span>. Au-delà, le crédit est bénéfice × (0,15 − 2/300 000 × (bénéfice − 20 000)). Pas de crédit au-delà de <span class="num">42 500 €</span> : tout le bénéfice paie 20%, 25% et 32%.`] },
+  },
   'ref.vat': {
-    en: { h: `6 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">21%</span>, counted here as if you spent all your net pay.`,
       `The VAT part of a price = price × r / (100 + r). At 21%, that's 21 / 121 = <span class="num">17.36%</span> of what you pay.`,
     ] },
-    nl: { h: `6 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">21%</span>, hier gerekend alsof je je hele nettoloon uitgeeft.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 21% is dat 21 / 121 = <span class="num">17,36%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `6 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">21%</span>, compté ici comme si vous dépensiez tout votre salaire net.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 21%, cela fait 21 / 121 = <span class="num">17,36%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · State politicians`, li: [
+    en: { h: `9 · State politicians`, li: [
       `Base amount <span class="num">1 798 €</span> a month in 2026 × a multiplier: President 5.8, Prime Minister and Speaker 4.9, minister 4.3, member of the Seimas 3.5.`,
       `Taxed like any salary.`,
     ] },
-    nl: { h: `7 · Staatspolitici`, li: [
+    nl: { h: `9 · Staatspolitici`, li: [
       `Basisbedrag <span class="num">€ 1.798</span> per maand in 2026 × een vermenigvuldiger: president 5,8, premier en voorzitter van de Seimas 4,9, minister 4,3, lid van de Seimas 3,5.`,
       `Belast zoals elk loon.`,
     ] },
-    fr: { h: `7 · Responsables politiques`, li: [
-      `Montant de base <span class="num">1 798 €</span> par mois en 2026 × un coefficient : président 5,8, Première ministre et président du Seimas 4,9, ministre 4,3, membre du Seimas 3,5.`,
+    fr: { h: `9 · Responsables politiques`, li: [
+      `Montant de base <span class="num">1 798 €</span> par mois en 2026 × un coefficient : président 5,8, Premier ministre et président du Seimas 4,9, ministre 4,3, membre du Seimas 3,5.`,
       `Imposés comme tout salaire.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `The bigger tax-free amount for disabled people, income tax breaks for voluntary pension savings (third pillar) and life insurance, and the money the state adds to your private pension fund.`,
-      `Other income (rent, dividends, self-employment) also counts toward the 25% and 32% limits; we only count wages. The amounts are the tax for the whole year, with the same pay every month.`,
+      `Other income (rent, a second activity) also counts toward the 25% and 32% limits; we only count this one. The amounts are the tax for the whole year, with the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Het grotere belastingvrije bedrag voor mensen met een handicap, belastingvoordelen voor vrijwillig pensioensparen (derde pijler) en levensverzekeringen, en het geld dat de staat aan je privé-pensioenfonds toevoegt.`,
-      `Ander inkomen (huur, dividenden, werk als zelfstandige) telt ook mee voor de grenzen van 25% en 32%; wij tellen alleen loon. De bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon.`,
+      `Ander inkomen (huur, een tweede activiteit) telt ook mee voor de grenzen van 25% en 32%; wij tellen alleen dit inkomen. De bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Le montant libre d'impôt plus grand pour les personnes handicapées, les avantages fiscaux pour l'épargne retraite volontaire (troisième pilier) et l'assurance vie, et l'argent que l'État ajoute à votre fonds de pension privé.`,
-      `Les autres revenus (loyers, dividendes, activité indépendante) comptent aussi pour les limites de 25% et 32% ; nous ne comptons que le salaire. Les montants sont l'impôt de toute l'année, avec le même salaire chaque mois.`,
+      `Les autres revenus (loyers, deuxième activité) comptent aussi pour les limites de 25% et 32% ; nous ne comptons que celui-ci. Les montants sont l'impôt de toute l'année, avec le même salaire chaque mois.`,
     ] },
   },
 
@@ -269,39 +531,107 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation indicative. Seuls votre fiche de paie et la VMI font foi.`,
   },
 
-  'src.gpm': { en: `KPMG: tax changes from January 2026`, nl: `KPMG: belastingwijzigingen vanaf januari 2026`, fr: `KPMG : changements fiscaux de janvier 2026` },
-  'src.npd': { en: `VMI commentary on NPD, 2026`, nl: `VMI-commentaar over de NPD, 2026`, fr: `Commentaire de la VMI sur le NPD, 2026` },
-  'src.rates': { en: `Sodra and VMI figures for 2026`, nl: `Cijfers van Sodra en VMI voor 2026`, fr: `Chiffres Sodra et VMI pour 2026` },
-  'src.cap': { en: `PwC: social insurance ceiling`, nl: `PwC: plafond sociale verzekering`, fr: `PwC : plafond de l'assurance sociale` },
+  'src.gpm': {
+    en: `VMI: tax changes from 1 January 2026`,
+    nl: `VMI: belastingwijzigingen vanaf 1 januari 2026`,
+    fr: `VMI : changements fiscaux au 1er janvier 2026`,
+  },
+  'src.npd': {
+    en: `Income tax law (GPMĮ), current text`,
+    nl: `Wet op de inkomstenbelasting (GPMĮ), huidige tekst`,
+    fr: `Loi sur l'impôt sur le revenu (GPMĮ), texte actuel`,
+  },
+  'src.rates': {
+    en: `VMI: how residents' income is taxed in 2026`,
+    nl: `VMI: hoe inkomen in 2026 wordt belast`,
+    fr: `VMI : comment les revenus sont imposés en 2026`,
+  },
+  'src.cap': {
+    en: `Social insurance law, current text`,
+    nl: `Wet op de sociale verzekering, huidige tekst`,
+    fr: `Loi sur l'assurance sociale, texte actuel`,
+  },
   'src.mma': { en: `Government: minimum wage 2026`, nl: `Regering: minimumloon 2026`, fr: `Gouvernement : salaire minimum 2026` },
-  'src.wages': { en: `LRT: Sodra wage data, end of 2025`, nl: `LRT: loongegevens Sodra, eind 2025`, fr: `LRT : salaires Sodra, fin 2025` },
-  'src.vat': { en: `PwC: VAT in Lithuania`, nl: `PwC: btw in Litouwen`, fr: `PwC : TVA en Lituanie` },
-  'src.pay': { en: `Dirba.lt: politicians' pay 2026`, nl: `Dirba.lt: lonen van politici 2026`, fr: `Dirba.lt : rémunération des politiciens 2026` },
+  'src.wages': {
+    en: `LRT: average wage, second quarter of 2026`,
+    nl: `LRT: gemiddeld loon, tweede kwartaal 2026`,
+    fr: `LRT : salaire moyen, deuxième trimestre 2026`,
+  },
+  'src.vat': {
+    en: `VMI: VAT rates in 2026`,
+    nl: `VMI: btw-tarieven in 2026`,
+    fr: `VMI : taux de TVA en 2026`,
+  },
+  'src.pay': {
+    en: `Law on the pay of state politicians`,
+    nl: `Wet op het loon van staatspolitici`,
+    fr: `Loi sur la paie des responsables politiques`,
+  },
+  'src.fam': {
+    en: `Law on benefits for children, 2026 text`,
+    nl: `Wet op de uitkeringen voor kinderen, tekst 2026`,
+    fr: `Loi sur les allocations pour enfants, texte 2026`,
+  },
+  'src.famTest': {
+    en: `Law on support for low incomes: what counts as income`,
+    nl: `Wet op steun bij lage inkomens: wat telt als inkomen`,
+    fr: `Loi sur l'aide aux bas revenus : ce qui compte comme revenu`,
+  },
+  'src.median': {
+    en: `LRT: median wage, end of 2025`,
+    nl: `LRT: mediaan loon, eind 2025`,
+    fr: `LRT : salaire médian, fin 2025`,
+  },
+  'src.next': {
+    en: `LRT: the 2027 budget`,
+    nl: `LRT: de begroting van 2027`,
+    fr: `LRT : le budget 2027`,
+  },
 
   'gap.polPay': {
-    en: `Politicians' pay (base 1 798 € × multiplier) comes from one second-hand source (dirba.lt). We could not confirm the 2026 base amount in the law.`,
-    nl: `Het loon van politici (basis € 1.798 × vermenigvuldiger) komt uit één tweedehands bron (dirba.lt). Het basisbedrag van 2026 konden we niet in de wet bevestigen.`,
-    fr: `La paie des politiciens (base 1 798 € × coefficient) vient d'une seule source indirecte (dirba.lt). Nous n'avons pas pu confirmer le montant de base 2026 dans la loi.`,
-  },
-  'gap.p2': {
-    en: `We assume the 3% private pension payment stops at the same limit as social insurance (60 average monthly wages).`,
-    nl: `We gaan ervan uit dat de 3% voor het privé-pensioen stopt aan dezelfde grens als de sociale verzekering (60 gemiddelde maandlonen).`,
-    fr: `Nous supposons que les 3% de retraite privée s'arrêtent à la même limite que l'assurance sociale (60 salaires mensuels moyens).`,
-  },
-  'gap.psd': {
-    en: `Health insurance (PSD, 6.98%) has no upper limit here, based on PwC and the OECD. We did not check this with Sodra.`,
-    nl: `De ziekteverzekering (PSD, 6,98%) heeft hier geen bovengrens, op basis van PwC en de OESO. We hebben dat niet bij Sodra nagekeken.`,
-    fr: `L'assurance maladie (PSD, 6,98%) n'a pas de limite ici, d'après PwC et l'OCDE. Nous ne l'avons pas vérifié auprès de la Sodra.`,
+    en: `The multipliers come from the laws on politicians' pay. The 2026 base amount (1 798 €) comes from the government's bill and a news site, not from the final law. Extra pay for years of service is left out.`,
+    nl: `De vermenigvuldigers komen uit de wetten op het loon van politici. Het basisbedrag van 2026 (€ 1.798) komt uit het wetsontwerp van de regering en een nieuwssite, niet uit de definitieve wet. Extra loon voor dienstjaren telt niet mee.`,
+    fr: `Les coefficients viennent des lois sur la paie des politiciens. Le montant de base 2026 (1 798 €) vient du projet de loi du gouvernement et d'un site d'actualité, pas de la loi finale. Les primes d'ancienneté ne sont pas comptées.`,
   },
   'gap.accident': {
     en: `For the employer's accident insurance we use the lowest-risk rate (0.14%). Riskier jobs pay more.`,
     nl: `Voor de ongevallenverzekering van de werkgever gebruiken we het laagste risicotarief (0,14%). Riskantere banen betalen meer.`,
     fr: `Pour l'assurance accidents de l'employeur, nous utilisons le taux de risque le plus bas (0,14%). Les métiers plus risqués paient plus.`,
   },
+  'gap.next': {
+    en: `From 2027: the minimum wage rises to 1 245 €, and one parent can take 1 044 € per child off their yearly taxable income. Not in this page.`,
+    nl: `Vanaf 2027: het minimumloon stijgt naar € 1.245, en één ouder mag € 1.044 per kind van het belastbare jaarinkomen aftrekken. Dat zit niet in deze pagina.`,
+    fr: `À partir de 2027 : le salaire minimum passe à 1 245 €, et un parent peut retirer 1 044 € par enfant de son revenu imposable annuel. Pas compté ici.`,
+  },
+  'gap.flCosts': {
+    en: `Freelancers: we use the 30% flat costs. If your real costs are higher, you can take those off instead, together with your contributions. The flat costs aren't allowed for income from your own employer.`,
+    nl: `Zelfstandigen: we rekenen met 30% forfaitaire kosten. Zijn je echte kosten hoger, dan mag je die aftrekken, samen met je bijdragen. Het forfait geldt niet voor inkomen van je eigen werkgever.`,
+    fr: `Indépendants : nous comptons 30% de frais forfaitaires. Si vos frais réels sont plus élevés, vous pouvez les retirer à la place, avec vos cotisations. Le forfait n'est pas permis pour un revenu venant de votre propre employeur.`,
+  },
+  'gap.flOther': {
+    en: `Other ways to work for yourself are left out. With a business licence (verslo liudijimas) you pay a fixed tax set by your town, for listed trades and up to 50 000 € a year. A small partnership (mažoji bendrija) or a company has its own rules.`,
+    nl: `Andere manieren om voor jezelf te werken zitten er niet in. Met een bedrijfsvergunning (verslo liudijimas) betaal je een vaste belasting die je gemeente bepaalt, voor beroepen op een lijst en tot € 50.000 per jaar. Een kleine vennootschap (mažoji bendrija) of een bedrijf heeft eigen regels.`,
+    fr: `Les autres façons de travailler à son compte ne sont pas comptées. Avec une licence (verslo liudijimas), vous payez un impôt fixe décidé par votre commune, pour des métiers listés et jusqu'à 50 000 € par an. Une petite société (mažoji bendrija) ou une entreprise a ses propres règles.`,
+  },
+  'gap.flStart': {
+    en: `Many first-time freelancers can skip social insurance (VSD) for one year. We don't count that. We also assume you have no job on the side: with one, the monthly minimum for health insurance doesn't apply.`,
+    nl: `Wie voor het eerst zelfstandig wordt, kan vaak een jaar lang de sociale verzekering (VSD) overslaan. Dat rekenen we niet mee. We gaan er ook van uit dat je geen baan ernaast hebt: met een baan geldt het maandminimum voor de ziekteverzekering niet.`,
+    fr: `Beaucoup de nouveaux indépendants peuvent sauter l'assurance sociale (VSD) pendant un an. Nous ne le comptons pas. Nous supposons aussi que vous n'avez pas d'emploi à côté : avec un emploi, le minimum mensuel d'assurance maladie ne s'applique pas.`,
+  },
+  'gap.floor': {
+    en: `Under the minimum wage we assume the employer pays contributions on the missing part. That is not the case if you are under 24, have another job, get a pension or parental benefit, or have a serious disability.`,
+    nl: `Onder het minimumloon gaan we ervan uit dat de werkgever bijdragen betaalt op het ontbrekende deel. Dat geldt niet als je jonger bent dan 24, een andere baan hebt, een pensioen of ouderschapsuitkering krijgt, of een zware handicap hebt.`,
+    fr: `Sous le salaire minimum, nous supposons que l'employeur paie des cotisations sur la part manquante. Ce n'est pas le cas si vous avez moins de 24 ans, un autre emploi, une pension ou une allocation parentale, ou un handicap lourd.`,
+  },
+  'gap.fam': {
+    en: `The extra child benefit depends on your family's income over the last 12 months; we use this year's. For a freelancer we count 70% of turnover minus contributions and tax, which is our reading of the law. Other support for low incomes (social benefit, heating) is left out.`,
+    nl: `De extra kinderbijslag hangt af van het gezinsinkomen van de laatste 12 maanden; wij gebruiken dat van dit jaar. Voor een zelfstandige tellen we 70% van de omzet min bijdragen en belasting, dat is onze lezing van de wet. Andere steun bij lage inkomens (bijstand, verwarming) zit er niet in.`,
+    fr: `Le supplément enfants dépend du revenu de la famille sur les 12 derniers mois ; nous prenons celui de cette année. Pour un indépendant, nous comptons 70% du chiffre d'affaires moins cotisations et impôt : c'est notre lecture de la loi. Les autres aides aux bas revenus (aide sociale, chauffage) ne sont pas comptées.`,
+  },
   'gap.wages': {
-    en: `The median (1 934 €: half of workers earn more, half less) and the average (2 480 €) are Sodra figures for October to December 2025, as reported by LRT, not for a whole year.`,
-    nl: `De mediaan (€ 1.934: de helft van de werknemers verdient meer, de helft minder) en het gemiddelde (€ 2.480) zijn Sodra-cijfers voor oktober tot december 2025, zoals LRT ze meldde, niet voor een heel jaar.`,
-    fr: `La médiane (1 934 € : la moitié des salariés gagne plus, l'autre moitié moins) et la moyenne (2 480 €) sont des chiffres Sodra d'octobre à décembre 2025, rapportés par LRT, pas d'une année entière.`,
+    en: `The average (2 628 €) is for April to June 2026, from the State Data Agency. The median (1 934 €: half of workers earn more, half less) is a Sodra figure for the end of 2025; we found no newer one. The two are not measured the same way.`,
+    nl: `Het gemiddelde (€ 2.628) is voor april tot juni 2026, van het statistiekbureau. De mediaan (€ 1.934: de helft van de werknemers verdient meer, de helft minder) is een Sodra-cijfer van eind 2025; een nieuwer vonden we niet. De twee zijn niet op dezelfde manier gemeten.`,
+    fr: `La moyenne (2 628 €) porte sur avril à juin 2026, selon l'agence des statistiques. La médiane (1 934 € : la moitié des salariés gagne plus, l'autre moitié moins) est un chiffre Sodra de fin 2025 ; nous n'en avons pas trouvé de plus récent. Les deux ne sont pas mesurées de la même façon.`,
   },
   'gap.notIncl': {
     en: `The bigger tax-free amount for disability, tax breaks for voluntary pensions and life insurance, and other income are left out. See "What's not included" below.`,

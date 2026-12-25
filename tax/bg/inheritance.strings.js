@@ -32,7 +32,7 @@ window.TAX_STRINGS = {
   chartExempt: { en: 'Spouse, children, parents', nl: 'Partner, kinderen, ouders', fr: 'Conjoint, enfants, parents' },
   chartSibling: { en: r => `Siblings, nephews, nieces at ${r}`, nl: r => `Broers, zussen, neven, nichten aan ${r}`, fr: r => `Frères, sœurs, neveux, nièces à ${r}` },
   chartOther: { en: r => `Anyone else at ${r}`, nl: r => `Iemand anders aan ${r}`, fr: r => `Quelqu'un d'autre à ${r}` },
-  refEyebrow: { en: 'Rules used · Local Taxes and Fees Act, art. 29 to 38, in force on 1 October 2026', nl: 'Gebruikte regels · wet op de lokale belastingen en retributies, art. 29 tot 38, van kracht op 1 oktober 2026', fr: 'Règles utilisées · loi sur les impôts et taxes locaux, art. 29 à 38, en vigueur au 1er octobre 2026' },
+  refEyebrow: { en: 'Rules used · Local Taxes and Fees Act, art. 29 to 38, in force on 31 December 2026', nl: 'Gebruikte regels · wet op de lokale belastingen en retributies, art. 29 tot 38, van kracht op 31 december 2026', fr: 'Règles utilisées · loi sur les impôts et taxes locaux, art. 29 à 38, en vigueur au 31 décembre 2026' },
   refLow: { en: 'Lowest', nl: 'Laagste', fr: 'Plus bas' },
   refSofia: { en: 'Sofia', nl: 'Sofia', fr: 'Sofia' },
   refHigh: { en: 'Highest', nl: 'Hoogste', fr: 'Plus haut' },

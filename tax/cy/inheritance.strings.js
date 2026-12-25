@@ -21,9 +21,14 @@ window.TAX_STRINGS = {
 
   'line.none': { en: 'No estate duty since 2000', nl: 'Geen successierecht sinds 2000', fr: 'Pas de droits de succession depuis 2000' },
   'line.fees': {
-    en: 'A home or land you inherit must be put in your name at the Land Registry. That costs a fee (amount not confirmed), not counted here.',
-    nl: 'Een woning of grond die je erft moet op jouw naam gezet worden bij het kadaster (Land Registry). Dat kost een vergoeding (bedrag niet bevestigd), hier niet meegeteld.',
-    fr: 'Un logement ou un terrain hérité doit être mis à votre nom au cadastre (Land Registry). Cela coûte des frais (montant non confirmé), non comptés ici.',
+    en: `A home or land you inherit as a legal heir goes into your name at the Land Registry without a transfer fee. Only small file costs remain.`,
+    nl: `Een woning of grond die je als wettelijke erfgenaam erft, komt zonder overdrachtskosten op jouw naam bij het kadaster (Land Registry). Er blijven alleen kleine dossierkosten.`,
+    fr: `Un logement ou un terrain dont vous héritez comme héritier légal est mis à votre nom au cadastre (Land Registry) sans frais de mutation. Il ne reste que de petits frais de dossier.`,
+  },
+  'line.feesOther': {
+    en: `If a will leaves you a home or land and you are not a legal heir, the Land Registry charges 0.3% of its 2013 value. Not counted here.`,
+    nl: `Krijg je via een testament een woning of grond en ben je geen wettelijke erfgenaam, dan rekent het kadaster (Land Registry) 0,3% van de waarde van 2013. Hier niet meegeteld.`,
+    fr: `Si un testament vous laisse un logement ou un terrain et que vous n'êtes pas héritier légal, le cadastre (Land Registry) prend 0,3% de sa valeur de 2013. Non compté ici.`,
   },
   'line.cgt': {
     en: 'Nothing to pay on the profit at the death. If you later sell a property in Cyprus, you pay 20% tax on the profit you make.',
@@ -38,19 +43,19 @@ window.TAX_STRINGS = {
     fr: 'Depuis le 1er janvier 2000, il n\'y a plus d\'impôt au décès (les sources citent la loi 74(I)/2000 ou 78(I)/2000). Pas de montant exonéré à suivre, donc, ni de taux selon le lien de parenté. L\'impôt annuel sur la possession d\'un bien immobilier a aussi été supprimé, en 2017.',
   },
   'who.gifts': {
-    en: 'Gifts aren\'t taxed either. When a parent gives a home or land to a child, the Land Registry charges nothing to change the owner. Between spouses or close relatives (up to uncles, aunts, nephews and nieces) it costs 0.1% of the property\'s 2013 value. These gifts also have no tax on the profit.',
-    nl: 'Schenkingen worden ook niet belast. Geeft een ouder een woning of grond aan een kind, dan rekent het kadaster niets aan om de eigenaar te veranderen. Tussen echtgenoten of naaste familie (tot ooms, tantes, neven en nichten) kost het 0,1% van de waarde van 2013. Op zulke schenkingen is er ook geen belasting op de winst.',
-    fr: 'Les donations ne sont pas imposées non plus. Quand un parent donne un logement ou un terrain à son enfant, le cadastre ne facture rien pour changer de propriétaire. Entre conjoints ou proches parents (jusqu\'aux oncles, tantes, neveux et nièces), cela coûte 0,1% de la valeur du bien en 2013. Ces donations n\'ont pas non plus d\'impôt sur la plus-value.',
+    en: `Gifts aren't taxed either. When a parent gives a home or land to a child, the Land Registry charges nothing to change the owner. Between spouses or close relatives (up to uncles, aunts, nephews and nieces) it costs 0.01% of the property's 2013 value. These gifts also have no tax on the profit.`,
+    nl: `Schenkingen worden ook niet belast. Geeft een ouder een woning of grond aan een kind, dan rekent het kadaster niets aan om de eigenaar te veranderen. Tussen echtgenoten of naaste familie (tot ooms, tantes, neven en nichten) kost het 0,01% van de waarde van 2013. Op zulke schenkingen is er ook geen belasting op de winst.`,
+    fr: `Les donations ne sont pas imposées non plus. Quand un parent donne un logement ou un terrain à son enfant, le cadastre ne facture rien pour changer de propriétaire. Entre conjoints ou proches parents (jusqu'aux oncles, tantes, neveux et nièces), cela coûte 0,01% de la valeur du bien en 2013. Ces donations n'ont pas non plus d'impôt sur la plus-value.`,
   },
   'who.property': {
-    en: 'When strangers sell a property, the buyer pays the Land Registry 3%, 5% and 8% on successive parts of the price (half that if no VAT was charged). For heirs, sources disagree: one says the fee is lower after a death, another gives rates close to a sale. Ask the Department of Lands and Surveys.',
-    nl: 'Bij een verkoop tussen vreemden betaalt de koper het kadaster 3%, 5% en 8% op opeenvolgende delen van de prijs (de helft als er geen btw op zat). Voor erfgenamen zijn de bronnen het oneens: de ene zegt dat de kosten lager zijn na een overlijden, de andere noemt tarieven dicht bij die van een verkoop. Vraag het na bij het kadaster (Department of Lands and Surveys).',
-    fr: 'Quand des inconnus vendent un bien, l\'acheteur paie au cadastre 3%, 5% et 8% sur les parts successives du prix (la moitié sans TVA). Pour les héritiers, les sources ne sont pas d\'accord : l\'une dit que les frais sont réduits après un décès, l\'autre cite des taux proches d\'une vente. Renseignez-vous auprès du cadastre (Department of Lands and Surveys).',
+    en: `A legal heir pays no fee to put an inherited home or land in their name, with or without a will. Someone else named in a will pays 0.3% of its 2013 value. Compare that with a normal sale: the buyer pays 3% up to €85 000, 5% up to €170 000 and 8% above (half that if no VAT was charged).`,
+    nl: `Een wettelijke erfgenaam betaalt geen kosten om een geërfde woning of grond op zijn naam te zetten, met of zonder testament. Iemand anders die in een testament staat, betaalt 0,3% van de waarde van 2013. Vergelijk dat met een gewone verkoop: de koper betaalt 3% tot € 85.000, 5% tot € 170.000 en 8% daarboven (de helft als er geen btw op zat).`,
+    fr: `Un héritier légal ne paie aucuns frais pour mettre à son nom un logement ou un terrain hérité, avec ou sans testament. Une autre personne citée dans un testament paie 0,3% de la valeur de 2013. À comparer avec une vente normale : l'acheteur paie 3% jusqu'à 85 000 €, 5% jusqu'à 170 000 € et 8% au-delà (la moitié sans TVA).`,
   },
   'who.cgt': {
-    en: 'The 20% tax on profit only applies when you later sell a property in Cyprus, or shares in a company that owns one. Everyone can make €17 086 of profit tax-free in their lifetime, or €85 430 on a home they lived in for five years.',
-    nl: 'De belasting van 20% op de winst geldt alleen als je later een woning of grond in Cyprus verkoopt, of aandelen in een bedrijf dat er een bezit. Iedereen mag in zijn leven € 17.086 winst belastingvrij maken, of € 85.430 op een woning waar je vijf jaar woonde.',
-    fr: 'L\'impôt de 20% sur la plus-value ne s\'applique que si vous revendez plus tard un bien à Chypre, ou des parts d\'une société qui en possède un. Chacun peut faire 17 086 € de plus-value sans impôt dans sa vie, ou 85 430 € sur un logement habité pendant cinq ans.',
+    en: `The 20% tax on profit only applies when you later sell a property in Cyprus, or shares in a company that owns one. Since 2026, everyone can make €30 000 of profit tax-free in their lifetime, or €150 000 on the home they live in (€120 000 if the €30 000 is already used).`,
+    nl: `De belasting van 20% op de winst geldt alleen als je later een woning of grond in Cyprus verkoopt, of aandelen in een bedrijf dat er een bezit. Sinds 2026 mag iedereen in zijn leven € 30.000 winst belastingvrij maken, of € 150.000 op de woning waar je zelf woont (€ 120.000 als de € 30.000 al op is).`,
+    fr: `L'impôt de 20% sur la plus-value ne s'applique que si vous revendez plus tard un bien à Chypre, ou des parts d'une société qui en possède un. Depuis 2026, chacun peut faire 30 000 € de plus-value sans impôt dans sa vie, ou 150 000 € sur le logement où il habite (120 000 € si les 30 000 € sont déjà utilisés).`,
   },
   'who.heirship': {
     en: 'The law protects close family (Wills and Succession Law, Cap. 195). With a spouse and children, three quarters of what you leave must go to them; you can leave only a quarter to whoever you want. With a spouse or parents but no children, half must go to them. Foreigners can choose their own country\'s law in their will (EU Regulation 650/2012).',
@@ -63,15 +68,33 @@ window.TAX_STRINGS = {
     fr: 'Si la personne décédée vivait à l\'étranger, ou y possédait des biens, ce pays peut encore taxer l\'héritage.',
   },
   refNote: {
-    en: 'Settling the estate still costs money: court fees, stamp duty on some papers, and the fees of the person or lawyer who handles it. These aren\'t taxes and aren\'t counted here.',
-    nl: 'De erfenis afhandelen kost nog wel geld: gerechtskosten, zegelrecht op sommige documenten, en het loon van wie het regelt of van de advocaat. Dat zijn geen belastingen en ze zijn hier niet meegeteld.',
-    fr: 'Régler la succession coûte encore de l\'argent : frais de justice, droit de timbre sur certains documents, et honoraires de la personne ou de l\'avocat qui s\'en charge. Ce ne sont pas des impôts et ils ne sont pas comptés ici.',
+    en: `Settling the estate still costs money: court fees, and the fees of the person or lawyer who handles it. These aren't taxes and aren't counted here. Stamp duty was abolished on 1 January 2026.`,
+    nl: `De erfenis afhandelen kost nog wel geld: gerechtskosten, en het loon van wie het regelt of van de advocaat. Dat zijn geen belastingen en ze zijn hier niet meegeteld. Het zegelrecht werd op 1 januari 2026 afgeschaft.`,
+    fr: `Régler la succession coûte encore de l'argent : frais de justice, et honoraires de la personne ou de l'avocat qui s'en charge. Ce ne sont pas des impôts et ils ne sont pas comptés ici. Le droit de timbre a été supprimé le 1er janvier 2026.`,
   },
 
   'src.abolished': { en: 'Zeno Legal: Cyprus estate planning, no inheritance tax', nl: 'Zeno Legal: nalatenschapsplanning in Cyprus, geen erfbelasting', fr: 'Zeno Legal : planification successorale à Chypre, pas de droits de succession' },
   'src.wise': { en: 'Wise: inheritance tax in Cyprus', nl: 'Wise: erfbelasting in Cyprus', fr: 'Wise : droits de succession à Chypre' },
-  'src.pwc': { en: 'PwC: Cyprus other taxes (transfer fees)', nl: 'PwC: andere belastingen in Cyprus (overdrachtskosten)', fr: 'PwC : autres impôts à Chypre (frais de mutation)' },
-  'src.agp': { en: 'AGPLAW: transfer fees and capital gains tax', nl: 'AGPLAW: overdrachtskosten en meerwaardebelasting', fr: 'AGPLAW : frais de mutation et impôt sur les plus-values' },
+  'src.feesLaw': {
+    en: `Land Registry fees law, Cap. 219 (consolidated, in Greek)`,
+    nl: `Wet op de kadasterkosten, Cap. 219 (geconsolideerd, in het Grieks)`,
+    fr: `Loi sur les frais du cadastre, Cap. 219 (consolidée, en grec)`,
+  },
+  'src.dls': {
+    en: `Department of Lands and Surveys: rights and fees`,
+    nl: `Kadaster (Department of Lands and Surveys): rechten en kosten`,
+    fr: `Cadastre (Department of Lands and Surveys) : droits et frais`,
+  },
+  'src.cgt': {
+    en: `Cyprus Mail: tax-free profit on property since 2026`,
+    nl: `Cyprus Mail: belastingvrije winst op vastgoed sinds 2026`,
+    fr: `Cyprus Mail : plus-value immobilière sans impôt depuis 2026`,
+  },
+  'src.heirs': {
+    en: `European e-Justice: succession in Cyprus`,
+    nl: `Europees e-justitieportaal: erfrecht in Cyprus`,
+    fr: `Portail e-Justice européen : successions à Chypre`,
+  },
   disclaimer: {
     en: 'This is an estimate for orientation only. Check with the Tax Department or a lawyer for your estate.',
     nl: 'Dit is enkel een schatting ter oriëntatie. Vraag de belastingdienst (Tax Department) of een jurist naar jouw nalatenschap.',
@@ -80,9 +103,9 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.regFee': {
-    en: `The Land Registry fee to put an inherited property in your name isn't counted. Sources disagree: one says it is lower after a death, another gives rates close to a sale (3% to 8%).`,
-    nl: `De kadasterkosten om een geërfde woning of grond op jouw naam te zetten tellen niet mee. De bronnen zijn het oneens: de ene zegt dat ze lager zijn na een overlijden, de andere noemt tarieven dicht bij die van een verkoop (3% tot 8%).`,
-    fr: `Les frais du cadastre pour mettre un bien hérité à votre nom ne sont pas comptés. Les sources ne sont pas d'accord : l'une dit qu'ils sont réduits après un décès, l'autre cite des taux proches d'une vente (3% à 8%).`,
+    en: `The fee for someone who isn't a legal heir (0.3% of the 2013 value of a home or land) isn't counted, because it depends on that 2013 value.`,
+    nl: `De kosten voor wie geen wettelijke erfgenaam is (0,3% van de waarde van 2013 van een woning of grond) tellen niet mee, omdat ze van die waarde afhangen.`,
+    fr: `Les frais pour qui n'est pas héritier légal (0,3% de la valeur 2013 d'un logement ou terrain) ne sont pas comptés, car ils dépendent de cette valeur.`,
   },
   'gap.lawNumber': {
     en: `All sources agree the tax ended for deaths from 1 January 2000, but they give different law numbers (74(I)/2000 or 78(I)/2000).`,
@@ -94,19 +117,9 @@ window.TAX_STRINGS = {
     nl: `Dat de schenkbelasting in 1975 verdween, komt van de website van maar één advocatenkantoor.`,
     fr: `La fin des droits de donation en 1975 ne vient que du site d'un seul cabinet d'avocats.`,
   },
-  'gap.giftFees': {
-    en: `The fees for giving land (0% from parent to child, 0.1% between spouses and close relatives) come from a search result preview of a page we couldn't open without paying.`,
-    nl: `De kosten bij het schenken van grond (0% van ouder aan kind, 0,1% tussen echtgenoten en naaste familie) komen uit een voorbeeldtekst in een zoekresultaat van een pagina die we niet zonder te betalen konden openen.`,
-    fr: `Les frais pour donner un terrain (0% de parent à enfant, 0,1% entre conjoints et proches parents) viennent de l'aperçu d'un résultat de recherche, sur une page payante que nous n'avons pas pu ouvrir.`,
-  },
   'gap.heirCost': {
-    en: `If an heir later sells, we haven't confirmed which starting price counts to work out the 20% tax on the profit: what the deceased paid, or what it was worth at the death.`,
-    nl: `Als een erfgenaam later verkoopt, is niet bevestigd welke beginprijs telt om de belasting van 20% op de winst te berekenen: wat de overledene betaalde, of wat het waard was bij het overlijden.`,
-    fr: `Si un héritier revend plus tard, nous n'avons pas confirmé quel prix de départ compte pour calculer l'impôt de 20% sur la plus-value : ce qu'avait payé le défunt, ou la valeur au décès.`,
-  },
-  'gap.heirship': {
-    en: `The shares that must go to close family (three quarters or half) come from one law firm's summary of Cap. 195, not from the law itself.`,
-    nl: `De delen die naar de naaste familie moeten gaan (drie vierde of de helft) komen uit een samenvatting van Cap. 195 door één advocatenkantoor, niet uit de wet zelf.`,
-    fr: `Les parts qui doivent revenir à la famille proche (trois quarts ou la moitié) viennent du résumé de la Cap. 195 par un seul cabinet d'avocats, pas de la loi elle-même.`,
+    en: `If an heir later sells, one guide says the profit is counted from the value at the death. We didn't find that in the law itself.`,
+    nl: `Als een erfgenaam later verkoopt, telt de winst volgens één gids vanaf de waarde bij het overlijden. We vonden dat niet in de wet zelf.`,
+    fr: `Si un héritier revend plus tard, un guide dit que la plus-value se compte à partir de la valeur au décès. Nous ne l'avons pas trouvé dans la loi elle-même.`,
   },
 };

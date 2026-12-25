@@ -13,18 +13,26 @@ window.TAX_STRINGS = {
   'rel.parent': { en: 'Parent or grandparent', nl: 'Ouder of grootouder', fr: 'Parent ou grand-parent' },
   'rel.sibling': { en: 'Brother or sister', nl: 'Broer of zus', fr: 'Frère ou sœur' },
   'rel.nephew': { en: 'Niece or nephew', nl: 'Nicht of neef', fr: 'Nièce ou neveu' },
-  'rel.other': { en: 'Someone else (friend, charity…)', nl: 'Iemand anders (vriend, goed doel…)', fr: 'Quelqu\'un d\'autre (ami, association…)' },
+  'rel.other': {
+    en: 'Someone else (a friend…)',
+    nl: 'Iemand anders (een vriend…)',
+    fr: 'Quelqu\'un d\'autre (un ami…)',
+  },
   land: { en: 'Of which land or a home in Austria (its tax value, Grundstückswert)', nl: 'Waarvan grond of een woning in Oostenrijk (de fiscale waarde, Grundstückswert)', fr: 'Dont terrain ou logement en Autriche (sa valeur fiscale, Grundstückswert)' },
   landHint: {
     en: 'The value this tax uses. It usually comes from a formula of the finance ministry or from a property price index, and is often below the market price.',
     nl: 'De waarde die deze belasting gebruikt. Ze komt meestal uit een formule van het ministerie van Financiën of uit een vastgoedprijsindex, en ligt vaak onder de marktprijs.',
     fr: 'La valeur utilisée par cette taxe. Elle vient en général d\'une formule du ministère des Finances ou d\'un indice des prix immobiliers, et elle est souvent sous le prix du marché.',
   },
-  home: { en: 'It was our shared main home (up to 150 m²)', nl: 'Het was onze gezamenlijke hoofdwoning (tot 150 m²)', fr: 'C\'était notre résidence principale commune (jusqu\'à 150 m²)' },
+  home: {
+    en: 'It was my main home (up to 150 m²)',
+    nl: 'Het was mijn hoofdwoning (tot 150 m²)',
+    fr: 'C\'était ma résidence principale (jusqu\'à 150 m²)',
+  },
   homeHint: {
-    en: 'A husband, wife or registered partner who lived there pays no transfer tax on it. Above 150 m², the extra part is taxed; that isn\'t calculated here.',
-    nl: 'Een echtgeno(o)t(e) of geregistreerde partner die er woonde, betaalt er geen overdrachtsbelasting op. Boven 150 m² wordt het extra deel belast; dat is hier niet berekend.',
-    fr: 'Le conjoint ou partenaire enregistré qui y vivait ne paie pas de taxe de mutation dessus. Au-delà de 150 m², la part en plus est taxée ; ce n\'est pas calculé ici.',
+    en: 'A husband, wife or registered partner whose main home it was at the time of death pays no transfer tax on it. Above 150 m², the extra part is taxed; that isn\'t calculated here.',
+    nl: 'Een echtgeno(o)t(e) of geregistreerde partner voor wie het bij het overlijden de hoofdwoning was, betaalt er geen overdrachtsbelasting op. Boven 150 m² wordt het extra deel belast; dat is hier niet berekend.',
+    fr: 'Le conjoint ou partenaire enregistré dont c\'était la résidence principale au moment du décès ne paie pas de taxe de mutation dessus. Au-delà de 150 m², la part en plus est taxée ; ce n\'est pas calculé ici.',
   },
   prior: { en: 'Land already received from the same person in the last 5 years', nl: 'Grond die je de laatste 5 jaar al van dezelfde persoon kreeg', fr: 'Terrains déjà reçus de la même personne ces 5 dernières années' },
   priorHint: {
@@ -38,12 +46,20 @@ window.TAX_STRINGS = {
   relation: { en: 'Relationship', nl: 'Verwantschap', fr: 'Lien' },
   chartTitle: { en: 'Average transfer tax on an inherited property, by its value', nl: 'Gemiddelde overdrachtsbelasting op een geërfde woning, volgens de waarde', fr: 'Taxe de mutation moyenne sur un bien hérité, selon sa valeur' },
   'chart.heir': { en: 'Any heir', nl: 'Elke erfgenaam', fr: 'Tout héritier' },
-  'chart.home': { en: 'Partner, shared main home', nl: 'Partner, gezamenlijke hoofdwoning', fr: 'Conjoint, résidence principale commune' },
+  'chart.home': {
+    en: 'Partner, own main home',
+    nl: 'Partner, eigen hoofdwoning',
+    fr: 'Conjoint, sa résidence principale',
+  },
   refEyebrow: { en: 'Rules used · deaths in 2026', nl: 'Gebruikte regels · overlijdens in 2026', fr: 'Règles utilisées · décès en 2026' },
 
   'line.none': { en: 'No inheritance tax since 2008', nl: 'Geen erfbelasting sinds 2008', fr: 'Pas de droits de succession depuis 2008' },
   'line.grest': { en: 'Real estate transfer tax (step rates)', nl: 'Overdrachtsbelasting (schijventarief)', fr: 'Taxe de mutation (taux par tranches)' },
-  'line.homeFree': { en: 'Shared main home: exempt', nl: 'Gezamenlijke hoofdwoning: vrijgesteld', fr: 'Résidence principale commune : exonérée' },
+  'line.homeFree': {
+    en: 'Partner\'s main home: exempt',
+    nl: 'Hoofdwoning van de partner: vrijgesteld',
+    fr: 'Résidence principale du conjoint : exonérée',
+  },
   'line.prior': {
     en: a => `Rates counted after the ${a} you already got in the last 5 years.`,
     nl: a => `Tarieven geteld na de ${a} die je de laatste 5 jaar al kreeg.`,
@@ -112,7 +128,11 @@ window.TAX_STRINGS = {
   'src.grest7': { en: 'GrEStG §7: transfer tax rates', nl: 'GrEStG §7: tarieven overdrachtsbelasting', fr: 'GrEStG §7 : taux de la taxe de mutation' },
   'src.grest3': { en: 'GrEStG §3: home exemption', nl: 'GrEStG §3: vrijstelling woning', fr: 'GrEStG §3 : exonération du logement' },
   'src.usp': { en: 'USP: real estate transfer tax', nl: 'USP: overdrachtsbelasting', fr: 'USP : taxe de mutation' },
-  'src.ggg': { en: 'Court Fees Act (GGG): land registry fee', nl: 'Gerichtsgebührengesetz: kadasterkosten', fr: 'Gerichtsgebührengesetz : frais du registre foncier' },
+  'src.ggg': {
+    en: 'GGG §26a: land registry fee within the family',
+    nl: 'GGG §26a: kadasterkosten binnen de familie',
+    fr: 'GGG §26a : frais du registre foncier en famille',
+  },
   disclaimer: {
     en: 'This is only an estimate to help you get an idea. A notary handles the estate (Verlassenschaft) and works out the fees.',
     nl: 'Dit is alleen een schatting om je een idee te geven. Een notaris handelt de erfenis (Verlassenschaft) af en berekent de kosten.',
@@ -121,9 +141,9 @@ window.TAX_STRINGS = {
 
   // Known gaps
   'gap.fee': {
-    en: 'The 1.1% land register fee, and within the family a base of three times the old tax value (Einheitswert) and at most 30% of the value, come from the Court Fees Act as we know it. We didn\'t check them again (fairly, not fully, sure). The family line shows 1.1% of the full value as a maximum, and the fee isn\'t in the total.',
-    nl: 'De kadasterkosten van 1,1%, en binnen de familie een basis van drie keer de oude fiscale waarde (Einheitswert) en hoogstens 30% van de waarde, komen uit het Gerichtsgebührengesetz zoals wij het kennen. We controleerden ze niet opnieuw (redelijk, maar niet helemaal zeker). De familieregel toont 1,1% van de volle waarde als maximum, en de kosten zitten niet in het totaal.',
-    fr: 'Les frais de 1,1% du registre foncier, et en famille une base de trois fois l\'ancienne valeur fiscale (Einheitswert) et au plus 30% de la valeur, viennent du Gerichtsgebührengesetz tel que nous le connaissons. Nous ne les avons pas revérifiés (assez, mais pas tout à fait, sûrs). La ligne famille affiche 1,1% de la valeur entière comme maximum, et les frais ne sont pas dans le total.',
+    en: 'The land register fee isn\'t in the total. Within the family it depends on the old tax value (Einheitswert), which we don\'t ask, so that line shows 1.1% of the full value as a maximum. You have to ask for the lower base yourself. An unmarried partner only gets it if you shared a main home.',
+    nl: 'De kadasterkosten zitten niet in het totaal. Binnen de familie hangen ze af van de oude fiscale waarde (Einheitswert), die we niet vragen. Die regel toont dus 1,1% van de volle waarde als maximum. Je moet de lagere basis zelf aanvragen. Een ongehuwde partner krijgt ze alleen als jullie een gezamenlijke hoofdwoning hadden.',
+    fr: 'Les frais du registre foncier ne sont pas dans le total. En famille, ils dépendent de l\'ancienne valeur fiscale (Einheitswert), que nous ne demandons pas : la ligne affiche donc 1,1% de la valeur entière comme maximum. C\'est à vous de demander la base réduite. Un partenaire non marié ne l\'obtient que si vous aviez une résidence principale commune.',
   },
   'gap.value': {
     en: 'The page doesn\'t work out the tax value (Grundstückswert): you type it in. The ministry\'s formula, the price index or an expert valuation can give quite different values.',
@@ -131,14 +151,14 @@ window.TAX_STRINGS = {
     fr: 'La page ne calcule pas la valeur fiscale (Grundstückswert) : vous la saisissez. La formule du ministère, l\'indice des prix ou une expertise peuvent donner des valeurs très différentes.',
   },
   'gap.home150': {
-    en: 'The home exemption is all or nothing here. In reality, above 150 m² of living space the extra part is taxed, and there are conditions (a shared main home) that aren\'t checked.',
-    nl: 'De vrijstelling voor de woning is hier alles of niets. In werkelijkheid wordt boven 150 m² woonoppervlakte het extra deel belast, en zijn er voorwaarden (een gezamenlijke hoofdwoning) die niet worden nagegaan.',
-    fr: 'L\'exonération du logement est ici tout ou rien. En réalité, au-delà de 150 m² habitables, la part en plus est taxée, et il y a des conditions (résidence principale commune) qui ne sont pas vérifiées.',
+    en: 'The home exemption is all or nothing here. In reality, above 150 m² of living space the extra part is taxed.',
+    nl: 'De vrijstelling voor de woning is hier alles of niets. In werkelijkheid wordt boven 150 m² woonoppervlakte het extra deel belast.',
+    fr: 'L\'exonération du logement est ici tout ou rien. En réalité, au-delà de 150 m² habitables, la part en plus est taxée.',
   },
   'gap.business': {
-    en: 'Business land handed on together with a business gets 900 000 € tax-free (GrEStG §3), and farm and forest land is taxed on its old tax value. Neither is calculated.',
-    nl: 'Bedrijfsgrond die samen met een bedrijf wordt doorgegeven, krijgt € 900.000 belastingvrij (GrEStG §3), en land- en bosbouwgrond wordt belast op de oude fiscale waarde. Geen van beide wordt berekend.',
-    fr: 'Les terrains d\'entreprise transmis avec l\'entreprise ont 900 000 € sans impôt (GrEStG §3), et les terres agricoles et forestières sont taxées sur l\'ancienne valeur fiscale. Aucun des deux n\'est calculé.',
+    en: 'Business land handed on together with a business gets 900 000 € tax-free (GrEStG §3). A family farm gets 365 000 €, and farm and forest land is taxed on its old tax value. None of this is calculated.',
+    nl: 'Bedrijfsgrond die samen met een bedrijf wordt doorgegeven, krijgt € 900.000 belastingvrij (GrEStG §3). Een familieboerderij krijgt € 365.000, en land- en bosbouwgrond wordt belast op de oude fiscale waarde. Dat wordt allemaal niet berekend.',
+    fr: 'Les terrains d\'entreprise transmis avec l\'entreprise ont 900 000 € sans impôt (GrEStG §3). Une ferme familiale a 365 000 €, et les terres agricoles et forestières sont taxées sur l\'ancienne valeur fiscale. Rien de cela n\'est calculé.',
   },
   'gap.prior': {
     en: 'The 5-year add-on only counts land you enter as received from the same person. Transfers of the same property by other people aren\'t combined.',
@@ -146,9 +166,9 @@ window.TAX_STRINGS = {
     fr: 'L\'ajout sur 5 ans ne compte que les terrains que vous indiquez comme reçus de la même personne. Les transmissions du même bien par d\'autres personnes ne sont pas additionnées.',
   },
   'gap.unsourced': {
-    en: 'The limits for reporting gifts (50 000 € and 15 000 €), the 30% tax on a later sale and the untaxed life insurance have no official source checked for 2026.',
-    nl: 'De grenzen om schenkingen te melden (€ 50.000 en € 15.000), de 30% belasting bij latere verkoop en de onbelaste levensverzekering hebben geen officiële bron die voor 2026 werd nagekeken.',
-    fr: 'Les seuils de déclaration des donations (50 000 € et 15 000 €), l\'impôt de 30% sur une revente et l\'assurance vie non taxée n\'ont pas de source officielle vérifiée pour 2026.',
+    en: 'That life insurance paid to the person named on it isn\'t taxed has no official source checked for 2026.',
+    nl: 'Dat een levensverzekering voor wie erop vermeld staat niet belast wordt, heeft geen officiële bron die voor 2026 werd nagekeken.',
+    fr: 'Que l\'assurance vie versée à la personne désignée ne soit pas taxée n\'a pas de source officielle vérifiée pour 2026.',
   },
   'gap.vfgh': {
     en: 'The end of the inheritance tax is sourced to Wikipedia, not to the Court\'s ruling (G 54/06) itself.',
@@ -159,5 +179,20 @@ window.TAX_STRINGS = {
     en: 'Inheritance tax in other countries, on things owned abroad or when the person who died lived abroad, isn\'t calculated. See "What applies instead".',
     nl: 'Erfbelasting in andere landen, op bezit in het buitenland of als de overledene in het buitenland woonde, wordt niet berekend. Zie "Wat in de plaats geldt".',
     fr: 'Les droits de succession d\'autres pays, sur des biens à l\'étranger ou si le défunt vivait à l\'étranger, ne sont pas calculés. Voir « Ce qui s\'applique à la place ».',
+  },
+  'who.charity': {
+    en: 'A charity that inherits land pays no transfer tax on it.',
+    nl: 'Een goed doel dat grond erft, betaalt er geen overdrachtsbelasting op.',
+    fr: 'Une association d\'utilité publique qui hérite d\'un terrain ne paie pas de taxe de mutation dessus.',
+  },
+  'src.bao': {
+    en: 'BAO §121a: reporting gifts',
+    nl: 'BAO §121a: schenkingen melden',
+    fr: 'BAO §121a : déclaration des donations',
+  },
+  'src.immo': {
+    en: 'EStG §30a: 30% tax on selling land',
+    nl: 'EStG §30a: 30% belasting bij verkoop van grond',
+    fr: 'EStG §30a : impôt de 30% sur la vente de terrains',
   },
 };

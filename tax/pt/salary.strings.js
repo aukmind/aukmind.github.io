@@ -2,6 +2,7 @@ window.TAX_STRINGS = {
   title: { en: `Portuguese Buying Power`, nl: `Portugese koopkracht`, fr: `Pouvoir d'achat au Portugal` },
   eyebrow: { en: `Portugal · income year 2026 · employee`, nl: `Portugal · inkomstenjaar 2026 · werknemer`, fr: `Portugal · revenus 2026 · salarié` },
   eyebrowMinister: { en: `Portugal · income year 2026 · member of government`, nl: `Portugal · inkomstenjaar 2026 · regeringslid`, fr: `Portugal · revenus 2026 · membre du gouvernement` },
+  'f.eyebrow': { en: `Portugal · income year 2026 · freelancer`, nl: `Portugal · inkomstenjaar 2026 · zelfstandige`, fr: `Portugal · revenus 2026 · indépendant` },
   lead: {
     en: `Every tax on a Portuguese salary in 2026, from what your employer pays to what you can buy. Mainland, Madeira and the Azores.`,
     nl: `Alle belastingen op een Portugees loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. Vasteland, Madeira en de Azoren.`,
@@ -9,11 +10,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Married or living together as a couple: you can file one tax form together or two separate ones. We pick whichever costs less.`,
-    nl: `Gehuwd of samenwonend als koppel: je kunt samen één aangifte of twee aparte indienen. We kiezen wat het minst kost.`,
-    fr: `Mariés ou en couple de fait : vous pouvez faire une déclaration commune ou deux séparées. Nous prenons la moins chère.`,
+    en: `Married or living together for over 2 years: you can file one tax form together or two separate ones. We pick whichever costs less. With one income, the joint form often saves a lot.`,
+    nl: `Gehuwd of langer dan 2 jaar samenwonend: je kunt samen één aangifte of twee aparte indienen. We kiezen wat het minst kost. Met één inkomen scheelt de gezamenlijke aangifte vaak veel.`,
+    fr: `Mariés ou en couple depuis plus de 2 ans : vous pouvez faire une déclaration commune ou deux séparées. Nous prenons la moins chère. Avec un seul revenu, la déclaration commune fait souvent gagner beaucoup.`,
   },
   under3: { en: `Of whom under 3`, nl: `Waarvan jonger dan 3`, fr: `Dont moins de 3 ans` },
   fewerUnder3: { en: `Fewer children under 3`, nl: `Minder kinderen onder 3`, fr: `Moins d'enfants de moins de 3 ans` },
@@ -35,7 +35,7 @@ window.TAX_STRINGS = {
     nl: `(vasteland 23%, Madeira 22%, Azoren 16%)`,
     fr: `(continent 23%, Madère 22%, Açores 16%)`,
   },
-  employerSize: { en: `IRS Jovem (under 35)`, nl: `IRS Jovem (jonger dan 35)`, fr: `IRS Jovem (moins de 35 ans)` },
+  employerSize: { en: `IRS Jovem (35 or younger)`, nl: `IRS Jovem (tot en met 35 jaar)`, fr: `IRS Jovem (35 ans ou moins)` },
   'size.none': { en: `No`, nl: `Nee`, fr: `Non` },
   'size.y1': { en: `Year 1`, nl: `Jaar 1`, fr: `Année 1` },
   'size.y2': { en: `2 to 4`, nl: `2 tot 4`, fr: `2 à 4` },
@@ -58,9 +58,9 @@ window.TAX_STRINGS = {
     fr: `Traitement mensuel × 14 + frais de représentation mensuels × 12, tout imposé. Par défaut, le montant fixé par la loi.`,
   },
   'tip.ministerRules': {
-    en: `Under Lei 4/85, every political salary is a share of the President's base pay (€8 370 a month in 2026, paid 14 times): Prime Minister 75%, minister 65%, secretary of State 60%, MP 50%. On top comes money for official expenses: 40%, 40%, 35% and 10% (for MPs who do no other job). The 5% pay cut from 2010 ended in January 2025. Not confirmed: that this expense money is paid 12 times, taxed like a salary and has no social security taken from it. We assume all three here.`,
-    nl: `Volgens Lei 4/85 is elk politiek loon een deel van het basisloon van de president (€ 8.370 per maand in 2026, 14 keer betaald): premier 75%, minister 65%, staatssecretaris 60%, parlementslid 50%. Daarbovenop komt geld voor representatiekosten: 40%, 40%, 35% en 10% (voor parlementsleden zonder andere job). De loonsverlaging met 5% uit 2010 eindigde in januari 2025. Niet bevestigd: dat dit onkostengeld 12 keer betaald wordt, als loon belast wordt en er geen sociale bijdragen van afgaan. Dat nemen we hier alle drie aan.`,
-    fr: `Selon la Lei 4/85, chaque rémunération politique est une part du traitement de base du Président (8 370 € par mois en 2026, versé 14 fois) : Premier ministre 75%, ministre 65%, secrétaire d'État 60%, député 50%. S'y ajoute de l'argent pour les frais de représentation : 40%, 40%, 35% et 10% (pour les députés sans autre emploi). La baisse de 5% de 2010 a pris fin en janvier 2025. Non confirmé : que cet argent est versé 12 fois, imposé comme un salaire et sans cotisations sociales. Nous supposons les trois ici.`,
+    en: `Under Lei 4/85, every political salary is a share of the President's base pay (€8 550.10 a month in 2026, paid 14 times): Prime Minister 75%, minister 65%, secretary of State 60%, MP 50%. On top comes money for official expenses, paid 12 times: 40%, 40%, 35% and 10% (for MPs who do no other job). The 5% pay cut from 2010 ended in January 2025. We assume this expense money is taxed like a salary, with no social security taken from it.`,
+    nl: `Volgens Lei 4/85 is elk politiek loon een deel van het basisloon van de president (€ 8.550,10 per maand in 2026, 14 keer betaald): premier 75%, minister 65%, staatssecretaris 60%, parlementslid 50%. Daarbovenop komt geld voor representatiekosten, 12 keer betaald: 40%, 40%, 35% en 10% (voor parlementsleden zonder andere job). De loonsverlaging met 5% uit 2010 eindigde in januari 2025. We nemen aan dat dit onkostengeld als loon belast wordt en dat er geen sociale bijdragen van afgaan.`,
+    fr: `Selon la Lei 4/85, chaque rémunération politique est une part du traitement de base du Président (8 550,10 € par mois en 2026, versé 14 fois) : Premier ministre 75%, ministre 65%, secrétaire d'État 60%, député 50%. S'y ajoute de l'argent pour les frais de représentation, versé 12 fois : 40%, 40%, 35% et 10% (pour les députés sans autre emploi). La baisse de 5% de 2010 a pris fin en janvier 2025. Nous supposons que cet argent est imposé comme un salaire, sans cotisations sociales.`,
   },
   'bd.minGross': { en: `Taxable pay (salary + representation)`, nl: `Belastbaar loon (loon + representatie)`, fr: `Rémunération imposable (traitement + représentation)` },
   'bd.minEr': { en: `State social security (23.75%)`, nl: `Sociale bijdrage van de staat (23,75%)`, fr: `Cotisation de l'État (23,75%)` },
@@ -128,9 +128,9 @@ window.TAX_STRINGS = {
     fr: `Imposé comme un salaire normal, sécurité sociale sur le traitement. L'argent pour les déplacements et les séjours hors de chez soi n'est pas imposé et pas compté. La tête montre quel salaire d'un salarié donnerait le même net.`,
   },
   'polTipNote.pr': {
-    en: `€8 370 a month × 14 + 40% for expenses × 12. The President has their own rules, so this one is placed at their pay before tax.`,
-    nl: `€ 8.370 per maand × 14 + 40% voor onkosten × 12. De president heeft eigen regels, dus dit staat op het loon voor belastingen.`,
-    fr: `8 370 € par mois × 14 + 40% pour frais × 12. Le Président a ses propres règles : la tête est placée au brut.`,
+    en: `€8 550 a month × 14 + 40% for expenses × 12. The President has their own rules, so this one is placed at their pay before tax.`,
+    nl: `€ 8.550 per maand × 14 + 40% voor onkosten × 12. De president heeft eigen regels, dus dit staat op het loon voor belastingen.`,
+    fr: `8 550 € par mois × 14 + 40% pour frais × 12. Le Président a ses propres règles : la tête est placée au brut.`,
   },
   'polTipNote.par': {
     en: `80% of the President's salary × 14 + 40% for expenses × 12, placed at the pay before tax.`,
@@ -148,36 +148,167 @@ window.TAX_STRINGS = {
     fr: `2025 : 433 000 € de fixe. Le haut de la fourchette ajoute 423 000 € de prime et 110 000 € d'autres avantages. La CGD n'a pas à suivre la règle qui interdit aux gestionnaires publics de gagner plus que le Premier ministre.`,
   },
   polNote: {
-    en: links => `Point at a name to see details, click it to zoom in. Yearly pay before tax, placed on the chart as yearly ÷ months paid. Government members and MPs are placed where an employee would take home the same net pay; the others are placed at their pay before tax. Political pay follows ${links}.`,
-    nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Jaarloon voor belastingen, op de grafiek geplaatst als jaarbedrag ÷ betaalde maanden. Regeringsleden en parlementsleden staan waar een werknemer hetzelfde netto zou overhouden; de anderen staan op hun loon voor belastingen. Politieke lonen volgen ${links}.`,
-    fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. Rémunération annuelle brute, placée sur le graphique en montant annuel ÷ mois payés. Les membres du gouvernement et les députés sont placés là où un salarié toucherait le même net ; les autres à leur brut. Les rémunérations politiques suivent ${links}.`,
+    en: links => `Point at a name to see details, click it to zoom in. Yearly pay before tax, placed on the chart as yearly ÷ months paid. Government members and MPs are placed where an employee would take home the same net pay; the others are placed at their pay before tax. Source for political pay: ${links}.`,
+    nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Jaarloon voor belastingen, op de grafiek geplaatst als jaarbedrag ÷ betaalde maanden. Regeringsleden en parlementsleden staan waar een werknemer hetzelfde netto zou overhouden; de anderen staan op hun loon voor belastingen. Bron voor de politieke lonen: ${links}.`,
+    fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. Rémunération annuelle brute, placée sur le graphique en montant annuel ÷ mois payés. Les membres du gouvernement et les députés sont placés là où un salarié toucherait le même net ; les autres à leur brut. Source des rémunérations politiques : ${links}.`,
   },
-  'src.pol.pm': { en: `Political salaries 2026 (Lei 4/85)`, nl: `Politieke lonen 2026 (Lei 4/85)`, fr: `Rémunérations politiques 2026 (Lei 4/85)` },
-  'src.pol.minister': { en: `Political salaries 2026 (Lei 4/85)`, nl: `Politieke lonen 2026 (Lei 4/85)`, fr: `Rémunérations politiques 2026 (Lei 4/85)` },
-  'src.pol.se': { en: `Political salaries 2026 (Lei 4/85)`, nl: `Politieke lonen 2026 (Lei 4/85)`, fr: `Rémunérations politiques 2026 (Lei 4/85)` },
-  'src.pol.mp': { en: `Political salaries 2026 (Lei 4/85)`, nl: `Politieke lonen 2026 (Lei 4/85)`, fr: `Rémunérations politiques 2026 (Lei 4/85)` },
-  'src.pol.pr': { en: `Political salaries 2026 (Lei 4/85)`, nl: `Politieke lonen 2026 (Lei 4/85)`, fr: `Rémunérations politiques 2026 (Lei 4/85)` },
-  'src.pol.par': { en: `Political salaries 2026 (Lei 4/85)`, nl: `Politieke lonen 2026 (Lei 4/85)`, fr: `Rémunérations politiques 2026 (Lei 4/85)` },
+  'src.pol.pm': { en: `DGAEP: pay of the President and Prime Minister, 1990 to 2026`, nl: `DGAEP: lonen van president en premier, 1990 tot 2026`, fr: `DGAEP : traitements du Président et du Premier ministre, 1990 à 2026` },
+  'src.pol.minister': { en: `Simula: political pay 2026 (Lei 4/85)`, nl: `Simula: politieke lonen 2026 (Lei 4/85)`, fr: `Simula : rémunérations politiques 2026 (Lei 4/85)` },
+  'src.pol.se': { en: `Simula: political pay 2026 (Lei 4/85)`, nl: `Simula: politieke lonen 2026 (Lei 4/85)`, fr: `Simula : rémunérations politiques 2026 (Lei 4/85)` },
+  'src.pol.mp': { en: `Simula: political pay 2026 (Lei 4/85)`, nl: `Simula: politieke lonen 2026 (Lei 4/85)`, fr: `Simula : rémunérations politiques 2026 (Lei 4/85)` },
+  'src.pol.pr': { en: `DGAEP: pay of the President and Prime Minister, 1990 to 2026`, nl: `DGAEP: lonen van president en premier, 1990 tot 2026`, fr: `DGAEP : traitements du Président et du Premier ministre, 1990 à 2026` },
+  'src.pol.par': { en: `Simula: political pay 2026 (Lei 4/85)`, nl: `Simula: politieke lonen 2026 (Lei 4/85)`, fr: `Simula : rémunérations politiques 2026 (Lei 4/85)` },
   'src.pol.bdp': { en: `Postal: the governor's pay table 2026`, nl: `Postal: looncomité gouverneur 2026`, fr: `Postal : rémunération du gouverneur 2026` },
   'src.pol.cgd': { en: `Lusa: bank CEO pay 2025`, nl: `Lusa: loon van bank-CEO's 2025`, fr: `Lusa : rémunération des patrons de banque 2025` },
-  bracketTop: { en: `48% bracket`, nl: `schijf van 48%`, fr: `tranche à 48%` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: { en: (a, b) => `Why so high between ${a} and ${b}?`, nl: (a, b) => `Waarom zo hoog tussen ${a} en ${b}?`, fr: (a, b) => `Pourquoi si élevé entre ${a} et ${b} ?` },
-  trapBody: {
-    en: (a, b, kids) => `At the minimum wage (${a}), a rule called "mínimo de existência" (minimum to live on) means you pay no income tax at all. Above it, this protection shrinks fast: each extra euro of gross pay adds €2.60 of taxed income, then €1.35, until it is gone at ${b}. Add the 11% social security and you lose close to half of each extra euro there.${kids ? ` With children, the child benefit (abono de família) also drops a whole step when the household's income per person crosses a limit. So a small raise can cost you more than it brings in.` : ''}`,
-    nl: (a, b, kids) => `Op het minimumloon (${a}) zorgt een regel, de "mínimo de existência" (minimum om van te leven), ervoor dat je helemaal geen inkomstenbelasting betaalt. Daarboven krimpt die bescherming snel: elke extra euro brutoloon voegt € 2,60 belast inkomen toe, daarna € 1,35, tot ze weg is bij ${b}. Tel de 11% sociale bijdrage erbij en je verliest daar bijna de helft van elke extra euro.${kids ? ` Met kinderen zakt ook de kinderbijslag (abono de família) een hele trap als het gezinsinkomen per persoon een grens overschrijdt. Een kleine opslag kan je dus meer kosten dan hij oplevert.` : ''}`,
-    fr: (a, b, kids) => `Au salaire minimum (${a}), une règle appelée « mínimo de existência » (minimum pour vivre) fait que vous ne payez aucun impôt sur le revenu. Au-delà, cette protection diminue vite : chaque euro brut en plus ajoute 2,60 € de revenu imposé, puis 1,35 €, jusqu'à disparaître à ${b}. Avec les 11% de sécurité sociale, vous perdez près de la moitié de chaque euro en plus.${kids ? ` Avec des enfants, l'allocation familiale (abono de família) baisse aussi d'une marche entière quand le revenu du foyer par personne franchit une limite. Une petite hausse peut donc coûter plus qu'elle ne rapporte.` : ''}`,
+
+  // Zones
+  'zone.mex': { en: `Low-pay protection fades`, nl: `Bescherming verdwijnt`, fr: `La protection s'efface` },
+  'zoneTitle.mex': { en: z => `Why so high between ${z.from} and ${z.to}?`, nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?` },
+  'zoneBody.mex': {
+    en: (z, ref, fast, slow) => `The "mínimo de existência" (minimum to live on) protects low incomes from income tax. It is complete up to ${ref} a year, then it is taken back fast: each extra euro you earn first adds €${fast} to your taxable income, then €${slow}. At ${z.to} it is gone, and an extra euro is taxed as one euro again.`,
+    nl: (z, ref, fast, slow) => `De "mínimo de existência" (minimum om van te leven) beschermt lage inkomens tegen inkomstenbelasting. Ze is volledig tot ${ref} per jaar en wordt daarna snel teruggenomen: elke extra euro die je verdient, telt eerst voor € ${fast} mee in je belastbaar inkomen, daarna voor € ${slow}. Bij ${z.to} is ze weg en telt een extra euro weer voor één euro.`,
+    fr: (z, ref, fast, slow) => `Le « mínimo de existência » (minimum pour vivre) protège les bas revenus de l'impôt. Il est complet jusqu'à ${ref} par an, puis il est vite repris : chaque euro gagné en plus ajoute d'abord ${fast} € à votre revenu imposable, puis ${slow} €. À ${z.to}, il a disparu et un euro en plus compte de nouveau pour un euro.`,
   },
-  topTitle: {
-    en: (sol, top) => `Why the step${sol ? ` at ${sol}` : ''}${sol && top ? ' and' : ''}${top ? ` at ${top}` : ''}?`,
-    nl: (sol, top) => `Waarom de sprong${sol ? ` bij ${sol}` : ''}${sol && top ? ' en' : ''}${top ? ` bij ${top}` : ''}?`,
-    fr: (sol, top) => `Pourquoi la marche${sol ? ` à ${sol}` : ''}${sol && top ? ' et' : ''}${top ? ` à ${top}` : ''} ?`,
+  'zone.taxStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.taxStart': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.taxStart': {
+    en: (z, couple) => `Below ${z.from}, the untaxed amounts and the tax credits (household costs, children) wipe out your income tax: you only pay social security. From here on, income tax is added.${couple ? ' In a couple this can start early, because your partner may already use those credits.' : ''}`,
+    nl: (z, couple) => `Onder ${z.from} vegen de onbelaste bedragen en de belastingkredieten (gezinskosten, kinderen) je inkomstenbelasting weg: je betaalt alleen sociale bijdragen. Vanaf hier komt de inkomstenbelasting erbij.${couple ? ' In een koppel kan dat vroeg beginnen, omdat je partner die kredieten misschien al gebruikt.' : ''}`,
+    fr: (z, couple) => `En dessous de ${z.from}, les montants non imposés et les crédits d'impôt (dépenses du foyer, enfants) effacent votre impôt : vous ne payez que la sécurité sociale. À partir d'ici, l'impôt sur le revenu s'ajoute.${couple ? ' En couple, cela peut commencer tôt, car votre conjoint utilise peut-être déjà ces crédits.' : ''}`,
   },
-  topBody: {
-    en: (sol, top, solAmt, brAmt, couple) => `${sol ? `From ${sol}, your taxable income${couple ? ' (per partner, in a joint return)' : ''} goes above ${solAmt}: an extra "solidarity" tax adds 2.5% on the part above, 5% from €250 000. ` : ''}${top ? `From ${top} it goes above ${brAmt}. Every euro above that is taxed at the highest rate, 48%.` : ''}`,
-    nl: (sol, top, solAmt, brAmt, couple) => `${sol ? `Vanaf ${sol} komt je belastbaar inkomen${couple ? ' (per partner, bij een gezamenlijke aangifte)' : ''} boven ${solAmt}: een extra "solidariteitsbelasting" telt 2,5% bij op het deel daarboven, 5% vanaf € 250.000. ` : ''}${top ? `Vanaf ${top} komt het boven ${brAmt}. Elke euro daarboven wordt belast aan het hoogste tarief, 48%.` : ''}`,
-    fr: (sol, top, solAmt, brAmt, couple) => `${sol ? `À partir de ${sol}, votre revenu imposable${couple ? ' (par conjoint, en déclaration commune)' : ''} dépasse ${solAmt} : une taxe de « solidarité » ajoute 2,5% sur la partie au-dessus, 5% au-delà de 250 000 €. ` : ''}${top ? `À partir de ${top}, il dépasse ${brAmt}. Chaque euro au-dessus est imposé au taux le plus haut, 48%.` : ''}`,
+  'zone.b5': { en: `Higher tax bracket`, nl: `Hogere belastingschijf`, fr: `Tranche plus haute` },
+  'zoneTitle.b5': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.b5': {
+    en: (z, lim, from, to, couple) => `Your taxable income${couple ? ', per partner if you file together,' : ''} passes ${lim} a year. The part above moves from the ${from} bracket to the ${to} one. The part below keeps its lower rates.`,
+    nl: (z, lim, from, to, couple) => `Je belastbaar inkomen${couple ? ', per partner bij een gezamenlijke aangifte,' : ''} gaat boven ${lim} per jaar. Het deel daarboven gaat van de schijf van ${from} naar die van ${to}. Het deel eronder houdt zijn lagere tarieven.`,
+    fr: (z, lim, from, to, couple) => `Votre revenu imposable${couple ? ', par conjoint en déclaration commune,' : ''} dépasse ${lim} par an. La partie au-dessus passe de la tranche à ${from} à celle à ${to}. La partie en dessous garde ses taux plus bas.`,
+  },
+  'zone.b7': { en: `Higher tax bracket`, nl: `Hogere belastingschijf`, fr: `Tranche plus haute` },
+  'zoneTitle.b7': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.b7': {
+    en: (z, lim, from, to, couple) => `Your taxable income${couple ? ', per partner if you file together,' : ''} passes ${lim} a year. The part above moves from the ${from} bracket to the ${to} one. The part below keeps its lower rates.`,
+    nl: (z, lim, from, to, couple) => `Je belastbaar inkomen${couple ? ', per partner bij een gezamenlijke aangifte,' : ''} gaat boven ${lim} per jaar. Het deel daarboven gaat van de schijf van ${from} naar die van ${to}. Het deel eronder houdt zijn lagere tarieven.`,
+    fr: (z, lim, from, to, couple) => `Votre revenu imposable${couple ? ', par conjoint en déclaration commune,' : ''} dépasse ${lim} par an. La partie au-dessus passe de la tranche à ${from} à celle à ${to}. La partie en dessous garde ses taux plus bas.`,
+  },
+  'zone.high': { en: `Solidarity tax, top bracket`, nl: `Solidariteitsbelasting, topschijf`, fr: `Taxe de solidarité, tranche haute` },
+  'zoneTitle.high': { en: z => `Why the two steps from ${z.from} to ${z.to}?`, nl: z => `Waarom de twee sprongen van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi les deux marches de ${z.from} à ${z.to} ?` },
+  'zoneBody.high': {
+    en: (z, sol, top, rate, couple) => `Two things happen in this range. When your taxable income${couple ? ' (per partner if you file together)' : ''} passes ${sol} a year, a solidarity tax takes an extra 2.5% of the part above, and 5% above €250 000. When it passes ${top}, the part above falls in the highest bracket, ${rate}.`,
+    nl: (z, sol, top, rate, couple) => `Er gebeuren twee dingen in dit stuk. Als je belastbaar inkomen${couple ? ' (per partner bij een gezamenlijke aangifte)' : ''} boven ${sol} per jaar gaat, neemt een solidariteitsbelasting 2,5% extra op het deel daarboven, en 5% boven € 250.000. Gaat het boven ${top}, dan valt het deel daarboven in de hoogste schijf, ${rate}.`,
+    fr: (z, sol, top, rate, couple) => `Deux choses se passent dans cet intervalle. Quand votre revenu imposable${couple ? ' (par conjoint en déclaration commune)' : ''} dépasse ${sol} par an, une taxe de solidarité prend 2,5% de plus sur la partie au-dessus, et 5% au-delà de 250 000 €. Quand il dépasse ${top}, la partie au-dessus entre dans la tranche la plus haute, ${rate}.`,
+  },
+  'zone.shared': { en: `Partner loses protection`, nl: `Partner verliest bescherming`, fr: `Protection perdue du conjoint` },
+  'zoneTitle.shared': { en: z => `Why the jump at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi le saut à ${z.from} ?` },
+  'zoneBody.shared': {
+    en: (z, lim) => `Your partner's low income is protected from income tax (mínimo de existência). On a joint form, that stops when your two incomes together pass ${lim} a year. Filing separately keeps the protection but loses the shared brackets. So your household pays more either way, and your raise is what triggers it.`,
+    nl: (z, lim) => `Het lage inkomen van je partner is beschermd tegen inkomstenbelasting (mínimo de existência). Bij een gezamenlijke aangifte stopt dat als jullie inkomens samen boven ${lim} per jaar gaan. Met aparte aangiftes blijft de bescherming, maar verlies je de gedeelde schijven. Je gezin betaalt dus hoe dan ook meer, en jouw opslag is de aanleiding.`,
+    fr: (z, lim) => `Le petit revenu de votre conjoint est protégé de l'impôt (mínimo de existência). En déclaration commune, cela s'arrête quand vos deux revenus dépassent ensemble ${lim} par an. Des déclarations séparées gardent la protection mais perdent le partage des tranches. Votre foyer paie donc plus dans les deux cas, et c'est votre hausse qui le déclenche.`,
+  },
+  'zone.rejoin': { en: `Joint form pays again`, nl: `Samen aangeven loont weer`, fr: `Déclarer ensemble redevient mieux` },
+  'zoneTitle.rejoin': { en: z => `Why the drop at ${z.from}?`, nl: z => `Waarom de daling bij ${z.from}?`, fr: z => `Pourquoi la baisse à ${z.from} ?` },
+  'zoneBody.rejoin': {
+    en: z => `Up to here, two separate forms were cheaper, because they kept your partner's low-income protection. From ${z.from}, one joint form costs less again: your partner's unused lower brackets now absorb part of your raise, so it is taxed less.`,
+    nl: z => `Tot hier waren twee aparte aangiftes goedkoper, omdat je partner zo de bescherming voor lage inkomens hield. Vanaf ${z.from} kost één gezamenlijke aangifte weer minder: de ongebruikte lagere schijven van je partner vangen nu een deel van je opslag op, dus wordt die minder belast.`,
+    fr: z => `Jusqu'ici, deux déclarations séparées coûtaient moins, car votre conjoint gardait la protection des bas revenus. À partir de ${z.from}, une déclaration commune redevient moins chère : les tranches basses non utilisées de votre conjoint absorbent une partie de votre hausse, qui est donc moins taxée.`,
+  },
+  'zone.jovemCap': { en: `IRS Jovem limit`, nl: `Grens van IRS Jovem`, fr: `Plafond IRS Jovem` },
+  'zoneTitle.jovemCap': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.jovemCap': {
+    en: (z, cap, y1) => `IRS Jovem leaves at most ${cap} a year untaxed${y1 ? ', and the standard deduction covers a little more' : ''}. From ${z.from} on you are past that limit: every extra euro is taxed in full, at the rate for your whole income.`,
+    nl: (z, cap, y1) => `IRS Jovem laat hoogstens ${cap} per jaar onbelast${y1 ? ', en de standaardaftrek dekt nog wat extra' : ''}. Vanaf ${z.from} zit je boven die grens: elke extra euro wordt volledig belast, aan het tarief voor je hele inkomen.`,
+    fr: (z, cap, y1) => `L'IRS Jovem laisse au plus ${cap} par an sans impôt${y1 ? ', et la déduction forfaitaire couvre encore un peu plus' : ''}. À partir de ${z.from}, vous dépassez cette limite : chaque euro en plus est imposé en entier, au taux de l'ensemble de vos revenus.`,
+  },
+  'zone.proof': { en: `Expenses to prove`, nl: `Kosten te bewijzen`, fr: `Frais à justifier` },
+  'zoneTitle.proof': { en: z => `Why higher from ${z.from} to ${z.to}?`, nl: z => `Waarom hoger van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi plus élevé de ${z.from} à ${z.to} ?` },
+  'zoneBody.proof': {
+    en: (z, free) => `A quarter of your turnover is untaxed, but you must back up 15% of your turnover with real expenses. The first ${free} needs no proof, and that covers you up to ${z.from}. Above it, the page assumes you have no expenses, so the missing part is added to your taxable income: each extra euro of turnover is taxed on about 85 cents instead of 70. From ${z.to}, your social contributions count as proof too, so the effect gets smaller.`,
+    nl: (z, free) => `Een kwart van je omzet is onbelast, maar 15% van je omzet moet je staven met echte kosten. Voor de eerste ${free} is geen bewijs nodig, en dat volstaat tot ${z.from}. Daarboven gaat de pagina ervan uit dat je geen kosten hebt, dus komt het ontbrekende deel bij je belastbaar inkomen: elke extra euro omzet wordt belast op zowat 85 cent in plaats van 70. Vanaf ${z.to} tellen ook je sociale bijdragen als bewijs, dus wordt het effect kleiner.`,
+    fr: (z, free) => `Un quart de votre chiffre d'affaires n'est pas imposé, mais vous devez justifier 15% du chiffre d'affaires par de vrais frais. Les premiers ${free} ne demandent aucune preuve, ce qui suffit jusqu'à ${z.from}. Au-delà, la page suppose que vous n'avez pas de frais : la part manquante s'ajoute à votre revenu imposable, et chaque euro facturé en plus est imposé sur environ 85 centimes au lieu de 70. À partir de ${z.to}, vos cotisations sociales comptent aussi comme preuve, donc l'effet diminue.`,
+  },
+  'zone.ssCeil': { en: `Contribution ceiling`, nl: `Bijdrageplafond`, fr: `Plafond de cotisations` },
+  'zoneTitle.ssCeil': { en: z => `Why the drop at ${z.from}?`, nl: z => `Waarom de daling bij ${z.from}?`, fr: z => `Pourquoi la baisse à ${z.from} ?` },
+  'zoneBody.ssCeil': {
+    en: (z, ceil) => `Social security counts 70% of your turnover, but never more than ${ceil} a month (12 times the IAS). You reach that at ${z.from}: above it, extra turnover pays income tax only. Employees have no such ceiling.`,
+    nl: (z, ceil) => `De sociale zekerheid telt 70% van je omzet, maar nooit meer dan ${ceil} per maand (12 keer de IAS). Dat bereik je bij ${z.from}: daarboven betaalt extra omzet alleen inkomstenbelasting. Werknemers hebben zo'n plafond niet.`,
+    fr: (z, ceil) => `La sécurité sociale compte 70% de votre chiffre d'affaires, mais jamais plus de ${ceil} par mois (12 fois l'IAS). Vous y arrivez à ${z.from} : au-delà, le chiffre d'affaires en plus ne paie que l'impôt. Les salariés n'ont pas ce plafond.`,
+  },
+  'zone.ab1': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocation en baisse` },
+  'zoneTitle.ab1': { en: z => `Why the peak at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.ab1': {
+    en: (z, lim, less, left) => `Child benefit (abono de família) goes down in steps. Here your household's yearly income, divided by the number of children plus one, passes ${lim}. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point can leave you with less money.`,
+    nl: (z, lim, less, left) => `De kinderbijslag (abono de família) daalt in trappen. Hier gaat het jaarinkomen van je gezin, gedeeld door het aantal kinderen plus één, boven ${lim}. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Met een kleine opslag net voorbij dit punt kun je minder overhouden.`,
+    fr: (z, lim, less, left) => `L'allocation familiale (abono de família) baisse par paliers. Ici, le revenu annuel de votre foyer, divisé par le nombre d'enfants plus un, dépasse ${lim}. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point peut vous laisser avec moins d'argent.`,
+  },
+  'zone.ab2': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocation en baisse` },
+  'zoneTitle.ab2': { en: z => `Why the peak at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.ab2': {
+    en: (z, lim, less, left) => `Child benefit (abono de família) goes down in steps. Here your household's yearly income, divided by the number of children plus one, passes ${lim}. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point can leave you with less money.`,
+    nl: (z, lim, less, left) => `De kinderbijslag (abono de família) daalt in trappen. Hier gaat het jaarinkomen van je gezin, gedeeld door het aantal kinderen plus één, boven ${lim}. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Met een kleine opslag net voorbij dit punt kun je minder overhouden.`,
+    fr: (z, lim, less, left) => `L'allocation familiale (abono de família) baisse par paliers. Ici, le revenu annuel de votre foyer, divisé par le nombre d'enfants plus un, dépasse ${lim}. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point peut vous laisser avec moins d'argent.`,
+  },
+  'zone.ab3': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocation en baisse` },
+  'zoneTitle.ab3': { en: z => `Why the peak at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.ab3': {
+    en: (z, lim, less, left) => `Child benefit (abono de família) goes down in steps. Here your household's yearly income, divided by the number of children plus one, passes ${lim}. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point can leave you with less money.`,
+    nl: (z, lim, less, left) => `De kinderbijslag (abono de família) daalt in trappen. Hier gaat het jaarinkomen van je gezin, gedeeld door het aantal kinderen plus één, boven ${lim}. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Met een kleine opslag net voorbij dit punt kun je minder overhouden.`,
+    fr: (z, lim, less, left) => `L'allocation familiale (abono de família) baisse par paliers. Ici, le revenu annuel de votre foyer, divisé par le nombre d'enfants plus un, dépasse ${lim}. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point peut vous laisser avec moins d'argent.`,
+  },
+  'zone.ab4': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocation en baisse` },
+  'zoneTitle.ab4': { en: z => `Why the peak at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.ab4': {
+    en: (z, lim, less, left) => `Child benefit (abono de família) goes down in steps. Here your household's yearly income, divided by the number of children plus one, passes ${lim}. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point can leave you with less money.`,
+    nl: (z, lim, less, left) => `De kinderbijslag (abono de família) daalt in trappen. Hier gaat het jaarinkomen van je gezin, gedeeld door het aantal kinderen plus één, boven ${lim}. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Met een kleine opslag net voorbij dit punt kun je minder overhouden.`,
+    fr: (z, lim, less, left) => `L'allocation familiale (abono de família) baisse par paliers. Ici, le revenu annuel de votre foyer, divisé par le nombre d'enfants plus un, dépasse ${lim}. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point peut vous laisser avec moins d'argent.`,
+  },
+
+  // Freelance
+  'fl.simp': { en: `Simplified regime`, nl: `Vereenvoudigd stelsel`, fr: `Régime simplifié` },
+  'flHint.simp': {
+    en: `Trabalhador independente in a listed profession (consultant, developer, designer...), "recibos verdes", up to €200 000 a year.`,
+    nl: `Trabalhador independente in een beroep van de officiële lijst (consultant, programmeur, ontwerper...), met "recibos verdes", tot € 200.000 per jaar.`,
+    fr: `Trabalhador independente d'une profession listée (consultant, développeur, designer...), en « recibos verdes », jusqu'à 200 000 € par an.`,
+  },
+  'flTip.simp': {
+    en: `Income tax counts 75% of what you invoice, whatever your real costs. Social security takes 21.4% of 70% of it. The page shows a settled freelancer: in the first year social security is free, and the 75% is cut by half in year 1 and by a quarter in year 2 if you have no salary or pension.`,
+    nl: `De inkomstenbelasting telt 75% van wat je factureert, wat je echte kosten ook zijn. De sociale zekerheid neemt 21,4% van 70% ervan. De pagina toont een gevestigde zelfstandige: in het eerste jaar betaal je geen sociale bijdragen, en de 75% wordt gehalveerd in jaar 1 en met een kwart verlaagd in jaar 2 als je geen loon of pensioen hebt.`,
+    fr: `L'impôt compte 75% de ce que vous facturez, quels que soient vos vrais frais. La sécurité sociale prend 21,4% de 70% de ce montant. La page montre un indépendant installé : la première année, pas de cotisations sociales, et les 75% sont réduits de moitié l'année 1 et d'un quart l'année 2 si vous n'avez ni salaire ni pension.`,
+  },
+  'comp.sf': { en: `Social security`, nl: `Sociale bijdragen`, fr: `Sécurité sociale` },
+  'bd.flat': { en: `Flat 25% for expenses`, nl: `Vaste 25% voor kosten`, fr: `Forfait de 25% pour frais` },
+  'bd.ssx': { en: `Social security above 10% of turnover`, nl: `Sociale bijdragen boven 10% van de omzet`, fr: `Sécurité sociale au-delà de 10% du chiffre d'affaires` },
+  'bd.addBack': { en: `Expenses you can't prove`, nl: `Kosten die je niet kunt bewijzen`, fr: `Frais non justifiés` },
+  'tip.sf': {
+    en: ceil => `You pay 21.4% yourself, on 70% of your turnover. The amount counted is capped at ${ceil} a month. The minimum is €20 a month. You declare your turnover every three months.`,
+    nl: ceil => `Je betaalt zelf 21,4%, op 70% van je omzet. Het bedrag dat meetelt is begrensd op ${ceil} per maand. Het minimum is € 20 per maand. Je geeft je omzet elke drie maanden aan.`,
+    fr: ceil => `Vous payez vous-même 21,4%, sur 70% de votre chiffre d'affaires. Le montant compté est plafonné à ${ceil} par mois. Le minimum est de 20 € par mois. Vous déclarez votre chiffre d'affaires tous les trois mois.`,
+  },
+  'tip.sfBase': { en: `70% of turnover`, nl: `70% van de omzet`, fr: `70% du chiffre d'affaires` },
+  'tip.flat': {
+    en: `For professions on the official list, only 75% of the turnover is taxed. The other 25% stands for your expenses. Other services use 35%, sales of goods 15%. You can choose real bookkeeping instead, and must do so when turnover stays above €200 000.`,
+    nl: `Voor beroepen op de officiële lijst wordt maar 75% van de omzet belast. De andere 25% staat voor je kosten. Andere diensten rekenen met 35%, verkoop van goederen met 15%. Je mag ook voor een echte boekhouding kiezen, en dat moet als je omzet boven € 200.000 blijft.`,
+    fr: `Pour les professions de la liste officielle, seuls 75% du chiffre d'affaires sont imposés. Les 25% restants représentent vos frais. Les autres services comptent 35%, les ventes de biens 15%. Vous pouvez choisir une vraie comptabilité, et elle est obligatoire quand le chiffre d'affaires reste au-dessus de 200 000 €.`,
+  },
+  'tip.ssx': {
+    en: `Social security you pay above 10% of your turnover also comes off your taxable income.`,
+    nl: `Sociale bijdragen boven 10% van je omzet gaan ook van je belastbaar inkomen af.`,
+    fr: `La sécurité sociale payée au-delà de 10% de votre chiffre d'affaires est aussi retirée du revenu imposable.`,
+  },
+  'tip.addBack': {
+    en: free => `You must back up 15% of your turnover with expenses. ${free} (or your social security, if higher) counts without any receipt. What is missing is added to your taxable income. The page assumes you have no other expenses to show: with rent, equipment or travel invoices, this gets smaller.`,
+    nl: free => `Je moet 15% van je omzet staven met kosten. ${free} (of je sociale bijdragen, als die hoger zijn) telt zonder bewijs. Wat ontbreekt, komt bij je belastbaar inkomen. De pagina gaat ervan uit dat je geen andere kosten kunt tonen: met facturen voor huur, materiaal of reizen wordt dit kleiner.`,
+    fr: free => `Vous devez justifier 15% de votre chiffre d'affaires par des frais. ${free} (ou votre sécurité sociale, si elle est plus élevée) compte sans justificatif. Ce qui manque s'ajoute au revenu imposable. La page suppose que vous n'avez pas d'autres frais à montrer : avec des factures de loyer, de matériel ou de voyage, ce montant baisse.`,
+  },
+  'tip.rcFl': {
+    en: calc => `Turnover − untaxed part for young workers − flat 25% − social security above 10% + expenses you can't prove − low-income protection${calc}. The tax brackets are applied to this.`,
+    nl: calc => `Omzet − onbelast deel voor jonge werkenden − vaste 25% − sociale bijdragen boven 10% + kosten die je niet kunt bewijzen − bescherming voor lage inkomens${calc}. De belastingschijven worden hierop toegepast.`,
+    fr: calc => `Chiffre d'affaires − part non imposée des jeunes − forfait de 25% − sécurité sociale au-delà de 10% + frais non justifiés − protection des bas revenus${calc}. Le barème s'applique à ce montant.`,
+  },
+  'tip.netFl': {
+    en: calc => `What you keep over the year${calc}. Turnover − social security − income tax, + child benefit (abono de família) if you count it.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − sociale bijdragen − inkomstenbelasting, + kinderbijslag (abono de família) als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − sécurité sociale − impôt sur le revenu, + allocation familiale (abono de família) si vous la comptez.`,
   },
 
   // Tax components
@@ -216,9 +347,9 @@ window.TAX_STRINGS = {
     fr: `De l'argent mensuel par enfant versé par la Sécurité sociale. Le montant dépend du revenu brut du foyer par personne (enfants + 1), en quatre paliers ; au-delà du quatrième, rien. Ce n'est pas un impôt, mais le perdre quand le salaire monte agit comme un impôt. En réalité il se base sur le revenu d'une année passée ; ici il suit votre salaire actuel.`,
   },
   'tip.reg': {
-    en: `Madeira and the Azores set their own income tax rates, up to 30% lower than on the mainland. Madeira has its own table (8.75% to 33.6%); the Azores take 30% off every national rate. Social security is the same everywhere. VAT is 22% in Madeira and 16% in the Azores: set it with the slider.`,
-    nl: `Madeira en de Azoren bepalen hun eigen tarieven voor de inkomstenbelasting, tot 30% lager dan op het vasteland. Madeira heeft een eigen tabel (8,75% tot 33,6%); de Azoren halen 30% van elk nationaal tarief af. De sociale bijdragen zijn overal gelijk. De btw is 22% op Madeira en 16% op de Azoren: stel ze in met de schuifregelaar.`,
-    fr: `Madère et les Açores fixent leurs propres taux d'impôt sur le revenu, jusqu'à 30% plus bas que sur le continent. Madère a son propre barème (8,75% à 33,6%) ; les Açores retirent 30% de chaque taux national. La sécurité sociale est la même partout. La TVA est de 22% à Madère et de 16% aux Açores : réglez-la avec le curseur.`,
+    en: `Madeira and the Azores set their own income tax rates, up to 30% lower than on the mainland. Madeira has its own table (8.54% to 33.6%); the Azores take 30% off every national rate. Social security is the same everywhere. VAT is 22% in Madeira and 16% in the Azores: set it with the slider.`,
+    nl: `Madeira en de Azoren bepalen hun eigen tarieven voor de inkomstenbelasting, tot 30% lager dan op het vasteland. Madeira heeft een eigen tabel (8,54% tot 33,6%); de Azoren halen 30% van elk nationaal tarief af. De sociale bijdragen zijn overal gelijk. De btw is 22% op Madeira en 16% op de Azoren: stel ze in met de schuifregelaar.`,
+    fr: `Madère et les Açores fixent leurs propres taux d'impôt sur le revenu, jusqu'à 30% plus bas que sur le continent. Madère a son propre barème (8,54% à 33,6%) ; les Açores retirent 30% de chaque taux national. La sécurité sociale est la même partout. La TVA est de 22% à Madère et de 16% aux Açores : réglez-la avec le curseur.`,
   },
   'tip.mun': {
     en: `Each town can keep up to 5% of the income tax its residents pay. Most keep less and give the rest back to you as a discount on your tax: at 0% you pay 5% less income tax, at 5% you get nothing back. The slider is the share your town keeps.`,
@@ -236,9 +367,9 @@ window.TAX_STRINGS = {
     fr: `Taux des revenus 2026 que les municipalités ont envoyés au fisc avant le 31 décembre 2025. 12 n'ont rien envoyé : elles gardent les 5%.`,
   },
   'tip.jovem': {
-    en: cap => `If you are under 35 and nobody claims you as a dependant, part of your work income in your first 10 working years is not taxed: 100% in year 1, 75% in years 2 to 4, 50% in years 5 to 7, 25% in years 8 to 10, at most ${cap} a year. You still pay social security. The untaxed part still counts to decide the tax rate on the rest.`,
-    nl: cap => `Ben je jonger dan 35 en niet ten laste van iemand, dan wordt een deel van je arbeidsinkomen in je eerste 10 werkjaren niet belast: 100% in jaar 1, 75% in jaar 2 tot 4, 50% in jaar 5 tot 7, 25% in jaar 8 tot 10, hoogstens ${cap} per jaar. Sociale bijdragen betaal je nog wel. Het onbelaste deel telt nog mee om het tarief op de rest te bepalen.`,
-    fr: cap => `Si vous avez moins de 35 ans et n'êtes à la charge de personne, une partie de vos revenus du travail des 10 premières années n'est pas imposée : 100% l'année 1, 75% les années 2 à 4, 50% les années 5 à 7, 25% les années 8 à 10, au plus ${cap} par an. La sécurité sociale reste due. La part non imposée compte toujours pour fixer le taux sur le reste.`,
+    en: cap => `If you are 35 or younger and nobody claims you as a dependant, part of your work income in your first 10 working years is not taxed: 100% in year 1, 75% in years 2 to 4, 50% in years 5 to 7, 25% in years 8 to 10, at most ${cap} a year. You still pay social security. The untaxed part still counts to decide the tax rate on the rest.`,
+    nl: cap => `Ben je 35 of jonger en niet ten laste van iemand, dan wordt een deel van je arbeidsinkomen in je eerste 10 werkjaren niet belast: 100% in jaar 1, 75% in jaar 2 tot 4, 50% in jaar 5 tot 7, 25% in jaar 8 tot 10, hoogstens ${cap} per jaar. Sociale bijdragen betaal je nog wel. Het onbelaste deel telt nog mee om het tarief op de rest te bepalen.`,
+    fr: cap => `Si vous avez 35 ans ou moins et n'êtes à la charge de personne, une partie de vos revenus du travail des 10 premières années n'est pas imposée : 100% l'année 1, 75% les années 2 à 4, 50% les années 5 à 7, 25% les années 8 à 10, au plus ${cap} par an. La sécurité sociale reste due. La part non imposée compte toujours pour fixer le taux sur le reste.`,
   },
   'tip.capped': { en: `capped`, nl: `begrensd`, fr: `plafonné` },
   'tip.costShort': { en: `Gross salary + what your employer pays to social security on top.`, nl: `Brutoloon + wat je werkgever daarbovenop aan de sociale zekerheid betaalt.`, fr: `Salaire brut + ce que votre employeur paie en plus à la sécurité sociale.` },
@@ -263,9 +394,9 @@ window.TAX_STRINGS = {
     fr: de => `Chaque salarié a ${de} (8,54 × IAS, un montant de référence des aides sociales) retirés de son salaire avant l'impôt. Si vos cotisations sociales sont plus élevées, ce sont elles qui sont retirées.`,
   },
   'tip.mex': {
-    en: (ref, excl) => `Nobody earning up to ${ref} gross a year (14 × the minimum wage) pays income tax. Above it, this protection shrinks by €2.60, then €1.35, for each extra euro, so it's gone at about €15 900. It doesn't apply if the gross income on the tax form is more than ${excl} per person.`,
-    nl: (ref, excl) => `Wie tot ${ref} bruto per jaar verdient (14 × het minimumloon), betaalt geen inkomstenbelasting. Daarboven krimpt deze bescherming met € 2,60, daarna € 1,35, per extra euro, dus ze is weg rond € 15.900. Ze geldt niet als het bruto inkomen op de aangifte meer dan ${excl} per persoon is.`,
-    fr: (ref, excl) => `Personne ne paie d'impôt sur le revenu jusqu'à ${ref} brut par an (14 × le salaire minimum). Au-delà, cette protection baisse de 2,60 €, puis de 1,35 €, par euro en plus, et disparaît vers 15 900 €. Elle ne s'applique pas si le revenu brut de la déclaration dépasse ${excl} par personne.`,
+    en: (ref, excl, end) => `This amount comes off your taxable income, so that someone living on up to ${ref} gross a year (14 × the minimum wage) pays no income tax. Above it, the protection shrinks by €2.60, then €1.35, for each extra euro, and it is gone at ${end}. It doesn't apply if the gross income on the tax form is more than ${excl} per person.`,
+    nl: (ref, excl, end) => `Dit bedrag gaat van je belastbaar inkomen af, zodat wie van hoogstens ${ref} bruto per jaar leeft (14 × het minimumloon) geen inkomstenbelasting betaalt. Daarboven krimpt de bescherming met € 2,60, daarna € 1,35, per extra euro, en bij ${end} is ze weg. Ze geldt niet als het bruto inkomen op de aangifte meer dan ${excl} per persoon is.`,
+    fr: (ref, excl, end) => `Ce montant est retiré du revenu imposable, pour que celui qui vit avec ${ref} brut par an au plus (14 × le salaire minimum) ne paie pas d'impôt. Au-delà, la protection baisse de 2,60 €, puis de 1,35 €, par euro en plus, et disparaît à ${end}. Elle ne s'applique pas si le revenu brut de la déclaration dépasse ${excl} par personne.`,
   },
   'tip.mexExcl': { en: `not applied: the income on the tax form is too high`, nl: `niet toegepast: het inkomen op de aangifte is te hoog`, fr: `non appliqué : revenu de la déclaration trop élevé` },
   'tip.rc': {
@@ -279,9 +410,9 @@ window.TAX_STRINGS = {
     fr: `L'impôt fonctionne par tranches : la partie haute de vos revenus est taxée à un taux plus élevé. Ensuite, 600 € par enfant et 250 € par contribuable pour les dépenses du foyer sont retirés de l'impôt. Les hauts revenus paient en plus une taxe de solidarité.`,
   },
   'tip.irM': {
-    en: `The rates of the first six brackets go down by 0.3 to 0.5 points for all of 2026. Parliament approved this on 9 October 2026, but the official decree is not published yet. Brackets from the 2026 budget (Lei 73-A/2025). The State keeps 95% here; the town's share is shown separately.`,
-    nl: `De tarieven van de eerste zes schijven dalen met 0,3 tot 0,5 punt voor heel 2026. Het parlement keurde dat goed op 9 oktober 2026, maar het officiële decreet is nog niet gepubliceerd. Schijven uit de begroting 2026 (Lei 73-A/2025). De staat houdt hier 95%; het deel van de gemeente staat apart.`,
-    fr: `Les taux des six premières tranches baissent de 0,3 à 0,5 point pour tout 2026. Le Parlement l'a voté le 9 octobre 2026, mais le décret officiel n'est pas encore publié. Tranches du budget 2026 (Lei 73-A/2025). L'État garde ici 95% ; la part de la municipalité est montrée à part.`,
+    en: `Rates of Decreto-Lei 212/2026 of 4 November 2026. It cut the first six brackets by 0.3 to 0.5 points for all of 2026, back to January. The State keeps 95% here; the town's share is shown separately.`,
+    nl: `Tarieven van Decreto-Lei 212/2026 van 4 november 2026. Dat verlaagde de eerste zes schijven met 0,3 tot 0,5 punt voor heel 2026, vanaf januari. De staat houdt hier 95%; het deel van de gemeente staat apart.`,
+    fr: `Taux du Decreto-Lei 212/2026 du 4 novembre 2026. Il a baissé les six premières tranches de 0,3 à 0,5 point pour tout 2026, depuis janvier. L'État garde ici 95% ; la part de la municipalité est montrée à part.`,
   },
   'tip.irReturn': { en: `Your return`, nl: `Jouw aangifte`, fr: `Votre déclaration` },
   'tip.irJoint': { en: sep => `Joint return (separate: ${sep})`, nl: sep => `Gezamenlijke aangifte (apart: ${sep})`, fr: sep => `Déclaration commune (séparée : ${sep})` },
@@ -308,9 +439,9 @@ window.TAX_STRINGS = {
   'tip.abWithout': { en: `Abono if you earned nothing`, nl: `Abono als jij niets verdiende`, fr: `Abono sans vos revenus` },
   'tip.abYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
   'tip.abM': {
-    en: `2026 amounts (+2.2%). Children aged 3 to 6 are counted as older children. Extras for large families, for disability and the double payment in September are left out.`,
-    nl: `Bedragen 2026 (+2,2%). Kinderen van 3 tot 6 worden als oudere kinderen geteld. De extra's voor grote gezinnen, voor een handicap en de dubbele uitbetaling in september zijn niet meegerekend.`,
-    fr: `Montants 2026 (+2,2%). Les enfants de 3 à 6 ans sont comptés comme plus âgés. Les suppléments pour familles nombreuses, pour handicap et le double versement de septembre ne sont pas pris en compte.`,
+    en: `2026 amounts (+2.2%). For a freelancer we count 75% of the turnover as income. Children aged 3 to 6 are counted as older children. Extras for large families, for disability and the double payment in September are left out.`,
+    nl: `Bedragen 2026 (+2,2%). Bij een zelfstandige tellen we 75% van de omzet als inkomen. Kinderen van 3 tot 6 worden als oudere kinderen geteld. De extra's voor grote gezinnen, voor een handicap en de dubbele uitbetaling in september zijn niet meegerekend.`,
+    fr: `Montants 2026 (+2,2%). Pour un indépendant, nous comptons 75% du chiffre d'affaires comme revenu. Les enfants de 3 à 6 ans sont comptés comme plus âgés. Les suppléments pour familles nombreuses, pour handicap et le double versement de septembre ne sont pas pris en compte.`,
   },
   'tip.vatM': {
     en: `Some things have lower VAT: 13% or 6% (restaurants, food, energy, books, medicines). Rent has none. We ignore that here, so the real VAT you pay is probably lower.`,
@@ -343,141 +474,158 @@ window.TAX_STRINGS = {
       `Salaire minimum <span class="num">920 €</span> par mois × 14 en 2026. IAS (un montant de référence pour fixer les aides) <span class="num">537,13 €</span>.`,
     ] },
   },
+  'ref.freelance': {
+    en: { h: `2 · Freelancers (trabalhador independente)`, li: [
+      `Social security: <span class="num">21.4%</span> on 70% of turnover, counted up to <span class="num">€6 445.56</span> a month (12 × IAS), at least €20 a month.`,
+      `Income tax: <span class="num">75%</span> of turnover is taxed (simplified regime, listed professions, up to €200 000 a year). Social security above 10% of turnover comes off too.`,
+      `15% of turnover must be backed by expenses. The first <span class="num">€4 587.09</span> needs no receipt, enough up to €30 581 a year. The missing part is taxed.`,
+    ] },
+    nl: { h: `2 · Zelfstandigen (trabalhador independente)`, li: [
+      `Sociale zekerheid: <span class="num">21,4%</span> op 70% van de omzet, geteld tot <span class="num">€ 6.445,56</span> per maand (12 × IAS), minstens € 20 per maand.`,
+      `Inkomstenbelasting: <span class="num">75%</span> van de omzet wordt belast (vereenvoudigd stelsel, beroepen op de lijst, tot € 200.000 per jaar). Sociale bijdragen boven 10% van de omzet gaan er ook af.`,
+      `15% van de omzet moet je staven met kosten. Voor de eerste <span class="num">€ 4.587,09</span> is geen bewijs nodig, genoeg tot € 30.581 per jaar. Het ontbrekende deel wordt belast.`,
+    ] },
+    fr: { h: `2 · Indépendants (trabalhador independente)`, li: [
+      `Sécurité sociale : <span class="num">21,4%</span> sur 70% du chiffre d'affaires, compté jusqu'à <span class="num">6 445,56 €</span> par mois (12 × IAS), au moins 20 € par mois.`,
+      `Impôt : <span class="num">75%</span> du chiffre d'affaires est imposé (régime simplifié, professions listées, jusqu'à 200 000 € par an). La sécurité sociale au-delà de 10% du chiffre d'affaires est aussi retirée.`,
+      `15% du chiffre d'affaires doit être justifié par des frais. Les premiers <span class="num">4 587,09 €</span> ne demandent pas de reçu, ce qui suffit jusqu'à 30 581 € par an. La part manquante est imposée.`,
+    ] },
+  },
   'ref.taxable': {
-    en: br => ({ h: `2 · Income tax (IRS)`, li: [
+    en: br => ({ h: `3 · Income tax (IRS)`, li: [
       `Gross − standard deduction (<span class="num">€4 587.09</span>, or your social security if higher).`,
-      `Brackets for 2026 income, with the October 2026 cut. The higher part of your income is taxed at a higher rate:${br}`,
-      `The cut only becomes law once its decree is published. The 2026 budget rates were 12.5%, 15.7%, 21.2%, 24.1%, 31.1% and 34.9% for the first six brackets.`,
+      `Brackets for 2026 income (Decreto-Lei 212/2026). The higher part of your income is taxed at a higher rate:${br}`,
+      `The decree of 4 November 2026 replaced the budget rates (12.5%, 15.7%, 21.2%, 24.1%, 31.1% and 34.9% for the first six brackets) from January on.`,
       `Extra solidarity tax: <span class="num">2.5%</span> of taxable income above €80 000, <span class="num">5%</span> above €250 000.`,
     ] }),
-    nl: br => ({ h: `2 · Inkomstenbelasting (IRS)`, li: [
+    nl: br => ({ h: `3 · Inkomstenbelasting (IRS)`, li: [
       `Bruto − standaardaftrek (<span class="num">€ 4.587,09</span>, of je sociale bijdragen als die hoger zijn).`,
-      `Schijven voor het inkomen van 2026, met de verlaging van oktober 2026. Het hogere deel van je inkomen wordt zwaarder belast:${br}`,
-      `De verlaging wordt pas wet als het decreet gepubliceerd is. De tarieven van de begroting 2026 waren 12,5%, 15,7%, 21,2%, 24,1%, 31,1% en 34,9% voor de eerste zes schijven.`,
+      `Schijven voor het inkomen van 2026 (Decreto-Lei 212/2026). Het hogere deel van je inkomen wordt zwaarder belast:${br}`,
+      `Het decreet van 4 november 2026 verving de tarieven van de begroting (12,5%, 15,7%, 21,2%, 24,1%, 31,1% en 34,9% voor de eerste zes schijven) met ingang van januari.`,
       `Extra solidariteitsbelasting: <span class="num">2,5%</span> van het belastbaar inkomen boven € 80.000, <span class="num">5%</span> boven € 250.000.`,
     ] }),
-    fr: br => ({ h: `2 · Impôt sur le revenu (IRS)`, li: [
+    fr: br => ({ h: `3 · Impôt sur le revenu (IRS)`, li: [
       `Brut − déduction forfaitaire (<span class="num">4 587,09 €</span>, ou vos cotisations sociales si plus élevées).`,
-      `Barème des revenus 2026, avec la baisse d'octobre 2026. La partie haute du revenu est taxée à un taux plus élevé :${br}`,
-      `La baisse ne devient loi qu'à la publication de son décret. Les taux du budget 2026 étaient 12,5%, 15,7%, 21,2%, 24,1%, 31,1% et 34,9% pour les six premières tranches.`,
+      `Barème des revenus 2026 (Decreto-Lei 212/2026). La partie haute du revenu est taxée à un taux plus élevé :${br}`,
+      `Le décret du 4 novembre 2026 a remplacé les taux du budget (12,5%, 15,7%, 21,2%, 24,1%, 31,1% et 34,9% pour les six premières tranches) à partir de janvier.`,
       `Taxe de solidarité en plus : <span class="num">2,5%</span> du revenu imposable au-delà de 80 000 €, <span class="num">5%</span> au-delà de 250 000 €.`,
     ] }),
   },
   'ref.mex': {
-    en: { h: `3 · Protection for low incomes (mínimo de existência)`, li: [
+    en: { h: `4 · Protection for low incomes (mínimo de existência)`, li: [
       `No income tax up to <span class="num">€12 880</span> gross a year. Above that, the protection shrinks by 2.60 then 1.35 per extra euro and ends around <span class="num">€15 900</span>.`,
       `It doesn't apply if the gross income on the tax form is more than 2.2 × 14 × IAS (<span class="num">€16 544</span>) per person.`,
     ] },
-    nl: { h: `3 · Bescherming voor lage inkomens (mínimo de existência)`, li: [
+    nl: { h: `4 · Bescherming voor lage inkomens (mínimo de existência)`, li: [
       `Geen inkomstenbelasting tot <span class="num">€ 12.880</span> bruto per jaar. Daarboven krimpt de bescherming met 2,60 en dan 1,35 per extra euro en stopt ze rond <span class="num">€ 15.900</span>.`,
       `Ze geldt niet als het bruto inkomen op de aangifte meer is dan 2,2 × 14 × IAS (<span class="num">€ 16.544</span>) per persoon.`,
     ] },
-    fr: { h: `3 · Protection des bas revenus (mínimo de existência)`, li: [
+    fr: { h: `4 · Protection des bas revenus (mínimo de existência)`, li: [
       `Pas d'impôt sur le revenu jusqu'à <span class="num">12 880 €</span> brut par an. Au-delà, la protection baisse de 2,60 puis 1,35 par euro en plus et s'arrête vers <span class="num">15 900 €</span>.`,
       `Elle ne s'applique pas si le revenu brut de la déclaration dépasse 2,2 × 14 × IAS (<span class="num">16 544 €</span>) par personne.`,
     ] },
   },
   'ref.deductions': {
-    en: { h: `4 · Deductions and household`, li: [
-      `<span class="num">€600</span> off the tax per child, +€126 up to age 3, +€300 for the second and later children up to age 6. Split 50/50 when partners file separately.`,
+    en: { h: `5 · Deductions and household`, li: [
+      `<span class="num">€600</span> off the tax per child, +€126 up to age 3, or +€300 for the second and later children up to age 6. Split 50/50 when partners file separately.`,
       `Household costs: <span class="num">€250</span> per taxpayer (€335 for a single parent); we assume you spend enough to get it all. Deductions for health, school, housing and rent are left out.`,
       `Couples: whichever costs less between one joint form (income halved, taxed, doubled) and two separate ones. Your tax = the household's − the household's without your pay.`,
       `Young workers (IRS Jovem): 100% / 75% / 50% / 25% of pay not taxed in years 1 / 2-4 / 5-7 / 8-10, up to <span class="num">€29 542</span> a year.`,
     ] },
-    nl: { h: `4 · Aftrekken en gezin`, li: [
-      `<span class="num">€ 600</span> minder belasting per kind, +€ 126 tot 3 jaar, +€ 300 voor het tweede en volgende kinderen tot 6 jaar. 50/50 verdeeld als partners apart aangeven.`,
+    nl: { h: `5 · Aftrekken en gezin`, li: [
+      `<span class="num">€ 600</span> minder belasting per kind, +€ 126 tot 3 jaar, of +€ 300 voor het tweede en volgende kinderen tot 6 jaar. 50/50 verdeeld als partners apart aangeven.`,
       `Gezinskosten: <span class="num">€ 250</span> per belastingplichtige (€ 335 voor een alleenstaande ouder); we gaan ervan uit dat je genoeg uitgeeft om alles te krijgen. Aftrekken voor gezondheid, school, woning en huur zijn niet meegerekend.`,
       `Koppels: wat het minst kost, één gezamenlijke aangifte (inkomen gehalveerd, belast, verdubbeld) of twee aparte. Jouw belasting = die van het gezin − die van het gezin zonder jouw loon.`,
       `Jonge werkenden (IRS Jovem): 100% / 75% / 50% / 25% van het loon niet belast in jaar 1 / 2-4 / 5-7 / 8-10, tot <span class="num">€ 29.542</span> per jaar.`,
     ] },
-    fr: { h: `4 · Déductions et foyer`, li: [
-      `<span class="num">600 €</span> d'impôt en moins par enfant, +126 € jusqu'à 3 ans, +300 € pour le deuxième enfant et les suivants jusqu'à 6 ans. Partagé 50/50 en déclarations séparées.`,
+    fr: { h: `5 · Déductions et foyer`, li: [
+      `<span class="num">600 €</span> d'impôt en moins par enfant, +126 € jusqu'à 3 ans, ou +300 € pour le deuxième enfant et les suivants jusqu'à 6 ans. Partagé 50/50 en déclarations séparées.`,
       `Dépenses du foyer : <span class="num">250 €</span> par contribuable (335 € pour un parent seul) ; nous supposons que vous dépensez assez pour tout obtenir. Les déductions santé, école, logement et loyer ne sont pas prises en compte.`,
       `Couples : la moins chère entre une déclaration commune (revenu divisé par deux, imposé, doublé) et deux séparées. Votre impôt = celui du foyer − celui du foyer sans votre salaire.`,
       `Jeunes (IRS Jovem) : 100% / 75% / 50% / 25% du salaire non imposé les années 1 / 2-4 / 5-7 / 8-10, jusqu'à <span class="num">29 542 €</span> par an.`,
     ] },
   },
   'ref.mun': {
-    en: { h: `5 · Town's share`, li: [
+    en: { h: `6 · Town's share`, li: [
       `Rates of all 308 towns for 2026 income, from the tax office's table. 44 keep nothing (Lisbon and Funchal among them). 99 keep the full 5%, 12 of them because they sent no decision.`,
       `The town's share is part of your income tax: what your town doesn't keep comes off your tax bill.`,
     ] },
-    nl: { h: `5 · Deel van de gemeente`, li: [
+    nl: { h: `6 · Deel van de gemeente`, li: [
       `Tarieven van alle 308 gemeenten voor het inkomen van 2026, uit de tabel van de belastingdienst. 44 houden niets (o.a. Lissabon en Funchal). 99 houden de volle 5%, waarvan 12 omdat ze geen beslissing stuurden.`,
       `Het deel van de gemeente is een stuk van je inkomstenbelasting: wat je gemeente niet houdt, gaat van je belasting af.`,
     ] },
-    fr: { h: `5 · Part de la municipalité`, li: [
+    fr: { h: `6 · Part de la municipalité`, li: [
       `Taux des 308 municipalités pour les revenus 2026, d'après la table du fisc. 44 ne gardent rien (dont Lisbonne et Funchal). 99 gardent les 5%, dont 12 parce qu'elles n'ont envoyé aucune décision.`,
       `La part municipale est une partie de votre impôt sur le revenu : ce que votre municipalité ne garde pas est retiré de votre impôt.`,
     ] },
   },
   'ref.regions': {
-    en: { h: `6 · Madeira and the Azores`, li: [
-      `Madeira 2026: <span class="num">8.75%</span> to <span class="num">33.6%</span> on the same brackets (DLR 8/2025/M), not yet updated for the October cut.`,
+    en: { h: `7 · Madeira and the Azores`, li: [
+      `Madeira 2026: <span class="num">8.54%</span> to <span class="num">33.6%</span> on the same brackets (DLR 17/2026/M of 5 November, from January on).`,
       `Azores: every national rate − 30%. VAT 22% (Madeira) and 16% (Azores).`,
     ] },
-    nl: { h: `6 · Madeira en de Azoren`, li: [
-      `Madeira 2026: <span class="num">8,75%</span> tot <span class="num">33,6%</span> op dezelfde schijven (DLR 8/2025/M), nog niet aangepast aan de verlaging van oktober.`,
+    nl: { h: `7 · Madeira en de Azoren`, li: [
+      `Madeira 2026: <span class="num">8,54%</span> tot <span class="num">33,6%</span> op dezelfde schijven (DLR 17/2026/M van 5 november, vanaf januari).`,
       `Azoren: elk nationaal tarief − 30%. Btw 22% (Madeira) en 16% (Azoren).`,
     ] },
-    fr: { h: `6 · Madère et Açores`, li: [
-      `Madère 2026 : <span class="num">8,75%</span> à <span class="num">33,6%</span> sur les mêmes tranches (DLR 8/2025/M), pas encore mis à jour pour la baisse d'octobre.`,
+    fr: { h: `7 · Madère et Açores`, li: [
+      `Madère 2026 : <span class="num">8,54%</span> à <span class="num">33,6%</span> sur les mêmes tranches (DLR 17/2026/M du 5 novembre, depuis janvier).`,
       `Açores : chaque taux national − 30%. TVA 22% (Madère) et 16% (Açores).`,
     ] },
   },
   'ref.abono': {
-    en: { h: `7 · Child benefit (abono de família)`, li: [
+    en: { h: `8 · Child benefit (abono de família)`, li: [
       `Per child per month, steps 1 to 4: under 3 <span class="num">€190.98 / 161.65 / 132.07 / 88.43</span>; older <span class="num">€75.13 / 75.13 / 54.35 / 0</span>.`,
       `Your step depends on gross income ÷ (children + 1): up to €3 760, €7 520, €12 784 and €18 800 a year. Single parents get 50% more.`,
     ] },
-    nl: { h: `7 · Kinderbijslag (abono de família)`, li: [
+    nl: { h: `8 · Kinderbijslag (abono de família)`, li: [
       `Per kind per maand, trap 1 tot 4: onder 3 <span class="num">€ 190,98 / 161,65 / 132,07 / 88,43</span>; ouder <span class="num">€ 75,13 / 75,13 / 54,35 / 0</span>.`,
       `Je trap hangt af van het bruto inkomen ÷ (kinderen + 1): tot € 3.760, € 7.520, € 12.784 en € 18.800 per jaar. Alleenstaande ouders krijgen 50% meer.`,
     ] },
-    fr: { h: `7 · Allocation familiale (abono de família)`, li: [
+    fr: { h: `8 · Allocation familiale (abono de família)`, li: [
       `Par enfant et par mois, paliers 1 à 4 : moins de 3 ans <span class="num">190,98 / 161,65 / 132,07 / 88,43 €</span> ; plus âgés <span class="num">75,13 / 75,13 / 54,35 / 0 €</span>.`,
       `Votre palier dépend du revenu brut ÷ (enfants + 1) : jusqu'à 3 760 €, 7 520 €, 12 784 € et 18 800 € par an. Les parents seuls touchent 50% de plus.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `8 · VAT on spending`, li: [
+    en: { h: `9 · VAT on spending`, li: [
       `VAT is the tax included in shop prices. Normal rate on the mainland <span class="num">23%</span>. We act as if you spend all your net pay. Use the slider for other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 23% that's 23 / 123 = <span class="num">18.70%</span> of what you pay.`,
     ] },
-    nl: { h: `8 · Btw op uitgaven`, li: [
+    nl: { h: `9 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief op het vasteland <span class="num">23%</span>. We doen alsof je je hele nettoloon uitgeeft. Gebruik de schuifregelaar voor andere tarieven.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 23% is dat 23 / 123 = <span class="num">18,70%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `8 · TVA sur les dépenses`, li: [
+    fr: { h: `9 · TVA sur les dépenses`, li: [
       `La TVA est l'impôt compris dans les prix en magasin. Taux normal sur le continent <span class="num">23%</span>. Nous faisons comme si vous dépensiez tout votre salaire net. Utilisez le curseur pour d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 23%, cela fait 23 / 123 = <span class="num">18,70%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Government and parliament`, li: [
-      `President <span class="num">€8 370</span>/month × 14 + 40% for expenses. Prime Minister 75%, minister 65%, secretary of State 60%, MP 50% of that.`,
+    en: { h: `10 · Government and parliament`, li: [
+      `President <span class="num">€8 550</span>/month × 14 + 40% for expenses. Prime Minister 75%, minister 65%, secretary of State 60%, MP 50% of that.`,
       `Money for expenses: 40%, 40%, 35%, 10% (MPs with no other job). Public managers can't earn more than the Prime Minister, except at CGD and the central bank.`,
     ] },
-    nl: { h: `9 · Regering en parlement`, li: [
-      `President <span class="num">€ 8.370</span>/maand × 14 + 40% voor onkosten. Premier 75%, minister 65%, staatssecretaris 60%, parlementslid 50% daarvan.`,
+    nl: { h: `10 · Regering en parlement`, li: [
+      `President <span class="num">€ 8.550</span>/maand × 14 + 40% voor onkosten. Premier 75%, minister 65%, staatssecretaris 60%, parlementslid 50% daarvan.`,
       `Geld voor onkosten: 40%, 40%, 35%, 10% (parlementsleden zonder andere job). Openbare bestuurders mogen niet meer verdienen dan de premier, behalve bij CGD en de centrale bank.`,
     ] },
-    fr: { h: `9 · Gouvernement et Parlement`, li: [
-      `Président <span class="num">8 370 €</span>/mois × 14 + 40% pour frais. Premier ministre 75%, ministre 65%, secrétaire d'État 60%, député 50% de ce montant.`,
+    fr: { h: `10 · Gouvernement et Parlement`, li: [
+      `Président <span class="num">8 550 €</span>/mois × 14 + 40% pour frais. Premier ministre 75%, ministre 65%, secrétaire d'État 60%, député 50% de ce montant.`,
       `Argent pour frais : 40%, 40%, 35%, 10% (députés sans autre emploi). Les gestionnaires publics ne peuvent pas gagner plus que le Premier ministre, sauf à la CGD et à la banque centrale.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Work accident insurance, meal allowance (no tax up to €6 a day in cash, €10.20 on a card), overtime, profit-sharing, untaxed bonuses, and deductions for health, school, housing and rent.`,
+      `Work accident insurance, meal allowance (no tax up to €6.15 a day in cash, €10.46 on a card), overtime, profit-sharing, untaxed bonuses, and deductions for health, school, housing and rent.`,
       `Children aged 3 to 6 are counted as older children. The figures are your final tax for the year, not the tax taken from your pay each month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Verzekering arbeidsongevallen, maaltijdvergoeding (geen belasting tot € 6 per dag in cash, € 10,20 op een kaart), overuren, winstdeling, onbelaste premies, en aftrekken voor gezondheid, school, woning en huur.`,
+      `Verzekering arbeidsongevallen, maaltijdvergoeding (geen belasting tot € 6,15 per dag in cash, € 10,46 op een kaart), overuren, winstdeling, onbelaste premies, en aftrekken voor gezondheid, school, woning en huur.`,
       `Kinderen van 3 tot 6 worden als oudere kinderen geteld. De bedragen zijn je uiteindelijke belasting voor het jaar, niet de belasting die elke maand van je loon gaat.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Assurance accidents du travail, indemnité repas (sans impôt jusqu'à 6 € par jour en espèces, 10,20 € sur carte), heures supplémentaires, intéressement, primes non imposées, et déductions santé, école, logement et loyer.`,
+      `Assurance accidents du travail, indemnité repas (sans impôt jusqu'à 6,15 € par jour en espèces, 10,46 € sur carte), heures supplémentaires, intéressement, primes non imposées, et déductions santé, école, logement et loyer.`,
       `Les enfants de 3 à 6 ans sont comptés comme plus âgés. Les montants sont votre impôt final de l'année, pas la retenue de chaque mois.`,
     ] },
   },
@@ -493,58 +641,67 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation indicative. Seul votre avis d'imposition (nota de liquidação) fait foi.`,
   },
 
-  'src.rates2026': { en: `CGD: IRS brackets 2026`, nl: `CGD: IRS-schijven 2026`, fr: `CGD : tranches IRS 2026` },
-  'src.cut': { en: `ECO: Parliament approves the 2026 cut`, nl: `ECO: parlement keurt verlaging 2026 goed`, fr: `ECO : le Parlement vote la baisse 2026` },
-  'src.cutStatus': { en: `Gestor Financeiro: status of the cut`, nl: `Gestor Financeiro: stand van de verlaging`, fr: `Gestor Financeiro : état de la baisse` },
+  'src.cut': { en: `Decreto-Lei 212/2026: rates for 2026 income`, nl: `Decreto-Lei 212/2026: tarieven voor het inkomen van 2026`, fr: `Decreto-Lei 212/2026 : taux des revenus 2026` },
   'src.mex': { en: `CIRS art. 70: mínimo de existência`, nl: `CIRS art. 70: mínimo de existência`, fr: `CIRS art. 70 : mínimo de existência` },
   'src.mexSim': { en: `Simula: mínimo de existência 2026`, nl: `Simula: mínimo de existência 2026`, fr: `Simula : mínimo de existência 2026` },
-  'src.de': { en: `Santander: IRS 2026 changes`, nl: `Santander: IRS-wijzigingen 2026`, fr: `Santander : nouveautés IRS 2026` },
+  'src.de': { en: `CIRS art. 25: standard deduction`, nl: `CIRS art. 25: standaardaftrek`, fr: `CIRS art. 25 : déduction forfaitaire` },
   'src.dep': { en: `CIRS art. 78-A: dependants`, nl: `CIRS art. 78-A: personen ten laste`, fr: `CIRS art. 78-A : personnes à charge` },
-  'src.jovem': { en: `Tax authority ruling on IRS Jovem`, nl: `Ruling belastingdienst over IRS Jovem`, fr: `Rescrit du fisc sur l'IRS Jovem` },
-  'src.joint': { en: `Cofidis: brackets and joint returns`, nl: `Cofidis: schijven en gezamenlijke aangifte`, fr: `Cofidis : tranches et déclaration commune` },
+  'src.jovem': { en: `CIRS art. 12-B: IRS Jovem`, nl: `CIRS art. 12-B: IRS Jovem`, fr: `CIRS art. 12-B : IRS Jovem` },
+  'src.joint': { en: `CIRS art. 69: joint returns`, nl: `CIRS art. 69: gezamenlijke aangifte`, fr: `CIRS art. 69 : déclaration commune` },
   'src.mun': { en: `Tax authority: municipal IRS rates`, nl: `Belastingdienst: gemeentelijke IRS-tarieven`, fr: `Fisc : taux municipaux d'IRS` },
   'src.munCaop': { en: `DGT: official municipality list (CAOP 2025)`, nl: `DGT: officiële gemeentelijst (CAOP 2025)`, fr: `DGT : liste officielle des municipalités (CAOP 2025)` },
-  'src.mad': { en: `DLR 8/2025/M: Madeira budget 2026`, nl: `DLR 8/2025/M: begroting Madeira 2026`, fr: `DLR 8/2025/M : budget de Madère 2026` },
+  'src.mad': { en: `DLR 17/2026/M: Madeira rates 2026`, nl: `DLR 17/2026/M: tarieven Madeira 2026`, fr: `DLR 17/2026/M : taux de Madère 2026` },
   'src.acor': { en: `OCC: 2026 budget analysis`, nl: `OCC: analyse begroting 2026`, fr: `OCC : analyse du budget 2026` },
   'src.tsu': { en: `Santander: taxa social única`, nl: `Santander: taxa social única`, fr: `Santander : taxa social única` },
+  'src.ssTiGuide': { en: `Social Security guide for freelancers`, nl: `Gids sociale zekerheid voor zelfstandigen`, fr: `Guide de la Sécurité sociale pour indépendants` },
+  'src.ssTi': { en: `Simula: freelancers' social security 2026`, nl: `Simula: sociale bijdragen zelfstandigen 2026`, fr: `Simula : cotisations des indépendants 2026` },
+  'src.simpLimit': { en: `CIRS art. 28: €200 000 limit`, nl: `CIRS art. 28: grens van € 200.000`, fr: `CIRS art. 28 : limite de 200 000 €` },
+  'src.simp': { en: `CIRS art. 31: simplified regime`, nl: `CIRS art. 31: vereenvoudigd stelsel`, fr: `CIRS art. 31 : régime simplifié` },
+  'src.solid': { en: `CIRS art. 68-A: solidarity tax`, nl: `CIRS art. 68-A: solidariteitsbelasting`, fr: `CIRS art. 68-A : taxe de solidarité` },
   'src.fgct': { en: `Simula: employer cost 2026`, nl: `Simula: loonkost 2026`, fr: `Simula : coût employeur 2026` },
   'src.rmmg': { en: `Minimum wage 2026 (DL 139/2025)`, nl: `Minimumloon 2026 (DL 139/2025)`, fr: `Salaire minimum 2026 (DL 139/2025)` },
   'src.ias': { en: `IAS 2026`, nl: `IAS 2026`, fr: `IAS 2026` },
-  'src.abono': { en: `Doutor Finanças: abono 2026`, nl: `Doutor Finanças: abono 2026`, fr: `Doutor Finanças : abono 2026` },
+  'src.abono': { en: `E-konomista: abono tables 2026`, nl: `E-konomista: abono-tabellen 2026`, fr: `E-konomista : barèmes abono 2026` },
   'src.abonoSs': { en: `Social Security guide`, nl: `Gids sociale zekerheid`, fr: `Guide de la Sécurité sociale` },
   'src.ine': { en: `INE: wages 2025`, nl: `INE: lonen 2025`, fr: `INE : salaires 2025` },
-  'src.median': { en: `Simula: median wage 2024`, nl: `Simula: mediaan loon 2024`, fr: `Simula : salaire médian 2024` },
-  'src.politicalPay': { en: `Lei 4/85 (political salaries)`, nl: `Lei 4/85 (politieke lonen)`, fr: `la Lei 4/85 (rémunérations politiques)` },
+  'src.median': { en: `Simula: median pay 2024 (Quadros de Pessoal)`, nl: `Simula: mediaan loon 2024 (Quadros de Pessoal)`, fr: `Simula : salaire médian 2024 (Quadros de Pessoal)` },
+  'src.politicalPay': { en: `DGAEP: official pay table 2026`, nl: `DGAEP: officiële loontabel 2026`, fr: `DGAEP : barème officiel 2026` },
+  'src.politicalShares': { en: `Simula: political pay 2026 (Lei 4/85)`, nl: `Simula: politieke lonen 2026 (Lei 4/85)`, fr: `Simula : rémunérations politiques 2026 (Lei 4/85)` },
   'src.politicalCuts': { en: `ECO: end of the 5% cut`, nl: `ECO: einde van de verlaging met 5%`, fr: `ECO : fin de la baisse de 5%` },
-  'gap.rateCut': {
-    en: `Income tax rates: we use the cut to 12.2% up to 34.6% in brackets 1 to 6, back-dated to January. Parliament approved it on 9 Oct 2026 but the official decree is not published yet.`,
-    nl: `Inkomstenbelasting: we gebruiken de verlaging naar 12,2% tot 34,6% in schijven 1 tot 6, met terugwerkende kracht tot januari. Het parlement keurde ze goed op 9 okt 2026, maar het officiële decreet is nog niet verschenen.`,
-    fr: `Taux de l'impôt : nous utilisons la baisse à 12,2% jusqu'à 34,6% des tranches 1 à 6, rétroactive à janvier. Le Parlement l'a votée le 9 oct. 2026, mais le décret officiel n'est pas encore publié.`,
+  'gap.next': {
+    en: `Changes for 2027, not used here: the 2027 budget, signed on 23 December 2026, lifts the bracket limits by 3.88% and the untaxed minimum to €13 580. The minimum wage goes to €970.`,
+    nl: `Wijzigingen voor 2027, hier niet gebruikt: de begroting 2027, ondertekend op 23 december 2026, verhoogt de grenzen van de schijven met 3,88% en het onbelaste minimum tot € 13.580. Het minimumloon gaat naar € 970.`,
+    fr: `Changements pour 2027, non utilisés ici : le budget 2027, signé le 23 décembre 2026, relève les limites des tranches de 3,88% et le minimum non imposé à 13 580 €. Le salaire minimum passe à 970 €.`,
   },
-  'gap.mexRate': {
-    en: `Low-income protection (mínimo de existência): worked out with the new 12.2% first-bracket rate. We don't know yet if the decree also changes the rate used here.`,
-    nl: `Bescherming voor lage inkomens (mínimo de existência): berekend met het nieuwe tarief van 12,2% van de eerste schijf. We weten nog niet of het decreet ook het tarief verandert dat hier gebruikt wordt.`,
-    fr: `Protection des bas revenus (mínimo de existência) : calculée avec le nouveau taux de 12,2% de la première tranche. On ne sait pas encore si le décret change aussi le taux utilisé ici.`,
+  'gap.freelance': {
+    en: `Freelancers: we count a profession on the official list (75% taxed) and no business expenses beyond the ones that need no receipt. Unlisted services (35% taxed) pay less income tax but get no low-income protection. With IRS Jovem, we take the untaxed part off the turnover first and apply the 75% and the 15% rule to the rest. A guide does it this way; we found no official example.`,
+    nl: `Zelfstandigen: we rekenen met een beroep op de officiële lijst (75% belast) en zonder beroepskosten, behalve die waarvoor geen bewijs nodig is. Diensten buiten de lijst (35% belast) betalen minder inkomstenbelasting maar krijgen geen bescherming voor lage inkomens. Met IRS Jovem halen we eerst het onbelaste deel van de omzet af en passen we de 75% en de 15%-regel op de rest toe. Een gids doet het zo; een officieel voorbeeld vonden we niet.`,
+    fr: `Indépendants : nous comptons une profession de la liste officielle (75% imposés) et aucun frais professionnel, sauf ceux sans justificatif. Les services hors liste (35% imposés) paient moins d'impôt mais n'ont pas la protection des bas revenus. Avec l'IRS Jovem, nous retirons d'abord la part non imposée du chiffre d'affaires, puis appliquons les 75% et la règle des 15% au reste. Un guide procède ainsi ; nous n'avons pas trouvé d'exemple officiel.`,
   },
-  'gap.madeira': {
-    en: `Madeira: we keep its own 2026 table (8.75% to 33.6%) as it is. We don't know yet if Madeira will follow the October cut.`,
-    nl: `Madeira: we houden de eigen tabel voor 2026 (8,75% tot 33,6%) zoals ze is. We weten nog niet of Madeira de verlaging van oktober volgt.`,
-    fr: `Madère : nous gardons son propre barème 2026 (8,75% à 33,6%) tel quel. On ne sait pas encore si Madère suivra la baisse d'octobre.`,
+  'gap.flStart': {
+    en: `Starting freelancers pay less than shown: no social security for the first 12 months, and a lower taxed share in the first two years.`,
+    nl: `Startende zelfstandigen betalen minder dan getoond: geen sociale bijdragen in de eerste 12 maanden en een lager belast deel in de eerste twee jaar.`,
+    fr: `Les indépendants qui débutent paient moins qu'affiché : pas de sécurité sociale les 12 premiers mois, et une part imposée plus basse les deux premières années.`,
+  },
+  'gap.flSocial': {
+    en: `Freelance social security is really worked out every three months on the turnover of the three months before, and you can move the base up or down by 25%. Here it follows the turnover of the same year.`,
+    nl: `De sociale bijdragen van zelfstandigen worden in werkelijkheid elke drie maanden berekend op de omzet van de drie maanden ervoor, en je mag de basis met 25% verhogen of verlagen. Hier volgen ze de omzet van hetzelfde jaar.`,
+    fr: `La sécurité sociale des indépendants se calcule en réalité tous les trois mois sur le chiffre d'affaires des trois mois précédents, et vous pouvez monter ou baisser la base de 25%. Ici, elle suit le chiffre d'affaires de la même année.`,
+  },
+  'gap.flClient': {
+    en: `A client that brings in more than half of your income pays an extra contribution of its own (7% or 10%). It is not on your bill, so it is not counted.`,
+    nl: `Een klant die meer dan de helft van je inkomen oplevert, betaalt zelf een extra bijdrage (7% of 10%). Die staat niet op jouw rekening en telt dus niet mee.`,
+    fr: `Un client qui représente plus de la moitié de vos revenus paie lui-même une cotisation en plus (7% ou 10%). Elle n'est pas à votre charge, donc pas comptée.`,
   },
   'gap.azores': {
-    en: `Azores: every national rate minus 30%, applied to the new rates. Taken from an accountants' summary of the 2026 budget, not from the regional law.`,
-    nl: `Azoren: elk nationaal tarief min 30%, toegepast op de nieuwe tarieven. Overgenomen uit een samenvatting van de begroting 2026 door boekhouders, niet uit de regionale wet.`,
-    fr: `Açores : chaque taux national moins 30%, appliqué aux nouveaux taux. Tiré d'un résumé du budget 2026 par des experts-comptables, pas de la loi régionale.`,
+    en: `Azores: every national rate minus 30% (DLR 2/99/A), applied to the November 2026 rates. We read this in summaries, not in the regional law itself.`,
+    nl: `Azoren: elk nationaal tarief min 30% (DLR 2/99/A), toegepast op de tarieven van november 2026. Dit komt uit samenvattingen, niet uit de regionale wet zelf.`,
+    fr: `Açores : chaque taux national moins 30% (DLR 2/99/A), appliqué aux taux de novembre 2026. Tiré de résumés, pas de la loi régionale elle-même.`,
   },
   'gap.fgct': {
     en: `Employer cost: nothing added for the wage guarantee funds (FCT, FGCT). The FCT is closed and FGCT payments are paused until the end of 2026, according to a payroll simulator, not the official decree.`,
     nl: `Werkgeverskost: niets bijgeteld voor de loongarantiefondsen (FCT, FGCT). Het FCT is gesloten en de FGCT-bijdragen zijn opgeschort tot eind 2026, volgens een loonsimulator, niet het officiële decreet.`,
     fr: `Coût employeur : rien d'ajouté pour les fonds de garantie des salaires (FCT, FGCT). Le FCT est fermé et les versements au FGCT sont suspendus jusqu'à fin 2026, selon un simulateur de paie, pas le décret officiel.`,
-  },
-  'gap.dependants': {
-    en: `Child deductions (€600, +€126 under 3, +€300 for later children up to 6) come from a legal information website, not the official text of the tax code.`,
-    nl: `Kinderaftrek (€ 600, +€ 126 onder 3 jaar, +€ 300 voor volgende kinderen tot 6 jaar) komt van een juridische informatiesite, niet uit de officiële tekst van het belastingwetboek.`,
-    fr: `Déductions pour enfants (600 €, +126 € avant 3 ans, +300 € pour les enfants suivants jusqu'à 6 ans) : tirées d'un site d'information juridique, pas du texte officiel du code des impôts.`,
   },
   'gap.familyExp': {
     en: `Household costs: we assume you spend enough to get the full €250 per taxpayer (€335 for a single parent).`,
@@ -552,9 +709,9 @@ window.TAX_STRINGS = {
     fr: `Dépenses du foyer : nous supposons que vous dépensez assez pour obtenir les 250 € complets par contribuable (335 € pour un parent seul).`,
   },
   'gap.abono': {
-    en: `Child benefit (abono de família): we set your step from this year's gross pay. Social Security really uses the household's income of the year before, including other income. Amounts from a newspaper summary of Portaria 60/2026/1.`,
-    nl: `Kinderbijslag (abono de família): we bepalen je trap op basis van het brutoloon van dit jaar. De sociale zekerheid gebruikt eigenlijk het gezinsinkomen van het jaar ervoor, ander inkomen inbegrepen. Bedragen uit een krantensamenvatting van Portaria 60/2026/1.`,
-    fr: `Allocation familiale (abono de família) : nous fixons votre palier d'après le salaire brut de cette année. La Sécurité sociale prend en réalité le revenu du foyer de l'année précédente, autres revenus compris. Montants tirés d'un résumé de presse de la Portaria 60/2026/1.`,
+    en: `Child benefit (abono de família): we set your step from this year's gross pay. Social Security really uses the household's income of the year before, including other income. For freelancers we count 75% of turnover, which is not confirmed. Amounts from a summary of Portaria 60/2026/1.`,
+    nl: `Kinderbijslag (abono de família): we bepalen je trap op basis van het brutoloon van dit jaar. De sociale zekerheid gebruikt eigenlijk het gezinsinkomen van het jaar ervoor, ander inkomen inbegrepen. Bij zelfstandigen tellen we 75% van de omzet, wat niet bevestigd is. Bedragen uit een samenvatting van Portaria 60/2026/1.`,
+    fr: `Allocation familiale (abono de família) : nous fixons votre palier d'après le salaire brut de cette année. La Sécurité sociale prend en réalité le revenu du foyer de l'année précédente, autres revenus compris. Pour les indépendants, nous comptons 75% du chiffre d'affaires, ce qui n'est pas confirmé. Montants tirés d'un résumé de la Portaria 60/2026/1.`,
   },
   'gap.municipal': {
     en: `Town's share of income tax: 12 of the 308 towns had not sent their 2026 rate, so we use the default 5% set by law for them.`,
@@ -562,24 +719,19 @@ window.TAX_STRINGS = {
     fr: `Part municipale de l'impôt : 12 des 308 municipalités n'avaient pas envoyé leur taux 2026, nous utilisons donc pour elles les 5% prévus par défaut par la loi.`,
   },
   'gap.wages': {
-    en: `Typical pay: half of employees earned more than €1 186 a month in October 2024 (Quadros de Pessoal), found on a secondary website. Average pay: INE 2025, converted from 12 to 14 payments a year.`,
-    nl: `Gangbare lonen: de helft van de werknemers verdiende meer dan € 1.186 per maand in oktober 2024 (Quadros de Pessoal), gevonden op een secundaire website. Gemiddeld loon: INE 2025, omgerekend van 12 naar 14 betalingen per jaar.`,
-    fr: `Salaires courants : la moitié des salariés gagnaient plus de 1 186 € par mois en octobre 2024 (Quadros de Pessoal), trouvé sur un site secondaire. Salaire moyen : INE 2025, converti de 12 à 14 versements par an.`,
+    en: `Typical pay: half of full-time employees on the mainland earned more than €1 191 a month in October 2024 (Quadros de Pessoal, read on another website). Average pay: INE 2025, converted from 12 to 14 payments a year. The minimum wage is higher in Madeira and the Azores.`,
+    nl: `Gangbare lonen: de helft van de voltijdse werknemers op het vasteland verdiende meer dan € 1.191 per maand in oktober 2024 (Quadros de Pessoal, gelezen op een andere website). Gemiddeld loon: INE 2025, omgerekend van 12 naar 14 betalingen per jaar. Het minimumloon ligt hoger op Madeira en de Azoren.`,
+    fr: `Salaires courants : la moitié des salariés à temps plein du continent gagnaient plus de 1 191 € par mois en octobre 2024 (Quadros de Pessoal, lu sur un autre site). Salaire moyen : INE 2025, converti de 12 à 14 versements par an. Le salaire minimum est plus élevé à Madère et aux Açores.`,
   },
   'gap.repAllowance': {
-    en: `Political jobs: we assume the money for expenses is paid 12 times a year, taxed like a salary, with no social security taken. Not confirmed in the law.`,
-    nl: `Politieke functies: we gaan ervan uit dat het geld voor onkosten 12 keer per jaar betaald wordt, belast als loon, zonder sociale bijdragen. Niet bevestigd in de wet.`,
-    fr: `Fonctions politiques : nous supposons que l'argent pour frais est versé 12 fois par an, imposé comme un salaire, sans cotisations sociales. Non confirmé dans la loi.`,
-  },
-  'gap.mpAllowance': {
-    en: `MPs: the 10% for expenses is worked out from a reported figure of €4 604 a month, not read in the law.`,
-    nl: `Parlementsleden: de 10% voor onkosten is afgeleid uit een gerapporteerd bedrag van € 4.604 per maand, niet uit de wet gelezen.`,
-    fr: `Députés : les 10% pour frais sont déduits d'un montant rapporté de 4 604 € par mois, pas lus dans la loi.`,
+    en: `Political jobs: we assume the money for expenses is taxed like a salary, with no social security taken. We could not confirm this in the law.`,
+    nl: `Politieke functies: we gaan ervan uit dat het geld voor onkosten als loon belast wordt, zonder sociale bijdragen. Dat konden we niet in de wet bevestigen.`,
+    fr: `Fonctions politiques : nous supposons que l'argent pour frais est imposé comme un salaire, sans cotisations sociales. Nous n'avons pas pu le confirmer dans la loi.`,
   },
   'gap.publicPay': {
-    en: `The President's base pay (€8 370.14) and the central bank governor's pay come from newspaper articles. The CGD boss's pay is the 2025 figure.`,
-    nl: `Het basisloon van de president (€ 8.370,14) en het loon van de gouverneur van de centrale bank komen uit krantenartikels. Het loon van de topman van CGD is dat van 2025.`,
-    fr: `Le traitement de base du Président (8 370,14 €) et le salaire du gouverneur de la banque centrale viennent d'articles de presse. La rémunération du patron de la CGD est celle de 2025.`,
+    en: `The central bank governor's pay comes from a newspaper article. The pay of the head of CGD is the 2025 figure.`,
+    nl: `Het loon van de gouverneur van de centrale bank komt uit een krantenartikel. Het loon van de topman van CGD is dat van 2025.`,
+    fr: `Le salaire du gouverneur de la banque centrale vient d'un article de presse. La rémunération du patron de la CGD est celle de 2025.`,
   },
   'gap.notIncl': {
     en: `Meal allowance, deductions for health, school and housing, and children aged 3 to 6 counted as older ones: see What's not included.`,

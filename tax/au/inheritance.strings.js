@@ -45,9 +45,9 @@ window.TAX_STRINGS = {
     fr: 'L\'impôt national sur les successions a disparu en 1979, et ceux des États entre 1978 et 1982. Pas d\'impôt sur les donations non plus, quel que soit le montant ou le lien.',
   },
   'who.cgt': {
-    en: 'A death does not count as a sale, so no tax on gains then. When the heir sells, the gain is counted from what the person who died paid (or from the value at death for things bought before 20 September 1985). If it was held more than a year, only half the gain is taxed, at the heir\'s own income tax rates.',
-    nl: 'Een overlijden telt niet als verkoop, dus dan geen belasting op winst. Verkoopt de erfgenaam, dan telt de winst vanaf wat de overledene betaalde (of vanaf de waarde bij overlijden voor wat gekocht werd vóór 20 september 1985). Werd het langer dan een jaar gehouden, dan wordt maar de helft van de winst belast, aan de eigen tarieven van de erfgenaam.',
-    fr: 'Un décès ne compte pas comme une vente : pas d\'impôt sur la plus-value à ce moment. Quand l\'héritier vend, le gain se compte depuis le prix payé par le défunt (ou depuis la valeur au décès pour les biens achetés avant le 20 septembre 1985). Si le bien a été gardé plus d\'un an, seule la moitié du gain est imposée, au barème de l\'héritier.',
+    en: 'A death does not count as a sale, so no tax on gains then. When the heir sells, the gain is counted from what the person who died paid (or from the value at death for things bought before 20 September 1985). If it was held more than a year, only half the gain is taxed, at the heir\'s own income tax rates. For gains made from 1 July 2027, that half is replaced by an adjustment for inflation, with a tax of at least 30% on the rest.',
+    nl: 'Een overlijden telt niet als verkoop, dus dan geen belasting op winst. Verkoopt de erfgenaam, dan telt de winst vanaf wat de overledene betaalde (of vanaf de waarde bij overlijden voor wat gekocht werd vóór 20 september 1985). Werd het langer dan een jaar gehouden, dan wordt maar de helft van de winst belast, aan de eigen tarieven van de erfgenaam. Voor winst vanaf 1 juli 2027 komt in de plaats daarvan een correctie voor inflatie, met minstens 30% belasting op de rest.',
+    fr: 'Un décès ne compte pas comme une vente : pas d\'impôt sur la plus-value à ce moment. Quand l\'héritier vend, le gain se compte depuis le prix payé par le défunt (ou depuis la valeur au décès pour les biens achetés avant le 20 septembre 1985). Si le bien a été gardé plus d\'un an, seule la moitié du gain est imposée, au barème de l\'héritier. Pour les gains réalisés à partir du 1er juillet 2027, cette moitié est remplacée par une correction de l\'inflation, avec au moins 30% d\'impôt sur le reste.',
   },
   'who.home': {
     en: 'The home the person who died lived in is free of tax on gains if the heir sells it within two years, or moves in.',
@@ -76,6 +76,8 @@ window.TAX_STRINGS = {
   },
 
   'src.pwc': { en: 'PwC: Australia, other taxes (no inheritance tax)', nl: 'PwC: Australië, andere belastingen (geen erfbelasting)', fr: 'PwC : Australie, autres impôts (pas de droits de succession)' },
+  'src.ato': { en: 'ATO: tax on payments from super', nl: 'ATO: belasting op uitkeringen uit super', fr: 'ATO : impôt sur les versements de super' },
+  'src.cgt': { en: 'Pitcher Partners: capital gains tax changes from 2027', nl: 'Pitcher Partners: nieuwe regels voor meerwaarden vanaf 2027', fr: 'Pitcher Partners : réforme des plus-values dès 2027' },
   'src.superWiki': { en: 'Wikipedia: super death benefits', nl: 'Wikipedia: super-overlijdensuitkeringen', fr: 'Wikipédia : prestations de décès de super' },
   'src.history': { en: 'Wikipedia: abolition of death duties in Australia', nl: 'Wikipedia: afschaffing van de successierechten in Australië', fr: 'Wikipédia : suppression des droits de succession en Australie' },
   disclaimer: {
@@ -86,9 +88,9 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.noWeb': {
-    en: 'Researched without searching the web, and the tax office (ATO) pages could not be read: the rules come from PwC and Wikipedia.',
-    nl: 'Opgezocht zonder op het web te zoeken, en de pagina\'s van de belastingdienst (ATO) waren niet leesbaar: de regels komen van PwC en Wikipedia.',
-    fr: 'Recherché sans recherche web, et les pages du fisc (ATO) étaient illisibles : les règles viennent de PwC et Wikipédia.',
+    en: 'The tax office (ATO) site blocks automated reading. Its rates (15% and 30%, plus the 2% Medicare levy) were seen in search extracts, not read on the page itself. The rest comes from PwC and Wikipedia.',
+    nl: 'De site van de belastingdienst (ATO) blokkeert automatisch lezen. De tarieven (15% en 30%, plus 2% Medicare levy) zijn gezien in zoekresultaten, niet gelezen op de pagina zelf. De rest komt van PwC en Wikipedia.',
+    fr: 'Le site du fisc (ATO) bloque la lecture automatique. Ses taux (15% et 30%, plus 2% de Medicare levy) ont été vus dans des extraits de recherche, pas lus sur la page. Le reste vient de PwC et Wikipédia.',
   },
   'gap.taxable': {
     en: 'All of the super is treated as taxable. The tax-free part that comes from the person\'s own after-tax savings is not split out, so the tax shown can be too high.',
@@ -116,9 +118,9 @@ window.TAX_STRINGS = {
     fr: 'Seul un versement unique est calculé. La super versée sous forme de rente régulière est imposée autrement.',
   },
   'gap.cgt': {
-    en: 'The tax on gains when you later sell what you inherited is not calculated.',
-    nl: 'De belasting op winst wanneer je later verkoopt wat je erfde, is niet berekend.',
-    fr: 'L\'impôt sur la plus-value quand vous revendez plus tard ce dont vous avez hérité n\'est pas calculé.',
+    en: 'The tax on gains when you later sell what you inherited is not calculated. The rules change on 1 July 2027, and sources disagree on some details for inherited shares.',
+    nl: 'De belasting op winst wanneer je later verkoopt wat je erfde, is niet berekend. De regels veranderen op 1 juli 2027, en bronnen spreken elkaar tegen over details bij geërfde aandelen.',
+    fr: 'L\'impôt sur la plus-value quand vous revendez plus tard ce dont vous avez hérité n\'est pas calculé. Les règles changent le 1er juillet 2027, et les sources se contredisent sur des détails pour les actions héritées.',
   },
   'gap.abroad': {
     en: 'Inheritance tax in another country, on things owned there or because the person lived there, is not calculated.',

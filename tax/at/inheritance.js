@@ -11,7 +11,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['grest7', 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531&Paragraf=7'],
     ['grest3', 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004531&Paragraf=3'],
     ['usp', 'https://www.usp.gv.at/themen/steuern-finanzen/weitere-steuern-und-abgaben/grunderwerbsteuer.html'],
-    ['ggg', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10002667'],
+    ['ggg', 'https://www.jusline.at/gesetz/ggg/paragraf/artikel1zu26a'],
+    ['bao', 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10003940&Paragraf=121a'],
+    ['immo', 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=30a'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
   function steps(v) {
@@ -74,7 +76,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
       { h: t('refGrestH'), table: { head: [t('inh.upTo'), t('inh.rate')], rows: STEPS.map(([hi, r]) => ({
         to: hi === Infinity ? t('inh.above') : eur(hi), cells: [{ r, txt: pct(r, r * 1000 % 10 ? 1 : 0) }],
       })) }, note: t('refGrestNote') },
-      { h: t('refNoneH'), list: ['abolished', 'gifts', 'home', 'fee', 'farm', 'insurance', 'abroad'].map(k => t('who.' + k)) },
+      { h: t('refNoneH'), list: ['abolished', 'gifts', 'home', 'fee', 'farm', 'charity', 'insurance', 'abroad'].map(k => t('who.' + k)) },
     ],
   };
 };

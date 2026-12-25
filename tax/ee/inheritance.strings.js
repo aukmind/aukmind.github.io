@@ -44,9 +44,9 @@ window.TAX_STRINGS = {
     fr: 'Les dons entre particuliers ne sont pas imposés non plus. Un cadeau de votre employeur fait exception : il compte comme un avantage lié au travail, imposé.',
   },
   'who.cost': {
-    en: 'If you sell later, you pay 22% income tax on the profit. EMTA only counts what the heir paid as cost (Income Tax Act §38(11)), for example money paid to buy out other heirs. A 2014 Supreme Court ruling let heirs use the price the deceased paid, so check your own case.',
-    nl: 'Verkoop je later, dan betaal je 22% inkomstenbelasting op de winst. EMTA telt alleen wat de erfgenaam betaalde als kost (wet op de inkomstenbelasting §38(11)), bijvoorbeeld geld om andere erfgenamen uit te kopen. Een arrest van het Hooggerechtshof uit 2014 liet erfgenamen de prijs gebruiken die de overledene betaalde, dus bekijk je eigen geval.',
-    fr: 'Si vous revendez plus tard, vous payez 22% d\'impôt sur le gain. L\'EMTA ne compte comme coût que ce qu\'a payé l\'héritier (loi sur l\'impôt sur le revenu §38(11)), par exemple l\'argent versé pour racheter la part des autres héritiers. Un arrêt de la Cour suprême de 2014 permettait d\'utiliser le prix payé par le défunt : vérifiez votre cas.',
+    en: 'If you sell later, you pay 22% income tax on the profit. Since 2015 only what you paid yourself counts as cost (Income Tax Act §38(1¹)), for example money to buy out other heirs. What the deceased paid does not count, so the profit can be almost the whole price.',
+    nl: 'Verkoop je later, dan betaal je 22% inkomstenbelasting op de winst. Sinds 2015 telt alleen wat je zelf betaalde als kost (wet op de inkomstenbelasting §38(1¹)), bijvoorbeeld geld om andere erfgenamen uit te kopen. Wat de overledene betaalde telt niet, dus de winst kan bijna de hele prijs zijn.',
+    fr: 'Si vous revendez plus tard, vous payez 22% d\'impôt sur le gain. Depuis 2015, seul ce que vous avez payé vous-même compte comme coût (loi sur l\'impôt sur le revenu §38(1¹)), par exemple l\'argent versé pour racheter la part d\'autres héritiers. Ce que le défunt avait payé ne compte pas : le gain peut donc être presque tout le prix.',
   },
   'who.home': {
     en: 'If you sell an inherited home that you lived in until the sale, you pay no tax.',
@@ -77,7 +77,7 @@ window.TAX_STRINGS = {
   'src.emta': { en: 'EMTA: inherited property', nl: 'EMTA: geërfde goederen', fr: 'EMTA : biens hérités' },
   'src.tums': { en: 'Income Tax Act (TuMS)', nl: 'Wet op de inkomstenbelasting (TuMS)', fr: 'Loi sur l\'impôt sur le revenu (TuMS)' },
   'src.pars': { en: 'Law of Succession Act (PärS)', nl: 'Erfrechtwet (PärS)', fr: 'Loi sur les successions (PärS)' },
-  'src.court': { en: 'EMTA: the 2014 Supreme Court ruling on inherited cost', nl: 'EMTA: arrest Hooggerechtshof 2014 over geërfde aankoopprijs', fr: 'EMTA : arrêt de la Cour suprême de 2014 sur le coût hérité' },
+  'src.sell': { en: 'EMTA: selling inherited property', nl: 'EMTA: geërfd vastgoed verkopen', fr: 'EMTA : vendre un bien hérité' },
   disclaimer: {
     en: 'This is an estimate for orientation only. Check with EMTA, a notary or a lawyer for your estate.',
     nl: 'Dit is enkel een schatting ter oriëntatie. Vraag EMTA, een notaris of een jurist naar jouw nalatenschap.',
@@ -85,9 +85,9 @@ window.TAX_STRINGS = {
   },
 
   'gap.cost': {
-    en: 'It is unclear what counts as the cost when you sell later. EMTA only counts what the heir paid, but a 2014 Supreme Court ruling let heirs use the price the deceased paid. We don\'t calculate the profit.',
-    nl: 'Het is onduidelijk wat als kost telt als je later verkoopt. EMTA telt alleen wat de erfgenaam betaalde, maar een arrest van het Hooggerechtshof uit 2014 liet erfgenamen de prijs gebruiken die de overledene betaalde. De winst berekenen we niet.',
-    fr: 'On ne sait pas bien ce qui compte comme coût en cas de vente. L\'EMTA ne compte que ce qu\'a payé l\'héritier, mais un arrêt de la Cour suprême de 2014 permettait d\'utiliser le prix payé par le défunt. Nous ne calculons pas le gain.',
+    en: 'We don\'t calculate the 22% income tax on the profit if you sell what you inherited.',
+    nl: 'De 22% inkomstenbelasting op de winst als je verkoopt wat je erfde, berekenen we niet.',
+    fr: 'Nous ne calculons pas les 22% d\'impôt sur le gain si vous vendez ce dont vous avez hérité.',
   },
   'gap.fees': {
     en: 'We don\'t calculate the notary\'s fee for the paper naming the heirs, or the land register fees.',

@@ -1,11 +1,6 @@
 window.TAX_STRINGS = {
   title: { en: 'Danish Inheritance Tax', nl: 'Deense erfbelasting', fr: 'Droits de succession au Danemark' },
   eyebrow: { en: 'Denmark · deaths in 2026 · boafgift', nl: 'Denemarken · overlijdens in 2026 · boafgift', fr: 'Danemark · décès en 2026 · boafgift' },
-  lead: {
-    en: 'What you pay on what you inherit. A spouse pays nothing; close family pays 15% above the estate\'s allowance; everyone else pays 36.25% or more.',
-    nl: 'Wat je betaalt op wat je erft. Een echtgenoot betaalt niets; naaste familie betaalt 15% boven de vrijstelling van de nalatenschap; alle anderen 36,25% of meer.',
-    fr: 'Ce que vous payez sur ce dont vous héritez. Le conjoint ne paie rien ; la famille proche paie 15% au-delà de l\'abattement de la succession ; tous les autres 36,25% ou plus.',
-  },
   'rel.partner': { en: 'Spouse', nl: 'Echtgeno(o)t(e)', fr: 'Conjoint marié' },
   'rel.cohab': { en: 'Partner living together 2+ years', nl: 'Partner, 2+ jaar samenwonend', fr: 'Concubin depuis 2 ans ou plus' },
   'rel.child': { en: 'Child, grandchild or stepchild', nl: 'Kind, kleinkind of stiefkind', fr: 'Enfant, petit-enfant ou beau-fils/belle-fille' },
@@ -16,11 +11,6 @@ window.TAX_STRINGS = {
   'relShort.close': { en: 'Close family', nl: 'Naaste familie', fr: 'Famille proche' },
   'relShort.other': { en: 'Others', nl: 'Anderen', fr: 'Autres' },
   lived: { en: 'Lived with them for the last 2 years', nl: 'Woonde de laatste 2 jaar samen', fr: 'Vivait avec le défunt depuis 2 ans' },
-  livedHint: {
-    en: 'A brother or sister who shared the home for the last two years counts as a partner living together, and pays only 15%.',
-    nl: 'Een broer of zus die de laatste twee jaar in hetzelfde huis woonde, telt als samenwonende partner en betaalt maar 15%.',
-    fr: 'Un frère ou une sœur qui partageait le logement depuis deux ans compte comme un concubin, et ne paie que 15%.',
-  },
   heirs: { en: 'Heirs sharing the estate (besides a spouse)', nl: 'Erfgenamen die de nalatenschap delen (naast een echtgenoot)', fr: 'Héritiers qui se partagent la succession (hors conjoint)' },
   heirsHint: {
     en: 'The first kr 392,300 of the estate is tax-free, but that amount is for the whole estate, not for each heir. Here it is shared equally between the heirs.',
@@ -61,11 +51,6 @@ window.TAX_STRINGS = {
     nl: 'Naaste familie, 15%: kinderen, kleinkinderen, stiefkinderen, adoptie- en sommige pleegkinderen, ouders, schoonzonen en schoondochters, een ex-echtgenoot, en een partner na 2 jaar samenwonen of met een kind samen.',
     fr: 'Famille proche, 15% : enfants, petits-enfants, beaux-enfants, enfants adoptés et certains enfants placés, parents, gendres et belles-filles, un ex-conjoint, et un concubin après 2 ans de vie commune ou avec un enfant commun.',
   },
-  'who.other': {
-    en: 'Everyone else, 36.25%: brothers and sisters, nephews and nieces, grandparents, step-parents, friends.',
-    nl: 'Alle anderen, 36,25%: broers en zussen, neven en nichten, grootouders, stiefouders, vrienden.',
-    fr: 'Tous les autres, 36,25% : frères et sœurs, neveux et nièces, grands-parents, beaux-parents, amis.',
-  },
   'who.gifts': {
     en: 'Earlier gifts are not added: tax on them was already paid when they were given.',
     nl: 'Eerdere schenkingen worden niet bijgeteld: daarop werd al belasting betaald toen ze gegeven werden.',
@@ -75,11 +60,6 @@ window.TAX_STRINGS = {
     en: 'Money paid to you in one go from life insurance or a pension is taxed like an inheritance; add it to your share. Regular payments that you pay income tax on are not.',
     nl: 'Geld dat je in één keer krijgt van een levensverzekering of pensioen wordt belast als een erfenis; tel het bij je deel. Regelmatige uitkeringen waarop je inkomstenbelasting betaalt niet.',
     fr: 'L\'argent versé en une fois par une assurance vie ou une retraite est taxé comme un héritage ; ajoutez-le à votre part. Les versements réguliers soumis à l\'impôt sur le revenu, non.',
-  },
-  'who.y2027': {
-    en: 'For deaths from 1 January 2027, brothers and sisters will pay only 15%. Nephews and nieces were proposed too, but are not included.',
-    nl: 'Voor overlijdens vanaf 1 januari 2027 betalen broers en zussen nog maar 15%. Neven en nichten werden ook voorgesteld, maar vallen er niet onder.',
-    fr: 'Pour les décès à partir du 1er janvier 2027, frères et sœurs ne paieront plus que 15%. Neveux et nièces ont aussi été proposés, mais ne sont pas concernés.',
   },
   refNote: {
     en: 'A family business passed to the children pays 10% instead of 15%; not included here. The tax-free amount is kr 392,300 per estate in 2026.',
@@ -92,15 +72,51 @@ window.TAX_STRINGS = {
     fr: 'Ceci n\'est qu\'une estimation indicative. Le tribunal des successions et l\'administration fiscale danoise (Skattestyrelsen) décident.',
   },
   'src.rsm': { en: 'RSM: rates and limits 2026', nl: 'RSM: tarieven en grenzen 2026', fr: 'RSM : taux et seuils 2026' },
-  'src.aeldre': { en: 'Ældre Sagen: boafgift and allowance', nl: 'Ældre Sagen: boafgift en vrijstelling', fr: 'Ældre Sagen : boafgift et abattement' },
   'src.skm': { en: 'Ministry of Taxation: boafgift fact sheet', nl: 'Ministerie van Belastingen: factsheet boafgift', fr: 'Ministère des Impôts : fiche boafgift' },
   'src.d24': { en: 'Dokument 24: boafgift guide', nl: 'Dokument 24: gids boafgift', fr: 'Dokument 24 : guide de la boafgift' },
 
-  'gap.bund': { en: 'The tax-free amount of 392,300 kr. per estate for 2026 is taken from tax advisers and Ældre Sagen. We did not check the law text itself.', nl: 'Het belastingvrije bedrag van 392.300 kr. per nalatenschap voor 2026 komt van belastingadviseurs en Ældre Sagen. De wettekst zelf hebben we niet nagekeken.', fr: 'Le montant sans impôt de 392 300 kr. par succession pour 2026 vient de conseillers fiscaux et d\'Ældre Sagen. Nous n\'avons pas vérifié le texte de loi lui-même.' },
-  'gap.nephew': { en: 'Nephews and nieces stay at 36.25%. The 2026 budget proposed treating them like brothers and sisters, but we could not confirm it was passed.', nl: 'Neven en nichten blijven op 36,25%. De begroting 2026 stelde voor ze als broers en zussen te behandelen, maar we konden niet bevestigen dat dat werd goedgekeurd.', fr: 'Neveux et nièces restent à 36,25%. Le budget 2026 proposait de les traiter comme les frères et sœurs, mais nous n\'avons pas pu confirmer son adoption.' },
-  'gap.sibling2027': { en: 'Brothers and sisters pay 36.25% here, the 2026 rule. For deaths from 1 January 2027 they pay 15%, which the page doesn\'t use.', nl: 'Broers en zussen betalen hier 36,25%, de regel van 2026. Voor overlijdens vanaf 1 januari 2027 betalen ze 15%, wat de pagina niet gebruikt.', fr: 'Frères et sœurs paient ici 36,25%, la règle de 2026. Pour les décès à partir du 1er janvier 2027, ce sera 15%, ce que la page n\'utilise pas.' },
-  'gap.closeList': { en: 'The list of who counts as close family (sons- and daughters-in-law, a former husband or wife, some foster children) comes from a legal guide, not the law.', nl: 'De lijst van wie als naaste familie telt (schoonzonen en schoondochters, een ex-echtgenoot, sommige pleegkinderen) komt uit een juridische gids, niet uit de wet.', fr: 'La liste de la famille proche (gendres et belles-filles, ex-conjoint, certains enfants placés) vient d\'un guide juridique, pas de la loi.' },
   'gap.heirsEqual': { en: 'The tax-free amount is split equally between the number of heirs you enter. With unequal shares, or heirs who pay no tax, the split is different.', nl: 'Het belastingvrije bedrag wordt gelijk verdeeld over het aantal erfgenamen dat je invult. Bij ongelijke delen, of erfgenamen die geen belasting betalen, is de verdeling anders.', fr: 'Le montant sans impôt est partagé à parts égales entre le nombre d\'héritiers indiqué. Avec des parts inégales, ou des héritiers qui ne paient pas d\'impôt, la répartition change.' },
   'gap.insurance': { en: 'Life insurance and pension money paid in one go is only taxed like an inheritance if you add it to your share yourself. Our sources on this are not official ones.', nl: 'Geld in één keer van levensverzekeringen en pensioenen wordt alleen als erfenis belast als je het zelf bij je deel optelt. Onze bronnen hierover zijn niet officieel.', fr: 'L\'argent versé en une fois par une assurance vie ou une retraite n\'est taxé comme un héritage que si vous l\'ajoutez vous-même à votre part. Nos sources sur ce point ne sont pas officielles.' },
   'gap.business': { en: 'The 10% rate for a family business passed to children is not calculated.', nl: 'Het tarief van 10% voor een familiebedrijf dat naar de kinderen gaat, is niet berekend.', fr: 'Le taux de 10% pour une entreprise familiale transmise aux enfants n\'est pas calculé.' },
+
+  'lead': {
+    en: `What you pay on what you inherit. A spouse pays nothing; close family pays 15% above the estate's allowance; everyone else pays 25% more on top of that.`,
+    nl: `Wat je betaalt op wat je erft. Een echtgenoot betaalt niets; naaste familie betaalt 15% boven de vrijstelling van de nalatenschap; alle anderen betalen daar nog eens 25% bovenop.`,
+    fr: `Ce que vous payez sur ce dont vous héritez. Le conjoint ne paie rien ; la famille proche paie 15% au-delà de l'abattement de la succession ; tous les autres paient 25% en plus.`,
+  },
+  'livedHint': {
+    en: `Someone who shared the home with the deceased for the last two years pays only the 15%, whatever the relationship.`,
+    nl: `Wie de laatste twee jaar in hetzelfde huis woonde als de overledene, betaalt alleen de 15%, wat de verwantschap ook is.`,
+    fr: `Une personne qui partageait le logement du défunt depuis deux ans ne paie que les 15%, quel que soit le lien.`,
+  },
+  'who.other': {
+    en: `Everyone else, between 25% and 36.25%: brothers and sisters, nephews and nieces, grandparents, step-parents, friends. If they lived with the deceased for the last 2 years, they pay only 15%.`,
+    nl: `Alle anderen, tussen 25% en 36,25%: broers en zussen, neven en nichten, grootouders, stiefouders, vrienden. Woonden ze de laatste 2 jaar bij de overledene, dan betalen ze maar 15%.`,
+    fr: `Tous les autres, entre 25% et 36,25% : frères et sœurs, neveux et nièces, grands-parents, beaux-parents, amis. S'ils vivaient avec le défunt depuis 2 ans, ils ne paient que 15%.`,
+  },
+  'who.y2027': {
+    en: `For deaths from 1 January 2027, brothers, sisters and their children pay only the 15%. The tax-free amount goes up to kr 403,700 per estate.`,
+    nl: `Voor overlijdens vanaf 1 januari 2027 betalen broers, zussen en hun kinderen alleen de 15%. Het belastingvrije bedrag stijgt naar kr 403.700 per nalatenschap.`,
+    fr: `Pour les décès à partir du 1er janvier 2027, les frères, les sœurs et leurs enfants ne paient que les 15%. Le montant sans impôt passe à 403 700 kr par succession.`,
+  },
+  'gap.sibling2027': {
+    en: `Brothers, sisters, nephews and nieces pay the extra 25% here, the 2026 rule. For deaths from 1 January 2027 it is gone, which the page doesn't calculate.`,
+    nl: `Broers, zussen, neven en nichten betalen hier de extra 25%, de regel van 2026. Voor overlijdens vanaf 1 januari 2027 valt die weg, wat de pagina niet berekent.`,
+    fr: `Frères, sœurs, neveux et nièces paient ici les 25% en plus, la règle de 2026. Pour les décès à partir du 1er janvier 2027, cette taxe disparaît, ce que la page ne calcule pas.`,
+  },
+  'gap.foster': {
+    en: `That some foster children count as close family comes from a legal guide. The official page on borger.dk doesn't mention them.`,
+    nl: `Dat sommige pleegkinderen als naaste familie tellen, komt uit een juridische gids. De officiële pagina op borger.dk vermeldt hen niet.`,
+    fr: `Le fait que certains enfants placés comptent comme famille proche vient d'un guide juridique. La page officielle de borger.dk n'en parle pas.`,
+  },
+  'src.borger': {
+    en: `borger.dk: inheritance rules and taxes`,
+    nl: `borger.dk: erfregels en belastingen`,
+    fr: `borger.dk : règles et droits de succession`,
+  },
+  'src.aeldre': {
+    en: `Ældre Sagen: siblings, nephews and nieces from 2027`,
+    nl: `Ældre Sagen: broers, zussen, neven en nichten vanaf 2027`,
+    fr: `Ældre Sagen : frères, sœurs, neveux et nièces dès 2027`,
+  },
 };

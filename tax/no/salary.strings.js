@@ -1,14 +1,19 @@
 window.TAX_STRINGS = {
   title: { en: `Norwegian Buying Power`, nl: `Noorse koopkracht`, fr: `Pouvoir d'achat en Norvège` },
   eyebrow: { en: `Norway · income year 2026 · employee`, nl: `Noorwegen · inkomstenjaar 2026 · werknemer`, fr: `Norvège · revenus 2026 · salarié` },
+  'f.eyebrow': { en: `Norway · income year 2026 · freelancer`, nl: `Noorwegen · inkomstenjaar 2026 · zelfstandige`, fr: `Norvège · revenus 2026 · indépendant` },
   eyebrowMinister: { en: `Norway · income year 2026 · minister`, nl: `Noorwegen · inkomstenjaar 2026 · minister`, fr: `Norvège · revenus 2026 · ministre` },
   lead: {
     en: `Every tax on a Norwegian salary in 2026, from what your employer pays to what you can buy. A flat 22% on income after deductions, a bracket tax on gross pay, and an employer contribution that depends on where the firm is.`,
     nl: `Alle belastingen op een Noors loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. Een vlakke 22% op het inkomen na aftrek, een schijventaks op het brutoloon en een werkgeversbijdrage die afhangt van waar het bedrijf zit.`,
     fr: `Tous les prélèvements sur un salaire norvégien en 2026, de ce que paie votre employeur à ce que vous pouvez acheter. Un taux unique de 22% sur le revenu après déductions, un impôt par tranches sur le brut et une cotisation patronale qui dépend du lieu de l'entreprise.`,
   },
+  'f.lead': {
+    en: `Every tax on a Norwegian sole trader in 2026, from what clients pay you to what you can buy. National insurance at the self-employed rate, a bracket tax on your profit, and a flat 22% on what is left after the tax-free amount.`,
+    nl: `Alle belastingen voor een Noorse eenmanszaak in 2026, van wat klanten je betalen tot wat jij ermee kunt kopen. Volksverzekering aan het tarief voor zelfstandigen, een schijventaks op je winst en een vlakke 22% op wat overblijft na het belastingvrije bedrag.`,
+    fr: `Tous les prélèvements sur un entrepreneur individuel norvégien en 2026, de ce que paient vos clients à ce que vous pouvez acheter. L'assurance nationale au taux des indépendants, un impôt par tranches sur votre bénéfice, et un taux unique de 22% sur ce qui reste après le montant exonéré.`,
+  },
 
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
     en: `Married or not, in Norway each partner is taxed alone: your partner's pay doesn't change your tax.`,
     nl: `Getrouwd of niet, in Noorwegen wordt elke partner apart belast: het loon van je partner verandert je belasting niet.`,
@@ -39,7 +44,7 @@ window.TAX_STRINGS = {
   },
   'tip.ministerRules': {
     en: `Every year from 1 May, the Norwegian parliament (the Storting) sets the pay of its members and of the government. In 2026: kr 2,234,978 for the Prime Minister (the same as the Speaker of parliament), kr 1,815,703 for every other minister, kr 1,272,209 for an MP. An MP who becomes a minister stops getting MP pay while in government. All of it is taxed like a salary, with the national insurance charge, and the employer pays its usual contribution on top.`,
-    nl: `Elk jaar vanaf 1 mei legt het Noorse parlement (het Storting) het loon van zijn leden en van de regering vast. In 2026: kr 2.234.978 voor de premier (evenveel als de voorzitter van het parlement), kr 1.815.703 voor elke andere minister, kr 1.272.209 voor een parlementslid. Een parlementslid dat minister wordt, krijgt geen parlementsloon zolang hij in de regering zit. Alles wordt belast zoals een loon, met de volksverzekeringsbijdrage, en de werkgever betaalt er zijn gewone bijdrage bovenop.`,
+    nl: `Elk jaar vanaf 1 mei legt het Noorse parlement (het Storting) het loon van zijn leden en van de regering vast. In 2026: kr 2.234.978 voor de premier (evenveel als de voorzitter van het parlement), kr 1.815.703 voor elke andere minister, kr 1.272.209 voor een parlementslid. Een parlementslid dat minister wordt, krijgt geen parlementsloon zolang die in de regering zit. Alles wordt belast zoals een loon, met de volksverzekeringsbijdrage, en de werkgever betaalt er zijn gewone bijdrage bovenop.`,
     fr: `Chaque année au 1er mai, le parlement norvégien (le Storting) fixe la paie de ses membres et du gouvernement. En 2026 : 2 234 978 kr pour le Premier ministre (autant que le président du parlement), 1 815 703 kr pour chaque autre ministre, 1 272 209 kr pour un député. Un député devenu ministre ne touche plus sa paie de député tant qu'il est au gouvernement. Tout est imposé comme un salaire, avec la cotisation d'assurance nationale, et l'employeur paie sa cotisation habituelle en plus.`,
   },
 
@@ -88,34 +93,110 @@ window.TAX_STRINGS = {
     nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Het loon is jaarlijks bruto, op de grafiek getoond als jaarbedrag gedeeld door 12. Noorse politici worden belast als werknemers, dus iedereen staat op zijn eigen brutoloon. Bronnen: ${links}.`,
     fr: links => `Survolez un nom pour les détails, cliquez pour zoomer. La paie est un brut annuel, placé sur le graphique en montant annuel divisé par 12. Les politiciens norvégiens sont imposés comme des salariés : chacun est placé à son propre brut. Sources : ${links}.`,
   },
-  bracketTop: { en: `top bracket`, nl: `hoogste schijf`, fr: `tranche supérieure` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => `What happens between ${a} and ${b}?`,
-    nl: (a, b) => `Wat gebeurt er tussen ${a} en ${b}?`,
-    fr: (a, b) => `Que se passe-t-il entre ${a} et ${b} ?`,
+  'zone.tryg': { en: `National insurance catches up`, nl: `Volksverzekering haalt in`, fr: `Rattrapage de l'assurance` },
+  'zoneTitle.tryg': {
+    en: z => `Why does a raise cost more between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom kost opslag meer tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus entre ${z.from} et ${z.to} ?`,
   },
-  trapBody: {
-    en: (a, b, c) => `Up to ${a} you pay nothing. Above that, the 7.6% national insurance charge (trygdeavgift) kicks in gently: 25 øre (a quarter of a krone) on each extra krone, until ${b}, where it has caught up with the normal 7.6% of all your pay. The 22% income tax only starts around ${c}, once the two tax-free amounts (one for work costs, one for everyone) are used up.`,
-    nl: (a, b, c) => `Tot ${a} betaal je niets. Daarboven begint de volksverzekeringsbijdrage van 7,6% (trygdeavgift) zachtjes: 25 øre (een kwart kroon) op elke extra kroon, tot ${b}, waar ze de gewone 7,6% van je hele loon heeft ingehaald. De inkomstenbelasting van 22% begint pas rond ${c}, als de twee belastingvrije bedragen (één voor werkkosten, één voor iedereen) opgebruikt zijn.`,
-    fr: (a, b, c) => `Jusqu'à ${a}, vous ne payez rien. Au-delà, la cotisation d'assurance nationale de 7,6% (trygdeavgift) démarre en douceur : 25 øre (un quart de couronne) sur chaque couronne en plus, jusqu'à ${b}, où elle a rattrapé les 7,6% normaux de toute la paie. L'impôt de 22% ne commence que vers ${c}, une fois les deux montants exonérés (un pour les frais de travail, un pour tout le monde) épuisés.`,
+  'zoneBody.tryg': {
+    en: (z, cap, r, self) => `Below ${z.from} you pay no national insurance (trygdeavgift). Above it, you pay ${cap} of each extra krone, until you have caught up with the normal rate: ${r} of ${self ? 'your whole profit' : 'your whole pay'}. That happens at ${z.to}. After that, only ${r} of each extra krone goes to it.${self ? ' Income tax also starts inside this stretch.' : ''}`,
+    nl: (z, cap, r, self) => `Onder ${z.from} betaal je geen volksverzekering (trygdeavgift). Daarboven betaal je ${cap} van elke extra kroon, tot je het gewone tarief hebt ingehaald: ${r} van ${self ? 'je hele winst' : 'je hele loon'}. Dat is bij ${z.to}. Daarna gaat er maar ${r} van elke extra kroon naartoe.${self ? ' Ook de inkomstenbelasting begint binnen dit stuk.' : ''}`,
+    fr: (z, cap, r, self) => `Sous ${z.from}, vous ne payez pas d'assurance nationale (trygdeavgift). Au-delà, vous payez ${cap} de chaque couronne en plus, jusqu'à rattraper le taux normal : ${r} de ${self ? 'tout votre bénéfice' : 'toute votre paie'}. C'est fait à ${z.to}. Ensuite, seuls ${r} de chaque couronne en plus y vont.${self ? " L'impôt sur le revenu commence aussi dans ce passage." : ''}`,
   },
-  topTitle: {
-    en: top => `Why the top rate from ${top}?`,
-    nl: top => `Waarom het hoogste tarief vanaf ${top}?`,
-    fr: top => `Pourquoi le taux maximal dès ${top} ?`,
+  'zone.taxStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
   },
-  topBody: {
-    en: (top, t3, m) => `The tax on gross pay (bracket tax) jumps from 4% to 13.7% at ${t3} a month, then rises to 16.8%, and to 17.8% from ${top}. Add the 22% income tax and the 7.6% national insurance, and each extra krone costs you ${m}. There is no upper limit.`,
-    nl: (top, t3, m) => `De belasting op het brutoloon (schijventaks) springt van 4% naar 13,7% bij ${t3} per maand, stijgt dan naar 16,8%, en vanaf ${top} naar 17,8%. Tel de inkomstenbelasting van 22% en de volksverzekering van 7,6% erbij, en elke extra kroon kost je ${m}. Er is geen bovengrens.`,
-    fr: (top, t3, m) => `L'impôt sur le brut (impôt par tranches) passe de 4% à 13,7% à ${t3} par mois, puis à 16,8%, et à 17,8% dès ${top}. Ajoutez l'impôt de 22% et l'assurance nationale de 7,6% : chaque couronne en plus vous coûte ${m}. Il n'y a pas de plafond.`,
+  'zoneBody.taxStart': {
+    en: (z, r, self) => `${self ? 'Your tax-free amount is used up here. A freelancer gets no work costs allowance, so this comes much earlier than for an employee.' : 'Your work costs allowance and your tax-free amount are used up here.'} From this point, ${r} income tax applies to each extra krone.`,
+    nl: (z, r, self) => `${self ? 'Je belastingvrije bedrag is hier opgebruikt. Een zelfstandige krijgt geen aftrek voor werkkosten, dus dit komt veel vroeger dan bij een werknemer.' : 'Je aftrek voor werkkosten en je belastingvrije bedrag zijn hier opgebruikt.'} Vanaf dit punt betaal je ${r} inkomstenbelasting op elke extra kroon.`,
+    fr: (z, r, self) => `${self ? "Votre montant exonéré est épuisé ici. Un indépendant n'a pas d'abattement pour frais, donc cela arrive bien plus tôt que pour un salarié." : 'Votre abattement pour frais et votre montant exonéré sont épuisés ici.'} À partir de ce point, chaque couronne en plus paie ${r} d'impôt sur le revenu.`,
+  },
+  'zone.step2': { en: `Bracket tax, step 2`, nl: `Schijventaks, schijf 2`, fr: `Impôt par tranches, tranche 2` },
+  'zoneTitle.step2': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.step2': {
+    en: (z, a, b, top, at) => `The bracket tax (trinnskatt) goes from ${a} to ${b} on what you earn above this point. What you earn below it keeps its lower rates.`,
+    nl: (z, a, b, top, at) => `De schijventaks (trinnskatt) gaat van ${a} naar ${b} op wat je boven dit punt verdient. Wat je eronder verdient, houdt zijn lagere tarieven.`,
+    fr: (z, a, b, top, at) => `L'impôt par tranches (trinnskatt) passe de ${a} à ${b} sur ce que vous gagnez au-delà de ce point. Ce que vous gagnez en dessous garde ses taux plus bas.`,
+  },
+  'zone.step3': { en: `Bracket tax, step 3`, nl: `Schijventaks, schijf 3`, fr: `Impôt par tranches, tranche 3` },
+  'zoneTitle.step3': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.step3': {
+    en: (z, a, b, top, at) => `The bracket tax (trinnskatt) goes from ${a} to ${b} on what you earn above this point. What you earn below it keeps its lower rates. This is the biggest step of the bracket tax.`,
+    nl: (z, a, b, top, at) => `De schijventaks (trinnskatt) gaat van ${a} naar ${b} op wat je boven dit punt verdient. Wat je eronder verdient, houdt zijn lagere tarieven. Dit is de grootste sprong van de schijventaks.`,
+    fr: (z, a, b, top, at) => `L'impôt par tranches (trinnskatt) passe de ${a} à ${b} sur ce que vous gagnez au-delà de ce point. Ce que vous gagnez en dessous garde ses taux plus bas. C'est la plus grosse marche de cet impôt.`,
+  },
+  'zone.step4': { en: `Bracket tax, step 4`, nl: `Schijventaks, schijf 4`, fr: `Impôt par tranches, tranche 4` },
+  'zoneTitle.step4': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.step4': {
+    en: (z, a, b, top, at) => `The bracket tax (trinnskatt) goes from ${a} to ${b} on what you earn above this point. What you earn below it keeps its lower rates. One last small step follows at ${at}, to ${top}. There is no upper limit after that.`,
+    nl: (z, a, b, top, at) => `De schijventaks (trinnskatt) gaat van ${a} naar ${b} op wat je boven dit punt verdient. Wat je eronder verdient, houdt zijn lagere tarieven. Bij ${at} volgt nog een kleine laatste sprong, naar ${top}. Daarna is er geen bovengrens.`,
+    fr: (z, a, b, top, at) => `L'impôt par tranches (trinnskatt) passe de ${a} à ${b} sur ce que vous gagnez au-delà de ce point. Ce que vous gagnez en dessous garde ses taux plus bas. Une dernière petite marche suit à ${at}, à ${top}. Il n'y a pas de plafond ensuite.`,
+  },
+
+  'fl.enk': { en: `Sole trader (enkeltpersonforetak)`, nl: `Eenmanszaak (enkeltpersonforetak)`, fr: `Entreprise individuelle (enkeltpersonforetak)` },
+  'flHint.enk': { en: `Registered sole trader, no business expenses.`, nl: `Geregistreerde eenmanszaak, zonder beroepskosten.`, fr: `Entrepreneur individuel inscrit, sans frais professionnels.` },
+  'flTip.enk': {
+    en: `Your profit is taxed as your own income. You pay a higher national insurance rate than an employee and get no work costs allowance, but nobody pays payroll tax on your income.`,
+    nl: `Je winst wordt belast als je eigen inkomen. Je betaalt een hoger tarief voor de volksverzekering dan een werknemer en krijgt geen aftrek voor werkkosten, maar niemand betaalt loonheffing op je inkomen.`,
+    fr: `Votre bénéfice est imposé comme votre propre revenu. Vous payez un taux d'assurance nationale plus élevé qu'un salarié et n'avez pas d'abattement pour frais, mais personne ne paie de cotisation patronale sur votre revenu.`,
+  },
+  'comp.sf': { en: `National insurance, self-employed (trygdeavgift)`, nl: `Volksverzekering, zelfstandige (trygdeavgift)`, fr: `Assurance nationale, indépendant (trygdeavgift)` },
+  'tip.sf': {
+    en: (lo, r, emp, cap) => `${r} of your profit, with no upper limit. An employee pays ${emp}. Nothing is due up to ${lo}. Above that, it is never more than ${cap} of what you earn over ${lo}. It does not lower your taxable income.`,
+    nl: (lo, r, emp, cap) => `${r} van je winst, zonder bovengrens. Een werknemer betaalt ${emp}. Tot ${lo} is niets verschuldigd. Daarboven is het nooit meer dan ${cap} van wat je boven ${lo} verdient. Het verlaagt je belastbaar inkomen niet.`,
+    fr: (lo, r, emp, cap) => `${r} de votre bénéfice, sans plafond. Un salarié paie ${emp}. Rien n'est dû jusqu'à ${lo}. Au-delà, ce n'est jamais plus de ${cap} de ce que vous gagnez au-dessus de ${lo}. Cela ne réduit pas votre revenu imposable.`,
+  },
+  'f.region': { en: `Where you live (only zone V changes your tax)`, nl: `Waar je woont (alleen zone V verandert je belasting)`, fr: `Où vous vivez (seule la zone V change votre impôt)` },
+  'f.region.z1': { en: `I`, nl: `I`, fr: `I` },
+  'f.region.z1a': { en: `Ia`, nl: `Ia`, fr: `Ia` },
+  'f.region.z2': { en: `II`, nl: `II`, fr: `II` },
+  'f.region.z3': { en: `III`, nl: `III`, fr: `III` },
+  'f.region.z4': { en: `IV`, nl: `IV`, fr: `IV` },
+  'f.region.z4a': { en: `IVa`, nl: `IVa`, fr: `IVa` },
+  'f.region.z5': { en: `V · Finnmark`, nl: `V · Finnmark`, fr: `V · Finnmark` },
+  'f.tip.reg': {
+    en: (amt, low, std) => `The percentages of these zones are a tax on wages. You pay none of it on your own income. Only zone V matters to you: if you live in Finnmark or northern Troms, you pay ${low} income tax instead of ${std}, and get up to ${amt} more tax-free.`,
+    nl: (amt, low, std) => `De percentages van deze zones zijn een belasting op lonen. Op je eigen inkomen betaal je die niet. Alleen zone V telt voor jou: woon je in Finnmark of Noord-Troms, dan betaal je ${low} inkomstenbelasting in plaats van ${std} en krijg je tot ${amt} extra belastingvrij.`,
+    fr: (amt, low, std) => `Les pourcentages de ces zones sont une taxe sur les salaires. Vous n'en payez pas sur votre propre revenu. Seule la zone V compte pour vous : si vous vivez dans le Finnmark ou le nord du Troms, vous payez ${low} d'impôt au lieu de ${std}, et avez jusqu'à ${amt} de plus exonérés.`,
+  },
+  'f.tip.taxable': {
+    en: calc => `The part of your profit that income tax applies to: your profit minus the tax-free amount (minus the extra northern amount in zone V)${calc}. National insurance is not taken off, and there is no work costs allowance: you take off your real expenses instead.`,
+    nl: calc => `Het deel van je winst waarop inkomstenbelasting geldt: je winst min het belastingvrije bedrag (min het extra bedrag voor het noorden in zone V)${calc}. De volksverzekering gaat er niet af, en er is geen aftrek voor werkkosten: je trekt je echte kosten af.`,
+    fr: calc => `La part de votre bénéfice soumise à l'impôt sur le revenu : le bénéfice moins le montant exonéré (moins le montant en plus du nord en zone V)${calc}. L'assurance nationale n'est pas déduite, et il n'y a pas d'abattement pour frais : vous déduisez vos frais réels.`,
+  },
+  'f.tip.trinn': {
+    en: free => `A national tax on your profit, before the tax-free amount. Nothing on the first ${free}, then five slices with rising rates, the same as for an employee.`,
+    nl: free => `Een nationale belasting op je winst, vóór het belastingvrije bedrag. Niets op de eerste ${free}, daarna vijf schijven met stijgende tarieven, dezelfde als voor een werknemer.`,
+    fr: free => `Un impôt national sur votre bénéfice, avant le montant exonéré. Rien sur les premiers ${free}, puis cinq tranches aux taux croissants, les mêmes que pour un salarié.`,
+  },
+  'f.tip.net': {
+    en: calc => `What is left for you over the year${calc}. Turnover minus national insurance, minus the bracket tax, minus income tax.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet min volksverzekering, min de schijventaks, min de inkomstenbelasting.`,
+    fr: calc => `Ce qui vous reste sur l'année${calc}. Chiffre d'affaires moins l'assurance nationale, moins l'impôt par tranches, moins l'impôt sur le revenu.`,
   },
 
   'comp.er': { en: `Employer payroll tax (arbeidsgiveravgift)`, nl: `Loonheffing werkgever (arbeidsgiveravgift)`, fr: `Cotisation patronale (arbeidsgiveravgift)` },
   'comp.ee': { en: `National insurance (trygdeavgift)`, nl: `Volksverzekering (trygdeavgift)`, fr: `Assurance nationale (trygdeavgift)` },
   'comp.ir': { en: `Income tax (22%)`, nl: `Inkomstenbelasting (22%)`, fr: `Impôt sur le revenu (22%)` },
-  'comp.trinn': { en: `Tax on gross pay (trinnskatt)`, nl: `Belasting op brutoloon (trinnskatt)`, fr: `Impôt sur le brut (trinnskatt)` },
+  'comp.trinn': { en: `Bracket tax (trinnskatt)`, nl: `Schijventaks (trinnskatt)`, fr: `Impôt par tranches (trinnskatt)` },
   'bd.minst': { en: `Work costs allowance (minstefradrag)`, nl: `Aftrek voor werkkosten (minstefradrag)`, fr: `Abattement pour frais (minstefradrag)` },
   'bd.north': { en: `Finnmark deduction`, nl: `Finnmark-aftrek`, fr: `Déduction du Finnmark` },
   'bd.pf': { en: `Tax-free amount (personfradrag)`, nl: `Belastingvrij bedrag (personfradrag)`, fr: `Montant exonéré (personfradrag)` },
@@ -239,30 +320,44 @@ window.TAX_STRINGS = {
     nl: { h: `5 · Finnmark en Noord-Troms`, li: [`Wie er woont, betaalt <span class="num">18,5%</span> in plaats van 22% en krijgt tot kr 45.000 extra belastingvrij. Hun werkgevers betalen 0%. Het lagere tarief voor schijf 3 van de belasting op het brutoloon verdween in 2025.`] },
     fr: { h: `5 · Finnmark et nord du Troms`, li: [`Les habitants paient <span class="num">18,5%</span> au lieu de 22% et ont jusqu'à 45 000 kr de plus exonérés. Leurs employeurs paient 0%. Le taux réduit de la tranche 3 de l'impôt sur le brut a disparu en 2025.`] },
   },
+  'ref.free': {
+    en: { h: `6 · Freelancer (enkeltpersonforetak)`, li: [
+      `National insurance <span class="num">10.8%</span> of the profit instead of 7.6%, no upper limit. Nothing up to kr 99,650; above that, never more than 25% of the part above.`,
+      `The same 22% income tax and bracket tax as an employee. No 46% work costs allowance: real expenses come off instead. No payroll tax on your own income.`,
+    ] },
+    nl: { h: `6 · Zelfstandige (enkeltpersonforetak)`, li: [
+      `Volksverzekering <span class="num">10,8%</span> van de winst in plaats van 7,6%, zonder bovengrens. Niets tot kr 99.650; daarboven nooit meer dan 25% van het deel erboven.`,
+      `Dezelfde 22% inkomstenbelasting en schijventaks als een werknemer. Geen aftrek van 46% voor werkkosten: de echte kosten gaan eraf. Geen loonheffing op je eigen inkomen.`,
+    ] },
+    fr: { h: `6 · Indépendant (enkeltpersonforetak)`, li: [
+      `Assurance nationale : <span class="num">10,8%</span> du bénéfice au lieu de 7,6%, sans plafond. Rien jusqu'à 99 650 kr ; au-delà, jamais plus de 25% de la part au-dessus.`,
+      `Les mêmes 22% d'impôt et le même impôt par tranches qu'un salarié. Pas d'abattement de 46% pour frais : on déduit les frais réels. Pas de cotisation patronale sur votre propre revenu.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `6 · VAT on spending`, li: [
+    en: { h: `7 · VAT on spending`, li: [
       `Standard rate <span class="num">25%</span>, applied to all of your net pay as if you spent all of it.`,
       `The VAT hidden in a price = price × r / (100 + r). At 25% that is 25 / 125 = <span class="num">20%</span> of what you pay.`,
     ] },
-    nl: { h: `6 · Btw op uitgaven`, li: [
+    nl: { h: `7 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">25%</span>, toegepast op je hele nettoloon alsof je het helemaal uitgeeft.`,
       `De btw verstopt in een prijs = prijs × r / (100 + r). Bij 25% is dat 25 / 125 = <span class="num">20%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `6 · TVA sur les dépenses`, li: [
+    fr: { h: `7 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">25%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 25%, cela fait 25 / 125 = <span class="num">20%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Government and parliament`, li: [
+    en: { h: `8 · Government and parliament`, li: [
       `From 1 May 2026: Prime Minister and Speaker of parliament <span class="num">kr 2,234,978</span>, ministers kr 1,815,703, MPs kr 1,272,209 a year.`,
       `Taxed like any salary.`,
     ] },
-    nl: { h: `7 · Regering en parlement`, li: [
+    nl: { h: `8 · Regering en parlement`, li: [
       `Vanaf 1 mei 2026: premier en voorzitter van het parlement <span class="num">kr 2.234.978</span>, ministers kr 1.815.703, parlementsleden kr 1.272.209 per jaar.`,
       `Belast zoals elk loon.`,
     ] },
-    fr: { h: `7 · Gouvernement et parlement`, li: [
+    fr: { h: `8 · Gouvernement et parlement`, li: [
       `Depuis le 1er mai 2026 : Premier ministre et président du parlement <span class="num">2 234 978 kr</span>, ministres 1 815 703 kr, députés 1 272 209 kr par an.`,
       `Imposés comme tout salaire.`,
     ] },
@@ -298,6 +393,7 @@ window.TAX_STRINGS = {
   'src.minst': { en: `Skatteetaten: minimum deduction`, nl: `Skatteetaten: forfaitaire aftrek`, fr: `Skatteetaten : déduction forfaitaire` },
   'src.trinn': { en: `Skatteetaten: bracket tax`, nl: `Skatteetaten: schijventaks`, fr: `Skatteetaten : impôt par tranches` },
   'src.tryg': { en: `Skatteetaten: trygdeavgift`, nl: `Skatteetaten: trygdeavgift`, fr: `Skatteetaten : trygdeavgift` },
+  'src.self': { en: `Skatteetaten: income of a sole trader`, nl: `Skatteetaten: inkomen van een eenmanszaak`, fr: `Skatteetaten : revenu d'un entrepreneur individuel` },
   'src.aga': { en: `Skatteetaten: employer contribution`, nl: `Skatteetaten: werkgeversbijdrage`, fr: `Skatteetaten : cotisation patronale` },
   'src.north': { en: `Skatteetaten: Finnmark deduction`, nl: `Skatteetaten: Finnmark-aftrek`, fr: `Skatteetaten : déduction du Finnmark` },
   'src.pwc': { en: `PwC: other taxes in Norway`, nl: `PwC: andere belastingen in Noorwegen`, fr: `PwC : autres impôts en Norvège` },
@@ -307,29 +403,34 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.noCheck': {
-    en: `Researched without searching the web, and no take-home pay was checked against the tax office's (Skatteetaten) calculator.`,
-    nl: `Opgezocht zonder op het web te zoeken, en geen enkel nettoloon is nagerekend met de rekentool van de belastingdienst (Skatteetaten).`,
-    fr: `Recherché sans recherche web, et aucun salaire net n'a été vérifié avec le simulateur du fisc (Skatteetaten).`,
+    en: `Take-home pay was not checked against the tax office's (Skatteetaten) own calculator. They match published 2026 examples for an employee (Smarte Penger) and a freelancer (Coachway).`,
+    nl: `De nettolonen zijn niet nagerekend met de rekentool van de belastingdienst (Skatteetaten). Ze kloppen met gepubliceerde voorbeelden voor 2026, voor een werknemer (Smarte Penger) en een zelfstandige (Coachway).`,
+    fr: `Les salaires nets n'ont pas été vérifiés avec le simulateur du fisc (Skatteetaten). Ils correspondent à des exemples publiés pour 2026, pour un salarié (Smarte Penger) et un indépendant (Coachway).`,
   },
   'gap.maxRate': {
     en: `We assume every town charges the highest rate allowed, which gives 22% income tax everywhere. A town below the maximum would lower it a little.`,
     nl: `We nemen aan dat elke gemeente het hoogste toegelaten tarief vraagt, wat overal 22% inkomstenbelasting geeft. Een gemeente onder het maximum zou dat iets verlagen.`,
     fr: `On suppose que chaque commune demande le taux le plus haut permis, ce qui donne 22% d'impôt partout. Une commune en dessous du maximum le baisserait un peu.`,
   },
-  'gap.split': {
-    en: `How the 22% is split between town, county and state is not confirmed. That only changes the explanation, not the amount you pay.`,
-    nl: `Hoe de 22% verdeeld wordt tussen gemeente, provincie en staat, is niet bevestigd. Dat verandert alleen de uitleg, niet het bedrag dat je betaalt.`,
-    fr: `La répartition des 22% entre commune, comté et État n'est pas confirmée. Cela ne change que l'explication, pas ce que vous payez.`,
-  },
-  'gap.aga5': {
-    en: `The extra 5% employers paid on pay above kr 750,000 is taken as scrapped from 2025, based only on PwC.`,
-    nl: `De extra 5% die werkgevers betaalden op loon boven kr 750.000 wordt als geschrapt beschouwd vanaf 2025, alleen op basis van PwC.`,
-    fr: `Les 5% en plus que payaient les employeurs sur la paie au-delà de 750 000 kr sont considérés comme supprimés depuis 2025, sur la seule base de PwC.`,
-  },
   'gap.zone1a': {
     en: `Zone Ia charges 10.6% on all pay here. The yearly limit on how much a firm can save compared with 14.1% depends on its total wages, so it is not applied.`,
     nl: `Zone Ia rekent hier 10,6% op al het loon. De jaargrens op hoeveel een bedrijf kan besparen tegenover 14,1% hangt af van zijn totale loonsom, dus die is niet toegepast.`,
     fr: `La zone Ia applique ici 10,6% à toute la paie. La limite annuelle de ce qu'une entreprise peut économiser par rapport à 14,1% dépend de tous ses salaires : elle n'est pas appliquée.`,
+  },
+  'gap.freelance': {
+    en: `Freelancer: we assume a sole trader aged 17 to 69 with no expenses and no money tied up in the business. Fishing and childcare at home, which pay 7.6% national insurance, and farming are left out. So are the extra sick pay cover and the pension savings you can choose to pay.`,
+    nl: `Zelfstandige: we rekenen met een eenmanszaak van iemand van 17 tot 69, zonder kosten en zonder geld dat in de zaak vastzit. Visserij en kinderopvang thuis, die 7,6% volksverzekering betalen, en landbouw ontbreken. Ook de extra ziekteverzekering en het pensioensparen die je zelf kunt kiezen, tellen niet mee.`,
+    fr: `Indépendant : on suppose un entrepreneur individuel de 17 à 69 ans, sans frais et sans argent immobilisé dans l'entreprise. La pêche et la garde d'enfants à domicile, qui paient 7,6% d'assurance nationale, et l'agriculture ne sont pas comptées. L'assurance maladie renforcée et l'épargne retraite facultatives non plus.`,
+  },
+  'gap.youth': {
+    en: `About 100,000 people born from 1991 to 2006 were drawn by lot for a trial that cuts their tax by up to kr 28,600 a year (arbeidsfradrag). It is not counted.`,
+    nl: `Ongeveer 100.000 mensen geboren van 1991 tot 2006 zijn uitgeloot voor een proef die hun belasting met tot kr 28.600 per jaar verlaagt (arbeidsfradrag). Die telt niet mee.`,
+    fr: `Environ 100 000 personnes nées de 1991 à 2006 ont été tirées au sort pour un essai qui réduit leur impôt de 28 600 kr par an au plus (arbeidsfradrag). Il n'est pas compté.`,
+  },
+  'gap.next': {
+    en: `Voted for 2027, not used here: national insurance falls to 7.5% (10.7% for freelancers), the tax-free amount rises to kr 121,155, the bracket tax limits rise by about 4%, and its two top rates go up by 0.1 point.`,
+    nl: `Goedgekeurd voor 2027, hier niet gebruikt: de volksverzekering daalt naar 7,5% (10,7% voor zelfstandigen), het belastingvrije bedrag stijgt naar kr 121.155, de grenzen van de schijventaks stijgen met ongeveer 4% en de twee hoogste tarieven ervan met 0,1 punt.`,
+    fr: `Voté pour 2027, pas utilisé ici : l'assurance nationale baisse à 7,5% (10,7% pour les indépendants), le montant exonéré passe à 121 155 kr, les seuils de l'impôt par tranches montent d'environ 4%, et ses deux taux les plus hauts de 0,1 point.`,
   },
   'gap.polYear': {
     en: `Politicians' pay from 1 May 2026 is used for the whole year; January to April was paid at the 2025 amount.`,

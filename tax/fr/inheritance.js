@@ -18,7 +18,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['spAv', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F35794'],
     ['home', 'https://www.cnaf.notaires.fr/actualites/succession-abattement-de-20-au-titre-de-la-residence-principale'],
     ['bofipSib', 'https://bofip.impots.gouv.fr/bofip/3543-PGP.html/identifiant=BOI-ENR-DMTG-10-10-30-20120912'],
+    ['av990', 'https://bofip.impots.gouv.fr/bofip/1335-PGP.html'],
     ['lf2026', 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0227_texte-adopte-seance.pdf'],
+    ['lf2027', 'https://www.assemblee-nationale.fr/dyn/17/textes/l17t0413_texte-adopte-provisoire.pdf'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -50,9 +52,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     const lines = [{ label: t('inh.line.share'), amt: share }];
     const exempt = rel === 'partner' || (rel === 'sibling' && inp.sibExempt);
 
-    // 990 I is a separate levy: a sibling living with them still pays it, only spouses and partners don't.
+    // Art. 990 I exempts the same people as the inheritance tax: partner, and sibling who lived with them.
     let avTax = 0;
-    if (avB > 0 && rel !== 'partner') {
+    if (avB > 0 && !exempt) {
       const x = Math.max(0, avB - AV.before);
       avTax = Math.min(x, AV.mid) * AV.r1 + Math.max(0, x - AV.mid) * AV.r2;
     }
@@ -97,7 +99,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
 
   return {
     SOURCES,
-    GAPS: ['usufruct', 'largeFamily', 'gifts', 'av757', 'av990', 'abroad'],
+    GAPS: ['usufruct', 'gifts', 'av757', 'av990', 'abroad', 'next'],
     state: { share: 200000, rel: 'child', rep: false, repN: 1, sibExempt: false, disabled: false, home: 0, homeLived: false, gifts: 0, avBefore: 0, avAfter: 0 },
     urlFields: {
       share: ['share', 'num'], rel: ['rel', 'str', RELS],

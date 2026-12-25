@@ -91,14 +91,14 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.noWeb': {
-    en: 'Researched without searching the web: the rules come from PwC and the text of the Deed Tax Law, not from local tax offices.',
-    nl: 'Opgezocht zonder op het web te zoeken: de regels komen van PwC en de tekst van de wet op de registratiebelasting, niet van lokale belastingkantoren.',
-    fr: 'Recherché sans recherche web : les règles viennent de PwC et du texte de la loi sur l\'impôt d\'enregistrement, pas des bureaux fiscaux locaux.',
+    en: 'The rules come from PwC and the text of the Deed Tax Law, checked in December 2026. Local tax offices were not asked.',
+    nl: 'De regels komen van PwC en de tekst van de wet op de registratiebelasting, nagekeken in december 2026. Lokale belastingkantoren zijn niet bevraagd.',
+    fr: 'Les règles viennent de PwC et du texte de la loi sur l\'impôt d\'enregistrement, vérifiés en décembre 2026. Les bureaux fiscaux locaux n\'ont pas été interrogés.',
   },
   'gap.deed': {
-    en: 'The transfer tax is 3%, the Beijing and Shanghai rate. Other provinces charge up to 5%, and lower rates for a first home are not applied.',
-    nl: 'De overdrachtsbelasting is 3%, het tarief van Peking en Shanghai. Andere provincies rekenen tot 5%, en lagere tarieven voor een eerste woning zijn niet toegepast.',
-    fr: 'La taxe de mutation est de 3%, le taux de Pékin et Shanghai. D\'autres provinces vont jusqu\'à 5%, et les taux réduits pour une première résidence ne sont pas appliqués.',
+    en: 'The transfer tax is 3%, the Beijing and Shanghai rate. Other provinces can charge up to 5%. The lower rates for a first home are for buyers, so they are not applied.',
+    nl: 'De overdrachtsbelasting is 3%, het tarief van Peking en Shanghai. Andere provincies kunnen tot 5% rekenen. De lagere tarieven voor een eerste woning zijn voor kopers en dus niet toegepast.',
+    fr: 'La taxe de mutation est de 3%, le taux de Pékin et Shanghai. D\'autres provinces peuvent aller jusqu\'à 5%. Les taux réduits pour une première résidence visent les acheteurs et ne sont donc pas appliqués.',
   },
   'gap.heirs': {
     en: 'Parents, brothers and sisters are treated as legal heirs who pay no transfer tax, even when the home comes to them by will rather than by law. How local offices handle this was not checked.',

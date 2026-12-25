@@ -3,7 +3,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const RELS = ['partner', 'child', 'parent', 'sibling', 'other'];
   const HOW = ['inherit', 'gift'];
   const SOURCES = [
-    ['abolished', 'https://www.epi.sk/zz/2003-554'],
+    ['abolished', 'https://static.slov-lex.sk/static/SK/ZZ/2003/554/20040101.html'],
+    ['incomeTax', 'https://static.slov-lex.sk/static/SK/ZZ/2003/595/20260101.html'],
     ['exempt', 'https://taxsummaries.pwc.com/slovak-republic/individual/other-taxes'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
@@ -20,7 +21,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   }
 
   return {
-    GAPS: ['law', 'notary', 'sale', 'work', 'abroad'],
+    GAPS: ['notary', 'work', 'abroad'],
     SOURCES, currency: 'EUR', nextStep: 100,
     state: { share: 100000, rel: 'child', how: 'inherit' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS], how: ['how', 'str', HOW] },

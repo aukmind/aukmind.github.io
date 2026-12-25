@@ -2,18 +2,82 @@ window.TAX_STRINGS = {
   title: { en: `Cypriot Buying Power`, nl: `Cypriotische koopkracht`, fr: `Pouvoir d'achat à Chypre` },
   eyebrow: { en: `Cyprus · income year 2026 · employee`, nl: `Cyprus · inkomstenjaar 2026 · werknemer`, fr: `Chypre · revenus 2026 · salarié` },
   eyebrowMinister: { en: `Cyprus · income year 2026 · state officer`, nl: `Cyprus · inkomstenjaar 2026 · staatsambt`, fr: `Chypre · revenus 2026 · haut responsable public` },
+  'f.eyebrow': {
+    en: `Cyprus · income year 2026 · freelancer`,
+    nl: `Cyprus · inkomstenjaar 2026 · zelfstandige`,
+    fr: `Chypre · revenus 2026 · indépendant`,
+  },
   lead: {
-    en: `Every tax on a Cypriot salary in 2026, from what your employer pays to what you can buy: social insurance, the GeSY health contribution, employer funds, income tax after the 2026 reform with its new child deduction, and VAT.`,
-    nl: `Alle belastingen op een Cypriotisch loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen: sociale verzekering, de GeSY-gezondheidsbijdrage, werkgeversfondsen, inkomstenbelasting na de hervorming van 2026 met de nieuwe aftrek voor kinderen, en btw.`,
-    fr: `Tous les prélèvements sur un salaire chypriote en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : assurance sociale, cotisation santé GeSY, fonds patronaux, impôt sur le revenu après la réforme de 2026 avec sa nouvelle déduction pour enfants, et TVA.`,
+    en: `Every tax on a Cypriot salary in 2026, from what your employer pays to what you can buy: social insurance, the GeSY health contribution, employer funds, income tax after the 2026 reform with its new child and housing deductions, and VAT.`,
+    nl: `Alle belastingen op een Cypriotisch loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen: sociale verzekering, de GeSY-gezondheidsbijdrage, werkgeversfondsen, inkomstenbelasting na de hervorming van 2026 met de nieuwe aftrek voor kinderen en wonen, en btw.`,
+    fr: `Tous les prélèvements sur un salaire chypriote en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : assurance sociale, cotisation santé GeSY, fonds patronaux, impôt sur le revenu après la réforme de 2026 avec ses nouvelles déductions pour enfants et logement, et TVA.`,
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Married or civil partners. Each of you pays your own tax. Both of you get the child deduction, but only if your two gross salaries together stay under the family limit.`,
-    nl: `Getrouwd of geregistreerd partner. Elk van jullie betaalt zijn eigen belasting. Jullie krijgen allebei de kinderaftrek, maar alleen als jullie twee brutolonen samen onder de gezinsgrens blijven.`,
-    fr: `Mariés ou partenaires civils. Chacun paie son propre impôt. Vous avez tous les deux la déduction pour enfants, mais seulement si vos deux salaires bruts réunis restent sous le plafond familial.`,
+    en: `Married or civil partners. Each of you pays your own tax. Your two gross incomes together decide whether you both get the child and housing deductions.`,
+    nl: `Getrouwd of geregistreerd partner. Elk van jullie betaalt zijn eigen belasting. Jullie twee bruto-inkomens samen bepalen of jullie allebei de aftrek voor kinderen en wonen krijgen.`,
+    fr: `Mariés ou partenaires civils. Chacun paie son propre impôt. Vos deux revenus bruts réunis décident si vous avez tous les deux droit aux déductions pour enfants et logement.`,
+  },
+  employerSize: {
+    en: `Your home`,
+    nl: `Je woning`,
+    fr: `Votre logement`,
+  },
+  'size.none': {
+    en: `No rent or home loan`,
+    nl: `Geen huur of woonlening`,
+    fr: `Ni loyer ni prêt`,
+  },
+  'size.home': {
+    en: `Rent or home loan`,
+    nl: `Huur of woonlening`,
+    fr: `Loyer ou prêt`,
+  },
+  'fl.pro': {
+    en: `Self-employed, up to 10 years`,
+    nl: `Zelfstandige, tot 10 jaar`,
+    fr: `Indépendant, 10 ans ou moins`,
+  },
+  'fl.senior': {
+    en: `Self-employed, over 10 years`,
+    nl: `Zelfstandige, meer dan 10 jaar`,
+    fr: `Indépendant, plus de 10 ans`,
+  },
+  'fl.ltd': {
+    en: `One-person company (Ltd)`,
+    nl: `Eenpersoonsvennootschap (Ltd)`,
+    fr: `Société d'une personne (Ltd)`,
+  },
+  'flHint.pro': {
+    en: `Consultant, accountant, lawyer and similar, in the first ten years. No business expenses.`,
+    nl: `Consultant, boekhouder, advocaat en dergelijke, in de eerste tien jaar. Zonder beroepskosten.`,
+    fr: `Consultant, comptable, avocat et métiers proches, pendant les dix premières années. Sans frais professionnels.`,
+  },
+  'flHint.senior': {
+    en: `The same professions after ten years. Social insurance counts on about twice as much income.`,
+    nl: `Dezelfde beroepen na tien jaar. De sociale verzekering rekent met ongeveer dubbel zoveel inkomen.`,
+    fr: `Les mêmes métiers après dix ans. L'assurance sociale compte sur environ deux fois plus de revenu.`,
+  },
+  'flHint.ltd': {
+    en: `The company pays you €22 000 a year, and the rest as a dividend.`,
+    nl: `De vennootschap betaalt je € 22.000 per jaar, en de rest als dividend.`,
+    fr: `La société vous verse 22 000 € par an, et le reste en dividendes.`,
+  },
+  'flTip.pro': {
+    en: `You pay 16.6% social insurance on an income the State sets for your profession, not on what you really earn. In the first ten years that is €485.67 a week. On top come GeSY (4% of your real profit) and income tax.`,
+    nl: `Je betaalt 16,6% sociale verzekering op een inkomen dat de staat voor je beroep vastlegt, niet op wat je echt verdient. In de eerste tien jaar is dat € 485,67 per week. Daarbij komen GeSY (4% van je echte winst) en inkomstenbelasting.`,
+    fr: `Vous payez 16,6% d'assurance sociale sur un revenu fixé par l'État pour votre métier, pas sur ce que vous gagnez vraiment. Les dix premières années, c'est 485,67 € par semaine. S'y ajoutent la GeSY (4% de votre bénéfice réel) et l'impôt.`,
+  },
+  'flTip.senior': {
+    en: `After ten years in the same profession, the income the State counts for your social insurance rises to €982.38 a week. You pay more, and you build up a higher pension.`,
+    nl: `Na tien jaar in hetzelfde beroep stijgt het inkomen waarmee de staat rekent voor je sociale verzekering naar € 982,38 per week. Je betaalt meer, en je bouwt meer pensioen op.`,
+    fr: `Après dix ans dans le même métier, le revenu que l'État compte pour votre assurance sociale passe à 982,38 € par semaine. Vous payez plus, et vous préparez une retraite plus élevée.`,
+  },
+  'flTip.ltd': {
+    en: `Your company invoices your clients. It pays 15% company tax on its profit. You then pay 5% defence contribution and 2.65% GeSY on the dividend, but no income tax. The accountant and the yearly check of the accounts are not counted.`,
+    nl: `Je vennootschap factureert je klanten. Ze betaalt 15% vennootschapsbelasting op haar winst. Daarna betaal jij 5% defensiebijdrage en 2,65% GeSY op het dividend, maar geen inkomstenbelasting. De boekhouder en de jaarlijkse controle van de rekeningen tellen niet mee.`,
+    fr: `Votre société facture vos clients. Elle paie 15% d'impôt sur son bénéfice. Vous payez ensuite 5% de contribution de défense et 2,65% de GeSY sur le dividende, mais pas d'impôt sur le revenu. Le comptable et le contrôle annuel des comptes ne sont pas comptés.`,
   },
   vatStandard: { en: `(Cypriot standard rate is 19%)`, nl: `(het Cypriotische normale tarief is 19%)`, fr: `(le taux normal chypriote est de 19%)` },
 
@@ -67,9 +131,9 @@ window.TAX_STRINGS = {
   'polTipNote.minister': { en: `€9 343 a month with allowances, €6 078 net (Treasury, January 2026).`, nl: `€ 9.343 per maand met vergoedingen, € 6.078 netto (Schatkist, januari 2026).`, fr: `9 343 € par mois avec indemnités, 6 078 € net (Trésor, janvier 2026).` },
   'polTipNote.mp': { en: `€7 911 a month with allowances, €5 466 net. Basic pay is €56 310 a year, paid in 13 parts; €99 612 with all allowances.`, nl: `€ 7.911 per maand met vergoedingen, € 5.466 netto. Het basisloon is € 56.310 per jaar, betaald in 13 delen; € 99.612 met alle vergoedingen.`, fr: `7 911 € par mois avec indemnités, 5 466 € net. Le salaire de base est de 56 310 € par an, versé en 13 fois ; 99 612 € avec toutes les indemnités.` },
   'polNote.official': {
-    en: `Taxed like any employee, with social insurance and GeSY. No special rules. The head shows the salary an employee would need to take home the same net pay, with your household. The dot is their real gross pay. The Treasury says the President takes home €117 053 a year in 2027; this model is less than €100 away from that.`,
-    nl: `Belast zoals elke werknemer, met sociale verzekering en GeSY. Geen speciale regels. Het hoofdje toont welk loon een werknemer nodig heeft om hetzelfde netto over te houden, met jouw gezin. Het bolletje is hun echte brutoloon. Volgens de Schatkist houdt de president in 2027 € 117.053 per jaar netto over; dit model zit daar minder dan € 100 naast.`,
-    fr: `Imposé comme tout salarié, avec assurance sociale et GeSY. Pas de règle spéciale. La tête montre le salaire dont un salarié aurait besoin pour toucher le même net, avec votre foyer. Le point est leur vrai salaire brut. Selon le Trésor, le président touche 117 053 € net par an en 2027 ; ce modèle en est à moins de 100 €.`,
+    en: `Taxed like any employee, with social insurance and GeSY. No special rules. The head shows the salary an employee would need to take home the same net pay, with your household. The dot is their real gross pay.`,
+    nl: `Belast zoals elke werknemer, met sociale verzekering en GeSY. Geen speciale regels. Het hoofdje toont welk loon een werknemer nodig heeft om hetzelfde netto over te houden, met jouw gezin. Het bolletje is hun echte brutoloon.`,
+    fr: `Imposé comme tout salarié, avec assurance sociale et GeSY. Pas de règle spéciale. La tête montre le salaire dont un salarié aurait besoin pour toucher le même net, avec votre foyer. Le point est leur vrai salaire brut.`,
   },
   'polNote.mp': {
     en: `Taxed like any employee, with social insurance and GeSY. The head shows the salary an employee would need to take home the same net pay. The dot is 12 × the monthly pay with allowances. Travel allowances are not counted.`,
@@ -85,38 +149,179 @@ window.TAX_STRINGS = {
   'src.pol.ag': { en: `Treasury via Sigmalive: state officials' pay 2026`, nl: `Schatkist via Sigmalive: lonen van ambtsdragers 2026`, fr: `Trésor via Sigmalive : rémunérations des responsables publics 2026` },
   'src.pol.speaker': { en: `Treasury via Sigmalive: state officials' pay 2026`, nl: `Schatkist via Sigmalive: lonen van ambtsdragers 2026`, fr: `Trésor via Sigmalive : rémunérations des responsables publics 2026` },
   'src.pol.minister': { en: `Treasury via Sigmalive: state officials' pay 2026`, nl: `Schatkist via Sigmalive: lonen van ambtsdragers 2026`, fr: `Trésor via Sigmalive : rémunérations des responsables publics 2026` },
-  'src.pol.mp': { en: `Kiprinform: MPs' pay 2026`, nl: `Kiprinform: lonen van parlementsleden 2026`, fr: `Kiprinform : rémunération des députés 2026` },
-  bracketTop: { en: `35% rate`, nl: `tarief 35%`, fr: `taux de 35%` },
+  'src.pol.mp': { en: `Sigmalive: MPs' pay 2026`, nl: `Sigmalive: lonen van parlementsleden 2026`, fr: `Sigmalive : rémunération des députés 2026` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: () => `What happens at low pay?`,
-    nl: () => `Wat gebeurt er bij een laag loon?`,
-    fr: () => `Que se passe-t-il aux bas salaires ?`,
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
   },
-  trapBody: {
-    en: (a, b, zero) => `Here, no benefit shrinks as your pay goes up. Social insurance and GeSY are taken from the very first euro: 11.45% from you and 15.4% from your employer. Income tax only starts once you earn more than €22 000 a year after those contributions, so from about ${zero}. The minimum wage is ${a} once you have worked six months for the same employer (€979 before that).`,
-    nl: (a, b, zero) => `Hier is er geen uitkering die kleiner wordt als je loon stijgt. Sociale verzekering en GeSY worden vanaf de allereerste euro ingehouden: 11,45% bij jou en 15,4% bij je werkgever. Inkomstenbelasting begint pas als je meer dan € 22.000 per jaar verdient na die bijdragen, dus vanaf ongeveer ${zero}. Het minimumloon is ${a} zodra je zes maanden bij dezelfde werkgever werkt (daarvoor € 979).`,
-    fr: (a, b, zero) => `Ici, aucune aide ne diminue quand votre salaire augmente. L'assurance sociale et la GeSY sont prélevées dès le premier euro : 11,45% pour vous et 15,4% pour votre employeur. L'impôt ne commence qu'au-delà de 22 000 € par an après ces cotisations, donc à partir d'environ ${zero}. Le salaire minimum est de ${a} après six mois chez le même employeur (979 € avant).`,
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
   },
-  topTitle: {
-    en: (top, cap) => `Why the changes at ${top} and ${cap}?`,
-    nl: (top, cap) => `Waarom de veranderingen bij ${top} en ${cap}?`,
-    fr: (top, cap) => `Pourquoi les changements à ${top} et ${cap} ?`,
+  'zoneBody.taxStart': {
+    en: (z, free, r, fl) => `Below this point you only pay ${fl ? 'your contributions' : 'social insurance and GeSY, and your employer pays its share'}. Income tax starts when what is left after contributions and family deductions passes ${free} a year. The first rate is ${r}.`,
+    nl: (z, free, r, fl) => `Onder dit punt betaal je alleen ${fl ? 'je bijdragen' : 'sociale verzekering en GeSY, en betaalt je werkgever zijn deel'}. Inkomstenbelasting begint als wat overblijft na bijdragen en gezinsaftrek boven ${free} per jaar komt. Het eerste tarief is ${r}.`,
+    fr: (z, free, r, fl) => `En dessous, vous ne payez que ${fl ? 'vos cotisations' : "l'assurance sociale et la GeSY, et votre employeur paie sa part"}. L'impôt commence quand ce qui reste après cotisations et déductions familiales dépasse ${free} par an. Le premier taux est de ${r}.`,
   },
-  topBody: {
-    en: (top, cap, kidsAt, limit) => `Above ${cap}, you and your employer stop paying social insurance on the extra pay (it is capped at €68 904 a year). So each extra euro is taxed 8.8 points less for you. Above ${top}, income tax reaches its highest rate, 35% (from €72 000 of taxable income).${limit ? ` With children there's a trap: once your household earns more than ${limit} gross, both parents lose the whole child deduction${kidsAt ? `, here at ${kidsAt}` : ''}. Earning one euro more can cost you hundreds.` : ''}`,
-    nl: (top, cap, kidsAt, limit) => `Boven ${cap} betalen jij en je werkgever geen sociale verzekering meer op het extra loon (die stopt bij € 68.904 per jaar). Elke extra euro wordt voor jou dus 8,8 punten minder belast. Boven ${top} bereikt de inkomstenbelasting haar hoogste tarief, 35% (vanaf € 72.000 belastbaar inkomen).${limit ? ` Met kinderen is er een valkuil: zodra je gezin meer dan ${limit} bruto verdient, verliezen beide ouders de volledige kinderaftrek${kidsAt ? `, hier bij ${kidsAt}` : ''}. Eén euro meer verdienen kan je honderden euro kosten.` : ''}`,
-    fr: (top, cap, kidsAt, limit) => `Au-delà de ${cap}, vous et votre employeur ne payez plus d'assurance sociale sur le surplus (elle s'arrête à 68 904 € par an). Chaque euro en plus est donc taxé 8,8 points de moins pour vous. Au-delà de ${top}, l'impôt atteint son taux le plus haut, 35% (à partir de 72 000 € de revenu imposable).${limit ? ` Avec des enfants, il y a un piège : dès que votre foyer gagne plus de ${limit} brut, les deux parents perdent toute la déduction pour enfants${kidsAt ? `, ici à ${kidsAt}` : ''}. Gagner un euro de plus peut vous coûter des centaines d'euros.` : ''}`,
+  'zone.band1': {
+    en: `25% rate`,
+    nl: `tarief 25%`,
+    fr: `taux de 25%`,
+  },
+  'zoneTitle.band1': {
+    en: z => `Why does a raise cost more from ${z.from}?`,
+    nl: z => `Waarom kost opslag meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.band1': {
+    en: (z, lim, r0, r1) => `Your taxable income passes ${lim} a year here. Each euro above that is taxed at ${r1} instead of ${r0}. The euros below keep their lower rates.`,
+    nl: (z, lim, r0, r1) => `Je belastbaar inkomen komt hier boven ${lim} per jaar. Elke euro daarboven wordt belast aan ${r1} in plaats van ${r0}. De euro's eronder houden hun lagere tarief.`,
+    fr: (z, lim, r0, r1) => `Votre revenu imposable dépasse ici ${lim} par an. Chaque euro au-delà est taxé à ${r1} au lieu de ${r0}. Les euros en dessous gardent leurs taux plus bas.`,
+  },
+  'zone.band2': {
+    en: `30% rate`,
+    nl: `tarief 30%`,
+    fr: `taux de 30%`,
+  },
+  'zoneTitle.band2': {
+    en: z => `Why does a raise cost more from ${z.from}?`,
+    nl: z => `Waarom kost opslag meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.band2': {
+    en: (z, lim, r0, r1) => `Your taxable income passes ${lim} a year here. Each euro above that is taxed at ${r1} instead of ${r0}. The euros below keep their lower rates.`,
+    nl: (z, lim, r0, r1) => `Je belastbaar inkomen komt hier boven ${lim} per jaar. Elke euro daarboven wordt belast aan ${r1} in plaats van ${r0}. De euro's eronder houden hun lagere tarief.`,
+    fr: (z, lim, r0, r1) => `Votre revenu imposable dépasse ici ${lim} par an. Chaque euro au-delà est taxé à ${r1} au lieu de ${r0}. Les euros en dessous gardent leurs taux plus bas.`,
+  },
+  'zone.band3': {
+    en: `Top rate 35%`,
+    nl: `hoogste tarief 35%`,
+    fr: `taux maximal 35%`,
+  },
+  'zoneTitle.band3': {
+    en: z => `Why does a raise cost more from ${z.from}?`,
+    nl: z => `Waarom kost opslag meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.band3': {
+    en: (z, lim, r0, r1) => `Your taxable income passes ${lim} a year here. Each euro above that is taxed at ${r1} instead of ${r0}. The euros below keep their lower rates. There is no higher rate after this one.`,
+    nl: (z, lim, r0, r1) => `Je belastbaar inkomen komt hier boven ${lim} per jaar. Elke euro daarboven wordt belast aan ${r1} in plaats van ${r0}. De euro's eronder houden hun lagere tarief. Een hoger tarief bestaat niet.`,
+    fr: (z, lim, r0, r1) => `Votre revenu imposable dépasse ici ${lim} par an. Chaque euro au-delà est taxé à ${r1} au lieu de ${r0}. Les euros en dessous gardent leurs taux plus bas. Il n'y a pas de taux plus élevé ensuite.`,
+  },
+  'zone.fifth': {
+    en: `Deduction limit`,
+    nl: `Grens op aftrek`,
+    fr: `Limite de déduction`,
+  },
+  'zoneTitle.fifth': {
+    en: z => `Why does extra income cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra inkomen meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.fifth': {
+    en: () => `You can take contributions off your taxable income for at most one fifth of what you earn. Below this point yours are higher than that, so each extra euro also lets you deduct 20 cents more. Above it, all your contributions fit under the limit, and only the 4% GeSY on extra income is deducted.`,
+    nl: () => `Je mag bijdragen van je belastbaar inkomen aftrekken voor hoogstens een vijfde van wat je verdient. Onder dit punt liggen die van jou hoger, dus met elke extra euro mag je ook 20 cent meer aftrekken. Daarboven passen al je bijdragen onder de grens, en gaat van extra inkomen alleen de 4% GeSY af.`,
+    fr: () => `Vous pouvez retirer vos cotisations de votre revenu imposable pour un cinquième de ce que vous gagnez au plus. En dessous de ce point, les vôtres sont plus élevées : chaque euro en plus permet donc de déduire 20 centimes de plus. Au-delà, toutes vos cotisations passent sous la limite, et seuls les 4% de GeSY sont déduits d'un revenu en plus.`,
+  },
+  'zone.fifth2': {
+    en: `30% rate`,
+    nl: `tarief 30%`,
+    fr: `taux de 30%`,
+  },
+  'zoneTitle.fifth2': {
+    en: z => `Why does extra income cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra inkomen meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.fifth2': {
+    en: (z, lim, r0, r1) => `Two things happen here. Your taxable income passes ${lim} a year, so the rate goes from ${r0} to ${r1}. Around the same point, your contributions drop below one fifth of your income. Until then, each extra euro also let you deduct 20 cents more. Afterwards only the 4% GeSY on extra income is deducted.`,
+    nl: (z, lim, r0, r1) => `Hier gebeuren twee dingen. Je belastbaar inkomen komt boven ${lim} per jaar, dus het tarief gaat van ${r0} naar ${r1}. Rond hetzelfde punt zakken je bijdragen onder een vijfde van je inkomen. Tot dan mocht je met elke extra euro ook 20 cent meer aftrekken. Daarna gaat van extra inkomen alleen de 4% GeSY af.`,
+    fr: (z, lim, r0, r1) => `Deux choses se passent ici. Votre revenu imposable dépasse ${lim} par an : le taux passe de ${r0} à ${r1}. Au même endroit ou presque, vos cotisations tombent sous un cinquième de votre revenu. Jusque-là, chaque euro en plus permettait de déduire 20 centimes de plus. Ensuite, seuls les 4% de GeSY sont déduits d'un revenu en plus.`,
+  },
+  'zone.siCap': {
+    en: `Social insurance stops`,
+    nl: `Sociale verzekering stopt`,
+    fr: `Fin de l'assurance sociale`,
+  },
+  'zoneTitle.siCap': {
+    en: z => `Why does a raise cost less from ${z.from}?`,
+    nl: z => `Waarom kost opslag minder vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle moins à partir de ${z.from} ?`,
+  },
+  'zoneBody.siCap': {
+    en: (z, cap, own, er, fl) => fl ? `The State counts ${cap} a year for your profession, whatever you earn above that. Once your profit is higher, the ${own} for social insurance and training stays the same amount. From here on, extra income only pays GeSY and income tax.` : `Social insurance only counts pay up to ${cap} a year. Above that, you no longer pay the ${own}, and your employer no longer pays its ${er} for social insurance and the two funds. You pay income tax on the share you keep, so your saving is a little smaller.`,
+    nl: (z, cap, own, er, fl) => fl ? `De staat rekent voor jouw beroep met ${cap} per jaar, wat je daarboven ook verdient. Is je winst hoger, dan blijft de ${own} voor sociale verzekering en opleiding hetzelfde bedrag. Vanaf hier betaal je op extra inkomen alleen GeSY en inkomstenbelasting.` : `Sociale verzekering telt alleen loon tot ${cap} per jaar. Daarboven betaal jij de ${own} niet meer, en je werkgever zijn ${er} voor sociale verzekering en de twee fondsen ook niet. Op het deel dat je houdt betaal je wel inkomstenbelasting, dus je wint iets minder.`,
+    fr: (z, cap, own, er, fl) => fl ? `L'État compte ${cap} par an pour votre métier, quoi que vous gagniez au-delà. Une fois votre bénéfice plus élevé, les ${own} d'assurance sociale et de formation restent le même montant. À partir d'ici, un revenu en plus ne paie que la GeSY et l'impôt.` : `L'assurance sociale ne compte que le salaire jusqu'à ${cap} par an. Au-delà, vous ne payez plus les ${own}, et votre employeur ne paie plus ses ${er} d'assurance sociale et de fonds. Vous payez l'impôt sur la part que vous gardez : le gain est donc un peu plus petit.`,
+  },
+  'zone.dedLost': {
+    en: `Deductions lost`,
+    nl: `Aftrek verloren`,
+    fr: `Déductions perdues`,
+  },
+  'zoneTitle.dedLost': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perdez-vous à ${z.from} ?`,
+  },
+  'zoneBody.dedLost': {
+    en: (z, lim, loss, couple, kids, home) => `The ${kids && home ? 'child and housing deductions stop' : kids ? 'child deduction stops' : 'housing deduction stops'} at once when ${couple ? 'you and your partner together earn' : 'you earn'} more than ${lim} gross a year. One euro above the limit costs ${couple ? 'the two of you' : 'you'} ${loss} a year. A small raise that crosses this point can leave you with less.`,
+    nl: (z, lim, loss, couple, kids, home) => `De ${kids && home ? 'aftrek voor kinderen en wonen stopt' : kids ? 'kinderaftrek stopt' : 'woonaftrek stopt'} in één keer als ${couple ? 'jij en je partner samen' : 'je'} meer dan ${lim} bruto per jaar ${couple ? 'verdienen' : 'verdient'}. Eén euro boven de grens kost ${couple ? 'jullie samen' : 'je'} ${loss} per jaar. Met een kleine opslag over dit punt kun je minder overhouden.`,
+    fr: (z, lim, loss, couple, kids, home) => `${kids && home ? 'Les déductions pour enfants et logement s\'arrêtent' : kids ? 'La déduction pour enfants s\'arrête' : 'La déduction logement s\'arrête'} d'un coup quand ${couple ? 'vous et votre partenaire gagnez ensemble' : 'vous gagnez'} plus de ${lim} brut par an. Un euro au-dessus du plafond ${couple ? 'coûte à vous deux' : 'vous coûte'} ${loss} par an. Une petite hausse qui franchit ce point peut vous laisser avec moins.`,
+  },
+  'zone.gesyCap': {
+    en: `GeSY stops`,
+    nl: `GeSY stopt`,
+    fr: `Fin de la GeSY`,
+  },
+  'zoneTitle.gesyCap': {
+    en: z => `Why does a raise cost less from ${z.from}?`,
+    nl: z => `Waarom kost opslag minder vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle moins à partir de ${z.from} ?`,
+  },
+  'zoneBody.gesyCap': {
+    en: (z, cap, fl) => `The health contribution GeSY only counts income up to ${cap} a year. Above that, ${fl ? 'you pay no more of it' : 'neither you nor your employer pays more of it'}.`,
+    nl: (z, cap, fl) => `De gezondheidsbijdrage GeSY telt alleen inkomen tot ${cap} per jaar. Daarboven ${fl ? 'betaal je er niets meer van bij' : 'betalen jij en je werkgever er niets meer van bij'}.`,
+    fr: (z, cap, fl) => `La cotisation santé GeSY ne compte que le revenu jusqu'à ${cap} par an. Au-delà, ${fl ? 'vous n\'en payez pas plus' : 'ni vous ni votre employeur n\'en payez plus'}.`,
   },
 
   // Tax components
   'comp.er': { en: `Employer contributions`, nl: `Werkgeversbijdragen`, fr: `Cotisations patronales` },
   'comp.ee': { en: `Social insurance and GeSY`, nl: `Sociale verzekering en GeSY`, fr: `Assurance sociale et GeSY` },
+  'comp.sf': {
+    en: `Your contributions`,
+    nl: `Je bijdragen`,
+    fr: `Vos cotisations`,
+  },
+  'comp.cit': {
+    en: `Company tax`,
+    nl: `Vennootschapsbelasting`,
+    fr: `Impôt sur les sociétés`,
+  },
+  'comp.sdc': {
+    en: `Defence contribution on dividends`,
+    nl: `Defensiebijdrage op dividend`,
+    fr: `Contribution de défense sur dividendes`,
+  },
   'comp.ir': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
-  'comp.kids': { en: `Child deduction`, nl: `Kinderaftrek`, fr: `Déduction pour enfants` },
-  kidsReceived: { en: `+ Child deduction`, nl: `+ Kinderaftrek`, fr: `+ Déduction pour enfants` },
-  kidsLost: { en: `Child deduction your pay costs the household`, nl: `Kinderaftrek die je loon het gezin kost`, fr: `Déduction pour enfants que votre salaire fait perdre au foyer` },
+  'comp.kids': {
+    en: `Child and housing deductions`,
+    nl: `Aftrek voor kinderen en wonen`,
+    fr: `Déductions enfants et logement`,
+  },
+  kidsReceived: {
+    en: `+ Child and housing deductions`,
+    nl: `+ Aftrek voor kinderen en wonen`,
+    fr: `+ Déductions enfants et logement`,
+  },
+  kidsLost: {
+    en: `Deductions your pay costs the household`,
+    nl: `Aftrek die je loon het gezin kost`,
+    fr: `Déductions que votre salaire fait perdre au foyer`,
+  },
   'bd.erSi': { en: `Employer social insurance`, nl: `Sociale verzekering werkgever`, fr: `Assurance sociale patronale` },
   'bd.erFunds': { en: `Redundancy and training funds`, nl: `Ontslag- en opleidingsfonds`, fr: `Fonds de licenciement et de formation` },
   'bd.erCoh': { en: `Social Cohesion Fund`, nl: `Fonds voor sociale cohesie`, fr: `Fonds de cohésion sociale` },
@@ -125,6 +330,46 @@ window.TAX_STRINGS = {
   'bd.eeGesy': { en: `GeSY health contribution`, nl: `GeSY-gezondheidsbijdrage`, fr: `Cotisation santé GeSY` },
   'bd.contrib': { en: `Contributions deducted`, nl: `Afgetrokken bijdragen`, fr: `Cotisations déduites` },
   'bd.taxable': { en: `Taxable income`, nl: `Belastbaar inkomen`, fr: `Revenu imposable` },
+  'f.kidsLost': {
+    en: `Deductions your income costs the household`,
+    nl: `Aftrek die je inkomen het gezin kost`,
+    fr: `Déductions que votre revenu fait perdre au foyer`,
+  },
+  'bd.flSi': {
+    en: `Social insurance`,
+    nl: `Sociale verzekering`,
+    fr: `Assurance sociale`,
+  },
+  'bd.flHrd': {
+    en: `Training levy`,
+    nl: `Opleidingsbijdrage`,
+    fr: `Contribution formation`,
+  },
+  'bd.ltdPay': {
+    en: `Salary the company pays you`,
+    nl: `Loon dat de vennootschap je betaalt`,
+    fr: `Salaire versé par la société`,
+  },
+  'bd.erLtd': {
+    en: `Contributions paid by the company`,
+    nl: `Bijdragen betaald door de vennootschap`,
+    fr: `Cotisations payées par la société`,
+  },
+  'bd.eeLtd': {
+    en: `Contributions on your salary`,
+    nl: `Bijdragen op je loon`,
+    fr: `Cotisations sur votre salaire`,
+  },
+  'bd.profit': {
+    en: `Company profit`,
+    nl: `Winst van de vennootschap`,
+    fr: `Bénéfice de la société`,
+  },
+  'bd.divGesy': {
+    en: `GeSY on the dividend`,
+    nl: `GeSY op het dividend`,
+    fr: `GeSY sur le dividende`,
+  },
 
   // Tooltips
   'tip.f12': {
@@ -139,9 +384,94 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In Cyprus each person pays their own income tax. Couples don't file together. Since 2026, each spouse or civil partner can take the full child amount off their own income. But only as long as the couple earns less than the family limit together, before tax (€100 000 with 1 or 2 children). Here, your share = what the household pays in tax − what it would pay if you earned nothing.`,
-    nl: `In Cyprus betaalt elke persoon zijn eigen inkomstenbelasting. Koppels doen geen gezamenlijke aangifte. Sinds 2026 mag elke echtgenoot of geregistreerde partner het volledige kinderbedrag van het eigen inkomen aftrekken. Maar alleen zolang het koppel samen minder verdient dan de gezinsgrens, vóór belasting (€ 100.000 met 1 of 2 kinderen). Hier is jouw deel = wat het gezin aan belasting betaalt − wat het zou betalen als jij niets verdiende.`,
-    fr: `À Chypre, chacun paie son propre impôt sur le revenu. Les couples ne font pas de déclaration commune. Depuis 2026, chaque conjoint ou partenaire civil peut retirer le montant complet pour enfants de son propre revenu. Mais seulement tant que le couple gagne ensemble moins que le plafond familial, avant impôt (100 000 € avec 1 ou 2 enfants). Ici, votre part = ce que le foyer paie en impôt − ce qu'il paierait si vous ne gagniez rien.`,
+    en: `In Cyprus each person pays their own income tax. Couples don't file together, so a partner without income changes nothing for the tax bands. Only the child and housing deductions look at both of you. Each partner gets them in full, as long as you earn at most €100 000 gross together (€150 000 with 3 or 4 children, €200 000 with 5 or more). Here, your share = what the household pays in tax − what it would pay if you earned nothing.`,
+    nl: `In Cyprus betaalt elke persoon zijn eigen inkomstenbelasting. Koppels doen geen gezamenlijke aangifte, dus een partner zonder inkomen verandert niets aan de belastingschijven. Alleen de aftrek voor kinderen en wonen kijkt naar jullie allebei. Elke partner krijgt die volledig, zolang jullie samen hoogstens € 100.000 bruto verdienen (€ 150.000 met 3 of 4 kinderen, € 200.000 met 5 of meer). Hier is jouw deel = wat het gezin aan belasting betaalt − wat het zou betalen als jij niets verdiende.`,
+    fr: `À Chypre, chacun paie son propre impôt sur le revenu. Les couples ne font pas de déclaration commune : un partenaire sans revenu ne change donc rien aux tranches. Seules les déductions pour enfants et logement vous regardent tous les deux. Chacun les reçoit en entier, tant que vous gagnez ensemble au plus 100 000 € brut (150 000 € avec 3 ou 4 enfants, 200 000 € avec 5 ou plus). Ici, votre part = ce que le foyer paie en impôt − ce qu'il paierait si vous ne gagniez rien.`,
+  },
+  'tip.size': {
+    en: (home, one, two) => `New in 2026. Rent, or the interest on a loan for your main home, comes off your taxable income, up to ${home} a year per person. In a couple, each of you can take that amount. Your gross income must stay within ${one} if you live without a partner or children, or ${two} for a couple or a family with 1 or 2 children. We assume you pay enough to use the full amount.`,
+    nl: (home, one, two) => `Nieuw in 2026. Huur, of de rente op een lening voor je hoofdwoning, gaat van je belastbaar inkomen af, tot ${home} per jaar en per persoon. In een koppel mag elk van jullie dat bedrag aftrekken. Je bruto-inkomen mag niet hoger zijn dan ${one} als je zonder partner of kinderen leeft, of ${two} voor een koppel of een gezin met 1 of 2 kinderen. We gaan ervan uit dat je genoeg betaalt om het hele bedrag te gebruiken.`,
+    fr: (home, one, two) => `Nouveau en 2026. Le loyer, ou les intérêts d'un prêt pour votre résidence principale, se retire de votre revenu imposable, jusqu'à ${home} par an et par personne. En couple, chacun peut retirer ce montant. Votre revenu brut ne doit pas dépasser ${one} si vous vivez sans partenaire ni enfant, ou ${two} pour un couple ou une famille de 1 ou 2 enfants. Nous supposons que vous payez assez pour utiliser tout le montant.`,
+  },
+  'tip.sf': {
+    en: (base, gcap) => `Social insurance 16.6% and a training levy of 0.5%, on ${base} a year for your profession, or on your real profit if it is lower. GeSY 4% on your real profit up to ${gcap}. You pay both halves yourself, because nobody pays the other half for you.`,
+    nl: (base, gcap) => `Sociale verzekering 16,6% en een opleidingsbijdrage van 0,5%, op ${base} per jaar voor jouw beroep, of op je echte winst als die lager is. GeSY 4% op je echte winst tot ${gcap}. Je betaalt alles zelf, want niemand betaalt een deel voor jou.`,
+    fr: (base, gcap) => `Assurance sociale 16,6% et contribution formation 0,5%, sur ${base} par an pour votre métier, ou sur votre bénéfice réel s'il est plus bas. GeSY 4% sur votre bénéfice réel jusqu'à ${gcap}. Vous payez tout vous-même, car personne n'en paie une part pour vous.`,
+  },
+  'tip.sfLtd': {
+    en: (pay) => `The company pays 15.4% on top of your salary of ${pay}, and 11.45% comes off that salary. You also pay 2.65% GeSY on the dividend.`,
+    nl: (pay) => `De vennootschap betaalt 15,4% bovenop je loon van ${pay}, en van dat loon gaat 11,45% af. Je betaalt ook 2,65% GeSY op het dividend.`,
+    fr: (pay) => `La société paie 15,4% en plus de votre salaire de ${pay}, et 11,45% se retirent de ce salaire. Vous payez aussi 2,65% de GeSY sur le dividende.`,
+  },
+  'tip.flSi': {
+    en: (base, cap) => `16.6% of the income the State sets for each profession: here ${base} a year (52 weeks). If your real profit is lower, you can ask to pay on that instead, with proof from an accountant. The page does so. You may pay on more, up to ${cap}, for a higher pension. Other jobs have other amounts, from €331 a week for farmers to €596 for builders.`,
+    nl: (base, cap) => `16,6% van het inkomen dat de staat per beroep vastlegt: hier ${base} per jaar (52 weken). Is je echte winst lager, dan kun je vragen om daarop te betalen, met een bewijs van een boekhouder. De pagina doet dat. Je mag op meer betalen, tot ${cap}, voor een hoger pensioen. Andere beroepen hebben andere bedragen, van € 331 per week voor boeren tot € 596 voor bouwvakkers.`,
+    fr: (base, cap) => `16,6% du revenu que l'État fixe pour chaque métier : ici ${base} par an (52 semaines). Si votre bénéfice réel est plus bas, vous pouvez demander à payer sur celui-ci, avec une preuve d'un comptable. La page le fait. Vous pouvez payer sur plus, jusqu'à ${cap}, pour une meilleure retraite. D'autres métiers ont d'autres montants, de 331 € par semaine pour les agriculteurs à 596 € pour le bâtiment.`,
+  },
+  'tip.flHrd': {
+    en: `New in 2026: 0.5% for the training authority (HRDA), on the same income as social insurance. In return you can follow subsidised courses.`,
+    nl: `Nieuw in 2026: 0,5% voor de opleidingsdienst (HRDA), op hetzelfde inkomen als de sociale verzekering. In ruil kun je gesubsidieerde opleidingen volgen.`,
+    fr: `Nouveau en 2026 : 0,5% pour l'organisme de formation (HRDA), sur le même revenu que l'assurance sociale. En échange, vous avez accès à des formations subventionnées.`,
+  },
+  'tip.flGesy': {
+    en: (cap) => `4% of your real profit, up to ${cap} a year, for GeSY, the public health system.`,
+    nl: (cap) => `4% van je echte winst, tot ${cap} per jaar, voor GeSY, het openbare gezondheidsstelsel.`,
+    fr: (cap) => `4% de votre bénéfice réel, jusqu'à ${cap} par an, pour la GeSY, le système public de santé.`,
+  },
+  'tip.flContrib': {
+    en: `Contributions come off your income before tax, but never more than one fifth of it. If you pay more than a fifth, you pay income tax on the rest of them.`,
+    nl: `Bijdragen gaan van je inkomen af vóór de belasting, maar nooit voor meer dan een vijfde ervan. Betaal je meer dan een vijfde, dan betaal je op de rest inkomstenbelasting.`,
+    fr: `Les cotisations se retirent de votre revenu avant impôt, mais jamais pour plus d'un cinquième. Si vous payez plus d'un cinquième, vous payez l'impôt sur le reste.`,
+  },
+  'tip.fifth': {
+    en: `One fifth of your income`,
+    nl: `Een vijfde van je inkomen`,
+    fr: `Un cinquième de votre revenu`,
+  },
+  'tip.flTaxable': {
+    en: v => `The part of your income that income tax is worked out on, once contributions are taken off${v}. The child and housing deductions also come off it, shown on their own line.`,
+    nl: v => `Het deel van je inkomen waarop de inkomstenbelasting berekend wordt, na aftrek van bijdragen${v}. De aftrek voor kinderen en wonen gaat er ook af, op een eigen regel.`,
+    fr: v => `La part de votre revenu sur laquelle l'impôt est calculé, une fois les cotisations retirées${v}. Les déductions pour enfants et logement s'y retirent aussi, sur leur propre ligne.`,
+  },
+  'tip.irLtd': {
+    en: `Your salary stays under the tax-free amount, and dividends don't pay income tax. So there is none here.`,
+    nl: `Je loon blijft onder het belastingvrije bedrag, en op dividend is er geen inkomstenbelasting. Dus betaal je er hier geen.`,
+    fr: `Votre salaire reste sous le montant sans impôt, et les dividendes ne paient pas l'impôt sur le revenu. Il n'y en a donc pas ici.`,
+  },
+  'tip.ltdPay': {
+    en: (pay) => `The page assumes a salary of ${pay} a year, the amount on which nobody pays income tax. Below that turnover, everything goes to your salary and there is no dividend.`,
+    nl: (pay) => `De pagina gaat uit van een loon van ${pay} per jaar, het bedrag waarop niemand inkomstenbelasting betaalt. Is de omzet te laag daarvoor, dan gaat alles naar je loon en is er geen dividend.`,
+    fr: (pay) => `La page suppose un salaire de ${pay} par an, le montant sur lequel personne ne paie d'impôt. Si le chiffre d'affaires ne suffit pas, tout va au salaire et il n'y a pas de dividende.`,
+  },
+  'tip.profit': {
+    en: `Turnover minus your salary and the contributions the company pays on it. No other costs are counted.`,
+    nl: `Omzet min je loon en de bijdragen die de vennootschap daarop betaalt. Andere kosten tellen niet mee.`,
+    fr: `Chiffre d'affaires moins votre salaire et les cotisations que la société paie dessus. Aucun autre coût n'est compté.`,
+  },
+  'tip.cit': {
+    en: `Companies pay 15% on their profit since 2026 (12.5% before).`,
+    nl: `Vennootschappen betalen sinds 2026 15% op hun winst (vroeger 12,5%).`,
+    fr: `Les sociétés paient 15% sur leur bénéfice depuis 2026 (12,5% avant).`,
+  },
+  'tip.sdc': {
+    en: `The Special Defence Contribution: 5% on dividends from profits made since 2026 (17% on older profits). People who moved to Cyprus often don't pay it for their first 17 years ("non-dom").`,
+    nl: `De speciale defensiebijdrage: 5% op dividend uit winst van 2026 en later (17% op oudere winst). Wie naar Cyprus verhuisde, betaalt ze de eerste 17 jaar vaak niet ("non-dom").`,
+    fr: `La contribution spéciale de défense : 5% sur les dividendes tirés des bénéfices réalisés depuis 2026 (17% sur les plus anciens). Les personnes venues s'installer à Chypre ne la paient souvent pas les 17 premières années (« non-dom »).`,
+  },
+  'tip.divGesy': {
+    en: (cap) => `2.65% of the dividend, until your salary and dividend together reach ${cap} a year.`,
+    nl: (cap) => `2,65% van het dividend, tot je loon en dividend samen ${cap} per jaar bereiken.`,
+    fr: (cap) => `2,65% du dividende, jusqu'à ce que votre salaire et votre dividende atteignent ensemble ${cap} par an.`,
+  },
+  'tip.netFl': {
+    en: calc => `The money left for you over the year${calc}. Turnover − contributions − income tax + the child and housing deductions.`,
+    nl: calc => `Het geld dat je over het jaar overhoudt${calc}. Omzet − bijdragen − inkomstenbelasting + de aftrek voor kinderen en wonen.`,
+    fr: calc => `L'argent qui vous reste sur l'année${calc}. Chiffre d'affaires − cotisations − impôt + les déductions pour enfants et logement.`,
+  },
+  'tip.netLtd': {
+    en: calc => `Your net salary plus your net dividend over the year${calc}.`,
+    nl: calc => `Je nettoloon plus je nettodividend over het jaar${calc}.`,
+    fr: calc => `Votre salaire net plus votre dividende net sur l'année${calc}.`,
   },
   'tip.costShort': { en: `Your gross salary plus what your employer pays on top: social insurance (8.8%), funds (1.7%), Social Cohesion (2%) and GeSY (2.9%).`, nl: `Je brutoloon plus wat je werkgever erbovenop betaalt: sociale verzekering (8,8%), fondsen (1,7%), sociale cohesie (2%) en GeSY (2,9%).`, fr: `Votre salaire brut plus ce que votre employeur paie en plus : assurance sociale (8,8%), fonds (1,7%), cohésion sociale (2%) et GeSY (2,9%).` },
   'tip.er': {
@@ -190,9 +520,9 @@ window.TAX_STRINGS = {
     fr: `Vous ne payez pas d'impôt sur ce qui part à l'assurance sociale, à la GeSY, à une caisse de prévoyance (épargne d'entreprise) ou à une assurance vie, jusqu'à un cinquième de votre revenu. Les 11,45% d'un salarié restent toujours sous cette limite.`,
   },
   'tip.taxable': {
-    en: v => `The part of your pay that income tax is worked out on: gross pay minus social insurance and GeSY${v}. The child deduction also comes off it, shown on its own line.`,
-    nl: v => `Het deel van je loon waarop de inkomstenbelasting berekend wordt: brutoloon min sociale verzekering en GeSY${v}. De kinderaftrek gaat er ook af, op een eigen regel.`,
-    fr: v => `La part de votre salaire sur laquelle l'impôt est calculé : salaire brut moins assurance sociale et GeSY${v}. La déduction pour enfants s'y retire aussi, sur sa propre ligne.`,
+    en: v => `The part of your pay that income tax is worked out on: gross pay minus social insurance and GeSY${v}. The child and housing deductions also come off it, shown on their own line.`,
+    nl: v => `Het deel van je loon waarop de inkomstenbelasting berekend wordt: brutoloon min sociale verzekering en GeSY${v}. De aftrek voor kinderen en wonen gaat er ook af, op een eigen regel.`,
+    fr: v => `La part de votre salaire sur laquelle l'impôt est calculé : salaire brut moins assurance sociale et GeSY${v}. Les déductions pour enfants et logement s'y retirent aussi, sur leur propre ligne.`,
   },
   'tip.irShort': {
     en: `No tax on the first €22 000 of taxable income. Each euro above that is taxed at 20%, then 25%, 30%, and 35% above €72 000. These rates apply since 1 January 2026.`,
@@ -200,26 +530,40 @@ window.TAX_STRINGS = {
     fr: `Pas d'impôt sur les premiers 22 000 € de revenu imposable. Chaque euro au-delà est taxé à 20%, puis 25%, 30%, et 35% au-delà de 72 000 €. Ces taux s'appliquent depuis le 1er janvier 2026.`,
   },
   'tip.irM': {
-    en: `2026 rates. Each rate only applies to the part of income inside its band: 0% up to €22 000, 20% up to €32 000, 25% up to €42 000, 30% up to €72 000, 35% above. This is before the child deduction, which has its own line. Your partner's tax doesn't change with your pay.`,
-    nl: `Tarieven 2026. Elk tarief geldt alleen op het deel van het inkomen in die schijf: 0% tot € 22.000, 20% tot € 32.000, 25% tot € 42.000, 30% tot € 72.000, 35% daarboven. Dit is vóór de kinderaftrek, die een eigen regel heeft. De belasting van je partner verandert niet met jouw loon.`,
-    fr: `Taux 2026. Chaque taux ne s'applique qu'à la part du revenu dans sa tranche : 0% jusqu'à 22 000 €, 20% jusqu'à 32 000 €, 25% jusqu'à 42 000 €, 30% jusqu'à 72 000 €, 35% au-delà. C'est avant la déduction pour enfants, qui a sa propre ligne. L'impôt de votre conjoint ne change pas avec votre salaire.`,
+    en: `2026 rates. Each rate only applies to the part of income inside its band: 0% up to €22 000, 20% up to €32 000, 25% up to €42 000, 30% up to €72 000, 35% above. This is before the child and housing deductions, which have their own line.`,
+    nl: `Tarieven 2026. Elk tarief geldt alleen op het deel van het inkomen in die schijf: 0% tot € 22.000, 20% tot € 32.000, 25% tot € 42.000, 30% tot € 72.000, 35% daarboven. Dit is vóór de aftrek voor kinderen en wonen, die een eigen regel heeft.`,
+    fr: `Taux 2026. Chaque taux ne s'applique qu'à la part du revenu dans sa tranche : 0% jusqu'à 22 000 €, 20% jusqu'à 32 000 €, 25% jusqu'à 42 000 €, 30% jusqu'à 72 000 €, 35% au-delà. C'est avant les déductions pour enfants et logement, qui ont leur propre ligne.`,
   },
   'tip.irIncome': { en: `Gross pay`, nl: `Brutoloon`, fr: `Salaire brut` },
-  'tip.irPerson': { en: `Income tax before the child deduction`, nl: `Inkomstenbelasting vóór kinderaftrek`, fr: `Impôt avant déduction pour enfants` },
+  'tip.irPerson': { en: `Income tax before those deductions`, nl: `Inkomstenbelasting vóór die aftrek`, fr: `Impôt avant ces déductions` },
   'tip.irYours': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
   'tip.kids': {
-    en: (a, b, c, lim) => `New in 2026. Each parent pays no tax on part of their income: ${a} for the first child, ${b} for the second and ${c} for each child after that (children up to 18, students up to 24). A single parent gets twice as much. It only counts if the family earns at most ${lim} gross (€100 000 with 1 or 2 children, €150 000 with 3 or 4, €200 000 with 5 or more). The first €22 000 is already tax-free, so below that it saves you nothing.`,
-    nl: (a, b, c, lim) => `Nieuw in 2026. Elke ouder betaalt geen belasting op een deel van zijn inkomen: ${a} voor het eerste kind, ${b} voor het tweede en ${c} voor elk volgend kind (kinderen tot 18, studenten tot 24). Een alleenstaande ouder krijgt het dubbele. Het telt alleen als het gezin hoogstens ${lim} bruto verdient (€ 100.000 met 1 of 2 kinderen, € 150.000 met 3 of 4, € 200.000 met 5 of meer). De eerste € 22.000 is al belastingvrij, dus daaronder bespaar je er niets mee.`,
-    fr: (a, b, c, lim) => `Nouveau en 2026. Chaque parent ne paie pas d'impôt sur une partie de son revenu : ${a} pour le premier enfant, ${b} pour le deuxième et ${c} pour chacun des suivants (enfants jusqu'à 18 ans, étudiants jusqu'à 24 ans). Un parent seul a droit au double. Cela ne compte que si le foyer gagne au plus ${lim} brut (100 000 € avec 1 ou 2 enfants, 150 000 € avec 3 ou 4, 200 000 € avec 5 ou plus). Les premiers 22 000 € sont déjà sans impôt : en dessous, vous n'y gagnez rien.`,
+    en: (a, b, c, home) => `New in 2026. These amounts come off your taxable income. Per parent: ${a} for the first child, ${b} for the second and ${c} for each child after that. A single parent gets double. For rent or home loan interest: up to ${home} per person. If your gross family income is even one euro above the limit, you get none of it. The first €22 000 is tax-free anyway, so below that it saves you nothing.`,
+    nl: (a, b, c, home) => `Nieuw in 2026. Deze bedragen gaan van je belastbaar inkomen af. Per ouder: ${a} voor het eerste kind, ${b} voor het tweede en ${c} voor elk volgend kind. Een alleenstaande ouder krijgt het dubbele. Voor huur of rente op een woonlening: tot ${home} per persoon. Ligt je bruto gezinsinkomen ook maar één euro boven de grens, dan krijg je niets. De eerste € 22.000 is sowieso belastingvrij, dus daaronder bespaar je er niets mee.`,
+    fr: (a, b, c, home) => `Nouveau en 2026. Ces montants se retirent de votre revenu imposable. Par parent : ${a} pour le premier enfant, ${b} pour le deuxième et ${c} pour chacun des suivants. Un parent seul a droit au double. Pour le loyer ou les intérêts d'un prêt immobilier : jusqu'à ${home} par personne. Si votre revenu familial brut dépasse le plafond, même d'un euro, vous n'avez droit à rien. Les premiers 22 000 € sont de toute façon sans impôt : en dessous, vous n'y gagnez rien.`,
   },
   'tip.kidsFamily': { en: `Family gross income`, nl: `Bruto gezinsinkomen`, fr: `Revenu brut du foyer` },
-  'tip.kidsPer': { en: `Deduction per parent`, nl: `Aftrek per ouder`, fr: `Déduction par parent` },
+  'tip.kidsPer': {
+    en: `Child deduction per parent`,
+    nl: `Kinderaftrek per ouder`,
+    fr: `Déduction enfants par parent`,
+  },
+  'tip.homePer': {
+    en: `Housing deduction per person`,
+    nl: `Woonaftrek per persoon`,
+    fr: `Déduction logement par personne`,
+  },
+  'tip.kidsLimit': {
+    en: `Income limit`,
+    nl: `Inkomensgrens`,
+    fr: `Plafond de revenu`,
+  },
   'tip.kidsSaved': { en: `Tax saved by the household`, nl: `Belasting bespaard door het gezin`, fr: `Impôt économisé par le foyer` },
   'tip.kidsWithout': { en: `Saved if you earned nothing`, nl: `Bespaard als jij niets verdiende`, fr: `Économisé sans vos revenus` },
   'tip.kidsLost': {
-    en: lim => `Your family earns more than ${lim} gross, so neither parent gets the child deduction.`,
-    nl: lim => `Je gezin verdient meer dan ${lim} bruto, dus geen van beide ouders krijgt de kinderaftrek.`,
-    fr: lim => `Votre foyer gagne plus de ${lim} brut : aucun des parents n'a droit à la déduction pour enfants.`,
+    en: lim => `Your gross family income is above ${lim}, so these deductions are lost.`,
+    nl: lim => `Je bruto gezinsinkomen ligt boven ${lim}, dus deze aftrek valt weg.`,
+    fr: lim => `Votre revenu familial brut dépasse ${lim} : ces déductions sont perdues.`,
   },
   'tip.vatM': {
     en: `Some things have lower VAT: 9% for restaurants, hotels and some services, and 5%, 3% or 0% for food, medicines, books and many basics. So the real VAT you pay is likely lower than this.`,
@@ -227,9 +571,9 @@ window.TAX_STRINGS = {
     fr: `Certaines choses ont une TVA plus basse : 9% pour les restaurants, hôtels et certains services, et 5%, 3% ou 0% pour l'alimentation, les médicaments, les livres et beaucoup de produits de base. La TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `The money that reaches your bank account over the year${calc}. Gross − social insurance and GeSY − income tax + the child deduction.`,
-    nl: calc => `Het geld dat over het jaar op je rekening komt${calc}. Bruto − sociale verzekering en GeSY − inkomstenbelasting + de kinderaftrek.`,
-    fr: calc => `L'argent qui arrive sur votre compte sur l'année${calc}. Brut − assurance sociale et GeSY − impôt + la déduction pour enfants.`,
+    en: calc => `The money that reaches your bank account over the year${calc}. Gross − social insurance and GeSY − income tax + the child and housing deductions.`,
+    nl: calc => `Het geld dat over het jaar op je rekening komt${calc}. Bruto − sociale verzekering en GeSY − inkomstenbelasting + de aftrek voor kinderen en wonen.`,
+    fr: calc => `L'argent qui arrive sur votre compte sur l'année${calc}. Brut − assurance sociale et GeSY − impôt + les déductions pour enfants et logement.`,
   },
 
   // Rules used
@@ -259,76 +603,93 @@ window.TAX_STRINGS = {
       `Prélevé sur votre paie. Assurance sociale <span class="num">8,8%</span> sur le salaire jusqu'à 68 904 € par an. GeSY <span class="num">2,65%</span> sur le salaire jusqu'à 180 000 €. Vous ne payez pas d'impôt sur ces montants, tant qu'avec les versements du même type ils restent sous un cinquième de votre revenu.`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `3 · Freelancer`, li: [
+      `Social insurance <span class="num">16.6%</span> and a training levy <span class="num">0.5%</span> on an income set per profession, from 5 January 2026 to 3 January 2027. For accountants, economists, lawyers and other professionals: <span class="num">€485.67</span> a week in the first ten years (<span class="num">€25 255</span> a year), then <span class="num">€982.38</span> a week (<span class="num">€51 084</span> a year). If your real profit is lower, you can ask to pay on that.`,
+      `GeSY <span class="num">4%</span> on your real profit up to €180 000. Contributions come off your taxable income for at most one fifth of it.`,
+      `One-person company: <span class="num">15%</span> company tax on the profit, then <span class="num">5%</span> defence contribution and <span class="num">2.65%</span> GeSY on the dividend. We assume a salary of €22 000 and that all profit is paid out.`,
+    ] },
+    nl: { h: `3 · Zelfstandige`, li: [
+      `Sociale verzekering <span class="num">16,6%</span> en een opleidingsbijdrage <span class="num">0,5%</span> op een inkomen dat per beroep vastligt, van 5 januari 2026 tot 3 januari 2027. Voor boekhouders, economen, advocaten en andere vrije beroepen: <span class="num">€ 485,67</span> per week in de eerste tien jaar (<span class="num">€ 25.255</span> per jaar), daarna <span class="num">€ 982,38</span> per week (<span class="num">€ 51.084</span> per jaar). Is je echte winst lager, dan kun je vragen om daarop te betalen.`,
+      `GeSY <span class="num">4%</span> op je echte winst tot € 180.000. Bijdragen gaan van je belastbaar inkomen af voor hoogstens een vijfde ervan.`,
+      `Eenpersoonsvennootschap: <span class="num">15%</span> vennootschapsbelasting op de winst, daarna <span class="num">5%</span> defensiebijdrage en <span class="num">2,65%</span> GeSY op het dividend. We gaan uit van een loon van € 22.000 en van winst die volledig wordt uitgekeerd.`,
+    ] },
+    fr: { h: `3 · Indépendant`, li: [
+      `Assurance sociale <span class="num">16,6%</span> et contribution formation <span class="num">0,5%</span> sur un revenu fixé par métier, du 5 janvier 2026 au 3 janvier 2027. Pour les comptables, économistes, avocats et autres professions libérales : <span class="num">485,67 €</span> par semaine les dix premières années (<span class="num">25 255 €</span> par an), puis <span class="num">982,38 €</span> par semaine (<span class="num">51 084 €</span> par an). Si votre bénéfice réel est plus bas, vous pouvez demander à payer sur celui-ci.`,
+      `GeSY <span class="num">4%</span> sur votre bénéfice réel jusqu'à 180 000 €. Les cotisations se retirent de votre revenu imposable pour un cinquième de celui-ci au plus.`,
+      `Société d'une personne : <span class="num">15%</span> d'impôt sur le bénéfice, puis <span class="num">5%</span> de contribution de défense et <span class="num">2,65%</span> de GeSY sur le dividende. Nous supposons un salaire de 22 000 € et un bénéfice versé en entier.`,
+    ] },
+  },
   'ref.ir': {
-    en: br => ({ h: `3 · Income tax`, li: [
+    en: br => ({ h: `4 · Income tax`, li: [
       `Rates on taxable income:${br}`,
       `The 2026 reform, voted in December 2025, raised the tax-free part from €19 500 to €22 000, and the 35% rate now starts at €72 000 instead of €60 000.`,
-      `Also new but not counted here: up to €2 000 per person off taxable income for rent or mortgage interest on your home, and €1 000 for green home upgrades or an electric car. The same family income limits apply (€40 000 for a single person without children).`,
     ] }),
-    nl: br => ({ h: `3 · Inkomstenbelasting`, li: [
+    nl: br => ({ h: `4 · Inkomstenbelasting`, li: [
       `Tarieven op het belastbaar inkomen:${br}`,
       `De hervorming van 2026, gestemd in december 2025, trok het belastingvrije deel op van € 19.500 naar € 22.000, en het tarief van 35% begint nu bij € 72.000 in plaats van € 60.000.`,
-      `Ook nieuw maar hier niet meegeteld: tot € 2.000 per persoon minder belastbaar inkomen voor huur of hypotheekrente op je woning, en € 1.000 voor groene verbouwingen of een elektrische auto. Dezelfde grenzen op het gezinsinkomen gelden (€ 40.000 voor een alleenstaande zonder kinderen).`,
     ] }),
-    fr: br => ({ h: `3 · Impôt sur le revenu`, li: [
+    fr: br => ({ h: `4 · Impôt sur le revenu`, li: [
       `Taux sur le revenu imposable :${br}`,
       `La réforme de 2026, votée en décembre 2025, a fait passer la part sans impôt de 19 500 € à 22 000 €, et le taux de 35% commence maintenant à 72 000 € au lieu de 60 000 €.`,
-      `Aussi nouveau mais non compté ici : jusqu'à 2 000 € par personne retirés du revenu imposable pour le loyer ou les intérêts d'emprunt de votre logement, et 1 000 € pour une rénovation écologique ou une voiture électrique. Les mêmes plafonds de revenu familial s'appliquent (40 000 € pour une personne seule sans enfant).`,
     ] }),
   },
   'ref.kids': {
-    en: { h: `4 · Children`, li: [
-      `Each parent pays no tax on <span class="num">€1 000</span> of income for the first child, <span class="num">€1 250</span> for the second, <span class="num">€1 500</span> for each child after that. A single parent gets twice that.`,
-      `Only if the family earns at most <span class="num">€100 000</span> gross (1 or 2 children), <span class="num">€150 000</span> (3 or 4) or <span class="num">€200 000</span> (5 or more). One euro above, and the whole deduction is lost.`,
+    en: { h: `5 · Children and housing`, li: [
+      `Off the taxable income of each parent: <span class="num">€1 000</span> for the first child, <span class="num">€1 250</span> for the second, <span class="num">€1 500</span> for each child after that. A single parent gets double. It counts for children under 18, pupils under 20, soldiers under 21 and students under 24.`,
+      `Rent or interest on a loan for your main home: up to <span class="num">€2 000</span> per person. Rent must be paid by bank, card or another electronic way.`,
+      `Gross family income must be at most <span class="num">€40 000</span> (living without partner or child), <span class="num">€100 000</span> (couple, or 1 or 2 children), <span class="num">€150 000</span> (3 or 4) or <span class="num">€200 000</span> (5 or more). One euro above, and all of it is lost.`,
     ] },
-    nl: { h: `4 · Kinderen`, li: [
-      `Elke ouder betaalt geen belasting op <span class="num">€ 1.000</span> inkomen voor het eerste kind, <span class="num">€ 1.250</span> voor het tweede, <span class="num">€ 1.500</span> voor elk volgend kind. Een alleenstaande ouder krijgt het dubbele.`,
-      `Alleen als het gezin hoogstens <span class="num">€ 100.000</span> bruto verdient (1 of 2 kinderen), <span class="num">€ 150.000</span> (3 of 4) of <span class="num">€ 200.000</span> (5 of meer). Eén euro meer, en de hele aftrek is weg.`,
+    nl: { h: `5 · Kinderen en wonen`, li: [
+      `Van het belastbaar inkomen van elke ouder gaat af: <span class="num">€ 1.000</span> voor het eerste kind, <span class="num">€ 1.250</span> voor het tweede, <span class="num">€ 1.500</span> voor elk volgend kind. Een alleenstaande ouder krijgt het dubbele. Het telt voor kinderen onder 18, scholieren onder 20, soldaten onder 21 en studenten onder 24.`,
+      `Huur of rente op een lening voor je hoofdwoning: tot <span class="num">€ 2.000</span> per persoon. Huur moet je betalen via de bank, met een kaart of op een andere elektronische manier.`,
+      `Het bruto gezinsinkomen mag hoogstens <span class="num">€ 40.000</span> zijn (zonder partner of kind), <span class="num">€ 100.000</span> (koppel, of 1 of 2 kinderen), <span class="num">€ 150.000</span> (3 of 4) of <span class="num">€ 200.000</span> (5 of meer). Eén euro meer, en alles is weg.`,
     ] },
-    fr: { h: `4 · Enfants`, li: [
-      `Chaque parent ne paie pas d'impôt sur <span class="num">1 000 €</span> de revenu pour le premier enfant, <span class="num">1 250 €</span> pour le deuxième, <span class="num">1 500 €</span> pour chacun des suivants. Un parent seul a droit au double.`,
-      `Seulement si le foyer gagne au plus <span class="num">100 000 €</span> brut (1 ou 2 enfants), <span class="num">150 000 €</span> (3 ou 4) ou <span class="num">200 000 €</span> (5 ou plus). Un euro de plus, et toute la déduction est perdue.`,
+    fr: { h: `5 · Enfants et logement`, li: [
+      `À retirer du revenu imposable de chaque parent : <span class="num">1 000 €</span> pour le premier enfant, <span class="num">1 250 €</span> pour le deuxième, <span class="num">1 500 €</span> pour chacun des suivants. Un parent seul a droit au double. Cela vaut pour les enfants de moins de 18 ans, les élèves de moins de 20 ans, les soldats de moins de 21 ans et les étudiants de moins de 24 ans.`,
+      `Loyer ou intérêts d'un prêt pour votre résidence principale : jusqu'à <span class="num">2 000 €</span> par personne. Le loyer doit être payé par virement, carte ou autre moyen électronique.`,
+      `Le revenu familial brut doit être d'au plus <span class="num">40 000 €</span> (sans partenaire ni enfant), <span class="num">100 000 €</span> (couple, ou 1 ou 2 enfants), <span class="num">150 000 €</span> (3 ou 4) ou <span class="num">200 000 €</span> (5 ou plus). Un euro de plus, et tout est perdu.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `5 · VAT on spending`, li: [
+    en: { h: `6 · VAT on spending`, li: [
       `Normal rate <span class="num">19%</span>. We apply it to all your net pay, as if you spent all of it. Some things have lower rates: 9%, 5% and 3%. Move the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 19% that's 19 / 119 = <span class="num">15.97%</span> of what you pay.`,
     ] },
-    nl: { h: `5 · Btw op uitgaven`, li: [
+    nl: { h: `6 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">19%</span>. We passen het toe op je hele nettoloon, alsof je alles uitgeeft. Sommige dingen hebben lagere tarieven: 9%, 5% en 3%. Verschuif de schuifregelaar om andere tarieven te proberen.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 19% is dat 19 / 119 = <span class="num">15,97%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `5 · TVA sur les dépenses`, li: [
+    fr: { h: `6 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">19%</span>. Nous l'appliquons à tout votre salaire net, comme si vous le dépensiez entièrement. Certaines choses ont des taux plus bas : 9%, 5% et 3%. Déplacez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 19%, cela fait 19 / 119 = <span class="num">15,97%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `6 · Government and Parliament`, li: [
+    en: { h: `7 · Government and Parliament`, li: [
       `Monthly pay with allowances since January 2026: President <span class="num">€14 401</span>, minister <span class="num">€9 343</span>, MP <span class="num">€7 911</span>. They also get a 13th payment of their basic pay.`,
       `They pay social insurance, GeSY and the normal income tax, like any employee.`,
     ] },
-    nl: { h: `6 · Regering en parlement`, li: [
+    nl: { h: `7 · Regering en parlement`, li: [
       `Maandloon met vergoedingen sinds januari 2026: president <span class="num">€ 14.401</span>, minister <span class="num">€ 9.343</span>, parlementslid <span class="num">€ 7.911</span>. Ze krijgen ook een 13de betaling van hun basisloon.`,
       `Ze betalen sociale verzekering, GeSY en de gewone inkomstenbelasting, zoals elke werknemer.`,
     ] },
-    fr: { h: `6 · Gouvernement et Parlement`, li: [
+    fr: { h: `7 · Gouvernement et Parlement`, li: [
       `Rémunération mensuelle avec indemnités depuis janvier 2026 : président <span class="num">14 401 €</span>, ministre <span class="num">9 343 €</span>, député <span class="num">7 911 €</span>. Ils touchent aussi un 13e versement de leur salaire de base.`,
       `Ils paient l'assurance sociale, la GeSY et l'impôt normal, comme tout salarié.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Child benefit (it depends on the family's income the year before, and a 2027 reform is coming). The single-parent allowance and the guaranteed minimum income, which also depend on what you own and your housing. The housing and green deductions. The 8% holiday fund, which only a few employers still pay. Provident funds (work savings plans). The 20% and 50% tax breaks for people who start their first job in Cyprus after living abroad.`,
+      `Child benefit (it depends on the family's income the year before, and a 2027 reform is coming). The single-parent allowance and the guaranteed minimum income, which also depend on what you own and your housing. The deductions for green home works or an electric car (up to €1 000) and for home insurance (up to €500). The 8% holiday fund, which only a few employers still pay. Provident funds (work savings plans). The 20% and 50% tax breaks for people who start their first job in Cyprus after living abroad.`,
       `The amounts are the tax for the whole year, as settled in the yearly tax return, with the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Kinderbijslag (die hangt af van het gezinsinkomen van het jaar ervoor, en er komt een hervorming in 2027). De toelage voor alleenstaande ouders en het gewaarborgd minimuminkomen, die ook afhangen van wat je bezit en hoe je woont. De aftrek voor wonen en groene investeringen. Het vakantiefonds van 8%, dat nog maar weinig werkgevers betalen. Voorzorgsfondsen (spaarplannen via het werk). De belastingvoordelen van 20% en 50% voor wie na een verblijf in het buitenland een eerste job in Cyprus begint.`,
+      `Kinderbijslag (die hangt af van het gezinsinkomen van het jaar ervoor, en er komt een hervorming in 2027). De toelage voor alleenstaande ouders en het gewaarborgd minimuminkomen, die ook afhangen van wat je bezit en hoe je woont. De aftrek voor groene verbouwingen of een elektrische auto (tot € 1.000) en voor een woningverzekering (tot € 500). Het vakantiefonds van 8%, dat nog maar weinig werkgevers betalen. Voorzorgsfondsen (spaarplannen via het werk). De belastingvoordelen van 20% en 50% voor wie na een verblijf in het buitenland een eerste job in Cyprus begint.`,
       `De bedragen zijn de belasting voor het hele jaar, zoals afgerekend in de jaarlijkse aangifte, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les allocations familiales (elles dépendent du revenu du foyer de l'année précédente, et une réforme arrive en 2027). L'allocation de parent seul et le revenu minimum garanti, qui dépendent aussi de ce que vous possédez et de votre logement. Les déductions logement et vertes. Le fonds de congés de 8%, que peu d'employeurs paient encore. Les caisses de prévoyance (épargne d'entreprise). Les avantages fiscaux de 20% et 50% pour un premier emploi à Chypre après avoir vécu à l'étranger.`,
+      `Les allocations familiales (elles dépendent du revenu du foyer de l'année précédente, et une réforme arrive en 2027). L'allocation de parent seul et le revenu minimum garanti, qui dépendent aussi de ce que vous possédez et de votre logement. Les déductions pour travaux écologiques ou voiture électrique (jusqu'à 1 000 €) et pour l'assurance du logement (jusqu'à 500 €). Le fonds de congés de 8%, que peu d'employeurs paient encore. Les caisses de prévoyance (épargne d'entreprise). Les avantages fiscaux de 20% et 50% pour un premier emploi à Chypre après avoir vécu à l'étranger.`,
       `Les montants sont l'impôt de toute l'année, tel que réglé dans la déclaration annuelle, avec le même salaire chaque mois.`,
     ] },
   },
@@ -346,46 +707,94 @@ window.TAX_STRINGS = {
 
   'src.scale': { en: `Business in Cyprus: income tax scale 2026`, nl: `Business in Cyprus: belastingschaal 2026`, fr: `Business in Cyprus : barème 2026` },
   'src.reform': { en: `Grant Thornton: Cyprus tax reform 2026`, nl: `Grant Thornton: Cypriotische belastinghervorming 2026`, fr: `Grant Thornton : réforme fiscale chypriote 2026` },
+  'src.faq': {
+    en: `Tax Department: questions and answers on the 2026 reform (English translation)`,
+    nl: `Belastingdienst: vragen en antwoorden over de hervorming van 2026 (Engelse vertaling)`,
+    fr: `Administration fiscale : questions et réponses sur la réforme 2026 (traduction anglaise)`,
+  },
+  'src.selfMin': {
+    en: `Social Insurance Services: income set per profession, 2026`,
+    nl: `Sociale verzekering: vastgelegd inkomen per beroep, 2026`,
+    fr: `Assurances sociales : revenu fixé par métier, 2026`,
+  },
+  'src.selfPay': {
+    en: `Social Insurance Services: self-employed contributions 2026`,
+    nl: `Sociale verzekering: bijdragen zelfstandigen 2026`,
+    fr: `Assurances sociales : cotisations des indépendants 2026`,
+  },
+  'src.selfReal': {
+    en: `Business in Cyprus: paying on real income`,
+    nl: `Business in Cyprus: betalen op het echte inkomen`,
+    fr: `Business in Cyprus : payer sur le revenu réel`,
+  },
+  'src.company': {
+    en: `Andersen: company tax and dividends 2026`,
+    nl: `Andersen: vennootschapsbelasting en dividend 2026`,
+    fr: `Andersen : impôt des sociétés et dividendes 2026`,
+  },
   'src.kidsDed': { en: `PG Economides: 2026 personal tax changes`, nl: `PG Economides: wijzigingen personenbelasting 2026`, fr: `PG Economides : changements de l'impôt des personnes 2026` },
   'src.si': { en: `KPMG via Mondaq: insurable earnings 2026`, nl: `KPMG via Mondaq: verzekerbaar loon 2026`, fr: `KPMG via Mondaq : rémunération assurable 2026` },
   'src.si13': { en: `eurofast: 13th salary and social insurance`, nl: `eurofast: 13de maand en sociale verzekering`, fr: `eurofast : 13e mois et assurance sociale` },
-  'src.gesy': { en: `Employer payroll contributions 2026`, nl: `Werkgeversbijdragen 2026`, fr: `Cotisations patronales 2026` },
+  'src.gesy': {
+    en: `Andersen: Doing Business Guide 2026`,
+    nl: `Andersen: Doing Business Guide 2026`,
+    fr: `Andersen : Doing Business Guide 2026`,
+  },
   'src.minWage': { en: `Harris Kyriakides: minimum wage 2026`, nl: `Harris Kyriakides: minimumloon 2026`, fr: `Harris Kyriakides : salaire minimum 2026` },
-  'src.wages': { en: `Cyprus Mail: CYSTAT earnings Q1 2026`, nl: `Cyprus Mail: CYSTAT-lonen K1 2026`, fr: `Cyprus Mail : salaires CYSTAT T1 2026` },
+  'src.wages': {
+    en: `Cyprus Mail: CYSTAT earnings 2025`,
+    nl: `Cyprus Mail: CYSTAT-lonen 2025`,
+    fr: `Cyprus Mail : salaires CYSTAT 2025`,
+  },
   'src.vat': { en: `PwC: Cyprus other taxes (VAT)`, nl: `PwC: andere belastingen in Cyprus (btw)`, fr: `PwC : autres impôts à Chypre (TVA)` },
   'src.polPay': { en: `Treasury via Sigmalive: state officials' pay 2026`, nl: `Schatkist via Sigmalive: lonen van ambtsdragers 2026`, fr: `Trésor via Sigmalive : rémunérations des responsables publics 2026` },
-  'src.mpPay': { en: `Kiprinform: MPs' pay 2026`, nl: `Kiprinform: lonen van parlementsleden 2026`, fr: `Kiprinform : rémunération des députés 2026` },
+  'src.mpPay': { en: `Sigmalive: MPs' pay 2026`, nl: `Sigmalive: lonen van parlementsleden 2026`, fr: `Sigmalive : rémunération des députés 2026` },
 
   // Known gaps and caveats
-  'gap.kidsCliff': {
-    en: `Here the child deduction disappears all at once when the family earns more than the limit (€100 000, €150 000 or €200 000). Sources only say "up to", so we don't know for sure if it stops at once or shrinks little by little.`,
-    nl: `Hier verdwijnt de kinderaftrek in één keer zodra het gezin meer verdient dan de grens (€ 100.000, € 150.000 of € 200.000). De bronnen zeggen alleen "tot", dus we weten niet zeker of hij in één keer stopt of stap voor stap kleiner wordt.`,
-    fr: `Ici, la déduction pour enfants disparaît d'un coup quand le foyer gagne plus que le plafond (100 000 €, 150 000 € ou 200 000 €). Les sources disent seulement « jusqu'à » : nous ne savons pas avec certitude si elle s'arrête d'un coup ou diminue peu à peu.`,
-  },
-  'gap.singleParent': {
-    en: `Here a single parent gets the child deduction twice. Two tax advisers say so; we didn't find it in the law itself.`,
-    nl: `Hier krijgt een alleenstaande ouder de kinderaftrek dubbel. Twee belastingadviseurs zeggen dat; we vonden het niet in de wet zelf.`,
-    fr: `Ici, un parent seul a droit deux fois à la déduction pour enfants. Deux cabinets fiscaux le disent ; nous ne l'avons pas trouvé dans la loi elle-même.`,
-  },
-  'gap.kidsAge': {
-    en: `Every child you enter counts for the deduction. By law, it only counts for children under 18 and students up to 24.`,
-    nl: `Elk kind dat je invoert telt mee voor de aftrek. Volgens de wet telt het alleen voor kinderen onder 18 en studenten tot 24 jaar.`,
-    fr: `Chaque enfant saisi compte pour la déduction. Selon la loi, elle ne vaut que pour les enfants de moins de 18 ans et les étudiants jusqu'à 24 ans.`,
-  },
   'gap.si13': {
     en: `With 13 salaries, social insurance on the 13th one only applies up to what's left of the yearly maximum (€68 904). A payroll firm explains it that way; we didn't find it in the law.`,
     nl: `Met 13 maandlonen geldt de sociale verzekering op de 13de maand alleen tot wat er van het jaarlijkse maximum (€ 68.904) overblijft. Een loonbureau legt het zo uit; we vonden het niet in de wet.`,
     fr: `Avec 13 salaires, l'assurance sociale sur le 13e ne s'applique que jusqu'à ce qui reste du maximum annuel (68 904 €). Un cabinet de paie l'explique ainsi ; nous ne l'avons pas trouvé dans la loi.`,
   },
   'gap.deductions': {
-    en: `Only social insurance and GeSY are taken off your taxable income, within the one-fifth limit. Not counted: provident fund and life insurance payments (they share that limit), and the new deductions for housing (up to €2 000) and green spending (up to €1 000).`,
-    nl: `Alleen sociale verzekering en GeSY gaan van je belastbaar inkomen af, binnen de grens van een vijfde. Niet meegeteld: betalingen aan een voorzorgsfonds of levensverzekering (die vallen onder dezelfde grens), en de nieuwe aftrek voor wonen (tot € 2.000) en groene uitgaven (tot € 1.000).`,
-    fr: `Seules l'assurance sociale et la GeSY sont retirées de votre revenu imposable, dans la limite d'un cinquième. Non comptés : les versements à une caisse de prévoyance ou une assurance vie (ils partagent cette limite), et les nouvelles déductions logement (jusqu'à 2 000 €) et dépenses vertes (jusqu'à 1 000 €).`,
+    en: `Not counted: payments to a provident fund or life insurance (they share the one-fifth limit), green home works or an electric car (up to €1 000) and home insurance (up to €500).`,
+    nl: `Niet meegeteld: betalingen aan een voorzorgsfonds of levensverzekering (die vallen onder dezelfde grens van een vijfde), groene verbouwingen of een elektrische auto (tot € 1.000) en een woningverzekering (tot € 500).`,
+    fr: `Non comptés : les versements à une caisse de prévoyance ou une assurance vie (ils partagent la limite d'un cinquième), les travaux écologiques ou une voiture électrique (jusqu'à 1 000 €) et l'assurance du logement (jusqu'à 500 €).`,
   },
-  'gap.median': {
-    en: `The median wage is €1 968 a month: half of employees earn more, half earn less. It is CYSTAT's 2025 figure as reported in the press. The average (€2 601) is an early figure for January to March 2026.`,
-    nl: `Het mediaanloon is € 1.968 per maand: de helft van de werknemers verdient meer, de helft minder. Het is het cijfer van CYSTAT voor 2025, zoals de pers het meldde. Het gemiddelde (€ 2.601) is een voorlopig cijfer voor januari tot maart 2026.`,
-    fr: `Le salaire médian est de 1 968 € par mois : la moitié des salariés gagnent plus, l'autre moitié moins. C'est le chiffre CYSTAT 2025 repris par la presse. La moyenne (2 601 €) est un chiffre provisoire pour janvier à mars 2026.`,
+  'gap.wages': {
+    en: `The median (€1 953 a month) and the average (€2 591) are CYSTAT's figures for 2025, as reported in the press in October 2026. The provisional average for April to June 2026 is €2 548.`,
+    nl: `De mediaan (€ 1.953 per maand) en het gemiddelde (€ 2.591) zijn cijfers van CYSTAT voor 2025, zoals de pers ze in oktober 2026 meldde. Het voorlopige gemiddelde voor april tot juni 2026 is € 2.548.`,
+    fr: `La médiane (1 953 € par mois) et la moyenne (2 591 €) sont les chiffres CYSTAT de 2025, repris par la presse en octobre 2026. La moyenne provisoire d'avril à juin 2026 est de 2 548 €.`,
+  },
+  'gap.dedUse': {
+    en: `Every child you enter counts, whatever the age. For housing, we count the full €2 000 per person, so a couple needs at least €4 000 a year of rent or interest. Married or not, a couple is treated as married.`,
+    nl: `Elk kind dat je invoert telt mee, op welke leeftijd ook. Voor wonen tellen we de volle € 2.000 per persoon, dus een koppel moet minstens € 4.000 huur of rente per jaar betalen. We behandelen elk koppel als getrouwd.`,
+    fr: `Chaque enfant saisi compte, quel que soit son âge. Pour le logement, nous comptons les 2 000 € complets par personne : un couple doit donc payer au moins 4 000 € de loyer ou d'intérêts par an. Tout couple est traité comme marié.`,
+  },
+  'gap.familyIncome': {
+    en: `The income limit covers all income of the family, such as rent, interest and dividends. We only count the pay you enter, or your turnover as a freelancer.`,
+    nl: `De inkomensgrens geldt voor alle inkomsten van het gezin, zoals huur, rente en dividend. We tellen alleen het loon dat je invoert, of je omzet als zelfstandige.`,
+    fr: `Le plafond porte sur tous les revenus de la famille, comme les loyers, intérêts et dividendes. Nous ne comptons que le salaire saisi, ou votre chiffre d'affaires si vous êtes indépendant.`,
+  },
+  'gap.flBase': {
+    en: `Freelancers pay social insurance on the amount set for their profession, even when they earn more. Some guides say you pay on your real income once it is higher (up to €68 904). We follow the official tables. We didn't find the rule in the law itself.`,
+    nl: `Zelfstandigen betalen sociale verzekering op het bedrag van hun beroep, ook als ze meer verdienen. Sommige gidsen zeggen dat je op je echte inkomen betaalt zodra dat hoger is (tot € 68.904). Wij volgen de officiële tabellen. De regel zelf vonden we niet in de wet.`,
+    fr: `Les indépendants paient l'assurance sociale sur le montant fixé pour leur métier, même s'ils gagnent plus. Certains guides disent que l'on paie sur le revenu réel dès qu'il est plus élevé (jusqu'à 68 904 €). Nous suivons les tableaux officiels. Nous n'avons pas trouvé la règle dans la loi elle-même.`,
+  },
+  'gap.flDeduct': {
+    en: `We take the 0.5% training levy off a freelancer's taxable income together with the other contributions, within the one-fifth limit. No source confirms how it is treated. It changes the result by less than €100 a year.`,
+    nl: `We trekken de opleidingsbijdrage van 0,5% samen met de andere bijdragen af van het belastbaar inkomen van een zelfstandige, binnen de grens van een vijfde. Geen enkele bron bevestigt dat. Het scheelt minder dan € 100 per jaar.`,
+    fr: `Nous retirons la contribution formation de 0,5% du revenu imposable d'un indépendant avec les autres cotisations, dans la limite d'un cinquième. Aucune source ne le confirme. L'effet est de moins de 100 € par an.`,
+  },
+  'gap.ltd': {
+    en: `The company is a simple case: a salary of €22 000, all profit paid out the same year, an owner who counts as living in Cyprus for good, no accounting costs. A "non-dom" owner doesn't pay the 5% on dividends.`,
+    nl: `De vennootschap is een eenvoudig geval: een loon van € 22.000, alle winst in hetzelfde jaar uitgekeerd, een eigenaar die voor de fiscus blijvend in Cyprus woont, geen boekhoudkosten. Een "non-dom" eigenaar betaalt de 5% op dividend niet.`,
+    fr: `La société est un cas simple : un salaire de 22 000 €, tout le bénéfice versé la même année, un propriétaire installé durablement à Chypre pour le fisc, pas de frais de comptabilité. Un propriétaire « non-dom » ne paie pas les 5% sur les dividendes.`,
+  },
+  'gap.next': {
+    en: `In December 2026 the press reported a new social insurance ceiling of €1 404 a week (€6 084 a month). We take it as the one for 2027, but found no official notice. This page uses the official 2026 ceiling: €1 325 a week.`,
+    nl: `In december 2026 meldde de pers een nieuw plafond voor de sociale verzekering: € 1.404 per week (€ 6.084 per maand). We gaan ervan uit dat het voor 2027 geldt, maar vonden geen officieel bericht. Deze pagina gebruikt het officiële plafond van 2026: € 1.325 per week.`,
+    fr: `En décembre 2026, la presse a annoncé un nouveau plafond d'assurance sociale : 1 404 € par semaine (6 084 € par mois). Nous pensons qu'il vaut pour 2027, mais n'avons trouvé aucun avis officiel. Cette page utilise le plafond officiel de 2026 : 1 325 € par semaine.`,
   },
   'gap.minWage': {
     en: `The minimum wage line is €1 088. It is owed after six months with the same employer. In the first six months, you can be paid €979.`,
@@ -398,9 +807,9 @@ window.TAX_STRINGS = {
     fr: `La rémunération des responsables publics vaut 12 fois le montant mensuel du Trésor. Nous laissons de côté leur 13e versement du salaire de base, car leur salaire de base n'est pas publié, sauf pour les députés.`,
   },
   'gap.officialTax': {
-    en: `Our net pay for officials is €200 to €600 a month higher than the net the Treasury publishes (President €9 759 against €9 145, MP €5 652 against €5 466). The gap is probably other amounts taken from their pay that we don't know about, such as payments into a pension or widows' fund.`,
-    nl: `Ons netto voor ambtsdragers ligt € 200 tot € 600 per maand hoger dan het netto dat de Schatkist publiceert (president € 9.759 tegenover € 9.145, parlementslid € 5.652 tegenover € 5.466). Het verschil zijn waarschijnlijk andere inhoudingen op hun loon die we niet kennen, zoals betalingen aan een pensioen- of weduwenfonds.`,
-    fr: `Notre net pour les responsables publics est de 200 € à 600 € par mois plus haut que le net publié par le Trésor (président 9 759 € contre 9 145 €, député 5 652 € contre 5 466 €). L'écart vient sans doute d'autres retenues sur leur paie que nous ne connaissons pas, comme des versements à une caisse de pension ou de veuves.`,
+    en: `Our net pay for officials is about €200 to €600 a month higher than the net the Treasury publishes. They pay extra into a pension or benefit scheme (3% for MPs, unknown for the others), which we don't count.`,
+    nl: `Ons netto voor ambtsdragers ligt ongeveer € 200 tot € 600 per maand hoger dan het netto dat de Schatkist publiceert. Ze betalen extra aan een pensioen- of uitkeringsregeling (3% voor parlementsleden, onbekend voor de anderen), en die tellen we niet mee.`,
+    fr: `Notre net pour les responsables publics est d'environ 200 € à 600 € par mois plus haut que le net publié par le Trésor. Ils cotisent en plus à un régime de pension ou de prestations (3% pour les députés, inconnu pour les autres), que nous ne comptons pas.`,
   },
   'gap.notIncl': {
     en: `Benefits, the holiday fund, provident funds and the first-job tax breaks are left out. See "What's not included".`,

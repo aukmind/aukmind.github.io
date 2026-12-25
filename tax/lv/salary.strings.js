@@ -2,18 +2,19 @@ window.TAX_STRINGS = {
   title: { en: `Latvian Buying Power`, nl: `Letse koopkracht`, fr: `Pouvoir d'achat en Lettonie` },
   eyebrow: { en: `Latvia · income year 2026 · employee`, nl: `Letland · inkomstenjaar 2026 · werknemer`, fr: `Lettonie · revenus 2026 · salarié` },
   eyebrowMinister: { en: `Latvia · income year 2026 · minister`, nl: `Letland · inkomstenjaar 2026 · minister`, fr: `Lettonie · revenus 2026 · ministre` },
+  'f.eyebrow': { en: `Latvia · income year 2026 · freelancer`, nl: `Letland · inkomstenjaar 2026 · zelfstandige`, fr: `Lettonie · revenus 2026 · indépendant` },
   lead: {
-    en: `Every tax on a Latvian salary in 2026, from what your employer pays to what you can buy: social insurance (VSAOI), the solidarity tax on high pay, income tax (IIN) with its non-taxable minimum, the relief for children and VAT.`,
-    nl: `Alle belastingen op een Lets loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen: sociale verzekering (VSAOI), de solidariteitsbelasting op hoge lonen, inkomstenbelasting (IIN) met haar belastingvrije minimum, de aftrek voor kinderen en btw.`,
-    fr: `Tous les prélèvements sur un salaire letton en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : assurance sociale (VSAOI), impôt de solidarité sur les hauts salaires, impôt sur le revenu (IIN) et son minimum non imposable, l'abattement pour enfants et la TVA.`,
+    en: `Every tax on a Latvian salary in 2026, from what your employer pays to what you can buy: social insurance (VSAOI), the solidarity tax on high pay, income tax (IIN) with its non-taxable minimum, the relief for dependants and VAT.`,
+    nl: `Alle belastingen op een Lets loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen: sociale verzekering (VSAOI), de solidariteitsbelasting op hoge lonen, inkomstenbelasting (IIN) met haar belastingvrije minimum, de aftrek voor personen ten laste en btw.`,
+    fr: `Tous les prélèvements sur un salaire letton en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : assurance sociale (VSAOI), impôt de solidarité sur les hauts salaires, impôt sur le revenu (IIN) et son minimum non imposable, l'abattement pour personnes à charge et la TVA.`,
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
+  under3: { en: `of which under 3`, nl: `waarvan jonger dan 3`, fr: `dont moins de 3 ans` },
   coupleHint: {
-    en: `Each of you is taxed on your own. The tax break for each child goes to one parent only, so we give it to whoever saves the most.`,
-    nl: `Elk van jullie wordt apart belast. Het belastingvoordeel voor elk kind gaat maar naar één ouder, dus geven we het aan wie het meest bespaart.`,
-    fr: `Chacun est imposé séparément. L'avantage fiscal de chaque enfant ne va qu'à un parent : nous le donnons à celui qui économise le plus.`,
+    en: `Each of you is taxed on your own. The tax break for each child goes to one parent only: we give it to whoever saves the most. If one of you doesn't work and you have a child under 3, the other gets one more tax break.`,
+    nl: `Elk van jullie wordt apart belast. Het belastingvoordeel voor elk kind gaat maar naar één ouder: we geven het aan wie het meest bespaart. Werkt een van jullie niet en heb je een kind jonger dan 3, dan krijgt de ander een extra voordeel.`,
+    fr: `Chacun est imposé séparément. L'avantage fiscal de chaque enfant ne va qu'à un parent : nous le donnons à celui qui économise le plus. Si l'un de vous ne travaille pas et que vous avez un enfant de moins de 3 ans, l'autre reçoit un avantage de plus.`,
   },
   region: { en: `Region`, nl: `Regio`, fr: `Région` },
   vatStandard: { en: `(Latvian standard rate is 21%)`, nl: `(het Letse normale tarief is 21%)`, fr: `(le taux normal letton est de 21%)` },
@@ -34,9 +35,9 @@ window.TAX_STRINGS = {
     fr: `Salaire de toute l'année 2026, gelé au niveau de 2025.`,
   },
   'tip.ministerRules': {
-    en: `Latvian officials get a base salary times a multiplier for each job: 7 for the Prime Minister, the President and the Speaker of the Saeima (Latvia's parliament), 6.2 for a minister. The 2026 budget froze these salaries at the 2025 level: € 8,659 a month for the Prime Minister, € 7,670 for a minister, € 4,330 for a member of the Saeima. They pay social insurance and income tax like anyone. Members of the Saeima can also get money for housing and travel, about € 512 a month on average for those who ask for it (not counted here).`,
-    nl: `Letse ambtsdragers krijgen een basisloon maal een vermenigvuldiger per functie: 7 voor de premier, de president en de voorzitter van de Saeima (het Letse parlement), 6,2 voor een minister. De begroting van 2026 bevroor deze lonen op het niveau van 2025: € 8.659 per maand voor de premier, € 7.670 voor een minister, € 4.330 voor een lid van de Saeima. Ze betalen sociale verzekering en inkomstenbelasting zoals iedereen. Leden van de Saeima kunnen ook geld krijgen voor huisvesting en reizen, gemiddeld ongeveer € 512 per maand voor wie het aanvraagt (hier niet meegeteld).`,
-    fr: `Les responsables lettons touchent un salaire de base multiplié par un coefficient propre à chaque poste : 7 pour le Premier ministre, le président et le président de la Saeima (le parlement letton), 6,2 pour un ministre. Le budget 2026 a gelé ces salaires au niveau de 2025 : 8 659 € par mois pour le Premier ministre, 7 670 € pour un ministre, 4 330 € pour un député. Ils paient l'assurance sociale et l'impôt comme tout le monde. Les députés peuvent aussi recevoir de l'argent pour le logement et les déplacements, environ 512 € par mois en moyenne pour ceux qui le demandent (non compté ici).`,
+    en: `Latvian officials get a base salary (€ 1,237.06 in 2026) times a multiplier for each job: 7 for the Prime Minister, the President and the Speaker of the Saeima (Latvia's parliament), 6.2 for a minister, 3.5 for a member of the Saeima. That gives € 8,659 a month for the Prime Minister, € 7,670 for a minister and € 4,330 for a member of the Saeima. They pay social insurance and income tax like anyone. Not counted here: money for representation costs (20% of the salary for the Prime Minister and ministers), and money for housing and travel for members of the Saeima, about € 512 a month on average for those who ask for it.`,
+    nl: `Letse ambtsdragers krijgen een basisloon (€ 1.237,06 in 2026) maal een vermenigvuldiger per functie: 7 voor de premier, de president en de voorzitter van de Saeima (het Letse parlement), 6,2 voor een minister, 3,5 voor een lid van de Saeima. Dat geeft € 8.659 per maand voor de premier, € 7.670 voor een minister en € 4.330 voor een lid van de Saeima. Ze betalen sociale verzekering en inkomstenbelasting zoals iedereen. Niet meegeteld: geld voor representatiekosten (20% van het loon voor de premier en ministers), en geld voor huisvesting en reizen voor leden van de Saeima, gemiddeld ongeveer € 512 per maand voor wie het aanvraagt.`,
+    fr: `Les responsables lettons touchent un salaire de base (1 237,06 € en 2026) multiplié par un coefficient propre à chaque poste : 7 pour le Premier ministre, le président et le président de la Saeima (le parlement letton), 6,2 pour un ministre, 3,5 pour un député. Cela donne 8 659 € par mois pour le Premier ministre, 7 670 € pour un ministre et 4 330 € pour un député. Ils paient l'assurance sociale et l'impôt comme tout le monde. Non comptés ici : l'argent pour les frais de représentation (20% du salaire pour le Premier ministre et les ministres), et celui pour le logement et les déplacements des députés, environ 512 € par mois en moyenne pour ceux qui le demandent.`,
   },
   'bd.minGross': { en: `Official salary`, nl: `Ambtsloon`, fr: `Salaire de la fonction` },
   'bd.stateCost': { en: `Total paid by the State`, nl: `Totaal betaald door de staat`, fr: `Total payé par l'État` },
@@ -55,20 +56,24 @@ window.TAX_STRINGS = {
   'stat.pm': { en: `Prime Minister`, nl: `Premier`, fr: `Premier ministre` },
   'stat.minister': { en: `Minister`, nl: `Minister`, fr: `Ministre` },
   'stat.mp': { en: `Member of the Saeima`, nl: `Lid van de Saeima`, fr: `Député de la Saeima` },
-  'pol.stat.pm': { en: `Salary 2026, same as the President and the Speaker`, nl: `Loon 2026, zoals de president en de voorzitter van de Saeima`, fr: `Salaire 2026, comme le président et le président de la Saeima` },
+  'pol.stat.pm': {
+    en: `Salary 2026, same as the President and the Speaker. Andris Kulbergs since May 2026`,
+    nl: `Loon 2026, zoals de president en de voorzitter van de Saeima. Andris Kulbergs sinds mei 2026`,
+    fr: `Salaire 2026, comme le président et le président de la Saeima. Andris Kulbergs depuis mai 2026`,
+  },
   'pol.stat.minister': { en: `Salary 2026`, nl: `Loon 2026`, fr: `Salaire 2026` },
   'pol.stat.mp': { en: `Salary 2026, without extra jobs and expense money`, nl: `Loon 2026, zonder extra functies en onkostengeld`, fr: `Salaire 2026, sans fonctions en plus ni argent pour frais` },
   'polTitle.gov': { en: `Other public offices, gross pay`, nl: `Andere openbare ambten, brutoloon`, fr: `Autres fonctions publiques, rémunération brute` },
   'pol.president': { en: `President of Latvia`, nl: `President van Letland`, fr: `Président de la Lettonie` },
   'polNote.pm': {
-    en: `Taxed like any employee, with social insurance and income tax. No untaxed extras. The face sits at the salary an employee in your household would need to take home the same amount. The dot is their real pay before tax.`,
-    nl: `Belast zoals elke werknemer, met sociale verzekering en inkomstenbelasting. Geen onbelaste extra's. Het gezichtje staat op het loon dat een werknemer met jouw gezin nodig heeft om hetzelfde netto over te houden. Het bolletje is hun echte loon vóór belasting.`,
-    fr: `Imposé comme tout salarié, avec assurance sociale et impôt. Aucun extra non imposé. Le visage est placé au salaire qu'un salarié avec votre foyer devrait toucher pour garder le même net. Le point est leur vraie paie avant impôts.`,
+    en: `Taxed like any employee, with social insurance and income tax. Money for representation costs (20% of the salary) is not counted. The face sits at the salary an employee in your household would need to take home the same amount. The dot is their real pay before tax.`,
+    nl: `Belast zoals elke werknemer, met sociale verzekering en inkomstenbelasting. Geld voor representatiekosten (20% van het loon) telt niet mee. Het gezichtje staat op het loon dat een werknemer met jouw gezin nodig heeft om hetzelfde netto over te houden. Het bolletje is hun echte loon vóór belasting.`,
+    fr: `Imposé comme tout salarié, avec assurance sociale et impôt. L'argent pour les frais de représentation (20% du salaire) n'est pas compté. Le visage est placé au salaire qu'un salarié avec votre foyer devrait toucher pour garder le même net. Le point est leur vraie paie avant impôts.`,
   },
   'polNote.minister': {
-    en: `Taxed like any employee, with social insurance and income tax. No untaxed extras. The face sits at the salary an employee in your household would need to take home the same amount. The dot is their real pay before tax.`,
-    nl: `Belast zoals elke werknemer, met sociale verzekering en inkomstenbelasting. Geen onbelaste extra's. Het gezichtje staat op het loon dat een werknemer met jouw gezin nodig heeft om hetzelfde netto over te houden. Het bolletje is hun echte loon vóór belasting.`,
-    fr: `Imposé comme tout salarié, avec assurance sociale et impôt. Aucun extra non imposé. Le visage est placé au salaire qu'un salarié avec votre foyer devrait toucher pour garder le même net. Le point est leur vraie paie avant impôts.`,
+    en: `Taxed like any employee, with social insurance and income tax. Money for representation costs (20% of the salary) is not counted. The face sits at the salary an employee in your household would need to take home the same amount. The dot is their real pay before tax.`,
+    nl: `Belast zoals elke werknemer, met sociale verzekering en inkomstenbelasting. Geld voor representatiekosten (20% van het loon) telt niet mee. Het gezichtje staat op het loon dat een werknemer met jouw gezin nodig heeft om hetzelfde netto over te houden. Het bolletje is hun echte loon vóór belasting.`,
+    fr: `Imposé comme tout salarié, avec assurance sociale et impôt. L'argent pour les frais de représentation (20% du salaire) n'est pas compté. Le visage est placé au salaire qu'un salarié avec votre foyer devrait toucher pour garder le même net. Le point est leur vraie paie avant impôts.`,
   },
   'polNote.mp': {
     en: `Taxed with social insurance and income tax. The money for housing and travel, paid only to members who live outside Riga, is not counted. The face sits at the salary an employee would need to take home the same amount.`,
@@ -85,48 +90,161 @@ window.TAX_STRINGS = {
     nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Het loon is voor het jaar vóór belasting; de grafiek toont het per maand (÷ 12). De premier, ministers en leden van de Saeima staan waar een werknemer hetzelfde netto zou overhouden; de anderen staan op hun loon vóór belasting. Bron: ${links}.`,
     fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. La paie est celle de l'année avant impôts ; le graphique la montre par mois (÷ 12). Le Premier ministre, les ministres et les députés sont placés là où un salarié garderait le même net ; les autres à leur paie avant impôts. Source : ${links}.`,
   },
-  'src.pol.pm': { en: `BNN: officials' pay 2025`, nl: `BNN: lonen van ambtsdragers 2025`, fr: `BNN : salaires des responsables 2025` },
-  'src.pol.minister': { en: `BNN: officials' pay 2025`, nl: `BNN: lonen van ambtsdragers 2025`, fr: `BNN : salaires des responsables 2025` },
-  'src.pol.mp': { en: `LSM: Saeima pay 2026`, nl: `LSM: lonen in de Saeima 2026`, fr: `LSM : salaires à la Saeima 2026` },
-  'src.pol.president': { en: `BNN: officials' pay 2025`, nl: `BNN: lonen van ambtsdragers 2025`, fr: `BNN : salaires des responsables 2025` },
-  bracketTop: { en: `33% rate`, nl: `tarief 33%`, fr: `taux de 33%` },
+  'src.pol.pm': { en: `Public pay law`, nl: `Wet op de overheidslonen`, fr: `Loi sur les salaires publics` },
+  'src.pol.minister': { en: `Public pay law`, nl: `Wet op de overheidslonen`, fr: `Loi sur les salaires publics` },
+  'src.pol.mp': { en: `Public pay law`, nl: `Wet op de overheidslonen`, fr: `Loi sur les salaires publics` },
+  'src.pol.president': { en: `Public pay law`, nl: `Wet op de overheidslonen`, fr: `Loi sur les salaires publics` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b, zero) => `What happens at low pay?`,
-    nl: (a, b, zero) => `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b, zero) => `Que se passe-t-il aux bas salaires ?`,
+
+  // Chart zones
+  'zone.taxStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.taxStart': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.taxStart': {
+    en: (z, free, dep, kids, rate) => `The first ${free} a month after contributions is never taxed.${kids ? ` Each child or other dependant you claim adds ${dep}.` : ''} From ${z.from} that amount is used up, and income tax takes ${rate} of every extra euro left after contributions.`,
+    nl: (z, free, dep, kids, rate) => `De eerste ${free} per maand na bijdragen wordt nooit belast.${kids ? ` Elk kind of andere persoon ten laste die jij aanvraagt, voegt ${dep} toe.` : ''} Vanaf ${z.from} is dat bedrag op, en neemt de inkomstenbelasting ${rate} van elke extra euro die na bijdragen overblijft.`,
+    fr: (z, free, dep, kids, rate) => `Les ${free} premiers par mois après cotisations ne sont jamais imposés.${kids ? ` Chaque enfant ou autre personne à charge que vous déclarez ajoute ${dep}.` : ''} À partir de ${z.from}, ce montant est épuisé, et l'impôt prend ${rate} de chaque euro en plus qui reste après cotisations.`,
   },
-  trapBody: {
-    en: (a, b, zero) => `No benefit shrinks here as you earn more. Social insurance (10.5% for you, 23.59% for your employer) is paid from the first euro. But the first € 550 a month is never taxed, so you pay no income tax up to ${zero}. Since 2025, that € 550 is the same at every pay level, so there's no longer a zone where it shrinks. The minimum wage is ${a}.`,
-    nl: (a, b, zero) => `Geen enkele uitkering daalt hier als je meer verdient. Sociale verzekering (10,5% voor jou, 23,59% voor je werkgever) betaal je vanaf de eerste euro. Maar op de eerste € 550 per maand zit nooit belasting, dus je betaalt geen inkomstenbelasting tot ${zero}. Sinds 2025 is die € 550 op elk loonniveau gelijk, dus er is geen zone meer waar hij krimpt. Het minimumloon is ${a}.`,
-    fr: (a, b, zero) => `Aucune aide ne baisse ici quand vous gagnez plus. L'assurance sociale (10,5% pour vous, 23,59% pour l'employeur) se paie dès le premier euro. Mais les 550 premiers euros par mois ne sont jamais imposés : vous ne payez pas d'impôt jusqu'à ${zero}. Depuis 2025, ces 550 € sont les mêmes à tous les salaires : il n'y a plus de zone où ils fondent. Le salaire minimum est de ${a}.`,
+  'zone.floor': { en: `Minimum wage`, nl: `Minimumloon`, fr: `Salaire minimum` },
+  'zoneTitle.floor': {
+    en: z => `Why does a raise cost more from ${z.from}?`,
+    nl: z => `Waarom kost opslag meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?`,
   },
-  topTitle: {
-    en: (cap, extra) => `Why the changes at ${cap} and ${extra}?`,
-    nl: (cap, extra) => `Waarom de veranderingen bij ${cap} en ${extra}?`,
-    fr: (cap, extra) => `Pourquoi les changements à ${cap} et ${extra} ?`,
+  'zoneBody.floor': {
+    en: (z, min, rate) => `Social insurance is due on at least the full-time minimum wage, ${min} a month. If you earn less, for example part-time, your employer pays the missing part. A raise below ${min} only shrinks that top-up. Above it, every extra euro pays the full ${rate}. Parents of a child under 3, students under 24, pensioners and a few others are exempt from the minimum.`,
+    nl: (z, min, rate) => `Sociale verzekering is verschuldigd op minstens het voltijdse minimumloon, ${min} per maand. Verdien je minder, bijvoorbeeld deeltijds, dan betaalt je werkgever het ontbrekende deel. Opslag onder ${min} verkleint alleen die aanvulling. Daarboven betaalt elke extra euro de volle ${rate}. Ouders van een kind jonger dan 3, studenten onder 24, gepensioneerden en enkele anderen zijn vrijgesteld van het minimum.`,
+    fr: (z, min, rate) => `L'assurance sociale est due sur au moins le salaire minimum à temps plein, ${min} par mois. Si vous gagnez moins, par exemple à temps partiel, votre employeur paie la part manquante. Une hausse sous ${min} ne fait que réduire ce complément. Au-delà, chaque euro en plus paie les ${rate} complets. Les parents d'un enfant de moins de 3 ans, les étudiants de moins de 24 ans, les retraités et quelques autres échappent à ce minimum.`,
   },
-  topBody: {
-    en: (cap, extra) => `Above ${cap} (€ 105,300 a year), social insurance is replaced by a 25% "solidarity tax" that doesn't add to your pension. You still pay 10.5%; your employer pays only 14.5% once it gets its refund. Income tax goes up from 25.5% to 33% on that part. But 10 points of the solidarity tax count as income tax you've already paid, so each extra euro is actually taxed a bit less than below ${cap}. From ${extra} (€ 200,000 a year), 3% more is added when you file your tax return.`,
-    nl: (cap, extra) => `Boven ${cap} (€ 105.300 per jaar) wordt de sociale verzekering vervangen door een "solidariteitsbelasting" van 25% die niets toevoegt aan je pensioen. Jij betaalt nog 10,5%; je werkgever betaalt na terugbetaling maar 14,5%. De inkomstenbelasting stijgt op dat deel van 25,5% naar 33%. Maar 10 punten van de solidariteitsbelasting tellen als inkomstenbelasting die je al betaald hebt, dus elke extra euro wordt eigenlijk iets minder belast dan onder ${cap}. Vanaf ${extra} (€ 200.000 per jaar) komt er 3% bij als je je aangifte doet.`,
-    fr: (cap, extra) => `Au-delà de ${cap} (105 300 € par an), l'assurance sociale est remplacée par un « impôt de solidarité » de 25% qui n'ajoute rien à votre retraite. Vous payez toujours 10,5% ; votre employeur ne paie que 14,5% après remboursement. L'impôt sur le revenu passe de 25,5% à 33% sur cette part. Mais 10 points de l'impôt de solidarité comptent comme impôt déjà payé : chaque euro en plus est en fait un peu moins taxé que sous ${cap}. À partir de ${extra} (200 000 € par an), 3% de plus s'ajoutent lors de votre déclaration.`,
+  'zone.cap': { en: `Insurance ceiling`, nl: `Grens sociale verzekering`, fr: `Plafond d'assurance` },
+  'zoneTitle.cap': {
+    en: z => `Why does tax on a raise drop at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`,
+    fr: z => `Pourquoi l'impôt sur une hausse baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, cap, low, high) => `Above ${cap} a year, a 25% solidarity tax replaces social insurance. You still pay 10.5%, but your employer's share drops from 23.59% to 14.5%. Income tax rises from ${low} to ${high}, yet 10 points of the solidarity tax count as income tax already paid. Added up, the tax on a raise goes down.`,
+    nl: (z, cap, low, high) => `Boven ${cap} per jaar vervangt een solidariteitsbelasting van 25% de sociale verzekering. Jij betaalt nog altijd 10,5%, maar het deel van je werkgever zakt van 23,59% naar 14,5%. De inkomstenbelasting stijgt van ${low} naar ${high}, maar 10 punten van de solidariteitsbelasting tellen als al betaalde inkomstenbelasting. Alles samen daalt de belasting op opslag.`,
+    fr: (z, cap, low, high) => `Au-delà de ${cap} par an, un impôt de solidarité de 25% remplace l'assurance sociale. Vous payez toujours 10,5%, mais la part de votre employeur passe de 23,59% à 14,5%. L'impôt sur le revenu monte de ${low} à ${high}, mais 10 points de l'impôt de solidarité comptent comme impôt déjà payé. Au total, l'impôt sur une hausse baisse.`,
+  },
+  'zone.flMin': { en: `Full contributions`, nl: `Volle bijdragen`, fr: `Cotisations complètes` },
+  'zoneTitle.flMin': {
+    en: z => `Why the sudden loss at ${z.from}?`,
+    nl: z => `Waarom het plotse verlies bij ${z.from}?`,
+    fr: z => `Pourquoi la perte soudaine à ${z.from} ?`,
+  },
+  'zoneBody.flMin': {
+    en: (z, min, pens, full, loss, taxed) => `Below ${min} a month you only pay ${pens} for your pension. Once you reach it, you pay ${full} on ${min}, about ${loss} a month more in one go. That also covers sickness, parental leave and disability. Above it, you pay ${pens} on the rest.${taxed ? ' Income tax drops back for a short stretch, because contributions are deducted first.' : ''}`,
+    nl: (z, min, pens, full, loss, taxed) => `Onder ${min} per maand betaal je alleen ${pens} voor je pensioen. Zodra je dat bereikt, betaal je ${full} op ${min}, ongeveer ${loss} per maand meer in één keer. Dat dekt ook ziekte, ouderschap en invaliditeit. Daarboven betaal je ${pens} op de rest.${taxed ? ' De inkomstenbelasting valt even terug, omdat de bijdragen er eerst af gaan.' : ''}`,
+    fr: (z, min, pens, full, loss, taxed) => `Sous ${min} par mois, vous ne payez que ${pens} pour votre retraite. Dès que vous l'atteignez, vous payez ${full} sur ${min}, environ ${loss} de plus par mois d'un coup. Cela couvre aussi la maladie, le congé parental et l'invalidité. Au-delà, vous payez ${pens} sur le reste.${taxed ? " L'impôt recule un court instant, car les cotisations sont déduites d'abord." : ''}`,
+  },
+  'zone.flCap': { en: `Solidarity tax and 33%`, nl: `Solidariteitsbelasting en 33%`, fr: `Impôt de solidarité et 33%` },
+  'zoneTitle.flCap': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.flCap': {
+    en: (z, cap, low, high) => `Two things change at ${cap} a year. The 10% pension contribution makes way for the 25% solidarity tax, which adds nothing to your pension. Income tax rises from ${low} to ${high}. 10 points of the solidarity tax count as income tax already paid, which softens the step.`,
+    nl: (z, cap, low, high) => `Twee dingen veranderen bij ${cap} per jaar. De pensioenbijdrage van 10% maakt plaats voor de solidariteitsbelasting van 25%, die niets toevoegt aan je pensioen. De inkomstenbelasting stijgt van ${low} naar ${high}. 10 punten van de solidariteitsbelasting tellen als al betaalde inkomstenbelasting, wat de sprong verzacht.`,
+    fr: (z, cap, low, high) => `Deux choses changent à ${cap} par an. La cotisation retraite de 10% laisse place à l'impôt de solidarité de 25%, qui n'ajoute rien à votre retraite. L'impôt sur le revenu monte de ${low} à ${high}. 10 points de l'impôt de solidarité comptent comme impôt déjà payé, ce qui adoucit la marche.`,
+  },
+  'zone.extra': { en: `Extra rate for top incomes`, nl: `Extra tarief topinkomens`, fr: `Taux en plus, hauts revenus` },
+  'zoneTitle.extra': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.extra': {
+    en: (z, from, rate) => `On yearly income above ${from}, before contributions, you pay ${rate} more income tax. You settle it with your yearly tax return.`,
+    nl: (z, from, rate) => `Op jaarinkomen boven ${from}, vóór bijdragen, betaal je ${rate} extra inkomstenbelasting. Je regelt dat met je jaarlijkse aangifte.`,
+    fr: (z, from, rate) => `Sur le revenu annuel au-delà de ${from}, avant cotisations, vous payez ${rate} d'impôt en plus. Vous le réglez avec votre déclaration annuelle.`,
   },
 
   // Tax components
   'comp.er': { en: `Employer contributions`, nl: `Werkgeversbijdragen`, fr: `Cotisations patronales` },
   'comp.ee': { en: `Employee contributions`, nl: `Werknemersbijdragen`, fr: `Cotisations salariales` },
   'comp.ir': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
-  'comp.kids': { en: `Relief for children`, nl: `Aftrek voor kinderen`, fr: `Abattement pour enfants` },
-  kidsReceived: { en: `+ Relief for children`, nl: `+ Aftrek voor kinderen`, fr: `+ Abattement pour enfants` },
-  kidsLost: { en: `Child relief your pay costs the household`, nl: `Kinderaftrek die je loon het gezin kost`, fr: `Abattement pour enfants que votre salaire fait perdre au foyer` },
+  'comp.kids': { en: `Relief for dependants`, nl: `Aftrek voor personen ten laste`, fr: `Abattement pour personnes à charge` },
+  kidsReceived: { en: `+ Relief for dependants`, nl: `+ Aftrek voor personen ten laste`, fr: `+ Abattement pour personnes à charge` },
+  kidsLost: {
+    en: `Relief for dependants your work costs the household`,
+    nl: `Aftrek die je werk het gezin kost`,
+    fr: `Abattement que votre travail fait perdre au foyer`,
+  },
   'bd.erVsa': { en: `Employer social insurance`, nl: `Sociale bijdrage werkgever`, fr: `Assurance sociale patronale` },
   'bd.erSn': { en: `Employer solidarity tax`, nl: `Solidariteitsbelasting werkgever`, fr: `Impôt de solidarité patronal` },
   'bd.eeVsa': { en: `Social insurance`, nl: `Sociale verzekering`, fr: `Assurance sociale` },
   'bd.eeSn': { en: `Solidarity tax`, nl: `Solidariteitsbelasting`, fr: `Impôt de solidarité` },
   'bd.ntm': { en: `Non-taxable minimum used`, nl: `Gebruikt belastingvrij minimum`, fr: `Minimum non imposable utilisé` },
-  'bd.deps': { en: `Relief for children used`, nl: `Gebruikte kinderaftrek`, fr: `Abattement pour enfants utilisé` },
+  'bd.deps': { en: `Relief for dependants used`, nl: `Gebruikte aftrek voor personen ten laste`, fr: `Abattement pour personnes à charge utilisé` },
   'bd.snCredit': { en: `Solidarity tax counted as income tax`, nl: `Solidariteitsbelasting die als inkomstenbelasting telt`, fr: `Impôt de solidarité compté comme impôt sur le revenu` },
+
+  // Freelance
+  'fl.sdv': { en: `Self-employed`, nl: `Zelfstandige`, fr: `Indépendant` },
+  'flHint.sdv': {
+    en: `General regime, no business expenses: contributions on the minimum wage plus 10% on the rest, then income tax.`,
+    nl: `Algemeen stelsel, zonder beroepskosten: bijdragen op het minimumloon plus 10% op de rest, dan inkomstenbelasting.`,
+    fr: `Régime général, sans frais professionnels : cotisations sur le salaire minimum plus 10% sur le reste, puis impôt.`,
+  },
+  'flTip.sdv': {
+    en: `You register with the tax office as a self-employed person (saimnieciskās darbības veicējs). You pay contributions every quarter and income tax once a year on your profit. You keep the € 550 a month that isn't taxed, the relief for dependants and the right to deduct real costs. We count the lowest contributions the law allows.`,
+    nl: `Je schrijft je bij de belastingdienst in als zelfstandige (saimnieciskās darbības veicējs). Je betaalt elk kwartaal bijdragen en één keer per jaar inkomstenbelasting op je winst. Je houdt de € 550 per maand die niet belast wordt, de aftrek voor personen ten laste en het recht om echte kosten af te trekken. We rekenen met de laagste bijdragen die de wet toelaat.`,
+    fr: `Vous vous inscrivez au fisc comme indépendant (saimnieciskās darbības veicējs). Vous payez des cotisations chaque trimestre et l'impôt une fois par an sur votre bénéfice. Vous gardez les 550 € par mois non imposés, l'abattement pour personnes à charge et le droit de déduire vos vrais frais. Nous comptons les cotisations les plus basses permises par la loi.`,
+  },
+  'fl.mun': { en: `Micro-enterprise tax`, nl: `Micro-ondernemingstaks`, fr: `Impôt micro-entreprise` },
+  'flHint.mun': {
+    en: `MUN: 25% of turnover, nothing else to pay. No VAT number, so up to € 50,000 a year.`,
+    nl: `MUN: 25% van de omzet, verder niets te betalen. Zonder btw-nummer, dus tot € 50.000 per jaar.`,
+    fr: `MUN : 25% du chiffre d'affaires, rien d'autre à payer. Sans numéro de TVA, donc jusqu'à 50 000 € par an.`,
+  },
+  'flTip.mun': {
+    en: `One tax replaces contributions and income tax. 80% of it goes to your social insurance, 20% to income tax. You can't deduct costs, the € 550 a month or relief for dependants. It is open to consultants and other professionals. If you have to register for normal VAT, you leave the scheme the next year.`,
+    nl: `Eén belasting vervangt bijdragen en inkomstenbelasting. 80% ervan gaat naar je sociale verzekering, 20% naar inkomstenbelasting. Je kunt geen kosten, geen € 550 per maand en geen personen ten laste aftrekken. Het staat open voor consultants en andere vrije beroepen. Moet je je registreren voor de gewone btw, dan verlaat je het stelsel het jaar erna.`,
+    fr: `Un seul impôt remplace les cotisations et l'impôt sur le revenu. 80% va à votre assurance sociale, 20% à l'impôt sur le revenu. Vous ne pouvez déduire ni frais, ni les 550 € par mois, ni personnes à charge. Il est ouvert aux consultants et autres professions libérales. Si vous devez vous inscrire à la TVA normale, vous quittez le régime l'année suivante.`,
+  },
+  'comp.sf': { en: `Social contributions you pay yourself`, nl: `Sociale bijdragen die je zelf betaalt`, fr: `Cotisations sociales que vous payez vous-même` },
+  'comp.mun': { en: `Micro-enterprise tax (MUN)`, nl: `Micro-ondernemingstaks (MUN)`, fr: `Impôt micro-entreprise (MUN)` },
+  'bd.sfFull': { en: `Full contributions on the minimum wage`, nl: `Volle bijdragen op het minimumloon`, fr: `Cotisations complètes sur le salaire minimum` },
+  'bd.sfPens': { en: `Pension contribution on the rest`, nl: `Pensioenbijdrage op de rest`, fr: `Cotisation retraite sur le reste` },
+  'tip.sf': {
+    en: (min, full, pens) => `From ${min} a month, you pay ${full} on ${min} and ${pens} on the rest. Below that, only ${pens} on everything. You may choose to pay ${full} on a higher amount to build up more rights. All of it comes off your income before income tax.`,
+    nl: (min, full, pens) => `Vanaf ${min} per maand betaal je ${full} op ${min} en ${pens} op de rest. Daaronder alleen ${pens} op alles. Je mag kiezen om ${full} op een hoger bedrag te betalen en zo meer rechten op te bouwen. Alles gaat van je inkomen af vóór de inkomstenbelasting.`,
+    fr: (min, full, pens) => `À partir de ${min} par mois, vous payez ${full} sur ${min} et ${pens} sur le reste. En dessous, seulement ${pens} sur tout. Vous pouvez choisir de payer ${full} sur un montant plus élevé pour ouvrir plus de droits. Le tout est déduit de votre revenu avant l'impôt.`,
+  },
+  'tip.sfFull': {
+    en: (min, full) => `${full} on ${min} a month, the least you can choose once you earn that much. It covers pension, sickness, maternity, parental leave, disability and health care, but not unemployment.`,
+    nl: (min, full) => `${full} op ${min} per maand, het minste dat je kunt kiezen zodra je zoveel verdient. Het dekt pensioen, ziekte, moederschap, ouderschap, invaliditeit en gezondheidszorg, maar geen werkloosheid.`,
+    fr: (min, full) => `${full} sur ${min} par mois, le minimum que vous pouvez choisir dès que vous gagnez autant. Cela couvre retraite, maladie, maternité, congé parental, invalidité et soins, mais pas le chômage.`,
+  },
+  'tip.sfPens': {
+    en: (min, pens) => `${pens} on what you earn above ${min} a month, or on everything if you earn less than that. It only counts for your state pension.`,
+    nl: (min, pens) => `${pens} op wat je boven ${min} per maand verdient, of op alles als je minder verdient. Het telt alleen voor je staatspensioen.`,
+    fr: (min, pens) => `${pens} sur ce que vous gagnez au-delà de ${min} par mois, ou sur tout si vous gagnez moins. Cela ne compte que pour votre retraite publique.`,
+  },
+  'tip.sfSn': {
+    en: (cap, r) => `Above ${cap} a year, a ${r} solidarity tax replaces the pension contribution. 10 points of it count as income tax you've already paid. You settle the difference with your yearly tax return.`,
+    nl: (cap, r) => `Boven ${cap} per jaar vervangt een solidariteitsbelasting van ${r} de pensioenbijdrage. 10 punten ervan tellen als al betaalde inkomstenbelasting. Je regelt het verschil met je jaarlijkse aangifte.`,
+    fr: (cap, r) => `Au-delà de ${cap} par an, un impôt de solidarité de ${r} remplace la cotisation retraite. 10 points comptent comme impôt sur le revenu déjà payé. Vous réglez la différence avec votre déclaration annuelle.`,
+  },
+  'tip.mun': {
+    en: max => `25% of everything you invoice, costs included. It covers both your social insurance and your income tax. You can only choose it if you expect to stay under ${max} a year, the limit for VAT registration.`,
+    nl: max => `25% van alles wat je factureert, zonder aftrek van kosten. Het dekt zowel je sociale verzekering als je inkomstenbelasting. Je kunt er alleen voor kiezen als je verwacht onder ${max} per jaar te blijven, de grens voor btw-registratie.`,
+    fr: max => `25% de tout ce que vous facturez, sans déduire vos frais. Cela couvre votre assurance sociale et votre impôt sur le revenu. Vous ne pouvez le choisir que si vous pensez rester sous ${max} par an, la limite d'inscription à la TVA.`,
+  },
+  'tip.flTaxable': {
+    en: `Your income minus your contributions, minus the € 550 a month that isn't taxed, minus the tax break for the people you support.`,
+    nl: `Je inkomen min je bijdragen, min de € 550 per maand die niet belast wordt, min het voordeel voor wie je onderhoudt.`,
+    fr: `Votre revenu moins vos cotisations, moins les 550 € par mois non imposés, moins l'avantage pour les personnes à votre charge.`,
+  },
+  'tip.flNtm': {
+    en: (m, y) => `You pay no income tax on the first ${m} a month (${y} a year). You get it through your yearly tax return.`,
+    nl: (m, y) => `Je betaalt geen inkomstenbelasting op de eerste ${m} per maand (${y} per jaar). Je krijgt het via je jaarlijkse aangifte.`,
+    fr: (m, y) => `Vous ne payez pas d'impôt sur les ${m} premiers par mois (${y} par an). Vous l'obtenez par votre déclaration annuelle.`,
+  },
+  'tip.flNet': {
+    en: calc => `What is left over the year${calc}, once contributions and taxes are paid.`,
+    nl: calc => `Wat er over het jaar overblijft${calc}, als bijdragen en belastingen betaald zijn.`,
+    fr: calc => `Ce qui reste sur l'année${calc}, une fois cotisations et impôts payés.`,
+  },
+  'bd.erMin': { en: `Employer top-up to the minimum wage`, nl: `Aanvulling werkgever tot het minimumloon`, fr: `Complément patronal jusqu'au salaire minimum` },
+  'tip.erMin': {
+    en: (min, r) => `Social insurance is due on at least the full-time minimum wage, ${min} a month. If you earn less, your employer pays the whole ${r} on the difference.`,
+    nl: (min, r) => `Sociale verzekering is verschuldigd op minstens het voltijdse minimumloon, ${min} per maand. Verdien je minder, dan betaalt je werkgever de volle ${r} op het verschil.`,
+    fr: (min, r) => `L'assurance sociale est due sur au moins le salaire minimum à temps plein, ${min} par mois. Si vous gagnez moins, votre employeur paie les ${r} complets sur la différence.`,
+  },
 
   // Tooltips
   'tip.f12': {
@@ -136,9 +254,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Latvia taxes each person on their own, and each has their own € 550 a month that isn't taxed. Only one parent can claim the tax break for each child, so we give it to whoever saves the most. Your tax = what the household pays − what it would pay if you earned nothing.`,
-    nl: `Letland belast elke persoon apart, en elk heeft zijn eigen € 550 per maand die niet belast wordt. Maar één ouder kan het belastingvoordeel voor elk kind aanvragen, dus geven we het aan wie het meest bespaart. Jouw belasting = wat het gezin betaalt − wat het zou betalen als jij niets verdiende.`,
-    fr: `La Lettonie impose chaque personne séparément, et chacun a ses propres 550 € par mois non imposés. Un seul parent peut demander l'avantage pour chaque enfant : nous le donnons à celui qui économise le plus. Votre impôt = ce que paie le foyer − ce qu'il paierait si vous ne gagniez rien.`,
+    en: `Latvia taxes each person on their own, and each has their own € 550 a month that isn't taxed. Only one parent can claim the tax break for each child, so we give it to whoever saves the most. A husband, wife or registered partner who doesn't work counts as one more dependant if you have a child under 3. Your tax = what the household pays − what it would pay if you earned nothing.`,
+    nl: `Letland belast elke persoon apart, en elk heeft zijn eigen € 550 per maand die niet belast wordt. Maar één ouder kan het belastingvoordeel voor elk kind aanvragen, dus geven we het aan wie het meest bespaart. Een man, vrouw of geregistreerde partner die niet werkt, telt als één persoon ten laste extra als je een kind jonger dan 3 hebt. Jouw belasting = wat het gezin betaalt − wat het zou betalen als jij niets verdiende.`,
+    fr: `La Lettonie impose chaque personne séparément, et chacun a ses propres 550 € par mois non imposés. Un seul parent peut demander l'avantage pour chaque enfant : nous le donnons à celui qui économise le plus. Un mari, une femme ou un partenaire enregistré qui ne travaille pas compte comme une personne à charge de plus si vous avez un enfant de moins de 3 ans. Votre impôt = ce que paie le foyer − ce qu'il paierait si vous ne gagniez rien.`,
   },
   'tip.costShort': { en: `Your gross salary plus the social insurance your employer pays on top (23.59%), or the solidarity tax on very high pay.`, nl: `Je brutoloon plus de sociale verzekering die je werkgever erbovenop betaalt (23,59%), of de solidariteitsbelasting op zeer hoge lonen.`, fr: `Votre salaire brut plus l'assurance sociale que votre employeur paie en plus (23,59%), ou l'impôt de solidarité sur les très hauts salaires.` },
   'tip.er': {
@@ -167,9 +285,9 @@ window.TAX_STRINGS = {
     fr: cap => `10,5% de votre salaire brut, sur la paie jusqu'à ${cap} par an. Cela construit votre retraite publique, y compris la part épargnée dans un fonds privé à votre nom, et finance les aides chômage, maladie et congé parental.`,
   },
   'tip.taxable': {
-    en: `The part of your pay that income tax is charged on: gross pay minus your contributions, minus the € 550 a month that isn't taxed, minus the tax break for children you claim.`,
-    nl: `Het deel van je loon waarop inkomstenbelasting wordt geheven: brutoloon min je bijdragen, min de € 550 per maand die niet belast wordt, min het voordeel voor kinderen dat je aanvraagt.`,
-    fr: `La part de votre salaire sur laquelle l'impôt est calculé : salaire brut moins vos cotisations, moins les 550 € par mois non imposés, moins l'avantage pour enfants que vous demandez.`,
+    en: `The part of your pay that income tax is charged on: gross pay minus your contributions, minus the € 550 a month that isn't taxed, minus the tax break for the people you support.`,
+    nl: `Het deel van je loon waarop inkomstenbelasting wordt geheven: brutoloon min je bijdragen, min de € 550 per maand die niet belast wordt, min het voordeel voor wie je onderhoudt.`,
+    fr: `La part de votre salaire sur laquelle l'impôt est calculé : salaire brut moins vos cotisations, moins les 550 € par mois non imposés, moins l'avantage pour les personnes à votre charge.`,
   },
   'tip.ntm': {
     en: (m, y) => `You pay no income tax on the first ${m} a month (${y} a year), whatever you earn. Your employer applies it if you give them your salary tax book. It works at one job only.`,
@@ -192,9 +310,9 @@ window.TAX_STRINGS = {
     fr: (cap, extra) => `25,5% du revenu imposable, 33% sur la paie annuelle au-delà de ${cap}, et 3% de plus au-delà de ${extra}. Seuls 25,5% sont pris chaque mois ; le reste est réglé avec votre déclaration annuelle.`,
   },
   'tip.irM': {
-    en: cap => `25.5% up to ${cap}, 33% above. This is before the tax break for children, which has its own line.`,
-    nl: cap => `25,5% tot ${cap}, 33% daarboven. Dit is vóór het voordeel voor kinderen, dat een eigen regel heeft.`,
-    fr: cap => `25,5% jusqu'à ${cap}, 33% au-delà. C'est avant l'avantage pour enfants, qui a sa propre ligne.`,
+    en: cap => `25.5% up to ${cap}, 33% above. This is before the tax break for dependants, which has its own line.`,
+    nl: cap => `25,5% tot ${cap}, 33% daarboven. Dit is vóór het voordeel voor personen ten laste, dat een eigen regel heeft.`,
+    fr: cap => `25,5% jusqu'à ${cap}, 33% au-delà. C'est avant l'avantage pour personnes à charge, qui a sa propre ligne.`,
   },
   'tip.irExtra': { en: `3% surcharge above € 200,000`, nl: `3% toeslag boven € 200.000`, fr: `Surtaxe de 3% au-delà de 200 000 €` },
   'tip.irPre': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
@@ -204,11 +322,12 @@ window.TAX_STRINGS = {
   'tip.irWithout': { en: `Household tax if you earned nothing`, nl: `Belasting als jij niets verdiende`, fr: `Impôt du foyer sans vos revenus` },
   'tip.irYours': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
   'tip.kids': {
-    en: (m, y) => `For each child, ${m} a month (${y} a year) of your income is not taxed, which saves up to 25.5% of that amount. One parent claims each child. If your income is too low to use all of it, the rest is lost.`,
-    nl: (m, y) => `Voor elk kind wordt ${m} per maand (${y} per jaar) van je inkomen niet belast, wat tot 25,5% van dat bedrag bespaart. Eén ouder vraagt het per kind aan. Is je inkomen te laag om alles te gebruiken, dan gaat de rest verloren.`,
-    fr: (m, y) => `Pour chaque enfant, ${m} par mois (${y} par an) de votre revenu ne sont pas imposés, ce qui fait économiser jusqu'à 25,5% de ce montant. Un parent le demande pour chaque enfant. Si votre revenu est trop bas pour tout utiliser, le reste est perdu.`,
+    en: (m, y) => `For each child, ${m} a month (${y} a year) of your income is not taxed, which saves up to 25.5% of that amount. One parent claims each child. A partner who doesn't work counts too if you have a child under 3. If your income is too low to use all of it, the rest is lost.`,
+    nl: (m, y) => `Voor elk kind wordt ${m} per maand (${y} per jaar) van je inkomen niet belast, wat tot 25,5% van dat bedrag bespaart. Eén ouder vraagt het per kind aan. Een partner die niet werkt, telt ook mee als je een kind jonger dan 3 hebt. Is je inkomen te laag om alles te gebruiken, dan gaat de rest verloren.`,
+    fr: (m, y) => `Pour chaque enfant, ${m} par mois (${y} par an) de votre revenu ne sont pas imposés, ce qui fait économiser jusqu'à 25,5% de ce montant. Un parent le demande pour chaque enfant. Un conjoint qui ne travaille pas compte aussi si vous avez un enfant de moins de 3 ans. Si votre revenu est trop bas pour tout utiliser, le reste est perdu.`,
   },
   'tip.kidsAll': { en: n => `Relief for ${n} child${n > 1 ? 'ren' : ''}, per year`, nl: n => `Aftrek voor ${n} kind${n > 1 ? 'eren' : ''}, per jaar`, fr: n => `Abattement pour ${n} enfant${n > 1 ? 's' : ''}, par an` },
+  'tip.kidsSpouse': { en: `Relief for a partner who doesn't work`, nl: `Aftrek voor een partner die niet werkt`, fr: `Abattement pour un conjoint sans emploi` },
   'tip.kidsMine': { en: `Of which you claim`, nl: `Waarvan jij aanvraagt`, fr: `Dont vous demandez` },
   'tip.kidsUsedMe': { en: `Used by you`, nl: `Door jou gebruikt`, fr: `Utilisé par vous` },
   'tip.kidsUsedThem': { en: `Used by your partner`, nl: `Door je partner gebruikt`, fr: `Utilisé par votre conjoint` },
@@ -218,9 +337,9 @@ window.TAX_STRINGS = {
     fr: `Une partie de l'avantage est perdue : votre revenu est trop bas pour tout utiliser, et il n'est pas versé.`,
   },
   'tip.vatM': {
-    en: `Medicine, public transport, hotels and heating have lower VAT (12%), books 5%, and from July 2026 to June 2027 bread, milk, eggs and chicken are at 12% too. So the real VAT you pay is probably lower than this.`,
-    nl: `Geneesmiddelen, openbaar vervoer, hotels en verwarming hebben minder btw (12%), boeken 5%, en van juli 2026 tot juni 2027 ook brood, melk, eieren en kip 12%. De echte btw die je betaalt, ligt dus waarschijnlijk lager.`,
-    fr: `Les médicaments, les transports publics, les hôtels et le chauffage ont une TVA plus basse (12%), les livres 5%, et de juillet 2026 à juin 2027 le pain, le lait, les œufs et le poulet aussi 12%. La TVA réelle que vous payez est donc sans doute plus basse.`,
+    en: `Medicine, public transport, hotels, heating and fresh fruit and vegetables have lower VAT (12%), books 5%, and from July 2026 to June 2027 bread, milk, eggs and poultry are at 12% too. So the real VAT you pay is probably lower than this.`,
+    nl: `Geneesmiddelen, openbaar vervoer, hotels, verwarming en verse groenten en fruit hebben minder btw (12%), boeken 5%, en van juli 2026 tot juni 2027 ook brood, melk, eieren en gevogelte 12%. De echte btw die je betaalt, ligt dus waarschijnlijk lager.`,
+    fr: `Les médicaments, les transports publics, les hôtels, le chauffage et les fruits et légumes frais ont une TVA plus basse (12%), les livres 5%, et de juillet 2026 à juin 2027 le pain, le lait, les œufs et la volaille aussi 12%. La TVA réelle que vous payez est donc sans doute plus basse.`,
   },
   'tip.net': {
     en: calc => `What reaches your bank account over the year${calc}, after your yearly tax return. Gross pay minus contributions minus income tax.`,
@@ -238,14 +357,17 @@ window.TAX_STRINGS = {
     en: { h: `1 · Employer`, li: [
       `Social insurance (VSAOI) <span class="num">23.59%</span> on pay up to <span class="num">€ 105,300</span> a year.`,
       `Above that, the solidarity tax: in the end <span class="num">14.5%</span> for the employer (23.59% is taken, and the difference is paid back the next year).`,
+      `If you earn less than the minimum wage of <span class="num">€ 780</span> a month, the employer pays 34.09% on the difference.`,
     ] },
     nl: { h: `1 · Werkgever`, li: [
       `Sociale verzekering (VSAOI) <span class="num">23,59%</span> op loon tot <span class="num">€ 105.300</span> per jaar.`,
       `Daarboven de solidariteitsbelasting: uiteindelijk <span class="num">14,5%</span> voor de werkgever (23,59% wordt geïnd, het verschil komt het jaar erna terug).`,
+      `Verdien je minder dan het minimumloon van <span class="num">€ 780</span> per maand, dan betaalt de werkgever 34,09% op het verschil.`,
     ] },
     fr: { h: `1 · Employeur`, li: [
       `Assurance sociale (VSAOI) <span class="num">23,59%</span> sur la paie jusqu'à <span class="num">105 300 €</span> par an.`,
       `Au-delà, l'impôt de solidarité : au final <span class="num">14,5%</span> pour l'employeur (23,59% sont prélevés, la différence est remboursée l'année suivante).`,
+      `Si vous gagnez moins que le salaire minimum de <span class="num">780 €</span> par mois, l'employeur paie 34,09% sur la différence.`,
     ] },
   },
   'ref.ee': {
@@ -259,73 +381,87 @@ window.TAX_STRINGS = {
       `Assurance sociale <span class="num">10,5%</span> jusqu'à la même limite, puis <span class="num">10,5%</span> comme votre part de l'impôt de solidarité. Aucun des deux n'est soumis à l'impôt.`,
     ] },
   },
+  'ref.freelance': {
+    en: { h: `3 · Freelancer`, li: [
+      `General regime: from <span class="num">€ 780</span> of income a month, <span class="num">31.07%</span> on € 780 plus <span class="num">10%</span> on the rest. Below that, only 10%. Then the same income tax as an employee.`,
+      `Micro-enterprise tax (MUN): <span class="num">25%</span> of turnover for everything, up to <span class="num">€ 50,000</span> a year.`,
+    ] },
+    nl: { h: `3 · Zelfstandige`, li: [
+      `Algemeen stelsel: vanaf <span class="num">€ 780</span> inkomen per maand <span class="num">31,07%</span> op € 780 plus <span class="num">10%</span> op de rest. Daaronder alleen 10%. Daarna dezelfde inkomstenbelasting als een werknemer.`,
+      `Micro-ondernemingstaks (MUN): <span class="num">25%</span> van de omzet voor alles, tot <span class="num">€ 50.000</span> per jaar.`,
+    ] },
+    fr: { h: `3 · Indépendant`, li: [
+      `Régime général : à partir de <span class="num">780 €</span> de revenu par mois, <span class="num">31,07%</span> sur 780 € plus <span class="num">10%</span> sur le reste. En dessous, seulement 10%. Ensuite le même impôt qu'un salarié.`,
+      `Impôt micro-entreprise (MUN) : <span class="num">25%</span> du chiffre d'affaires pour tout, jusqu'à <span class="num">50 000 €</span> par an.`,
+    ] },
+  },
   'ref.ir': {
-    en: br => ({ h: `3 · Income tax (IIN)`, li: [
+    en: br => ({ h: `4 · Income tax (IIN)`, li: [
       `Rates on yearly income; the 33% rate starts at the social insurance limit. Each rate only applies to the slice of income in its step:${br}`,
-      `The first <span class="num">€ 550</span> a month is never taxed, for everyone (€ 510 in 2025, € 570 planned for 2027). 3% more on yearly income above <span class="num">€ 200,000</span>.`,
+      `The first <span class="num">€ 550</span> a month is never taxed, for everyone (€ 510 in 2025). 3% more on yearly income above <span class="num">€ 200,000</span>.`,
       `10 of the 25 points of solidarity tax count as income tax already paid. Only 25.5% is taken from monthly pay; the yearly tax return settles the rest.`,
     ] }),
-    nl: br => ({ h: `3 · Inkomstenbelasting (IIN)`, li: [
+    nl: br => ({ h: `4 · Inkomstenbelasting (IIN)`, li: [
       `Tarieven op het jaarinkomen; het tarief van 33% begint aan de grens van de sociale verzekering. Elk tarief geldt alleen voor het stuk inkomen in die stap:${br}`,
-      `De eerste <span class="num">€ 550</span> per maand wordt nooit belast, voor iedereen (€ 510 in 2025, € 570 gepland voor 2027). 3% extra op het jaarinkomen boven <span class="num">€ 200.000</span>.`,
+      `De eerste <span class="num">€ 550</span> per maand wordt nooit belast, voor iedereen (€ 510 in 2025). 3% extra op het jaarinkomen boven <span class="num">€ 200.000</span>.`,
       `10 van de 25 punten solidariteitsbelasting tellen als al betaalde inkomstenbelasting. Van het maandloon wordt alleen 25,5% afgehouden; de jaarlijkse aangifte regelt de rest.`,
     ] }),
-    fr: br => ({ h: `3 · Impôt sur le revenu (IIN)`, li: [
+    fr: br => ({ h: `4 · Impôt sur le revenu (IIN)`, li: [
       `Taux sur le revenu annuel ; le taux de 33% commence à la limite de l'assurance sociale. Chaque taux ne touche que la part du revenu dans son palier :${br}`,
-      `Les <span class="num">550 €</span> premiers par mois ne sont jamais imposés, pour tous (510 € en 2025, 570 € prévus pour 2027). 3% de plus sur le revenu annuel au-delà de <span class="num">200 000 €</span>.`,
+      `Les <span class="num">550 €</span> premiers par mois ne sont jamais imposés, pour tous (510 € en 2025). 3% de plus sur le revenu annuel au-delà de <span class="num">200 000 €</span>.`,
       `10 des 25 points de l'impôt de solidarité comptent comme impôt déjà payé. Seuls 25,5% sont pris sur la paie mensuelle ; la déclaration annuelle règle le reste.`,
     ] }),
   },
   'ref.kids': {
-    en: { h: `4 · Children`, li: [
-      `<span class="num">€ 250</span> a month per child you support is not taxed. One parent claims it, and nothing is paid out if you can't use it. The state family benefit is paid whatever you earn, so it doesn't change your tax rate and isn't shown.`,
+    en: { h: `5 · Children and partner`, li: [
+      `<span class="num">€ 250</span> a month per child you support is not taxed. One parent claims it, and nothing is paid out if you can't use it. A partner who doesn't work gives the same relief if you have a child under 3. The state family benefit is paid whatever you earn, so it doesn't change your tax rate and isn't shown.`,
     ] },
-    nl: { h: `4 · Kinderen`, li: [
-      `<span class="num">€ 250</span> per maand per kind dat je onderhoudt, wordt niet belast. Eén ouder vraagt het aan, en er wordt niets uitbetaald als je het niet kunt gebruiken. De gezinsbijslag van de staat krijg je wat je ook verdient, dus die verandert je belastingtarief niet en wordt niet getoond.`,
+    nl: { h: `5 · Kinderen en partner`, li: [
+      `<span class="num">€ 250</span> per maand per kind dat je onderhoudt, wordt niet belast. Eén ouder vraagt het aan, en er wordt niets uitbetaald als je het niet kunt gebruiken. Een partner die niet werkt, geeft dezelfde aftrek als je een kind jonger dan 3 hebt. De gezinsbijslag van de staat krijg je wat je ook verdient, dus die verandert je belastingtarief niet en wordt niet getoond.`,
     ] },
-    fr: { h: `4 · Enfants`, li: [
-      `<span class="num">250 €</span> par mois par enfant à charge ne sont pas imposés. Un parent le demande, et rien n'est versé si vous ne pouvez pas l'utiliser. L'allocation familiale de l'État est versée quel que soit le revenu : elle ne change pas votre taux et n'est pas affichée.`,
+    fr: { h: `5 · Enfants et conjoint`, li: [
+      `<span class="num">250 €</span> par mois par enfant à charge ne sont pas imposés. Un parent le demande, et rien n'est versé si vous ne pouvez pas l'utiliser. Un conjoint sans emploi donne le même abattement si vous avez un enfant de moins de 3 ans. L'allocation familiale de l'État est versée quel que soit le revenu : elle ne change pas votre taux et n'est pas affichée.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `5 · VAT on spending`, li: [
+    en: { h: `6 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">21%</span>, counted here as if you spent all your net pay. Lower rates: 12% and 5%. Move the slider to try other rates.`,
       `The VAT part of a price = price × r / (100 + r). At 21%, that's 21 / 121 = <span class="num">17.36%</span> of what you pay.`,
     ] },
-    nl: { h: `5 · Btw op uitgaven`, li: [
+    nl: { h: `6 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">21%</span>, hier gerekend alsof je je hele nettoloon uitgeeft. Lagere tarieven: 12% en 5%. Verschuif de schuifregelaar om andere tarieven te proberen.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 21% is dat 21 / 121 = <span class="num">17,36%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `5 · TVA sur les dépenses`, li: [
+    fr: { h: `6 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">21%</span>, compté ici comme si vous dépensiez tout votre salaire net. Taux réduits : 12% et 5%. Bougez le curseur pour essayer d'autres taux.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 21%, cela fait 21 / 121 = <span class="num">17,36%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `6 · Government and Saeima`, li: [
+    en: { h: `7 · Government and Saeima`, li: [
       `Monthly salary in 2026, frozen at the 2025 level: Prime Minister <span class="num">€ 8,659</span>, minister <span class="num">€ 7,670</span>, member of the Saeima <span class="num">€ 4,330</span>.`,
-      `Taxed like a salary, with social insurance. No untaxed extras, but members of the Saeima who live outside Riga get money for housing and travel.`,
+      `Taxed like a salary, with social insurance. Money for representation, housing or travel costs is not counted.`,
     ] },
-    nl: { h: `6 · Regering en Saeima`, li: [
+    nl: { h: `7 · Regering en Saeima`, li: [
       `Maandloon in 2026, bevroren op het niveau van 2025: premier <span class="num">€ 8.659</span>, minister <span class="num">€ 7.670</span>, lid van de Saeima <span class="num">€ 4.330</span>.`,
-      `Belast als loon, met sociale verzekering. Geen onbelaste extra's, maar leden van de Saeima die buiten Riga wonen, krijgen geld voor huisvesting en reizen.`,
+      `Belast als loon, met sociale verzekering. Geld voor representatie, huisvesting of reizen telt niet mee.`,
     ] },
-    fr: { h: `6 · Gouvernement et Saeima`, li: [
+    fr: { h: `7 · Gouvernement et Saeima`, li: [
       `Salaire mensuel en 2026, gelé au niveau de 2025 : Premier ministre <span class="num">8 659 €</span>, ministre <span class="num">7 670 €</span>, député <span class="num">4 330 €</span>.`,
-      `Imposé comme un salaire, avec assurance sociale. Aucun extra non imposé, mais les députés qui vivent hors de Riga reçoivent de l'argent pour le logement et les déplacements.`,
+      `Imposé comme un salaire, avec assurance sociale. L'argent pour la représentation, le logement ou les déplacements n'est pas compté.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Minimum income support and housing benefit, which depend on your savings and home; the state family benefit (paid whatever you earn); the tax break for a non-working partner caring for a young child; tax breaks for disabled people and pensioners; costs you can deduct for education, health and private pensions; the lower rates for pensioners who work.`,
+      `Minimum income support and housing benefit, which depend on your savings and home; the state family benefit (paid whatever you earn); tax breaks for disabled people and pensioners; costs you can deduct for education, health and private pensions; the lower rates for pensioners who work.`,
       `The amounts are the final tax for the whole year after the yearly tax return, with the same pay every month at one employer.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Het minimuminkomen en de woontoelage, die afhangen van je spaargeld en woning; de gezinsbijslag van de staat (betaald wat je ook verdient); het belastingvoordeel voor een niet-werkende partner die voor een jong kind zorgt; belastingvoordelen voor mensen met een handicap en gepensioneerden; kosten die je kunt aftrekken voor opleiding, gezondheid en privépensioen; de lagere tarieven voor gepensioneerden die werken.`,
+      `Het minimuminkomen en de woontoelage, die afhangen van je spaargeld en woning; de gezinsbijslag van de staat (betaald wat je ook verdient); belastingvoordelen voor mensen met een handicap en gepensioneerden; kosten die je kunt aftrekken voor opleiding, gezondheid en privépensioen; de lagere tarieven voor gepensioneerden die werken.`,
       `De bedragen zijn de uiteindelijke belasting voor het hele jaar na de jaarlijkse aangifte, met elke maand hetzelfde loon bij één werkgever.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Le revenu minimum et l'aide au logement, qui dépendent de votre épargne et de votre logement ; l'allocation familiale de l'État (versée quel que soit le revenu) ; l'avantage pour un conjoint sans emploi qui garde un jeune enfant ; les avantages des personnes handicapées et des retraités ; les frais déductibles d'études, de santé et de retraite privée ; les taux réduits des retraités qui travaillent.`,
+      `Le revenu minimum et l'aide au logement, qui dépendent de votre épargne et de votre logement ; l'allocation familiale de l'État (versée quel que soit le revenu) ; les avantages des personnes handicapées et des retraités ; les frais déductibles d'études, de santé et de retraite privée ; les taux réduits des retraités qui travaillent.`,
       `Les montants sont l'impôt final de toute l'année après la déclaration annuelle, avec le même salaire chaque mois chez un seul employeur.`,
     ] },
   },
@@ -342,33 +478,25 @@ window.TAX_STRINGS = {
   },
 
   'src.fm': { en: `Ministry of Finance: tax changes 2026`, nl: `Ministerie van Financiën: belastingwijzigingen 2026`, fr: `Ministère des Finances : changements fiscaux 2026` },
-  'src.rates': { en: `iFinanses: tax rates 2022 to 2026`, nl: `iFinanses: belastingtarieven 2022 tot 2026`, fr: `iFinanses : taux d'imposition 2022 à 2026` },
-  'src.vid': { en: `VID: payroll tax 2025`, nl: `VID: loonbelasting 2025`, fr: `VID : impôt sur les salaires 2025` },
+  'src.apply': {
+    en: `Regulation 899: how income tax is applied, with examples`,
+    nl: `Besluit 899: toepassing van de inkomstenbelasting, met voorbeelden`,
+    fr: `Règlement 899 : application de l'impôt, avec exemples`,
+  },
+  'src.vsaoi': { en: `State Social Insurance Act`, nl: `Wet op de sociale verzekering`, fr: `Loi sur l'assurance sociale` },
+  'src.self': { en: `LV portāls: self-employed in 2026`, nl: `LV portāls: zelfstandigen in 2026`, fr: `LV portāls : indépendants en 2026` },
+  'src.mun': { en: `Micro-enterprise Tax Act`, nl: `Wet op de micro-ondernemingstaks`, fr: `Loi sur l'impôt micro-entreprise` },
+  'src.vatLaw': { en: `VAT Act`, nl: `Btw-wet`, fr: `Loi sur la TVA` },
+  'src.polBase': { en: `LV portāls: base salary 2026 and 2027`, nl: `LV portāls: basisloon 2026 en 2027`, fr: `LV portāls : salaire de base 2026 et 2027` },
   'src.iin': { en: `Personal Income Tax Act`, nl: `Wet op de inkomstenbelasting`, fr: `Loi sur l'impôt sur le revenu` },
-  'src.sn': { en: `Ministry of Finance: solidarity tax`, nl: `Ministerie van Financiën: solidariteitsbelasting`, fr: `Ministère des Finances : impôt de solidarité` },
   'src.snLaw': { en: `Solidarity Tax Act`, nl: `Wet op de solidariteitsbelasting`, fr: `Loi sur l'impôt de solidarité` },
-  'src.wages': { en: `CSP via LV portāls: wages Q2 2026`, nl: `CSP via LV portāls: lonen K2 2026`, fr: `CSP via LV portāls : salaires T2 2026` },
-  'src.polPay': { en: `BNN: officials' pay 2025`, nl: `BNN: lonen van ambtsdragers 2025`, fr: `BNN : salaires des responsables 2025` },
+  'src.wages': { en: `CSP via LV portāls: wages Q3 2026`, nl: `CSP via LV portāls: lonen K3 2026`, fr: `CSP via LV portāls : salaires T3 2026` },
+  'src.polPay': { en: `Public pay law`, nl: `Wet op de overheidslonen`, fr: `Loi sur les salaires publics` },
 
-  'gap.freeze': {
-    en: `For 2026 we assume the budget froze officials' pay at the 2025 level (€ 8,659 Prime Minister, € 7,670 minister). We could not confirm the freeze was actually passed for the government.`,
-    nl: `Voor 2026 gaan we ervan uit dat de begroting het loon van ambtsdragers bevroor op het niveau van 2025 (€ 8.659 premier, € 7.670 minister). We konden niet bevestigen dat die bevriezing voor de regering echt werd ingevoerd.`,
-    fr: `Pour 2026, nous supposons que le budget a gelé la paie des responsables au niveau de 2025 (8 659 € Premier ministre, 7 670 € ministre). Nous n'avons pas pu confirmer que ce gel a vraiment été adopté pour le gouvernement.`,
-  },
-  'gap.polSrc': {
-    en: `Officials' 2025 pay comes from a news report (BNN), MPs' pay from LSM.`,
-    nl: `Het loon van ambtsdragers in 2025 komt uit een nieuwsbericht (BNN), dat van parlementsleden uit LSM.`,
-    fr: `La paie 2025 des responsables vient d'un article de presse (BNN), celle des députés de LSM.`,
-  },
-  'gap.pres': {
-    en: `We show the President at the Prime Minister's pay (same multiplier, 7). We have no separate source for it.`,
-    nl: `We tonen de president op het loon van de premier (zelfde vermenigvuldiger, 7). We hebben er geen aparte bron voor.`,
-    fr: `Nous plaçons le président au salaire du Premier ministre (même coefficient, 7). Nous n'avons pas de source distincte.`,
-  },
   'gap.band33': {
-    en: `The 33% rate starts at € 105,300 of gross pay, the way the tax office (VID) applies it. If you read the law as applying to taxable income instead, it would start a little higher.`,
-    nl: `Het tarief van 33% begint bij € 105.300 brutoloon, zoals de belastingdienst (VID) het toepast. Lees je de wet als iets dat op het belastbaar inkomen slaat, dan begint het iets hoger.`,
-    fr: `Le taux de 33% commence à 105 300 € de salaire brut, comme l'applique le fisc (VID). Si on lit la loi comme visant le revenu imposable, il commencerait un peu plus haut.`,
+    en: `The 33% rate starts at € 105,300 of income before contributions and tax breaks, as in the worked example of the government's rules (Regulation 899).`,
+    nl: `Het tarief van 33% begint bij € 105.300 inkomen vóór bijdragen en belastingvoordelen, zoals in het rekenvoorbeeld van de regeringsregels (besluit 899).`,
+    fr: `Le taux de 33% commence à 105 300 € de revenu avant cotisations et avantages fiscaux, comme dans l'exemple chiffré des règles du gouvernement (règlement 899).`,
   },
   'gap.sn': {
     en: `We count the solidarity tax refund and the extra 3% in the same year. In practice, they are settled the next year.`,
@@ -376,13 +504,63 @@ window.TAX_STRINGS = {
     fr: `Nous comptons le remboursement de l'impôt de solidarité et les 3% en plus dans la même année. En pratique, ils sont réglés l'année suivante.`,
   },
   'gap.wages': {
-    en: `The median (€ 1,527: half of workers earn more, half less) and the average (€ 1,886) are CSP figures for April to June 2026, not for the whole year.`,
-    nl: `De mediaan (€ 1.527: de helft van de werknemers verdient meer, de helft minder) en het gemiddelde (€ 1.886) zijn CSP-cijfers voor april tot juni 2026, niet voor het hele jaar.`,
-    fr: `La médiane (1 527 € : la moitié des salariés gagne plus, l'autre moitié moins) et la moyenne (1 886 €) sont des chiffres de la CSP d'avril à juin 2026, pas de toute l'année.`,
+    en: `The median (€ 1,561: half of workers earn more, half less) and the average (€ 1,926) are CSP figures for July to September 2026, not for the whole year.`,
+    nl: `De mediaan (€ 1.561: de helft van de werknemers verdient meer, de helft minder) en het gemiddelde (€ 1.926) zijn CSP-cijfers voor juli tot september 2026, niet voor het hele jaar.`,
+    fr: `La médiane (1 561 € : la moitié des salariés gagne plus, l'autre moitié moins) et la moyenne (1 926 €) sont des chiffres de la CSP de juillet à septembre 2026, pas de toute l'année.`,
+  },
+  'gap.next27': {
+    en: `Coming in 2027, not in the figures: minimum wage € 820 from January, officials' pay frozen again, and from April a 10% version of the micro-enterprise tax for beginners. The law raises the tax-free € 550 to € 570, but a bill in parliament would keep it at € 550 and raise the relief per dependant from € 250 to € 300.`,
+    nl: `Verandert in 2027, niet in de cijfers: minimumloon € 820 vanaf januari, lonen van ambtsdragers opnieuw bevroren, en vanaf april een variant van 10% van de micro-ondernemingstaks voor starters. De wet verhoogt de belastingvrije € 550 naar € 570, maar een wetsvoorstel in het parlement zou die op € 550 houden en de aftrek per persoon ten laste van € 250 naar € 300 brengen.`,
+    fr: `Prévu en 2027, pas dans les chiffres : salaire minimum de 820 € dès janvier, paie des responsables encore gelée, et dès avril une version à 10% de l'impôt micro-entreprise pour débutants. La loi relève les 550 € non imposés à 570 €, mais un projet de loi au parlement les laisserait à 550 € et porterait l'abattement par personne à charge de 250 € à 300 €.`,
+  },
+  'gap.snBase': {
+    en: `Official texts disagree on how much of the solidarity tax you can deduct before income tax. We deduct your whole share, as the law says. The tax return form deducts less, the example in Regulation 899 more. Above € 105,300 a year, the tax on a raise could be up to 2.6 points higher or lower.`,
+    nl: `Officiële teksten zijn het oneens over hoeveel van de solidariteitsbelasting je mag aftrekken vóór de inkomstenbelasting. We trekken jouw hele deel af, zoals de wet zegt. Het aangifteformulier trekt minder af, het voorbeeld in besluit 899 meer. Boven € 105.300 per jaar kan de belasting op opslag tot 2,6 punten hoger of lager liggen.`,
+    fr: `Les textes officiels se contredisent sur la part de l'impôt de solidarité à déduire avant l'impôt sur le revenu. Nous déduisons toute votre part, comme le dit la loi. Le formulaire de déclaration déduit moins, l'exemple du règlement 899 davantage. Au-delà de 105 300 € par an, l'impôt sur une hausse peut varier de 2,6 points dans un sens ou l'autre.`,
+  },
+  'gap.flSn': {
+    en: `For a freelancer above € 105,300 a year, we count the full 25% solidarity tax, with 10 points taken off income tax. We found no official worked example for this case.`,
+    nl: `Voor een zelfstandige boven € 105.300 per jaar rekenen we de volle 25% solidariteitsbelasting, met 10 punten die van de inkomstenbelasting af gaan. We vonden geen officieel rekenvoorbeeld voor dit geval.`,
+    fr: `Pour un indépendant au-delà de 105 300 € par an, nous comptons les 25% complets d'impôt de solidarité, dont 10 points déduits de l'impôt sur le revenu. Nous n'avons trouvé aucun exemple officiel pour ce cas.`,
+  },
+  'gap.flExpenses': {
+    en: `Freelancers: we assume no business costs. In the general regime, take your real costs off your turnover first. Under the micro-enterprise tax, costs don't count.`,
+    nl: `Zelfstandigen: we gaan uit van geen beroepskosten. Trek in het algemene stelsel eerst je echte kosten van je omzet af. Bij de micro-ondernemingstaks tellen kosten niet mee.`,
+    fr: `Indépendants : nous supposons aucun frais professionnel. Au régime général, retirez d'abord vos vrais frais de votre chiffre d'affaires. Avec l'impôt micro-entreprise, les frais ne comptent pas.`,
+  },
+  'gap.flBase': {
+    en: `Freelancers: we use the lowest legal contributions and the same income every month. Pensioners and people who rent out property pay other rates.`,
+    nl: `Zelfstandigen: we gebruiken de laagste wettelijke bijdragen en elke maand hetzelfde inkomen. Gepensioneerden en mensen die vastgoed verhuren, betalen andere tarieven.`,
+    fr: `Indépendants : nous utilisons les cotisations légales les plus basses et le même revenu chaque mois. Les retraités et les personnes qui louent des biens paient d'autres taux.`,
+  },
+  'gap.mun': {
+    en: `Micro-enterprise tax: we assume it is your only business and that you don't need to register for normal VAT. Its low insurance payments also give lower sickness benefits and a lower pension.`,
+    nl: `Micro-ondernemingstaks: we gaan ervan uit dat het je enige activiteit is en dat je je niet voor de gewone btw moet registreren. De lage bijdragen geven ook lagere ziekte-uitkeringen en een lager pensioen.`,
+    fr: `Impôt micro-entreprise : nous supposons que c'est votre seule activité et que vous ne devez pas vous inscrire à la TVA normale. Ses faibles cotisations donnent aussi des indemnités maladie et une retraite plus basses.`,
+  },
+  'gap.patent': {
+    en: `The reduced patent fee (€ 17 a year) is left out: only pensioners and disabled people in a few crafts and home services can use it, up to € 3,000 a year.`,
+    nl: `Het verlaagde patentrecht (€ 17 per jaar) laten we weg: alleen gepensioneerden en mensen met een handicap in enkele ambachten en thuisdiensten kunnen het gebruiken, tot € 3.000 per jaar.`,
+    fr: `La patente réduite (17 € par an) n'est pas comptée : seuls des retraités et des personnes handicapées, dans quelques métiers d'artisanat et services à domicile, peuvent l'utiliser, jusqu'à 3 000 € par an.`,
+  },
+  'gap.erMin': {
+    en: `Below the minimum wage, we make the employer pay the social insurance top-up unless you have a child under 3. Students under 24, pensioners, disabled people and some large families are exempt too, but the page doesn't ask.`,
+    nl: `Onder het minimumloon laten we de werkgever de aanvulling op de sociale verzekering betalen, tenzij je een kind jonger dan 3 hebt. Studenten onder 24, gepensioneerden, mensen met een handicap en sommige grote gezinnen zijn ook vrijgesteld, maar de pagina vraagt er niet naar.`,
+    fr: `Sous le salaire minimum, nous faisons payer à l'employeur le complément d'assurance sociale, sauf si vous avez un enfant de moins de 3 ans. Les étudiants de moins de 24 ans, les retraités, les personnes handicapées et certaines familles nombreuses en sont aussi exemptés, mais la page ne le demande pas.`,
+  },
+  'gap.spouse': {
+    en: `The relief for a partner who doesn't work is counted only when you have a child under 3. It also exists with a disabled child, with 3 or more children if one is under 7, or with 5 children. You must be married or registered partners.`,
+    nl: `De aftrek voor een partner die niet werkt, telt alleen als je een kind jonger dan 3 hebt. Ze bestaat ook met een kind met een handicap, met 3 of meer kinderen als er een jonger is dan 7, of met 5 kinderen. Je moet getrouwd of geregistreerd partner zijn.`,
+    fr: `L'abattement pour un conjoint sans emploi n'est compté que si vous avez un enfant de moins de 3 ans. Il existe aussi avec un enfant handicapé, avec 3 enfants ou plus dont un de moins de 7 ans, ou avec 5 enfants. Il faut être mariés ou partenaires enregistrés.`,
+  },
+  'gap.mpExtra': {
+    en: `Money for representation costs, and housing and travel money for members of the Saeima, are not counted. The € 512 average for the Saeima comes from LSM (July 2026).`,
+    nl: `Geld voor representatiekosten, en geld voor huisvesting en reizen van leden van de Saeima, tellen niet mee. Het gemiddelde van € 512 voor de Saeima komt van LSM (juli 2026).`,
+    fr: `L'argent des frais de représentation, et celui du logement et des déplacements des députés, ne sont pas comptés. La moyenne de 512 € pour la Saeima vient de LSM (juillet 2026).`,
   },
   'gap.notIncl': {
-    en: `Benefits that depend on what you own, the state family benefit, deductible costs and tax breaks for pensioners are left out. See "What's not included" below.`,
-    nl: `Uitkeringen die afhangen van wat je bezit, de gezinsbijslag van de staat, aftrekbare kosten en belastingvoordelen voor gepensioneerden tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
-    fr: `Les aides qui dépendent de votre patrimoine, l'allocation familiale de l'État, les frais déductibles et les avantages des retraités ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
+    en: `Benefits that depend on what you own, the state family benefit, deductible costs, tax breaks for pensioners and the employer's € 0.36 a month risk fee are left out. See "What's not included" below.`,
+    nl: `Uitkeringen die afhangen van wat je bezit, de gezinsbijslag van de staat, aftrekbare kosten, belastingvoordelen voor gepensioneerden en de risicobijdrage van € 0,36 per maand van de werkgever tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
+    fr: `Les aides qui dépendent de votre patrimoine, l'allocation familiale de l'État, les frais déductibles, les avantages des retraités et la taxe de risque de 0,36 € par mois de l'employeur ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
 };

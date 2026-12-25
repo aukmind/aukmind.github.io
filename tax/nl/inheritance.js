@@ -13,7 +13,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const SOURCES = [
     ['rates', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/tarieven-erfbelasting'],
     ['allow', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/vrijstelling-erfbelasting'],
-    ['jaar', 'https://odb.belastingdienst.nl/wp-content/uploads/2025/10/Fiscale-jaargegevens-Erfbelasting-en-Schenkbelasting-2026-20-10-2025-Conceptversie.pdf'],
+    ['pension', 'https://www.belastingdienst.nl/wps/wcm/connect/nl/erfbelasting/content/lijfrente-of-pensioen-na-overlijden-partner-betaal-ik-erfbelasting'],
     ['sw', 'https://wetten.overheid.nl/BWBR0002226/'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
@@ -63,7 +63,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
 
   return {
     SOURCES,
-    GAPS: ['draftData', 'pensionValue', 'parentShared', 'greatGrandchild', 'insuranceJoint', 'fictive', 'residence', 'notIncl'],
+    GAPS: ['pensionValue', 'parentShared', 'asOne', 'greatGrandchild', 'insuranceJoint', 'fictive', 'residence', 'next2027', 'notIncl'],
     state: { share: 200000, rel: 'child', disabled: false, pension: 0, gifts: 0, giftTax: 0, insurance: 0 },
     urlFields: {
       share: ['share', 'num'], rel: ['rel', 'str', RELS], dis: ['disabled', 'bool'], pension: ['pension', 'num'],

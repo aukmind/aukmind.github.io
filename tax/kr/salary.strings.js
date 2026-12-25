@@ -9,15 +9,14 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Married. In Korea each person is taxed alone. If your spouse earns ₩5,000,000 a year or less, ₩1,500,000 more of your income is tax-free.`,
-    nl: `Getrouwd. In Korea wordt elke persoon apart belast. Verdient je partner ₩ 5.000.000 per jaar of minder, dan is ₩ 1.500.000 extra van jouw inkomen belastingvrij.`,
-    fr: `Marié(e). En Corée, chacun est imposé seul. Si votre conjoint gagne 5 000 000 ₩ par an ou moins, 1 500 000 ₩ de plus de votre revenu sont exonérés.`,
+    en: `Korea taxes each person alone. If your spouse earns ₩5,000,000 a year or less, ₩1,500,000 more of your income is tax-free. The work and child benefits look at what you earn together.`,
+    nl: `Korea belast elke persoon apart. Verdient je partner ₩ 5.000.000 per jaar of minder, dan is ₩ 1.500.000 extra van jouw inkomen belastingvrij. De werk- en kinderbonus kijken naar wat jullie samen verdienen.`,
+    fr: `La Corée impose chaque personne séparément. Si votre conjoint gagne 5 000 000 ₩ par an ou moins, 1 500 000 ₩ de plus de votre revenu sont exonérés. Les primes pour le travail et les enfants regardent vos revenus à deux.`,
   },
   region: { en: `Children's ages`, nl: `Leeftijd van de kinderen`, fr: `Âge des enfants` },
-  'region.old': { en: `8 to 20`, nl: `8 tot 20`, fr: `8 à 20 ans` },
-  'region.young': { en: `Under 8`, nl: `Jonger dan 8`, fr: `Moins de 8 ans` },
+  'region.old': { en: `10 or older`, nl: `10 of ouder`, fr: `10 ans ou plus` },
+  'region.young': { en: `Under 10`, nl: `Jonger dan 10`, fr: `Moins de 10 ans` },
   'size.s': { en: `Under 150 staff`, nl: `Minder dan 150`, fr: `Moins de 150` },
   'size.p': { en: `150+, SME`, nl: `150+, kmo`, fr: `150+, PME` },
   'size.m': { en: `150 to 999`, nl: `150 tot 999`, fr: `150 à 999` },
@@ -32,9 +31,9 @@ window.TAX_STRINGS = {
   'minRole.pres': { en: `President`, nl: `President`, fr: `Président` },
   'minRole.mp': { en: `Member of the National Assembly`, nl: `Lid van de Nationale Vergadering`, fr: `Député à l'Assemblée nationale` },
   ministerHint: {
-    en: `Taxed like any salary: the same social insurance, income tax and local income tax as an employee.`,
-    nl: `Belast zoals elk loon: dezelfde sociale verzekeringen, inkomstenbelasting en lokale inkomstenbelasting als een werknemer.`,
-    fr: `Imposé comme tout salaire : mêmes assurances sociales, impôt sur le revenu et impôt local qu'un salarié.`,
+    en: `Income tax and health insurance as for an employee, but no unemployment insurance. The President and MPs pay into the National Pension, the others into the plan for public servants.`,
+    nl: `Inkomstenbelasting en ziekteverzekering zoals een werknemer, maar geen werkloosheidsverzekering. De president en parlementsleden betalen voor het nationale pensioen, de anderen voor het pensioen van ambtenaren.`,
+    fr: `Impôt et assurance maladie comme un salarié, mais pas d'assurance chômage. Le Président et les députés cotisent à la retraite nationale, les autres au régime des fonctionnaires.`,
   },
   minSalaryHint: {
     en: `Yearly pay set by the 2026 pay rules for public servants.`,
@@ -42,9 +41,9 @@ window.TAX_STRINGS = {
     fr: `Salaire annuel fixé par les règles de paie des fonctionnaires pour 2026.`,
   },
   'tip.ministerRules': {
-    en: `Top politicians get a fixed yearly salary, listed in table 32 of the public servants' pay rules (last changed on 7 July 2026): ₩271.8 million for the President, ₩210.7 million for the Prime Minister, ₩159.4 million for a Deputy Prime Minister and ₩154.9 million for a minister. MPs are paid under a separate law, about ₩157 million a year. Part of that is tax-free money for their work as MPs, but here everything is treated as a normal salary.`,
-    nl: `Toppolitici krijgen een vast jaarloon, opgenomen in tabel 32 van de loonregels voor ambtenaren (laatst gewijzigd op 7 juli 2026): ₩ 271,8 miljoen voor de president, ₩ 210,7 miljoen voor de premier, ₩ 159,4 miljoen voor een vicepremier en ₩ 154,9 miljoen voor een minister. Parlementsleden worden betaald volgens een aparte wet, ongeveer ₩ 157 miljoen per jaar. Een deel daarvan is belastingvrij geld voor hun werk als parlementslid, maar hier wordt alles als gewoon loon behandeld.`,
-    fr: `Les hauts responsables politiques touchent un salaire annuel fixe, inscrit au tableau 32 des règles de paie des fonctionnaires (modifié le 7 juillet 2026) : 271,8 millions ₩ pour le Président, 210,7 millions ₩ pour le Premier ministre, 159,4 millions ₩ pour un vice-Premier ministre et 154,9 millions ₩ pour un ministre. Les députés sont payés selon une loi à part, environ 157 millions ₩ par an. Une partie est de l'argent non imposable pour leur travail de député, mais ici tout est traité comme un salaire normal.`,
+    en: `Top politicians get a fixed yearly salary, listed in table 32 of the public servants' pay rules. MPs get about ₩160.9 million, set by the National Assembly: ₩47 million of it is money for their work as MPs, and is not taxed. No politician pays unemployment insurance. Appointed ones pay 9% into the public servants' pension plan, elected ones 4.75% into the National Pension.`,
+    nl: `Toppolitici krijgen een vast jaarloon, opgenomen in tabel 32 van de loonregels voor ambtenaren. Parlementsleden krijgen ongeveer ₩ 160,9 miljoen, vastgelegd door de Nationale Vergadering: ₩ 47 miljoen daarvan is geld voor hun werk als parlementslid en wordt niet belast. Geen enkele politicus betaalt werkloosheidsverzekering. Wie benoemd is, betaalt 9% voor het ambtenarenpensioen, wie verkozen is 4,75% voor het nationale pensioen.`,
+    fr: `Les hauts responsables politiques touchent un salaire annuel fixe, inscrit au tableau 32 des règles de paie des fonctionnaires. Les députés touchent environ 160,9 millions ₩, fixés par l'Assemblée nationale : 47 millions ₩ sont de l'argent pour leur travail de député et ne sont pas imposés. Aucun ne paie d'assurance chômage. Les responsables nommés versent 9% au régime de retraite des fonctionnaires, les élus 4,75% à la retraite nationale.`,
   },
 
   // Politicians on the chart
@@ -59,86 +58,24 @@ window.TAX_STRINGS = {
   'pol.stat.dpm': { en: `Fixed salary 2026, also the Board of Audit chair`, nl: `Vast loon 2026, ook de voorzitter van het Rekenhof`, fr: `Salaire fixe 2026, aussi le président de la Cour des comptes` },
   'pol.stat.min': { en: `Fixed salary 2026, minister rank`, nl: `Vast loon 2026, rang van minister`, fr: `Salaire fixe 2026, rang de ministre` },
   'pol.stat.vmin': { en: `Fixed salary 2026, vice minister rank`, nl: `Vast loon 2026, rang van viceminister`, fr: `Salaire fixe 2026, rang de vice-ministre` },
-  'pol.stat.mp': { en: `About ₩157 million, press figure`, nl: `Ongeveer ₩ 157 miljoen, volgens de pers`, fr: `Environ 157 millions ₩, chiffre de presse` },
-  'polNote.stat': {
-    en: `Taxed like any salary. The face sits at their gross pay.`,
-    nl: `Belast zoals elk loon. Het hoofdje staat op hun brutoloon.`,
-    fr: `Imposé comme tout salaire. La tête est placée à leur salaire brut.`,
-  },
-  'polTipNote.pres': {
-    en: `₩271,772,000 a year in the official pay table (table 32), about ₩22.6 million a month. Extra pay for the job and for meals comes on top.`,
-    nl: `₩ 271.772.000 per jaar in de officiële loontabel (tabel 32), ongeveer ₩ 22,6 miljoen per maand. Extra geld voor de functie en voor maaltijden komt erbovenop.`,
-    fr: `271 772 000 ₩ par an dans le barème officiel (tableau 32), environ 22,6 millions ₩ par mois. Des primes de fonction et de repas s'y ajoutent.`,
-  },
-  'polTipNote.pm': {
-    en: `₩210,690,000 a year in the official pay table (table 32).`,
-    nl: `₩ 210.690.000 per jaar in de officiële loontabel (tabel 32).`,
-    fr: `210 690 000 ₩ par an dans le barème officiel (tableau 32).`,
-  },
-  'polTipNote.dpm': {
-    en: `₩159,401,000 a year, the same as the head of the Board of Audit, the body that checks public spending.`,
-    nl: `₩ 159.401.000 per jaar, evenveel als de voorzitter van het Rekenhof, dat de overheidsuitgaven controleert.`,
-    fr: `159 401 000 ₩ par an, autant que le président de la Cour des comptes, qui contrôle les dépenses publiques.`,
-  },
-  'polTipNote.min': {
-    en: `₩154,932,000 a year, for ministers and officials of the same rank.`,
-    nl: `₩ 154.932.000 per jaar, voor ministers en ambtenaren van dezelfde rang.`,
-    fr: `154 932 000 ₩ par an, pour les ministres et les responsables de même rang.`,
-  },
-  'polTipNote.vmin': {
-    en: `₩150,467,000 a year, for vice ministers (the number two of a ministry) and officials of the same rank.`,
-    nl: `₩ 150.467.000 per jaar, voor viceministers (de nummer twee van een ministerie) en ambtenaren van dezelfde rang.`,
-    fr: `150 467 000 ₩ par an, pour les vice-ministres (le numéro deux d'un ministère) et les responsables de même rang.`,
-  },
-  'polTipNote.mp': {
-    en: `About ₩157 million a year, as reported in the press for recent years: a monthly allowance, pay for law-making work, bonuses and meal money. The Speaker sets the amounts each year. Over a quarter of it is tax-free, but here all of it is taxed as salary. Not confirmed by an official 2026 table.`,
-    nl: `Ongeveer ₩ 157 miljoen per jaar, volgens de pers voor de laatste jaren: een maandvergoeding, geld voor wetgevend werk, premies en maaltijdgeld. De voorzitter van het parlement legt de bedragen elk jaar vast. Meer dan een kwart is belastingvrij, maar hier wordt alles als loon belast. Niet bevestigd met een officiële tabel voor 2026.`,
-    fr: `Environ 157 millions ₩ par an, selon la presse ces dernières années : une indemnité mensuelle, de l'argent pour le travail législatif, des primes et une indemnité de repas. Le président de l'Assemblée fixe les montants chaque année. Plus d'un quart n'est pas imposable, mais ici tout est imposé comme un salaire. Non confirmé par un barème officiel 2026.`,
-  },
+  'pol.stat.mp': { en: `Yearly pay 2026, ₩47 million of it untaxed`, nl: `Jaarloon 2026, waarvan ₩ 47 miljoen onbelast`, fr: `Paie annuelle 2026, dont 47 millions ₩ non imposés` },
   polNote: {
-    en: links => `Hover a name for details, click to zoom in on it. Pay is yearly gross, shown on the chart as the yearly amount divided by 12. Korean politicians are taxed like employees, so each one sits at their own gross pay. Sources: ${links}.`,
-    nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Het loon is jaarlijks bruto, op de grafiek getoond als jaarbedrag gedeeld door 12. Koreaanse politici worden belast als werknemers, dus iedereen staat op zijn eigen brutoloon. Bronnen: ${links}.`,
-    fr: links => `Survolez un nom pour les détails, cliquez pour zoomer. La paie est un brut annuel, placé sur le graphique en montant annuel divisé par 12. Les politiciens coréens sont imposés comme des salariés : chacun est placé à son propre brut. Sources : ${links}.`,
+    en: links => `Hover a name for details, click to zoom in on it. Politicians don't pay the same contributions as employees, so each one sits at the employee salary that gives the same net pay. Sources: ${links}.`,
+    nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Politici betalen niet dezelfde bijdragen als werknemers, dus iedereen staat bij het werknemersloon met hetzelfde netto. Bronnen: ${links}.`,
+    fr: links => `Survolez un nom pour les détails, cliquez pour zoomer. Les politiciens ne paient pas les mêmes cotisations que les salariés : chacun est placé au salaire d'employé qui donne le même net. Sources : ${links}.`,
   },
   'src.pol.pres': { en: `Public servants' pay regulation, table 32`, nl: `Bezoldigingsregeling ambtenaren, tabel 32`, fr: `Règlement sur la rémunération des fonctionnaires, tableau 32` },
   'src.pol.pm': { en: `Public servants' pay regulation, table 32`, nl: `Bezoldigingsregeling ambtenaren, tabel 32`, fr: `Règlement sur la rémunération des fonctionnaires, tableau 32` },
   'src.pol.dpm': { en: `Public servants' pay regulation, table 32`, nl: `Bezoldigingsregeling ambtenaren, tabel 32`, fr: `Règlement sur la rémunération des fonctionnaires, tableau 32` },
   'src.pol.min': { en: `Public servants' pay regulation, table 32`, nl: `Bezoldigingsregeling ambtenaren, tabel 32`, fr: `Règlement sur la rémunération des fonctionnaires, tableau 32` },
   'src.pol.vmin': { en: `Public servants' pay regulation, table 32`, nl: `Bezoldigingsregeling ambtenaren, tabel 32`, fr: `Règlement sur la rémunération des fonctionnaires, tableau 32` },
-  'src.pol.mp': { en: `Act on MPs' aides and allowances`, nl: `Wet op medewerkers en vergoedingen van parlementsleden`, fr: `Loi sur les collaborateurs et indemnités des députés` },
-  bracketTop: { en: `pension ceiling`, nl: `pensioenplafond`, fr: `plafond retraite` },
+  'src.pol.mp': { en: `2026 pay of MPs (press)`, nl: `Loon van parlementsleden 2026 (pers)`, fr: `Paie 2026 des députés (presse)` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why no income tax up to ${b}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom geen inkomstenbelasting tot ${b}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi pas d'impôt jusqu'à ${b} ?` : `Que se passe-t-il aux bas salaires ?`,
-  },
-  trapBody: {
-    en: (a, b) => b
-      ? `In your situation you pay no income tax up to ${b}. Two things cancel it: 70% of the first ₩5 million of pay is not taxed, and a discount takes 55% off the tax that is left. But from the minimum wage of ${a} you still pay the four social insurances (pension, health, care, unemployment), about 9.7% of pay.`
-      : `At the minimum wage of ${a}, very little income tax is left: 70% of the first ₩5 million of pay is not taxed, and a discount takes 55% off the rest. The four social insurances (pension, health, care, unemployment), about 9.7% of pay, are paid from the first won. A work bonus paid to low-income households exists but is not counted here.`,
-    nl: (a, b) => b
-      ? `In jouw situatie betaal je geen inkomstenbelasting tot ${b}. Twee dingen heffen ze op: 70% van de eerste ₩ 5 miljoen loon wordt niet belast, en een korting haalt 55% van de resterende belasting af. Vanaf het minimumloon van ${a} betaal je wel de vier sociale verzekeringen (pensioen, ziekte, zorg, werkloosheid), ongeveer 9,7% van het loon.`
-      : `Op het minimumloon van ${a} blijft er weinig inkomstenbelasting over: 70% van de eerste ₩ 5 miljoen loon wordt niet belast, en een korting haalt 55% van de rest af. De vier sociale verzekeringen (pensioen, ziekte, zorg, werkloosheid), ongeveer 9,7% van het loon, betaal je vanaf de eerste won. Er bestaat een werkbonus voor gezinnen met een laag inkomen, maar die telt hier niet mee.`,
-    fr: (a, b) => b
-      ? `Dans votre situation, vous ne payez pas d'impôt sur le revenu jusqu'à ${b}. Deux choses l'annulent : 70% des 5 premiers millions ₩ de salaire ne sont pas imposés, et une réduction retire 55% de l'impôt restant. Mais dès le salaire minimum de ${a}, vous payez les quatre assurances sociales (retraite, maladie, dépendance, chômage), environ 9,7% du salaire.`
-      : `Au salaire minimum de ${a}, il reste très peu d'impôt : 70% des 5 premiers millions ₩ de salaire ne sont pas imposés, et une réduction retire 55% du reste. Les quatre assurances sociales (retraite, maladie, dépendance, chômage), environ 9,7% du salaire, sont dues dès le premier won. Une prime d'activité pour les ménages modestes existe mais n'est pas comptée ici.`,
-  },
-  topTitle: {
-    en: top => `Why the dip at ${top}?`,
-    nl: top => `Waarom de knik bij ${top}?`,
-    fr: top => `Pourquoi le creux à ${top} ?`,
-  },
-  topBody: {
-    en: top => `Pension contributions stop once monthly pay reaches ${top} (₩6,370,000 until June 2026). Above that, each extra won only pays health insurance, unemployment insurance and income tax. Income tax keeps rising, up to 45% (49.5% with the local tax) on taxable income above ₩1 billion.`,
-    nl: top => `De pensioenbijdragen stoppen zodra het maandloon ${top} bereikt (₩ 6.370.000 tot juni 2026). Daarboven betaalt elke extra won enkel ziekteverzekering, werkloosheidsverzekering en inkomstenbelasting. Die inkomstenbelasting blijft stijgen, tot 45% (49,5% met de lokale belasting) op belastbaar inkomen boven ₩ 1 miljard.`,
-    fr: top => `Les cotisations retraite s'arrêtent dès que le salaire mensuel atteint ${top} (6 370 000 ₩ jusqu'en juin 2026). Au-delà, chaque won en plus ne paie que l'assurance maladie, l'assurance chômage et l'impôt. L'impôt continue de monter, jusqu'à 45% (49,5% avec l'impôt local) sur le revenu imposable au-delà d'un milliard ₩.`,
-  },
 
   // Tax components
   'comp.er': { en: `Employer social insurance`, nl: `Sociale verzekeringen werkgever`, fr: `Assurances sociales patronales` },
-  'comp.pen': { en: `National pension`, nl: `Nationaal pensioen`, fr: `Retraite nationale` },
+  'comp.pen': { en: `Pension`, nl: `Pensioen`, fr: `Retraite` },
   'comp.hlt': { en: `Health and long-term care insurance`, nl: `Ziekte- en langdurige zorgverzekering`, fr: `Assurance maladie et dépendance` },
   'comp.ei': { en: `Employment insurance`, nl: `Werkloosheidsverzekering`, fr: `Assurance emploi` },
   'comp.ir': { en: `National income tax`, nl: `Nationale inkomstenbelasting`, fr: `Impôt national sur le revenu` },
@@ -156,14 +93,14 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: (lim, ded) => `In Korea each person files alone; couples never file together. If your spouse earns ${lim} a year or less, ${ded} more of your income is tax-free. Here your children are counted on your return. In real life, each child is claimed by one parent only.`,
-    nl: (lim, ded) => `In Korea doet elke persoon apart aangifte; koppels nooit samen. Verdient je partner ${lim} per jaar of minder, dan is ${ded} extra van jouw inkomen belastingvrij. Hier tellen je kinderen op jouw aangifte. In het echt wordt elk kind door maar één ouder ingebracht.`,
-    fr: (lim, ded) => `En Corée, chacun déclare seul ; les couples ne déclarent jamais ensemble. Si votre conjoint gagne ${lim} par an ou moins, ${ded} de plus de votre revenu sont exonérés. Ici vos enfants comptent sur votre déclaration. En réalité, chaque enfant n'est déclaré que par un seul parent.`,
+    en: (lim, ded) => `In Korea each person files alone; couples never file together. If your spouse earns ${lim} a year or less, ${ded} more of your income is tax-free. Your children are counted on your return: each child can be claimed by one parent only. The work and child benefits depend on your joint income, so your pay can shrink what the household gets.`,
+    nl: (lim, ded) => `In Korea doet elke persoon apart aangifte; koppels nooit samen. Verdient je partner ${lim} per jaar of minder, dan is ${ded} extra van jouw inkomen belastingvrij. Je kinderen tellen op jouw aangifte: elk kind kan door maar één ouder ingebracht worden. De werk- en kinderbonus hangen af van jullie gezamenlijke inkomen, dus jouw loon kan verkleinen wat het gezin krijgt.`,
+    fr: (lim, ded) => `En Corée, chacun déclare seul ; les couples ne déclarent jamais ensemble. Si votre conjoint gagne ${lim} par an ou moins, ${ded} de plus de votre revenu sont exonérés. Vos enfants comptent sur votre déclaration : chaque enfant n'est déclaré que par un seul parent. Les primes travail et enfants dépendent de vos revenus à deux : votre salaire peut donc réduire ce que reçoit le foyer.`,
   },
   'tip.reg': {
-    en: (one, two, more) => `For each child up to age 20, ₩1,500,000 of your income is tax-free. From age 8 you also get money off your tax: ${one} for one child, ${two} for two, and ${more} more for each extra child. Children under 8 get a monthly child payment instead, whatever you earn, so it doesn't change your tax and isn't shown.`,
-    nl: (one, two, more) => `Per kind tot 20 jaar is ₩ 1.500.000 van je inkomen belastingvrij. Vanaf 8 jaar krijg je ook korting op je belasting: ${one} voor één kind, ${two} voor twee, en ${more} meer per extra kind. Kinderen jonger dan 8 krijgen in de plaats een maandelijkse kinderbijslag, wat je ook verdient, dus die verandert je belasting niet en staat er niet bij.`,
-    fr: (one, two, more) => `Pour chaque enfant jusqu'à 20 ans, 1 500 000 ₩ de votre revenu sont exonérés. Dès 8 ans, vous avez aussi une réduction d'impôt : ${one} pour un enfant, ${two} pour deux, et ${more} de plus par enfant en plus. Les enfants de moins de 8 ans reçoivent plutôt une allocation mensuelle, quel que soit votre salaire : elle ne change pas votre impôt et n'est pas affichée.`,
+    en: (one, two, more) => `For each child up to age 20, ₩1,500,000 of your income is tax-free. Older children also give money off your tax: ${one} for one child, ${two} for two, and ${more} more for each extra child. In 2026 that starts with children born in 2016 or before. Younger ones get a monthly child payment instead, whatever you earn, so it isn't shown. This age limit rises each year, to 13 in 2030.`,
+    nl: (one, two, more) => `Per kind tot 20 jaar is ₩ 1.500.000 van je inkomen belastingvrij. Oudere kinderen geven ook korting op je belasting: ${one} voor één kind, ${two} voor twee, en ${more} meer per extra kind. In 2026 geldt dat voor kinderen geboren in 2016 of vroeger. Jongere kinderen krijgen in de plaats een maandelijkse kinderbijslag, wat je ook verdient, dus die staat er niet bij. De leeftijdsgrens stijgt elk jaar, tot 13 in 2030.`,
+    fr: (one, two, more) => `Pour chaque enfant jusqu'à 20 ans, 1 500 000 ₩ de votre revenu sont exonérés. Les plus grands donnent aussi une réduction d'impôt : ${one} pour un enfant, ${two} pour deux, et ${more} de plus par enfant en plus. En 2026, cela vaut pour les enfants nés en 2016 ou avant. Les plus jeunes reçoivent plutôt une allocation mensuelle, quel que soit votre salaire : elle n'est donc pas affichée. Cette limite d'âge monte chaque année, jusqu'à 13 ans en 2030.`,
   },
   'tip.size': {
     en: `Your employer pays 0.9% for unemployment insurance, plus an extra for job security and training that grows with company size: 0.25% under 150 staff, 0.45% for a bigger firm that still counts as a small or medium business, 0.65% from 150 to 999 staff, and 0.85% from 1,000 staff or in the public sector.`,
@@ -172,9 +109,9 @@ window.TAX_STRINGS = {
   },
   'tip.costShort': { en: `Gross salary plus the employer's share of the social insurances.`, nl: `Brutoloon plus het werkgeversdeel van de sociale verzekeringen.`, fr: `Salaire brut plus la part patronale des assurances sociales.` },
   'tip.er': {
-    en: `What your employer pays on top of your gross salary. It matches what you pay for pension, health and long-term care. It also pays unemployment insurance (more for bigger firms) and work accident insurance, which only the employer pays. That last rate depends on how risky the industry is, from 0.56% to 18.56%; we use the 1.47% average.`,
-    nl: `Wat je werkgever bovenop je brutoloon betaalt. Het is evenveel als wat jij betaalt voor pensioen, ziekte en langdurige zorg. Daarnaast betaalt hij werkloosheidsverzekering (meer voor grote bedrijven) en de verzekering tegen arbeidsongevallen, die alleen de werkgever betaalt. Dat laatste tarief hangt af van hoe riskant de sector is, van 0,56% tot 18,56%; we gebruiken het gemiddelde van 1,47%.`,
-    fr: `Ce que l'employeur paie en plus de votre salaire brut. C'est autant que ce que vous payez pour la retraite, la maladie et la dépendance. Il paie aussi l'assurance chômage (plus pour les grandes entreprises) et l'assurance accidents du travail, que seul l'employeur paie. Ce dernier taux dépend du risque du secteur, de 0,56% à 18,56% ; on prend la moyenne de 1,47%.`,
+    en: `What your employer pays on top of your gross salary. It matches what you pay for pension, health and long-term care. It also pays unemployment insurance (more for bigger firms) and work accident insurance, which only the employer pays. That last rate depends on how risky the industry is, from about 0.6% to 18.6%; we use the 1.47% average.`,
+    nl: `Wat je werkgever bovenop je brutoloon betaalt. Het is evenveel als wat jij betaalt voor pensioen, ziekte en langdurige zorg. Daarnaast betaalt hij werkloosheidsverzekering (meer voor grote bedrijven) en de verzekering tegen arbeidsongevallen, die alleen de werkgever betaalt. Dat laatste tarief hangt af van hoe riskant de sector is, van ongeveer 0,6% tot 18,6%; we gebruiken het gemiddelde van 1,47%.`,
+    fr: `Ce que l'employeur paie en plus de votre salaire brut. C'est autant que ce que vous payez pour la retraite, la maladie et la dépendance. Il paie aussi l'assurance chômage (plus pour les grandes entreprises) et l'assurance accidents du travail, que seul l'employeur paie. Ce dernier taux dépend du risque du secteur, d'environ 0,6% à 18,6% ; on prend la moyenne de 1,47%.`,
   },
   'tip.erPen': { en: `National pension, same as yours`, nl: `Nationaal pensioen, zoals het jouwe`, fr: `Retraite nationale, comme la vôtre` },
   'tip.erHlt': { en: `Health and long-term care, same as yours`, nl: `Ziekte en langdurige zorg, zoals de jouwe`, fr: `Maladie et dépendance, comme les vôtres` },
@@ -201,9 +138,9 @@ window.TAX_STRINGS = {
   },
   'tip.wageIncome': { en: `Wage income`, nl: `Loonincomen`, fr: `Revenu salarial` },
   'tip.taxable': {
-    en: `The part of your pay that is taxed. Start from your pay after the work allowance. Remove ₩1,500,000 for each person: you, a spouse with little income, each child up to 20. Remove your pension contributions. If you list them, also remove your health, care and unemployment insurance.`,
-    nl: `Het deel van je loon dat belast wordt. Begin bij je loon na de werkaftrek. Trek ₩ 1.500.000 af per persoon: jij, een partner met weinig inkomen, elk kind tot 20. Trek je pensioenbijdragen af. Breng je ze in, trek dan ook je ziekte-, zorg- en werkloosheidsverzekering af.`,
-    fr: `La part de votre salaire qui est imposée. Partez du salaire après l'abattement pour frais. Retirez 1 500 000 ₩ par personne : vous, un conjoint à faible revenu, chaque enfant jusqu'à 20 ans. Retirez vos cotisations retraite. Si vous les déclarez, retirez aussi vos cotisations maladie, dépendance et chômage.`,
+    en: `The part of your pay that is taxed. Start from your pay after the work allowance. Remove ₩1,500,000 for each person: you, a spouse with little income, each child up to 20. A single parent removes ₩1,000,000 more. Remove your pension contributions. If you list them, also remove your health, care and unemployment insurance.`,
+    nl: `Het deel van je loon dat belast wordt. Begin bij je loon na de werkaftrek. Trek ₩ 1.500.000 af per persoon: jij, een partner met weinig inkomen, elk kind tot 20. Een alleenstaande ouder trekt ₩ 1.000.000 extra af. Trek je pensioenbijdragen af. Breng je ze in, trek dan ook je ziekte-, zorg- en werkloosheidsverzekering af.`,
+    fr: `La part de votre salaire qui est imposée. Partez du salaire après l'abattement pour frais. Retirez 1 500 000 ₩ par personne : vous, un conjoint à faible revenu, chaque enfant jusqu'à 20 ans. Un parent seul retire 1 000 000 ₩ de plus. Retirez vos cotisations retraite. Si vous les déclarez, retirez aussi vos cotisations maladie, dépendance et chômage.`,
   },
   'tip.basic': { en: n => `Personal deduction, ${n} × ₩1,500,000`, nl: n => `Persoonlijke aftrek, ${n} × ₩ 1.500.000`, fr: n => `Déduction personnelle, ${n} × 1 500 000 ₩` },
   'tip.prem': { en: `Health, care and employment insurance`, nl: `Ziekte-, zorg- en werkloosheidsverzekering`, fr: `Maladie, dépendance et assurance emploi` },
@@ -213,9 +150,9 @@ window.TAX_STRINGS = {
     fr: `Chaque tranche du revenu imposable est taxée à son propre taux, inchangé depuis 2023 : 6% jusqu'à 14 millions ₩, puis 15%, 24%, 35%, 38%, 40%, 42%, et 45% au-delà d'un milliard ₩.`,
   },
   'tip.cred': {
-    en: `Money taken straight off your tax. For workers: 55% of the tax up to ₩1.3 million and 30% above, at most ₩740,000, and less as pay rises (only ₩200,000 from about ₩120 million). For children aged 8 to 20 there is an extra amount. If you don't list your insurance payments, you get a flat ₩130,000 instead.`,
-    nl: `Geld dat rechtstreeks van je belasting afgaat. Voor werkenden: 55% van de belasting tot ₩ 1,3 miljoen en 30% daarboven, hoogstens ₩ 740.000, en minder naarmate het loon stijgt (maar ₩ 200.000 vanaf ongeveer ₩ 120 miljoen). Voor kinderen van 8 tot 20 komt er een bedrag bij. Breng je je verzekeringen niet in, dan krijg je in de plaats een vast bedrag van ₩ 130.000.`,
-    fr: `De l'argent retiré directement de votre impôt. Pour les salariés : 55% de l'impôt jusqu'à 1,3 million ₩ et 30% au-delà, au plus 740 000 ₩, et moins quand le salaire monte (seulement 200 000 ₩ dès 120 millions ₩ environ). Les enfants de 8 à 20 ans donnent un montant en plus. Si vous ne déclarez pas vos cotisations d'assurance, vous avez à la place un forfait de 130 000 ₩.`,
+    en: `Money taken straight off your tax. For workers: 55% of the tax up to ₩1.3 million and 30% above, at most ₩740,000, and less as pay rises (only ₩200,000 from about ₩120 million). For children born in 2016 or before there is an extra amount. If you don't list your insurance payments, you get a flat ₩130,000 instead.`,
+    nl: `Geld dat rechtstreeks van je belasting afgaat. Voor werkenden: 55% van de belasting tot ₩ 1,3 miljoen en 30% daarboven, hoogstens ₩ 740.000, en minder naarmate het loon stijgt (maar ₩ 200.000 vanaf ongeveer ₩ 120 miljoen). Voor kinderen geboren in 2016 of vroeger komt er een bedrag bij. Breng je je verzekeringen niet in, dan krijg je in de plaats een vast bedrag van ₩ 130.000.`,
+    fr: `De l'argent retiré directement de votre impôt. Pour les salariés : 55% de l'impôt jusqu'à 1,3 million ₩ et 30% au-delà, au plus 740 000 ₩, et moins quand le salaire monte (seulement 200 000 ₩ dès 120 millions ₩ environ). Les enfants nés en 2016 ou avant donnent un montant en plus. Si vous ne déclarez pas vos cotisations d'assurance, vous avez à la place un forfait de 130 000 ₩.`,
   },
   'tip.ec': { en: `Tax discount for workers`, nl: `Belastingkorting voor werkenden`, fr: `Réduction d'impôt des salariés` },
   'tip.cc': { en: n => `Tax discount for ${n} children`, nl: n => `Belastingkorting voor ${n} kinderen`, fr: n => `Réduction d'impôt pour ${n} enfants` },
@@ -247,9 +184,9 @@ window.TAX_STRINGS = {
     fr: `Certaines dépenses n'ont pas de TVA : aliments frais, soins, enseignement, transports publics et loyer. On l'applique quand même à toutes vos dépenses : c'est donc un maximum.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus pension, health, care and unemployment insurance, minus national and local income tax.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min pensioen, ziekte-, zorg- en werkloosheidsverzekering, min nationale en lokale inkomstenbelasting.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins retraite, maladie, dépendance et assurance chômage, moins l'impôt national et local.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus pension, health, care and unemployment insurance, minus national and local income tax, plus the work and child benefits if you get them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min pensioen, ziekte-, zorg- en werkloosheidsverzekering, min nationale en lokale inkomstenbelasting, plus de werk- en kinderbonus als je die krijgt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins retraite, maladie, dépendance et assurance chômage, moins l'impôt national et local, plus les primes travail et enfants si vous y avez droit.`,
   },
 
   // Rules used
@@ -257,15 +194,15 @@ window.TAX_STRINGS = {
   'ref.er': {
     en: { h: `1 · Employer`, li: [
       `Pays the same as the employee for pension (<span class="num">4.75%</span>), health (<span class="num">3.595%</span>) and long-term care (13.14% of the health amount).`,
-      `Unemployment insurance <span class="num">0.9%</span>, plus 0.25% to 0.85% depending on company size. Work accident insurance <span class="num">1.47%</span> on average (0.56% to 18.56% depending on the industry).`,
+      `Unemployment insurance <span class="num">0.9%</span>, plus 0.25% to 0.85% depending on company size. Work accident insurance <span class="num">1.47%</span> on average (about 0.6% to 18.6% depending on the industry).`,
     ] },
     nl: { h: `1 · Werkgever`, li: [
       `Betaalt evenveel als de werknemer voor pensioen (<span class="num">4,75%</span>), ziekte (<span class="num">3,595%</span>) en langdurige zorg (13,14% van het ziektebedrag).`,
-      `Werkloosheidsverzekering <span class="num">0,9%</span>, plus 0,25% tot 0,85% naargelang de grootte van het bedrijf. Arbeidsongevallenverzekering gemiddeld <span class="num">1,47%</span> (0,56% tot 18,56% naargelang de sector).`,
+      `Werkloosheidsverzekering <span class="num">0,9%</span>, plus 0,25% tot 0,85% naargelang de grootte van het bedrijf. Arbeidsongevallenverzekering gemiddeld <span class="num">1,47%</span> (ongeveer 0,6% tot 18,6% naargelang de sector).`,
     ] },
     fr: { h: `1 · Employeur`, li: [
       `Paie autant que le salarié pour la retraite (<span class="num">4,75%</span>), la maladie (<span class="num">3,595%</span>) et la dépendance (13,14% du montant maladie).`,
-      `Assurance chômage <span class="num">0,9%</span>, plus 0,25% à 0,85% selon la taille de l'entreprise. Accidents du travail <span class="num">1,47%</span> en moyenne (0,56% à 18,56% selon le secteur).`,
+      `Assurance chômage <span class="num">0,9%</span>, plus 0,25% à 0,85% selon la taille de l'entreprise. Accidents du travail <span class="num">1,47%</span> en moyenne (environ 0,6% à 18,6% selon le secteur).`,
     ] },
   },
   'ref.social': {
@@ -285,15 +222,15 @@ window.TAX_STRINGS = {
   'ref.earned': {
     en: { h: `3 · Untaxed parts of your pay`, li: [
       `Work allowance: 70% of pay up to ₩5 million, 40% up to ₩15 million, 15% up to ₩45 million, 5% up to ₩100 million, 2% above; at most ₩20 million.`,
-      `₩1,500,000 per person: yourself, a spouse earning ₩5 million or less in wages, each child up to 20. Pension contributions are fully untaxed; health, care and unemployment insurance too if you list them.`,
+      `₩1,500,000 per person: yourself, a spouse earning ₩5 million or less in wages, each child up to 20. ₩1,000,000 more for a single parent. Pension contributions are fully untaxed; health, care and unemployment insurance too if you list them.`,
     ] },
     nl: { h: `3 · Onbelaste delen van je loon`, li: [
       `Werkaftrek: 70% van het loon tot ₩ 5 miljoen, 40% tot ₩ 15 miljoen, 15% tot ₩ 45 miljoen, 5% tot ₩ 100 miljoen, 2% daarboven; hoogstens ₩ 20 miljoen.`,
-      `₩ 1.500.000 per persoon: jezelf, een partner met ₩ 5 miljoen loon of minder, elk kind tot 20. Pensioenbijdragen zijn volledig onbelast; ziekte-, zorg- en werkloosheidsverzekering ook als je ze inbrengt.`,
+      `₩ 1.500.000 per persoon: jezelf, een partner met ₩ 5 miljoen loon of minder, elk kind tot 20. ₩ 1.000.000 extra voor een alleenstaande ouder. Pensioenbijdragen zijn volledig onbelast; ziekte-, zorg- en werkloosheidsverzekering ook als je ze inbrengt.`,
     ] },
     fr: { h: `3 · Parts non imposées du salaire`, li: [
       `Abattement pour frais : 70% du salaire jusqu'à 5 millions ₩, 40% jusqu'à 15 millions, 15% jusqu'à 45 millions, 5% jusqu'à 100 millions, 2% au-delà ; au plus 20 millions ₩.`,
-      `1 500 000 ₩ par personne : vous, un conjoint qui gagne 5 millions ₩ de salaire ou moins, chaque enfant jusqu'à 20 ans. Les cotisations retraite ne sont pas imposées ; maladie, dépendance et chômage non plus si vous les déclarez.`,
+      `1 500 000 ₩ par personne : vous, un conjoint qui gagne 5 millions ₩ de salaire ou moins, chaque enfant jusqu'à 20 ans. 1 000 000 ₩ de plus pour un parent seul. Les cotisations retraite ne sont pas imposées ; maladie, dépendance et chômage non plus si vous les déclarez.`,
     ] },
   },
   'ref.ir': {
@@ -304,15 +241,15 @@ window.TAX_STRINGS = {
   'ref.cred': {
     en: { h: `5 · Money off your tax`, li: [
       `For workers: 55% of the tax up to ₩1.3 million, then ₩715,000 + 30% of the tax above. At most ₩740,000 for pay up to ₩33 million, dropping to ₩660,000, ₩500,000 and ₩200,000 for higher pay.`,
-      `Children aged 8 to 20: ₩250,000 for one, ₩550,000 for two, ₩400,000 more for each extra child. A flat ₩130,000 if you don't list your insurance payments.`,
+      `Children born in 2016 or before, up to 20: ₩250,000 for one, ₩550,000 for two, ₩400,000 more for each extra child. A flat ₩130,000 if you don't list your insurance payments.`,
     ] },
     nl: { h: `5 · Korting op je belasting`, li: [
       `Voor werkenden: 55% van de belasting tot ₩ 1,3 miljoen, daarna ₩ 715.000 + 30% van de belasting erboven. Hoogstens ₩ 740.000 voor een loon tot ₩ 33 miljoen, dalend naar ₩ 660.000, ₩ 500.000 en ₩ 200.000 bij hogere lonen.`,
-      `Kinderen van 8 tot 20: ₩ 250.000 voor één, ₩ 550.000 voor twee, ₩ 400.000 meer per extra kind. Vast ₩ 130.000 als je je verzekeringen niet inbrengt.`,
+      `Kinderen geboren in 2016 of vroeger, tot 20: ₩ 250.000 voor één, ₩ 550.000 voor twee, ₩ 400.000 meer per extra kind. Vast ₩ 130.000 als je je verzekeringen niet inbrengt.`,
     ] },
     fr: { h: `5 · Réductions d'impôt`, li: [
       `Pour les salariés : 55% de l'impôt jusqu'à 1,3 million ₩, puis 715 000 ₩ + 30% de l'impôt au-delà. Au plus 740 000 ₩ pour un salaire jusqu'à 33 millions ₩, puis 660 000, 500 000 et 200 000 ₩ pour les salaires plus élevés.`,
-      `Enfants de 8 à 20 ans : 250 000 ₩ pour un, 550 000 ₩ pour deux, 400 000 ₩ de plus par enfant en plus. Forfait de 130 000 ₩ si vous ne déclarez pas vos cotisations d'assurance.`,
+      `Enfants nés en 2016 ou avant, jusqu'à 20 ans : 250 000 ₩ pour un, 550 000 ₩ pour deux, 400 000 ₩ de plus par enfant en plus. Forfait de 130 000 ₩ si vous ne déclarez pas vos cotisations d'assurance.`,
     ] },
   },
   'ref.loc': {
@@ -321,45 +258,45 @@ window.TAX_STRINGS = {
     fr: { h: `6 · Impôt local sur le revenu`, li: [`<span class="num">10%</span> de l'impôt national en plus, partout pareil.`] },
   },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `9 · VAT on spending`, li: [
       `Standard rate <span class="num">10%</span>, applied to all of your net pay as if you spent all of it.`,
       `The VAT hidden in a price = price × r / (100 + r). At 10% that is 10 / 110 = <span class="num">9.09%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `9 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">10%</span>, toegepast op je hele nettoloon alsof je het helemaal uitgeeft.`,
       `De btw verstopt in een prijs = prijs × r / (100 + r). Bij 10% is dat 10 / 110 = <span class="num">9,09%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `9 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">10%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 10%, cela fait 10 / 110 = <span class="num">9,09%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Government and National Assembly`, li: [
-      `President <span class="num">₩271,772,000</span>, Prime Minister ₩210,690,000, Deputy Prime Minister ₩159,401,000, minister ₩154,932,000, vice minister ₩150,467,000 a year (2026). MPs about ₩157 million.`,
-      `Taxed like any salary.`,
+    en: { h: `10 · Government and National Assembly`, li: [
+      `President <span class="num">₩271,772,000</span>, Prime Minister ₩210,690,000, Deputy Prime Minister ₩159,401,000, minister ₩154,932,000, vice minister ₩150,467,000 a year (2026). MPs ₩160.9 million, of which ₩47 million untaxed.`,
+      `No unemployment insurance. Appointed officials pay 9% for the public servants' pension; the President and MPs 4.75% for the National Pension.`,
     ] },
-    nl: { h: `8 · Regering en Nationale Vergadering`, li: [
-      `President <span class="num">₩ 271.772.000</span>, premier ₩ 210.690.000, vicepremier ₩ 159.401.000, minister ₩ 154.932.000, viceminister ₩ 150.467.000 per jaar (2026). Parlementsleden ongeveer ₩ 157 miljoen.`,
-      `Belast zoals elk loon.`,
+    nl: { h: `10 · Regering en Nationale Vergadering`, li: [
+      `President <span class="num">₩ 271.772.000</span>, premier ₩ 210.690.000, vicepremier ₩ 159.401.000, minister ₩ 154.932.000, viceminister ₩ 150.467.000 per jaar (2026). Parlementsleden ₩ 160,9 miljoen, waarvan ₩ 47 miljoen onbelast.`,
+      `Geen werkloosheidsverzekering. Benoemde ambtsdragers betalen 9% voor het ambtenarenpensioen; de president en parlementsleden 4,75% voor het nationale pensioen.`,
     ] },
-    fr: { h: `8 · Gouvernement et Assemblée nationale`, li: [
-      `Président <span class="num">271 772 000 ₩</span>, Premier ministre 210 690 000 ₩, vice-Premier ministre 159 401 000 ₩, ministre 154 932 000 ₩, vice-ministre 150 467 000 ₩ par an (2026). Députés environ 157 millions ₩.`,
-      `Imposés comme tout salaire.`,
+    fr: { h: `10 · Gouvernement et Assemblée nationale`, li: [
+      `Président <span class="num">271 772 000 ₩</span>, Premier ministre 210 690 000 ₩, vice-Premier ministre 159 401 000 ₩, ministre 154 932 000 ₩, vice-ministre 150 467 000 ₩ par an (2026). Députés 160,9 millions ₩, dont 47 millions ₩ non imposés.`,
+      `Pas d'assurance chômage. Les responsables nommés versent 9% à la retraite des fonctionnaires ; le Président et les députés 4,75% à la retraite nationale.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Things most employees also deduct in the year-end tax check: card spending, housing savings and rent, medical and school costs, insurance, retirement savings and donations. With them, income tax is usually lower than shown.`,
-      `Tax-free pay such as the ₩200,000 monthly meal allowance; payments to low-income households for working and for children; the child allowance; a small employer fee that guarantees unpaid wages; and the severance pay employers must save up (one month's pay per year worked). The figures assume the same pay every month, one employer, under 60, living in Korea.`,
+      `Tax-free pay such as the ₩200,000 monthly meal allowance; the child allowance; a small employer fee that guarantees unpaid wages; and the severance pay employers must save up (one month's pay per year worked). The figures assume the same pay every month, one employer, under 60, living in Korea.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Wat de meeste werknemers ook aftrekken bij de afrekening op het jaareinde: kaartuitgaven, woonsparen en huur, medische en schoolkosten, verzekeringen, pensioensparen en giften. Daarmee is de inkomstenbelasting meestal lager dan getoond.`,
-      `Belastingvrij loon zoals de maaltijdvergoeding van ₩ 200.000 per maand; uitkeringen voor gezinnen met een laag inkomen voor werk en voor kinderen; de kinderbijslag; een kleine werkgeversbijdrage die onbetaalde lonen waarborgt; en het ontslaggeld dat werkgevers moeten opsparen (een maandloon per gewerkt jaar). De bedragen gaan uit van elke maand hetzelfde loon, één werkgever, jonger dan 60, wonend in Korea.`,
+      `Belastingvrij loon zoals de maaltijdvergoeding van ₩ 200.000 per maand; de kinderbijslag; een kleine werkgeversbijdrage die onbetaalde lonen waarborgt; en het ontslaggeld dat werkgevers moeten opsparen (een maandloon per gewerkt jaar). De bedragen gaan uit van elke maand hetzelfde loon, één werkgever, jonger dan 60, wonend in Korea.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Ce que la plupart des salariés déduisent aussi lors de la régularisation de fin d'année : dépenses par carte, épargne logement et loyer, frais médicaux et scolaires, assurances, épargne retraite et dons. Avec elles, l'impôt est en général plus bas qu'affiché.`,
-      `Les éléments non imposables comme l'indemnité de repas de 200 000 ₩ par mois ; les aides aux ménages modestes pour le travail et les enfants ; l'allocation pour enfant ; une petite cotisation patronale qui garantit les salaires impayés ; et l'indemnité de départ que l'employeur doit mettre de côté (un mois de salaire par année travaillée). Les montants supposent le même salaire chaque mois, un seul employeur, moins de 60 ans, et une résidence en Corée.`,
+      `Les éléments non imposables comme l'indemnité de repas de 200 000 ₩ par mois ; l'allocation pour enfant ; une petite cotisation patronale qui garantit les salaires impayés ; et l'indemnité de départ que l'employeur doit mettre de côté (un mois de salaire par année travaillée). Les montants supposent le même salaire chaque mois, un seul employeur, moins de 60 ans, et une résidence en Corée.`,
     ] },
   },
 
@@ -380,63 +317,413 @@ window.TAX_STRINGS = {
   'src.pwcCredits': { en: `PwC: Korea tax credits`, nl: `PwC: Koreaanse belastingkredieten`, fr: `PwC : crédits d'impôt en Corée` },
   'src.social': { en: `PwC: Korea social insurance and VAT`, nl: `PwC: Koreaanse sociale verzekeringen en btw`, fr: `PwC : assurances sociales et TVA en Corée` },
   'src.nps': { en: `National Pension Service`, nl: `Nationale pensioendienst`, fr: `Service national des retraites` },
-  'src.nhis': { en: `National Health Insurance Service`, nl: `Nationale ziekteverzekering`, fr: `Service national d'assurance maladie` },
-  'src.ei': { en: `Employment Insurance`, nl: `Werkloosheidsverzekering`, fr: `Assurance emploi` },
-  'src.comwel': { en: `Korea Workers' Compensation and Welfare Service`, nl: `Koreaanse dienst voor arbeidsongevallen`, fr: `Service coréen des accidents du travail` },
-  'src.minWage': { en: `Minimum Wage Commission`, nl: `Minimumlooncommissie`, fr: `Commission du salaire minimum` },
-  'src.wages': { en: `Statistics Korea: wage jobs`, nl: `Statistics Korea: loonbanen`, fr: `Statistics Korea : emplois salariés` },
+  'src.nhis': { en: `Health insurance office: 2026 limits`, nl: `Ziekteverzekering: grenzen 2026`, fr: `Assurance maladie : limites 2026` },
+  'src.ei': { en: `Insurance premium collection decree`, nl: `Besluit over de inning van verzekeringspremies`, fr: `Décret sur la perception des cotisations` },
+  'src.comwel': { en: `Labour Ministry: 2026 accident insurance rates`, nl: `Ministerie van Arbeid: ongevallentarieven 2026`, fr: `Ministère du Travail : taux accidents 2026` },
+  'src.minWage': { en: `Labour Ministry: minimum wage`, nl: `Ministerie van Arbeid: minimumloon`, fr: `Ministère du Travail : salaire minimum` },
+  'src.wages': { en: `Statistics office: wages in 2024`, nl: `Statistiekbureau: lonen in 2024`, fr: `Office statistique : salaires 2024` },
   'src.govPay': { en: `Public servants' pay regulation`, nl: `Bezoldigingsregeling ambtenaren`, fr: `Règlement sur la rémunération des fonctionnaires` },
-  'src.mpPay': { en: `Act on MPs' aides and allowances`, nl: `Wet op vergoedingen van parlementsleden`, fr: `Loi sur les indemnités des députés` },
+  'src.mpPay': { en: `2026 pay of MPs (press)`, nl: `Loon van parlementsleden 2026 (pers)`, fr: `Paie 2026 des députés (presse)` },
 
   // Known gaps and caveats
-  'gap.noCheck': {
-    en: `Researched without searching the web, and no take-home pay was checked against the tax office's (National Tax Service) calculator.`,
-    nl: `Opgezocht zonder op het web te zoeken, en geen enkel nettoloon is nagerekend met de rekentool van de belastingdienst (National Tax Service).`,
-    fr: `Recherché sans recherche web, et aucun salaire net n'a été vérifié avec le simulateur du fisc (Service national des impôts).`,
-  },
   'gap.yearEnd': {
     en: `Income tax is your final yearly tax without any other deductions. So it is higher than most monthly payroll calculators show, and higher than what most people really end up paying.`,
     nl: `De inkomstenbelasting is je uiteindelijke jaarbelasting zonder andere aftrekken. Ze ligt dus hoger dan wat de meeste maandelijkse rekentools tonen, en hoger dan wat de meeste mensen echt betalen.`,
     fr: `L'impôt est votre impôt annuel final sans aucune autre déduction. Il est donc plus élevé que ce qu'affichent la plupart des simulateurs mensuels, et que ce que la plupart des gens paient vraiment.`,
   },
   'gap.acc': {
-    en: `Work accident insurance uses a 1.47% average, from memory. The real rate depends on how risky the industry is, from 0.56% to 18.56%.`,
-    nl: `De verzekering tegen arbeidsongevallen gebruikt een gemiddelde van 1,47%, uit het geheugen. Het echte tarief hangt af van hoe riskant de sector is, van 0,56% tot 18,56%.`,
-    fr: `L'assurance accidents du travail utilise une moyenne de 1,47%, de mémoire. Le vrai taux dépend du risque du secteur, de 0,56% à 18,56%.`,
-  },
-  'gap.hltCap': {
-    en: `The most you can pay for health insurance (₩4,591,740 a month) was worked out from a PwC figure that adds both sides and long-term care. It was not read from the health insurance office (NHIS).`,
-    nl: `Het maximum dat je voor ziekteverzekering betaalt (₩ 4.591.740 per maand) is afgeleid uit een bedrag van PwC dat beide kanten en langdurige zorg samentelt. Het is niet gelezen bij de ziekteverzekeraar (NHIS).`,
-    fr: `Le maximum payé pour l'assurance maladie (4 591 740 ₩ par mois) a été déduit d'un chiffre de PwC qui additionne les deux parts et la dépendance. Il n'a pas été lu auprès de l'assurance maladie (NHIS).`,
-  },
-  'gap.eiEr': {
-    en: `The employer's extra unemployment insurance by company size (0.25% to 0.85%) comes from PwC's range, not checked with the unemployment insurance office.`,
-    nl: `De extra werkloosheidsverzekering van de werkgever volgens de grootte van het bedrijf (0,25% tot 0,85%) komt uit de vork van PwC, niet nagekeken bij de dienst voor werkloosheidsverzekering.`,
-    fr: `La part patronale en plus pour l'assurance chômage selon la taille (0,25% à 0,85%) vient de la fourchette de PwC, non vérifiée auprès de l'organisme.`,
-  },
-  'gap.minWage': {
-    en: `The minimum wage (₩10,320 an hour, 209 hours a month) is from memory; the official site was not read.`,
-    nl: `Het minimumloon (₩ 10.320 per uur, 209 uur per maand) komt uit het geheugen; de officiële site is niet gelezen.`,
-    fr: `Le salaire minimum (10 320 ₩ de l'heure, 209 heures par mois) vient de mémoire ; le site officiel n'a pas été lu.`,
+    en: `Work accident insurance uses the official 2026 average of 1.47%. The real rate depends on how risky the industry is: an office job pays well below the average.`,
+    nl: `De verzekering tegen arbeidsongevallen gebruikt het officiële gemiddelde van 1,47% voor 2026. Het echte tarief hangt af van hoe riskant de sector is: voor kantoorwerk ligt het een stuk lager.`,
+    fr: `L'assurance accidents du travail utilise la moyenne officielle 2026 de 1,47%. Le vrai taux dépend du risque du secteur : un emploi de bureau paie bien moins.`,
   },
   'gap.wages': {
-    en: `Median monthly pay (₩2.67 million: half of employees earn more, half less) and average pay (₩3.63 million) are 2023 figures from Statistics Korea, from memory and three years old.`,
-    nl: `Het mediaanloon per maand (₩ 2,67 miljoen: de helft van de werknemers verdient meer, de helft minder) en het gemiddelde loon (₩ 3,63 miljoen) zijn cijfers van Statistics Korea uit 2023, uit het geheugen en drie jaar oud.`,
-    fr: `Le salaire mensuel médian (2,67 millions ₩ : la moitié des salariés gagne plus, l'autre moitié moins) et le salaire moyen (3,63 millions ₩) sont des chiffres 2023 de Statistics Korea, de mémoire et vieux de trois ans.`,
+    en: `Median pay (₩2.88 million a month: half of employees earn more, half less) and average pay (₩3.75 million) are for 2024, the newest figures from the statistics office.`,
+    nl: `Het mediaanloon (₩ 2,88 miljoen per maand: de helft van de werknemers verdient meer, de helft minder) en het gemiddelde loon (₩ 3,75 miljoen) gelden voor 2024, de nieuwste cijfers van het statistiekbureau.`,
+    fr: `Le salaire médian (2,88 millions ₩ par mois : la moitié des salariés gagne plus, l'autre moins) et le salaire moyen (3,75 millions ₩) datent de 2024, les chiffres les plus récents de l'office statistique.`,
   },
   'gap.mp': {
-    en: `MPs' pay (about ₩157 million) comes from the press, not an official 2026 table. Over a quarter of it is tax-free, but here all of it is taxed.`,
-    nl: `Het loon van parlementsleden (ongeveer ₩ 157 miljoen) komt uit de pers, niet uit een officiële tabel voor 2026. Meer dan een kwart is belastingvrij, maar hier wordt alles belast.`,
-    fr: `La paie des députés (environ 157 millions ₩) vient de la presse, pas d'un barème officiel 2026. Plus d'un quart n'est pas imposable, mais ici tout est imposé.`,
-  },
-  'gap.polInsured': {
-    en: `Ministers and other officials are treated like ordinary employees for pension and unemployment insurance. They are probably in the civil servants' pension plan instead, which was not checked.`,
-    nl: `Ministers en andere ambtsdragers worden behandeld als gewone werknemers voor pensioen en werkloosheidsverzekering. Wellicht zitten ze in het pensioenplan voor ambtenaren, wat niet is nagekeken.`,
-    fr: `Ministres et autres responsables sont traités comme des salariés ordinaires pour la retraite et l'assurance chômage. Ils relèvent sans doute plutôt du régime de retraite des fonctionnaires, non vérifié.`,
+    en: `MPs' pay comes from a press article on the 2026 pay table. We added the parts it lists, plus ₩160,000 a month for meals, which we assumed.`,
+    nl: `Het loon van parlementsleden komt uit een persartikel over de loontabel van 2026. We telden de vermelde delen op, plus ₩ 160.000 per maand voor maaltijden, wat we aannamen.`,
+    fr: `La paie des députés vient d'un article de presse sur le barème 2026. On a additionné les éléments cités, plus 160 000 ₩ par mois pour les repas, une hypothèse.`,
   },
   'gap.notIncl': {
     en: `Card spending, rent, medical costs and the other year-end deductions in "What's not included" are left out. With them, most people pay less income tax.`,
     nl: `Kaartuitgaven, huur, medische kosten en de andere aftrekken op het jaareinde uit "Wat niet is meegerekend" ontbreken. Daarmee betalen de meesten minder inkomstenbelasting.`,
     fr: `Dépenses par carte, loyer, frais médicaux et les autres déductions de fin d'année de « Ce qui n'est pas inclus » sont laissés de côté. Avec elles, la plupart des gens paient moins d'impôt.`,
+  },
+
+  // Freelance, benefits, chart zones and caveats
+  'f.eyebrow': { en: `South Korea · income 2026 · freelancer`, nl: `Zuid-Korea · inkomen 2026 · zelfstandige`, fr: `Corée du Sud · revenus 2026 · indépendant` },
+  includePa: { en: `Include the work and child benefits`, nl: `Werk- en kinderbonus meetellen`, fr: `Compter les primes travail et enfants` },
+  benReceived: { en: `Work and child benefits`, nl: `Werk- en kinderbonus`, fr: `Primes travail et enfants` },
+  benLost: { en: `Benefits lost`, nl: `Verloren bonussen`, fr: `Primes perdues` },
+  'comp.ben': { en: `Work and child benefits`, nl: `Werk- en kinderbonus`, fr: `Primes travail et enfants` },
+  'polNote.elected': {
+    en: `Elected: pays into the National Pension like an employee, but no unemployment insurance. The face sits at the employee salary that gives the same net pay.`,
+    nl: `Verkozen: betaalt voor het nationale pensioen zoals een werknemer, maar geen werkloosheidsverzekering. Het hoofdje staat bij het werknemersloon met hetzelfde netto.`,
+    fr: `Élu : cotise à la retraite nationale comme un salarié, mais sans assurance chômage. La tête est placée au salaire d'employé qui donne le même net.`,
+  },
+  'polNote.appointed': {
+    en: `Appointed: pays 9% into the public servants' pension plan and no unemployment insurance. The face sits at the employee salary that gives the same net pay.`,
+    nl: `Benoemd: betaalt 9% voor het ambtenarenpensioen en geen werkloosheidsverzekering. Het hoofdje staat bij het werknemersloon met hetzelfde netto.`,
+    fr: `Nommé : verse 9% au régime de retraite des fonctionnaires, sans assurance chômage. La tête est placée au salaire d'employé qui donne le même net.`,
+  },
+  'bd.mpFree': { en: `Untaxed money for MP work`, nl: `Onbelast geld voor parlementair werk`, fr: `Indemnités de député non imposées` },
+  'tip.mpFree': {
+    en: `Money for law-making work (₩37.6 million) and for special activities (₩9.4 million). It counts as costs, so no tax and no contributions are due on it.`,
+    nl: `Geld voor wetgevend werk (₩ 37,6 miljoen) en voor bijzondere activiteiten (₩ 9,4 miljoen). Het telt als onkosten, dus er zijn geen belasting en geen bijdragen op.`,
+    fr: `De l'argent pour le travail législatif (37,6 millions ₩) et pour les activités spéciales (9,4 millions ₩). Il compte comme des frais : ni impôt ni cotisations dessus.`,
+  },
+  'tip.minEr': {
+    en: `What the state pays on top: the same as the politician for the pension and for health and long-term care.`,
+    nl: `Wat de staat erbovenop betaalt: evenveel als de politicus voor het pensioen en voor ziekte en langdurige zorg.`,
+    fr: `Ce que l'État paie en plus : autant que le responsable pour la retraite, la maladie et la dépendance.`,
+  },
+  'tip.minPen': {
+    en: (rate, cap) => `Ministers and other appointed officials pay ${rate} into the public servants' pension plan, on monthly pay up to ${cap} since May 2026. Not taxed.`,
+    nl: (rate, cap) => `Ministers en andere benoemde ambtsdragers betalen ${rate} voor het ambtenarenpensioen, op het maandloon tot ${cap} sinds mei 2026. Niet belast.`,
+    fr: (rate, cap) => `Les ministres et autres responsables nommés versent ${rate} au régime de retraite des fonctionnaires, sur le salaire mensuel jusqu'à ${cap} depuis mai 2026. Non imposé.`,
+  },
+  'tip.soloDed': { en: `Single parent deduction`, nl: `Aftrek alleenstaande ouder`, fr: `Déduction parent seul` },
+  'tip.benH': { en: `Work and child benefits`, nl: `Werk- en kinderbonus`, fr: `Primes travail et enfants` },
+  'tip.paToggle': {
+    en: `Two yearly payments from the tax office for households with low income: one for people who work (EITC, 근로장려금) and one per child under 18 (CTC, 자녀장려금). You must apply for them, and the household must own less than ₩240 million in total, rental deposit included. Turn this off if that is not you.`,
+    nl: `Twee jaarlijkse uitkeringen van de belastingdienst voor gezinnen met een laag inkomen: een voor wie werkt (EITC, 근로장려금) en een per kind onder 18 (CTC, 자녀장려금). Je moet ze aanvragen, en het gezin moet in totaal minder dan ₩ 240 miljoen bezitten, huurwaarborg inbegrepen. Zet dit uit als dat niet voor jou geldt.`,
+    fr: `Deux versements annuels du fisc pour les foyers à faible revenu : un pour ceux qui travaillent (EITC, 근로장려금) et un par enfant de moins de 18 ans (CTC, 자녀장려금). Il faut les demander, et le foyer doit posséder moins de 240 millions ₩ au total, caution locative comprise. Désactivez si ce n'est pas votre cas.`,
+  },
+  'tip.ben': {
+    en: `The work benefit grows with your first earnings, stays flat, then shrinks to zero: at ₩22 million a year for one person, ₩32 million for a couple with one income or a single parent, ₩44 million for a couple with two. The child benefit is ₩1,000,000 per child, falling to ₩500,000 just below ₩70 million a year, and nothing from there. The money taken off your tax for the same children is subtracted from it.`,
+    nl: `De werkbonus groeit met je eerste inkomsten, blijft dan gelijk en daalt daarna tot nul: bij ₩ 22 miljoen per jaar voor één persoon, ₩ 32 miljoen voor een koppel met één inkomen of een alleenstaande ouder, ₩ 44 miljoen voor een koppel met twee. De kinderbonus is ₩ 1.000.000 per kind, daalt tot ₩ 500.000 net onder ₩ 70 miljoen per jaar, en is vanaf dan nul. De belastingkorting voor dezelfde kinderen gaat eraf.`,
+    fr: `La prime de travail grandit avec vos premiers revenus, reste stable, puis baisse jusqu'à zéro : à 22 millions ₩ par an pour une personne, 32 millions ₩ pour un couple à un revenu ou un parent seul, 44 millions ₩ pour un couple à deux. La prime enfant est de 1 000 000 ₩ par enfant, descend à 500 000 ₩ juste sous 70 millions ₩ par an, puis plus rien. La réduction d'impôt pour les mêmes enfants en est retirée.`,
+  },
+  'tip.benM': {
+    en: `For a couple with two incomes, we count what the household gets with your pay, minus what it would get without it.`,
+    nl: `Voor een koppel met twee inkomens tellen we wat het gezin krijgt met jouw loon, min wat het zonder zou krijgen.`,
+    fr: `Pour un couple à deux revenus, on compte ce que reçoit le foyer avec votre salaire, moins ce qu'il recevrait sans.`,
+  },
+  'tip.benIncome': { en: `Household income counted`, nl: `Meegeteld gezinsinkomen`, fr: `Revenu du foyer pris en compte` },
+  'tip.benWork': { en: `Work benefit`, nl: `Werkbonus`, fr: `Prime de travail` },
+  'tip.benChild': { en: `Child benefit, after the child tax discount`, nl: `Kinderbonus, na de belastingkorting voor kinderen`, fr: `Prime enfant, après la réduction d'impôt pour enfants` },
+  'tip.benWithout': { en: `Without your pay, the household would get`, nl: `Zonder jouw loon zou het gezin krijgen`, fr: `Sans votre salaire, le foyer recevrait` },
+  'ref.ben': {
+    en: { h: `7 · Work and child benefits`, li: [`Work benefit, at most a year: ₩1,650,000 for one person (income below ₩22 million), ₩2,850,000 for a couple with one income or a single parent (below ₩32 million), ₩3,300,000 for a couple with two (below ₩44 million).`, `Child benefit: ₩500,000 to ₩1,000,000 per child under 18, household income below ₩70 million. Both need household assets below ₩240 million, and are halved from ₩170 million.`] },
+    nl: { h: `7 · Werk- en kinderbonus`, li: [`Werkbonus, hoogstens per jaar: ₩ 1.650.000 voor één persoon (inkomen onder ₩ 22 miljoen), ₩ 2.850.000 voor een koppel met één inkomen of een alleenstaande ouder (onder ₩ 32 miljoen), ₩ 3.300.000 voor een koppel met twee (onder ₩ 44 miljoen).`, `Kinderbonus: ₩ 500.000 tot ₩ 1.000.000 per kind onder 18, gezinsinkomen onder ₩ 70 miljoen. Voor beide moet het gezin minder dan ₩ 240 miljoen bezitten; vanaf ₩ 170 miljoen krijg je de helft.`] },
+    fr: { h: `7 · Primes travail et enfants`, li: [`Prime de travail, au plus par an : 1 650 000 ₩ pour une personne (revenu sous 22 millions ₩), 2 850 000 ₩ pour un couple à un revenu ou un parent seul (sous 32 millions ₩), 3 300 000 ₩ pour un couple à deux (sous 44 millions ₩).`, `Prime enfant : 500 000 à 1 000 000 ₩ par enfant de moins de 18 ans, revenu du foyer sous 70 millions ₩. Pour les deux, le foyer doit posséder moins de 240 millions ₩ ; à partir de 170 millions ₩, on n'a que la moitié.`] },
+  },
+  'ref.fl': {
+    en: { h: `8 · Freelancer`, li: [`Software freelancer (code 940926). Standard expense rate <span class="num">20.9%</span>, or simple rate <span class="num">64.4%</span> when last year's turnover was below ₩36 million. Real books from ₩75 million.`, `Pension <span class="num">9.5%</span> and health <span class="num">7.19%</span> of income after expenses, all paid by you. Work insurances: 0.8% and 0.25% of 79.1% of turnover. Same income tax scale as employees.`] },
+    nl: { h: `8 · Zelfstandige`, li: [`Softwarefreelancer (code 940926). Standaard kostenpercentage <span class="num">20,9%</span>, of eenvoudig percentage <span class="num">64,4%</span> als de omzet van vorig jaar onder ₩ 36 miljoen lag. Echte boekhouding vanaf ₩ 75 miljoen.`, `Pensioen <span class="num">9,5%</span> en ziekte <span class="num">7,19%</span> van het inkomen na kosten, volledig door jou betaald. Arbeidsverzekeringen: 0,8% en 0,25% van 79,1% van de omzet. Zelfde belastingschaal als werknemers.`] },
+    fr: { h: `8 · Indépendant`, li: [`Freelance en logiciel (code 940926). Taux de frais standard <span class="num">20,9%</span>, ou taux simple <span class="num">64,4%</span> si le chiffre d'affaires de l'an dernier était sous 36 millions ₩. Vraie comptabilité dès 75 millions ₩.`, `Retraite <span class="num">9,5%</span> et maladie <span class="num">7,19%</span> du revenu après frais, entièrement à votre charge. Assurances du travail : 0,8% et 0,25% de 79,1% du chiffre d'affaires. Même barème d'impôt que les salariés.`] },
+  },
+  'fl.std': { en: `Standard rate`, nl: `Standaardtarief`, fr: `Taux standard` },
+  'fl.simple': { en: `Simple rate`, nl: `Eenvoudig tarief`, fr: `Taux simple` },
+  'flHint.std': {
+    en: `Software freelancer, no books kept: 20.9% of turnover counts as expenses. Real books from ₩75,000,000 a year.`,
+    nl: `Softwarefreelancer zonder boekhouding: 20,9% van de omzet telt als kosten. Echte boekhouding vanaf ₩ 75.000.000 per jaar.`,
+    fr: `Freelance en logiciel, sans comptabilité : 20,9% du chiffre d'affaires compte comme frais. Vraie comptabilité dès 75 000 000 ₩ par an.`,
+  },
+  'flHint.simple': {
+    en: `Software freelancer, small turnover: 64.4% counts as expenses. Only if last year's turnover was below ₩36,000,000.`,
+    nl: `Softwarefreelancer met kleine omzet: 64,4% telt als kosten. Alleen als de omzet van vorig jaar onder ₩ 36.000.000 lag.`,
+    fr: `Freelance en logiciel, petit chiffre d'affaires : 64,4% compte comme frais. Seulement si celui de l'an dernier était sous 36 000 000 ₩.`,
+  },
+  'flTip.std': {
+    en: `The usual case for a full-time freelancer. Clients hold back 3.3% of each payment as an advance on your tax. In May you file for the year, and without books the tax office accepts a fixed share of turnover as expenses: 20.9% for software work (code 940926). From ₩48 million a year, not keeping books adds 20% to your tax. From ₩75 million, you must keep full books, and we then count no expenses except your health insurance. The page assumes last year's turnover was the same.`,
+    nl: `Het gewone geval voor een voltijdse freelancer. Klanten houden 3,3% van elke betaling in als voorschot op je belasting. In mei doe je aangifte voor het jaar, en zonder boekhouding aanvaardt de belastingdienst een vast deel van de omzet als kosten: 20,9% voor softwarewerk (code 940926). Vanaf ₩ 48 miljoen per jaar kost geen boekhouding 20% extra belasting. Vanaf ₩ 75 miljoen moet je een volledige boekhouding voeren, en dan tellen we geen kosten behalve je ziekteverzekering. De pagina neemt aan dat je vorig jaar evenveel omzet had.`,
+    fr: `Le cas habituel d'un freelance à plein temps. Les clients retiennent 3,3% de chaque paiement comme avance sur votre impôt. En mai, vous déclarez l'année et, sans comptabilité, le fisc accepte une part fixe du chiffre d'affaires comme frais : 20,9% pour le logiciel (code 940926). Dès 48 millions ₩ par an, ne pas tenir de comptabilité ajoute 20% à l'impôt. Dès 75 millions ₩, une comptabilité complète est obligatoire, et on ne compte alors aucun frais sauf votre assurance maladie. La page suppose le même chiffre d'affaires l'an dernier.`,
+  },
+  'flTip.simple': {
+    en: `For small turnovers, the tax office accepts 64.4% of turnover as expenses with no proof at all (50.2% above ₩40 million). You qualify if last year's turnover was below ₩36 million, or if you just started, and this year's stays below ₩75 million. Tax, pension and health insurance all use the 35.6% that is left, so this scheme is very light.`,
+    nl: `Bij een kleine omzet aanvaardt de belastingdienst 64,4% van de omzet als kosten, zonder enig bewijs (50,2% boven ₩ 40 miljoen). Je komt in aanmerking als je omzet vorig jaar onder ₩ 36 miljoen lag, of als je pas begint, en die van dit jaar onder ₩ 75 miljoen blijft. Belasting, pensioen en ziekteverzekering rekenen allemaal op de 35,6% die overblijft, dus dit stelsel is erg licht.`,
+    fr: `Pour les petits chiffres d'affaires, le fisc accepte 64,4% de frais sans aucune preuve (50,2% au-delà de 40 millions ₩). Vous y avez droit si le chiffre de l'an dernier était sous 36 millions ₩, ou si vous débutez, et si celui de cette année reste sous 75 millions ₩. Impôt, retraite et assurance maladie se calculent tous sur les 35,6% restants : ce régime est donc très léger.`,
+  },
+  'bd.exp': { en: `Expenses accepted`, nl: `Aanvaarde kosten`, fr: `Frais acceptés` },
+  'bd.profit': { en: `Business income`, nl: `Bedrijfsinkomen`, fr: `Revenu d'activité` },
+  'bd.penalty': { en: `Extra for not keeping books`, nl: `Toeslag zonder boekhouding`, fr: `Majoration sans comptabilité` },
+  'f.comp.ei': { en: `Employment and accident insurance`, nl: `Werkloosheids- en ongevallenverzekering`, fr: `Assurances emploi et accidents` },
+  'f.region': { en: `Children's ages`, nl: `Leeftijd van de kinderen`, fr: `Âge des enfants` },
+  'f.tip.withheld': {
+    en: `Clients pay you 3.3% less and send that part to the tax office. It is an advance, settled when you file in May, so it changes nothing here.`,
+    nl: `Klanten betalen je 3,3% minder en storten dat deel aan de belastingdienst. Het is een voorschot dat bij je aangifte in mei verrekend wordt, dus het verandert hier niets.`,
+    fr: `Les clients vous paient 3,3% de moins et versent cette part au fisc. C'est une avance, réglée à la déclaration de mai : elle ne change rien ici.`,
+  },
+  'f.tip.exp.std': {
+    en: max => `Without books, the tax office accepts a fixed share of your turnover as expenses, with no proof. This is the standard rate for software freelancers (code 940926), up to ${max} of turnover a year. Rents and pay to others could be added with receipts.`,
+    nl: max => `Zonder boekhouding aanvaardt de belastingdienst een vast deel van je omzet als kosten, zonder bewijs. Dit is het standaardtarief voor softwarefreelancers (code 940926), tot ${max} omzet per jaar. Huur en loon voor anderen kunnen er met bewijzen bij.`,
+    fr: max => `Sans comptabilité, le fisc accepte une part fixe du chiffre d'affaires comme frais, sans preuve. C'est le taux standard des freelances en logiciel (code 940926), jusqu'à ${max} de chiffre d'affaires par an. Loyers et salaires versés peuvent s'y ajouter avec justificatifs.`,
+  },
+  'f.tip.exp.simple': {
+    en: `The simple rate for software freelancers (code 940926): a large share of turnover counts as expenses, with no proof.`,
+    nl: `Het eenvoudige tarief voor softwarefreelancers (code 940926): een groot deel van de omzet telt als kosten, zonder bewijs.`,
+    fr: `Le taux simple des freelances en logiciel (code 940926) : une grande part du chiffre d'affaires compte comme frais, sans preuve.`,
+  },
+  'f.tip.expBooks': {
+    en: min => `From ${min} of turnover a year you must keep full books, and only real costs count. We assume you have none, except your own health and care insurance.`,
+    nl: min => `Vanaf ${min} omzet per jaar moet je een volledige boekhouding voeren, en tellen enkel echte kosten. We nemen aan dat je er geen hebt, behalve je eigen ziekte- en zorgverzekering.`,
+    fr: min => `Dès ${min} de chiffre d'affaires par an, une comptabilité complète est obligatoire et seuls les vrais frais comptent. On suppose que vous n'en avez pas, sauf votre propre assurance maladie et dépendance.`,
+  },
+  'f.tip.profit': {
+    en: `Turnover minus the expenses accepted. Pension, health insurance and income tax are all worked out from it.`,
+    nl: `Omzet min de aanvaarde kosten. Pensioen, ziekteverzekering en inkomstenbelasting worden er allemaal op berekend.`,
+    fr: `Chiffre d'affaires moins les frais acceptés. Retraite, assurance maladie et impôt se calculent tous dessus.`,
+  },
+  'f.tip.pen': {
+    en: (min, max) => `With no employer to pay half, you pay the full 9.5% on your business income. The monthly income counted is at least ${min} and at most ${max} (since July 2026). What you pay is not taxed.`,
+    nl: (min, max) => `Zonder werkgever die de helft betaalt, betaal je de volle 9,5% op je bedrijfsinkomen. Het maandinkomen dat telt, is minstens ${min} en hoogstens ${max} (sinds juli 2026). Wat je betaalt, wordt niet belast.`,
+    fr: (min, max) => `Sans employeur pour payer la moitié, vous payez les 9,5% entiers sur votre revenu d'activité. Le revenu mensuel compté est d'au moins ${min} et d'au plus ${max} (depuis juillet 2026). Ce que vous payez n'est pas imposé.`,
+  },
+  'f.tip.hlt': {
+    en: (cap, min) => `As a freelancer you are insured as a resident, not through a job: the full 7.19% of your business income, from ${min} to ${cap} a month, plus long-term care. Homes and land you own raise the bill too; we assume you own none.`,
+    nl: (cap, min) => `Als freelancer ben je verzekerd als inwoner, niet via een job: de volle 7,19% van je bedrijfsinkomen, van ${min} tot ${cap} per maand, plus langdurige zorg. Een eigen woning of grond verhoogt de rekening ook; we nemen aan dat je er geen hebt.`,
+    fr: (cap, min) => `Comme freelance, vous êtes assuré en tant que résident, pas par un emploi : les 7,19% entiers de votre revenu d'activité, de ${min} à ${cap} par mois, plus la dépendance. Un logement ou un terrain à vous augmente aussi la facture ; on suppose que vous n'en avez pas.`,
+  },
+  'f.tip.hltDep': {
+    en: lim => `Your partner is an employee and your business income is ${lim} a year or less, so you are covered for free by your partner's health insurance.`,
+    nl: lim => `Je partner is werknemer en je bedrijfsinkomen is hoogstens ${lim} per jaar, dus je bent gratis verzekerd via de ziekteverzekering van je partner.`,
+    fr: lim => `Votre partenaire est salarié et votre revenu d'activité ne dépasse pas ${lim} par an : son assurance maladie vous couvre gratuitement.`,
+  },
+  'f.tip.hltRow': { en: (r, v) => `${r} × ${v}, within the limits`, nl: (r, v) => `${r} × ${v}, binnen de grenzen`, fr: (r, v) => `${r} × ${v}, dans les limites` },
+  'f.tip.ei': {
+    en: from => `Software freelancers are covered like workers by two insurances. You and your client each pay half: 0.8% for unemployment (from ${from} a month) and 0.25% for work accidents, on turnover minus 20.9%.`,
+    nl: from => `Softwarefreelancers zijn net als werknemers gedekt door twee verzekeringen. Jij en je klant betalen elk de helft: 0,8% voor werkloosheid (vanaf ${from} per maand) en 0,25% voor arbeidsongevallen, op de omzet min 20,9%.`,
+    fr: from => `Les freelances en logiciel sont couverts comme les salariés par deux assurances. Vous et votre client payez chacun la moitié : 0,8% pour le chômage (dès ${from} par mois) et 0,25% pour les accidents du travail, sur le chiffre d'affaires moins 20,9%.`,
+  },
+  'f.tip.accRow': { en: `work accidents`, nl: `arbeidsongevallen`, fr: `accidents du travail` },
+  'f.tip.taxable': {
+    en: `Business income minus ₩1,500,000 per person (you, a spouse with little income, each child up to 20), ₩1,000,000 for a single parent, and your pension contributions. There is no wage deduction for a freelancer.`,
+    nl: `Bedrijfsinkomen min ₩ 1.500.000 per persoon (jij, een partner met weinig inkomen, elk kind tot 20), ₩ 1.000.000 voor een alleenstaande ouder, en je pensioenbijdragen. Een freelancer krijgt geen loonaftrek.`,
+    fr: `Revenu d'activité moins 1 500 000 ₩ par personne (vous, un conjoint à faible revenu, chaque enfant jusqu'à 20 ans), 1 000 000 ₩ pour un parent seul, et vos cotisations retraite. Un freelance n'a pas d'abattement sur salaire.`,
+  },
+  'f.tip.cred': {
+    en: `A flat ₩70,000 comes off your tax, plus the amount for children born in 2016 or before. The tax discount for workers is only for employees.`,
+    nl: `Er gaat een vast bedrag van ₩ 70.000 van je belasting af, plus het bedrag voor kinderen geboren in 2016 of vroeger. De belastingkorting voor werkenden is enkel voor werknemers.`,
+    fr: `Un forfait de 70 000 ₩ est retiré de l'impôt, plus le montant pour les enfants nés en 2016 ou avant. La réduction pour le travail est réservée aux salariés.`,
+  },
+  'f.tip.penalty': {
+    en: (from, to) => `If you had ${from} or more of turnover last year and file with the standard rate instead of books, 20% of the tax is added. Below that, no extra. From ${to} we assume you keep books.`,
+    nl: (from, to) => `Had je vorig jaar ${from} of meer omzet en geef je aan met het standaardtarief in plaats van een boekhouding, dan komt er 20% van de belasting bij. Daaronder niets. Vanaf ${to} nemen we aan dat je een boekhouding voert.`,
+    fr: (from, to) => `Si vous aviez ${from} ou plus de chiffre d'affaires l'an dernier et déclarez au taux standard sans comptabilité, 20% de l'impôt s'ajoute. En dessous, rien. Dès ${to}, on suppose que vous tenez une comptabilité.`,
+  },
+  'f.tip.ir': {
+    en: `Your final tax for the year, the same scale as for employees. You file it in May, and the 3% your clients held back is taken off what you owe.`,
+    nl: `Je uiteindelijke belasting voor het jaar, volgens dezelfde schaal als voor werknemers. Je geeft ze aan in mei, en de 3% die klanten inhielden gaat eraf.`,
+    fr: `Votre impôt final de l'année, au même barème que les salariés. Vous le déclarez en mai, et les 3% retenus par vos clients sont déduits de ce que vous devez.`,
+  },
+  'f.tip.ben': {
+    en: r => `For personal services by a freelancer, ${r} of turnover counts as income, whatever your expenses.`,
+    nl: r => `Voor persoonlijke diensten van een freelancer telt ${r} van de omzet als inkomen, wat je kosten ook zijn.`,
+    fr: r => `Pour les services personnels d'un freelance, ${r} du chiffre d'affaires compte comme revenu, quels que soient vos frais.`,
+  },
+  'f.tip.net': {
+    en: `Turnover minus pension, health and work insurances, minus national and local income tax, plus the benefits if you get them.`,
+    nl: `Omzet min pensioen, ziekte- en arbeidsverzekeringen, min nationale en lokale inkomstenbelasting, plus de bonussen als je die krijgt.`,
+    fr: `Chiffre d'affaires moins retraite, maladie et assurances du travail, moins l'impôt national et local, plus les primes si vous y avez droit.`,
+  },
+  'zone.workUp': { en: `Work benefit grows`, nl: `Werkbonus groeit`, fr: `Prime de travail monte` },
+  'zoneTitle.workUp': { en: z => `Why is a raise worth so much up to ${z.to}?`, nl: z => `Waarom levert opslag zoveel op tot ${z.to}?`, fr: z => `Pourquoi une hausse rapporte-t-elle autant jusqu'à ${z.to} ?` },
+  'zoneBody.workUp': {
+    en: (z, max) => `A yearly benefit rewards the first money you earn: it grows with your income until it reaches ${max} a year. That is why the line can go below zero here: the state adds more than it takes.`,
+    nl: (z, max) => `Een jaarlijkse bonus beloont het eerste geld dat je verdient: hij groeit met je inkomen tot ${max} per jaar. Daarom kan de lijn hier onder nul gaan: de staat legt meer bij dan hij neemt.`,
+    fr: (z, max) => `Une prime annuelle récompense les premiers revenus : elle grandit avec eux jusqu'à ${max} par an. C'est pourquoi la courbe peut passer sous zéro : l'État ajoute plus qu'il ne prend.`,
+  },
+  'zone.workFade': { en: `Work benefit fades`, nl: `Werkbonus verdwijnt`, fr: `Fin de la prime de travail` },
+  'zoneTitle.workFade': { en: z => `Why does a raise cost more from ${z.from} to ${z.to}?`, nl: z => `Waarom kost opslag meer van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus de ${z.from} à ${z.to} ?` },
+  'zoneBody.workFade': {
+    en: (z, max, from, end, two) => `The work benefit (at most ${max} a year) shrinks once ${two ? 'your joint income' : 'your income'} passes ${from} a year, and is gone at ${end}. So part of each raise is lost, on top of tax and contributions. Past that point only those are left.`,
+    nl: (z, max, from, end, two) => `De werkbonus (hoogstens ${max} per jaar) krimpt zodra ${two ? 'jullie gezamenlijke inkomen' : 'je inkomen'} boven ${from} per jaar komt, en is weg bij ${end}. Een deel van elke opslag gaat dus verloren, bovenop belasting en bijdragen. Daarna blijven enkel die over.`,
+    fr: (z, max, from, end, two) => `La prime de travail (au plus ${max} par an) diminue dès que ${two ? 'vos revenus à deux dépassent' : 'votre revenu dépasse'} ${from} par an, et disparaît à ${end}. Une partie de chaque hausse est donc perdue, en plus de l'impôt et des cotisations. Au-delà, il ne reste que ceux-ci.`,
+  },
+  'zone.childEnd': { en: `Child benefit ends`, nl: `Einde kinderbonus`, fr: `Fin de la prime enfant` },
+  'zoneTitle.childEnd': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.childEnd': {
+    en: (z, also, end, lost, two) => `The child benefit stops at once when ${two ? 'your joint income' : 'your income'} reaches ${end} a year: the household loses ${lost} a year. A raise that crosses this line costs that much more; past it, everything is back to normal.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, end, lost, two) => `De kinderbonus stopt in één keer zodra ${two ? 'jullie gezamenlijke inkomen' : 'je inkomen'} ${end} per jaar bereikt: het gezin verliest ${lost} per jaar. Opslag die deze lijn overschrijdt, kost dus zoveel meer; daarna is alles weer normaal.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, end, lost, two) => `La prime enfant s'arrête d'un coup quand ${two ? 'vos revenus à deux atteignent' : 'votre revenu atteint'} ${end} par an : le foyer perd ${lost} par an. Une hausse qui franchit cette ligne coûte donc cela en plus ; après, tout redevient normal.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.cut70': { en: `Worker discount cut`, nl: `Werkkorting verlaagd`, fr: `Réduction travail abaissée` },
+  'zoneTitle.cut70': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.cut70': {
+    en: (z, also, at, hi, lo) => `Above ${at} of pay a year, the tax discount for workers falls from ${hi} to ${lo} a year. You lose 50 won of it for each 100 won earned, so the drop is over within a small raise.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, at, hi, lo) => `Boven ${at} loon per jaar daalt de belastingkorting voor werkenden van ${hi} naar ${lo} per jaar. Je verliest 50 won per 100 won die je verdient, dus na een kleine opslag is het voorbij.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, at, hi, lo) => `Au-delà de ${at} de salaire par an, la réduction d'impôt des salariés tombe de ${hi} à ${lo} par an. Vous en perdez 50 wons pour 100 wons gagnés : une petite hausse suffit donc à la passer.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.cut120': { en: `Worker discount cut`, nl: `Werkkorting verlaagd`, fr: `Réduction travail abaissée` },
+  'zoneTitle.cut120': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.cut120': {
+    en: (z, also, at, hi, lo) => `Above ${at} of pay a year, the tax discount for workers falls from ${hi} to ${lo} a year. You lose 50 won of it for each 100 won earned, so the drop is over within a small raise.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, at, hi, lo) => `Boven ${at} loon per jaar daalt de belastingkorting voor werkenden van ${hi} naar ${lo} per jaar. Je verliest 50 won per 100 won die je verdient, dus na een kleine opslag is het voorbij.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, at, hi, lo) => `Au-delà de ${at} de salaire par an, la réduction d'impôt des salariés tombe de ${hi} à ${lo} par an. Vous en perdez 50 wons pour 100 wons gagnés : une petite hausse suffit donc à la passer.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.creditMax': { en: `Worker discount maxed out`, nl: `Werkkorting op maximum`, fr: `Réduction travail au maximum` },
+  'zoneTitle.creditMax': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.creditMax': {
+    en: (z, also, max) => `Below this point, a tax discount for workers takes back 55%, then 30%, of each extra bit of tax. Here it hits its ceiling (${max} a year, less as pay rises), so from now on you pay the full rate on a raise.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, max) => `Onder dit punt geeft een belastingkorting voor werkenden 55%, daarna 30%, van elk extra stukje belasting terug. Hier bereikt ze haar plafond (${max} per jaar, minder bij hogere lonen), dus vanaf nu betaal je het volle tarief op opslag.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, max) => `Sous ce point, une réduction pour les salariés rend 55%, puis 30%, de chaque bout d'impôt en plus. Ici elle atteint son plafond (${max} par an, moins quand le salaire monte) : vous payez désormais le taux plein sur une hausse.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.taxStart': { en: `Income tax starts`, nl: `Belasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.taxStart': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.taxStart': {
+    en: (z, also, free) => `From here you pay income tax. Below it, ${free ? 'your deductions and credits' : 'the wage deduction and the tax credits'} cancel all of it, and you only pay social insurance. The rate counts 10% more with the local income tax.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, free) => `Vanaf hier betaal je inkomstenbelasting. Daaronder ${free ? 'heffen je aftrekken en belastingkortingen' : 'heffen de loonaftrek en de belastingkortingen'} ze volledig op, en betaal je enkel sociale verzekeringen. Met de lokale belasting komt er 10% van het tarief bij.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, free) => `À partir d'ici, vous payez l'impôt sur le revenu. En dessous, ${free ? 'vos déductions et réductions' : "l'abattement sur salaire et les réductions"} l'annulent, et vous ne payez que les assurances sociales. L'impôt local ajoute 10% du taux.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.br15': { en: `15% bracket`, nl: `Schijf van 15%`, fr: `Tranche à 15%` },
+  'zoneTitle.br15': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br15': {
+    en: (z, also, top, low, rate, all) => `Taxable income above ${top} a year is taxed at ${rate} instead of ${low}. With the local income tax that makes ${all}. Only the part above the line pays it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, top, low, rate, all) => `Belastbaar inkomen boven ${top} per jaar wordt belast aan ${rate} in plaats van ${low}. Met de lokale belasting wordt dat ${all}. Enkel het deel boven de grens betaalt dat.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, top, low, rate, all) => `Le revenu imposable au-delà de ${top} par an est taxé à ${rate} au lieu de ${low}. Avec l'impôt local, cela fait ${all}. Seule la part au-dessus de la limite le paie.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.br24': { en: `24% bracket`, nl: `Schijf van 24%`, fr: `Tranche à 24%` },
+  'zoneTitle.br24': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br24': {
+    en: (z, also, top, low, rate, all) => `Taxable income above ${top} a year is taxed at ${rate} instead of ${low}. With the local income tax that makes ${all}. Only the part above the line pays it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, top, low, rate, all) => `Belastbaar inkomen boven ${top} per jaar wordt belast aan ${rate} in plaats van ${low}. Met de lokale belasting wordt dat ${all}. Enkel het deel boven de grens betaalt dat.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, top, low, rate, all) => `Le revenu imposable au-delà de ${top} par an est taxé à ${rate} au lieu de ${low}. Avec l'impôt local, cela fait ${all}. Seule la part au-dessus de la limite le paie.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.br35': { en: `35% bracket`, nl: `Schijf van 35%`, fr: `Tranche à 35%` },
+  'zoneTitle.br35': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br35': {
+    en: (z, also, top, low, rate, all) => `Taxable income above ${top} a year is taxed at ${rate} instead of ${low}. With the local income tax that makes ${all}. Only the part above the line pays it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, top, low, rate, all) => `Belastbaar inkomen boven ${top} per jaar wordt belast aan ${rate} in plaats van ${low}. Met de lokale belasting wordt dat ${all}. Enkel het deel boven de grens betaalt dat.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, top, low, rate, all) => `Le revenu imposable au-delà de ${top} par an est taxé à ${rate} au lieu de ${low}. Avec l'impôt local, cela fait ${all}. Seule la part au-dessus de la limite le paie.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.br38': { en: `38% bracket`, nl: `Schijf van 38%`, fr: `Tranche à 38%` },
+  'zoneTitle.br38': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br38': {
+    en: (z, also, top, low, rate, all) => `Taxable income above ${top} a year is taxed at ${rate} instead of ${low}. With the local income tax that makes ${all}. Only the part above the line pays it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, top, low, rate, all) => `Belastbaar inkomen boven ${top} per jaar wordt belast aan ${rate} in plaats van ${low}. Met de lokale belasting wordt dat ${all}. Enkel het deel boven de grens betaalt dat.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, top, low, rate, all) => `Le revenu imposable au-delà de ${top} par an est taxé à ${rate} au lieu de ${low}. Avec l'impôt local, cela fait ${all}. Seule la part au-dessus de la limite le paie.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.br40': { en: `40% bracket`, nl: `Schijf van 40%`, fr: `Tranche à 40%` },
+  'zoneTitle.br40': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br40': {
+    en: (z, also, top, low, rate, all) => `Taxable income above ${top} a year is taxed at ${rate} instead of ${low}. With the local income tax that makes ${all}. Only the part above the line pays it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, top, low, rate, all) => `Belastbaar inkomen boven ${top} per jaar wordt belast aan ${rate} in plaats van ${low}. Met de lokale belasting wordt dat ${all}. Enkel het deel boven de grens betaalt dat.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, top, low, rate, all) => `Le revenu imposable au-delà de ${top} par an est taxé à ${rate} au lieu de ${low}. Avec l'impôt local, cela fait ${all}. Seule la part au-dessus de la limite le paie.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.br42': { en: `42% bracket`, nl: `Schijf van 42%`, fr: `Tranche à 42%` },
+  'zoneTitle.br42': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br42': {
+    en: (z, also, top, low, rate, all) => `Taxable income above ${top} a year is taxed at ${rate} instead of ${low}. With the local income tax that makes ${all}. Only the part above the line pays it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, top, low, rate, all) => `Belastbaar inkomen boven ${top} per jaar wordt belast aan ${rate} in plaats van ${low}. Met de lokale belasting wordt dat ${all}. Enkel het deel boven de grens betaalt dat.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, top, low, rate, all) => `Le revenu imposable au-delà de ${top} par an est taxé à ${rate} au lieu de ${low}. Avec l'impôt local, cela fait ${all}. Seule la part au-dessus de la limite le paie.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.br45': { en: `45% bracket`, nl: `Schijf van 45%`, fr: `Tranche à 45%` },
+  'zoneTitle.br45': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br45': {
+    en: (z, also, top, low, rate, all) => `Taxable income above ${top} a year is taxed at ${rate} instead of ${low}. With the local income tax that makes ${all}. Only the part above the line pays it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, top, low, rate, all) => `Belastbaar inkomen boven ${top} per jaar wordt belast aan ${rate} in plaats van ${low}. Met de lokale belasting wordt dat ${all}. Enkel het deel boven de grens betaalt dat.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, top, low, rate, all) => `Le revenu imposable au-delà de ${top} par an est taxé à ${rate} au lieu de ${low}. Avec l'impôt local, cela fait ${all}. Seule la part au-dessus de la limite le paie.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.penCap': { en: `Pension ceiling`, nl: `Pensioenplafond`, fr: `Plafond retraite` },
+  'zoneTitle.penCap': { en: z => `Why does a raise cost less from ${z.from}?`, nl: z => `Waarom kost opslag minder vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle moins à partir de ${z.from} ?` },
+  'zoneBody.penCap': {
+    en: (z, a, b, rate, free) => `Pension contributions (${rate}) are only due on ${free ? 'business income' : 'pay'} up to ${a} a month from January to June 2026, and ${b} from July. Between the two, a raise pays them for half the year; above, never.`,
+    nl: (z, a, b, rate, free) => `Pensioenbijdragen (${rate}) betaal je enkel op ${free ? 'bedrijfsinkomen' : 'loon'} tot ${a} per maand van januari tot juni 2026, en ${b} vanaf juli. Tussen de twee betaalt opslag ze het halve jaar; daarboven nooit.`,
+    fr: (z, a, b, rate, free) => `Les cotisations retraite (${rate}) ne sont dues que sur ${free ? "le revenu d'activité" : 'le salaire'} jusqu'à ${a} par mois de janvier à juin 2026, et ${b} dès juillet. Entre les deux, une hausse les paie la moitié de l'année ; au-delà, jamais.`,
+  },
+  'zone.hltCap': { en: `Health ceiling`, nl: `Zorgplafond`, fr: `Plafond maladie` },
+  'zoneTitle.hltCap': { en: z => `Why does a raise cost less from ${z.from}?`, nl: z => `Waarom kost opslag minder vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle moins à partir de ${z.from} ?` },
+  'zoneBody.hltCap': {
+    en: (z, also, max, free) => `Health insurance never costs ${free ? 'you' : 'you, or your employer,'} more than ${max} a month, plus long-term care on top. Above this point a raise adds nothing to it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, max, free) => `Ziekteverzekering kost ${free ? 'je' : 'jou, of je werkgever,'} nooit meer dan ${max} per maand, plus langdurige zorg. Boven dit punt voegt opslag er niets aan toe.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, max, free) => `L'assurance maladie ne ${free ? 'vous coûte' : 'coûte, à vous ou à votre employeur,'} jamais plus de ${max} par mois, plus la dépendance. Au-delà, une hausse n'y ajoute rien.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.floor': { en: `Pension minimum ends`, nl: `Minimumpensioen voorbij`, fr: `Fin du minimum retraite` },
+  'zoneTitle.floor': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.floor': {
+    en: (z, also, min, rate) => `The pension office counts at least ${min} of income a month, even if you earn less. Below this point the bill is fixed; above it you pay ${rate} on each extra won of business income.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, min, rate) => `De pensioendienst telt minstens ${min} inkomen per maand, ook als je minder verdient. Onder dit punt ligt de rekening vast; daarboven betaal je ${rate} op elke extra won bedrijfsinkomen.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, min, rate) => `La caisse de retraite compte au moins ${min} de revenu par mois, même si vous gagnez moins. Sous ce point, la facture est fixe ; au-dessus, vous payez ${rate} sur chaque won de revenu en plus.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.dependent': { en: `Own health insurance`, nl: `Eigen ziekteverzekering`, fr: `Assurance maladie à payer` },
+  'zoneTitle.dependent': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.dependent': {
+    en: (z, also, lim) => `Up to ${lim} of business income a year, your partner's health insurance covers you for free. Above it you must insure yourself, on all your income at once, not only the part above.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, lim) => `Tot ${lim} bedrijfsinkomen per jaar dekt de ziekteverzekering van je partner je gratis. Daarboven moet je jezelf verzekeren, meteen op je hele inkomen en niet enkel op het deel erboven.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, lim) => `Jusqu'à ${lim} de revenu d'activité par an, l'assurance maladie de votre partenaire vous couvre gratuitement. Au-delà, vous devez vous assurer, d'un coup sur tout votre revenu et pas seulement la part au-dessus.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.noBooks': { en: `No-books penalty`, nl: `Boete zonder boekhouding`, fr: `Pénalité sans comptabilité` },
+  'zoneTitle.noBooks': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.noBooks': {
+    en: (z, also, from, pen) => `From ${from} of turnover a year, filing without books adds ${pen} to your whole income tax. That is a jump at this point, and each raise after it is taxed a bit more too. We still use the standard rate here because it costs less than books with no expenses.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, from, pen) => `Vanaf ${from} omzet per jaar voegt een aangifte zonder boekhouding ${pen} toe aan je hele inkomstenbelasting. Dat geeft hier een sprong, en elke opslag erna wordt ook wat zwaarder belast. We gebruiken toch het standaardtarief, want dat kost minder dan een boekhouding zonder kosten.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, from, pen) => `Dès ${from} de chiffre d'affaires par an, déclarer sans comptabilité ajoute ${pen} à tout votre impôt. Cela fait un saut ici, et chaque hausse suivante est aussi un peu plus taxée. On garde le taux standard, car il coûte moins qu'une comptabilité sans frais.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.books': { en: `Real books required`, nl: `Boekhouding verplicht`, fr: `Comptabilité obligatoire` },
+  'zoneTitle.books': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.books': {
+    en: (z, also, from, rate) => `From ${from} of turnover a year you must keep full books, and the ${rate} of assumed expenses is gone. With no real expenses, as we assume, your taxable income jumps, so you keep less than just below this point. Real expenses would soften it.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, from, rate) => `Vanaf ${from} omzet per jaar moet je een volledige boekhouding voeren, en verdwijnt de ${rate} forfaitaire kosten. Zonder echte kosten, zoals we aannemen, springt je belastbaar inkomen omhoog en hou je minder over dan net onder dit punt. Echte kosten verzachten dat.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, from, rate) => `Dès ${from} de chiffre d'affaires par an, une comptabilité complète est obligatoire et les ${rate} de frais forfaitaires disparaissent. Sans vrais frais, comme on le suppose, votre revenu imposable bondit : vous gardez moins que juste avant ce point. De vrais frais adouciraient le choc.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'src.childAge': { en: `Income Tax Act, 2026 change to the child credit age`, nl: `Wet op de inkomstenbelasting, leeftijd kinderkorting 2026`, fr: `Loi sur l'impôt, âge pour la réduction enfants 2026` },
+  'src.eitc': { en: `National Tax Service: work and child benefits`, nl: `Belastingdienst: werk- en kinderbonus`, fr: `Service des impôts : primes travail et enfants` },
+  'src.ctc': { en: `Child benefit table (decree annex 11-2)`, nl: `Tabel kinderbonus (besluit, bijlage 11-2)`, fr: `Barème de la prime enfant (décret, annexe 11-2)` },
+  'src.expense': { en: `National Tax Service notice 2026-14: expense rates`, nl: `Bericht 2026-14 van de belastingdienst: kostenpercentages`, fr: `Avis 2026-14 du fisc : taux de frais` },
+  'src.noBooks': { en: `National Tax Service: penalties`, nl: `Belastingdienst: boetes`, fr: `Service des impôts : pénalités` },
+  'src.flIns': {
+    en: `Labour Ministry notice 2026-46: insured income of freelancers`,
+    nl: `Bericht 2026-46 ministerie van Arbeid: verzekerd inkomen van freelancers`,
+    fr: `Avis 2026-46 du ministère du Travail : revenu assuré des freelances`,
+  },
+  'src.nhisRate': { en: `Health insurance office: 2026 rates`, nl: `Ziekteverzekering: tarieven 2026`, fr: `Assurance maladie : taux 2026` },
+  'src.next': { en: `National Assembly Budget Office: tax laws voted in December 2026`, nl: `Budgetdienst van het parlement: belastingwetten van december 2026`, fr: `Bureau du budget de l'Assemblée : lois fiscales de décembre 2026` },
+  'gap.check': {
+    en: `No take-home pay was checked against the tax office's own calculator, which needs a login. The freelance expense rates come from the official table, and were compared with a published example (₩30 million of turnover); the tax was worked out by hand.`,
+    nl: `Geen enkel nettoloon is nagerekend met de rekentool van de belastingdienst zelf, want die vraagt een login. De kostenpercentages voor freelancers komen uit de officiële tabel en zijn vergeleken met een gepubliceerd voorbeeld (₩ 30 miljoen omzet); de belasting is met de hand nagerekend.`,
+    fr: `Aucun salaire net n'a été vérifié avec le simulateur du fisc, qui demande un identifiant. Les taux de frais des freelances viennent du barème officiel et ont été comparés à un exemple publié (30 millions ₩ de chiffre d'affaires) ; l'impôt a été recalculé à la main.`,
+  },
+  'gap.ben': {
+    en: `The work and child benefits assume you apply, and that your household owns less than ₩170 million (half is paid up to ₩240 million). We use the formula, while the official tables move in small steps.`,
+    nl: `De werk- en kinderbonus gaan ervan uit dat je ze aanvraagt en dat je gezin minder dan ₩ 170 miljoen bezit (tot ₩ 240 miljoen krijg je de helft). We gebruiken de formule, terwijl de officiële tabellen in kleine stappen gaan.`,
+    fr: `Les primes travail et enfants supposent que vous les demandez et que le foyer possède moins de 170 millions ₩ (la moitié est versée jusqu'à 240 millions ₩). On utilise la formule, alors que les barèmes officiels avancent par petits paliers.`,
+  },
+  'gap.flRate': {
+    en: `The freelance expense rates (20.9% and 64.4%) are those for 2025 income, published in March 2026. The rates for 2026 income come out in spring 2027. Other jobs have other rates, for example 17.4% and 64.1% for a programmer under the older code 940909.`,
+    nl: `De kostenpercentages voor freelancers (20,9% en 64,4%) zijn die voor inkomen 2025, gepubliceerd in maart 2026. Die voor inkomen 2026 verschijnen in de lente van 2027. Andere beroepen hebben andere percentages, bijvoorbeeld 17,4% en 64,1% voor een programmeur met de oudere code 940909.`,
+    fr: `Les taux de frais des freelances (20,9% et 64,4%) sont ceux des revenus 2025, publiés en mars 2026. Ceux des revenus 2026 sortiront au printemps 2027. D'autres métiers ont d'autres taux, par exemple 17,4% et 64,1% pour un programmeur sous l'ancien code 940909.`,
+  },
+  'gap.flBooks': {
+    en: `The thresholds of ₩36, ₩48 and ₩75 million look at last year's turnover: we assume it was the same as this year's. From ₩75 million we count no costs except health insurance, so real freelancers with costs pay less.`,
+    nl: `De drempels van ₩ 36, ₩ 48 en ₩ 75 miljoen kijken naar de omzet van vorig jaar: we nemen aan dat die gelijk was aan die van dit jaar. Vanaf ₩ 75 miljoen tellen we geen kosten behalve de ziekteverzekering, dus freelancers met echte kosten betalen minder.`,
+    fr: `Les seuils de 36, 48 et 75 millions ₩ regardent le chiffre d'affaires de l'an dernier : on suppose qu'il était le même. Dès 75 millions ₩, on ne compte aucun frais sauf l'assurance maladie : un freelance qui a de vrais frais paie donc moins.`,
+  },
+  'gap.flHealth': {
+    en: `A freelancer's health insurance is really based on last year's income and on the homes and land the household owns (₩211.5 per point). We use this year's income and no property.`,
+    nl: `De ziekteverzekering van een freelancer kijkt in het echt naar het inkomen van vorig jaar en naar de woningen en grond van het gezin (₩ 211,5 per punt). We gebruiken het inkomen van dit jaar en geen vastgoed.`,
+    fr: `L'assurance maladie d'un freelance dépend en réalité du revenu de l'an dernier et des logements et terrains du foyer (211,5 ₩ par point). On prend le revenu de cette année et aucun bien.`,
+  },
+  'gap.flIns': {
+    en: `Employment and accident insurance apply to software freelancers who work for software businesses. The accident rate (0.5%, half for you) is the 2025 figure, which the ministry said it kept for 2026. The ceiling on employment insurance (₩649,160 a month, both halves) comes from a blog.`,
+    nl: `Werkloosheids- en ongevallenverzekering gelden voor softwarefreelancers die voor softwarebedrijven werken. Het ongevallentarief (0,5%, de helft voor jou) is het cijfer van 2025, dat het ministerie naar eigen zeggen behield voor 2026. Het plafond van de werkloosheidsverzekering (₩ 649.160 per maand, beide helften) komt van een blog.`,
+    fr: `Les assurances emploi et accidents valent pour les freelances qui travaillent pour des entreprises de logiciel. Le taux accidents (0,5%, dont la moitié pour vous) est celui de 2025, que le ministère dit avoir gardé en 2026. Le plafond de l'assurance emploi (649 160 ₩ par mois, les deux moitiés) vient d'un blog.`,
+  },
+  'gap.flPension': {
+    en: `Freelancers with very low income can get part of their pension contributions paid by the state for up to 12 months. Not counted.`,
+    nl: `Freelancers met een zeer laag inkomen kunnen tot 12 maanden een deel van hun pensioenbijdragen laten betalen door de staat. Niet meegeteld.`,
+    fr: `Les freelances à très faible revenu peuvent faire payer une partie de leurs cotisations retraite par l'État pendant 12 mois au plus. Non compté.`,
+  },
+  'gap.flVat': {
+    en: `A freelancer who works alone, without staff or an office, charges no VAT. With a registered business it would be 10%, paid by the client. Your own company is not modelled.`,
+    nl: `Een freelancer die alleen werkt, zonder personeel of kantoor, rekent geen btw aan. Met een geregistreerde zaak is dat 10%, betaald door de klant. Een eigen vennootschap is niet berekend.`,
+    fr: `Un freelance qui travaille seul, sans personnel ni bureau, ne facture pas de TVA. Avec une entreprise enregistrée, ce serait 10%, payés par le client. La société personnelle n'est pas modélisée.`,
+  },
+  'gap.next': {
+    en: `Voted for 2027, not used here: higher work benefits, the spouse income limit from ₩5 to ₩7.5 million, client withholding from 3% to 2%, pension contributions at 10% and a minimum wage of ₩10,700 an hour. The government also wants unemployment insurance at 2%.`,
+    nl: `Gestemd voor 2027 en hier niet gebruikt: een hogere werkbonus, de inkomensgrens voor de partner van ₩ 5 naar ₩ 7,5 miljoen, de inhouding door klanten van 3% naar 2%, pensioenbijdragen van 10% en een minimumloon van ₩ 10.700 per uur. De regering wil ook de werkloosheidsverzekering op 2% brengen.`,
+    fr: `Votés pour 2027, pas utilisés ici : une prime de travail plus élevée, la limite de revenu du conjoint de 5 à 7,5 millions ₩, la retenue des clients de 3% à 2%, des cotisations retraite à 10% et un salaire minimum de 10 700 ₩ de l'heure. Le gouvernement veut aussi l'assurance chômage à 2%.`,
+  },
+  'gap.polPen': {
+    en: `The ceiling of the public servants' pension comes from a secondary source (average pay of ₩5.95 million a month since May 2026, times 1.6). Pension contributions really stop at 60 for the National Pension, or after 36 years of service; we ignore that.`,
+    nl: `Het plafond van het ambtenarenpensioen komt uit een secundaire bron (gemiddeld loon van ₩ 5,95 miljoen per maand sinds mei 2026, maal 1,6). In het echt stoppen de bijdragen op 60 jaar voor het nationale pensioen, of na 36 jaar dienst; dat laten we weg.`,
+    fr: `Le plafond de la retraite des fonctionnaires vient d'une source secondaire (salaire moyen de 5,95 millions ₩ par mois depuis mai 2026, fois 1,6). En réalité, les cotisations s'arrêtent à 60 ans pour la retraite nationale, ou après 36 ans de service ; on n'en tient pas compte.`,
+  },
+  'gap.childShare': {
+    en: `Children are all counted on your tax return, even if it would pay to put one on your partner's. The one-time credit for a birth or adoption, the wedding credit and the extra ₩500,000 deduction for some women are left out.`,
+    nl: `Alle kinderen tellen op jouw aangifte, ook als het voordeliger is er een bij je partner te zetten. De eenmalige korting voor een geboorte of adoptie, de huwelijkskorting en de extra aftrek van ₩ 500.000 voor sommige vrouwen zijn weggelaten.`,
+    fr: `Tous les enfants comptent sur votre déclaration, même s'il vaudrait mieux en mettre un sur celle de votre partenaire. Le crédit unique pour une naissance ou une adoption, celui pour un mariage et la déduction de 500 000 ₩ pour certaines femmes sont laissés de côté.`,
   },
 };

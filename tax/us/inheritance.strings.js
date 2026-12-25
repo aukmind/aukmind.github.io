@@ -139,9 +139,9 @@ window.TAX_STRINGS = {
     fr: 'Pennsylvanie : enfants et petits-enfants 4,5%, frères et sœurs 12%, tous les autres 15%, dès le premier dollar.',
   },
   refNote: {
-    en: 'Not counted: the extra tax on gifts that skip a generation (to grandchildren, the generation-skipping tax), trusts, the extra costs of probate (the court process to settle an estate), Connecticut\'s gift tax, and the farm and business deductions in Washington and Oregon. The Hawaii, Maine and DC exemptions for 2026 come from second-hand sources.',
-    nl: 'Niet meegeteld: de extra belasting op schenkingen die een generatie overslaan (naar kleinkinderen, de generation-skipping tax), trusts, de extra kosten van probate (de gerechtelijke afhandeling van een nalatenschap), de schenkbelasting van Connecticut, en de aftrek voor landbouw en bedrijven in Washington en Oregon. De vrijstellingen van Hawaï, Maine en DC voor 2026 komen uit tweedehandse bronnen.',
-    fr: 'Non compris : l\'impôt en plus sur les dons qui sautent une génération (aux petits-enfants, la generation-skipping tax), les trusts, les frais du probate (la procédure judiciaire de règlement d\'une succession), l\'impôt sur les donations du Connecticut, et les déductions agricoles et d\'entreprise de Washington et de l\'Oregon. Les exemptions 2026 de Hawaï, du Maine et de DC viennent de sources indirectes.',
+    en: 'Not counted: the extra tax on gifts that skip a generation (to grandchildren, the generation-skipping tax), trusts, the extra costs of probate (the court process to settle an estate), Connecticut\'s gift tax, and the farm and business deductions in Washington and Oregon.',
+    nl: 'Niet meegeteld: de extra belasting op schenkingen die een generatie overslaan (naar kleinkinderen, de generation-skipping tax), trusts, de extra kosten van probate (de gerechtelijke afhandeling van een nalatenschap), de schenkbelasting van Connecticut, en de aftrek voor landbouw en bedrijven in Washington en Oregon.',
+    fr: 'Non compris : l\'impôt en plus sur les dons qui sautent une génération (aux petits-enfants, la generation-skipping tax), les trusts, les frais du probate (la procédure judiciaire de règlement d\'une succession), l\'impôt sur les donations du Connecticut, et les déductions agricoles et d\'entreprise de Washington et de l\'Oregon.',
   },
   'line.partner': { en: 'Left to a spouse: no tax (unlimited marital deduction)', nl: 'Naar de echtgeno(o)t(e): geen belasting (onbeperkte huwelijksaftrek)', fr: 'Légué au conjoint : aucun impôt (déduction conjugale illimitée)' },
   'line.inh': {
@@ -177,9 +177,9 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.stateEx': {
-    en: `The 2026 tax-free amounts of Connecticut, DC, Maine, Rhode Island, Hawaii, Oregon and Minnesota come from second-hand sources, not from each state's own 2026 notice.`,
-    nl: `De belastingvrije bedragen 2026 van Connecticut, DC, Maine, Rhode Island, Hawaï, Oregon en Minnesota komen uit tweedehandse bronnen, niet uit de eigen bekendmaking 2026 van elke staat.`,
-    fr: `Les montants exonérés 2026 du Connecticut, de DC, du Maine, de Rhode Island, d'Hawaï, de l'Oregon et du Minnesota viennent de sources indirectes, pas de l'avis 2026 de chaque État.`,
+    en: `The states' 2026 tax-free amounts were checked against the Tax Foundation table of October 2026, not against each state's own notice.`,
+    nl: `De belastingvrije bedragen 2026 van de staten zijn nagekeken in de tabel van de Tax Foundation van oktober 2026, niet in de eigen bekendmaking van elke staat.`,
+    fr: `Les montants exonérés 2026 des États ont été vérifiés dans le tableau de la Tax Foundation d'octobre 2026, pas dans l'avis de chaque État.`,
   },
   'gap.illinois': {
     en: `Illinois's tax is an estimate. The real one depends on a deduction that itself depends on the tax, so both are solved together. We use the usual shortcut formula instead.`,

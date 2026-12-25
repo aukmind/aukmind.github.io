@@ -9,11 +9,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Married, sending one tax return together: one federal and one state return for both of you. Social Security and Medicare are still paid by each person on their own pay.`,
-    nl: `Gehuwd, met één gezamenlijke belastingaangifte: één federale en één aangifte voor de staat voor jullie beiden. Social Security en Medicare betaalt elk nog apart, op het eigen loon.`,
-    fr: `Mariés, avec une seule déclaration d'impôt commune : une déclaration fédérale et une pour l'État, pour vous deux. Social Security et Medicare restent payés par chacun sur son propre salaire.`,
+    en: `Married, sending one tax return together: one federal and one state return for both of you. Social Security and Medicare are still paid by each person on their own income.`,
+    nl: `Gehuwd, met één gezamenlijke belastingaangifte: één federale en één aangifte voor de staat voor jullie beiden. Social Security en Medicare betaalt elk nog apart, op het eigen inkomen.`,
+    fr: `Mariés, avec une seule déclaration d'impôt commune : une déclaration fédérale et une pour l'État, pour vous deux. Social Security et Medicare restent payés par chacun sur ses propres revenus.`,
   },
   includePa: { en: `Count the Earned Income Tax Credit`, nl: `Earned Income Tax Credit meetellen`, fr: `Compter l'Earned Income Tax Credit` },
   commune: { en: `State or city`, nl: `Staat of stad`, fr: `État ou ville` },
@@ -52,6 +51,7 @@ window.TAX_STRINGS = {
     fr: `Cotisations patronales + impôts du salarié + taxe de vente, rapportés au coût employeur.`,
   },
   vatWhenSpent: { en: `Sales tax, paid when you spend it`, nl: `Sales tax, betaald wanneer je het uitgeeft`, fr: `Taxe de vente, payée quand vous le dépensez` },
+  afterTaxVat: { en: v => `${v} after tax and sales tax`, nl: v => `${v} na belasting en sales tax`, fr: v => `${v} après impôts et taxe de vente` },
   'chip.full': {
     en: `<b>Full tax</b>: share of your employer cost that ends up as tax, sales tax included.`,
     nl: `<b>Totale belasting</b>: deel van je loonkost dat als belasting eindigt, sales tax inbegrepen.`,
@@ -153,9 +153,9 @@ window.TAX_STRINGS = {
     fr: `Rémunération annuelle réellement versée en 2026. Montant légal par défaut.`,
   },
   'tip.ministerRules': {
-    en: `The President earns $400,000 a year, set by law (3 U.S.C. 102). Members of Congress have earned $174,000 since 2009, because Congress blocks its own automatic raise every year. The Vice President and Cabinet Secretaries are paid from the Executive Schedule, the federal pay table for top officials. Their pay is still frozen at the 2024 level ($284,600 and $246,400), even though Level I says $253,100 on paper. All of it is taxed like a normal salary: federal and state income tax, Social Security and Medicare. Members and Secretaries who started in 2014 or later put 4.4% into their pension (FERS), and that money does not lower their income tax. The government adds 15.9% on top. We don't know yet whether the 2026 budget kept the freeze after 30 January 2026.`,
-    nl: `De president verdient $ 400.000 per jaar, vastgelegd in de wet (3 U.S.C. 102). Congresleden verdienen sinds 2009 $ 174.000, omdat het Congres elk jaar zijn eigen automatische opslag tegenhoudt. De vicepresident en de ministers worden betaald volgens de Executive Schedule, de federale loontabel voor topfuncties. Hun loon is nog altijd bevroren op het niveau van 2024 ($ 284.600 en $ 246.400), ook al staat er voor Level I op papier $ 253.100. Alles wordt belast als een gewoon loon: federale en staatsbelasting, Social Security en Medicare. Congresleden en ministers die in 2014 of later begonnen, storten 4,4% in hun pensioen (FERS), en dat geld verlaagt hun inkomstenbelasting niet. De overheid legt er 15,9% bovenop. We weten nog niet of de begroting 2026 de bevriezing na 30 januari 2026 behield.`,
-    fr: `Le président gagne 400 000 $ par an, fixés par la loi (3 U.S.C. 102). Les membres du Congrès touchent 174 000 $ depuis 2009, car le Congrès bloque chaque année sa propre hausse automatique. Le vice-président et les secrétaires sont payés selon l'Executive Schedule, la grille fédérale des hauts responsables. Leur salaire reste gelé au niveau de 2024 (284 600 $ et 246 400 $), même si le niveau I indique 253 100 $ sur le papier. Tout est imposé comme un salaire normal : impôt fédéral et d'État, Social Security et Medicare. Les membres et secrétaires arrivés en 2014 ou après versent 4,4% à leur retraite (FERS), et cet argent ne réduit pas leur impôt. L'administration ajoute 15,9% en plus. On ne sait pas encore si le budget 2026 a maintenu le gel après le 30 janvier 2026.`,
+    en: `The President earns $400,000 a year, set by law (3 U.S.C. 102). Members of Congress have earned $174,000 since 2009, because Congress blocks its own automatic raise every year. The Vice President and Cabinet Secretaries are paid from the Executive Schedule, the federal pay table for top officials. Their pay is still frozen at the 2024 level ($284,600 and $246,400), even though Level I says $253,100 on paper. All of it is taxed like a normal salary: federal and state income tax, Social Security and Medicare. Members and Secretaries who started in 2014 or later put 4.4% into their pension (FERS), and that money does not lower their income tax. The government adds 15.9% on top. The freeze was extended again in early 2026.`,
+    nl: `De president verdient $ 400.000 per jaar, vastgelegd in de wet (3 U.S.C. 102). Congresleden verdienen sinds 2009 $ 174.000, omdat het Congres elk jaar zijn eigen automatische opslag tegenhoudt. De vicepresident en de ministers worden betaald volgens de Executive Schedule, de federale loontabel voor topfuncties. Hun loon is nog altijd bevroren op het niveau van 2024 ($ 284.600 en $ 246.400), ook al staat er voor Level I op papier $ 253.100. Alles wordt belast als een gewoon loon: federale en staatsbelasting, Social Security en Medicare. Congresleden en ministers die in 2014 of later begonnen, storten 4,4% in hun pensioen (FERS), en dat geld verlaagt hun inkomstenbelasting niet. De overheid legt er 15,9% bovenop. De bevriezing werd begin 2026 opnieuw verlengd.`,
+    fr: `Le président gagne 400 000 $ par an, fixés par la loi (3 U.S.C. 102). Les membres du Congrès touchent 174 000 $ depuis 2009, car le Congrès bloque chaque année sa propre hausse automatique. Le vice-président et les secrétaires sont payés selon l'Executive Schedule, la grille fédérale des hauts responsables. Leur salaire reste gelé au niveau de 2024 (284 600 $ et 246 400 $), même si le niveau I indique 253 100 $ sur le papier. Tout est imposé comme un salaire normal : impôt fédéral et d'État, Social Security et Medicare. Les membres et secrétaires arrivés en 2014 ou après versent 4,4% à leur retraite (FERS), et cet argent ne réduit pas leur impôt. L'administration ajoute 15,9% en plus. Le gel a encore été prolongé début 2026.`,
   },
   'bd.minGross': { en: `Federal salary`, nl: `Federaal loon`, fr: `Salaire fédéral` },
   'bd.minEr': { en: `Government FICA and pension contributions`, nl: `FICA- en pensioenbijdragen van de overheid`, fr: `FICA et retraite payées par l'État fédéral` },
@@ -241,34 +241,220 @@ window.TAX_STRINGS = {
   'src.pol.rep': { en: `CRS: salaries of Members of Congress`, nl: `CRS: lonen van congresleden`, fr: `CRS : salaires des membres du Congrès` },
   'src.pol.fed': { en: `OPM: Executive Schedule 2026`, nl: `OPM: Executive Schedule 2026`, fr: `OPM : Executive Schedule 2026` },
   'src.pol.usps': { en: `USPS: Form 8-K, May 2025`, nl: `USPS: Form 8-K, mei 2025`, fr: `USPS : formulaire 8-K, mai 2025` },
-  bracketTop: { en: `Social Security cap`, nl: `plafond Social Security`, fr: `plafond Social Security` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why so high between ${a} and ${b}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom zo hoog tussen ${a} en ${b}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi si élevé entre ${a} et ${b} ?` : `Que se passe-t-il aux bas salaires ?`,
+
+  // Zones on the chart
+  'zone.eitcMax': { en: `EITC at its maximum`, nl: `EITC op zijn hoogst`, fr: `EITC au maximum` },
+  'zoneTitle.eitcMax': {
+    en: z => `Why does the help stop growing at ${z.from}?`,
+    nl: z => `Waarom groeit de steun niet meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi l'aide ne grandit-elle plus à ${z.from} ?`,
   },
-  trapBody: {
-    en: (a, b, rate, max) => b
-      ? `The Earned Income Tax Credit is extra money for people with low pay, up to ${max} a year for your household. In this zone you lose ${rate} of it for each extra dollar you earn. Add 7.65% for Social Security and Medicare and the federal income tax: low-paid parents keep less of a raise than many people with high pay. The credit is gone at ${b}.`
-      : `Without the Earned Income Tax Credit (switched off, or none for your household at this pay), low pay is taxed from the first dollar. From the federal minimum wage of ${a}, you pay 7.65% for Social Security and Medicare. Income tax starts once you earn more than the standard deduction, the part of income that is never taxed.`,
-    nl: (a, b, rate, max) => b
-      ? `De Earned Income Tax Credit is extra geld voor mensen met een laag loon, tot ${max} per jaar voor jouw gezin. In deze zone verlies je ${rate} ervan voor elke extra dollar die je verdient. Tel daar 7,65% Social Security en Medicare en de federale inkomstenbelasting bij: laagbetaalde ouders houden minder over van een opslag dan veel mensen met een hoog loon. Bij ${b} is het krediet helemaal weg.`
-      : `Zonder Earned Income Tax Credit (uitgeschakeld, of niets voor jouw gezin bij dit loon) wordt een laag loon vanaf de eerste dollar belast. Vanaf het federale minimumloon van ${a} betaal je 7,65% Social Security en Medicare. Inkomstenbelasting begint pas boven de standaardaftrek, het deel van het inkomen dat nooit belast wordt.`,
-    fr: (a, b, rate, max) => b
-      ? `L'Earned Income Tax Credit est un complément pour les bas salaires, jusqu'à ${max} par an pour votre foyer. Dans cette zone, vous en perdez ${rate} pour chaque dollar gagné en plus. Ajoutez 7,65% de Social Security et Medicare et l'impôt fédéral : les parents modestes gardent moins d'une augmentation que bien des hauts salaires. Le crédit disparaît à ${b}.`
-      : `Sans Earned Income Tax Credit (désactivé, ou nul pour votre foyer à ce salaire), un bas salaire est taxé dès le premier dollar. Dès le salaire minimum fédéral de ${a}, vous payez 7,65% de Social Security et Medicare. L'impôt sur le revenu commence au-delà de la déduction forfaitaire, la part du revenu qui n'est jamais imposée.`,
+  'zoneBody.eitcMax': {
+    en: (z, max, rate) => `Below this point, the Earned Income Tax Credit adds ${rate} of every dollar you earn, so it pays part of your tax. Here it reaches its maximum of ${max} a year. Your next dollars get nothing on top and pay Social Security and Medicare in full.`,
+    nl: (z, max, rate) => `Onder dit punt legt de Earned Income Tax Credit ${rate} bij elke dollar die je verdient, en betaalt zo een deel van je belasting. Hier bereikt hij zijn maximum van ${max} per jaar. Je volgende dollars krijgen niets meer extra en betalen Social Security en Medicare volledig.`,
+    fr: (z, max, rate) => `En dessous de ce point, l'Earned Income Tax Credit ajoute ${rate} à chaque dollar gagné, et paie ainsi une part de vos impôts. Ici, il atteint son maximum de ${max} par an. Les dollars suivants ne reçoivent plus rien en plus et paient Social Security et Medicare en entier.`,
   },
-  topTitle: {
-    en: at => `Why does the rate dip above ${at}?`,
-    nl: at => `Waarom daalt het tarief boven ${at}?`,
-    fr: at => `Pourquoi le taux baisse-t-il au-delà de ${at} ?`,
+  'zone.eitc': { en: `EITC taken back`, nl: `EITC valt weg`, fr: `EITC retiré` },
+  'zoneTitle.eitc': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
   },
-  topBody: {
-    en: (at, addl) => `Social Security takes 6.2% from you and 6.2% from your employer, but only on the first $184,500 of pay each year. Above that, each extra dollar escapes those 12.4 points. So the tax on each extra dollar drops, even though income tax keeps going up. Medicare has no cap, and takes 0.9% more above ${addl}.`,
-    nl: (at, addl) => `Social Security neemt 6,2% van jou en 6,2% van je werkgever, maar alleen op de eerste $ 184.500 loon per jaar. Daarboven ontsnapt elke extra dollar aan die 12,4 punten. De belasting op elke extra dollar daalt dus, ook al blijft de inkomstenbelasting stijgen. Medicare heeft geen plafond en neemt 0,9% extra boven ${addl}.`,
-    fr: (at, addl) => `La Social Security prend 6,2% sur vous et 6,2% sur votre employeur, mais seulement sur les 184 500 premiers dollars de salaire de l'année. Au-delà, chaque dollar en plus échappe à ces 12,4 points. La taxe sur chaque dollar supplémentaire baisse donc, même si l'impôt sur le revenu continue de monter. Medicare n'a pas de plafond et prend 0,9% de plus au-delà de ${addl}.`,
+  'zoneBody.eitc': {
+    en: (z, max, rate, fl) => `The Earned Income Tax Credit is extra money for people with low pay, up to ${max} a year for your household. In this zone, each extra dollar takes away ${rate} of a dollar from it, on top of ${fl ? 'self-employment tax' : 'Social Security and Medicare'} and any income tax. At ${z.to} the credit is gone and the rate drops back to ${z.after}.`,
+    nl: (z, max, rate, fl) => `De Earned Income Tax Credit is extra geld voor mensen met een laag loon, tot ${max} per jaar voor jouw gezin. In deze zone kost elke extra dollar je ${rate} van dat krediet, bovenop ${fl ? 'de zelfstandigenbijdrage' : 'Social Security en Medicare'} en eventuele inkomstenbelasting. Bij ${z.to} is het krediet weg en zakt het tarief terug naar ${z.after}.`,
+    fr: (z, max, rate, fl) => `L'Earned Income Tax Credit est un complément pour les bas revenus, jusqu'à ${max} par an pour votre foyer. Dans cette zone, chaque dollar en plus en retire ${rate}, en plus de ${fl ? 'la cotisation d\'indépendant' : 'Social Security et Medicare'} et de l'impôt éventuel. À ${z.to}, le crédit a disparu et le taux redescend à ${z.after}.`,
+  },
+  'zone.actcMax': { en: `Child credit paid in full`, nl: `Kinderkrediet volledig`, fr: `Crédit enfants complet` },
+  'zoneTitle.actcMax': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.actcMax': {
+    en: (z, max, rate) => `If you owe little or no income tax, the child tax credit is paid out to you. That payment grows by ${rate} of each dollar you earn, until it reaches ${max} a year for your children. It gets there at ${z.from}, so your next dollars no longer bring extra credit.`,
+    nl: (z, max, rate) => `Betaal je weinig of geen inkomstenbelasting, dan krijg je het kinderkrediet uitbetaald. Dat bedrag groeit met ${rate} van elke dollar die je verdient, tot het ${max} per jaar bereikt voor je kinderen. Dat is zo bij ${z.from}, dus je volgende dollars leveren geen extra krediet meer op.`,
+    fr: (z, max, rate) => `Si vous payez peu ou pas d'impôt, le crédit pour enfants vous est versé. Ce versement grandit de ${rate} de chaque dollar gagné, jusqu'à ${max} par an pour vos enfants. Il y arrive à ${z.from} : les dollars suivants n'apportent plus de crédit.`,
+  },
+  'zone.taxStart': { en: `Federal tax starts`, nl: `Federale belasting begint`, fr: `Début de l'impôt fédéral` },
+  'zoneTitle.taxStart': {
+    en: z => `Where does federal income tax start?`,
+    nl: z => `Waar begint de federale inkomstenbelasting?`,
+    fr: z => `Où commence l'impôt fédéral ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, sd, who, kids, ctc) => `The first ${sd} of yearly income is free of federal tax (${who}). ${kids ? `Above that, the child tax credit (${ctc} a year for your children) still covers the first part of the tax. From ${z.from} on, extra tax really comes out of your pocket.` : `Above it, each extra dollar pays federal income tax.`}`,
+    nl: (z, sd, who, kids, ctc) => `De eerste ${sd} jaarinkomen is vrij van federale belasting (${who}). ${kids ? `Daarboven dekt het kinderkrediet (${ctc} per jaar voor je kinderen) nog het eerste stuk belasting. Vanaf ${z.from} komt extra belasting echt uit je eigen zak.` : `Daarboven betaalt elke extra dollar federale inkomstenbelasting.`}`,
+    fr: (z, sd, who, kids, ctc) => `Les premiers ${sd} de revenu annuel sont exonérés d'impôt fédéral (${who}). ${kids ? `Au-delà, le crédit pour enfants (${ctc} par an pour vos enfants) couvre encore le début de l'impôt. À partir de ${z.from}, l'impôt en plus sort vraiment de votre poche.` : `Au-delà, chaque dollar en plus paie l'impôt fédéral.`}`,
+  },
+  'zone.br22': { en: `22% federal bracket`, nl: `Federale schijf van 22%`, fr: `Tranche fédérale de 22%` },
+  'zoneTitle.br22': {
+    en: (z, a, b2) => `Why the step at ${z.from}?`,
+    nl: (z, a, b2) => `Waarom de sprong bij ${z.from}?`,
+    fr: (z, a, b2) => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.br22': {
+    en: (z, a, b2, lim, who, fl) => `Your household's taxable income passes ${lim} a year here (${who}). The federal rate on what comes above goes from ${a} to ${b2}. ${fl === 'on' ? 'Because you can deduct 20% of your profit, you feel less than the full step. ' : fl ? 'Your 20% deduction is shrinking here too, so the step feels bigger. ' : ''}Only the part above is taxed more, not your whole income.`,
+    nl: (z, a, b2, lim, who, fl) => `Het belastbaar inkomen van je gezin gaat hier voorbij ${lim} per jaar (${who}). Het federale tarief op wat daarboven komt, gaat van ${a} naar ${b2}. ${fl === 'on' ? 'Omdat je 20% van je winst mag aftrekken, voel je niet de volle sprong. ' : fl ? 'Je aftrek van 20% krimpt hier ook, dus voelt de sprong groter. ' : ''}Alleen het deel erboven wordt zwaarder belast, niet je hele inkomen.`,
+    fr: (z, a, b2, lim, who, fl) => `Le revenu imposable de votre foyer dépasse ici ${lim} par an (${who}). Le taux fédéral sur ce qui vient au-dessus passe de ${a} à ${b2}. ${fl === 'on' ? 'Comme vous pouvez déduire 20% de votre bénéfice, vous ne sentez pas toute la marche. ' : fl ? 'Votre déduction de 20% diminue ici aussi, la marche paraît donc plus haute. ' : ''}Seule la part au-dessus est plus taxée, pas tout votre revenu.`,
+  },
+  'zone.br32': { en: `32% federal bracket`, nl: `Federale schijf van 32%`, fr: `Tranche fédérale de 32%` },
+  'zoneTitle.br32': {
+    en: (z, a, b2) => `Why the step at ${z.from}?`,
+    nl: (z, a, b2) => `Waarom de sprong bij ${z.from}?`,
+    fr: (z, a, b2) => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.br32': {
+    en: (z, a, b2, lim, who, fl) => `Your household's taxable income passes ${lim} a year here (${who}). The federal rate on what comes above goes from ${a} to ${b2}. ${fl === 'on' ? 'Because you can deduct 20% of your profit, you feel less than the full step. ' : fl ? 'Your 20% deduction is shrinking here too, so the step feels bigger. ' : ''}Only the part above is taxed more, not your whole income.`,
+    nl: (z, a, b2, lim, who, fl) => `Het belastbaar inkomen van je gezin gaat hier voorbij ${lim} per jaar (${who}). Het federale tarief op wat daarboven komt, gaat van ${a} naar ${b2}. ${fl === 'on' ? 'Omdat je 20% van je winst mag aftrekken, voel je niet de volle sprong. ' : fl ? 'Je aftrek van 20% krimpt hier ook, dus voelt de sprong groter. ' : ''}Alleen het deel erboven wordt zwaarder belast, niet je hele inkomen.`,
+    fr: (z, a, b2, lim, who, fl) => `Le revenu imposable de votre foyer dépasse ici ${lim} par an (${who}). Le taux fédéral sur ce qui vient au-dessus passe de ${a} à ${b2}. ${fl === 'on' ? 'Comme vous pouvez déduire 20% de votre bénéfice, vous ne sentez pas toute la marche. ' : fl ? 'Votre déduction de 20% diminue ici aussi, la marche paraît donc plus haute. ' : ''}Seule la part au-dessus est plus taxée, pas tout votre revenu.`,
+  },
+  'zone.ssCap': { en: `Social Security cap`, nl: `Plafond Social Security`, fr: `Plafond Social Security` },
+  'zoneTitle.ssCap': {
+    en: z => `Why does the rate drop at ${z.from}?`,
+    nl: z => `Waarom daalt het tarief bij ${z.from}?`,
+    fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.ssCap': {
+    en: (z, base, fl, addl) => `Social Security only counts the first ${base} a year${fl ? ', and for you it counts 92.35% of your profit' : ''}. Above that, ${fl ? 'you no longer pay the 12.4%' : 'you and your employer each stop paying the 6.2%'}. Your pension doesn't grow with income above the cap either. Medicare has no cap and takes 0.9% more above ${addl}.`,
+    nl: (z, base, fl, addl) => `Social Security telt alleen de eerste ${base} per jaar${fl ? ', en bij jou telt 92,35% van je winst' : ''}. Daarboven ${fl ? 'betaal je de 12,4% niet meer' : 'betalen jij en je werkgever elk de 6,2% niet meer'}. Je pensioen groeit ook niet meer met wat je boven het plafond verdient. Medicare heeft geen plafond en neemt 0,9% extra boven ${addl}.`,
+    fr: (z, base, fl, addl) => `La Social Security ne compte que les premiers ${base} par an${fl ? ', et pour vous elle compte 92,35% du bénéfice' : ''}. Au-delà, ${fl ? 'vous ne payez plus les 12,4%' : 'vous et votre employeur ne payez plus chacun les 6,2%'}. Votre pension ne grandit pas non plus avec ce que vous gagnez au-dessus. Medicare n'a pas de plafond et prend 0,9% de plus au-delà de ${addl}.`,
+  },
+  'zone.ctc': { en: `Child credit taken back`, nl: `Kinderkrediet valt weg`, fr: `Crédit enfants retiré` },
+  'zoneTitle.ctc': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus haut entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.ctc': {
+    en: (z, from, kids, max) => `Once your household earns more than ${from} a year, the child tax credit shrinks by $50 for every extra $1,000. That works like 5% more tax. At ${z.to} the full ${max} for your children is gone.`,
+    nl: (z, from, kids, max) => `Zodra je gezin meer dan ${from} per jaar verdient, krimpt het kinderkrediet met $ 50 per extra $ 1.000. Dat werkt als 5% extra belasting. Bij ${z.to} is de volle ${max} voor je kinderen weg.`,
+    fr: (z, from, kids, max) => `Dès que votre foyer gagne plus de ${from} par an, le crédit pour enfants baisse de 50 $ par tranche de 1 000 $. C'est comme 5% d'impôt en plus. À ${z.to}, les ${max} pour vos enfants ont disparu.`,
+  },
+  'zone.qbi': { en: `20% deduction taken back`, nl: `Aftrek van 20% valt weg`, fr: `Déduction de 20% retirée` },
+  'zoneTitle.qbi': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.qbi': {
+    en: (z, a, b2) => `A freelancer can normally deduct 20% of the profit. For work that sells your own expertise (consulting, law, health, finance), that deduction disappears between ${a} and ${b2} of household taxable income. So each extra dollar is taxed, and it also makes money taxable that wasn't before. The loss is fastest at the start. At ${z.to} the deduction is gone and the rate falls back to ${z.after}.`,
+    nl: (z, a, b2) => `Een zelfstandige mag normaal 20% van de winst aftrekken. Voor werk waarbij je je eigen expertise verkoopt (consultancy, recht, gezondheid, financiën) verdwijnt die aftrek tussen ${a} en ${b2} belastbaar gezinsinkomen. Elke extra dollar wordt dus belast, en maakt ook geld belastbaar dat het eerst niet was. In het begin gaat dat het snelst. Bij ${z.to} is de aftrek weg en zakt het tarief naar ${z.after}.`,
+    fr: (z, a, b2) => `Un indépendant peut normalement déduire 20% de son bénéfice. Pour un métier qui vend votre propre expertise (conseil, droit, santé, finance), cette déduction disparaît entre ${a} et ${b2} de revenu imposable du foyer. Chaque dollar en plus est donc taxé, et rend aussi imposable de l'argent qui ne l'était pas. La perte est la plus rapide au début. À ${z.to}, la déduction a disparu et le taux redescend à ${z.after}.`,
+  },
+  'zone.stBase': { en: `State tax starts`, nl: `Staatsbelasting begint`, fr: `Début de l'impôt d'État` },
+  'zoneTitle.stBase': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.stBase': {
+    en: (z, st, lim, amt) => `${st} doesn't tax the first ${lim} of taxable income. One dollar more, and you owe a fixed ${amt} a year at once, plus the normal rate on what comes above.`,
+    nl: (z, st, lim, amt) => `${st} belast de eerste ${lim} belastbaar inkomen niet. Eén dollar meer, en je betaalt meteen een vast bedrag van ${amt} per jaar, plus het gewone tarief op wat erboven komt.`,
+    fr: (z, st, lim, amt) => `${st} : les premiers ${lim} de revenu imposable ne sont pas taxés. Un dollar de plus, et vous devez d'un coup un montant fixe de ${amt} par an, plus le taux normal sur ce qui dépasse.`,
+  },
+  'zone.stCliff': { en: `State allowance lost`, nl: `Voordeel van de staat weg`, fr: `Avantage de l'État perdu` },
+  'zoneTitle.stCliff': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.stCliff': {
+    en: (z, st, lim) => `${st} gives each person a small tax reduction, but only up to ${lim} of household income a year. One dollar above, and the whole reduction is gone at once.`,
+    nl: (z, st, lim) => `${st} geeft elke persoon een kleine belastingvermindering, maar alleen tot ${lim} gezinsinkomen per jaar. Eén dollar erboven en de hele vermindering is in één keer weg.`,
+    fr: (z, st, lim) => `${st} : chaque personne a une petite réduction d'impôt, mais seulement jusqu'à ${lim} de revenu du foyer par an. Un dollar de plus, et toute la réduction disparaît d'un coup.`,
+  },
+  'zone.stTable': { en: `Cheaper state table lost`, nl: `Goedkopere staatstabel weg`, fr: `Barème réduit de l'État perdu` },
+  'zoneTitle.stTable': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus haut entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.stTable': {
+    en: (z, st, a, b2) => `${st} has a cheaper tax table for lower incomes. Between ${a} and ${b2} of taxable income a year, it is replaced step by step by the normal table, so the advantage is taken back over a short stretch.`,
+    nl: (z, st, a, b2) => `${st} heeft een goedkopere belastingtabel voor lagere inkomens. Tussen ${a} en ${b2} belastbaar inkomen per jaar maakt die stap voor stap plaats voor de gewone tabel. Het voordeel verdwijnt dus over een kort stuk.`,
+    fr: (z, st, a, b2) => `${st} : un barème réduit existe pour les revenus plus bas. Entre ${a} et ${b2} de revenu imposable par an, il laisse peu à peu la place au barème normal. L'avantage est donc repris sur une courte distance.`,
+  },
+  'zone.stPhase': { en: `State deduction taken back`, nl: `Aftrek van de staat valt weg`, fr: `Déduction de l'État retirée` },
+  'zoneTitle.stPhase': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus haut entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.stPhase': {
+    en: (z, st, a, b2) => `${st} leaves part of your income untaxed. That part shrinks between ${a} and ${b2} of household income a year. So an extra dollar is taxed, and it also makes some of your other income taxable.`,
+    nl: (z, st, a, b2) => `${st} laat een deel van je inkomen onbelast. Dat deel krimpt tussen ${a} en ${b2} gezinsinkomen per jaar. Een extra dollar wordt dus belast, en maakt ook een stuk van je andere inkomen belastbaar.`,
+    fr: (z, st, a, b2) => `${st} : une part de votre revenu n'est pas imposée. Cette part diminue entre ${a} et ${b2} de revenu du foyer par an. Un dollar en plus est donc imposé, et rend aussi imposable une part du reste.`,
+  },
+
+  // Freelance
+  'f.grossSalary': { en: `Turnover (invoiced, without sales tax)`, nl: `Omzet (gefactureerd, zonder sales tax)`, fr: `Chiffre d'affaires (facturé, hors taxe de vente)` },
+  'f.basisTip.gross': { en: `What you invoice your clients, before sales tax. The page assumes you have no real business expenses: take them off first if you do.`, nl: `Wat je aan klanten factureert, zonder sales tax. De pagina gaat ervan uit dat je geen echte beroepskosten hebt: trek ze er eerst af als je die wel hebt.`, fr: `Ce que vous facturez à vos clients, hors taxe de vente. La page suppose que vous n'avez pas de vrais frais professionnels : retirez-les d'abord si vous en avez.` },
+  'f.rowDesc.full': { en: `contributions + income tax + sales tax`, nl: `bijdragen + inkomstenbelasting + sales tax`, fr: `cotisations + impôt sur le revenu + taxe de vente` },
+  'f.raise': { en: o => `If you invoice <b>${o.h} a month</b> more, you keep <b>${o.net}</b> of it${o.afterVat ? `, enough to buy <b>${o.afterVat}</b> of things once sales tax is paid` : ''}. So <b>${o.taxShare}</b> goes to taxes and contributions.`, nl: o => `Factureer je <b>${o.h} per maand</b> meer, dan hou je daar <b>${o.net}</b> van over${o.afterVat ? `, goed voor <b>${o.afterVat}</b> aan aankopen als de sales tax betaald is` : ''}. Er gaat dus <b>${o.taxShare}</b> naar belastingen en bijdragen.`, fr: o => `Si vous facturez <b>${o.h} par mois</b> de plus, vous en gardez <b>${o.net}</b>${o.afterVat ? `, de quoi acheter pour <b>${o.afterVat}</b> une fois la taxe de vente payée` : ''}. <b>${o.taxShare}</b> part donc en impôts et cotisations.` },
+  'f.chip.full': { en: `<b>Full tax</b>: of all the money your clients pay you, the share that ends up with the state, sales tax on your shopping included.`, nl: `<b>Totale belasting</b>: van al het geld dat je klanten je betalen, het deel dat bij de staat belandt, sales tax op je aankopen inbegrepen.`, fr: `<b>Taxation totale</b> : sur tout l'argent que vos clients vous versent, la part qui finit chez l'État, taxe de vente sur vos achats comprise.` },
+  'f.chip.power': {
+    en: vat => `<b>Buying power</b>: of all the money your clients pay you, the share you can really spend on things${vat ? ' once sales tax is paid' : ''}. Add ${vat ? 'Full' : 'Work'} tax to it and you get 100%.`,
+    nl: vat => `<b>Koopkracht</b>: van al het geld dat je klanten je betalen, het deel dat je echt kunt besteden${vat ? ' als de sales tax betaald is' : ''}. Tel er de ${vat ? 'totale belasting' : 'belasting op arbeid'} bij en je komt op 100%.`,
+    fr: vat => `<b>Pouvoir d'achat</b> : sur tout l'argent que vos clients vous versent, la part que vous pouvez vraiment dépenser${vat ? ' une fois la taxe de vente payée' : ''}. Ajoutez-y la ${vat ? 'taxation totale' : 'taxation du travail'} et vous obtenez 100%.`,
+  },
+  'f.rowTipM.full': { en: `Your contributions, your income tax and the sales tax you pay when you spend the rest, as a share of your turnover.`, nl: `Je bijdragen, je inkomstenbelasting en de sales tax die je betaalt als je de rest uitgeeft, als deel van je omzet.`, fr: `Vos cotisations, votre impôt et la taxe de vente payée quand vous dépensez le reste, en part de votre chiffre d'affaires.` },
+  'f.rowTipM.work': { en: `Your contributions and your income tax, as a share of your turnover. No sales tax.`, nl: `Je bijdragen en je inkomstenbelasting, als deel van je omzet. Zonder sales tax.`, fr: `Vos cotisations et votre impôt, en part de votre chiffre d'affaires. Sans taxe de vente.` },
+  'f.eyebrow': { en: `United States · tax year 2026 · freelancer`, nl: `Verenigde Staten · belastingjaar 2026 · zelfstandige`, fr: `États-Unis · année fiscale 2026 · indépendant` },
+  'fl.sole': { en: `Sole proprietor`, nl: `Eenmanszaak (sole proprietor)`, fr: `Entreprise individuelle (sole proprietor)` },
+  'flHint.sole': { en: `Sole proprietor or one-person LLC, no business costs.`, nl: `Sole proprietor of eenpersoons-LLC, zonder beroepskosten.`, fr: `Sole proprietor ou LLC à une personne, sans frais professionnels.` },
+  'flTip.sole': {
+    en: `The usual status for a freelancer in the US: a one-person LLC is taxed the same way. Your profit goes on your own tax return. You pay both halves of Social Security and Medicare, and you can usually deduct 20% of your profit from income tax.`,
+    nl: `Het gewone statuut voor een freelancer in de VS: een LLC met één persoon wordt net zo belast. Je winst komt in je eigen belastingaangifte. Je betaalt beide helften van Social Security en Medicare, en je mag meestal 20% van je winst aftrekken voor de inkomstenbelasting.`,
+    fr: `Le statut habituel d'un freelance aux États-Unis : une LLC à une personne est imposée de la même façon. Votre bénéfice va dans votre propre déclaration. Vous payez les deux moitiés de Social Security et Medicare, et vous pouvez en général déduire 20% de votre bénéfice de l'impôt sur le revenu.`,
+  },
+  'comp.se': { en: `Self-employment tax`, nl: `Zelfstandigenbijdrage (self-employment tax)`, fr: `Cotisation d'indépendant (self-employment tax)` },
+  'bd.half': { en: `Half of it, deductible`, nl: `De helft ervan, aftrekbaar`, fr: `La moitié, déductible` },
+  'bd.qbi': { en: `Business income deduction (20%)`, nl: `Aftrek voor bedrijfsinkomen (20%)`, fr: `Déduction sur le bénéfice (20%)` },
+  'tip.se': {
+    en: base => `Social Security and Medicare for people who work for themselves. You pay the employee's half and the employer's half: 12.4% for Social Security on up to ${base} a year, and 2.9% for Medicare on everything. It is worked out on 92.35% of your profit. Above $200,000 ($250,000 for a married couple) Medicare takes 0.9% more.`,
+    nl: base => `Social Security en Medicare voor wie voor zichzelf werkt. Je betaalt het deel van de werknemer en dat van de werkgever: 12,4% voor Social Security tot ${base} per jaar, en 2,9% voor Medicare op alles. Het wordt berekend op 92,35% van je winst. Boven $ 200.000 ($ 250.000 voor een gehuwd koppel) neemt Medicare 0,9% extra.`,
+    fr: base => `Social Security et Medicare pour ceux qui travaillent à leur compte. Vous payez la part du salarié et celle de l'employeur : 12,4% pour la Social Security jusqu'à ${base} par an, et 2,9% pour Medicare sur tout. Le calcul se fait sur 92,35% de votre bénéfice. Au-delà de 200 000 $ (250 000 $ pour un couple marié), Medicare prend 0,9% de plus.`,
+  },
+  'tip.half': {
+    en: `Half of the self-employment tax is taken off your income before income tax, because an employee is not taxed on the employer's half either. The extra 0.9% for Medicare doesn't count.`,
+    nl: `De helft van de zelfstandigenbijdrage gaat van je inkomen af vóór de inkomstenbelasting, want een werknemer wordt ook niet belast op het deel van de werkgever. De extra 0,9% voor Medicare telt niet mee.`,
+    fr: `La moitié de la cotisation est retirée de votre revenu avant l'impôt, car un salarié n'est pas non plus imposé sur la part de l'employeur. Les 0,9% de Medicare en plus ne comptent pas.`,
+  },
+  'tip.qbi': {
+    en: (a, b2, am, bm) => `You can take 20% of your profit off your taxable income (never more than 20% of that income). For work that sells your own expertise, such as consulting, law, health or finance, it shrinks once taxable income passes ${a} and is gone at ${b2} (${am} and ${bm} for a married couple).`,
+    nl: (a, b2, am, bm) => `Je mag 20% van je winst aftrekken van je belastbaar inkomen (nooit meer dan 20% van dat inkomen). Voor werk waarbij je je eigen expertise verkoopt, zoals consultancy, recht, gezondheid of financiën, krimpt die aftrek zodra het belastbaar inkomen ${a} voorbij is en is hij weg bij ${b2} (${am} en ${bm} voor een gehuwd koppel).`,
+    fr: (a, b2, am, bm) => `Vous pouvez retirer 20% de votre bénéfice de votre revenu imposable (jamais plus de 20% de ce revenu). Pour un métier qui vend votre propre expertise, comme le conseil, le droit, la santé ou la finance, cette déduction diminue dès que le revenu imposable dépasse ${a} et disparaît à ${b2} (${am} et ${bm} pour un couple marié).`,
+  },
+  'f.tip.taxable': {
+    en: `Your profit minus half of the self-employment tax, minus the standard deduction, minus 20% of the profit. For a married couple, your partner's pay is added.`,
+    nl: `Je winst min de helft van de zelfstandigenbijdrage, min de standaardaftrek, min 20% van de winst. Bij een gehuwd koppel komt het loon van je partner erbij.`,
+    fr: `Votre bénéfice moins la moitié de la cotisation d'indépendant, moins la déduction forfaitaire, moins 20% du bénéfice. Pour un couple marié, le salaire du partenaire s'ajoute.`,
+  },
+  'f.tip.net': {
+    en: calc => `What you keep over the year${calc}: your turnover, minus self-employment tax, minus federal, state and local income tax, plus the credits paid to you. Health insurance still has to come out of it.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}: je omzet, min de zelfstandigenbijdrage, min de federale, staats- en lokale inkomstenbelasting, plus de kredieten die je uitbetaald krijgt. Je ziekteverzekering moet je er nog van betalen.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc} : votre chiffre d'affaires, moins la cotisation d'indépendant, moins les impôts fédéral, d'État et local, plus les crédits qui vous sont versés. L'assurance santé reste à payer avec.`,
+  },
+  'f.tip.yoursVat': {
+    en: `What you keep, minus the sales tax on everything you buy with it.`,
+    nl: `Wat je overhoudt, min de sales tax op alles wat je ermee koopt.`,
+    fr: `Ce que vous gardez, moins la taxe de vente sur tout ce que vous achetez avec.`,
+  },
+  'f.tip.yoursNoVat': {
+    en: `What you keep, before sales tax.`,
+    nl: `Wat je overhoudt, vóór sales tax.`,
+    fr: `Ce que vous gardez, avant la taxe de vente.`,
+  },
+  'tip.stFica': { en: `Social Security and Medicare (up to $2,000 each)`, nl: `Social Security en Medicare (tot $ 2.000 elk)`, fr: `Social Security et Medicare (2 000 $ au plus chacun)` },
+  'tip.stFlat': { en: `Extra amount set by the state's table`, nl: `Extra bedrag volgens de tabel van de staat`, fr: `Montant en plus fixé par le barème de l'État` },
+  'tip.stBiz': { en: `Business income, not taxed here`, nl: `Bedrijfsinkomen, hier niet belast`, fr: `Bénéfice, non imposé ici` },
+  'tip.stBizTax': {
+    en: (r, lim) => `${r} on business income above ${lim}`,
+    nl: (r, lim) => `${r} op bedrijfsinkomen boven ${lim}`,
+    fr: (r, lim) => `${r} sur le bénéfice au-delà de ${lim}`,
   },
 
   // Tax components
@@ -294,6 +480,7 @@ window.TAX_STRINGS = {
   'sp.tdi': { en: `Temporary Disability Insurance`, nl: `Temporary Disability Insurance`, fr: `Temporary Disability Insurance` },
   'sp.fli': { en: `Family Leave Insurance`, nl: `Family Leave Insurance`, fr: `Family Leave Insurance` },
   'sp.pfml': { en: `Paid family and medical leave`, nl: `Betaald familie- en ziekteverlof`, fr: `Congé familial et médical payé` },
+  'sp.transit': { en: `Statewide transit tax`, nl: `Belasting voor openbaar vervoer`, fr: `Taxe pour les transports publics` },
   'sp.cares': { en: `WA Cares (long-term care)`, nl: `WA Cares (langdurige zorg)`, fr: `WA Cares (dépendance)` },
 
   // Tooltips
@@ -304,25 +491,25 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Married couples`, nl: `Gehuwde koppels`, fr: `Couples mariés` },
   'tip.joint': {
-    en: `A married couple sends one tax return together. The tax brackets and the standard deduction are twice as big, and the child credits and the EITC look at the couple's total income. Here, your tax is what the household pays minus what it would pay if you earned nothing. An unmarried parent raising children alone files as "head of household", with its own amounts.`,
-    nl: `Een gehuwd koppel dient samen één belastingaangifte in. De belastingschijven en de standaardaftrek zijn dubbel zo groot, en de kinderkredieten en de EITC kijken naar het totale inkomen van het koppel. Hier is jouw belasting wat het gezin betaalt min wat het zou betalen als jij niets verdiende. Een ongehuwde ouder die alleen kinderen opvoedt, doet aangifte als "head of household", met eigen bedragen.`,
-    fr: `Un couple marié fait une seule déclaration d'impôt commune. Les tranches et la déduction forfaitaire sont deux fois plus grandes, et les crédits pour enfants et l'EITC regardent le revenu total du couple. Ici, votre impôt est ce que paie le foyer moins ce qu'il paierait si vous ne gagniez rien. Un parent non marié qui élève seul ses enfants déclare comme « head of household », avec ses propres montants.`,
+    en: `A married couple sends one tax return together. The standard deduction and almost all tax brackets are twice as big, and the child credits and the EITC look at the couple's total income. With one income, that cuts the tax a lot. With two, the first dollar you earn is taxed on top of your partner's pay. Here, your tax is what the household pays minus what it would pay if you earned nothing. An unmarried parent raising children alone files as "head of household", with its own amounts.`,
+    nl: `Een gehuwd koppel dient samen één belastingaangifte in. De standaardaftrek en bijna alle belastingschijven zijn dubbel zo groot, en de kinderkredieten en de EITC kijken naar het totale inkomen van het koppel. Met één inkomen daalt de belasting daardoor flink. Met twee wordt je eerste dollar belast bovenop het loon van je partner. Hier is jouw belasting wat het gezin betaalt min wat het zou betalen als jij niets verdiende. Een ongehuwde ouder die alleen kinderen opvoedt, doet aangifte als "head of household", met eigen bedragen.`,
+    fr: `Un couple marié fait une seule déclaration d'impôt commune. La déduction forfaitaire et presque toutes les tranches sont deux fois plus grandes, et les crédits pour enfants et l'EITC regardent le revenu total du couple. Avec un seul revenu, l'impôt baisse beaucoup. Avec deux, votre premier dollar est imposé par-dessus le salaire de votre partenaire. Ici, votre impôt est ce que paie le foyer moins ce qu'il paierait si vous ne gagniez rien. Un parent non marié qui élève seul ses enfants déclare comme « head of household », avec ses propres montants.`,
   },
   'tip.paToggle': {
-    en: `Extra money from the federal government for people with low or middle pay, paid with the tax refund. It grows with each dollar you earn, up to a maximum. Above a certain income, it shrinks by 7.65% to 21.06% of each extra dollar. Calculated for a worker who qualifies (aged 25 to 64 if no children) and has no income from savings or investments.`,
-    nl: `Extra geld van de federale overheid voor mensen met een laag of middelhoog loon, uitbetaald met de belastingteruggave. Het groeit met elke dollar die je verdient, tot een maximum. Boven een bepaald inkomen krimpt het met 7,65% tot 21,06% van elke extra dollar. Berekend voor een werknemer die er recht op heeft (25 tot 64 jaar als er geen kinderen zijn) en geen inkomen uit spaargeld of beleggingen heeft.`,
-    fr: `Un complément versé par l'État fédéral aux revenus modestes et moyens, payé avec le remboursement d'impôt. Il grandit avec chaque dollar gagné, jusqu'à un maximum. Au-delà d'un certain revenu, il diminue de 7,65% à 21,06% de chaque dollar en plus. Calculé pour un salarié qui y a droit (25 à 64 ans s'il n'a pas d'enfant) et sans revenus d'épargne ou de placements.`,
+    en: `Extra money from the federal government for people with low or middle pay, paid with the tax refund. It grows with each dollar you earn, up to a maximum. Above a certain income, it shrinks by 7.65% to 21.06% of each extra dollar. Calculated for someone who works and qualifies (aged 25 to 64 if no children) and has no income from savings or investments.`,
+    nl: `Extra geld van de federale overheid voor mensen met een laag of middelhoog loon, uitbetaald met de belastingteruggave. Het groeit met elke dollar die je verdient, tot een maximum. Boven een bepaald inkomen krimpt het met 7,65% tot 21,06% van elke extra dollar. Berekend voor wie werkt en er recht op heeft (25 tot 64 jaar als er geen kinderen zijn) en geen inkomen uit spaargeld of beleggingen heeft.`,
+    fr: `Un complément versé par l'État fédéral aux revenus modestes et moyens, payé avec le remboursement d'impôt. Il grandit avec chaque dollar gagné, jusqu'à un maximum. Au-delà d'un certain revenu, il diminue de 7,65% à 21,06% de chaque dollar en plus. Calculé pour une personne qui travaille et y a droit (25 à 64 ans sans enfant) et sans revenus d'épargne ou de placements.`,
   },
   'tip.costShort': { en: `What your employer pays in total: your gross salary plus its own share of Social Security, Medicare and the federal unemployment tax (FUTA).`, nl: `Wat je werkgever in totaal betaalt: je brutoloon plus zijn eigen deel van Social Security, Medicare en de federale werkloosheidsbijdrage (FUTA).`, fr: `Ce que votre employeur paie au total : votre salaire brut plus sa propre part de Social Security, Medicare et taxe fédérale chômage (FUTA).` },
   'tip.er': {
-    en: base => `Your employer pays this on top of your gross salary: 6.2% for Social Security on pay up to ${base} a year, 1.45% for Medicare on all pay, and the federal unemployment tax (0.6% of the first $7,000, after the usual state discount).`,
-    nl: base => `Je werkgever betaalt dit bovenop je brutoloon: 6,2% voor Social Security op het loon tot ${base} per jaar, 1,45% voor Medicare op het hele loon, en de federale werkloosheidsbijdrage (0,6% op de eerste $ 7.000, na de gewone korting van de staat).`,
-    fr: base => `Votre employeur paie ceci en plus de votre salaire brut : 6,2% pour la Social Security sur le salaire jusqu'à ${base} par an, 1,45% pour Medicare sur tout le salaire, et la taxe fédérale chômage (0,6% des 7 000 premiers dollars, après la réduction habituelle liée à l'État).`,
+    en: base => `Your employer pays this on top of your gross salary: 6.2% for Social Security on pay up to ${base} a year, 1.45% for Medicare on all pay, and the federal unemployment tax (0.6% of the first $7,000, or 2.1% in California).`,
+    nl: base => `Je werkgever betaalt dit bovenop je brutoloon: 6,2% voor Social Security op het loon tot ${base} per jaar, 1,45% voor Medicare op het hele loon, en de federale werkloosheidsbijdrage (0,6% op de eerste $ 7.000, of 2,1% in Californië).`,
+    fr: base => `Votre employeur paie ceci en plus de votre salaire brut : 6,2% pour la Social Security sur le salaire jusqu'à ${base} par an, 1,45% pour Medicare sur tout le salaire, et la taxe fédérale chômage (0,6% des 7 000 premiers dollars, ou 2,1% en Californie).`,
   },
   'tip.futa': {
-    en: `A federal tax that funds unemployment benefits: 6% of the first $7,000 of each employee's pay. Employers get 5.4% off for paying their state's unemployment tax, so it comes to $42 a year. In states that owe money to the federal fund, employers get less off (California did for 2025).`,
-    nl: `Een federale belasting die de werkloosheidsuitkeringen betaalt: 6% op de eerste $ 7.000 van het loon van elke werknemer. Werkgevers krijgen 5,4% korting omdat ze al de werkloosheidsbijdrage van hun staat betalen, dus het komt neer op $ 42 per jaar. In staten die geld schuldig zijn aan het federale fonds krijgen werkgevers minder korting (Californië voor 2025).`,
-    fr: `Une taxe fédérale qui finance les allocations chômage : 6% des 7 000 premiers dollars du salaire de chaque employé. L'employeur a 5,4% de réduction parce qu'il paie déjà la taxe chômage de son État, soit 42 $ par an. Dans les États qui doivent de l'argent au fonds fédéral, la réduction est plus petite (la Californie pour 2025).`,
+    en: `A federal tax that funds unemployment benefits: 6% of the first $7,000 of each employee's pay. Employers get 5.4% off for paying their state's unemployment tax, so it comes to $42 a year. In a state that owes money to the federal fund, employers get less off. For 2026 that is only California: 1.5% more, so $147 a year.`,
+    nl: `Een federale belasting die de werkloosheidsuitkeringen betaalt: 6% op de eerste $ 7.000 van het loon van elke werknemer. Werkgevers krijgen 5,4% korting omdat ze al de werkloosheidsbijdrage van hun staat betalen, dus het komt neer op $ 42 per jaar. In een staat die geld schuldig is aan het federale fonds krijgen werkgevers minder korting. Voor 2026 is dat alleen Californië: 1,5% meer, dus $ 147 per jaar.`,
+    fr: `Une taxe fédérale qui finance les allocations chômage : 6% des 7 000 premiers dollars du salaire de chaque employé. L'employeur a 5,4% de réduction parce qu'il paie déjà la taxe chômage de son État, soit 42 $ par an. Dans un État qui doit de l'argent au fonds fédéral, la réduction est plus petite. Pour 2026, c'est seulement la Californie : 1,5% de plus, soit 147 $ par an.`,
   },
   'tip.suta': {
     en: `Not counted: the state unemployment tax (SUTA). The employer pays it, at a rate that depends on how many people it has laid off in the past. Depending on the state, it applies to the first $7,000 to over $70,000 of pay.`,
@@ -345,9 +532,9 @@ window.TAX_STRINGS = {
     fr: `Certains États prélèvent un peu sur votre salaire pour leurs propres programmes : revenu si vous êtes trop malade ou invalide pour travailler, congé familial payé ou chômage. Ce sont la Californie, New York, le New Jersey, l'État de Washington, le Massachusetts, l'Oregon, le Colorado, le Connecticut, le Delaware, le Minnesota, le Maine, Rhode Island, la Pennsylvanie et l'Alaska.`,
   },
   'tip.sd': {
-    en: (s, m, h) => `The part of your income that federal tax never touches: ${s} if single, ${h} for a single parent (head of household), ${m} for a married couple filing together (2026 amounts, raised by the One Big Beautiful Bill Act). Some people instead list their real costs (mortgage interest, state taxes up to the $40,000 SALT cap, gifts to charity). That option is not counted here.`,
-    nl: (s, m, h) => `Het deel van je inkomen waar de federale belasting nooit aan komt: ${s} als alleenstaande, ${h} voor een alleenstaande ouder (head of household), ${m} voor een gehuwd koppel met gezamenlijke aangifte (bedragen 2026, verhoogd door de One Big Beautiful Bill Act). Sommige mensen geven in plaats daarvan hun echte kosten op (hypotheekrente, staatsbelastingen tot het SALT-plafond van $ 40.000, giften aan goede doelen). Die keuze is hier niet meegerekend.`,
-    fr: (s, m, h) => `La part de votre revenu que l'impôt fédéral ne touche jamais : ${s} pour une personne seule, ${h} pour un parent seul (head of household), ${m} pour un couple marié en déclaration commune (montants 2026, relevés par le One Big Beautiful Bill Act). Certains déclarent plutôt leurs vrais frais (intérêts d'emprunt, impôts d'État jusqu'au plafond SALT de 40 000 $, dons). Cette option n'est pas prise en compte ici.`,
+    en: (s, m, h) => `The part of your income that federal tax never touches: ${s} if single, ${h} for a single parent (head of household), ${m} for a married couple filing together (2026 amounts, raised by the One Big Beautiful Bill Act). Some people instead list their real costs (mortgage interest, state taxes up to the $40,400 SALT cap, gifts to charity). That option is not counted here.`,
+    nl: (s, m, h) => `Het deel van je inkomen waar de federale belasting nooit aan komt: ${s} als alleenstaande, ${h} voor een alleenstaande ouder (head of household), ${m} voor een gehuwd koppel met gezamenlijke aangifte (bedragen 2026, verhoogd door de One Big Beautiful Bill Act). Sommige mensen geven in plaats daarvan hun echte kosten op (hypotheekrente, staatsbelastingen tot het SALT-plafond van $ 40.400, giften aan goede doelen). Die keuze is hier niet meegerekend.`,
+    fr: (s, m, h) => `La part de votre revenu que l'impôt fédéral ne touche jamais : ${s} pour une personne seule, ${h} pour un parent seul (head of household), ${m} pour un couple marié en déclaration commune (montants 2026, relevés par le One Big Beautiful Bill Act). Certains déclarent plutôt leurs vrais frais (intérêts d'emprunt, impôts d'État jusqu'au plafond SALT de 40 400 $, dons). Cette option n'est pas prise en compte ici.`,
   },
   'tip.status.s': { en: `Single`, nl: `Alleenstaand`, fr: `Personne seule` },
   'tip.status.m': { en: `Married filing jointly`, nl: `Gehuwd, gezamenlijke aangifte`, fr: `Marié, déclaration commune` },
@@ -394,7 +581,7 @@ window.TAX_STRINGS = {
     nl: st => `${st} belast geen lonen. Negen staten doen dat niet: Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington en Wyoming.`,
     fr: st => `${st} n'impose pas les salaires. Neuf États ne le font pas : l'Alaska, la Floride, le Nevada, le New Hampshire, le Dakota du Sud, le Tennessee, le Texas, l'État de Washington et le Wyoming.`,
   },
-  'tip.agi': { en: `Household wages`, nl: `Lonen van het gezin`, fr: `Salaires du foyer` },
+  'tip.agi': { en: `Household income`, nl: `Inkomen van het gezin`, fr: `Revenus du foyer` },
   'tip.stSd': { en: `State standard deduction`, nl: `Standaardaftrek van de staat`, fr: `Déduction forfaitaire de l'État` },
   'tip.stEx': { en: `Personal and dependent exemptions`, nl: `Persoonlijke vrijstellingen`, fr: `Exemptions personnelles` },
   'tip.stFed': { en: `Federal income tax (deductible here)`, nl: `Federale belasting (hier aftrekbaar)`, fr: `Impôt fédéral (déductible ici)` },
@@ -402,16 +589,16 @@ window.TAX_STRINGS = {
   'tip.stCr': { en: `Personal credits`, nl: `Persoonlijke kredieten`, fr: `Crédits personnels` },
   'tip.stTax': { en: `State income tax`, nl: `Inkomstenbelasting van de staat`, fr: `Impôt de l'État` },
   'tip.stM': {
-    en: `A single parent (head of household) is taxed here with the rates for single people. Not counted: the states' own EITCs and child credits; New York and Connecticut taking back the lower rates from high earners; Arkansas's special table for low incomes; Missouri and Oregon letting you deduct part of your federal tax.`,
-    nl: `Een alleenstaande ouder (head of household) wordt hier belast met de tarieven voor alleenstaanden. Niet meegeteld: de eigen EITC's en kinderkredieten van de staten; New York en Connecticut die de lagere tarieven terugnemen bij hoge inkomens; de aparte tabel voor lage inkomens in Arkansas; Missouri en Oregon die je een deel van je federale belasting laten aftrekken.`,
-    fr: `Un parent seul (head of household) est imposé ici avec les taux des personnes seules. Non compris : les EITC et crédits pour enfants propres aux États ; New York et le Connecticut qui reprennent les taux bas aux hauts revenus ; le barème spécial bas revenus de l'Arkansas ; le Missouri et l'Oregon qui laissent déduire une partie de l'impôt fédéral.`,
+    en: `A single parent (head of household) is taxed here with the rates for single people. Not counted: the states' own EITCs and child credits; New York and Connecticut taking back the lower rates from high earners; Connecticut's credit for lower incomes; Missouri and Oregon letting you deduct part of your federal tax.`,
+    nl: `Een alleenstaande ouder (head of household) wordt hier belast met de tarieven voor alleenstaanden. Niet meegeteld: de eigen EITC's en kinderkredieten van de staten; New York en Connecticut die de lagere tarieven terugnemen bij hoge inkomens; het krediet voor lagere inkomens in Connecticut; Missouri en Oregon die je een deel van je federale belasting laten aftrekken.`,
+    fr: `Un parent seul (head of household) est imposé ici avec les taux des personnes seules. Non compris : les EITC et crédits pour enfants propres aux États ; New York et le Connecticut qui reprennent les taux bas aux hauts revenus ; le crédit du Connecticut pour les revenus modestes ; le Missouri et l'Oregon qui laissent déduire une partie de l'impôt fédéral.`,
   },
   'tip.loc': {
     en: `Some cities and counties also tax the income of the people who live there: New York City, Yonkers, Philadelphia, Pittsburgh, Detroit, Ohio cities, Kansas City, St. Louis, every Maryland county, Indiana counties, and Portland's Metro and preschool taxes. Pick yours in the list.`,
     nl: `Sommige steden en county's belasten ook het inkomen van hun inwoners: New York City, Yonkers, Philadelphia, Pittsburgh, Detroit, steden in Ohio, Kansas City, St. Louis, elke county in Maryland, county's in Indiana, en de Metro- en kleuterbelasting van Portland. Kies de jouwe in de lijst.`,
     fr: `Certaines villes et certains comtés taxent aussi le revenu de leurs habitants : New York City, Yonkers, Philadelphie, Pittsburgh, Detroit, des villes de l'Ohio, Kansas City, Saint-Louis, chaque comté du Maryland, des comtés de l'Indiana, et les taxes Metro et maternelle de Portland. Choisissez la vôtre dans la liste.`,
   },
-  'loc.base.wage': { en: `Wages`, nl: `Loon`, fr: `Salaires` },
+  'loc.base.wage': { en: `Wages or profit`, nl: `Loon of winst`, fr: `Salaires ou bénéfice` },
   'loc.base.agi': { en: `Income after $600 exemptions`, nl: `Inkomen na vrijstellingen van $ 600`, fr: `Revenu après exemptions de 600 $` },
   'loc.base.sti': { en: `State taxable income`, nl: `Belastbaar inkomen van de staat`, fr: `Revenu imposable de l'État` },
   'loc.base.stax': { en: `State income tax`, nl: `Inkomstenbelasting van de staat`, fr: `Impôt de l'État` },
@@ -436,15 +623,15 @@ window.TAX_STRINGS = {
   'ref.er': {
     en: { h: `1 · Employer`, li: [
       `Social Security <span class="num">6.2%</span> on pay up to <span class="num">$184,500</span> a year. Medicare <span class="num">1.45%</span> on all pay, with no cap.`,
-      `Federal unemployment tax (FUTA) <span class="num">0.6%</span> of the first $7,000, after the 5.4% discount for paying state unemployment tax. The state unemployment tax itself (SUTA) is not counted.`,
+      `Federal unemployment tax (FUTA) <span class="num">0.6%</span> of the first $7,000, after the 5.4% discount for paying state unemployment tax. In California <span class="num">2.1%</span> for 2026, because the state owes money to the federal fund. The state unemployment tax itself (SUTA) is not counted.`,
     ] },
     nl: { h: `1 · Werkgever`, li: [
       `Social Security <span class="num">6,2%</span> op het loon tot <span class="num">$ 184.500</span> per jaar. Medicare <span class="num">1,45%</span> op het hele loon, zonder plafond.`,
-      `Federale werkloosheidsbijdrage (FUTA) <span class="num">0,6%</span> op de eerste $ 7.000, na de korting van 5,4% voor de betaalde werkloosheidsbijdrage van de staat. Die bijdrage van de staat zelf (SUTA) telt niet mee.`,
+      `Federale werkloosheidsbijdrage (FUTA) <span class="num">0,6%</span> op de eerste $ 7.000, na de korting van 5,4% voor de betaalde werkloosheidsbijdrage van de staat. In Californië <span class="num">2,1%</span> voor 2026, omdat de staat geld schuldig is aan het federale fonds. Die bijdrage van de staat zelf (SUTA) telt niet mee.`,
     ] },
     fr: { h: `1 · Employeur`, li: [
       `Social Security <span class="num">6,2%</span> sur le salaire jusqu'à <span class="num">184 500 $</span> par an. Medicare <span class="num">1,45%</span> sur tout le salaire, sans plafond.`,
-      `Taxe fédérale chômage (FUTA) <span class="num">0,6%</span> des 7 000 premiers dollars, après la réduction de 5,4% pour la taxe chômage payée à l'État. Cette taxe de l'État elle-même (SUTA) n'est pas comptée.`,
+      `Taxe fédérale chômage (FUTA) <span class="num">0,6%</span> des 7 000 premiers dollars, après la réduction de 5,4% pour la taxe chômage payée à l'État. En Californie <span class="num">2,1%</span> pour 2026, car l'État doit de l'argent au fonds fédéral. Cette taxe de l'État elle-même (SUTA) n'est pas comptée.`,
     ] },
   },
   'ref.ee': {
@@ -461,118 +648,135 @@ window.TAX_STRINGS = {
       `Medicare supplémentaire <span class="num">0,9%</span> sur le salaire au-delà de 200 000 $ (personne seule ou parent seul) ou 250 000 $ (mariés, déclaration commune).`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `3 · Freelancer`, li: [
+      `Self-employment tax on <span class="num">92.35%</span> of the profit: <span class="num">12.4%</span> up to $184,500 and <span class="num">2.9%</span> on all of it, plus 0.9% above $200,000 ($250,000 for a married couple). Nothing is due below $400 a year.`,
+      `Half of it is taken off income before income tax, then the standard deduction, then <span class="num">20%</span> of the profit (at least $400 from $1,000 of profit). For services such as consulting, that 20% disappears between $201,750 and $276,750 of taxable income ($403,500 and $553,500 for a married couple).`,
+      `State disability and paid leave programs don't cover freelancers, so nothing is counted for them. Ohio doesn't tax the first $250,000 of business income.`,
+    ] },
+    nl: { h: `3 · Zelfstandige`, li: [
+      `Zelfstandigenbijdrage op <span class="num">92,35%</span> van de winst: <span class="num">12,4%</span> tot $ 184.500 en <span class="num">2,9%</span> op alles, plus 0,9% boven $ 200.000 ($ 250.000 voor een gehuwd koppel). Onder $ 400 per jaar betaal je niets.`,
+      `De helft ervan gaat van het inkomen af vóór de inkomstenbelasting, daarna de standaardaftrek, daarna <span class="num">20%</span> van de winst (minstens $ 400 vanaf $ 1.000 winst). Voor diensten zoals consultancy verdwijnt die 20% tussen $ 201.750 en $ 276.750 belastbaar inkomen ($ 403.500 en $ 553.500 voor een gehuwd koppel).`,
+      `De programma's van de staten voor arbeidsongeschiktheid en betaald verlof dekken zelfstandigen niet, dus daarvoor telt niets mee. Ohio belast de eerste $ 250.000 bedrijfsinkomen niet.`,
+    ] },
+    fr: { h: `3 · Indépendant`, li: [
+      `Cotisation d'indépendant sur <span class="num">92,35%</span> du bénéfice : <span class="num">12,4%</span> jusqu'à 184 500 $ et <span class="num">2,9%</span> sur tout, plus 0,9% au-delà de 200 000 $ (250 000 $ pour un couple marié). Rien n'est dû sous 400 $ par an.`,
+      `La moitié est retirée du revenu avant l'impôt, puis la déduction forfaitaire, puis <span class="num">20%</span> du bénéfice (au moins 400 $ dès 1 000 $ de bénéfice). Pour des services comme le conseil, ces 20% disparaissent entre 201 750 $ et 276 750 $ de revenu imposable (403 500 $ et 553 500 $ pour un couple marié).`,
+      `Les programmes des États pour l'invalidité et les congés payés ne couvrent pas les indépendants, rien n'est donc compté. L'Ohio n'impose pas les premiers 250 000 $ de bénéfice.`,
+    ] },
+  },
   'ref.fed': {
-    en: br => ({ h: `3 · Federal income tax`, li: [
+    en: br => ({ h: `4 · Federal income tax`, li: [
       `Tax rates for a single person, on gross pay after the $16,100 standard deduction (the part never taxed):${br}`,
       `Married couple filing together: each step is twice as wide up to 35% ($32,200 deduction, 37% above $768,700). Single parent (head of household): $24,150 deduction and wider low steps.`,
     ] }),
-    nl: br => ({ h: `3 · Federale inkomstenbelasting`, li: [
+    nl: br => ({ h: `4 · Federale inkomstenbelasting`, li: [
       `Tarieven voor een alleenstaande, op het brutoloon na de standaardaftrek van $ 16.100 (het deel dat nooit belast wordt):${br}`,
       `Gehuwd koppel met gezamenlijke aangifte: elke schijf is dubbel zo breed tot 35% (aftrek $ 32.200, 37% boven $ 768.700). Alleenstaande ouder (head of household): aftrek $ 24.150 en bredere lage schijven.`,
     ] }),
-    fr: br => ({ h: `3 · Impôt fédéral sur le revenu`, li: [
+    fr: br => ({ h: `4 · Impôt fédéral sur le revenu`, li: [
       `Taux pour une personne seule, sur le salaire brut après la déduction forfaitaire de 16 100 $ (la part jamais imposée) :${br}`,
       `Couple marié en déclaration commune : chaque tranche est deux fois plus large jusqu'à 35% (déduction 32 200 $, 37% au-delà de 768 700 $). Parent seul (head of household) : déduction 24 150 $ et tranches basses plus larges.`,
     ] }),
   },
   'ref.cr': {
-    en: { h: `4 · Credits`, li: [
+    en: { h: `5 · Credits`, li: [
       `Child tax credit <span class="num">$2,200</span> per child under 17. Up to <span class="num">$1,700</span> of it is paid even with no tax due, worked out as 15% of pay above $2,500. It drops $50 for every $1,000 above $200,000 ($400,000 married).`,
       `Earned Income Tax Credit, at most <span class="num">$664 / $4,427 / $7,316 / $8,231</span> for 0 / 1 / 2 / 3+ children. It starts shrinking at $10,860 / $23,890 ($18,140 / $31,160 married) and is gone at $19,540 / $51,593 / $58,629 / $62,974.`,
     ] },
-    nl: { h: `4 · Kredieten`, li: [
+    nl: { h: `5 · Kredieten`, li: [
       `Kinderkrediet <span class="num">$ 2.200</span> per kind onder 17. Tot <span class="num">$ 1.700</span> daarvan wordt ook zonder verschuldigde belasting uitbetaald, berekend als 15% van het loon boven $ 2.500. Het daalt met $ 50 voor elke $ 1.000 boven $ 200.000 ($ 400.000 gehuwd).`,
       `Earned Income Tax Credit, maximaal <span class="num">$ 664 / $ 4.427 / $ 7.316 / $ 8.231</span> voor 0 / 1 / 2 / 3+ kinderen. Het begint te krimpen vanaf $ 10.860 / $ 23.890 ($ 18.140 / $ 31.160 gehuwd) en is weg bij $ 19.540 / $ 51.593 / $ 58.629 / $ 62.974.`,
     ] },
-    fr: { h: `4 · Crédits`, li: [
+    fr: { h: `5 · Crédits`, li: [
       `Crédit pour enfants <span class="num">2 200 $</span> par enfant de moins de 17 ans. Jusqu'à <span class="num">1 700 $</span> sont versés même sans impôt à payer, calculés à 15% du salaire au-delà de 2 500 $. Il baisse de 50 $ par tranche de 1 000 $ au-delà de 200 000 $ (400 000 $ mariés).`,
       `Earned Income Tax Credit, au plus <span class="num">664 / 4 427 / 7 316 / 8 231 $</span> pour 0 / 1 / 2 / 3+ enfants. Il commence à baisser à 10 860 / 23 890 $ (18 140 / 31 160 $ mariés) et disparaît à 19 540 / 51 593 / 58 629 / 62 974 $.`,
     ] },
   },
   'ref.st': {
-    en: { h: `5 · State income tax`, li: [
-      `Each state's 2026 tax rates, standard deduction, per-person exemptions and credits, from the Tax Foundation table. This includes the cuts at higher incomes listed in its footnotes (Connecticut, Illinois, Maryland, Ohio, Oregon, Rhode Island, Utah, Wisconsin) and Alabama letting you deduct federal tax.`,
+    en: { h: `6 · State income tax`, li: [
+      `Each state's 2026 tax rates, standard deduction, per-person exemptions and credits, from the Tax Foundation table, plus the laws passed later in 2026 and the new indexed amounts. Arkansas (3.7%), Georgia (4.99%), South Carolina (5.21%), Utah (4.45%) and West Virginia (4.58%) cut their top rate from 1 January 2026. Maine added 2% above $1 million. Reductions that shrink at higher incomes are counted.`,
       `Nine states don't tax wages. California has the highest top rate: 13.3% above $1 million (plus 1.3% for disability insurance, taken from wages).`,
     ] },
-    nl: { h: `5 · Inkomstenbelasting van de staat`, li: [
-      `Tarieven, standaardaftrek, vrijstellingen per persoon en kredieten van elke staat voor 2026, uit de tabel van de Tax Foundation. Inclusief de verminderingen bij hogere inkomens uit de voetnoten (Connecticut, Illinois, Maryland, Ohio, Oregon, Rhode Island, Utah, Wisconsin) en de aftrek van federale belasting in Alabama.`,
+    nl: { h: `6 · Inkomstenbelasting van de staat`, li: [
+      `Tarieven, standaardaftrek, vrijstellingen per persoon en kredieten van elke staat voor 2026, uit de tabel van de Tax Foundation, plus de wetten die later in 2026 kwamen en de nieuwe geïndexeerde bedragen. Arkansas (3,7%), Georgia (4,99%), South Carolina (5,21%), Utah (4,45%) en West Virginia (4,58%) verlaagden hun toptarief vanaf 1 januari 2026. Maine voegde 2% toe boven $ 1 miljoen. Verminderingen die krimpen bij hogere inkomens zijn meegeteld.`,
       `Negen staten belasten geen lonen. Californië heeft het hoogste toptarief: 13,3% boven $ 1 miljoen (plus 1,3% arbeidsongeschiktheidsverzekering, ingehouden op het loon).`,
     ] },
-    fr: { h: `5 · Impôt de l'État`, li: [
-      `Taux, déduction forfaitaire, exemptions par personne et crédits 2026 de chaque État, d'après le tableau de la Tax Foundation. Avec les réductions aux revenus plus élevés indiquées dans ses notes (Connecticut, Illinois, Maryland, Ohio, Oregon, Rhode Island, Utah, Wisconsin) et la déduction de l'impôt fédéral en Alabama.`,
+    fr: { h: `6 · Impôt de l'État`, li: [
+      `Taux, déduction forfaitaire, exemptions par personne et crédits 2026 de chaque État, d'après le tableau de la Tax Foundation, plus les lois votées ensuite en 2026 et les nouveaux montants indexés. L'Arkansas (3,7%), la Géorgie (4,99%), la Caroline du Sud (5,21%), l'Utah (4,45%) et la Virginie-Occidentale (4,58%) ont baissé leur taux le plus haut dès le 1er janvier 2026. Le Maine a ajouté 2% au-delà d'un million. Les réductions qui diminuent aux revenus plus élevés sont comptées.`,
       `Neuf États n'imposent pas les salaires. La Californie a le taux le plus haut : 13,3% au-delà d'un million (plus 1,3% d'assurance invalidité, retenus sur le salaire).`,
     ] },
   },
   'ref.loc': {
-    en: { h: `6 · Local income tax`, li: [
+    en: { h: `7 · Local income tax`, li: [
       `New York City <span class="num">3.078% to 3.876%</span> of the income New York State taxes. Yonkers adds <span class="num">16.75%</span> of the state tax.`,
-      `On wages: Philadelphia <span class="num">3.74%</span>, Pittsburgh 3%, Columbus, Cleveland and Toledo 2.5%, Cincinnati 1.8%, Kansas City and St. Louis 1%, Birmingham 1%, Wilmington 1.25%. Detroit 2.4% and Grand Rapids 1.5%, after the first $600 per person.`,
+      `On wages: Philadelphia <span class="num">3.735%</span>, Pittsburgh 3%, Columbus, Cleveland and Toledo 2.5%, Cincinnati 1.8%, Kansas City and St. Louis 1%, Birmingham 1%, Wilmington 1.25%. Detroit 2.4% and Grand Rapids 1.5%, after the first $600 per person.`,
       `Maryland counties <span class="num">2.25% to 3.3%</span> of the income Maryland taxes (Allegany 3.2% and Kent 3.3% from 2026). Indianapolis 2.02%. Portland: Metro and Multnomah preschool taxes, 2.5% above $125,000 ($200,000 for a couple), 4% above $250,000 ($400,000).`,
     ] },
-    nl: { h: `6 · Lokale inkomstenbelasting`, li: [
+    nl: { h: `7 · Lokale inkomstenbelasting`, li: [
       `New York City <span class="num">3,078% tot 3,876%</span> van het inkomen dat de staat New York belast. Yonkers voegt <span class="num">16,75%</span> van de staatsbelasting toe.`,
-      `Op het loon: Philadelphia <span class="num">3,74%</span>, Pittsburgh 3%, Columbus, Cleveland en Toledo 2,5%, Cincinnati 1,8%, Kansas City en St. Louis 1%, Birmingham 1%, Wilmington 1,25%. Detroit 2,4% en Grand Rapids 1,5%, na de eerste $ 600 per persoon.`,
+      `Op het loon: Philadelphia <span class="num">3,735%</span>, Pittsburgh 3%, Columbus, Cleveland en Toledo 2,5%, Cincinnati 1,8%, Kansas City en St. Louis 1%, Birmingham 1%, Wilmington 1,25%. Detroit 2,4% en Grand Rapids 1,5%, na de eerste $ 600 per persoon.`,
       `County's in Maryland <span class="num">2,25% tot 3,3%</span> van het inkomen dat Maryland belast (Allegany 3,2% en Kent 3,3% vanaf 2026). Indianapolis 2,02%. Portland: Metro- en kleuterbelasting van Multnomah, 2,5% boven $ 125.000 ($ 200.000 voor een koppel), 4% boven $ 250.000 ($ 400.000).`,
     ] },
-    fr: { h: `6 · Impôt local sur le revenu`, li: [
+    fr: { h: `7 · Impôt local sur le revenu`, li: [
       `New York City <span class="num">3,078% à 3,876%</span> du revenu imposé par l'État de New York. Yonkers ajoute <span class="num">16,75%</span> de l'impôt de l'État.`,
-      `Sur les salaires : Philadelphie <span class="num">3,74%</span>, Pittsburgh 3%, Columbus, Cleveland et Toledo 2,5%, Cincinnati 1,8%, Kansas City et Saint-Louis 1%, Birmingham 1%, Wilmington 1,25%. Detroit 2,4% et Grand Rapids 1,5%, après les 600 premiers dollars par personne.`,
+      `Sur les salaires : Philadelphie <span class="num">3,735%</span>, Pittsburgh 3%, Columbus, Cleveland et Toledo 2,5%, Cincinnati 1,8%, Kansas City et Saint-Louis 1%, Birmingham 1%, Wilmington 1,25%. Detroit 2,4% et Grand Rapids 1,5%, après les 600 premiers dollars par personne.`,
       `Comtés du Maryland <span class="num">2,25% à 3,3%</span> du revenu imposé par le Maryland (Allegany 3,2% et Kent 3,3% dès 2026). Indianapolis 2,02%. Portland : taxes Metro et maternelle de Multnomah, 2,5% au-delà de 125 000 $ (200 000 $ pour un couple), 4% au-delà de 250 000 $ (400 000 $).`,
     ] },
   },
   'ref.sp': {
-    en: { h: `7 · State payroll deductions`, li: [
+    en: { h: `8 · State payroll deductions`, li: [
       `California disability insurance (SDI) <span class="num">1.3%</span>, no cap. New York disability 0.5% (at most $31.20) and Paid Family Leave 0.432% (at most $411.91). New Jersey: 0.425% for unemployment on pay up to $44,800, plus 0.19% disability and 0.23% family leave on pay up to $171,100.`,
-      `Paid leave, worker's share: Washington 0.81% + WA Cares (long-term care) 0.58%, Massachusetts 0.46%, Oregon 0.6%, Colorado and Minnesota 0.44%, Connecticut and Maine 0.5%, Delaware 0.4%. Rhode Island disability 1.2%. Unemployment: Pennsylvania 0.07% and Alaska 0.5%.`,
+      `Paid leave, worker's share: Washington 0.81% + WA Cares (long-term care) 0.58%, Massachusetts 0.46%, Oregon 0.6%, Colorado and Minnesota 0.44%, Connecticut and Maine 0.5%, Delaware 0.4%. Rhode Island disability 1.1%. Oregon also takes 0.1% for public transport. Unemployment: Pennsylvania 0.07% and Alaska 0.5%.`,
     ] },
-    nl: { h: `7 · Inhoudingen van de staat`, li: [
+    nl: { h: `8 · Inhoudingen van de staat`, li: [
       `Arbeidsongeschiktheidsverzekering van Californië (SDI) <span class="num">1,3%</span>, zonder plafond. New York arbeidsongeschiktheid 0,5% (hoogstens $ 31,20) en Paid Family Leave 0,432% (hoogstens $ 411,91). New Jersey: 0,425% voor werkloosheid op het loon tot $ 44.800, plus 0,19% arbeidsongeschiktheid en 0,23% familieverlof op het loon tot $ 171.100.`,
-      `Betaald verlof, deel van de werknemer: Washington 0,81% + WA Cares (langdurige zorg) 0,58%, Massachusetts 0,46%, Oregon 0,6%, Colorado en Minnesota 0,44%, Connecticut en Maine 0,5%, Delaware 0,4%. Rhode Island arbeidsongeschiktheid 1,2%. Werkloosheid: Pennsylvania 0,07% en Alaska 0,5%.`,
+      `Betaald verlof, deel van de werknemer: Washington 0,81% + WA Cares (langdurige zorg) 0,58%, Massachusetts 0,46%, Oregon 0,6%, Colorado en Minnesota 0,44%, Connecticut en Maine 0,5%, Delaware 0,4%. Rhode Island arbeidsongeschiktheid 1,1%. Oregon houdt ook 0,1% in voor openbaar vervoer. Werkloosheid: Pennsylvania 0,07% en Alaska 0,5%.`,
     ] },
-    fr: { h: `7 · Retenues des États`, li: [
+    fr: { h: `8 · Retenues des États`, li: [
       `Assurance invalidité de Californie (SDI) <span class="num">1,3%</span>, sans plafond. New York invalidité 0,5% (au plus 31,20 $) et Paid Family Leave 0,432% (au plus 411,91 $). New Jersey : 0,425% pour le chômage sur le salaire jusqu'à 44 800 $, plus 0,19% invalidité et 0,23% congé familial sur le salaire jusqu'à 171 100 $.`,
-      `Congés payés, part du salarié : Washington 0,81% + WA Cares (dépendance) 0,58%, Massachusetts 0,46%, Oregon 0,6%, Colorado et Minnesota 0,44%, Connecticut et Maine 0,5%, Delaware 0,4%. Rhode Island invalidité 1,2%. Chômage : Pennsylvanie 0,07% et Alaska 0,5%.`,
+      `Congés payés, part du salarié : Washington 0,81% + WA Cares (dépendance) 0,58%, Massachusetts 0,46%, Oregon 0,6%, Colorado et Minnesota 0,44%, Connecticut et Maine 0,5%, Delaware 0,4%. Rhode Island invalidité 1,1%. L'Oregon retient aussi 0,1% pour les transports publics. Chômage : Pennsylvanie 0,07% et Alaska 0,5%.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `8 · Sales tax on spending`, li: [
-      `State rate plus the average local rate, weighted by population, January 2026: from 0% (Delaware, Montana, New Hampshire, Oregon) to over 10% (Louisiana).`,
+    en: { h: `9 · Sales tax on spending`, li: [
+      `State rate plus the average local rate, weighted by population, July 2026: from 0% (Delaware, Montana, New Hampshire, Oregon) to over 10% (Louisiana).`,
       `The tax hidden in what you spend = price × r / (100 + r). We apply it to all your net pay, as if you spent all of it.`,
     ] },
-    nl: { h: `8 · Sales tax op uitgaven`, li: [
-      `Tarief van de staat plus het gemiddelde lokale tarief, gewogen naar bevolking, januari 2026: van 0% (Delaware, Montana, New Hampshire, Oregon) tot meer dan 10% (Louisiana).`,
+    nl: { h: `9 · Sales tax op uitgaven`, li: [
+      `Tarief van de staat plus het gemiddelde lokale tarief, gewogen naar bevolking, juli 2026: van 0% (Delaware, Montana, New Hampshire, Oregon) tot meer dan 10% (Louisiana).`,
       `De belasting die in je uitgaven zit = prijs × r / (100 + r). We passen ze toe op je hele nettoloon, alsof je alles uitgeeft.`,
     ] },
-    fr: { h: `8 · Taxe de vente sur les dépenses`, li: [
-      `Taux de l'État plus le taux local moyen, pondéré par la population, janvier 2026 : de 0% (Delaware, Montana, New Hampshire, Oregon) à plus de 10% (Louisiane).`,
+    fr: { h: `9 · Taxe de vente sur les dépenses`, li: [
+      `Taux de l'État plus le taux local moyen, pondéré par la population, juillet 2026 : de 0% (Delaware, Montana, New Hampshire, Oregon) à plus de 10% (Louisiane).`,
       `La taxe cachée dans vos dépenses = prix × r / (100 + r). Nous l'appliquons à tout votre salaire net, comme si vous le dépensiez entièrement.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Federal officials`, li: [
+    en: { h: `10 · Federal officials`, li: [
       `President <span class="num">$400,000</span>, Vice President <span class="num">$284,600</span>, Cabinet Secretary <span class="num">$246,400</span> (pay frozen at 2024 levels), Member of Congress <span class="num">$174,000</span>.`,
       `Taxed like a salary, with Social Security and Medicare. Pension (FERS): Members and Secretaries pay 4.4%, which does not lower their income tax, and the government adds 15.9%.`,
     ] },
-    nl: { h: `9 · Federale ambtsdragers`, li: [
+    nl: { h: `10 · Federale ambtsdragers`, li: [
       `President <span class="num">$ 400.000</span>, vicepresident <span class="num">$ 284.600</span>, minister <span class="num">$ 246.400</span> (loon bevroren op het niveau van 2024), congreslid <span class="num">$ 174.000</span>.`,
       `Belast als een loon, met Social Security en Medicare. Pensioen (FERS): congresleden en ministers betalen 4,4%, wat hun inkomstenbelasting niet verlaagt, en de overheid legt 15,9% bij.`,
     ] },
-    fr: { h: `9 · Élus et ministres fédéraux`, li: [
+    fr: { h: `10 · Élus et ministres fédéraux`, li: [
       `Président <span class="num">400 000 $</span>, vice-président <span class="num">284 600 $</span>, secrétaire <span class="num">246 400 $</span> (salaires gelés au niveau de 2024), membre du Congrès <span class="num">174 000 $</span>.`,
       `Imposés comme un salaire, avec Social Security et Medicare. Retraite (FERS) : les membres et secrétaires versent 4,4%, qui ne réduisent pas leur impôt, et l'administration ajoute 15,9%.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `401(k) retirement savings and other money taken from pay before tax, health insurance premiums (often taken before tax by the employer), listing real costs instead of the standard deduction, the new deductions for tips, overtime and seniors, and the $500 credit for other people you support.`,
+      `401(k) retirement savings and other money taken from pay before tax, health insurance premiums (often taken before tax by the employer, paid in full by a freelancer), listing real costs instead of the standard deduction, the new deductions for tips, overtime and seniors, and the $500 credit for other people you support.`,
       `The employer's state unemployment tax (SUTA), the states' own EITCs and child credits, local taxes not in the list (most towns in Ohio, Pennsylvania and Kentucky, and Indiana counties other than Marion), property taxes.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `401(k)-pensioensparen en ander geld dat vóór belasting van het loon gaat, ziekteverzekeringspremies (vaak vóór belasting ingehouden door de werkgever), het opgeven van echte kosten in plaats van de standaardaftrek, de nieuwe aftrek voor fooien, overuren en senioren, en het krediet van $ 500 voor andere personen die je onderhoudt.`,
+      `401(k)-pensioensparen en ander geld dat vóór belasting van het loon gaat, ziekteverzekeringspremies (vaak vóór belasting ingehouden door de werkgever, volledig zelf betaald door een zelfstandige), het opgeven van echte kosten in plaats van de standaardaftrek, de nieuwe aftrek voor fooien, overuren en senioren, en het krediet van $ 500 voor andere personen die je onderhoudt.`,
       `De werkloosheidsbijdrage van de staat voor de werkgever (SUTA), de eigen EITC's en kinderkredieten van de staten, lokale belastingen die niet in de lijst staan (de meeste gemeenten in Ohio, Pennsylvania en Kentucky, en county's in Indiana buiten Marion), vastgoedbelasting.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `L'épargne retraite 401(k) et les autres sommes retenues avant impôt, les primes d'assurance santé (souvent retenues avant impôt par l'employeur), la déclaration des vrais frais à la place de la déduction forfaitaire, les nouvelles déductions pour pourboires, heures supplémentaires et seniors, et le crédit de 500 $ pour les autres personnes à charge.`,
+      `L'épargne retraite 401(k) et les autres sommes retenues avant impôt, les primes d'assurance santé (souvent retenues avant impôt par l'employeur, payées en entier par un indépendant), la déclaration des vrais frais à la place de la déduction forfaitaire, les nouvelles déductions pour pourboires, heures supplémentaires et seniors, et le crédit de 500 $ pour les autres personnes à charge.`,
       `La taxe chômage d'État payée par l'employeur (SUTA), les EITC et crédits pour enfants propres aux États, les impôts locaux absents de la liste (la plupart des communes de l'Ohio, de Pennsylvanie et du Kentucky, et les comtés de l'Indiana autres que Marion), les taxes foncières.`,
     ] },
   },
@@ -590,6 +794,13 @@ window.TAX_STRINGS = {
 
   'src.rp': { en: `IRS: Rev. Proc. 2025-32 (2026 amounts)`, nl: `IRS: Rev. Proc. 2025-32 (bedragen 2026)`, fr: `IRS : Rev. Proc. 2025-32 (montants 2026)` },
   'src.irs2026': { en: `IRS: 2026 inflation adjustments`, nl: `IRS: indexering 2026`, fr: `IRS : indexation 2026` },
+  'src.se': { en: `IRS: self-employment tax`, nl: `IRS: zelfstandigenbijdrage`, fr: `IRS : cotisation des indépendants` },
+  'src.qbi': { en: `IRS: qualified business income deduction`, nl: `IRS: aftrek voor bedrijfsinkomen`, fr: `IRS : déduction sur le bénéfice` },
+  'src.futaCa': { en: `Paylocity: FUTA credit reductions 2026`, nl: `Paylocity: lagere FUTA-korting 2026`, fr: `Paylocity : réductions FUTA 2026` },
+  'src.cuts': { en: `Tax Foundation: state tax cuts passed in 2026`, nl: `Tax Foundation: belastingverlagingen van staten in 2026`, fr: `Tax Foundation : baisses d'impôt des États en 2026` },
+  'src.ca': { en: `California FTB: 2026 brackets and deductions`, nl: `California FTB: schijven en aftrek 2026`, fr: `California FTB : tranches et déductions 2026` },
+  'src.paid': { en: `EY: state disability and paid leave rates 2026`, nl: `EY: bijdragen arbeidsongeschiktheid en verlof 2026`, fr: `EY : cotisations invalidité et congés 2026` },
+  'src.freeze': { en: `Federal News Network: pay freeze, February 2026`, nl: `Federal News Network: loonbevriezing, februari 2026`, fr: `Federal News Network : gel des salaires, février 2026` },
   'src.ctc': { en: `IRS: child tax credit`, nl: `IRS: kinderkrediet`, fr: `IRS : crédit pour enfants` },
   'src.eitc': { en: `IRS: Earned Income Tax Credit`, nl: `IRS: Earned Income Tax Credit`, fr: `IRS : Earned Income Tax Credit` },
   'src.fica': { en: `SSA: contribution and benefit base`, nl: `SSA: bijdrageplafond`, fr: `SSA : plafond de cotisation` },
@@ -603,7 +814,7 @@ window.TAX_STRINGS = {
   'src.nypfl': { en: `New York Paid Family Leave 2026`, nl: `New York Paid Family Leave 2026`, fr: `New York Paid Family Leave 2026` },
   'src.nj': { en: `New Jersey: 2026 contribution rates`, nl: `New Jersey: bijdragen 2026`, fr: `New Jersey : cotisations 2026` },
   'src.minWage': { en: `DOL: federal minimum wage`, nl: `DOL: federaal minimumloon`, fr: `DOL : salaire minimum fédéral` },
-  'src.median': { en: `BLS: weekly earnings, Q2 2026`, nl: `BLS: weeklonen, 2e kwartaal 2026`, fr: `BLS : salaires hebdomadaires, 2e trimestre 2026` },
+  'src.median': { en: `BLS: weekly earnings, Q3 2026`, nl: `BLS: weeklonen, 3e kwartaal 2026`, fr: `BLS : salaires hebdomadaires, 3e trimestre 2026` },
   'src.oews': { en: `BLS: occupational wages, May 2025`, nl: `BLS: lonen per beroep, mei 2025`, fr: `BLS : salaires par métier, mai 2025` },
   'src.ex': { en: `OPM: Executive Schedule 2026`, nl: `OPM: Executive Schedule 2026`, fr: `OPM : Executive Schedule 2026` },
   'src.crs': { en: `CRS: salaries of Members of Congress`, nl: `CRS: lonen van congresleden`, fr: `CRS : salaires des membres du Congrès` },
@@ -612,34 +823,54 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.statePayroll': {
-    en: `The worker payroll deductions in Washington, Oregon, Colorado, Minnesota, Delaware, Maine, Rhode Island, Alaska and Massachusetts (0.4% to 1.2%) come from second-hand sources, not official ones, and may be wrong for 2026.`,
-    nl: `De inhoudingen voor werknemers in Washington, Oregon, Colorado, Minnesota, Delaware, Maine, Rhode Island, Alaska en Massachusetts (0,4% tot 1,2%) komen uit tweedehandse bronnen, niet uit officiële, en kunnen voor 2026 fout zijn.`,
-    fr: `Les retenues salariales de Washington, de l'Oregon, du Colorado, du Minnesota, du Delaware, du Maine, de Rhode Island, de l'Alaska et du Massachusetts (0,4% à 1,2%) viennent de sources indirectes, pas officielles, et peuvent être fausses pour 2026.`,
+    en: `The worker payroll deductions of the states come from a January 2026 payroll summary by EY, not from each state's own pages. Small employers can owe less, which we don't show. Delaware's 0.4% is the most an employer may take from your pay.`,
+    nl: `De inhoudingen van de staten komen uit een overzicht van EY van januari 2026, niet van de eigen pagina's van elke staat. Kleine werkgevers betalen soms minder, dat tonen we niet. De 0,4% van Delaware is het maximum dat een werkgever van je loon mag afhouden.`,
+    fr: `Les retenues salariales des États viennent d'un résumé d'EY de janvier 2026, pas des pages de chaque État. Les petits employeurs paient parfois moins, ce que nous ne montrons pas. Les 0,4% du Delaware sont le maximum qu'un employeur peut retenir.`,
+  },
+  'gap.stateRules': {
+    en: `Most state rates, deductions and credits come from the Tax Foundation's 2026 summary, not from each state's own tax forms. Other rules that cut them at higher incomes, and state credits not listed, are not applied. Connecticut's tax on lower pay is too high here because of that.`,
+    nl: `De meeste tarieven, aftrekposten en kredieten van de staten komen uit het overzicht 2026 van de Tax Foundation, niet uit de eigen belastingformulieren van elke staat. Andere regels die ze verminderen bij hogere inkomens, en staatskredieten die niet vermeld zijn, worden niet toegepast. De belasting van Connecticut op lagere lonen is hier daardoor te hoog.`,
+    fr: `La plupart des taux, déductions et crédits des États viennent du résumé 2026 de la Tax Foundation, pas des formulaires de chaque État. Les autres règles qui les réduisent aux revenus plus élevés, et les crédits d'État non listés, ne sont pas appliqués. L'impôt du Connecticut sur les bas salaires est donc trop haut ici.`,
+  },
+  'gap.localTax': {
+    en: `Local income tax rates come from a 2023 Tax Foundation study. Only Philadelphia, Indianapolis and Maryland were checked again for 2026, the others may have changed. Most towns in Ohio, Pennsylvania and Kentucky are missing.`,
+    nl: `De lokale inkomstenbelastingen komen uit een studie van de Tax Foundation uit 2023. Alleen Philadelphia, Indianapolis en Maryland zijn opnieuw nagekeken voor 2026, de andere kunnen veranderd zijn. De meeste gemeenten in Ohio, Pennsylvania en Kentucky ontbreken.`,
+    fr: `Les taux d'impôt local viennent d'une étude de la Tax Foundation de 2023. Seuls Philadelphie, Indianapolis et le Maryland ont été revérifiés pour 2026, les autres ont pu changer. La plupart des communes de l'Ohio, de Pennsylvanie et du Kentucky manquent.`,
+  },
+  'gap.health': {
+    en: `Health insurance is not in these figures, and it is a big cost in the US. Employees usually pay part of the premium from their pay, and the employer pays the rest on top. A freelancer pays all of it, and can deduct it from income tax.`,
+    nl: `Ziekteverzekering zit niet in deze cijfers, en in de VS is dat een grote kost. Werknemers betalen meestal een deel van de premie uit hun loon, de werkgever legt de rest erbij. Een zelfstandige betaalt alles zelf en mag het aftrekken voor de inkomstenbelasting.`,
+    fr: `L'assurance santé n'est pas dans ces chiffres, et c'est une grosse dépense aux États-Unis. Un salarié paie en général une part de la prime sur son salaire, l'employeur ajoute le reste. Un indépendant paie tout, et peut le déduire de l'impôt sur le revenu.`,
+  },
+  'gap.fl': {
+    en: `Freelance: we assume you sell your own expertise (consulting, law, health, finance and similar), with no staff, no business costs and no retirement saving. Many people switch to an S corporation once profits are high, to pay less self-employment tax. That is not calculated.`,
+    nl: `Zelfstandige: we gaan ervan uit dat je je eigen expertise verkoopt (consultancy, recht, gezondheid, financiën en zo meer), zonder personeel, beroepskosten of pensioensparen. Velen stappen bij hoge winst over op een S corporation om minder zelfstandigenbijdragen te betalen. Dat is niet berekend.`,
+    fr: `Indépendant : nous supposons que vous vendez votre propre expertise (conseil, droit, santé, finance, etc.), sans personnel, sans frais et sans épargne retraite. Beaucoup passent en S corporation quand le bénéfice est élevé, pour payer moins de cotisations. Ce n'est pas calculé.`,
+  },
+  'gap.flState': {
+    en: `Freelance: state and city taxes on businesses are left out. Examples: New York City's 4% business tax, the New York commuter tax, Philadelphia's business tax, Washington's tax on turnover and California's $800 a year for an LLC. How each state treats the federal deductions for the self-employed was not checked state by state.`,
+    nl: `Zelfstandige: belastingen van staten en steden op bedrijven tellen niet mee. Voorbeelden: de bedrijfsbelasting van 4% in New York City, de New Yorkse pendelbelasting, de bedrijfsbelasting van Philadelphia, de omzetbelasting van Washington en de $ 800 per jaar voor een LLC in Californië. Hoe elke staat omgaat met de federale aftrekken voor zelfstandigen is niet per staat nagekeken.`,
+    fr: `Indépendant : les impôts des États et des villes sur les entreprises ne sont pas comptés. Exemples : la taxe de 4% de New York City, la taxe de transport new-yorkaise, la taxe d'entreprise de Philadelphie, la taxe sur le chiffre d'affaires de l'État de Washington et les 800 $ par an d'une LLC en Californie. La façon dont chaque État traite les déductions fédérales des indépendants n'a pas été vérifiée État par État.`,
+  },
+  'gap.stateLate': {
+    en: `Not fully confirmed for 2026: DC's standard deduction ($16,100, disputed between DC and Congress), Arizona's ($16,100, the new base raised with inflation), Maryland's for a couple ($6,800, twice the single amount) and Arkansas's thresholds after its rate cut of May 2026.`,
+    nl: `Niet helemaal bevestigd voor 2026: de standaardaftrek van DC ($ 16.100, betwist tussen DC en het Congres), die van Arizona ($ 16.100, het nieuwe basisbedrag plus inflatie), die van Maryland voor een koppel ($ 6.800, het dubbele van een alleenstaande) en de drempels van Arkansas na de tariefverlaging van mei 2026.`,
+    fr: `Pas entièrement confirmé pour 2026 : la déduction forfaitaire de DC (16 100 $, contestée entre DC et le Congrès), celle de l'Arizona (16 100 $, le nouveau montant de base plus l'inflation), celle du Maryland pour un couple (6 800 $, le double d'une personne seule) et les seuils de l'Arkansas après sa baisse de taux de mai 2026.`,
+  },
+  'gap.next': {
+    en: `Already decided for 2027, not in the figures: the Social Security cap rises to $192,300, and several states change their rates (Indiana, Mississippi, Montana and Nebraska go down, Hawaii and Rhode Island add a tax above $1 million).`,
+    nl: `Al beslist voor 2027, niet in de cijfers: het plafond van Social Security stijgt naar $ 192.300, en verschillende staten passen hun tarieven aan (Indiana, Mississippi, Montana en Nebraska dalen, Hawaï en Rhode Island voegen een belasting toe boven $ 1 miljoen).`,
+    fr: `Déjà décidé pour 2027, absent des chiffres : le plafond de la Social Security passe à 192 300 $, et plusieurs États changent leurs taux (baisse dans l'Indiana, le Mississippi, le Montana et le Nebraska, impôt en plus au-delà d'un million à Hawaï et à Rhode Island).`,
   },
   'gap.hohState': {
     en: `A single parent is taxed as "head of household" for federal tax. For state tax we use the state's rates for single people, even where the state has its own table for single parents.`,
     nl: `Een alleenstaande ouder wordt voor de federale belasting belast als "head of household". Voor de staatsbelasting gebruiken we de tarieven voor alleenstaanden van die staat, ook waar de staat een eigen tabel voor alleenstaande ouders heeft.`,
     fr: `Un parent seul est imposé comme « head of household » pour l'impôt fédéral. Pour l'impôt de l'État, nous utilisons les taux des personnes seules de cet État, même là où l'État a son propre barème pour les parents seuls.`,
   },
-  'gap.stateRules': {
-    en: `State rates, deductions and credits come from the Tax Foundation's 2026 summary, not from each state's own tax forms. Other rules that cut them at higher incomes, and state credits not listed, are not applied.`,
-    nl: `De tarieven, aftrekposten en kredieten van de staten komen uit het overzicht 2026 van de Tax Foundation, niet uit de eigen belastingformulieren van elke staat. Andere regels die ze verminderen bij hogere inkomens, en staatskredieten die niet vermeld zijn, worden niet toegepast.`,
-    fr: `Les taux, déductions et crédits des États viennent du résumé 2026 de la Tax Foundation, pas des formulaires de chaque État. Les autres règles qui les réduisent aux revenus plus élevés, et les crédits d'État non listés, ne sont pas appliqués.`,
-  },
-  'gap.localTax': {
-    en: `Local income tax rates come from a 2023 Tax Foundation study and may have changed since. Most towns in Ohio, Pennsylvania and Kentucky are missing.`,
-    nl: `De lokale inkomstenbelastingen komen uit een studie van de Tax Foundation uit 2023 en kunnen sindsdien veranderd zijn. De meeste gemeenten in Ohio, Pennsylvania en Kentucky ontbreken.`,
-    fr: `Les taux d'impôt local viennent d'une étude de la Tax Foundation de 2023 et ont pu changer depuis. La plupart des communes de l'Ohio, de Pennsylvanie et du Kentucky manquent.`,
-  },
   'gap.salesTax': {
     en: `Sales tax is the average state plus local rate for the whole state, not your city's exact rate. Groceries and services are often not taxed, so applying it to all your net pay makes it look bigger than it is.`,
     nl: `De sales tax is het gemiddelde tarief van staat plus lokaal voor de hele staat, niet het precieze tarief van jouw stad. Voeding en diensten worden vaak niet belast, dus ze toepassen op je hele nettoloon laat ze groter lijken dan ze is.`,
     fr: `La taxe de vente est le taux moyen État plus local pour tout l'État, pas le taux exact de votre ville. L'alimentation et les services sont souvent exonérés : l'appliquer à tout votre salaire net la fait paraître plus lourde qu'elle n'est.`,
-  },
-  'gap.futa': {
-    en: `The federal unemployment tax (0.6% on the first $7,000) assumes the employer gets the full discount for paying state unemployment tax. In states that owe the federal fund, employers get less off and pay more.`,
-    nl: `De federale werkloosheidsbijdrage (0,6% op de eerste $ 7.000) gaat ervan uit dat de werkgever de volledige korting krijgt voor de werkloosheidsbijdrage van de staat. In staten met een schuld bij het federale fonds krijgen werkgevers minder korting en betalen ze meer.`,
-    fr: `La taxe fédérale chômage (0,6% des 7 000 premiers dollars) suppose que l'employeur a la réduction complète pour la taxe chômage de l'État. Dans les États endettés auprès du fonds fédéral, la réduction est plus petite et l'employeur paie plus.`,
   },
   'gap.minWage': {
     en: `The minimum wage line uses the federal $7.25 an hour. Thirty states and many cities have a higher minimum.`,
@@ -647,14 +878,9 @@ window.TAX_STRINGS = {
     fr: `La ligne du salaire minimum utilise le minimum fédéral de 7,25 $ de l'heure. Trente États et de nombreuses villes ont un minimum plus haut.`,
   },
   'gap.wages': {
-    en: `The median is $1,251 a week (BLS, full-time workers, Q2 2026): half of them earn more, half earn less. The average ($69,770 a year) is the OEWS figure for May 2025, a year older.`,
-    nl: `De mediaan is $ 1.251 per week (BLS, voltijdse werknemers, tweede kwartaal 2026): de helft verdient meer, de helft minder. Het gemiddelde ($ 69.770 per jaar) is het OEWS-cijfer van mei 2025, een jaar ouder.`,
-    fr: `La médiane est de 1 251 $ par semaine (BLS, salariés à temps plein, 2e trimestre 2026) : la moitié gagne plus, l'autre moitié moins. La moyenne (69 770 $ par an) est le chiffre OEWS de mai 2025, plus ancien d'un an.`,
-  },
-  'gap.payFreeze': {
-    en: `The Vice President ($284,600) and the Cabinet ($246,400) are shown with pay frozen at 2024 levels. If the freeze ends, they move up to the 2026 Executive Schedule (Cabinet $253,100).`,
-    nl: `De vicepresident ($ 284.600) en de ministers ($ 246.400) staan met hun loon bevroren op het niveau van 2024. Stopt de bevriezing, dan gaan ze naar de hogere Executive Schedule van 2026 (ministers $ 253.100).`,
-    fr: `Le vice-président (284 600 $) et les membres du Cabinet (246 400 $) figurent avec leur salaire gelé au niveau de 2024. Si le gel prend fin, ils passent à l'Executive Schedule 2026, plus élevée (Cabinet 253 100 $).`,
+    en: `The median is $1,232 a week (BLS, full-time workers, Q3 2026): half of them earn more, half earn less. The average ($69,770 a year) is the OEWS figure for May 2025, a year older.`,
+    nl: `De mediaan is $ 1.232 per week (BLS, voltijdse werknemers, derde kwartaal 2026): de helft verdient meer, de helft minder. Het gemiddelde ($ 69.770 per jaar) is het OEWS-cijfer van mei 2025, een jaar ouder.`,
+    fr: `La médiane est de 1 232 $ par semaine (BLS, salariés à temps plein, 3e trimestre 2026) : la moitié gagne plus, l'autre moitié moins. La moyenne (69 770 $ par an) est le chiffre OEWS de mai 2025, plus ancien d'un an.`,
   },
   'gap.fers': {
     en: `The government's 15.9% pension payment (FERS) starts in October 2026, but we use it for the whole year in the cost of Members of Congress and Secretaries.`,

@@ -54,9 +54,9 @@ window.TAX_STRINGS = {
     fr: 'Si vous vendez plus tard, vous reprenez le prix payé par le défunt. Actions et fonds : 30% d\'impôt sur le gain. Un logement : 22/30 du gain sont imposés à 30%, ce qui fait 22%.',
   },
   'who.home': {
-    en: 'There is no transfer tax when a home is inherited. Registering the new owner only costs the land registry fee.',
-    nl: 'Er is geen overdrachtsbelasting als een woning geërfd wordt. De nieuwe eigenaar inschrijven kost alleen de kadastervergoeding.',
-    fr: 'Il n\'y a pas de droits de mutation quand un logement est hérité. Inscrire le nouveau propriétaire ne coûte que les frais du cadastre.',
+    en: 'There is no transfer tax when a home is inherited. Registering the new owner only costs the land registry fee, kr 825.',
+    nl: 'Er is geen overdrachtsbelasting als een woning geërfd wordt. De nieuwe eigenaar inschrijven kost alleen de kadastervergoeding van kr 825.',
+    fr: 'Il n\'y a pas de droits de mutation quand un logement est hérité. Inscrire le nouveau propriétaire ne coûte que les frais du cadastre, 825 kr.',
   },
   'who.insurance': {
     en: 'A life insurance paid out as a lump sum (kapitalförsäkring) to the person named on it is tax-free. A regular pension paid to a survivor from a pension insurance is taxed as income.',
@@ -77,6 +77,9 @@ window.TAX_STRINGS = {
   'src.prop': { en: 'Bill 2004/05:25: abolished inheritance and gift tax', nl: 'Wetsontwerp 2004/05:25: afschaffing erf- en schenkbelasting', fr: 'Projet de loi 2004/05:25 : suppression des droits de succession et de donation' },
   'src.law1941': { en: 'Inheritance and Gift Tax Act (1941:416), repealed', nl: 'Wet op erf- en schenkbelasting (1941:416), opgeheven', fr: 'Loi sur les droits de succession et de donation (1941:416), abrogée' },
   'src.il': { en: 'Income Tax Act ch. 8 §2: inheritance and gifts tax-free', nl: 'Inkomstenbelastingwet hfst. 8 §2: erfenis en schenking belastingvrij', fr: 'Loi sur l\'impôt sur le revenu ch. 8 §2 : héritages et donations exonérés' },
+  'src.il45': { en: 'Income Tax Act ch. 45 §33: 22/30 of the profit on a home is taxed', nl: 'Inkomstenbelastingwet hfst. 45 §33: 22/30 van de winst op een woning wordt belast', fr: 'Loi sur l\'impôt sur le revenu ch. 45 §33 : 22/30 du gain sur un logement sont imposés' },
+  'src.stamp': { en: 'Stamp duty act (1984:404) §4: only purchases and similar transfers are taxed', nl: 'Wet op de zegelrechten (1984:404) §4: alleen aankopen en gelijkaardige overdrachten worden belast', fr: 'Loi sur le droit de timbre (1984:404) §4 : seuls les achats et transferts similaires sont taxés' },
+  'src.lm': { en: 'Lantmäteriet: registering a property', nl: 'Lantmäteriet: een woning inschrijven', fr: 'Lantmäteriet : inscrire un bien immobilier' },
   'src.il44': { en: 'Income Tax Act ch. 44 §21: continuity rule', nl: 'Inkomstenbelastingwet hfst. 44 §21: continuïteitsregel', fr: 'Loi sur l\'impôt sur le revenu ch. 44 §21 : règle de continuité' },
   disclaimer: {
     en: 'This is only an estimate to help you get an idea. For your own estate, ask the tax agency (Skatteverket) or a lawyer.',
@@ -86,14 +89,9 @@ window.TAX_STRINGS = {
 
   // Known gaps
   'gap.dates': {
-    en: `We didn't read the start dates (deaths from 17 December 2004, gifts from 1 January 2005) in the bill text itself. The bill and the repeal are confirmed.`,
-    nl: `We lazen de startdatums (overlijdens vanaf 17 december 2004, schenkingen vanaf 1 januari 2005) niet in de tekst van het wetsontwerp zelf. Het wetsontwerp en de afschaffing zijn wel bevestigd.`,
-    fr: `Nous n'avons pas lu les dates de départ (décès depuis le 17 décembre 2004, donations depuis le 1er janvier 2005) dans le texte même du projet de loi. Le projet et la suppression sont, eux, confirmés.`,
-  },
-  'gap.stamp': {
-    en: `"No transfer tax on an inherited home" wasn't checked in the law on that tax (stämpelskattelagen).`,
-    nl: `"Geen overdrachtsbelasting op een geërfde woning" is niet nagekeken in de wet op die belasting (stämpelskattelagen).`,
-    fr: `« Pas de droits de mutation sur un logement hérité » n'a pas été vérifié dans la loi sur ces droits (stämpelskattelagen).`,
+    en: `The repeal at the end of 2004 is confirmed in the law. We didn't read the later law that moved the date for deaths back to 17 December 2004.`,
+    nl: `De afschaffing eind 2004 is bevestigd in de wet. De latere wet die de datum voor overlijdens naar 17 december 2004 vervroegde, lazen we niet.`,
+    fr: `La suppression fin 2004 est confirmée dans la loi. Nous n'avons pas lu la loi suivante, qui a avancé la date au 17 décembre 2004 pour les décès.`,
   },
   'gap.insurance': {
     en: `Tax-free lump-sum life insurance and a taxed survivor's pension are the general rules. We didn't check them in an official source, and some policies differ.`,
@@ -101,9 +99,9 @@ window.TAX_STRINGS = {
     fr: `Une assurance vie en capital exonérée et une rente de survivant imposée sont les règles générales. Nous ne les avons pas vérifiées dans une source officielle, et certains contrats diffèrent.`,
   },
   'gap.gains': {
-    en: `The 30% tax on profits from shares and the 22% on a home have no official source here. Delaying the tax on a home sale, and the rules for losses, aren't covered.`,
-    nl: `De 30% belasting op winst uit aandelen en de 22% op een woning hebben hier geen officiële bron. Het uitstellen van de belasting bij de verkoop van een woning, en de regels voor verliezen, zijn niet behandeld.`,
-    fr: `Les 30% d'impôt sur les gains d'actions et les 22% sur un logement n'ont pas de source officielle ici. Le report de l'impôt sur la vente d'un logement, et les règles sur les pertes, ne sont pas couverts.`,
+    en: `The 22% on a home is confirmed (22/30 of the profit, taxed at 30%). Delaying the tax on a home sale isn't covered: a delay the person who died still had is usually taxed at the death. Nor are the rules for losses.`,
+    nl: `De 22% op een woning is bevestigd (22/30 van de winst, belast aan 30%). Uitstel van de belasting bij de verkoop van een woning is niet behandeld: een uitstel dat de overledene nog had, wordt meestal bij het overlijden belast. Ook de regels voor verliezen ontbreken.`,
+    fr: `Les 22% sur un logement sont confirmés (22/30 du gain, imposés à 30%). Le report de l'impôt sur la vente d'un logement n'est pas couvert : un report que le défunt avait encore est en général imposé au décès. Les règles sur les pertes manquent aussi.`,
   },
   'gap.pre2005': {
     en: `The top rate of 30% for children before 2005 has no official source here.`,

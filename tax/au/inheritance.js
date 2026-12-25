@@ -6,6 +6,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const DEPENDANT = { partner: true, minor: true };
   const SUPER = { tax: .15, medicare: .02 };
   const SOURCES = [
+    ['ato', 'https://www.ato.gov.au/tax-rates-and-codes/key-superannuation-rates-and-thresholds/payments-from-super'],
+    ['cgt', 'https://www.pitcher.com.au/insights/federal-budget-2026-27-a-fundamental-shift-in-capital-gains-tax-pre-cgt-assets-indexation-and-minimum-tax/'],
     ['pwc', 'https://taxsummaries.pwc.com/australia/individual/other-taxes'],
     ['superWiki', 'https://en.wikipedia.org/wiki/Superannuation_in_Australia'],
     ['history', 'https://en.wikipedia.org/wiki/Inheritance_tax'],
@@ -46,13 +48,13 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     compute: s => inheritanceTax(s, s.rel),
     compare: {
       title: 'otherRels', head: 'relation',
-      rows: s => RELS.map(k => ({ k, label: t('rel.' + k), color: `var(--r-${COLORS[k]})`, me: k === s.rel, ...inheritanceTax({ ...s, dependant: false }, k) })),
+      rows: s => RELS.map(k => ({ k, label: t('rel.' + k), color: `var(--r-${COLORS[k]})`, me: k === s.rel, ...inheritanceTax({ ...s, dependant: k === s.rel && s.dependant }, k) })),
     },
     chart: {
       xMax: 2000000, step: 50000, yMax: 20,
       title: () => t('chartTitle'),
       deps: s => [s.rel, s.estate, s.dependant],
-      lines: s => RELS.map(k => ({ label: t('rel.' + k), color: '--r-' + COLORS[k], me: k === s.rel, f: x => inheritanceTax({ share: 0, sup: x, estate: s.estate }, k).avg })),
+      lines: s => RELS.map(k => ({ label: t('rel.' + k), color: '--r-' + COLORS[k], me: k === s.rel, f: x => inheritanceTax({ share: 0, sup: x, estate: s.estate, dependant: k === s.rel && s.dependant }, k).avg })),
     },
     ref: () => [
       { h: t('refNoneH'), list: ['abolished', 'cgt', 'home', 'super', 'probate', 'abroad'].map(k => t('who.' + k)), note: t('refNote') },

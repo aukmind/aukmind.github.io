@@ -2,6 +2,16 @@ window.TAX_STRINGS = {
   title: { en: `Greek Buying Power`, nl: `Griekse koopkracht`, fr: `Pouvoir d'achat en Grèce` },
   eyebrow: { en: `Greece · income 2026 · employee`, nl: `Griekenland · inkomen 2026 · werknemer`, fr: `Grèce · revenus 2026 · salarié` },
   eyebrowMinister: { en: `Greece · income 2026 · minister`, nl: `Griekenland · inkomen 2026 · minister`, fr: `Grèce · revenus 2026 · ministre` },
+  'f.eyebrow': {
+    en: `Greece · income 2026 · freelancer`,
+    nl: `Griekenland · inkomen 2026 · zelfstandige`,
+    fr: `Grèce · revenus 2026 · indépendant`,
+  },
+  'f.lead': {
+    en: `What a Greek freelancer keeps in 2026. EFKA contributions are a fixed monthly amount, whatever you earn. Income tax uses the same scale as for employees, but without their tax cut, and you are taxed on at least a minimum income set by law.`,
+    nl: `Wat een Griekse zelfstandige overhoudt in 2026. De EFKA-bijdragen zijn een vast bedrag per maand, wat je ook verdient. De inkomstenbelasting volgt dezelfde schaal als voor werknemers, maar zonder hun belastingkorting, en je wordt belast op minstens een wettelijk minimuminkomen.`,
+    fr: `Ce que garde un indépendant grec en 2026. Les cotisations EFKA sont un montant fixe par mois, quel que soit votre revenu. L'impôt suit le même barème que pour les salariés, mais sans leur réduction, et vous êtes imposé sur au moins un revenu minimum fixé par la loi.`,
+  },
   lead: {
     en: `Every tax on a Greek salary in 2026, from what your employer pays to what you can buy. Fourteen payments a year, EFKA contributions up to a ceiling, and the new 2026 scale with lower rates for parents and for people under 30.`,
     nl: `Alle belastingen op een Grieks loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. Veertien betalingen per jaar, EFKA-bijdragen tot een plafond, en de nieuwe schaal van 2026 met lagere tarieven voor ouders en voor wie jonger is dan 30.`,
@@ -9,11 +19,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Married or in a civil partnership. You file one tax form together, but each of you is taxed on your own pay. You both get the lower rates and the tax cut for your children.`,
-    nl: `Getrouwd of met samenlevingscontract. Jullie vullen samen één belastingaangifte in, maar elk wordt belast op het eigen loon. Jullie krijgen allebei de lagere tarieven en de belastingkorting voor de kinderen.`,
-    fr: `Marié ou pacsé. Vous remplissez une seule déclaration ensemble, mais chacun est imposé sur son propre salaire. Vous avez tous les deux les taux réduits et la baisse d'impôt pour vos enfants.`,
+    en: `Married or in a civil partnership. You file one tax form together, but each of you is taxed on your own income. You both get the lower rates for your children, and as an employee also the bigger tax cut.`,
+    nl: `Getrouwd of met samenlevingscontract. Jullie vullen samen één belastingaangifte in, maar elk wordt belast op het eigen inkomen. Jullie krijgen allebei de lagere tarieven voor de kinderen, en als werknemer ook de grotere belastingkorting.`,
+    fr: `Marié ou en partenariat civil. Vous remplissez une seule déclaration ensemble, mais chacun est imposé sur son propre revenu. Vous avez tous les deux les taux réduits pour vos enfants, et en tant que salarié aussi la réduction d'impôt plus élevée.`,
   },
   region: { en: `Your age in 2026`, nl: `Je leeftijd in 2026`, fr: `Votre âge en 2026` },
   'region.none': { en: `31 or more`, nl: `31 of ouder`, fr: `31 ans ou plus` },
@@ -26,9 +35,9 @@ window.TAX_STRINGS = {
   'minRole.dep': { en: `Deputy minister`, nl: `Onderminister`, fr: `Vice-ministre` },
   'minRole.min': { en: `Minister`, nl: `Minister`, fr: `Ministre` },
   ministerHint: {
-    en: `What a minister without a seat in Parliament earns, set in January 2024 and paid 12 times a year. It is taxed like any other salary.`,
-    nl: `Wat een minister zonder zetel in het parlement verdient, vastgelegd in januari 2024 en 12 keer per jaar betaald. Het wordt belast zoals elk ander loon.`,
-    fr: `Ce que gagne un ministre sans siège au Parlement, fixé en janvier 2024 et versé 12 fois par an. C'est imposé comme n'importe quel salaire.`,
+    en: `What a minister without a seat in Parliament earns, in place since January 2024 and paid 12 times a year. It is taxed like any other salary.`,
+    nl: `Wat een minister zonder zetel in het parlement verdient, van kracht sinds januari 2024 en 12 keer per jaar betaald. Het wordt belast zoals elk ander loon.`,
+    fr: `Ce que gagne un ministre sans siège au Parlement, en vigueur depuis janvier 2024 et versé 12 fois par an. C'est imposé comme n'importe quel salaire.`,
   },
   minSalaryHint: {
     en: `Pay for the whole year: the monthly amount × 12. It starts at the amount set by law.`,
@@ -36,9 +45,9 @@ window.TAX_STRINGS = {
     fr: `Rémunération pour toute l'année : le montant mensuel × 12. On part du montant fixé par la loi.`,
   },
   'tip.ministerRules': {
-    en: `Since January 2024, a minister without a seat in Parliament earns 90% of what the President of the Supreme Court (Areios Pagos) earns. A deputy minister earns 80%. That is about €7,583 and €6,740 a month before tax. Ministers who are also MPs keep their MP pay instead. The public sector has no 13th or 14th month. These are the 2024 amounts; if judges get a raise later, these go up too.`,
-    nl: `Sinds januari 2024 verdient een minister zonder zetel in het parlement 90% van wat de voorzitter van het Hooggerechtshof (Areios Pagos) verdient. Een onderminister verdient 80%. Dat is ongeveer € 7.583 en € 6.740 per maand vóór belasting. Ministers die ook parlementslid zijn, houden in de plaats hun parlementsloon. De publieke sector heeft geen 13de of 14de maand. Dit zijn de bedragen van 2024; krijgen rechters later opslag, dan stijgen deze mee.`,
-    fr: `Depuis janvier 2024, un ministre sans siège au Parlement gagne 90% de ce que gagne le président de la Cour de cassation (Areios Pagos). Un vice-ministre gagne 80%. Cela fait environ 7 583 € et 6 740 € par mois avant impôts. Les ministres qui sont aussi députés gardent à la place leur indemnité de député. Le secteur public n'a pas de 13e ni de 14e mois. Ce sont les montants de 2024 ; si les juges sont augmentés plus tard, ceux-ci montent aussi.`,
+    en: `Since January 2024, a minister without a seat in Parliament earns 90% of what the President of the Supreme Court (Areios Pagos) earns. A deputy minister earns 80%. That is about €7,583 and €6,741 a month before tax. Ministers who are also MPs keep their MP pay instead. The public sector has no 13th or 14th month. A January 2026 list still shows these amounts. If judges get a raise, these go up too.`,
+    nl: `Sinds januari 2024 verdient een minister zonder zetel in het parlement 90% van wat de voorzitter van het Hooggerechtshof (Areios Pagos) verdient. Een onderminister verdient 80%. Dat is ongeveer € 7.583 en € 6.741 per maand vóór belasting. Ministers die ook parlementslid zijn, houden in de plaats hun parlementsloon. De publieke sector heeft geen 13de of 14de maand. Een lijst van januari 2026 toont nog dezelfde bedragen. Krijgen rechters opslag, dan stijgen deze mee.`,
+    fr: `Depuis janvier 2024, un ministre sans siège au Parlement gagne 90% de ce que gagne le président de la Cour de cassation (Areios Pagos). Un vice-ministre gagne 80%. Cela fait environ 7 583 € et 6 741 € par mois avant impôts. Les ministres qui sont aussi députés gardent à la place leur indemnité de député. Le secteur public n'a pas de 13e ni de 14e mois. Une liste de janvier 2026 donne toujours ces montants. Si les juges sont augmentés, ceux-ci montent aussi.`,
   },
 
   // Politicians on the chart
@@ -46,6 +55,26 @@ window.TAX_STRINGS = {
   'stat.dep': { en: `Deputy minister (no seat)`, nl: `Onderminister (geen zetel)`, fr: `Vice-ministre (sans siège)` },
   'stat.mp': { en: `MP`, nl: `Parlementslid`, fr: `Député` },
   'stat.gs': { en: `Ministry secretary-general`, nl: `Secretaris-generaal ministerie`, fr: `Secrétaire général de ministère` },
+  'stat.pres': {
+    en: `President of the Republic`,
+    nl: `President van de Republiek`,
+    fr: `Président de la République`,
+  },
+  'stat.pm': {
+    en: `Prime minister`,
+    nl: `Premier`,
+    fr: `Premier ministre`,
+  },
+  'pol.stat.pres': {
+    en: `2026, before tax`,
+    nl: `2026, vóór belasting`,
+    fr: `2026, avant impôts`,
+  },
+  'pol.stat.pm': {
+    en: `2026, before tax, about`,
+    nl: `2026, vóór belasting, ongeveer`,
+    fr: `2026, avant impôts, environ`,
+  },
   'pol.stat.min': { en: `90% of the Supreme Court President's pay`, nl: `90% van het loon van de voorzitter van het Hooggerechtshof`, fr: `90% de la rémunération du président de la Cour de cassation` },
   'pol.stat.dep': { en: `80% of the Supreme Court President's pay`, nl: `80% van het loon van de voorzitter van het Hooggerechtshof`, fr: `80% de la rémunération du président de la Cour de cassation` },
   'pol.stat.mp': { en: `Base pay, without the tax-free money for expenses`, nl: `Basisloon, zonder het belastingvrije geld voor onkosten`, fr: `Indemnité de base, sans l'argent non imposé pour les frais` },
@@ -56,63 +85,297 @@ window.TAX_STRINGS = {
     fr: `Imposé comme tout salaire. Le visage sur le graphique est placé à leur salaire avant impôts.`,
   },
   'polTipNote.min': {
-    en: `About €7,583 a month before tax since January 2024, €4,416 after tax. Ministers who are also MPs get the MP pay instead.`,
-    nl: `Ongeveer € 7.583 per maand vóór belasting sinds januari 2024, € 4.416 na belasting. Ministers die ook parlementslid zijn, krijgen in de plaats het parlementsloon.`,
-    fr: `Environ 7 583 € par mois avant impôts depuis janvier 2024, 4 416 € après impôts. Les ministres qui sont aussi députés touchent à la place l'indemnité de député.`,
+    en: `About €7,583 a month before tax since January 2024, about €4,490 after tax. Ministers who are also MPs get the MP pay instead.`,
+    nl: `Ongeveer € 7.583 per maand vóór belasting sinds januari 2024, ongeveer € 4.490 na belasting. Ministers die ook parlementslid zijn, krijgen in de plaats het parlementsloon.`,
+    fr: `Environ 7 583 € par mois avant impôts depuis janvier 2024, environ 4 490 € après impôts. Les ministres qui sont aussi députés touchent à la place l'indemnité de député.`,
   },
   'polTipNote.dep': {
-    en: `About €6,740 a month before tax since January 2024.`,
-    nl: `Ongeveer € 6.740 per maand vóór belasting sinds januari 2024.`,
-    fr: `Environ 6 740 € par mois avant impôts depuis janvier 2024.`,
+    en: `About €6,741 a month before tax since January 2024.`,
+    nl: `Ongeveer € 6.741 per maand vóór belasting sinds januari 2024.`,
+    fr: `Environ 6 741 € par mois avant impôts depuis janvier 2024.`,
   },
   'polTipNote.mp': {
-    en: `Base pay of about €5,135 a month. On top, they get €1,865 to €3,388 for rent, an office and post, which is not counted here. Most MPs also give part of their pay to their party.`,
-    nl: `Basisloon van ongeveer € 5.135 per maand. Daarbovenop krijgen ze € 1.865 tot € 3.388 voor huur, een kantoor en post, wat hier niet meetelt. De meeste parlementsleden geven ook een deel van hun loon aan hun partij.`,
-    fr: `Indemnité de base d'environ 5 135 € par mois. En plus, ils reçoivent de 1 865 € à 3 388 € pour le loyer, un bureau et le courrier, non compté ici. La plupart des députés donnent aussi une partie de leur paie à leur parti.`,
+    en: `Base pay of about €5,135 a month. On top, they get about €1,865 to €2,389 for rent, an office, travel and post, depending on where they were elected, and €75 per committee meeting. Neither is counted here.`,
+    nl: `Basisloon van ongeveer € 5.135 per maand. Daarbovenop krijgen ze ongeveer € 1.865 tot € 2.389 voor huur, een kantoor, reizen en post, naargelang hun kieskring, en € 75 per commissievergadering. Dat telt hier niet mee.`,
+    fr: `Indemnité de base d'environ 5 135 € par mois. En plus, ils reçoivent environ 1 865 € à 2 389 € pour le loyer, un bureau, les trajets et le courrier, selon leur circonscription, et 75 € par réunion de commission. Ce n'est pas compté ici.`,
   },
   'polTipNote.gs': {
     en: `About €5,121 a month before tax since January 2024. It was €4,631 before.`,
     nl: `Ongeveer € 5.121 per maand vóór belasting sinds januari 2024. Daarvoor was het € 4.631.`,
     fr: `Environ 5 121 € par mois avant impôts depuis janvier 2024. C'était 4 631 € avant.`,
   },
-  polNote: {
-    en: links => `Point at a name to see details, click it to zoom in. Pay is for the year before tax, paid 12 times. On the chart it is shown per month: the year's pay ÷ the number of payments. Greek politicians are taxed like normal employees, so each one sits at their pay before tax. Amounts from January 2024. Sources: ${links}.`,
-    nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Het loon is voor het jaar vóór belasting, 12 keer betaald. Op de grafiek staat het per maand: het jaarloon ÷ het aantal betalingen. Griekse politici worden belast als gewone werknemers, dus elk staat op het eigen loon vóór belasting. Bedragen van januari 2024. Bronnen: ${links}.`,
-    fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. La paie est celle de l'année avant impôts, versée 12 fois. Sur le graphique, elle est montrée par mois : la paie de l'année ÷ le nombre de versements. Les politiciens grecs sont imposés comme des salariés ordinaires : chacun est placé à son salaire avant impôts. Montants de janvier 2024. Sources : ${links}.`,
+  'polTipNote.pres': {
+    en: `€11,561 a month in 2026.`,
+    nl: `€ 11.561 per maand in 2026.`,
+    fr: `11 561 € par mois en 2026.`,
   },
-  'src.pol.min': { en: `Parapolitika: public office pay 2024`, nl: `Parapolitika: lonen openbare ambten 2024`, fr: `Parapolitika : rémunérations publiques 2024` },
-  'src.pol.dep': { en: `Parapolitika: public office pay 2024`, nl: `Parapolitika: lonen openbare ambten 2024`, fr: `Parapolitika : rémunérations publiques 2024` },
-  'src.pol.mp': { en: `Parapolitika: public office pay 2024`, nl: `Parapolitika: lonen openbare ambten 2024`, fr: `Parapolitika : rémunérations publiques 2024` },
-  'src.pol.gs': { en: `Parapolitika: public office pay 2024`, nl: `Parapolitika: lonen openbare ambten 2024`, fr: `Parapolitika : rémunérations publiques 2024` },
-  bracketTop: { en: `44% bracket`, nl: `schijf van 44%`, fr: `tranche à 44%` },
+  'polTipNote.pm': {
+    en: `About €8,250 a month in 2026. The source rounds it, and it seems to include an MP's money for expenses.`,
+    nl: `Ongeveer € 8.250 per maand in 2026. De bron rondt af, en de onkostenvergoeding van een parlementslid lijkt erin te zitten.`,
+    fr: `Environ 8 250 € par mois en 2026. La source arrondit, et l'argent pour frais d'un député semble compris.`,
+  },
+  polNote: {
+    en: links => `Point at a name to see details, click it to zoom in. Pay is for the year before tax, paid 12 times. On the chart it is shown per month: the year's pay ÷ the number of payments. Greek politicians are taxed like normal employees, so each one sits at their pay before tax. Amounts for 2026. Sources: ${links}.`,
+    nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Het loon is voor het jaar vóór belasting, 12 keer betaald. Op de grafiek staat het per maand: het jaarloon ÷ het aantal betalingen. Griekse politici worden belast als gewone werknemers, dus elk staat op het eigen loon vóór belasting. Bedragen voor 2026. Bronnen: ${links}.`,
+    fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. La paie est celle de l'année avant impôts, versée 12 fois. Sur le graphique, elle est montrée par mois : la paie de l'année ÷ le nombre de versements. Les politiciens grecs sont imposés comme des salariés ordinaires : chacun est placé à son salaire avant impôts. Montants 2026. Sources : ${links}.`,
+  },
+  'src.pol.min': {
+    en: `Zougla: public office pay 2026`,
+    nl: `Zougla: lonen openbare ambten 2026`,
+    fr: `Zougla : rémunérations publiques 2026`,
+  },
+  'src.pol.dep': {
+    en: `Zougla: public office pay 2026`,
+    nl: `Zougla: lonen openbare ambten 2026`,
+    fr: `Zougla : rémunérations publiques 2026`,
+  },
+  'src.pol.mp': {
+    en: `Zougla: public office pay 2026`,
+    nl: `Zougla: lonen openbare ambten 2026`,
+    fr: `Zougla : rémunérations publiques 2026`,
+  },
+  'src.pol.gs': {
+    en: `Zougla: public office pay 2026`,
+    nl: `Zougla: lonen openbare ambten 2026`,
+    fr: `Zougla : rémunérations publiques 2026`,
+  },
+  'src.pol.pres': {
+    en: `Zougla: public office pay 2026`,
+    nl: `Zougla: lonen openbare ambten 2026`,
+    fr: `Zougla : rémunérations publiques 2026`,
+  },
+  'src.pol.pm': {
+    en: `Zougla: public office pay 2026`,
+    nl: `Zougla: lonen openbare ambten 2026`,
+    fr: `Zougla : rémunérations publiques 2026`,
+  },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why no income tax up to ${b}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom geen inkomstenbelasting tot ${b}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi aucun impôt sur le revenu jusqu'à ${b} ?` : `Que se passe-t-il aux bas salaires ?`,
+
+  // Zones
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
   },
-  trapBody: {
-    en: (a, b, red) => b
-      ? `You get ${red} a year off your income tax. Together with the lower rates for your age or your children, this wipes out all income tax up to ${b}. You only pay the EFKA contributions (social security for pension, health and unemployment). Earn more and income tax starts at your bracket's rate. Above €12,000 of taxable income, the discount also gets smaller: 2 cents less for each extra euro.`
-      : `Greece has no tax-free amount. Instead you get ${red} a year off your income tax, which is enough to cancel the tax on about the first €8,600 of taxable income. So at the minimum wage of ${a}, paid 14 times, you already pay a little income tax, on top of the 13.37% EFKA contribution (social security for pension, health and unemployment).`,
-    nl: (a, b, red) => b
-      ? `Je krijgt ${red} per jaar korting op je inkomstenbelasting. Samen met de lagere tarieven voor je leeftijd of je kinderen valt zo alle inkomstenbelasting weg tot ${b}. Je betaalt alleen de EFKA-bijdragen (sociale zekerheid voor pensioen, gezondheid en werkloosheid). Verdien je meer, dan begint de belasting aan het tarief van je schijf. Boven € 12.000 belastbaar inkomen wordt de korting ook kleiner: 2 cent minder per extra euro.`
-      : `Griekenland heeft geen belastingvrij bedrag. In de plaats krijg je ${red} per jaar korting op je inkomstenbelasting, genoeg om de belasting op ongeveer de eerste € 8.600 belastbaar inkomen weg te werken. Op het minimumloon van ${a}, 14 keer betaald, betaal je dus al wat inkomstenbelasting, bovenop de EFKA-bijdrage van 13,37% (sociale zekerheid voor pensioen, gezondheid en werkloosheid).`,
-    fr: (a, b, red) => b
-      ? `Vous avez ${red} par an en moins sur votre impôt sur le revenu. Avec les taux réduits liés à votre âge ou à vos enfants, cela efface tout l'impôt jusqu'à ${b}. Vous ne payez que les cotisations EFKA (sécurité sociale pour la retraite, la santé et le chômage). Si vous gagnez plus, l'impôt commence au taux de votre tranche. Au-dessus de 12 000 € de revenu imposable, la remise baisse aussi : 2 centimes de moins par euro en plus.`
-      : `La Grèce n'a pas de montant libre d'impôt. À la place, vous avez ${red} par an en moins sur votre impôt, de quoi annuler l'impôt sur environ les 8 600 premiers euros de revenu imposable. Au salaire minimum de ${a}, versé 14 fois, vous payez donc déjà un peu d'impôt, en plus de la cotisation EFKA de 13,37% (sécurité sociale pour la retraite, la santé et le chômage).`,
+  'zoneTitle.taxStart': {
+    en: z => `Why does income tax start at ${z.from}?`,
+    nl: z => `Waarom begint de inkomstenbelasting bij ${z.from}?`,
+    fr: z => `Pourquoi l'impôt commence-t-il à ${z.from} ?`,
   },
-  topTitle: {
-    en: top => `Why the jump at ${top}?`,
-    nl: top => `Waarom de sprong bij ${top}?`,
-    fr: top => `Pourquoi le saut à ${top} ?`,
+  'zoneBody.taxStart': {
+    en: (z, T, red, from, gone, low, rate) => `Greece has no tax-free amount. Employees get up to ${red} a year off their tax instead, which cancels it up to ${T} of taxable income. Past that, each extra euro is taxed at ${rate}.${low ? ' A full-time minimum wage is already above this point.' : ''}${from ? ` The tax cut also shrinks by 2 cents per euro above ${from} of taxable income, and is gone at ${gone}.` : ''}`,
+    nl: (z, T, red, from, gone, low, rate) => `Griekenland heeft geen belastingvrij bedrag. Werknemers krijgen in de plaats tot ${red} per jaar korting op hun belasting. Die werkt de belasting weg tot ${T} belastbaar inkomen. Daarboven wordt elke extra euro belast aan ${rate}.${low ? ' Een voltijds minimumloon ligt al boven dit punt.' : ''}${from ? ` De korting krimpt ook met 2 cent per euro boven ${from} belastbaar inkomen, en is weg bij ${gone}.` : ''}`,
+    fr: (z, T, red, from, gone, low, rate) => `La Grèce n'a pas de montant libre d'impôt. À la place, les salariés ont jusqu'à ${red} par an en moins sur leur impôt, ce qui l'efface jusqu'à ${T} de revenu imposable. Au-delà, chaque euro en plus est imposé à ${rate}.${low ? ' Un salaire minimum à temps plein est déjà au-dessus de ce point.' : ''}${from ? ` La réduction baisse aussi de 2 centimes par euro au-delà de ${from} de revenu imposable, et disparaît à ${gone}.` : ''}`,
   },
-  topBody: {
-    en: top => `From ${top}, your taxable income goes over €60,000. Each euro above that is taxed at 44%, the highest rate, whatever your age or number of children. Much higher, at €7,761.94 per payment, the EFKA contributions stop growing because they have a ceiling, so the total rate drops again.`,
-    nl: top => `Vanaf ${top} komt je belastbare inkomen boven € 60.000. Elke euro daarboven wordt belast aan 44%, het hoogste tarief, ongeacht je leeftijd of aantal kinderen. Veel hoger, bij € 7.761,94 per betaling, stoppen de EFKA-bijdragen met stijgen omdat ze een plafond hebben, dus het totale tarief daalt weer.`,
-    fr: top => `À partir de ${top}, votre revenu imposable dépasse 60 000 €. Chaque euro au-delà est imposé à 44%, le taux le plus haut, quels que soient votre âge et votre nombre d'enfants. Bien plus haut, à 7 761,94 € par versement, les cotisations EFKA cessent d'augmenter car elles sont plafonnées : le taux total redescend.`,
+  'zone.b10': {
+    en: `€10,000 bracket`,
+    nl: `Schijf € 10.000`,
+    fr: `Tranche 10 000 €`,
   },
+  'zoneTitle.b10': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b10': {
+    en: (z, lim, r1, r2, fl) => `Here your taxable income (${fl ? 'turnover' : 'gross pay'} minus EFKA contributions) passes ${lim} a year. Each euro above it is taxed at ${r2} instead of ${r1}. What you earn below it is taxed as before. Children and being under 31 make this step smaller or remove it.`,
+    nl: (z, lim, r1, r2, fl) => `Hier gaat je belastbare inkomen (${fl ? 'omzet' : 'brutoloon'} min EFKA-bijdragen) boven ${lim} per jaar. Elke euro daarboven wordt belast aan ${r2} in plaats van ${r1}. Wat je eronder verdient, wordt belast zoals voordien. Kinderen of jonger zijn dan 31 maken deze sprong kleiner of doen hem verdwijnen.`,
+    fr: (z, lim, r1, r2, fl) => `Ici, votre revenu imposable (${fl ? "chiffre d'affaires" : 'salaire brut'} moins cotisations EFKA) dépasse ${lim} par an. Chaque euro au-delà est imposé à ${r2} au lieu de ${r1}. Ce que vous gagnez en dessous reste imposé comme avant. Les enfants ou le fait d'avoir moins de 31 ans réduisent cette marche ou la suppriment.`,
+  },
+  'zone.b20': {
+    en: `€20,000 bracket`,
+    nl: `Schijf € 20.000`,
+    fr: `Tranche 20 000 €`,
+  },
+  'zoneTitle.b20': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b20': {
+    en: (z, lim, r1, r2, fl) => `Here your taxable income (${fl ? 'turnover' : 'gross pay'} minus EFKA contributions) passes ${lim} a year. Each euro above it is taxed at ${r2} instead of ${r1}. What you earn below it is taxed as before. Lower rates for the young stop here. Lower rates for parents go on up to €30,000.`,
+    nl: (z, lim, r1, r2, fl) => `Hier gaat je belastbare inkomen (${fl ? 'omzet' : 'brutoloon'} min EFKA-bijdragen) boven ${lim} per jaar. Elke euro daarboven wordt belast aan ${r2} in plaats van ${r1}. Wat je eronder verdient, wordt belast zoals voordien. De lagere tarieven voor jongeren stoppen hier. Die voor ouders lopen door tot € 30.000.`,
+    fr: (z, lim, r1, r2, fl) => `Ici, votre revenu imposable (${fl ? "chiffre d'affaires" : 'salaire brut'} moins cotisations EFKA) dépasse ${lim} par an. Chaque euro au-delà est imposé à ${r2} au lieu de ${r1}. Ce que vous gagnez en dessous reste imposé comme avant. Les taux réduits des jeunes s'arrêtent ici. Ceux des parents continuent jusqu'à 30 000 €.`,
+  },
+  'zone.b30': {
+    en: `€30,000 bracket`,
+    nl: `Schijf € 30.000`,
+    fr: `Tranche 30 000 €`,
+  },
+  'zoneTitle.b30': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b30': {
+    en: (z, lim, r1, r2, fl) => `Here your taxable income (${fl ? 'turnover' : 'gross pay'} minus EFKA contributions) passes ${lim} a year. Each euro above it is taxed at ${r2} instead of ${r1}. What you earn below it is taxed as before. From here on, children and age no longer lower the rate.`,
+    nl: (z, lim, r1, r2, fl) => `Hier gaat je belastbare inkomen (${fl ? 'omzet' : 'brutoloon'} min EFKA-bijdragen) boven ${lim} per jaar. Elke euro daarboven wordt belast aan ${r2} in plaats van ${r1}. Wat je eronder verdient, wordt belast zoals voordien. Vanaf hier verlagen kinderen en leeftijd het tarief niet meer.`,
+    fr: (z, lim, r1, r2, fl) => `Ici, votre revenu imposable (${fl ? "chiffre d'affaires" : 'salaire brut'} moins cotisations EFKA) dépasse ${lim} par an. Chaque euro au-delà est imposé à ${r2} au lieu de ${r1}. Ce que vous gagnez en dessous reste imposé comme avant. À partir d'ici, les enfants et l'âge ne baissent plus le taux.`,
+  },
+  'zone.b40': {
+    en: `€40,000 bracket`,
+    nl: `Schijf € 40.000`,
+    fr: `Tranche 40 000 €`,
+  },
+  'zoneTitle.b40': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b40': {
+    en: (z, lim, r1, r2, fl) => `Here your taxable income (${fl ? 'turnover' : 'gross pay'} minus EFKA contributions) passes ${lim} a year. Each euro above it is taxed at ${r2} instead of ${r1}. What you earn below it is taxed as before. This step is new in 2026. Until 2025, the top rate of 44% already started here.`,
+    nl: (z, lim, r1, r2, fl) => `Hier gaat je belastbare inkomen (${fl ? 'omzet' : 'brutoloon'} min EFKA-bijdragen) boven ${lim} per jaar. Elke euro daarboven wordt belast aan ${r2} in plaats van ${r1}. Wat je eronder verdient, wordt belast zoals voordien. Deze trap is nieuw in 2026. Tot 2025 begon het hoogste tarief van 44% al hier.`,
+    fr: (z, lim, r1, r2, fl) => `Ici, votre revenu imposable (${fl ? "chiffre d'affaires" : 'salaire brut'} moins cotisations EFKA) dépasse ${lim} par an. Chaque euro au-delà est imposé à ${r2} au lieu de ${r1}. Ce que vous gagnez en dessous reste imposé comme avant. Ce palier est nouveau en 2026. Jusqu'en 2025, le taux maximal de 44% commençait déjà ici.`,
+  },
+  'zone.b60': {
+    en: `€60,000 bracket`,
+    nl: `Schijf € 60.000`,
+    fr: `Tranche 60 000 €`,
+  },
+  'zoneTitle.b60': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b60': {
+    en: (z, lim, r1, r2, fl) => `Here your taxable income (${fl ? 'turnover' : 'gross pay'} minus EFKA contributions) passes ${lim} a year. Each euro above it is taxed at ${r2} instead of ${r1}. What you earn below it is taxed as before. This is the highest rate, the same for everyone.`,
+    nl: (z, lim, r1, r2, fl) => `Hier gaat je belastbare inkomen (${fl ? 'omzet' : 'brutoloon'} min EFKA-bijdragen) boven ${lim} per jaar. Elke euro daarboven wordt belast aan ${r2} in plaats van ${r1}. Wat je eronder verdient, wordt belast zoals voordien. Dit is het hoogste tarief, voor iedereen hetzelfde.`,
+    fr: (z, lim, r1, r2, fl) => `Ici, votre revenu imposable (${fl ? "chiffre d'affaires" : 'salaire brut'} moins cotisations EFKA) dépasse ${lim} par an. Chaque euro au-delà est imposé à ${r2} au lieu de ${r1}. Ce que vous gagnez en dessous reste imposé comme avant. C'est le taux le plus haut, le même pour tous.`,
+  },
+  'zone.ceiling': {
+    en: `Contributions stop`,
+    nl: `Bijdragen stoppen`,
+    fr: `Fin des cotisations`,
+  },
+  'zoneTitle.ceiling': {
+    en: z => `Why does a raise cost less from ${z.from}?`,
+    nl: z => `Waarom kost opslag minder vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle moins à partir de ${z.from} ?`,
+  },
+  'zoneBody.ceiling': {
+    en: (z, cap, r) => `EFKA contributions only count on pay up to ${cap} per payment. Above that, you and your employer no longer pay the ${r}, so only income tax is left on a raise.`,
+    nl: (z, cap, r) => `EFKA-bijdragen tellen alleen op loon tot ${cap} per betaling. Daarboven betalen jij en je werkgever de ${r} niet meer, dus blijft op opslag alleen de inkomstenbelasting over.`,
+    fr: (z, cap, r) => `Les cotisations EFKA ne comptent que sur la paie jusqu'à ${cap} par versement. Au-delà, vous et votre employeur ne payez plus les ${r} : il ne reste que l'impôt sur une hausse.`,
+  },
+  'zone.fixed': {
+    en: `Fixed costs first`,
+    nl: `Eerst de vaste kosten`,
+    fr: `D'abord les coûts fixes`,
+  },
+  'zoneTitle.fixed': {
+    en: z => `Why is nothing left below ${z.to}?`,
+    nl: z => `Waarom blijft er niets over onder ${z.to}?`,
+    fr: z => `Pourquoi ne reste-t-il rien sous ${z.to} ?`,
+  },
+  'zoneBody.fixed': {
+    en: (z, sf, tax, min) => `The EFKA contribution is ${sf} a month even if you earn nothing.${tax ? ` You also owe at least ${tax} a year of income tax, because you are taxed as if you had earned ${min}.` : ''} Your first euros go there. Once they are paid, extra turnover is free of tax for a while.`,
+    nl: (z, sf, tax, min) => `De EFKA-bijdrage is ${sf} per maand, ook als je niets verdient.${tax ? ` Je betaalt ook minstens ${tax} inkomstenbelasting per jaar, want je wordt belast alsof je ${min} verdiende.` : ''} Je eerste euro's gaan daarheen. Zijn ze betaald, dan is extra omzet een tijdje vrij van belasting.`,
+    fr: (z, sf, tax, min) => `La cotisation EFKA est de ${sf} par mois, même si vous ne gagnez rien.${tax ? ` Vous devez aussi au moins ${tax} d'impôt par an, car vous êtes imposé comme si vous aviez gagné ${min}.` : ''} Vos premiers euros y passent. Une fois payés, le chiffre d'affaires en plus est sans impôt pendant un moment.`,
+  },
+  'zone.deemed': {
+    en: `Above the minimum income`,
+    nl: `Boven het minimuminkomen`,
+    fr: `Au-dessus du revenu minimum`,
+  },
+  'zoneTitle.deemed': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.deemed': {
+    en: (z, min, wage, half) => `Until here, your income tax does not move: the law assumes you earn at least ${min} a year after contributions${half ? `, half of the ${wage} minimum wage paid 14 times because you are a single parent` : `, the ${wage} minimum wage paid 14 times`}. Past this point your real profit is higher, so each extra euro is taxed.`,
+    nl: (z, min, wage, half) => `Tot hier beweegt je inkomstenbelasting niet: de wet gaat ervan uit dat je na bijdragen minstens ${min} per jaar verdient${half ? `, de helft van 14 keer het minimumloon van ${wage} omdat je een alleenstaande ouder bent` : `, 14 keer het minimumloon van ${wage}`}. Voorbij dit punt is je echte winst hoger, dus wordt elke extra euro belast.`,
+    fr: (z, min, wage, half) => `Jusqu'ici, votre impôt ne bouge pas : la loi suppose que vous gagnez au moins ${min} par an après cotisations${half ? `, la moitié de 14 fois le salaire minimum de ${wage} car vous êtes parent seul` : `, soit 14 fois le salaire minimum de ${wage}`}. Au-delà, votre vrai bénéfice est plus élevé et chaque euro en plus est imposé.`,
+  },
+
+  // Freelance
+  'fl.ep': {
+    en: `Self-employed (sole trader)`,
+    nl: `Zelfstandige (eenmanszaak)`,
+    fr: `Indépendant (entreprise individuelle)`,
+  },
+  'flHint.ep': {
+    en: `Sole trader in the cheapest EFKA class, sixth year of activity, no staff and no business expenses.`,
+    nl: `Eenmanszaak in de goedkoopste EFKA-klasse, zesde jaar actief, zonder personeel en zonder beroepskosten.`,
+    fr: `Entreprise individuelle dans la classe EFKA la moins chère, sixième année d'activité, sans personnel ni frais professionnels.`,
+  },
+  'flTip.ep': {
+    en: `You choose one of six EFKA classes. We use the first and cheapest, which about 80% of the self-employed take. The contribution is taken off your income before tax. The yearly business fee (télos epitidévmatos) no longer exists for sole traders.`,
+    nl: `Je kiest een van zes EFKA-klassen. Wij nemen de eerste en goedkoopste, die ongeveer 80% van de zelfstandigen neemt. De bijdrage gaat van je inkomen af vóór de belasting. De jaarlijkse beroepstaks (télos epitidévmatos) bestaat niet meer voor eenmanszaken.`,
+    fr: `Vous choisissez une des six classes EFKA. Nous prenons la première, la moins chère, que choisissent environ 80% des indépendants. La cotisation est déduite de votre revenu avant l'impôt. La taxe professionnelle annuelle (télos epitidévmatos) n'existe plus pour les entreprises individuelles.`,
+  },
+  'comp.sf': {
+    en: `Self-employed EFKA contributions`,
+    nl: `EFKA-bijdragen zelfstandige`,
+    fr: `Cotisations EFKA d'indépendant`,
+  },
+  'tip.sf': {
+    en: m => `A fixed ${m} a month in the cheapest class, whatever you earn. A higher class costs up to €685.87 a month and gives a bigger pension.`,
+    nl: m => `Een vast bedrag van ${m} per maand in de goedkoopste klasse, wat je ook verdient. Een hogere klasse kost tot € 685,87 per maand en geeft een hoger pensioen.`,
+    fr: m => `Un montant fixe de ${m} par mois dans la classe la moins chère, quel que soit votre revenu. Une classe plus haute coûte jusqu'à 685,87 € par mois et donne une meilleure retraite.`,
+  },
+  'tip.sfPension': {
+    en: `Pension`,
+    nl: `Pensioen`,
+    fr: `Retraite`,
+  },
+  'tip.sfHealth': {
+    en: `Health care`,
+    nl: `Gezondheidszorg`,
+    fr: `Santé`,
+  },
+  'tip.sfJob': {
+    en: `Unemployment`,
+    nl: `Werkloosheid`,
+    fr: `Chômage`,
+  },
+  'tip.sfShort': {
+    en: `Your turnover does not cover this amount. The page stops at zero; in reality you would owe the rest.`,
+    nl: `Je omzet dekt dit bedrag niet. De pagina stopt bij nul; in het echt ben je de rest nog schuldig.`,
+    fr: `Votre chiffre d'affaires ne couvre pas ce montant. La page s'arrête à zéro ; en réalité, vous devriez le reste.`,
+  },
+  'bd.profit': {
+    en: `Profit after contributions`,
+    nl: `Winst na bijdragen`,
+    fr: `Bénéfice après cotisations`,
+  },
+  'bd.deemed': {
+    en: `Taxable income (legal minimum)`,
+    nl: `Belastbaar inkomen (wettelijk minimum)`,
+    fr: `Revenu imposable (minimum légal)`,
+  },
+  'tip.profit': {
+    en: `Your turnover minus your EFKA contributions. Real business expenses would come off too, but we count none.`,
+    nl: `Je omzet min je EFKA-bijdragen. Echte beroepskosten zouden er ook af gaan, maar wij rekenen er geen.`,
+    fr: `Votre chiffre d'affaires moins vos cotisations EFKA. De vrais frais professionnels seraient aussi déduits, mais nous n'en comptons pas.`,
+  },
+  'tip.deemed': {
+    en: (d, w, h) => `You are taxed on your profit, or on a legal minimum if that is higher. The minimum is the ${w} minimum wage × 14 = ${d} from your sixth year. A single parent with a child under 18 counts for half: ${h}. You can contest it if you can prove you earned less.`,
+    nl: (d, w, h) => `Je wordt belast op je winst, of op een wettelijk minimum als dat hoger is. Het minimum is het minimumloon van ${w} × 14 = ${d} vanaf je zesde jaar. Voor een alleenstaande ouder met een kind onder 18 telt de helft: ${h}. Je kunt het betwisten als je kunt bewijzen dat je minder verdiende.`,
+    fr: (d, w, h) => `Vous êtes imposé sur votre bénéfice, ou sur un minimum légal s'il est plus élevé. Ce minimum est le salaire minimum de ${w} × 14 = ${d} dès votre sixième année. Pour un parent seul avec un enfant de moins de 18 ans, la moitié compte : ${h}. Vous pouvez le contester si vous prouvez que vous avez gagné moins.`,
+  },
+  'tip.deemedMin': {
+    en: `Legal minimum`,
+    nl: `Wettelijk minimum`,
+    fr: `Minimum légal`,
+  },
+  'tip.irFl': {
+    en: `The same scale as for employees, with the same lower rates for children and young people, but without the employees' tax cut. So tax starts at the first euro, unless your first rate is 0%.`,
+    nl: `Dezelfde schaal als voor werknemers, met dezelfde lagere tarieven voor kinderen en jongeren, maar zonder de belastingkorting van werknemers. De belasting begint dus bij de eerste euro, tenzij je eerste tarief 0% is.`,
+    fr: `Le même barème que pour les salariés, avec les mêmes taux réduits pour enfants et jeunes, mais sans la réduction des salariés. L'impôt commence donc au premier euro, sauf si votre premier taux est de 0%.`,
+  },
+  'tip.irForced': {
+    en: (p, d) => `Your profit is ${p}, but you are taxed as if you earned ${d}.`,
+    nl: (p, d) => `Je winst is ${p}, maar je wordt belast alsof je ${d} verdiende.`,
+    fr: (p, d) => `Votre bénéfice est de ${p}, mais vous êtes imposé comme si vous gagniez ${d}.`,
+  },
+  'tip.netFl': {
+    en: c => `What you keep over the year${c}. Turnover minus EFKA contributions minus income tax.`,
+    nl: c => `Wat je over het jaar overhoudt${c}. Omzet min EFKA-bijdragen min inkomstenbelasting.`,
+    fr: c => `Ce que vous gardez sur l'année${c}. Chiffre d'affaires moins cotisations EFKA moins impôt sur le revenu.`,
+  },
+
 
   // Tax components
   'comp.er': { en: `Employer EFKA contributions`, nl: `EFKA-bijdragen werkgever`, fr: `Cotisations patronales EFKA` },
@@ -135,9 +398,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Married and civil partners fill in one tax form together, but the tax is worked out for each person on their own pay. Your partner's pay does not change your tax. You both get the lower rates and the bigger tax cut for the children you support.`,
-    nl: `Getrouwden en partners met samenlevingscontract vullen samen één aangifte in, maar de belasting wordt voor elk apart berekend op het eigen loon. Het loon van je partner verandert jouw belasting niet. Jullie krijgen allebei de lagere tarieven en de grotere korting voor de kinderen die jullie onderhouden.`,
-    fr: `Les époux et partenaires pacsés remplissent une seule déclaration, mais l'impôt est calculé pour chacun sur son propre salaire. Le salaire de votre partenaire ne change pas votre impôt. Vous avez tous les deux les taux réduits et la plus grosse baisse d'impôt pour les enfants à votre charge.`,
+    en: `Married and civil partners fill in one tax form together, but the tax is worked out for each person on their own income. Your partner's pay does not change your tax. Both parents get the lower rates for the children they support, and each parent who is an employee gets the bigger tax cut. One difference for freelancers: a single parent's minimum taxable income is cut in half, a couple's is not.`,
+    nl: `Getrouwden en partners met samenlevingscontract vullen samen één aangifte in, maar de belasting wordt voor elk apart berekend op het eigen inkomen. Het loon van je partner verandert jouw belasting niet. Beide ouders krijgen de lagere tarieven voor de kinderen die ze onderhouden, en elke ouder die werknemer is, krijgt de grotere korting. Eén verschil voor zelfstandigen: het minimale belastbare inkomen van een alleenstaande ouder wordt gehalveerd, dat van een koppel niet.`,
+    fr: `Les époux et partenaires civils remplissent une seule déclaration, mais l'impôt est calculé pour chacun sur son propre revenu. Le salaire de votre partenaire ne change pas votre impôt. Les deux parents ont les taux réduits pour les enfants à charge, et chaque parent salarié a la réduction plus élevée. Une différence pour les indépendants : le revenu imposable minimum d'un parent seul est divisé par deux, pas celui d'un couple.`,
   },
   'tip.reg': {
     en: `Since 2026, young people pay less income tax. Up to age 25: 0% on the first €20,000 of taxable income. From 26 to 30: 9% instead of 20% on the part between €10,000 and €20,000. Above that, the normal rates apply. Social contributions (EFKA) and VAT stay the same.`,
@@ -262,31 +525,51 @@ window.TAX_STRINGS = {
       `La part de TVA dans un prix = prix × r / (100 + r). À 24%, cela fait 24 / 124 = <span class="num">19,35%</span> de ce que vous payez.`,
     ] },
   },
+  'ref.freelance': {
+    en: { h: `8 · Freelancers`, li: [
+      `EFKA contributions are a fixed amount: <span class="num">€260.77</span> a month in the cheapest class (€250.77 for pension and health, €10 for unemployment), up to <span class="num">€685.87</span> in the highest. They come off your income before tax.`,
+      `Same tax scale as employees, without the tax cut for employees.`,
+      `You are taxed on at least <span class="num">€12,880</span> (€920 × 14), even if you earned less. Nothing for the first three years, one third in year four, two thirds in year five, and 10% more for every three years after the sixth, up to three times. Half for single parents, large families and small villages.`,
+      `From 2026, sole traders with clean tax records no longer get extra minimum income for their staff or for a turnover above the average of their trade (law 5355/2026).`,
+    ] },
+    nl: { h: `8 · Zelfstandigen`, li: [
+      `EFKA-bijdragen zijn een vast bedrag: <span class="num">€ 260,77</span> per maand in de goedkoopste klasse (€ 250,77 voor pensioen en gezondheid, € 10 voor werkloosheid), tot <span class="num">€ 685,87</span> in de hoogste. Ze gaan van je inkomen af vóór de belasting.`,
+      `Dezelfde belastingschaal als werknemers, zonder de belastingkorting voor werknemers.`,
+      `Je wordt belast op minstens <span class="num">€ 12.880</span> (€ 920 × 14), ook als je minder verdiende. Niets in de eerste drie jaar, een derde in jaar vier, twee derde in jaar vijf, en 10% extra per drie jaar na het zesde, tot drie keer. De helft voor alleenstaande ouders, grote gezinnen en kleine dorpen.`,
+      `Vanaf 2026 krijgen eenmanszaken die fiscaal in orde zijn geen extra minimuminkomen meer voor hun personeel of voor een omzet boven het gemiddelde van hun sector (wet 5355/2026).`,
+    ] },
+    fr: { h: `8 · Indépendants`, li: [
+      `Les cotisations EFKA sont un montant fixe : <span class="num">260,77 €</span> par mois dans la classe la moins chère (250,77 € pour la retraite et la santé, 10 € pour le chômage), jusqu'à <span class="num">685,87 €</span> dans la plus haute. Elles sont déduites avant l'impôt.`,
+      `Même barème que les salariés, sans la réduction réservée aux salariés.`,
+      `Vous êtes imposé sur au moins <span class="num">12 880 €</span> (920 € × 14), même si vous avez gagné moins. Rien les trois premières années, un tiers la quatrième, deux tiers la cinquième, et 10% de plus tous les trois ans après la sixième, trois fois au plus. La moitié pour les parents seuls, les familles nombreuses et les petits villages.`,
+      `Dès 2026, les entreprises individuelles en règle avec le fisc n'ont plus de revenu minimum en plus pour leur personnel ou pour un chiffre d'affaires au-dessus de la moyenne du métier (loi 5355/2026).`,
+    ] },
+  },
   'ref.minister': {
-    en: { h: `8 · Government and Parliament`, li: [
-      `Since January 2024, per month before tax: ministers without a seat <span class="num">€7,583</span>, deputy ministers <span class="num">€6,740</span>, MPs <span class="num">€5,135</span> base pay plus money for expenses. Paid 12 times a year.`,
+    en: { h: `9 · Government and Parliament`, li: [
+      `In 2026, per month before tax: the President of the Republic <span class="num">€11,561</span>, the prime minister about <span class="num">€8,250</span>, ministers without a seat <span class="num">€7,583</span>, deputy ministers <span class="num">€6,741</span>, MPs <span class="num">€5,135</span> base pay plus money for expenses. Paid 12 times a year.`,
       `Taxed like any salary.`,
     ] },
-    nl: { h: `8 · Regering en parlement`, li: [
-      `Sinds januari 2024, per maand vóór belasting: ministers zonder zetel <span class="num">€ 7.583</span>, onderministers <span class="num">€ 6.740</span>, parlementsleden <span class="num">€ 5.135</span> basisloon plus geld voor onkosten. 12 keer per jaar betaald.`,
+    nl: { h: `9 · Regering en parlement`, li: [
+      `In 2026, per maand vóór belasting: de president van de Republiek <span class="num">€ 11.561</span>, de premier ongeveer <span class="num">€ 8.250</span>, ministers zonder zetel <span class="num">€ 7.583</span>, onderministers <span class="num">€ 6.741</span>, parlementsleden <span class="num">€ 5.135</span> basisloon plus geld voor onkosten. 12 keer per jaar betaald.`,
       `Belast zoals elk loon.`,
     ] },
-    fr: { h: `8 · Gouvernement et Parlement`, li: [
-      `Depuis janvier 2024, par mois avant impôts : ministres sans siège <span class="num">7 583 €</span>, vice-ministres <span class="num">6 740 €</span>, députés <span class="num">5 135 €</span> d'indemnité de base plus de l'argent pour les frais. Versés 12 fois par an.`,
+    fr: { h: `9 · Gouvernement et Parlement`, li: [
+      `En 2026, par mois avant impôts : le président de la République <span class="num">11 561 €</span>, le Premier ministre environ <span class="num">8 250 €</span>, ministres sans siège <span class="num">7 583 €</span>, vice-ministres <span class="num">6 741 €</span>, députés <span class="num">5 135 €</span> d'indemnité de base plus de l'argent pour les frais. Versés 12 fois par an.`,
       `Imposés comme tout salaire.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Child benefit (depends on family income), special rates for hard and unhealthy jobs (BAE), the card spending rule (spend 30% of your income by card, or pay a 22% fine on what's missing), the rent refund, and tax breaks for small islands and border areas.`,
+      `Child benefit (depends on family income), special rates for hard and unhealthy jobs (BAE), the card spending rule (spend 30% of your income by card, or pay a 22% fine on what's missing), the deduction for certain services paid by card (30% of the spending, up to €5,000), the rent refund, and tax breaks for small islands and border areas.`,
       `The amounts are the tax for the whole year, with the same pay at every payment. The €920 minimum wage applies from April 2026.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Kinderbijslag (hangt af van het gezinsinkomen), speciale tarieven voor zwaar en ongezond werk (BAE), de kaartregel (30% van je inkomen met de kaart uitgeven, anders 22% boete op wat ontbreekt), de huurterugbetaling en belastingvoordelen voor kleine eilanden en grensgebieden.`,
+      `Kinderbijslag (hangt af van het gezinsinkomen), speciale tarieven voor zwaar en ongezond werk (BAE), de kaartregel (30% van je inkomen met de kaart uitgeven, anders 22% boete op wat ontbreekt), de aftrek voor bepaalde diensten betaald met de kaart (30% van de uitgaven, tot € 5.000), de huurterugbetaling en belastingvoordelen voor kleine eilanden en grensgebieden.`,
       `De bedragen zijn de belasting voor het hele jaar, met hetzelfde loon bij elke betaling. Het minimumloon van € 920 geldt vanaf april 2026.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les allocations familiales (selon les revenus du foyer), les taux spéciaux des métiers durs et insalubres (BAE), la règle de la carte (dépenser 30% de son revenu par carte, sinon une amende de 22% sur ce qui manque), le remboursement de loyer et les avantages fiscaux des petites îles et zones frontalières.`,
+      `Les allocations familiales (selon les revenus du foyer), les taux spéciaux des métiers durs et insalubres (BAE), la règle de la carte (dépenser 30% de son revenu par carte, sinon une amende de 22% sur ce qui manque), la déduction pour certains services payés par carte (30% des dépenses, 5 000 € au plus), le remboursement de loyer et les avantages fiscaux des petites îles et zones frontalières.`,
       `Les montants sont l'impôt de toute l'année, avec le même salaire à chaque versement. Le salaire minimum de 920 € s'applique depuis avril 2026.`,
     ] },
   },
@@ -302,46 +585,88 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation indicative. Seuls votre fiche de paie et l'AADE font foi.`,
   },
 
-  'src.scale': { en: `Law 5246/2025: the 2026 scale`, nl: `Wet 5246/2025: de schaal van 2026`, fr: `Loi 5246/2025 : le barème 2026` },
+  'src.scale': {
+    en: `Taxheaven: 2026 scales (December 2026)`,
+    nl: `Taxheaven: schalen 2026 (december 2026)`,
+    fr: `Taxheaven : barèmes 2026 (décembre 2026)`,
+  },
+  'src.law': {
+    en: `Law 5246/2025: the 2026 reform`,
+    nl: `Wet 5246/2025: de hervorming van 2026`,
+    fr: `Loi 5246/2025 : la réforme de 2026`,
+  },
+  'src.self': {
+    en: `EFKA circular 6/2026: self-employed contributions`,
+    nl: `EFKA-omzendbrief 6/2026: bijdragen zelfstandigen`,
+    fr: `Circulaire EFKA 6/2026 : cotisations des indépendants`,
+  },
+  'src.deemed': {
+    en: `Law 5355/2026: minimum income of the self-employed`,
+    nl: `Wet 5355/2026: minimuminkomen van zelfstandigen`,
+    fr: `Loi 5355/2026 : revenu minimum des indépendants`,
+  },
   'src.red': { en: `Income Tax Code, art. 16: tax reduction`, nl: `Wetboek inkomstenbelasting, art. 16: vermindering`, fr: `Code de l'impôt sur le revenu, art. 16 : réduction` },
-  'src.spouses': { en: `Tax administration: spouses and children`, nl: `Belastingdienst: partners en kinderen`, fr: `Administration fiscale : conjoints et enfants` },
+  'src.spouses': {
+    en: `AADE circular E.2103/2021: children count for both parents`,
+    nl: `AADE-omzendbrief E.2103/2021: kinderen tellen voor beide ouders`,
+    fr: `Circulaire AADE E.2103/2021 : les enfants comptent pour les deux parents`,
+  },
   'src.efka': { en: `PwC: Greek social security rates`, nl: `PwC: Griekse sociale bijdragen`, fr: `PwC : cotisations sociales grecques` },
   'src.ceil': { en: `Decision D.15/D/1865/2026: 2026 ceiling`, nl: `Besluit D.15/D/1865/2026: plafond 2026`, fr: `Décision D.15/D/1865/2026 : plafond 2026` },
   'src.minWage': { en: `Powergame: minimum wage April 2026`, nl: `Powergame: minimumloon april 2026`, fr: `Powergame : salaire minimum avril 2026` },
   'src.ergani': { en: `ERGANI 2025 via Skai: average wage`, nl: `ERGANI 2025 via Skai: gemiddeld loon`, fr: `ERGANI 2025 via Skai : salaire moyen` },
   'src.vat': { en: `AADE: VAT`, nl: `AADE: btw`, fr: `AADE : TVA` },
-  'src.govPay': { en: `Parapolitika: public office pay`, nl: `Parapolitika: lonen openbare ambten`, fr: `Parapolitika : rémunérations publiques` },
+  'src.govPay': {
+    en: `Zougla: public office pay 2026`,
+    nl: `Zougla: lonen openbare ambten 2026`,
+    fr: `Zougla : rémunérations publiques 2026`,
+  },
   'src.govLaw': { en: `Law 5079/2023, art. 107: ministers' pay`, nl: `Wet 5079/2023, art. 107: loon ministers`, fr: `Loi 5079/2023, art. 107 : rémunération des ministres` },
 
+  'gap.next': {
+    en: `Not counted, for 2027: with three children, 0% on the first €20,000 (voted), and 0.5 points less in employee contributions from April (announced).`,
+    nl: `Niet meegeteld, voor 2027: met drie kinderen 0% op de eerste € 20.000 (gestemd), en 0,5 punt minder werknemersbijdragen vanaf april (aangekondigd).`,
+    fr: `Non compté, pour 2027 : avec trois enfants, 0% sur les 20 000 premiers euros (voté), et 0,5 point de cotisations salariales en moins dès avril (annoncé).`,
+  },
+  'gap.flClass': {
+    en: `Freelancers are in the cheapest EFKA class. New ones can pay less for up to five years (€160.46 a month). Engineers, lawyers and doctors may also pay for an extra pension and a lump sum (€77.62 more).`,
+    nl: `Zelfstandigen zitten in de goedkoopste EFKA-klasse. Starters kunnen tot vijf jaar minder betalen (€ 160,46 per maand). Ingenieurs, advocaten en artsen betalen soms ook voor een aanvullend pensioen en een eenmalige uitkering (€ 77,62 extra).`,
+    fr: `Les indépendants sont dans la classe EFKA la moins chère. Les débutants peuvent payer moins pendant cinq ans au plus (160,46 € par mois). Ingénieurs, avocats et médecins paient parfois aussi une retraite complémentaire et un capital de départ (77,62 € de plus).`,
+  },
+  'gap.flYears': {
+    en: `The minimum taxable income is the one for the sixth year of activity (€12,880). It is lower or absent before, and rises to about €17,000 after twelve years. Sources differ on how the 10% steps add up (€16,744 or €17,143).`,
+    nl: `Het minimale belastbare inkomen is dat van het zesde jaar (€ 12.880). Daarvoor is het lager of onbestaand, en na twaalf jaar stijgt het tot ongeveer € 17.000. Bronnen verschillen over hoe de stappen van 10% optellen (€ 16.744 of € 17.143).`,
+    fr: `Le revenu imposable minimum est celui de la sixième année d'activité (12 880 €). Avant, il est plus bas ou nul, et après douze ans il monte à environ 17 000 €. Les sources divergent sur le cumul des hausses de 10% (16 744 € ou 17 143 €).`,
+  },
+  'gap.flClients': {
+    en: `With three clients or fewer, some freelancers are taxed under the employee rules and escape the minimum income. We don't model that case, nor the young mothers, people with a disability and small villages that pay on less.`,
+    nl: `Met drie klanten of minder vallen sommige zelfstandigen onder de belastingregels voor werknemers en ontsnappen ze aan het minimuminkomen. Dat geval zit niet in het model, net als jonge moeders, mensen met een handicap en kleine dorpen, die op minder worden belast.`,
+    fr: `Avec trois clients ou moins, certains indépendants sont imposés selon les règles des salariés et échappent au revenu minimum. Ce cas n'est pas modélisé, ni ceux des jeunes mères, des personnes handicapées et des petits villages, imposés sur moins.`,
+  },
+  'gap.flCosts': {
+    en: `Greece has no flat deduction for expenses: only real ones count, and we count none. The advance on next year's tax (55% of the bill) is left out too, because it only changes when you pay.`,
+    nl: `Griekenland heeft geen forfaitaire kostenaftrek: alleen echte kosten tellen, en wij rekenen er geen. Het voorschot op de belasting van volgend jaar (55% van de aanslag) telt ook niet mee, want het verandert alleen wanneer je betaalt.`,
+    fr: `La Grèce n'a pas d'abattement forfaitaire : seuls les frais réels comptent, et nous n'en comptons aucun. L'avance sur l'impôt de l'année suivante (55% de la facture) n'est pas comptée non plus, car elle ne change que la date de paiement.`,
+  },
   'gap.polPay': {
-    en: `Pay of ministers, deputy ministers, MPs and secretaries-general is the January 2024 amount, from a single newspaper report (Parapolitika). We found no 2026 figure. If judges got a raise since, these would be higher.`,
-    nl: `Het loon van ministers, onderministers, parlementsleden en secretarissen-generaal is het bedrag van januari 2024, uit één krantenartikel (Parapolitika). We vonden geen bedrag voor 2026. Kregen rechters sindsdien opslag, dan liggen deze hoger.`,
-    fr: `La paie des ministres, vice-ministres, députés et secrétaires généraux est le montant de janvier 2024, tiré d'un seul article de presse (Parapolitika). Nous n'avons pas trouvé de chiffre 2026. Si les juges ont été augmentés depuis, ces montants seraient plus élevés.`,
+    en: `Public pay comes from one 2026 list published by Zougla in January. The prime minister's amount is rounded there. We did not find an official text, or whether a raise followed in April 2026.`,
+    nl: `De lonen van politici komen uit één lijst voor 2026 die Zougla in januari publiceerde. Het bedrag van de premier is daar afgerond. We vonden geen officiële tekst, en weten niet of er in april 2026 opslag volgde.`,
+    fr: `Les rémunérations publiques viennent d'une seule liste 2026 publiée par Zougla en janvier. Le montant du Premier ministre y est arrondi. Nous n'avons pas trouvé de texte officiel, ni su si une hausse a suivi en avril 2026.`,
   },
   'gap.mpAllow': {
-    en: `MPs are shown at their €5,135 base pay. The extra €1,865 to €3,388 a month they get for expenses is left out.`,
-    nl: `Parlementsleden staan op hun basisloon van € 5.135. De extra € 1.865 tot € 3.388 per maand die ze voor onkosten krijgen, telt niet mee.`,
-    fr: `Les députés sont placés à leur indemnité de base de 5 135 €. Les 1 865 € à 3 388 € par mois en plus qu'ils reçoivent pour leurs frais ne sont pas comptés.`,
+    en: `MPs are shown at their €5,135 base pay. The extra €1,865 to €2,389 a month for expenses is left out. The prime minister's amount seems to include it.`,
+    nl: `Parlementsleden staan op hun basisloon van € 5.135. De extra € 1.865 tot € 2.389 per maand voor onkosten telt niet mee. In het bedrag van de premier lijkt die wel te zitten.`,
+    fr: `Les députés sont placés à leur indemnité de base de 5 135 €. Les 1 865 € à 2 389 € par mois en plus pour frais ne sont pas comptés. Le montant du Premier ministre semble les inclure.`,
   },
   'gap.polEfka': {
-    en: `Here, ministers and MPs pay the same EFKA contributions as employees. We did not check which insurance scheme they really belong to.`,
-    nl: `Hier betalen ministers en parlementsleden dezelfde EFKA-bijdragen als werknemers. We hebben niet nagekeken bij welk verzekeringsstelsel ze echt horen.`,
-    fr: `Ici, les ministres et députés paient les mêmes cotisations EFKA que les salariés. Nous n'avons pas vérifié de quel régime d'assurance ils relèvent vraiment.`,
-  },
-  'gap.efka': {
-    en: `The EFKA rates (13.37% for you, 21.79% for your employer) come from PwC's summary of the 2025 cut. We found no change for 2026, but did not read an official 2026 text.`,
-    nl: `De EFKA-tarieven (13,37% voor jou, 21,79% voor je werkgever) komen uit de samenvatting van PwC over de verlaging van 2025. We vonden geen wijziging voor 2026, maar lazen geen officiële tekst van 2026.`,
-    fr: `Les taux EFKA (13,37% pour vous, 21,79% pour l'employeur) viennent du résumé de PwC sur la baisse de 2025. Nous n'avons trouvé aucun changement pour 2026, mais pas lu de texte officiel de 2026.`,
+    en: `Here, politicians pay the same EFKA contributions and income tax as employees. We did not check which insurance scheme they really belong to.`,
+    nl: `Hier betalen politici dezelfde EFKA-bijdragen en inkomstenbelasting als werknemers. We hebben niet nagekeken bij welk verzekeringsstelsel ze echt horen.`,
+    fr: `Ici, les politiciens paient les mêmes cotisations EFKA et le même impôt que les salariés. Nous n'avons pas vérifié de quel régime d'assurance ils relèvent vraiment.`,
   },
   'gap.spouses': {
-    en: `That both working partners get the lower rates and the tax cut for children comes from tax office guidance from 2016. We assume it still holds for the 2026 rates.`,
-    nl: `Dat beide werkende partners de lagere tarieven en de korting voor kinderen krijgen, komt uit een richtlijn van de belastingdienst uit 2016. We gaan ervan uit dat die nog geldt voor de tarieven van 2026.`,
-    fr: `Le fait que les deux partenaires qui travaillent aient les taux réduits et la baisse d'impôt pour enfants vient d'une note du fisc de 2016. Nous supposons qu'elle vaut encore pour les taux 2026.`,
-  },
-  'gap.kids1': {
-    en: `One news site says that with one child, the rate on income between €30,000 and €40,000 is also 2 points lower. The law itself only changes the rates up to €30,000, so that's what we use.`,
-    nl: `Eén nieuwssite zegt dat met één kind ook het tarief op inkomen tussen € 30.000 en € 40.000 2 punten lager ligt. De wet zelf wijzigt alleen de tarieven tot € 30.000, dus dat gebruiken we.`,
-    fr: `Un site d'information dit qu'avec un enfant, le taux sur le revenu entre 30 000 € et 40 000 € baisse aussi de 2 points. La loi elle-même ne change que les taux jusqu'à 30 000 €, c'est donc ce que nous utilisons.`,
+    en: `The tax office says both parents get the tax cut for children (circular of 2021). We assume the same goes for the lower rates that started in 2026.`,
+    nl: `De belastingdienst zegt dat beide ouders de belastingkorting voor kinderen krijgen (omzendbrief van 2021). We gaan ervan uit dat dit ook geldt voor de lagere tarieven die in 2026 begonnen.`,
+    fr: `Le fisc dit que les deux parents ont la réduction d'impôt pour enfants (circulaire de 2021). Nous supposons que cela vaut aussi pour les taux réduits entrés en vigueur en 2026.`,
   },
   'gap.phase': {
     en: `The tax discount drops by €20 for each full €1,000 of taxable income above €12,000. We spread that out evenly as 2%, so the result can be off by up to €20.`,
@@ -349,14 +674,14 @@ window.TAX_STRINGS = {
     fr: `La baisse d'impôt diminue de 20 € par tranche complète de 1 000 € de revenu imposable au-delà de 12 000 €. Nous l'étalons en 2% continus, donc le résultat peut varier de 20 € au plus.`,
   },
   'gap.wages': {
-    en: `The average wage (€1,516) is the 2025 ERGANI figure, as reported in the press. We found no median wage (the pay that half of workers earn more than), so there is no line for it.`,
-    nl: `Het gemiddelde loon (€ 1.516) is het ERGANI-cijfer van 2025, zoals de pers het meldde. We vonden geen mediaanloon (het loon waarboven de helft van de werknemers zit), dus daar is geen lijn voor.`,
-    fr: `Le salaire moyen (1 516 €) est le chiffre ERGANI 2025, tel que rapporté par la presse. Nous n'avons pas trouvé de salaire médian (celui au-dessus duquel gagne la moitié des salariés), donc il n'a pas de ligne.`,
+    en: `The average wage (€1,516) is the 2025 ERGANI figure for full-time work, as reported in the press. We found no median wage (the pay that half of workers earn more than), so there is no line for it.`,
+    nl: `Het gemiddelde loon (€ 1.516) is het ERGANI-cijfer van 2025 voor voltijds werk, zoals de pers het meldde. We vonden geen mediaanloon (het loon waarboven de helft van de werknemers zit), dus daar is geen lijn voor.`,
+    fr: `Le salaire moyen (1 516 €) est le chiffre ERGANI 2025 pour un temps plein, tel que rapporté par la presse. Nous n'avons pas trouvé de salaire médian (celui au-dessus duquel gagne la moitié des salariés), donc il n'a pas de ligne.`,
   },
   'gap.netCheck': {
-    en: `We checked only one take-home amount: the €920 minimum wage gives about €772 a month, close to the €770 the press reports. We did not use an official calculator.`,
-    nl: `We controleerden maar één nettobedrag: het minimumloon van € 920 geeft ongeveer € 772 per maand, dicht bij de € 770 die de pers meldt. We gebruikten geen officiële rekenmodule.`,
-    fr: `Nous n'avons vérifié qu'un seul net : le salaire minimum de 920 € donne environ 772 € par mois, proche des 770 € annoncés par la presse. Nous n'avons pas utilisé de simulateur officiel.`,
+    en: `The tax-free limits match Taxheaven's 2026 table for every number of children, and the €920 minimum wage gives about €772 a month, close to the €770 the press reports. We did not use an official calculator.`,
+    nl: `De belastingvrije grenzen kloppen met de tabel 2026 van Taxheaven voor elk aantal kinderen, en het minimumloon van € 920 geeft ongeveer € 772 per maand, dicht bij de € 770 die de pers meldt. We gebruikten geen officiële rekenmodule.`,
+    fr: `Les seuils sans impôt correspondent au tableau 2026 de Taxheaven pour chaque nombre d'enfants, et le salaire minimum de 920 € donne environ 772 € par mois, proche des 770 € annoncés par la presse. Nous n'avons pas utilisé de simulateur officiel.`,
   },
   'gap.notIncl': {
     en: `Child benefit, special rates for hard jobs, the card spending rule and island tax breaks are left out. See "What's not included" below.`,

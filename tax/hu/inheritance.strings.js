@@ -36,7 +36,7 @@ window.TAX_STRINGS = {
   relation: { en: 'Heir', nl: 'Erfgenaam', fr: 'Héritier' },
   chartTitle: { en: 'Average rate by amount received, with the same share of home', nl: 'Gemiddeld tarief per ontvangen bedrag, met hetzelfde aandeel woning', fr: 'Taux moyen selon le montant reçu, avec la même part de logement' },
   chartExempt: { en: 'Spouse, family, siblings', nl: 'Partner, familie, broers en zussen', fr: 'Conjoint, famille, frères et sœurs' },
-  refEyebrow: { en: 'Rules used · Act XCIII of 1990 on duties, in force on 1 October 2026', nl: 'Gebruikte regels · wet XCIII van 1990 op de heffingen, van kracht op 1 oktober 2026', fr: 'Règles utilisées · loi XCIII de 1990 sur les droits, en vigueur au 1er octobre 2026' },
+  refEyebrow: { en: 'Rules used · Act XCIII of 1990 on duties, in force in December 2026', nl: 'Gebruikte regels · wet XCIII van 1990 op de heffingen, van kracht in december 2026', fr: 'Règles utilisées · loi XCIII de 1990 sur les droits, en vigueur en décembre 2026' },
   refHome: { en: 'Home', nl: 'Woning', fr: 'Logement' },
   refRest: { en: 'Other assets', nl: 'Andere bezittingen', fr: 'Autres biens' },
   refExempt: { en: 'exempt', nl: 'vrijgesteld', fr: 'exonéré' },
@@ -141,8 +141,8 @@ window.TAX_STRINGS = {
     fr: 'Les frais du notaire pour régler la succession ne sont pas inclus.',
   },
   'gap.date': {
-    en: 'The rules are the duties act as it stood on 1 October 2026. We found no change for later in 2026.',
-    nl: 'De regels zijn de heffingswet zoals ze op 1 oktober 2026 gold. We vonden geen latere wijziging voor 2026.',
-    fr: 'Les règles sont celles de la loi sur les droits au 1er octobre 2026. Nous n\'avons trouvé aucun changement pour la suite de 2026.',
+    en: 'The rules are the duties act as published in December 2026. We found no change to inheritances voted for 2027.',
+    nl: 'De regels zijn de heffingswet zoals ze in december 2026 gepubliceerd is. We vonden geen wijziging voor erfenissen die voor 2027 is goedgekeurd.',
+    fr: 'Les règles sont celles de la loi sur les droits publiée en décembre 2026. Nous n\'avons trouvé aucun changement voté pour 2027 sur les héritages.',
   },
 };

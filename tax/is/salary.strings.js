@@ -1,6 +1,11 @@
 window.TAX_STRINGS = {
   title: { en: `Icelandic Buying Power`, nl: `IJslandse koopkracht`, fr: `Pouvoir d'achat islandais` },
   eyebrow: { en: `Iceland · income year 2026 · employee`, nl: `IJsland · inkomstenjaar 2026 · werknemer`, fr: `Islande · revenus 2026 · salarié` },
+  'f.eyebrow': {
+    en: `Iceland · income year 2026 · freelancer`,
+    nl: `IJsland · inkomstenjaar 2026 · zelfstandige`,
+    fr: `Islande · revenus 2026 · indépendant`,
+  },
   eyebrowMinister: { en: `Iceland · income year 2026 · minister`, nl: `IJsland · inkomstenjaar 2026 · minister`, fr: `Islande · revenus 2026 · ministre` },
   lead: {
     en: `Every tax on an Icelandic salary in 2026, from what your employer pays to what you can buy.`,
@@ -8,11 +13,10 @@ window.TAX_STRINGS = {
     fr: `Tous les impôts sur un salaire islandais en 2026, de ce que paie votre employeur à ce que vous pouvez acheter.`,
   },
   salaryPh: { en: `e.g. 900000`, nl: `bv. 900000`, fr: `p. ex. 900000` },
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul` },
   coupleHint: {
-    en: `Married, or living together as a registered couple that can be taxed together.`,
-    nl: `Getrouwd, of samenwonend als geregistreerd koppel dat samen belast kan worden.`,
-    fr: `Mariés, ou en couple enregistré pouvant être imposé ensemble.`,
+    en: `Married, or living together as a registered couple with a child or for at least a year. You file one tax return together.`,
+    nl: `Getrouwd, of geregistreerd samenwonend met een kind of al minstens een jaar. Jullie dienen samen één aangifte in.`,
+    fr: `Mariés, ou en couple enregistré avec un enfant ou depuis au moins un an. Vous faites une seule déclaration ensemble.`,
   },
   commune: { en: `Municipality (sveitarfélag)`, nl: `Gemeente (sveitarfélag)`, fr: `Commune (sveitarfélag)` },
   searchCommune: { en: `Search a municipality`, nl: `Zoek een gemeente`, fr: `Rechercher une commune` },
@@ -29,7 +33,6 @@ window.TAX_STRINGS = {
     fr: (k, reg) => `Útsvar ${k} · ${reg}`,
   },
   vatStandard: { en: `(11% on food, books and lodging)`, nl: `(11% op voeding, boeken en logies)`, fr: `(11% sur l'alimentation, les livres et l'hébergement)` },
-  lowWageTrap: { en: `Covered by the tax credit`, nl: `Gedekt door de belastingkorting`, fr: `Couvert par le crédit d'impôt` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Impôts et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux d'imposition par salaire` },
 
@@ -42,29 +45,37 @@ window.TAX_STRINGS = {
     fr: `Ministres islandais : paie fixée par la loi et imposée comme tout salaire, y compris les 4% versés à une caisse de retraite.`,
   },
   minSalaryHint: {
-    en: `Estimated yearly pay from 1 July 2026, including the MP salary that most ministers also get.`,
-    nl: `Geschat jaarloon vanaf 1 juli 2026, inclusief het parlementsloon dat de meeste ministers ook krijgen.`,
-    fr: `Paie annuelle estimée au 1er juillet 2026, y compris l'indemnité de député que la plupart des ministres touchent aussi.`,
+    en: `Yearly pay at the rate in force since 1 July 2026. The Prime Minister's amount is an estimate.`,
+    nl: `Jaarloon aan het bedrag dat geldt sinds 1 juli 2026. Het bedrag van de premier is een schatting.`,
+    fr: `Paie annuelle au montant en vigueur depuis le 1er juillet 2026. Celui du chef du gouvernement est une estimation.`,
   },
   'tip.ministerRules': {
-    en: `The pay of ministers, MPs and top officials is set by law (no. 79/2019) and updated every 1 July. In 2026 parliament limited the rise to 3.5%, instead of the 9.7% the old formula would have given. A minister who is also an MP gets one combined salary. It is taxed like any salary: 4% to a pension fund, state and town income tax, minus the tax discount everyone gets. The state also pays the employer's pension share and social security tax (tryggingagjald) on it. The amounts here are estimates built from the 2023 figures and the rises since.`,
-    nl: `Het loon van ministers, parlementsleden en topambtenaren is bij wet vastgelegd (nr. 79/2019) en wordt elk jaar op 1 juli bijgewerkt. In 2026 beperkte het parlement de stijging tot 3,5%, in plaats van de 9,7% die de oude formule zou geven. Een minister die ook parlementslid is, krijgt één samengevoegd loon. Het wordt belast zoals elk loon: 4% naar een pensioenfonds, inkomstenbelasting voor staat en gemeente, min de belastingkorting die iedereen krijgt. De staat betaalt er ook het werkgeversdeel van het pensioen en de socialezekerheidsbelasting (tryggingagjald) op. De bedragen hier zijn schattingen op basis van de cijfers van 2023 en de stijgingen sindsdien.`,
-    fr: `La paie des ministres, des députés et des hauts fonctionnaires est fixée par la loi (n° 79/2019) et mise à jour chaque 1er juillet. En 2026, le parlement a limité la hausse à 3,5%, au lieu des 9,7% que l'ancienne formule aurait donnés. Un ministre aussi député touche un seul salaire combiné. Il est imposé comme tout salaire : 4% à une caisse de retraite, impôt de l'État et de la commune, moins la réduction d'impôt que tout le monde reçoit. L'État paie aussi dessus la part patronale de retraite et la taxe de sécurité sociale (tryggingagjald). Les montants sont des estimations à partir des chiffres de 2023 et des hausses depuis.`,
+    en: `The pay of ministers, MPs and top officials is set by law and updated every 1 July. In 2026 parliament limited the rise to 3.5% (law 60/2026), instead of the 9.7% the old formula would have given. It is taxed like any salary: 4% to a pension fund, state and town income tax, minus the tax discount everyone gets. The state also pays the employer's pension share and social security tax (tryggingagjald) on it.`,
+    nl: `Het loon van ministers, parlementsleden en topambtenaren is bij wet vastgelegd en wordt elk jaar op 1 juli bijgewerkt. In 2026 beperkte het parlement de stijging tot 3,5% (wet 60/2026), in plaats van de 9,7% die de oude formule zou geven. Het wordt belast zoals elk loon: 4% naar een pensioenfonds, inkomstenbelasting voor staat en gemeente, min de belastingkorting die iedereen krijgt. De staat betaalt er ook het werkgeversdeel van het pensioen en de socialezekerheidsbelasting (tryggingagjald) op.`,
+    fr: `La paie des ministres, des députés et des hauts fonctionnaires est fixée par la loi et mise à jour chaque 1er juillet. En 2026, le parlement a limité la hausse à 3,5% (loi 60/2026), au lieu des 9,7% que l'ancienne formule aurait donnés. Elle est imposée comme tout salaire : 4% à une caisse de retraite, impôt de l'État et de la commune, moins la réduction d'impôt que tout le monde reçoit. L'État paie aussi dessus la part patronale de retraite et la taxe de sécurité sociale (tryggingagjald).`,
   },
   'bd.minGross': { en: `Ministerial pay`, nl: `Ministerswedde`, fr: `Rémunération de ministre` },
   'bd.stateCost': { en: `Total paid by the state`, nl: `Totaal betaald door de staat`, fr: `Total payé par l'État` },
   'tip.minGross': {
-    en: (pm, min, mp) => `Estimated monthly pay from 1 July 2026: Prime Minister ${pm}, minister ${min}, MP ${mp}.`,
-    nl: (pm, min, mp) => `Geschat maandloon vanaf 1 juli 2026: premier ${pm}, minister ${min}, parlementslid ${mp}.`,
-    fr: (pm, min, mp) => `Paie mensuelle estimée au 1er juillet 2026 : chef du gouvernement ${pm}, ministre ${min}, député ${mp}.`,
+    en: (pm, min, mp) => `Monthly pay since 1 July 2026: Prime Minister ${pm} (estimate), minister ${min}, MP ${mp}.`,
+    nl: (pm, min, mp) => `Maandloon sinds 1 juli 2026: premier ${pm} (schatting), minister ${min}, parlementslid ${mp}.`,
+    fr: (pm, min, mp) => `Paie mensuelle depuis le 1er juillet 2026 : chef du gouvernement ${pm} (estimation), ministre ${min}, député ${mp}.`,
   },
 
   'stat.pm': { en: `Prime Minister`, nl: `Premier`, fr: `Chef du gouvernement` },
   'stat.minister': { en: `Minister`, nl: `Minister`, fr: `Ministre` },
   'stat.mp': { en: `Member of the Althing`, nl: `Lid van de Althing`, fr: `Député à l'Althing` },
   'pol.stat.pm': { en: `Pay set by law, estimate from 1 July 2026`, nl: `Loon bij wet vastgelegd, schatting vanaf 1 juli 2026`, fr: `Rémunération fixée par la loi, estimation au 1er juillet 2026` },
-  'pol.stat.minister': { en: `Pay set by law, estimate from 1 July 2026`, nl: `Loon bij wet vastgelegd, schatting vanaf 1 juli 2026`, fr: `Rémunération fixée par la loi, estimation au 1er juillet 2026` },
-  'pol.stat.mp': { en: `MP base pay (þingfararkaup), estimate from 1 July 2026`, nl: `Basisloon parlementslid (þingfararkaup), schatting vanaf 1 juli 2026`, fr: `Paie de base de député (þingfararkaup), estimation au 1er juillet 2026` },
+  'pol.stat.minister': {
+    en: `Pay since 1 July 2026`,
+    nl: `Loon sinds 1 juli 2026`,
+    fr: `Rémunération depuis le 1er juillet 2026`,
+  },
+  'pol.stat.mp': {
+    en: `MP base pay (þingfararkaup) since 1 July 2026`,
+    nl: `Basisloon parlementslid (þingfararkaup) sinds 1 juli 2026`,
+    fr: `Paie de base de député (þingfararkaup) depuis le 1er juillet 2026`,
+  },
   'polTitle.gov': { en: `Public offices`, nl: `Openbare ambten`, fr: `Fonctions publiques` },
   'pol.cb': { en: `Governor, Central Bank of Iceland`, nl: `Gouverneur, Centrale Bank van IJsland`, fr: `Gouverneur, Banque centrale d'Islande` },
   'polNote.stat': {
@@ -73,61 +84,175 @@ window.TAX_STRINGS = {
     fr: `Imposé comme tout salaire. Le point est leur paie.`,
   },
   'polTipNote.pm': {
-    en: `Estimate: the 2023 pay plus the 2024 and 2025 rises and 3.5% on 1 July 2026. Taxed like any salary; no part of it is tax-free.`,
-    nl: `Schatting: het loon van 2023 plus de stijgingen van 2024 en 2025 en 3,5% op 1 juli 2026. Belast zoals elk loon; geen enkel deel is belastingvrij.`,
-    fr: `Estimation : la paie de 2023 plus les hausses de 2024 et 2025 et 3,5% au 1er juillet 2026. Imposée comme tout salaire ; aucune partie n'est exonérée.`,
+    en: `Estimate: the amount written in the law, raised by the yearly updates up to 3.5% on 1 July 2026. Taxed like any salary.`,
+    nl: `Schatting: het bedrag uit de wet, verhoogd met de jaarlijkse aanpassingen tot en met 3,5% op 1 juli 2026. Belast zoals elk loon.`,
+    fr: `Estimation : le montant inscrit dans la loi, augmenté des mises à jour annuelles jusqu'aux 3,5% du 1er juillet 2026. Imposée comme tout salaire.`,
   },
   'polTipNote.minister': {
-    en: `Estimate: the 2023 pay plus the 2024 and 2025 rises and 3.5% on 1 July 2026. Includes the MP salary when the minister sits in parliament (the Althing).`,
-    nl: `Schatting: het loon van 2023 plus de stijgingen van 2024 en 2025 en 3,5% op 1 juli 2026. Inclusief het parlementsloon als de minister in het parlement (de Althing) zetelt.`,
-    fr: `Estimation : la paie de 2023 plus les hausses de 2024 et 2025 et 3,5% au 1er juillet 2026. Comprend l'indemnité de député quand le ministre siège au parlement (l'Althing).`,
+    en: `The amount paid each month since 1 July 2026, from a written answer to parliament. Taxed like any salary.`,
+    nl: `Het bedrag dat sinds 1 juli 2026 elke maand betaald wordt, uit een schriftelijk antwoord aan het parlement. Belast zoals elk loon.`,
+    fr: `Le montant versé chaque mois depuis le 1er juillet 2026, tiré d'une réponse écrite au parlement. Imposé comme tout salaire.`,
   },
   'polTipNote.mp': {
-    en: `Estimate of an MP's base pay. The Speaker, committee chairs and party leaders get extra. Travel and housing costs are paid back on top.`,
-    nl: `Schatting van het basisloon van een parlementslid. De voorzitter, commissievoorzitters en partijleiders krijgen extra. Reis- en woonkosten worden er bovenop terugbetaald.`,
-    fr: `Estimation de la paie de base d'un député. Le président, les présidents de commission et les chefs de parti touchent un supplément. Les frais de déplacement et de logement sont remboursés en plus.`,
+    en: `An MP's base pay. The Speaker, committee chairs and party leaders get extra. Travel and housing costs are paid back on top.`,
+    nl: `Het basisloon van een parlementslid. De voorzitter, commissievoorzitters en partijleiders krijgen extra. Reis- en woonkosten worden er bovenop terugbetaald.`,
+    fr: `La paie de base d'un député. Le président, les présidents de commission et les chefs de parti touchent un supplément. Les frais de déplacement et de logement sont remboursés en plus.`,
   },
   'polTipNote.cb': {
-    en: `Governor since 2019. Estimate from the 2023 pay for the job, raised the same way as MPs' pay.`,
-    nl: `Gouverneur sinds 2019. Schatting op basis van het loon van 2023 voor de functie, op dezelfde manier verhoogd als het loon van parlementsleden.`,
-    fr: `Gouverneur depuis 2019. Estimation à partir de la paie 2023 du poste, augmentée comme celle des députés.`,
+    en: `Governor since 2019. Estimate: the amount in the central bank law, raised by the same yearly updates as MPs' pay.`,
+    nl: `Gouverneur sinds 2019. Schatting: het bedrag uit de wet op de centrale bank, met dezelfde jaarlijkse aanpassingen als het loon van parlementsleden.`,
+    fr: `Gouverneur depuis 2019. Estimation : le montant de la loi sur la banque centrale, avec les mêmes mises à jour annuelles que la paie des députés.`,
   },
   polNote: {
     en: links => `Hover a name for details, click to zoom in on it. Pay is yearly, shown on the chart as the yearly amount divided by 12. Their pay is taxed like yours, so each one sits at their own gross pay. Sources: ${links}.`,
     nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Het loon is jaarlijks, op de grafiek getoond als jaarbedrag gedeeld door 12. Hun loon wordt belast zoals het jouwe, dus iedereen staat op zijn eigen brutoloon. Bronnen: ${links}.`,
     fr: links => `Survolez un nom pour les détails, cliquez pour zoomer. La paie est annuelle, placée sur le graphique en montant annuel divisé par 12. Elle est imposée comme la vôtre : chacun est placé à son propre brut. Sources : ${links}.`,
   },
+  'zone.start': {
+    en: `Income tax and fees start`,
+    nl: `Belasting en bijdragen beginnen`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.start': {
+    en: z => `What starts at ${z.from}?`,
+    nl: z => `Wat begint er bij ${z.from}?`,
+    fr: z => `Qu'est-ce qui commence à ${z.from} ?`,
+  },
+  'zoneBody.start': {
+    en: (z, pf, fees) => `Two things at once. Below this point the tax discount of ${pf} a year cancels all income tax. Above it, state and town tax are due on every extra krona. And from almost the same income, two flat fees (public broadcasting and elderly care homes) are due in full: ${fees} a year. The fees make the short peak. The income tax stays.`,
+    nl: (z, pf, fees) => `Twee dingen tegelijk. Onder dit punt heft de belastingkorting van ${pf} per jaar alle inkomstenbelasting op. Erboven betaal je staats- en gemeentebelasting op elke extra kroon. En vanaf bijna hetzelfde inkomen zijn twee vaste bijdragen (publieke omroep en ouderenzorg) meteen volledig verschuldigd: ${fees} per jaar. De bijdragen geven de korte piek. De inkomstenbelasting blijft.`,
+    fr: (z, pf, fees) => `Deux choses à la fois. Sous ce point, la réduction d'impôt de ${pf} par an efface tout l'impôt sur le revenu. Au-dessus, l'impôt de l'État et de la commune touche chaque couronne en plus. Et presque au même revenu, deux redevances fixes (audiovisuel public et maisons de retraite) sont dues en entier : ${fees} par an. Les redevances font le pic court. L'impôt, lui, reste.`,
+  },
+  'zone.fees': {
+    en: `Two flat fees`,
+    nl: `Twee vaste bijdragen`,
+    fr: `Deux redevances fixes`,
+  },
+  'zoneTitle.fees': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.fees': {
+    en: (z, fees, lo) => `Once your own taxable income passes ${lo} a year, two flat fees are due in full: public broadcasting and elderly care homes, ${fees} a year together. They don't grow after that, so the peak is short.`,
+    nl: (z, fees, lo) => `Zodra je eigen belastbaar inkomen boven ${lo} per jaar komt, zijn twee vaste bijdragen volledig verschuldigd: publieke omroep en ouderenzorg, samen ${fees} per jaar. Daarna stijgen ze niet meer, dus de piek is kort.`,
+    fr: (z, fees, lo) => `Dès que votre propre revenu imposable dépasse ${lo} par an, deux redevances fixes sont dues en entier : audiovisuel public et maisons de retraite, ${fees} par an au total. Elles n'augmentent plus ensuite, le pic est donc court.`,
+  },
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, pf, couple) => `Up to here, the tax discount${couple ? ` of both partners` : ` of ${pf} a year`} cancels all income tax. Above it, state and town tax are due on every extra krona.${couple ? ` What your partner can't use of theirs goes to you.` : ``}`,
+    nl: (z, pf, couple) => `Tot hier heft de belastingkorting${couple ? ` van beide partners` : ` van ${pf} per jaar`} alle inkomstenbelasting op. Erboven betaal je staats- en gemeentebelasting op elke extra kroon.${couple ? ` Wat je partner niet kan gebruiken, gaat naar jou.` : ``}`,
+    fr: (z, pf, couple) => `Jusqu'ici, la réduction d'impôt${couple ? ` des deux partenaires` : ` de ${pf} par an`} efface tout l'impôt sur le revenu. Au-dessus, l'impôt de l'État et de la commune touche chaque couronne en plus.${couple ? ` Ce que votre partenaire ne peut pas utiliser vous revient.` : ``}`,
+  },
+  'zone.b2': {
+    en: `Tax step 2`,
+    nl: `Schijf 2`,
+    fr: `Tranche 2`,
+  },
+  'zoneTitle.b2': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b2': {
+    en: (z, b, a, c) => `Your taxable income passes ${b} a year. The state tax on each extra krona goes from ${a} to ${c}. The town tax doesn't change.`,
+    nl: (z, b, a, c) => `Je belastbaar inkomen komt boven ${b} per jaar. De staatsbelasting op elke extra kroon gaat van ${a} naar ${c}. De gemeentebelasting verandert niet.`,
+    fr: (z, b, a, c) => `Votre revenu imposable dépasse ${b} par an. L'impôt d'État sur chaque couronne en plus passe de ${a} à ${c}. L'impôt communal ne change pas.`,
+  },
+  'zone.b3': {
+    en: `Tax step 3`,
+    nl: `Schijf 3`,
+    fr: `Tranche 3`,
+  },
+  'zoneTitle.b3': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.b3': {
+    en: (z, b, a, c, top) => `Your taxable income passes ${b} a year. The state tax on each extra krona goes from ${a} to ${c}. With your town's tax that makes ${top}, the highest rate there is.`,
+    nl: (z, b, a, c, top) => `Je belastbaar inkomen komt boven ${b} per jaar. De staatsbelasting op elke extra kroon gaat van ${a} naar ${c}. Met je gemeentebelasting erbij is dat ${top}, het hoogste tarief dat er is.`,
+    fr: (z, b, a, c, top) => `Votre revenu imposable dépasse ${b} par an. L'impôt d'État sur chaque couronne en plus passe de ${a} à ${c}. Avec l'impôt de votre commune, cela fait ${top}, le taux le plus haut.`,
+  },
+  'zone.fam': {
+    en: `Child benefit shrinks`,
+    nl: `Kinderbijslag daalt`,
+    fr: `Allocations en baisse`,
+  },
+  'zoneTitle.fam': {
+    en: z => `Why does a raise cost more between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom kost opslag meer tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.fam': {
+    en: (z, lo, n, couple) => `Child benefit goes down by 4% of ${couple ? `the couple's combined` : `your`} taxable income above ${lo} a year. The rate is the same for any number of children. At the end of this stretch nothing is left of the benefit for ${n === 1 ? `your child` : `your ${n} children`}, so the extra 4% stops.`,
+    nl: (z, lo, n, couple) => `De kinderbijslag daalt met 4% van ${couple ? `het gezamenlijke belastbaar inkomen van het koppel` : `je belastbaar inkomen`} boven ${lo} per jaar. Het percentage is hetzelfde voor elk aantal kinderen. Aan het einde van dit stuk is er niets meer over van de bijslag voor ${n === 1 ? `je kind` : `je ${n} kinderen`}, dus valt die extra 4% weg.`,
+    fr: (z, lo, n, couple) => `Les allocations familiales baissent de 4% du revenu imposable ${couple ? `total du couple ` : ``}au-delà de ${lo} par an. Le taux est le même quel que soit le nombre d'enfants. Au bout de ce passage, il ne reste rien des allocations pour ${n === 1 ? `votre enfant` : `vos ${n} enfants`}, et ces 4% en plus s'arrêtent.`,
+  },
+  'zone.cap': {
+    en: `No more contributions`,
+    nl: `Geen bijdragen meer`,
+    fr: `Fin des cotisations`,
+  },
+  'zoneTitle.cap': {
+    en: z => `Why does the tax on extra turnover drop at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op extra omzet bij ${z.from}?`,
+    fr: z => `Pourquoi l'impôt sur le chiffre d'affaires en plus baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, ref) => `From here you pay yourself the ${ref} a month the tax office expects. Anything more is profit. It has income tax, but no pension contribution and no social security tax. You also build up no pension on it.`,
+    nl: (z, ref) => `Vanaf hier betaal je jezelf de ${ref} per maand die de belastingdienst verwacht. Alles daarboven is winst. Daarop betaal je inkomstenbelasting, maar geen pensioenbijdrage en geen socialezekerheidsbelasting. Je bouwt er ook geen pensioen mee op.`,
+    fr: (z, ref) => `À partir d'ici, vous vous versez les ${ref} par mois que le fisc attend. Le reste est du bénéfice. Il est soumis à l'impôt sur le revenu, mais pas à la cotisation retraite ni à la taxe de sécurité sociale. Il ne vous donne pas non plus de droits à la retraite.`,
+  },
 
-  bracketTop: { en: `step 2`, nl: `schijf 2`, fr: `tranche 2` },
-  trapTitle: {
-    en: a => `Why is the rate so low below ${a}?`,
-    nl: a => `Waarom is het tarief zo laag onder ${a}?`,
-    fr: a => `Pourquoi le taux est-il si bas sous ${a} ?`,
-  },
-  trapBody: {
-    en: (a, pf, fees) => `Everyone gets a tax discount of ${pf} a year, taken off the state and town income tax you owe. Below ${a} it cancels all of it, so you only pay the 4% to your pension fund. Above that, the discount stays the same while the tax grows, so your overall rate keeps climbing toward the rate on each extra krona. From ${fees}, two flat fees (for public broadcasting and for building elderly care homes) come in all at once.`,
-    nl: (a, pf, fees) => `Iedereen krijgt een belastingkorting van ${pf} per jaar, afgetrokken van de inkomstenbelasting voor staat en gemeente die je verschuldigd bent. Onder ${a} heft ze alles op, dus betaal je enkel de 4% voor je pensioenfonds. Daarboven blijft de korting gelijk terwijl de belasting stijgt, dus klimt je totale tarief naar het tarief op elke extra kroon. Vanaf ${fees} komen er in één keer twee vaste bijdragen bij (voor de publieke omroep en voor de bouw van ouderenzorg).`,
-    fr: (a, pf, fees) => `Tout le monde a une réduction d'impôt de ${pf} par an, retirée de l'impôt de l'État et de la commune que vous devez. Sous ${a}, elle efface tout : vous ne payez que les 4% pour votre caisse de retraite. Au-delà, la réduction reste fixe pendant que l'impôt monte : votre taux global grimpe vers le taux sur chaque couronne en plus. À partir de ${fees}, deux redevances fixes (pour l'audiovisuel public et pour construire des maisons de retraite) arrivent d'un coup.`,
-  },
-  topTitle: {
-    en: (b2, b3) => `Why the steps at ${b2}${b3 ? ` and ${b3}` : ''}?`,
-    nl: (b2, b3) => `Waarom de sprongen bij ${b2}${b3 ? ` en ${b3}` : ''}?`,
-    fr: (b2, b3) => `Pourquoi les marches à ${b2}${b3 ? ` et ${b3}` : ''} ?`,
-  },
-  topBody: {
-    en: (b2, b3, a2, a3) => `From ${b2}, your taxable income passes ${a2} a year and the state rate on each extra krona goes from 16.55% to 23.05%.${b3 ? ` From ${b3} it passes ${a3} and goes to 31.35%.` : ''} The town tax (útsvar) is the same rate on all income, so the highest rate on each extra krona is 31.35% plus your town's rate: 46.32% in Reykjavík.`,
-    nl: (b2, b3, a2, a3) => `Vanaf ${b2} komt je belastbaar inkomen boven ${a2} per jaar en stijgt het staatstarief op elke extra kroon van 16,55% naar 23,05%.${b3 ? ` Vanaf ${b3} komt het boven ${a3} en wordt het 31,35%.` : ''} De gemeentebelasting (útsvar) heeft één tarief op al het inkomen, dus het hoogste tarief op elke extra kroon is 31,35% plus het tarief van je gemeente: 46,32% in Reykjavík.`,
-    fr: (b2, b3, a2, a3) => `À partir de ${b2}, votre revenu imposable dépasse ${a2} par an et le taux de l'État sur chaque couronne en plus passe de 16,55% à 23,05%.${b3 ? ` À partir de ${b3}, il dépasse ${a3} et passe à 31,35%.` : ''} L'impôt communal (útsvar) a un seul taux sur tout le revenu : le taux le plus haut sur chaque couronne en plus est donc 31,35% plus celui de votre commune, soit 46,32% à Reykjavík.`,
-  },
 
   'comp.er': { en: `Employer pension and social security tax`, nl: `Werkgeverspensioen en socialezekerheidsbelasting`, fr: `Retraite patronale et taxe de sécurité sociale` },
   'comp.ee': { en: `Pension contribution (4%)`, nl: `Pensioenbijdrage (4%)`, fr: `Cotisation retraite (4%)` },
+  'comp.sp': {
+    en: `Pension contribution (15.5%)`,
+    nl: `Pensioenbijdrage (15,5%)`,
+    fr: `Cotisation retraite (15,5%)`,
+  },
+  'comp.sf': {
+    en: `Social security tax (tryggingagjald)`,
+    nl: `Socialezekerheidsbelasting (tryggingagjald)`,
+    fr: `Taxe de sécurité sociale (tryggingagjald)`,
+  },
+  'bd.endur': {
+    en: `Pay you set yourself (reiknað endurgjald)`,
+    nl: `Loon dat je jezelf toekent (reiknað endurgjald)`,
+    fr: `Paie que vous vous attribuez (reiknað endurgjald)`,
+  },
+  'bd.profit': {
+    en: `Profit on top of that pay`,
+    nl: `Winst bovenop dat loon`,
+    fr: `Bénéfice au-delà de cette paie`,
+  },
+  'tip.sfBase': {
+    en: `Your pay + the 11.5% pension share`,
+    nl: `Je loon + het pensioendeel van 11,5%`,
+    fr: `Votre paie + la part retraite de 11,5%`,
+  },
   'comp.stat': { en: `State income tax`, nl: `Rijksinkomstenbelasting`, fr: `Impôt d'État sur le revenu` },
   'comp.kom': { en: `Town income tax (útsvar)`, nl: `Gemeentelijke inkomstenbelasting (útsvar)`, fr: `Impôt communal (útsvar)` },
   'comp.fees': { en: `Broadcasting and elderly care fees`, nl: `Omroep- en ouderenzorgbijdrage`, fr: `Redevances audiovisuel et maisons de retraite` },
   'comp.fam': { en: `Child benefit lost because of your pay`, nl: `Kinderbijslag verloren door je loon`, fr: `Allocations familiales perdues à cause de votre paie` },
   'er.pen': { en: `Employer pension contribution`, nl: `Pensioenbijdrage werkgever`, fr: `Cotisation retraite patronale` },
   'er.tg': { en: `Tryggingagjald (social security tax)`, nl: `Tryggingagjald (socialezekerheidsbelasting)`, fr: `Tryggingagjald (taxe de sécurité sociale)` },
+  'er.rehab': {
+    en: `Rehabilitation fund (VIRK)`,
+    nl: `Re-integratiefonds (VIRK)`,
+    fr: `Fonds de réadaptation (VIRK)`,
+  },
   'bd.taxable': { en: `Taxable income`, nl: `Belastbaar inkomen`, fr: `Revenu imposable` },
   'bd.stateGross': { en: `State tax before the discount`, nl: `Staatsbelasting vóór de korting`, fr: `Impôt d'État avant la réduction` },
   'bd.utsGross': { en: `Town tax before the discount`, nl: `Gemeentebelasting vóór de korting`, fr: `Impôt communal avant la réduction` },
@@ -143,9 +268,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: pf => `Married people are taxed separately. But in 2026, if one of them can't use all of their tax discount (${pf}), the rest goes to the other. Child benefit depends on the couple's combined income and is split in two.`,
-    nl: pf => `Getrouwde mensen worden apart belast. Maar in 2026 gaat, als de ene zijn belastingkorting (${pf}) niet volledig kan gebruiken, de rest naar de andere. Kinderbijslag hangt af van het samengetelde inkomen van het koppel en wordt in twee gedeeld.`,
-    fr: pf => `Les personnes mariées sont imposées séparément. Mais en 2026, si l'un ne peut pas utiliser toute sa réduction d'impôt (${pf}), le reste passe à l'autre. Les allocations familiales dépendent du revenu total du couple et sont partagées en deux.`,
+    en: pf => `Each partner is taxed on their own pay. But when one can't use all of their tax discount (${pf} a year), the rest goes to the other. So a couple with one income gets the discount twice. With two incomes, each uses their own. Until 2025 couples could also share tax steps 2 and 3. That ended in 2026. Child benefit depends on both incomes added up.`,
+    nl: pf => `Elke partner wordt op zijn eigen loon belast. Maar kan de ene zijn belastingkorting (${pf} per jaar) niet volledig gebruiken, dan gaat de rest naar de andere. Een koppel met één inkomen krijgt de korting dus twee keer. Met twee inkomens gebruikt elk zijn eigen korting. Tot 2025 konden koppels ook schijf 2 en 3 delen. Dat is in 2026 afgeschaft. De kinderbijslag hangt af van beide inkomens samen.`,
+    fr: pf => `Chaque partenaire est imposé sur sa propre paie. Mais si l'un ne peut pas utiliser toute sa réduction d'impôt (${pf} par an), le reste passe à l'autre. Un couple avec un seul revenu a donc la réduction deux fois. Avec deux revenus, chacun utilise la sienne. Jusqu'en 2025, les couples pouvaient aussi partager les tranches 2 et 3. C'est fini depuis 2026. Les allocations familiales dépendent des deux revenus additionnés.`,
   },
   'tip.jointCalc': {
     en: `Your share is what the couple pays with your pay, minus what the couple would pay if you earned nothing. That is because otherwise your unused discount would lower your partner's tax.`,
@@ -163,9 +288,9 @@ window.TAX_STRINGS = {
     fr: `Salaire brut plus la part patronale de retraite et la taxe de sécurité sociale (tryggingagjald).`,
   },
   'tip.er': {
-    en: `Your employer puts at least 11.5% of your pay into your pension fund, and pays 6.35% social security tax (tryggingagjald) to the state: 4.90% general social security, 1.35% unemployment insurance, and 0.05% each for a fund that guarantees unpaid wages and a market fee.`,
-    nl: `Je werkgever stort minstens 11,5% van je loon in je pensioenfonds, en betaalt 6,35% socialezekerheidsbelasting (tryggingagjald) aan de staat: 4,90% algemene sociale zekerheid, 1,35% werkloosheidsverzekering, en elk 0,05% voor een fonds dat onbetaalde lonen waarborgt en een marktbijdrage.`,
-    fr: `L'employeur verse au moins 11,5% de votre paie à votre caisse de retraite, et paie 6,35% de taxe de sécurité sociale (tryggingagjald) à l'État : 4,90% de sécurité sociale générale, 1,35% d'assurance chômage, et 0,05% chacun pour un fonds qui garantit les salaires impayés et une contribution de marché.`,
+    en: `Your employer puts at least 11.5% of your pay into your pension fund. It also pays 6.35% social security tax (tryggingagjald) to the state, on your pay and on that pension share: 4.90% general social security, 1.35% unemployment insurance, and 0.05% each for a fund that guarantees unpaid wages and a market fee. A last 0.10% goes to the fund that helps sick workers back to work (VIRK).`,
+    nl: `Je werkgever stort minstens 11,5% van je loon in je pensioenfonds. Hij betaalt ook 6,35% socialezekerheidsbelasting (tryggingagjald) aan de staat, op je loon en op dat pensioendeel: 4,90% algemene sociale zekerheid, 1,35% werkloosheidsverzekering, en elk 0,05% voor een fonds dat onbetaalde lonen waarborgt en een marktbijdrage. Een laatste 0,10% gaat naar het fonds dat zieke werknemers weer aan het werk helpt (VIRK).`,
+    fr: `L'employeur verse au moins 11,5% de votre paie à votre caisse de retraite. Il paie aussi 6,35% de taxe de sécurité sociale (tryggingagjald) à l'État, sur votre paie et sur cette part de retraite : 4,90% de sécurité sociale générale, 1,35% d'assurance chômage, et 0,05% chacun pour un fonds qui garantit les salaires impayés et une contribution de marché. Un dernier 0,10% va au fonds qui aide les salariés malades à reprendre le travail (VIRK).`,
   },
   'tip.erM': {
     en: `Union agreements also make employers pay into union funds (sick pay, holiday homes, training, about 1.5%), and often add 2% when you save extra for your pension. These are left out.`,
@@ -226,20 +351,70 @@ window.TAX_STRINGS = {
     nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min de 4% pensioen, min staatsbelasting, min gemeentebelasting, min de twee bijdragen, min de kinderbijslag die je verliest.`,
     fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins les 4% de retraite, moins l'impôt d'État, moins l'impôt communal, moins les deux redevances, moins les allocations perdues.`,
   },
+  'fl.sole': {
+    en: `Sole trader`,
+    nl: `Eenmanszaak`,
+    fr: `Entreprise individuelle`,
+  },
+  'flHint.sole': {
+    en: `Einstaklingsrekstur: you invoice in your own name and pay yourself a set wage, taxed like a salary.`,
+    nl: `Einstaklingsrekstur: je factureert op eigen naam en kent jezelf een loon toe, belast zoals elk loon.`,
+    fr: `Einstaklingsrekstur : vous facturez à votre nom et vous vous attribuez une paie, imposée comme un salaire.`,
+  },
+  'flTip.sole': {
+    en: `The tax office expects you to pay yourself what someone else would pay you for the same work (reiknað endurgjald). You pay both pension shares and the social security tax on that pay. Profit above it only has income tax. Many freelancers use their own company (ehf.) instead. That is not modelled here.`,
+    nl: `De belastingdienst verwacht dat je jezelf betaalt wat een ander je voor hetzelfde werk zou betalen (reiknað endurgjald). Op dat loon betaal je beide pensioendelen en de socialezekerheidsbelasting. Op de winst daarboven betaal je alleen inkomstenbelasting. Veel zelfstandigen werken met een eigen vennootschap (ehf.). Die is hier niet nagebouwd.`,
+    fr: `Le fisc attend que vous vous versiez ce qu'un autre vous paierait pour le même travail (reiknað endurgjald). Sur cette paie, vous payez les deux parts de retraite et la taxe de sécurité sociale. Le bénéfice au-delà n'a que l'impôt sur le revenu. Beaucoup d'indépendants passent par leur propre société (ehf.). Elle n'est pas calculée ici.`,
+  },
+  'f.tip.komRule': {
+    en: (lo, hi, avg) => `Each town sets its own income tax (útsvar), between ${lo} and ${hi} in 2026. The legal maximum is 14.97% and almost all towns charge it. Your monthly advance payments use the average, ${avg}; the difference is settled in the yearly tax bill.`,
+    nl: (lo, hi, avg) => `Elke gemeente legt haar eigen inkomstenbelasting (útsvar) vast, tussen ${lo} en ${hi} in 2026. Het wettelijke maximum is 14,97% en bijna alle gemeenten vragen dat. Je maandelijkse voorschotten gebruiken het gemiddelde, ${avg}; het verschil wordt in de jaarlijkse aanslag verrekend.`,
+    fr: (lo, hi, avg) => `Chaque commune fixe son impôt sur le revenu (útsvar), entre ${lo} et ${hi} en 2026. Le maximum légal est de 14,97% et presque toutes l'appliquent. Vos acomptes mensuels utilisent la moyenne, ${avg} ; la différence est réglée dans l'avis d'impôt annuel.`,
+  },
+  'f.tip.endur': {
+    en: ref => `The tax office publishes a minimum for each trade. This page uses ${ref} a month, the lowest one for specialists (group A). If your turnover can't carry that, the page takes the highest pay it can carry once contributions are paid.`,
+    nl: ref => `De belastingdienst publiceert een minimum per beroep. Deze pagina gebruikt ${ref} per maand, het laagste voor specialisten (groep A). Is je omzet daarvoor te laag, dan neemt de pagina het hoogste loon dat na de bijdragen nog kan.`,
+    fr: ref => `Le fisc publie un minimum par métier. Cette page utilise ${ref} par mois, le plus bas pour les spécialistes (groupe A). Si votre chiffre d'affaires ne suffit pas, la page prend la paie la plus haute possible une fois les cotisations payées.`,
+  },
+  'f.tip.sp': {
+    en: `You pay both shares yourself: 4% and 11.5% of the pay you set yourself, plus 0.10% for the rehabilitation fund (VIRK). None of it is taxed as income. Profit above that pay has no pension contribution.`,
+    nl: `Je betaalt beide delen zelf: 4% en 11,5% van het loon dat je jezelf toekent, plus 0,10% voor het re-integratiefonds (VIRK). Op dat geld betaal je geen inkomstenbelasting. Op winst boven dat loon is er geen pensioenbijdrage.`,
+    fr: `Vous payez les deux parts vous-même : 4% et 11,5% de la paie que vous vous attribuez, plus 0,10% pour le fonds de réadaptation (VIRK). Rien de tout cela n'est imposé comme revenu. Le bénéfice au-delà de cette paie n'a pas de cotisation retraite.`,
+  },
+  'f.tip.sf': {
+    en: `6.35% of the pay you set yourself plus its 11.5% pension share. It counts as a business cost, so it is not taxed as income. Profit above that pay is outside it.`,
+    nl: `6,35% van het loon dat je jezelf toekent plus het pensioendeel van 11,5%. Het telt als beroepskost, dus je betaalt er geen inkomstenbelasting op. Winst boven dat loon valt erbuiten.`,
+    fr: `6,35% de la paie que vous vous attribuez plus sa part retraite de 11,5%. C'est une charge de l'activité, donc pas imposée comme revenu. Le bénéfice au-delà de cette paie n'y est pas soumis.`,
+  },
+  'f.tip.profit': {
+    en: `What is left of your turnover after your pay, your pension and the social security tax. It is added to your pay and gets the same state and town income tax.`,
+    nl: `Wat er van je omzet overblijft na je loon, je pensioen en de socialezekerheidsbelasting. Het komt bij je loon en krijgt dezelfde inkomstenbelasting voor staat en gemeente.`,
+    fr: `Ce qui reste de votre chiffre d'affaires après votre paie, votre retraite et la taxe de sécurité sociale. Il s'ajoute à votre paie et subit le même impôt de l'État et de la commune.`,
+  },
+  'f.tip.taxable': {
+    en: `The pay you set yourself, minus the 4% pension share, plus any profit. Both the state tax and the town tax are charged on this.`,
+    nl: `Het loon dat je jezelf toekent, min het pensioendeel van 4%, plus de winst. Zowel de staats- als de gemeentebelasting worden hierop berekend.`,
+    fr: `La paie que vous vous attribuez, moins la part retraite de 4%, plus le bénéfice. L'impôt de l'État et celui de la commune portent sur ce montant.`,
+  },
+  'f.tip.net': {
+    en: `Your turnover minus pension, social security tax, state tax, town tax, the two fees and any child benefit you lose.`,
+    nl: `Je omzet min pensioen, socialezekerheidsbelasting, staatsbelasting, gemeentebelasting, de twee bijdragen en de kinderbijslag die je verliest.`,
+    fr: `Votre chiffre d'affaires moins la retraite, la taxe de sécurité sociale, l'impôt d'État, l'impôt communal, les deux redevances et les allocations perdues.`,
+  },
 
   refEyebrow: { en: `Rules used · income year 2026`, nl: `Gebruikte regels · inkomstenjaar 2026`, fr: `Règles utilisées · revenus 2026` },
   'ref.er': {
     en: { h: `1 · Pension and employer charges`, li: [
       `Pension: <span class="num">4%</span> from you (not taxed), at least <span class="num">11.5%</span> from your employer.`,
-      `Social security tax (tryggingagjald) <span class="num">6.35%</span> of wages, paid by the employer.`,
+      `Social security tax (tryggingagjald) <span class="num">6.35%</span> of wages and of that 11.5%, plus 0.10% for the rehabilitation fund, paid by the employer.`,
     ] },
     nl: { h: `1 · Pensioen en werkgeverslasten`, li: [
       `Pensioen: <span class="num">4%</span> van jou (niet belast), minstens <span class="num">11,5%</span> van je werkgever.`,
-      `Socialezekerheidsbelasting (tryggingagjald) <span class="num">6,35%</span> van het loon, betaald door de werkgever.`,
+      `Socialezekerheidsbelasting (tryggingagjald) <span class="num">6,35%</span> van het loon en van die 11,5%, plus 0,10% voor het re-integratiefonds, betaald door de werkgever.`,
     ] },
     fr: { h: `1 · Retraite et charges patronales`, li: [
       `Retraite : <span class="num">4%</span> pour vous (non imposés), au moins <span class="num">11,5%</span> pour l'employeur.`,
-      `Taxe de sécurité sociale (tryggingagjald) de <span class="num">6,35%</span> des salaires, payée par l'employeur.`,
+      `Taxe de sécurité sociale (tryggingagjald) de <span class="num">6,35%</span> des salaires et de ces 11,5%, plus 0,10% pour le fonds de réadaptation, payés par l'employeur.`,
     ] },
   },
   'ref.taxable': {
@@ -276,28 +451,28 @@ window.TAX_STRINGS = {
   'ref.credit': {
     en: { h: `4 · Tax discount and fees`, li: [
       `Tax discount for everyone: <span class="num">kr 869,898</span> a year (kr 72,492 a month), off state tax first, then town tax. Nothing is due on pay up to about kr 240,000 a month.`,
-      `Broadcasting fee kr 22,200 and elderly care fund fee kr 14,614, per person aged 16 to 69 with income above kr 2,617,618.`,
+      `Broadcasting fee kr 22,200 and elderly care fund fee kr 14,614, per person aged 16 to 69 with income above kr 2,762,458.`,
     ] },
     nl: { h: `4 · Belastingkorting en bijdragen`, li: [
       `Belastingkorting voor iedereen: <span class="num">kr 869.898</span> per jaar (kr 72.492 per maand), eerst van de staatsbelasting, dan van de gemeentebelasting. Tot ongeveer kr 240.000 loon per maand is niets verschuldigd.`,
-      `Omroepbijdrage kr 22.200 en ouderenzorgbijdrage kr 14.614, per persoon van 16 tot 69 met een inkomen boven kr 2.617.618.`,
+      `Omroepbijdrage kr 22.200 en ouderenzorgbijdrage kr 14.614, per persoon van 16 tot 69 met een inkomen boven kr 2.762.458.`,
     ] },
     fr: { h: `4 · Réduction d'impôt et redevances`, li: [
       `Réduction d'impôt pour tous : <span class="num">869 898 kr</span> par an (72 492 kr par mois), d'abord sur l'impôt d'État, puis sur l'impôt communal. Rien n'est dû jusqu'à environ 240 000 kr de paie par mois.`,
-      `Redevance audiovisuelle de 22 200 kr et redevance maisons de retraite de 14 614 kr, par personne de 16 à 69 ans dont le revenu dépasse 2 617 618 kr.`,
+      `Redevance audiovisuelle de 22 200 kr et redevance maisons de retraite de 14 614 kr, par personne de 16 à 69 ans dont le revenu dépasse 2 762 458 kr.`,
     ] },
   },
   'ref.couple': {
     en: { h: `5 · Couples`, li: [
-      `Married and registered couples are taxed separately. In 2026, all of an unused tax discount goes to the other partner.`,
+      `Married and registered couples are taxed separately. All of an unused tax discount goes to the other partner, so a couple with one income gets it twice. Sharing tax steps 2 and 3 ended in 2026.`,
       `Here, your tax is what the couple pays minus what the couple would pay if you earned nothing.`,
     ] },
     nl: { h: `5 · Koppels`, li: [
-      `Getrouwde en geregistreerde koppels worden apart belast. In 2026 gaat een ongebruikte belastingkorting volledig naar de andere partner.`,
+      `Getrouwde en geregistreerde koppels worden apart belast. Een ongebruikte belastingkorting gaat volledig naar de andere partner, dus een koppel met één inkomen krijgt ze twee keer. Schijf 2 en 3 delen kan sinds 2026 niet meer.`,
       `Hier is jouw belasting wat het koppel betaalt min wat het koppel zou betalen als jij niets verdiende.`,
     ] },
     fr: { h: `5 · Couples`, li: [
-      `Les couples mariés et enregistrés sont imposés séparément. En 2026, toute la réduction d'impôt inutilisée passe à l'autre partenaire.`,
+      `Les couples mariés et enregistrés sont imposés séparément. Toute la réduction d'impôt inutilisée passe à l'autre partenaire : un couple avec un seul revenu l'a donc deux fois. Le partage des tranches 2 et 3 a pris fin en 2026.`,
       `Ici, votre impôt est ce que paie le couple moins ce qu'il paierait si vous ne gagniez rien.`,
     ] },
   },
@@ -315,31 +490,48 @@ window.TAX_STRINGS = {
       `Réduites de <span class="num">4%</span> du revenu au-delà de 5 844 000 kr (seul) ou 11 688 000 kr (couple, revenu total).`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `7 · Freelancers`, li: [
+      `Sole trader: pay yourself at least what the tax office expects for your trade; <span class="num">kr 1,199,000</span> a month here.`,
+      `On that pay: pension <span class="num">15.5%</span>, rehabilitation fund 0.10%, and tryggingagjald <span class="num">6.35%</span> of the pay plus its 11.5% pension share.`,
+      `Profit above it: state and town income tax only.`,
+    ] },
+    nl: { h: `7 · Zelfstandigen`, li: [
+      `Eenmanszaak: betaal jezelf minstens wat de belastingdienst voor je beroep verwacht; hier <span class="num">kr 1.199.000</span> per maand.`,
+      `Op dat loon: pensioen <span class="num">15,5%</span>, re-integratiefonds 0,10%, en tryggingagjald <span class="num">6,35%</span> van het loon plus het pensioendeel van 11,5%.`,
+      `Winst daarboven: alleen inkomstenbelasting voor staat en gemeente.`,
+    ] },
+    fr: { h: `7 · Indépendants`, li: [
+      `Entreprise individuelle : versez-vous au moins ce que le fisc attend pour votre métier ; ici <span class="num">1 199 000 kr</span> par mois.`,
+      `Sur cette paie : retraite <span class="num">15,5%</span>, fonds de réadaptation 0,10%, et tryggingagjald <span class="num">6,35%</span> de la paie plus sa part retraite de 11,5%.`,
+      `Bénéfice au-delà : seulement l'impôt de l'État et de la commune.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `Standard rate <span class="num">24%</span>, applied to all of your net pay as if you spent all of it.`,
       `The VAT hidden in a price = price × 24 / 124 = <span class="num">19.35%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">24%</span>, toegepast op je hele nettoloon alsof je het helemaal uitgeeft.`,
       `De btw verstopt in een prijs = prijs × 24 / 124 = <span class="num">19,35%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `Taux normal de <span class="num">24%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement.`,
       `La TVA cachée dans un prix = prix × 24 / 124 = <span class="num">19,35%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Ministers and MPs`, li: [
-      `Pay set by law 79/2019 and raised every 1 July: +3.5% in 2026 (law 60/2026). Estimates from 1 July 2026: Prime Minister <span class="num">kr 3.33 million</span> a month, minister kr 3.01 million, MP kr 1.65 million.`,
+    en: { h: `9 · Ministers and MPs`, li: [
+      `Pay set by law and raised every 1 July: +3.5% in 2026 (law 60/2026). Since 1 July 2026: Prime Minister about <span class="num">kr 3.00 million</span> a month (estimate), minister kr 2,718,270, MP kr 1,667,683.`,
       `Taxed like any salary. MPs' travel and housing costs are paid back separately.`,
     ] },
-    nl: { h: `8 · Ministers en parlementsleden`, li: [
-      `Loon vastgelegd bij wet 79/2019 en elk jaar op 1 juli verhoogd: +3,5% in 2026 (wet 60/2026). Schattingen vanaf 1 juli 2026: premier <span class="num">kr 3,33 miljoen</span> per maand, minister kr 3,01 miljoen, parlementslid kr 1,65 miljoen.`,
+    nl: { h: `9 · Ministers en parlementsleden`, li: [
+      `Loon vastgelegd bij wet en elk jaar op 1 juli verhoogd: +3,5% in 2026 (wet 60/2026). Sinds 1 juli 2026: premier ongeveer <span class="num">kr 3,00 miljoen</span> per maand (schatting), minister kr 2.718.270, parlementslid kr 1.667.683.`,
       `Belast zoals elk loon. Reis- en woonkosten van parlementsleden worden apart terugbetaald.`,
     ] },
-    fr: { h: `8 · Ministres et députés`, li: [
-      `Paie fixée par la loi 79/2019 et augmentée chaque 1er juillet : +3,5% en 2026 (loi 60/2026). Estimations au 1er juillet 2026 : chef du gouvernement <span class="num">3,33 millions kr</span> par mois, ministre 3,01 millions kr, député 1,65 million kr.`,
+    fr: { h: `9 · Ministres et députés`, li: [
+      `Paie fixée par la loi et augmentée chaque 1er juillet : +3,5% en 2026 (loi 60/2026). Depuis le 1er juillet 2026 : chef du gouvernement environ <span class="num">3,00 millions kr</span> par mois (estimation), ministre 2 718 270 kr, député 1 667 683 kr.`,
       `Imposée comme tout salaire. Les frais de déplacement et de logement des députés sont remboursés à part.`,
     ] },
   },
@@ -380,33 +572,92 @@ window.TAX_STRINGS = {
   'src.vat': { en: `PwC: Iceland, VAT`, nl: `PwC: IJsland, btw`, fr: `PwC : Islande, TVA` },
   'src.wages': { en: `Statistics Iceland: earnings 2025`, nl: `Statistics Iceland: lonen 2025`, fr: `Statistics Iceland : salaires 2025` },
   'src.minPay': { en: `Government: officials' pay update 2026`, nl: `Regering: loonaanpassing ambtsdragers 2026`, fr: `Gouvernement : hausse des rémunérations 2026` },
-  'src.pay2023': { en: `Wikipedia: officials' pay in Iceland`, nl: `Wikipedia: lonen van ambtsdragers in IJsland`, fr: `Wikipédia : rémunérations publiques en Islande` },
+  'src.mpPay': {
+    en: `Althingi: MPs' pay`,
+    nl: `Althingi: loon parlementsleden`,
+    fr: `Althingi : paie des députés`,
+  },
+  'src.ministerPay': {
+    en: `Althingi: answer on ministers' pay 2026`,
+    nl: `Althingi: antwoord over ministerlonen 2026`,
+    fr: `Althingi : réponse sur la paie des ministres 2026`,
+  },
+  'src.pmPay': {
+    en: `Government Offices Act 115/2011`,
+    nl: `Wet op de regeringsdiensten 115/2011`,
+    fr: `Loi 115/2011 sur les services du gouvernement`,
+  },
+  'src.cbPay': {
+    en: `Central Bank Act 92/2019`,
+    nl: `Wet op de centrale bank 92/2019`,
+    fr: `Loi 92/2019 sur la banque centrale`,
+  },
+  'src.changes': {
+    en: `Government: tax changes 2026`,
+    nl: `Regering: belastingwijzigingen 2026`,
+    fr: `Gouvernement : changements fiscaux 2026`,
+  },
+  'src.tgBase': {
+    en: `Skatturinn: what tryggingagjald is charged on`,
+    nl: `Skatturinn: waarop tryggingagjald geldt`,
+    fr: `Skatturinn : assiette du tryggingagjald`,
+  },
+  'src.rehab': {
+    en: `Act 60/2012: rehabilitation fund`,
+    nl: `Wet 60/2012: re-integratiefonds`,
+    fr: `Loi 60/2012 : fonds de réadaptation`,
+  },
+  'src.endur': {
+    en: `Skatturinn: reiknað endurgjald 2026`,
+    nl: `Skatturinn: reiknað endurgjald 2026`,
+    fr: `Skatturinn : reiknað endurgjald 2026`,
+  },
+  'src.flPens': {
+    en: `Lífeyrismál: pension for the self-employed`,
+    nl: `Lífeyrismál: pensioen voor zelfstandigen`,
+    fr: `Lífeyrismál : retraite des indépendants`,
+  },
+  'src.next': {
+    en: `Government: withholding changes 2027`,
+    nl: `Regering: wijzigingen inhouding 2027`,
+    fr: `Gouvernement : retenue à la source 2027`,
+  },
 
   // Known gaps and caveats
-  'gap.noCheck': {
-    en: `Researched without searching the web, and no take-home pay was checked against the tax office's (Skatturinn) calculator.`,
-    nl: `Opgezocht zonder op het web te zoeken, en geen enkel nettoloon is nagerekend met de rekentool van de belastingdienst (Skatturinn).`,
-    fr: `Recherché sans recherche web, et aucun salaire net n'a été vérifié avec le simulateur du fisc (Skatturinn).`,
-  },
   'gap.polPay': {
-    en: `The pay of politicians and of the central bank governor is estimated: 2023 amounts raised by the 2024 and 2025 updates and 3.5% in July 2026. The parliament website (althingi.is) could not be read to confirm them.`,
-    nl: `Het loon van politici en van de gouverneur van de centrale bank is geschat: bedragen van 2023 verhoogd met de aanpassingen van 2024 en 2025 en 3,5% in juli 2026. De website van het parlement (althingi.is) was niet leesbaar om ze te bevestigen.`,
-    fr: `La paie des politiciens et du gouverneur de la banque centrale est estimée : montants 2023 augmentés par les mises à jour de 2024 et 2025 et 3,5% en juillet 2026. Le site du parlement (althingi.is) était illisible pour les confirmer.`,
-  },
-  'gap.cap35': {
-    en: `The 3.5% limit on the July 2026 rise comes from the government's April 2026 proposal; we assume parliament passed it unchanged.`,
-    nl: `De grens van 3,5% op de stijging van juli 2026 komt uit het regeringsvoorstel van april 2026; we nemen aan dat het parlement het ongewijzigd goedkeurde.`,
-    fr: `La limite de 3,5% de la hausse de juillet 2026 vient de la proposition du gouvernement d'avril 2026 ; on suppose que le parlement l'a adoptée telle quelle.`,
+    en: `The pay of the Prime Minister and of the central bank governor is an estimate: the amount in the law, plus the yearly updates. The same sum gives the published pay of ministers and MPs.`,
+    nl: `Het loon van de premier en van de gouverneur van de centrale bank is een schatting: het bedrag uit de wet, plus de jaarlijkse aanpassingen. Dezelfde berekening geeft het gepubliceerde loon van ministers en parlementsleden.`,
+    fr: `La paie du chef du gouvernement et du gouverneur de la banque centrale est une estimation : le montant de la loi, plus les mises à jour annuelles. Le même calcul donne la paie publiée des ministres et des députés.`,
   },
   'gap.polYear': {
-    en: `The estimated pay from 1 July 2026 is used for the whole year, though January to June was paid at the lower 2025 amount.`,
-    nl: `Het geschatte loon vanaf 1 juli 2026 wordt voor het hele jaar gebruikt, hoewel januari tot juni aan het lagere bedrag van 2025 werd betaald.`,
-    fr: `La paie estimée au 1er juillet 2026 est utilisée pour toute l'année, alors que de janvier à juin c'était le montant plus bas de 2025.`,
+    en: `Public pay since 1 July 2026 is used for the whole year, though January to June was paid at the lower 2025 amount.`,
+    nl: `Het loon van ambtsdragers sinds 1 juli 2026 wordt voor het hele jaar gebruikt, hoewel januari tot juni aan het lagere bedrag van 2025 werd betaald.`,
+    fr: `La rémunération publique en vigueur depuis le 1er juillet 2026 est utilisée pour toute l'année, alors que de janvier à juin c'était le montant plus bas de 2025.`,
   },
-  'gap.famRate': {
-    en: `Child benefit is reduced by 4% of income above the limit, whatever the number of children. The law may use a higher rate for two or more children (not confirmed here).`,
-    nl: `De kinderbijslag wordt verminderd met 4% van het inkomen boven de grens, ongeacht het aantal kinderen. De wet gebruikt mogelijk een hoger percentage vanaf twee kinderen (hier niet bevestigd).`,
-    fr: `Les allocations sont réduites de 4% du revenu au-delà du seuil, quel que soit le nombre d'enfants. La loi prévoit peut-être un taux plus élevé dès deux enfants (non confirmé ici).`,
+  'gap.check': {
+    en: `The page finds the same tax-free wage as the government (kr 239,798 a month at the average town tax). Full take-home pay was not checked against the tax office's calculator, which could not be reached.`,
+    nl: `De pagina vindt hetzelfde belastingvrije loon als de regering (kr 239.798 per maand bij de gemiddelde gemeentebelasting). Het volledige nettoloon is niet nagerekend met de rekentool van de belastingdienst, want die was onbereikbaar.`,
+    fr: `La page trouve le même salaire non imposable que le gouvernement (239 798 kr par mois avec l'impôt communal moyen). Le net complet n'a pas été vérifié avec le simulateur du fisc, qui était injoignable.`,
+  },
+  'gap.famYear': {
+    en: `Child benefit and the two flat fees use the amounts paid in 2026. In reality your 2026 income decides what you get and pay in 2027, when those amounts are a bit higher.`,
+    nl: `De kinderbijslag en de twee vaste bijdragen gebruiken de bedragen van 2026. In werkelijkheid bepaalt je inkomen van 2026 wat je in 2027 krijgt en betaalt, en dan liggen die bedragen iets hoger.`,
+    fr: `Les allocations familiales et les deux redevances utilisent les montants de 2026. En réalité, vos revenus de 2026 décident de ce que vous recevez et payez en 2027, avec des montants un peu plus élevés.`,
+  },
+  'gap.flRef': {
+    en: `Freelancers: the minimum pay depends on your trade and on whether you have staff. Specialists range from kr 1,199,000 to kr 2,397,000 a month, and the page uses the lowest. We could not open the official table to confirm which subgroup it belongs to. A lower amount is possible if you can justify it.`,
+    nl: `Zelfstandigen: het minimumloon hangt af van je beroep en van je personeel. Voor specialisten gaat het van kr 1.199.000 tot kr 2.397.000 per maand, en de pagina gebruikt het laagste. We konden de officiële tabel niet openen om te bevestigen bij welke subgroep het hoort. Een lager bedrag kan als je het kunt verantwoorden.`,
+    fr: `Indépendants : la paie minimum dépend de votre métier et de votre personnel. Pour les spécialistes, elle va de 1 199 000 à 2 397 000 kr par mois, et la page prend la plus basse. Nous n'avons pas pu ouvrir le tableau officiel pour confirmer le sous-groupe. Un montant plus bas est possible si vous pouvez le justifier.`,
+  },
+  'gap.flOut': {
+    en: `Freelancers: your own company (ehf.) with dividends, real business costs, and the small yearly minimum base for tryggingagjald (kr 748,224) are left out. No official worked example was found to check the result.`,
+    nl: `Zelfstandigen: een eigen vennootschap (ehf.) met dividend, echte beroepskosten en de kleine jaarlijkse minimumbasis voor tryggingagjald (kr 748.224) ontbreken. We vonden geen officieel rekenvoorbeeld om het resultaat na te gaan.`,
+    fr: `Indépendants : la société (ehf.) avec dividendes, les vrais frais professionnels et la petite base annuelle minimum du tryggingagjald (748 224 kr) sont laissés de côté. Aucun exemple officiel n'a été trouvé pour vérifier le résultat.`,
+  },
+  'gap.next': {
+    en: `From 1 January 2027 the tax discount is kr 914,974 and the tax steps start at kr 6,287,207 and kr 17,650,965. The rates stay the same. Higher child benefit was also proposed for 2027; we could not confirm the final vote.`,
+    nl: `Vanaf 1 januari 2027 is de belastingkorting kr 914.974 en beginnen de schijven bij kr 6.287.207 en kr 17.650.965. De tarieven blijven gelijk. Er is ook een hogere kinderbijslag voorgesteld voor 2027; de eindstemming konden we niet bevestigen.`,
+    fr: `À partir du 1er janvier 2027, la réduction d'impôt est de 914 974 kr et les tranches commencent à 6 287 207 kr et 17 650 965 kr. Les taux ne changent pas. Des allocations familiales plus élevées ont aussi été proposées pour 2027 ; nous n'avons pas pu confirmer le vote final.`,
   },
   'gap.under7': {
     en: `All children are taken as aged 7 or more. The kr 130,000 extra for a child under 7 is not added.`,

@@ -53,7 +53,7 @@ for p in ['privacy', 'terms']:
 
 for cc, name in COUNTRY.items():
     PAGES[f'tax/{cc}/index.html'] = (None, (
-        f'{cap(name)} {flag(cc)}, income year 2026: what an employee keeps after income tax, social contributions and VAT, '
+        f'{cap(name)} {flag(cc)}, income year 2026: what an employee or a freelancer keeps after income tax, social contributions and VAT, '
         'what the employer pays, and how it compares with the minimum, median and average wage.'))
     PAGES[f'tax/{cc}/inheritance/index.html'] = (None, (
         f'{cap(name)} {flag(cc)}: inheritance tax owed by each heir, by relationship to the deceased and amount inherited, '

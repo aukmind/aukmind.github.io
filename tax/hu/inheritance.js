@@ -5,7 +5,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const EXEMPT = ['partner', 'lineal', 'sibling'];
   const COLORS = { partner: '--r-partner', lineal: '--r-child', sibling: '--r-sibling', step: '--r-relative', other: '--r-other' };
   const SOURCES = [
-    ['itv', 'https://net.jogtar.hu/jogszabaly?docid=99000093.tv'],
+    ['itv', 'https://njt.jog.gov.hu/jogszabaly/1990-93-00-00'],
     ['nav', 'https://nav.gov.hu/ado/illetek'],
     ['bank360', 'https://bank360.hu/blog/orokosodesi-illetek'],
   ];

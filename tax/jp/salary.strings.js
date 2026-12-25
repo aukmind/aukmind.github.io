@@ -1,6 +1,7 @@
 window.TAX_STRINGS = {
   title: { en: `Japanese Buying Power`, nl: `Japanse koopkracht`, fr: `Pouvoir d'achat au Japon` },
   eyebrow: { en: `Japan · income 2026 · employee`, nl: `Japan · inkomen 2026 · werknemer`, fr: `Japon · revenus 2026 · salarié` },
+  'f.eyebrow': { en: `Japan · income 2026 · freelancer`, nl: `Japan · inkomen 2026 · zelfstandige`, fr: `Japon · revenus 2026 · indépendant` },
   eyebrowMinister: { en: `Japan · income 2026 · Diet and government`, nl: `Japan · inkomen 2026 · parlement en regering`, fr: `Japon · revenus 2026 · Diète et gouvernement` },
   lead: {
     en: `Every tax on a Japanese salary in 2026, from what your employer pays to what you can buy. National income tax with its reconstruction surtax, a flat 10% resident tax, and social insurance split half and half with your employer.`,
@@ -9,11 +10,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Married. Each spouse pays their own tax, but one can lower their tax by claiming the other while the other earns little. We count children as under 16, an age that gives no tax break.`,
-    nl: `Gehuwd. Elke echtgenoot betaalt eigen belasting, maar de ene kan zijn belasting verlagen door de andere ten laste te nemen zolang die weinig verdient. We rekenen kinderen als jonger dan 16, een leeftijd die geen belastingvoordeel geeft.`,
-    fr: `Marié(e). Chaque conjoint paie son propre impôt, mais l'un peut réduire le sien en déclarant l'autre à charge tant qu'il gagne peu. On compte les enfants comme ayant moins de 16 ans, un âge qui ne donne aucun avantage fiscal.`,
+    en: `Married. Each spouse pays their own tax, but one can take money off their taxed income while the other earns little. A freelancer with a spouse who earns nothing also pays that spouse's pension and health insurance.`,
+    nl: `Gehuwd. Elke echtgenoot betaalt eigen belasting, maar de ene mag een bedrag van zijn belaste inkomen aftrekken zolang de andere weinig verdient. Een zelfstandige met een echtgenoot zonder inkomen betaalt ook diens pensioen en ziekteverzekering.`,
+    fr: `Marié(e). Chaque conjoint paie son propre impôt, mais l'un peut retirer un montant de son revenu imposé tant que l'autre gagne peu. Un indépendant dont le conjoint n'a pas de revenu paie aussi la retraite et l'assurance maladie de ce conjoint.`,
   },
   commune: { en: `Prefecture (health insurance rate)`, nl: `Prefectuur (ziekteverzekeringstarief)`, fr: `Préfecture (taux d'assurance maladie)` },
   searchCommune: { en: `Search a prefecture`, nl: `Zoek een prefectuur`, fr: `Rechercher une préfecture` },
@@ -53,9 +53,9 @@ window.TAX_STRINGS = {
     fr: `Rémunération de l'année : mensuel × 12, plus les deux primes versées à la fin de chaque semestre. S'y ajoutent 1 000 000 ¥ par mois pour les frais, sans impôt.`,
   },
   'tip.ministerRules': {
-    en: `The law gives the Prime Minister ¥2,095,000 a month, a minister ¥1,528,000 and a senior vice-minister ¥1,466,000. A Diet member in government normally gets the gap between that and their Diet pay as an extra. But a rule added in December 2025 stops that extra "for the time being". So the Prime Minister and ministers who sit in the Diet get the same as any member: ¥1,294,000 a month, two bonuses a year (about ¥6.35 million in all), and ¥1,000,000 a month tax-free for research, publicity and housing. A minister who isn't in the Diet still gets the full minister's pay.`,
-    nl: `De wet geeft de premier ¥ 2.095.000 per maand, een minister ¥ 1.528.000 en een viceminister ¥ 1.466.000. Een parlementslid in de regering krijgt normaal het verschil met zijn parlementsloon als extra. Maar een regel uit december 2025 schort dat extra "voorlopig" op. De premier en ministers die in de Diète zetelen, krijgen dus hetzelfde als elk lid: ¥ 1.294.000 per maand, twee bonussen per jaar (samen ongeveer ¥ 6,35 miljoen) en ¥ 1.000.000 per maand belastingvrij voor onderzoek, communicatie en huisvesting. Een minister die niet in de Diète zit, krijgt nog het volle ministersloon.`,
-    fr: `La loi accorde au Premier ministre 2 095 000 ¥ par mois, à un ministre 1 528 000 ¥ et à un vice-ministre 1 466 000 ¥. Un parlementaire au gouvernement reçoit normalement en plus l'écart avec son indemnité de la Diète. Mais une règle ajoutée en décembre 2025 suspend ce supplément « pour le moment ». Le Premier ministre et les ministres qui siègent à la Diète touchent donc comme tout membre : 1 294 000 ¥ par mois, deux primes par an (environ 6,35 millions ¥ au total) et 1 000 000 ¥ par mois sans impôt pour la recherche, la communication et le logement. Un ministre qui n'est pas à la Diète garde la paie complète de ministre.`,
+    en: `The law gives the Prime Minister ¥2,158,000 a month, a minister ¥1,574,000 and a senior vice-minister ¥1,510,000. A Diet member in government normally gets the gap between that and their Diet pay as an extra. But a rule added in December 2025 stops that extra "for the time being". So the Prime Minister and ministers who sit in the Diet get the same as any member: ¥1,294,000 a month, two bonuses a year (about ¥6.38 million in all), and ¥1,000,000 a month tax-free for research, publicity and housing. A minister who isn't in the Diet still gets the full minister's pay.`,
+    nl: `De wet geeft de premier ¥ 2.158.000 per maand, een minister ¥ 1.574.000 en een viceminister ¥ 1.510.000. Een parlementslid in de regering krijgt normaal het verschil met zijn parlementsloon als extra. Maar een regel uit december 2025 schort dat extra "voorlopig" op. De premier en ministers die in de Diète zetelen, krijgen dus hetzelfde als elk lid: ¥ 1.294.000 per maand, twee bonussen per jaar (samen ongeveer ¥ 6,38 miljoen) en ¥ 1.000.000 per maand belastingvrij voor onderzoek, communicatie en huisvesting. Een minister die niet in de Diète zit, krijgt nog het volle ministersloon.`,
+    fr: `La loi accorde au Premier ministre 2 158 000 ¥ par mois, à un ministre 1 574 000 ¥ et à un vice-ministre 1 510 000 ¥. Un parlementaire au gouvernement reçoit normalement en plus l'écart avec son indemnité de la Diète. Mais une règle ajoutée en décembre 2025 suspend ce supplément « pour le moment ». Le Premier ministre et les ministres qui siègent à la Diète touchent donc comme tout membre : 1 294 000 ¥ par mois, deux primes par an (environ 6,38 millions ¥ au total) et 1 000 000 ¥ par mois sans impôt pour la recherche, la communication et le logement. Un ministre qui n'est pas à la Diète garde la paie complète de ministre.`,
   },
 
   // Politicians on the chart
@@ -73,14 +73,14 @@ window.TAX_STRINGS = {
     fr: `Placé au salaire dont un salarié ordinaire aurait besoin pour toucher le même net, en comptant les 1 000 000 ¥ par mois sans impôt.`,
   },
   'polTipNote.minOut': {
-    en: `¥1,528,000 a month by law, plus extras for where they live and twice-yearly bonuses: about ¥29 million a year (our estimate). This is rare: most ministers sit in the Diet.`,
-    nl: `¥ 1.528.000 per maand volgens de wet, plus extra's voor de woonplaats en twee bonussen per jaar: ongeveer ¥ 29 miljoen per jaar (onze schatting). Dit is zeldzaam: de meeste ministers zetelen in de Diète.`,
-    fr: `1 528 000 ¥ par mois selon la loi, plus des suppléments selon le lieu de vie et deux primes par an : environ 29 millions ¥ par an (notre estimation). C'est rare : la plupart des ministres siègent à la Diète.`,
+    en: `¥1,574,000 a month by law, plus extras for where they live and twice-yearly bonuses: about ¥32 million a year (our estimate). This is rare: most ministers sit in the Diet.`,
+    nl: `¥ 1.574.000 per maand volgens de wet, plus extra's voor de woonplaats en twee bonussen per jaar: ongeveer ¥ 32 miljoen per jaar (onze schatting). Dit is zeldzaam: de meeste ministers zetelen in de Diète.`,
+    fr: `1 574 000 ¥ par mois selon la loi, plus des suppléments selon le lieu de vie et deux primes par an : environ 32 millions ¥ par an (notre estimation). C'est rare : la plupart des ministres siègent à la Diète.`,
   },
   'polTipNote.pmLaw': {
-    en: `¥2,095,000 a month by law, about ¥40 million a year with extras, as often reported. Not paid since December 2025 to a Prime Minister who sits in the Diet.`,
-    nl: `¥ 2.095.000 per maand volgens de wet, ongeveer ¥ 40 miljoen per jaar met extra's, zoals vaak gemeld. Sinds december 2025 niet uitbetaald aan een premier die in de Diète zetelt.`,
-    fr: `2 095 000 ¥ par mois selon la loi, environ 40 millions ¥ par an avec les suppléments, selon les chiffres souvent cités. Plus versé depuis décembre 2025 à un Premier ministre qui siège à la Diète.`,
+    en: `¥2,158,000 a month by law, about ¥44 million a year with extras. Not paid since December 2025 to a Prime Minister who sits in the Diet.`,
+    nl: `¥ 2.158.000 per maand volgens de wet, ongeveer ¥ 44 miljoen per jaar met extra's. Sinds december 2025 niet uitbetaald aan een premier die in de Diète zetelt.`,
+    fr: `2 158 000 ¥ par mois selon la loi, environ 44 millions ¥ par an avec les suppléments. Plus versé depuis décembre 2025 à un Premier ministre qui siège à la Diète.`,
   },
   'polTipNote.pm': { en: `Paid the same as any Diet member.`, nl: `Betaald zoals elk parlementslid.`, fr: `Payé comme n'importe quel parlementaire.` },
   'polTipNote.mp': { en: `¥1,294,000 a month.`, nl: `¥ 1.294.000 per maand.`, fr: `1 294 000 ¥ par mois.` },
@@ -93,28 +93,142 @@ window.TAX_STRINGS = {
   'src.pol.minOut': { en: `e-Gov: special posts pay act`, nl: `e-Gov: wet op de bezoldiging van bijzondere ambten`, fr: `e-Gov : loi sur la rémunération des postes spéciaux` },
   'src.pol.mp': { en: `e-Gov: Diet members' pay act`, nl: `e-Gov: wet op het parlementsloon`, fr: `e-Gov : loi sur l'indemnité des parlementaires` },
   'src.pol.pmLaw': { en: `e-Gov: special posts pay act`, nl: `e-Gov: wet op de bezoldiging van bijzondere ambten`, fr: `e-Gov : loi sur la rémunération des postes spéciaux` },
-  bracketTop: { en: `45% bracket`, nl: `schijf van 45%`, fr: `tranche à 45%` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: () => `What happens at low pay?`,
-    nl: () => `Wat gebeurt er bij een laag loon?`,
-    fr: () => `Que se passe-t-il aux bas salaires ?`,
+
+  // Chart zones
+  'zone.floor': { en: `Fixed pension bill`, nl: `Vaste pensioenrekening`, fr: `Cotisation retraite fixe` },
+  'zoneTitle.floor': { en: z => `Where does your turnover go below ${z.to}?`, nl: z => `Waar gaat je omzet naartoe onder ${z.to}?`, fr: z => `Où passe votre chiffre d'affaires sous ${z.to} ?` },
+  'zoneBody.floor': {
+    en: (z, np) => `The National Pension costs ${np} a month per adult, whatever you earn, and health insurance has a fixed part too. Below ${z.to} these bills take everything. In real life, with an income this low, you can ask to pay a smaller pension bill or none. Your pension is then lower later.`,
+    nl: (z, np) => `Het National Pension kost ${np} per maand per volwassene, wat je ook verdient, en ook de ziekteverzekering heeft een vast deel. Onder ${z.to} slokken die rekeningen alles op. In het echt kun je met zo'n laag inkomen vragen om minder of geen pensioenbijdrage te betalen. Je pensioen is later dan wel lager.`,
+    fr: (z, np) => `Le National Pension coûte ${np} par mois et par adulte, quel que soit votre revenu, et l'assurance maladie a aussi une part fixe. Sous ${z.to}, ces factures prennent tout. En réalité, avec un revenu aussi bas, vous pouvez demander à payer moins, ou rien, pour la retraite. Votre pension sera alors plus basse.`,
   },
-  trapBody: {
-    en: (a, b, r110, i178, s106, s130) => `Japan has no low-income benefit that you lose when you earn more. There are only "walls": pay levels where a new charge starts. Resident tax starts above ${r110} of yearly salary. Income tax starts above ${i178} in 2026 (a bit higher in practice, because social insurance is taken off first). At bigger firms, part-timers must join employee insurance from about ${s106} a year. And at ${s130} a spouse can no longer be covered by their partner's insurance for free. A full-time job at the minimum wage (${a}) is above all these walls, so this page always counts employee insurance.`,
-    nl: (a, b, r110, i178, s106, s130) => `Japan heeft geen uitkering voor lage inkomens die je verliest als je meer verdient. Er zijn alleen "muren": loonniveaus waar een nieuwe heffing begint. Inwonersbelasting begint boven ${r110} jaarloon. Inkomstenbelasting begint boven ${i178} in 2026 (in de praktijk iets hoger, omdat de sociale verzekering eerst wordt afgetrokken). Bij grotere bedrijven moeten deeltijders vanaf ongeveer ${s106} per jaar in de werknemersverzekering. En vanaf ${s130} kan een echtgenoot niet meer gratis meeverzekerd zijn bij de partner. Een voltijdse baan aan het minimumloon (${a}) zit boven al die muren, dus deze pagina rekent altijd de werknemersverzekering mee.`,
-    fr: (a, b, r110, i178, s106, s130) => `Le Japon n'a pas d'aide aux bas revenus qu'on perdrait en gagnant plus. Il n'y a que des « murs » : des niveaux de salaire où un nouveau prélèvement commence. La taxe de résidence commence au-delà de ${r110} de salaire annuel. L'impôt sur le revenu commence au-delà de ${i178} en 2026 (un peu plus haut en pratique, car les assurances sociales sont retirées d'abord). Dans les grandes entreprises, les temps partiels doivent entrer dans les assurances des salariés vers ${s106} par an. Et à ${s130}, un conjoint ne peut plus être couvert gratuitement par l'assurance de l'autre. Un temps plein au salaire minimum (${a}) dépasse tous ces murs : cette page compte donc toujours les assurances des salariés.`,
+  'zone.nhiCut': { en: `Health discount fades`, nl: `Zorgkorting verdwijnt`, fr: `Fin des rabais maladie` },
+  'zoneTitle.nhiCut': { en: z => `Why is a raise taxed so much from ${z.from} to ${z.to}?`, nl: z => `Waarom wordt opslag zo zwaar belast van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi une hausse est-elle si taxée de ${z.from} à ${z.to} ?` },
+  'zoneBody.nhiCut': {
+    en: (z, free, per) => `With a low income, the fixed part of National Health Insurance (${per} per person for its two main parts) is cut by 70%. The cut then falls to 50%, to 20% and to nothing, each time in one go, so you see small spikes. From ${free} of income you also start paying a percentage of what you earn.`,
+    nl: (z, free, per) => `Met een laag inkomen gaat er 70% af van het vaste deel van de National Health Insurance (${per} per persoon voor de twee grootste delen). Die korting zakt daarna naar 50%, naar 20% en naar niets, telkens in één keer: vandaar de kleine pieken. Vanaf ${free} inkomen betaal je ook een percentage van wat je verdient.`,
+    fr: (z, free, per) => `Avec un petit revenu, la part fixe de la National Health Insurance (${per} par personne pour ses deux parties principales) est réduite de 70%. Ce rabais passe ensuite à 50%, à 20%, puis à rien, d'un coup à chaque fois : d'où les petits pics. À partir de ${free} de revenu, vous payez aussi un pourcentage de ce que vous gagnez.`,
   },
-  topTitle: {
-    en: top => `What happens above ${top}?`,
-    nl: top => `Wat gebeurt er boven ${top}?`,
-    fr: top => `Que se passe-t-il au-delà de ${top} ?`,
+  'zone.resStart': { en: `Resident tax starts`, nl: `Inwonersbelasting begint`, fr: `Début taxe de résidence` },
+  'zoneTitle.resStart': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.resStart': {
+    en: (z, rate) => `From here your income is higher than the amounts that are free of resident tax. Each extra yen then pays ${rate} to your city and prefecture. It is a flat rate, so it doesn't rise further with your income.`,
+    nl: (z, rate) => `Vanaf hier is je inkomen hoger dan de bedragen zonder inwonersbelasting. Elke extra yen betaalt dan ${rate} aan je gemeente en prefectuur. Het is een vast tarief, dus het stijgt niet verder met je inkomen.`,
+    fr: (z, rate) => `À partir d'ici, votre revenu dépasse les montants sans taxe de résidence. Chaque yen en plus paie alors ${rate} à votre commune et à votre préfecture. C'est un taux unique : il ne monte plus avec le revenu.`,
   },
-  topBody: {
-    en: (top, rate, taper) => `Above ${top}, the part of your income that is taxed goes past ¥40 million. Each extra yen then pays 45% income tax, a 2.1% surtax on that tax, and 10% resident tax: ${rate} in all. Before that, from a salary of about ${taper}, your tax-free amount (basic deduction) gets smaller in three steps and is gone at ¥25 million of income. So the rate jumps a little at each step.`,
-    nl: (top, rate, taper) => `Boven ${top} komt het belaste deel van je inkomen boven ¥ 40 miljoen. Elke extra yen betaalt dan 45% inkomstenbelasting, een toeslag van 2,1% op die belasting en 10% inwonersbelasting: samen ${rate}. Daarvoor, vanaf een loon van ongeveer ${taper}, krimpt je belastingvrije bedrag (basisaftrek) in drie stappen en is het weg bij ¥ 25 miljoen inkomen. Bij elke stap springt het tarief dus even.`,
-    fr: (top, rate, taper) => `Au-delà de ${top}, la part imposée de votre revenu dépasse 40 millions ¥. Chaque yen en plus paie alors 45% d'impôt sur le revenu, une surtaxe de 2,1% de cet impôt et 10% de taxe de résidence : ${rate} au total. Avant cela, dès un salaire d'environ ${taper}, votre montant non imposé (déduction de base) diminue en trois paliers et disparaît à 25 millions ¥ de revenu. Le taux saute donc un peu à chaque palier.`,
+  'zone.itStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.itStart': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.itStart': {
+    en: (z, rate, basic) => `Your income is now higher than the tax-free basic amount (${basic}) and your other deductions together. National income tax starts at ${rate}.`,
+    nl: (z, rate, basic) => `Je inkomen is nu hoger dan het belastingvrije basisbedrag (${basic}) en je andere aftrekken samen. De nationale inkomstenbelasting begint aan ${rate}.`,
+    fr: (z, rate, basic) => `Votre revenu dépasse maintenant le montant de base non imposé (${basic}) et vos autres déductions réunis. L'impôt national sur le revenu commence à ${rate}.`,
+  },
+  'zone.lostClaim': { en: `Partner's deduction fades`, nl: `Aftrek partner verdwijnt`, fr: `Déduction du conjoint` },
+  'zoneTitle.lostClaim': { en: z => `Why is a raise taxed so much from ${z.from} to ${z.to}?`, nl: z => `Waarom wordt opslag zo zwaar belast van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi une hausse est-elle si taxée de ${z.from} à ${z.to} ?` },
+  'zoneBody.lostClaim': {
+    en: (z, full, from, to) => `While you earn little, your partner can take up to ${full} off their taxed income because of you. That amount shrinks in small steps once your income passes ${from}, and is gone at ${to}. Your partner's tax goes up while you earn more, so we count it as a tax on your raise.`,
+    nl: (z, full, from, to) => `Zolang je weinig verdient, mag je partner tot ${full} van het eigen belaste inkomen aftrekken dankzij jou. Dat bedrag krimpt in kleine stappen zodra je inkomen boven ${from} komt, en is weg bij ${to}. De belasting van je partner stijgt dus terwijl jij meer verdient. We tellen dat als belasting op je opslag.`,
+    fr: (z, full, from, to) => `Tant que vous gagnez peu, votre conjoint peut retirer jusqu'à ${full} de son revenu imposé grâce à vous. Ce montant diminue par petits paliers dès que votre revenu dépasse ${from}, et disparaît à ${to}. L'impôt de votre conjoint monte quand vous gagnez plus : nous le comptons comme un impôt sur votre hausse.`,
+  },
+  'zone.bizTax': { en: `Business tax starts`, nl: `Bedrijfsbelasting begint`, fr: `Début taxe d'activité` },
+  'zoneTitle.bizTax': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.bizTax': {
+    en: (z, rate, free) => `The first ${free} of yearly profit is free of business tax. Above it, you pay ${rate} to your prefecture. The ¥650,000 blue return deduction doesn't count for this tax.`,
+    nl: (z, rate, free) => `De eerste ${free} jaarwinst is vrij van bedrijfsbelasting. Daarboven betaal je ${rate} aan je prefectuur. De blauwe-aangifteaftrek van ¥ 650.000 telt niet voor deze belasting.`,
+    fr: (z, rate, free) => `Les premiers ${free} de bénéfice annuel échappent à la taxe d'activité. Au-delà, vous payez ${rate} à votre préfecture. La déduction de la déclaration bleue de 650 000 ¥ ne compte pas pour cette taxe.`,
+  },
+  'zone.br10': { en: `10% bracket`, nl: `Schijf van 10%`, fr: `Tranche à 10%` },
+  'zoneTitle.br10': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br10': {
+    en: (z, a, b, at) => `Income tax on the next part of your income goes from ${a} to ${b}. This happens once your taxed income, after all deductions, passes ${at} a year. On top come 2.1% of that tax for reconstruction and the 10% resident tax.`,
+    nl: (z, a, b, at) => `De inkomstenbelasting op het volgende deel van je inkomen gaat van ${a} naar ${b}. Dat gebeurt zodra je belast inkomen, na alle aftrekken, boven ${at} per jaar komt. Daarbovenop komen 2,1% van die belasting voor de wederopbouw en de inwonersbelasting van 10%.`,
+    fr: (z, a, b, at) => `L'impôt sur la partie suivante de votre revenu passe de ${a} à ${b}. Cela arrive quand votre revenu imposé, après toutes les déductions, dépasse ${at} par an. S'y ajoutent 2,1% de cet impôt pour la reconstruction et les 10% de taxe de résidence.`,
+  },
+  'zone.br20': { en: `20% bracket`, nl: `Schijf van 20%`, fr: `Tranche à 20%` },
+  'zoneTitle.br20': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br20': {
+    en: (z, a, b, at) => `Income tax on the next part of your income goes from ${a} to ${b}. This happens once your taxed income, after all deductions, passes ${at} a year. On top come 2.1% of that tax for reconstruction and the 10% resident tax.`,
+    nl: (z, a, b, at) => `De inkomstenbelasting op het volgende deel van je inkomen gaat van ${a} naar ${b}. Dat gebeurt zodra je belast inkomen, na alle aftrekken, boven ${at} per jaar komt. Daarbovenop komen 2,1% van die belasting voor de wederopbouw en de inwonersbelasting van 10%.`,
+    fr: (z, a, b, at) => `L'impôt sur la partie suivante de votre revenu passe de ${a} à ${b}. Cela arrive quand votre revenu imposé, après toutes les déductions, dépasse ${at} par an. S'y ajoutent 2,1% de cet impôt pour la reconstruction et les 10% de taxe de résidence.`,
+  },
+  'zone.br33': { en: `33% bracket`, nl: `Schijf van 33%`, fr: `Tranche à 33%` },
+  'zoneTitle.br33': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br33': {
+    en: (z, a, b, at) => `Income tax on the next part of your income goes from ${a} to ${b}. This happens once your taxed income, after all deductions, passes ${at} a year. On top come 2.1% of that tax for reconstruction and the 10% resident tax.`,
+    nl: (z, a, b, at) => `De inkomstenbelasting op het volgende deel van je inkomen gaat van ${a} naar ${b}. Dat gebeurt zodra je belast inkomen, na alle aftrekken, boven ${at} per jaar komt. Daarbovenop komen 2,1% van die belasting voor de wederopbouw en de inwonersbelasting van 10%.`,
+    fr: (z, a, b, at) => `L'impôt sur la partie suivante de votre revenu passe de ${a} à ${b}. Cela arrive quand votre revenu imposé, après toutes les déductions, dépasse ${at} par an. S'y ajoutent 2,1% de cet impôt pour la reconstruction et les 10% de taxe de résidence.`,
+  },
+  'zone.br40': { en: `40% bracket`, nl: `Schijf van 40%`, fr: `Tranche à 40%` },
+  'zoneTitle.br40': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br40': {
+    en: (z, a, b, at) => `Income tax on the next part of your income goes from ${a} to ${b}. This happens once your taxed income, after all deductions, passes ${at} a year. On top come 2.1% of that tax for reconstruction and the 10% resident tax.`,
+    nl: (z, a, b, at) => `De inkomstenbelasting op het volgende deel van je inkomen gaat van ${a} naar ${b}. Dat gebeurt zodra je belast inkomen, na alle aftrekken, boven ${at} per jaar komt. Daarbovenop komen 2,1% van die belasting voor de wederopbouw en de inwonersbelasting van 10%.`,
+    fr: (z, a, b, at) => `L'impôt sur la partie suivante de votre revenu passe de ${a} à ${b}. Cela arrive quand votre revenu imposé, après toutes les déductions, dépasse ${at} par an. S'y ajoutent 2,1% de cet impôt pour la reconstruction et les 10% de taxe de résidence.`,
+  },
+  'zone.br45': { en: `45% bracket`, nl: `Schijf van 45%`, fr: `Tranche à 45%` },
+  'zoneTitle.br45': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.br45': {
+    en: (z, a, b, at) => `Income tax on the next part of your income goes from ${a} to ${b}. This happens once your taxed income, after all deductions, passes ${at} a year. It is the highest rate. On top come 2.1% of that tax for reconstruction and the 10% resident tax.`,
+    nl: (z, a, b, at) => `De inkomstenbelasting op het volgende deel van je inkomen gaat van ${a} naar ${b}. Dat gebeurt zodra je belast inkomen, na alle aftrekken, boven ${at} per jaar komt. Het is het hoogste tarief. Daarbovenop komen 2,1% van die belasting voor de wederopbouw en de inwonersbelasting van 10%.`,
+    fr: (z, a, b, at) => `L'impôt sur la partie suivante de votre revenu passe de ${a} à ${b}. Cela arrive quand votre revenu imposé, après toutes les déductions, dépasse ${at} par an. C'est le taux le plus haut. S'y ajoutent 2,1% de cet impôt pour la reconstruction et les 10% de taxe de résidence.`,
+  },
+  'zone.basic': { en: `Smaller tax-free amount`, nl: `Kleiner belastingvrij bedrag`, fr: `Montant non imposé réduit` },
+  'zoneTitle.basic': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.basic': {
+    en: (z, at, a, b, up) => `Once your income passes ${at} a year, your tax-free basic amount drops from ${a} to ${b} in one go. One yen more means income tax on the whole difference. The higher amount is a 2026 and 2027 measure for low and middle incomes.${up ? ` Here it also pushes you into the ${up} bracket, so tax stays higher afterwards.` : ''}`,
+    nl: (z, at, a, b, up) => `Zodra je inkomen boven ${at} per jaar komt, zakt je belastingvrije basisbedrag in één keer van ${a} naar ${b}. Eén yen meer betekent inkomstenbelasting op het hele verschil. Het hogere bedrag is een maatregel voor 2026 en 2027 voor lage en middeninkomens.${up ? ` Hier duwt het je ook in de schijf van ${up}, dus de belasting blijft daarna hoger.` : ''}`,
+    fr: (z, at, a, b, up) => `Dès que votre revenu dépasse ${at} par an, votre montant de base non imposé tombe d'un coup de ${a} à ${b}. Un yen de plus, et l'impôt s'applique à toute la différence. Le montant plus élevé est une mesure de 2026 et 2027 pour les revenus bas et moyens.${up ? ` Ici, cela vous pousse aussi dans la tranche à ${up} : l'impôt reste donc plus haut ensuite.` : ''}`,
+  },
+  'zone.dedCap': { en: `Work deduction capped`, nl: `Werkaftrek geplafonneerd`, fr: `Déduction travail plafonnée` },
+  'zoneTitle.dedCap': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.dedCap': {
+    en: (z, at, max, drop) => `Until a salary of ${at} a year, part of each raise is taken off before tax for work costs. That deduction stops growing at ${max}, so the whole raise is now taxed. At the same salary, the tax-free basic amount also drops by ${drop}, which gives a small spike.`,
+    nl: (z, at, max, drop) => `Tot een loon van ${at} per jaar gaat een deel van elke opslag vóór de belasting af voor werkkosten. Die aftrek groeit niet meer boven ${max}, dus nu wordt de hele opslag belast. Bij hetzelfde loon daalt ook het belastingvrije basisbedrag met ${drop}, wat een kleine piek geeft.`,
+    fr: (z, at, max, drop) => `Jusqu'à un salaire de ${at} par an, une part de chaque hausse est retirée avant l'impôt pour les frais de travail. Cette déduction s'arrête à ${max} : toute la hausse est alors imposée. Au même salaire, le montant de base non imposé baisse aussi de ${drop}, ce qui donne un petit pic.`,
+  },
+  'zone.solo': { en: `Single parent limit`, nl: `Grens alleenstaande ouder`, fr: `Limite parent seul` },
+  'zoneTitle.solo': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.solo': {
+    en: (z, at, it, res) => `A single parent takes ${it} off the income that is taxed (${res} for resident tax), but only up to ${at} of income a year. One yen above that, the whole deduction is gone.`,
+    nl: (z, at, it, res) => `Een alleenstaande ouder trekt ${it} af van het belaste inkomen (${res} voor de inwonersbelasting), maar alleen tot ${at} inkomen per jaar. Eén yen daarboven is de hele aftrek weg.`,
+    fr: (z, at, it, res) => `Un parent seul retire ${it} de son revenu imposé (${res} pour la taxe de résidence), mais seulement jusqu'à ${at} de revenu par an. Un yen de plus, et toute la déduction disparaît.`,
+  },
+  'zone.penCap': { en: `Pension ceiling`, nl: `Pensioenplafond`, fr: `Plafond retraite` },
+  'zoneTitle.penCap': { en: z => `Why does tax on a raise drop at ${z.from}?`, nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`, fr: z => `Pourquoi l'impôt sur une hausse baisse-t-il à ${z.from} ?` },
+  'zoneBody.penCap': {
+    en: (z, cap) => `Monthly pay above ${cap} doesn't count for the pension. You and your employer both stop paying the 9.15% on the part above. Bonuses have their own ceiling, so they still count.`,
+    nl: (z, cap) => `Maandloon boven ${cap} telt niet mee voor het pensioen. Jij en je werkgever betalen de 9,15% niet meer op het deel erboven. Bonussen hebben een eigen plafond en tellen dus nog mee.`,
+    fr: (z, cap) => `La part du salaire mensuel au-delà de ${cap} ne compte pas pour la retraite. Vous et votre employeur arrêtez de payer les 9,15% sur cette part. Les primes ont leur propre plafond et comptent donc encore.`,
+  },
+  'zone.healthCap': { en: `Health ceiling`, nl: `Plafond ziekteverzekering`, fr: `Plafond maladie` },
+  'zoneTitle.healthCap': { en: z => `Why does tax on a raise drop at ${z.from}?`, nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`, fr: z => `Pourquoi l'impôt sur une hausse baisse-t-il à ${z.from} ?` },
+  'zoneBody.healthCap': {
+    en: (z, cap) => `Monthly pay above ${cap} doesn't count for health insurance, long-term care or the child support levy. You and your employer pay nothing more on the part above. Bonuses have their own ceiling.`,
+    nl: (z, cap) => `Maandloon boven ${cap} telt niet mee voor de ziekteverzekering, de langdurige zorg en de kinderheffing. Jij en je werkgever betalen niets meer op het deel erboven. Bonussen hebben een eigen plafond.`,
+    fr: (z, cap) => `La part du salaire mensuel au-delà de ${cap} ne compte pas pour l'assurance maladie, la dépendance ni la contribution enfance. Vous et votre employeur ne payez plus rien sur cette part. Les primes ont leur propre plafond.`,
+  },
+  'zone.nhiCap': { en: `Health bill maxed out`, nl: `Maximum ziekteverzekering`, fr: `Maximum maladie atteint` },
+  'zoneTitle.nhiCap': { en: z => `Why does tax on a raise drop at ${z.from}?`, nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`, fr: z => `Pourquoi l'impôt sur une hausse baisse-t-il à ${z.from} ?` },
+  'zoneBody.nhiCap': {
+    en: (z, cap) => `National Health Insurance has a yearly maximum per household. The two main parts together stop at ${cap}. Once you reach it, a raise costs you no more health insurance, only income tax, resident tax and business tax.`,
+    nl: (z, cap) => `De National Health Insurance heeft een jaarmaximum per gezin. De twee grootste delen samen stoppen bij ${cap}. Eens je dat bereikt, kost opslag geen extra ziekteverzekering meer, alleen inkomsten-, inwoners- en bedrijfsbelasting.`,
+    fr: (z, cap) => `La National Health Insurance a un maximum annuel par foyer. Ses deux parties principales s'arrêtent ensemble à ${cap}. Une fois ce maximum atteint, une hausse ne coûte plus d'assurance maladie, seulement l'impôt sur le revenu, la taxe de résidence et la taxe d'activité.`,
+  },
+  'zone.ownTop': { en: `Spouse deduction fades`, nl: `Aftrek echtgenoot verdwijnt`, fr: `Fin déduction conjoint` },
+  'zoneTitle.ownTop': { en: z => `Why is a raise taxed so much from ${z.from} to ${z.to}?`, nl: z => `Waarom wordt opslag zo zwaar belast van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi une hausse est-elle si taxée de ${z.from} à ${z.to} ?` },
+  'zoneBody.ownTop': {
+    en: (z, full, from, to) => `You take ${full} off your taxed income because your spouse has no income. Once your own income passes ${from}, that amount falls in three steps, and it is gone above ${to}. Each spike is one step.`,
+    nl: (z, full, from, to) => `Je trekt ${full} af van je belaste inkomen omdat je echtgenoot geen inkomen heeft. Zodra je eigen inkomen boven ${from} komt, daalt dat bedrag in drie stappen, en boven ${to} is het weg. Elke piek is één stap.`,
+    fr: (z, full, from, to) => `Vous retirez ${full} de votre revenu imposé parce que votre conjoint n'a pas de revenu. Dès que votre propre revenu dépasse ${from}, ce montant baisse en trois paliers, et il disparaît au-delà de ${to}. Chaque pic est un palier.`,
+  },
+  'zone.noBasic': { en: `Tax-free amount ends`, nl: `Belastingvrij bedrag stopt`, fr: `Fin du montant non imposé` },
+  'zoneTitle.noBasic': { en: z => `Why is a raise taxed so much from ${z.from} to ${z.to}?`, nl: z => `Waarom wordt opslag zo zwaar belast van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi une hausse est-elle si taxée de ${z.from} à ${z.to} ?` },
+  'zoneBody.noBasic': {
+    en: (z, full, from, to) => `Your tax-free basic amount (${full}) is taken away here. It falls in steps once your income passes ${from}, and nothing is left above ${to}. The one for resident tax goes the same way.`,
+    nl: (z, full, from, to) => `Je belastingvrije basisbedrag (${full}) wordt hier afgenomen. Het daalt in stappen zodra je inkomen boven ${from} komt, en boven ${to} blijft er niets over. Dat van de inwonersbelasting verdwijnt op dezelfde manier.`,
+    fr: (z, full, from, to) => `Votre montant de base non imposé (${full}) vous est retiré ici. Il baisse par paliers dès que votre revenu dépasse ${from}, et il n'en reste rien au-delà de ${to}. Celui de la taxe de résidence disparaît de la même façon.`,
   },
 
   // Tax components
@@ -123,13 +237,21 @@ window.TAX_STRINGS = {
   'comp.ee': { en: `Health, care and employment insurance`, nl: `Ziekte-, zorg- en werkloosheidsverzekering`, fr: `Assurances maladie, dépendance et chômage` },
   'comp.ir': { en: `National income tax`, nl: `Nationale inkomstenbelasting`, fr: `Impôt national sur le revenu` },
   'comp.res': { en: `Resident tax (jumin-zei)`, nl: `Inwonersbelasting (jumin-zei)`, fr: `Taxe de résidence (jumin-zei)` },
+  'comp.bt': { en: `Business tax (jigyo-zei)`, nl: `Bedrijfsbelasting (jigyo-zei)`, fr: `Taxe d'activité (jigyo-zei)` },
+  'bd.flInc': { en: `Business income after the blue return deduction`, nl: `Bedrijfsinkomen na de blauwe-aangifteaftrek`, fr: `Revenu d'activité après la déduction bleue` },
+  'bd.blue': { en: `Blue return deduction`, nl: `Blauwe-aangifteaftrek`, fr: `Déduction de la déclaration bleue` },
+  'bd.solo': { en: `Single parent deduction`, nl: `Aftrek alleenstaande ouder`, fr: `Déduction pour parent seul` },
+  'bd.nhi.med': { en: `Medical`, nl: `Medisch`, fr: `Soins` },
+  'bd.nhi.sup': { en: `Support for the over-75s`, nl: `Steun voor 75-plussers`, fr: `Soutien aux plus de 75 ans` },
+  'bd.nhi.care': { en: `Long-term care`, nl: `Langdurige zorg`, fr: `Dépendance` },
+  'bd.nhi.kids': { en: `Child support levy`, nl: `Kinderheffing`, fr: `Contribution enfance` },
+  'tip.nhiBase': { en: `Income above ¥430,000`, nl: `Inkomen boven ¥ 430.000`, fr: `Revenu au-delà de 430 000 ¥` },
   'bd.minGross': { en: `Yearly pay`, nl: `Jaarloon`, fr: `Rémunération annuelle` },
   'bd.stateCost': { en: `Cost to the state`, nl: `Kost voor de staat`, fr: `Coût pour l'État` },
-  'bd.np': { en: `National Pension`, nl: `National Pension`, fr: `National Pension` },
-  'bd.nhi': { en: `National Health Insurance`, nl: `National Health Insurance`, fr: `National Health Insurance` },
+  'comp.np': { en: `National Pension`, nl: `National Pension`, fr: `National Pension` },
+  'comp.nhi': { en: `National Health Insurance`, nl: `National Health Insurance`, fr: `National Health Insurance` },
   'bd.empDed': { en: `Employment income deduction`, nl: `Aftrek voor arbeidsinkomen`, fr: `Déduction sur revenus salariaux` },
-  'bd.empInc': { en: `Employment income (income tax)`, nl: `Arbeidsinkomen (inkomstenbelasting)`, fr: `Revenu salarial (impôt sur le revenu)` },
-  'bd.empIncR': { en: `Employment income (resident tax)`, nl: `Arbeidsinkomen (inwonersbelasting)`, fr: `Revenu salarial (taxe de résidence)` },
+  'bd.empInc': { en: `Salary after the work deduction`, nl: `Loon na de aftrek voor werk`, fr: `Salaire après la déduction pour le travail` },
   'bd.basic': { en: `Basic deduction`, nl: `Basisaftrek`, fr: `Déduction de base` },
   'bd.ins': { en: `Social insurance paid`, nl: `Betaalde sociale verzekering`, fr: `Assurances sociales payées` },
   'bd.spouse': { en: `Spouse deduction`, nl: `Aftrek voor de echtgenoot`, fr: `Déduction pour conjoint` },
@@ -158,9 +280,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In Japan each spouse pays their own tax. If your spouse earns up to ¥1,360,000 in salary, you can take ¥380,000 off your taxed income. That amount then gets smaller and is gone once they earn ¥2,070,000 (¥1,330,000 of income after the work deduction). You can only do this if your own income is under ¥10 million. Here the household picks whichever way saves the most. Your share = the household's taxes with your pay minus the taxes without it. Being claimed never costs you anything by itself, but losing it when you earn more does.`,
-    nl: `In Japan betaalt elke echtgenoot eigen belasting. Verdient je partner tot ¥ 1.360.000 loon, dan mag je ¥ 380.000 van je belast inkomen aftrekken. Dat bedrag wordt daarna kleiner en valt weg zodra je partner ¥ 2.070.000 verdient (¥ 1.330.000 inkomen na de aftrek voor werk). Dat mag alleen als je eigen inkomen onder ¥ 10 miljoen blijft. Hier kiest het gezin de manier die het meest bespaart. Jouw deel = de belastingen van het gezin met jouw loon min die zonder. Ten laste zijn kost je op zich niets, maar het verliezen als je meer verdient wel.`,
-    fr: `Au Japon, chaque conjoint paie son propre impôt. Si votre conjoint gagne jusqu'à 1 360 000 ¥ de salaire, vous pouvez retirer 380 000 ¥ de votre revenu imposé. Ce montant diminue ensuite et disparaît quand il gagne 2 070 000 ¥ (1 330 000 ¥ de revenu après la déduction pour le travail). Ce n'est possible que si votre propre revenu reste sous 10 millions ¥. Ici, le foyer choisit l'option qui fait le plus économiser. Votre part = les impôts du foyer avec votre salaire moins ceux sans. Être à charge ne vous coûte rien en soi, mais perdre cet avantage en gagnant plus, si.`,
+    en: `In Japan each spouse pays their own tax. If your spouse earns up to ¥1,360,000 in salary, you can take ¥380,000 off your taxed income (¥330,000 for resident tax). The full amount stays until their salary reaches ¥1,690,000. It then gets smaller and is gone above ¥2,070,000. You can only do this if your own income is ¥10 million or less. Here the household picks whichever way saves the most. An employee's spouse without income is covered for pension and health insurance at no extra cost. A freelancer's spouse is not: the household pays for two. Your share = the household's taxes with your pay minus the taxes without it.`,
+    nl: `In Japan betaalt elke echtgenoot eigen belasting. Verdient je partner tot ¥ 1.360.000 loon, dan mag je ¥ 380.000 van je belaste inkomen aftrekken (¥ 330.000 voor de inwonersbelasting). Het volle bedrag blijft tot een loon van ¥ 1.690.000. Daarna wordt het kleiner, en boven ¥ 2.070.000 is het weg. Dat mag alleen als je eigen inkomen hoogstens ¥ 10 miljoen is. Hier kiest het gezin de manier die het meest bespaart. De echtgenoot zonder inkomen van een werknemer is zonder extra kost verzekerd voor pensioen en ziekte. Die van een zelfstandige niet: het gezin betaalt voor twee. Jouw deel = de belastingen van het gezin met jouw loon min die zonder.`,
+    fr: `Au Japon, chaque conjoint paie son propre impôt. Si votre conjoint gagne jusqu'à 1 360 000 ¥ de salaire, vous pouvez retirer 380 000 ¥ de votre revenu imposé (330 000 ¥ pour la taxe de résidence). Le montant reste entier jusqu'à un salaire de 1 690 000 ¥. Il diminue ensuite, et disparaît au-delà de 2 070 000 ¥. Ce n'est possible que si votre propre revenu ne dépasse pas 10 millions ¥. Ici, le foyer choisit l'option qui fait le plus économiser. Le conjoint sans revenu d'un salarié est couvert pour la retraite et la maladie sans rien payer de plus. Celui d'un indépendant ne l'est pas : le foyer paie pour deux. Votre part = les impôts du foyer avec votre salaire moins ceux sans.`,
   },
   'tip.claim': {
     en: who => who === 'me' ? `You claim your partner as a spouse.` : `Your partner claims you as a spouse.`,
@@ -201,9 +323,9 @@ window.TAX_STRINGS = {
     fr: `Les vraies fiches de paie arrondissent votre salaire à des classes fixes (« salaire mensuel standard »). Cette page prend votre salaire exact, jusqu'aux plafonds (maladie : 1 390 000 ¥ par mois et 5 730 000 ¥ de primes par an).`,
   },
   'tip.empDed': {
-    en: `Employees can't deduct their real work costs. Instead, a fixed amount is taken off their pay before tax. In 2026 it is ¥740,000 for a salary up to ¥2,200,000. Above that it is 30% of the salary + ¥80,000, then 20% + ¥440,000, then 10% + ¥1,100,000, and never more than ¥1,950,000 (reached at ¥8,500,000). For resident tax the lowest amount is still ¥650,000.`,
-    nl: `Werknemers kunnen hun echte werkkosten niet aftrekken. In de plaats gaat er een vast bedrag van hun loon af voor de belasting. In 2026 is dat ¥ 740.000 bij een loon tot ¥ 2.200.000. Daarboven is het 30% van het loon + ¥ 80.000, dan 20% + ¥ 440.000, dan 10% + ¥ 1.100.000, en nooit meer dan ¥ 1.950.000 (bereikt bij ¥ 8.500.000). Voor de inwonersbelasting is het laagste bedrag nog ¥ 650.000.`,
-    fr: `Les salariés ne peuvent pas déduire leurs vrais frais de travail. À la place, un montant fixe est retiré de leur salaire avant l'impôt. En 2026, c'est 740 000 ¥ pour un salaire jusqu'à 2 200 000 ¥. Au-delà, c'est 30% du salaire + 80 000 ¥, puis 20% + 440 000 ¥, puis 10% + 1 100 000 ¥, et jamais plus de 1 950 000 ¥ (atteint à 8 500 000 ¥). Pour la taxe de résidence, le montant minimum reste 650 000 ¥.`,
+    en: `Employees can't deduct their real work costs. Instead, a fixed amount is taken off their pay before tax. In 2026 it is ¥740,000 for a salary up to ¥2,200,000. Above that it is 30% of the salary + ¥80,000, then 20% + ¥440,000, then 10% + ¥1,100,000, and never more than ¥1,950,000 (reached at ¥8,500,000). Resident tax uses the same amounts.`,
+    nl: `Werknemers kunnen hun echte werkkosten niet aftrekken. In de plaats gaat er een vast bedrag van hun loon af voor de belasting. In 2026 is dat ¥ 740.000 bij een loon tot ¥ 2.200.000. Daarboven is het 30% van het loon + ¥ 80.000, dan 20% + ¥ 440.000, dan 10% + ¥ 1.100.000, en nooit meer dan ¥ 1.950.000 (bereikt bij ¥ 8.500.000). De inwonersbelasting gebruikt dezelfde bedragen.`,
+    fr: `Les salariés ne peuvent pas déduire leurs vrais frais de travail. À la place, un montant fixe est retiré de leur salaire avant l'impôt. En 2026, c'est 740 000 ¥ pour un salaire jusqu'à 2 200 000 ¥. Au-delà, c'est 30% du salaire + 80 000 ¥, puis 20% + 440 000 ¥, puis 10% + 1 100 000 ¥, et jamais plus de 1 950 000 ¥ (atteint à 8 500 000 ¥). La taxe de résidence utilise les mêmes montants.`,
   },
   'tip.basic': {
     en: `An amount of income everyone gets tax-free. The 2026 tax reform raised it, for all of 2026: ¥1,040,000 if your income is up to ¥4,890,000, ¥670,000 up to ¥6,550,000, ¥620,000 up to ¥23,500,000, then ¥480,000, ¥320,000 and ¥160,000, and nothing above ¥25,000,000. For resident tax it stays ¥430,000.`,
@@ -211,14 +333,14 @@ window.TAX_STRINGS = {
     fr: `Une part du revenu que chacun reçoit sans impôt. La réforme fiscale 2026 l'a relevée, pour toute l'année 2026 : 1 040 000 ¥ si votre revenu va jusqu'à 4 890 000 ¥, 670 000 ¥ jusqu'à 6 550 000 ¥, 620 000 ¥ jusqu'à 23 500 000 ¥, puis 480 000 ¥, 320 000 ¥ et 160 000 ¥, et rien au-delà de 25 000 000 ¥. Pour la taxe de résidence, elle reste à 430 000 ¥.`,
   },
   'tip.taxable': {
-    en: calc => `The part of your income that is taxed: your pay after the work deduction, minus the tax-free basic amount, minus all the social insurance you paid, minus any spouse deduction${calc}. Rounded down to the nearest ¥1,000.`,
-    nl: calc => `Het deel van je inkomen dat belast wordt: je loon na de aftrek voor werk, min het belastingvrije basisbedrag, min alle betaalde sociale verzekering, min een eventuele aftrek voor je echtgenoot${calc}. Afgerond naar beneden op ¥ 1.000.`,
-    fr: calc => `La part de votre revenu qui est imposée : votre salaire après la déduction pour le travail, moins le montant de base non imposé, moins toutes les assurances sociales payées, moins une éventuelle déduction pour conjoint${calc}. Arrondi au millier de yens inférieur.`,
+    en: calc => `The part of your income that is taxed: your pay after the work deduction, minus the tax-free basic amount, minus all the social insurance you paid, minus any spouse or single parent deduction${calc}. Rounded down to the nearest ¥1,000.`,
+    nl: calc => `Het deel van je inkomen dat belast wordt: je loon na de aftrek voor werk, min het belastingvrije basisbedrag, min alle betaalde sociale verzekering, min een eventuele aftrek voor je echtgenoot of als alleenstaande ouder${calc}. Afgerond naar beneden op ¥ 1.000.`,
+    fr: calc => `La part de votre revenu qui est imposée : votre salaire après la déduction pour le travail, moins le montant de base non imposé, moins toutes les assurances sociales payées, moins une éventuelle déduction pour conjoint ou parent seul${calc}. Arrondi au millier de yens inférieur.`,
   },
   'tip.irShort': {
-    en: `The more you earn, the higher the rate on the next part: seven steps from 5% to 45%. Plus an extra 2.1% of the tax itself until 2037.`,
-    nl: `Hoe meer je verdient, hoe hoger het tarief op het volgende deel: zeven stappen van 5% tot 45%. Plus een extra 2,1% van de belasting zelf tot 2037.`,
-    fr: `Plus vous gagnez, plus le taux sur la tranche suivante est élevé : sept paliers de 5% à 45%. Plus 2,1% de l'impôt lui-même en supplément jusqu'en 2037.`,
+    en: `The more you earn, the higher the rate on the next part: seven steps from 5% to 45%. Plus an extra 2.1% of the tax itself.`,
+    nl: `Hoe meer je verdient, hoe hoger het tarief op het volgende deel: zeven stappen van 5% tot 45%. Plus een extra 2,1% van de belasting zelf.`,
+    fr: `Plus vous gagnez, plus le taux sur la tranche suivante est élevé : sept paliers de 5% à 45%. Plus 2,1% de l'impôt lui-même en supplément.`,
   },
   'tip.irM': {
     en: `The extra 2.1% pays for rebuilding after the 2011 earthquake. From 2027 it falls to 1.1% and a new 1% extra for defence starts.`,
@@ -238,9 +360,9 @@ window.TAX_STRINGS = {
     fr: `Un impôt local : 10% de la part imposée de votre revenu (6% pour votre commune, 4% pour la préfecture). Les montants non imposés sont plus petits que pour l'impôt sur le revenu. Une petite réduction est retirée, et un montant fixe de 5 000 ¥ par personne s'ajoute, dont une taxe forestière de 1 000 ¥.`,
   },
   'tip.resM': {
-    en: `Resident tax is charged from June of the next year, on last year's income. This page shows a normal year, as if your pay stayed the same. A single person earning less than about ¥1,100,000 of salary pays none.`,
-    nl: `De inwonersbelasting wordt vanaf juni van het volgende jaar geheven, op het inkomen van vorig jaar. Deze pagina toont een gewoon jaar, alsof je loon gelijk blijft. Een alleenstaande met minder dan ongeveer ¥ 1.100.000 loon betaalt niets.`,
-    fr: `La taxe de résidence est prélevée à partir de juin de l'année suivante, sur le revenu de l'année passée. Cette page montre une année normale, comme si votre salaire restait le même. Une personne seule qui gagne moins d'environ 1 100 000 ¥ de salaire ne paie rien.`,
+    en: `Resident tax is charged from June of the next year, on last year's income. This page shows a normal year, as if your pay stayed the same. A single person earning less than about ¥1,190,000 of salary pays none.`,
+    nl: `De inwonersbelasting wordt vanaf juni van het volgende jaar geheven, op het inkomen van vorig jaar. Deze pagina toont een gewoon jaar, alsof je loon gelijk blijft. Een alleenstaande met minder dan ongeveer ¥ 1.190.000 loon betaalt niets.`,
+    fr: `La taxe de résidence est prélevée à partir de juin de l'année suivante, sur le revenu de l'année passée. Cette page montre une année normale, comme si votre salaire restait le même. Une personne seule qui gagne moins d'environ 1 190 000 ¥ de salaire ne paie rien.`,
   },
   'tip.resExempt': { en: `Income too low to pay it: nothing due.`, nl: `Inkomen te laag om ze te betalen: niets verschuldigd.`, fr: `Revenu trop bas pour la payer : rien à payer.` },
   'tip.dietGross': {
@@ -269,9 +391,9 @@ window.TAX_STRINGS = {
     fr: `Les parlementaires paient le même montant fixe de National Pension que les indépendants : 17 920 ¥ par mois pour l'exercice 2026 (avril 2026 à mars 2027). Leur régime de retraite propre a été supprimé en 2006.`,
   },
   'tip.dietNhi': {
-    en: `National Health Insurance at the most anyone pays in a year: about ¥920,000 for health and care of the elderly, ¥170,000 for long-term care at 40 to 64, and the new child support levy. Rates differ by city, but at this pay everyone pays the maximum.`,
-    nl: `National Health Insurance aan het maximum dat iemand per jaar betaalt: ongeveer ¥ 920.000 voor ziekte en ouderenzorg, ¥ 170.000 voor langdurige zorg van 40 tot 64, en de nieuwe kinderheffing. De tarieven verschillen per gemeente, maar bij dit loon betaalt iedereen het maximum.`,
-    fr: `La National Health Insurance au maximum payé par an : environ 920 000 ¥ pour la maladie et les soins aux aînés, 170 000 ¥ pour la dépendance de 40 à 64 ans, et la nouvelle contribution enfance. Les taux varient selon la commune, mais à ce niveau de revenu tout le monde paie le maximum.`,
+    en: `National Health Insurance at the most anyone pays in a year: ¥930,000 for health and care of the elderly, ¥170,000 for long-term care at 40 to 64, and ¥30,000 for the new child support levy. Rates differ by city, but at this pay everyone pays the maximum.`,
+    nl: `National Health Insurance aan het maximum dat iemand per jaar betaalt: ¥ 930.000 voor ziekte en ouderenzorg, ¥ 170.000 voor langdurige zorg van 40 tot 64, en ¥ 30.000 voor de nieuwe kinderheffing. De tarieven verschillen per gemeente, maar bij dit loon betaalt iedereen het maximum.`,
+    fr: `La National Health Insurance au maximum payé par an : 930 000 ¥ pour la maladie et les soins aux aînés, 170 000 ¥ pour la dépendance de 40 à 64 ans, et 30 000 ¥ pour la nouvelle contribution enfance. Les taux varient selon la commune, mais à ce niveau de revenu tout le monde paie le maximum.`,
   },
   'tip.vatM': {
     en: `Food, takeaway and newspaper subscriptions are taxed at only 8%, and rent, medical care and school fees have no tax at all. So the real tax you pay is usually lower than this.`,
@@ -282,6 +404,70 @@ window.TAX_STRINGS = {
     en: calc => `What lands in your bank account over the year${calc}. That's your gross, minus social insurance, income tax and resident tax.`,
     nl: calc => `Wat er over het jaar op je rekening komt${calc}. Dat is je bruto, min sociale verzekering, inkomstenbelasting en inwonersbelasting.`,
     fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est votre brut, moins les assurances sociales, l'impôt sur le revenu et la taxe de résidence.`,
+  },
+
+  // Freelance
+  'fl.blue': { en: `Blue return`, nl: `Blauwe aangifte`, fr: `Déclaration bleue` },
+  'fl.white': { en: `White return`, nl: `Witte aangifte`, fr: `Déclaration blanche` },
+  'flHint.blue': {
+    en: `Sole trader (kojin jigyo) with full bookkeeping, filed online: ¥650,000 off your taxed income. Health insurance at Tokyo rates.`,
+    nl: `Eenmanszaak (kojin jigyo) met volledige boekhouding, online ingediend: ¥ 650.000 af van je belaste inkomen. Ziekteverzekering aan de tarieven van Tokio.`,
+    fr: `Entreprise individuelle (kojin jigyo) avec comptabilité complète, déclarée en ligne : 650 000 ¥ de moins sur le revenu imposé. Assurance maladie aux taux de Tokyo.`,
+  },
+  'flHint.white': {
+    en: `Sole trader (kojin jigyo) who never registered for the blue return: simple books, no special deduction. Health insurance at Tokyo rates.`,
+    nl: `Eenmanszaak (kojin jigyo) die zich nooit voor de blauwe aangifte inschreef: eenvoudige boekhouding, geen bijzondere aftrek. Ziekteverzekering aan de tarieven van Tokio.`,
+    fr: `Entreprise individuelle (kojin jigyo) jamais inscrite à la déclaration bleue : comptabilité simple, pas de déduction spéciale. Assurance maladie aux taux de Tokyo.`,
+  },
+  'flTip.blue': {
+    en: `The usual choice for a full-time freelancer. You tell the tax office in advance, keep double-entry books and file online by 15 March. In return, ¥650,000 comes off your income for income tax, resident tax and health insurance. You pay the National Pension and National Health Insurance alone, without an employer's half.`,
+    nl: `De gewone keuze voor wie voltijds zelfstandig is. Je meldt het vooraf aan het belastingkantoor, houdt een dubbele boekhouding bij en dient online in vóór 15 maart. In ruil gaat er ¥ 650.000 van je inkomen af voor de inkomstenbelasting, de inwonersbelasting en de ziekteverzekering. National Pension en National Health Insurance betaal je alleen, zonder werkgeversdeel.`,
+    fr: `Le choix habituel d'un indépendant à plein temps. Vous prévenez le fisc à l'avance, tenez une comptabilité en partie double et déclarez en ligne avant le 15 mars. En échange, 650 000 ¥ sont retirés de votre revenu pour l'impôt, la taxe de résidence et l'assurance maladie. Vous payez seul le National Pension et la National Health Insurance, sans part patronale.`,
+  },
+  'flTip.white': {
+    en: `What you get if you do nothing: no request to the tax office and simpler books, but no blue return deduction. Everything else is the same.`,
+    nl: `Wat je krijgt als je niets doet: geen aanvraag bij het belastingkantoor en een eenvoudigere boekhouding, maar geen blauwe-aangifteaftrek. De rest is hetzelfde.`,
+    fr: `Ce que vous avez sans rien faire : pas de demande au fisc et une comptabilité plus simple, mais pas de déduction bleue. Tout le reste est identique.`,
+  },
+  'f.tip.age': {
+    en: cap => `From 40 to 64 you also pay the long-term care part of National Health Insurance, up to ${cap} a year per household. A spouse without income counts as the same age as you here.`,
+    nl: cap => `Van 40 tot 64 betaal je ook het deel langdurige zorg van de National Health Insurance, tot ${cap} per jaar per gezin. Een echtgenoot zonder inkomen telt hier als even oud als jij.`,
+    fr: cap => `De 40 à 64 ans, vous payez aussi la partie dépendance de la National Health Insurance, jusqu'à ${cap} par an et par foyer. Un conjoint sans revenu est compté ici comme ayant votre âge.`,
+  },
+  'f.tip.pen': {
+    en: (m, two) => `The basic state pension costs the same for everyone who isn't an employee: ${m} a month from April 2026 to March 2027.${two ? ` Your spouse has no income, so you pay for two.` : ''} It gives a smaller pension than an employee gets.`,
+    nl: (m, two) => `Het basispensioen van de staat kost evenveel voor iedereen die geen werknemer is: ${m} per maand van april 2026 tot maart 2027.${two ? ` Je echtgenoot heeft geen inkomen, dus je betaalt voor twee.` : ''} Het geeft een kleiner pensioen dan dat van een werknemer.`,
+    fr: (m, two) => `La pension de base de l'État coûte la même chose à tous ceux qui ne sont pas salariés : ${m} par mois d'avril 2026 à mars 2027.${two ? ` Votre conjoint n'a pas de revenu : vous payez pour deux.` : ''} Elle donne une pension plus petite que celle d'un salarié.`,
+  },
+  'f.tip.ee': {
+    en: family => `Each part is a percentage of your income above ¥430,000 plus an amount per insured person, with a yearly maximum per household. We use the 2026 rates shared by 20 of Tokyo's 23 wards.${family ? ` Everyone in the household without employee insurance counts, children too.` : ''} With a low income, the amount per person is cut by 20% to 70%.`,
+    nl: family => `Elk deel is een percentage van je inkomen boven ¥ 430.000 plus een bedrag per verzekerde, met een jaarmaximum per gezin. We gebruiken de tarieven van 2026 die 20 van de 23 wijken van Tokio delen.${family ? ` Iedereen in het gezin zonder werknemersverzekering telt mee, ook kinderen.` : ''} Bij een laag inkomen gaat er 20% tot 70% van het bedrag per persoon af.`,
+    fr: family => `Chaque partie est un pourcentage de votre revenu au-delà de 430 000 ¥ plus un montant par assuré, avec un maximum annuel par foyer. Nous prenons les taux 2026 communs à 20 des 23 arrondissements de Tokyo.${family ? ` Toute personne du foyer sans assurance de salarié compte, enfants compris.` : ''} Avec un petit revenu, le montant par personne baisse de 20% à 70%.`,
+  },
+  'f.tip.bt': {
+    en: (rate, free) => `A prefecture tax of ${rate} on the profit above ${free} a year, for about 70 listed trades such as consulting, design and contract work. Some jobs pay none, writers for example. It counts as a business cost, so it lowers your other taxes.`,
+    nl: (rate, free) => `Een belasting van de prefectuur: ${rate} op de winst boven ${free} per jaar, voor zo'n 70 beroepen op een lijst, zoals advies, ontwerp en aannemingswerk. Sommige beroepen betalen niets, schrijvers bijvoorbeeld. Ze telt als bedrijfskost en verlaagt dus je andere belastingen.`,
+    fr: (rate, free) => `Une taxe de la préfecture : ${rate} sur le bénéfice au-delà de ${free} par an, pour environ 70 métiers listés, comme le conseil, le design et les travaux sous contrat. Certains métiers n'en paient pas, les écrivains par exemple. Elle compte comme une charge et réduit donc vos autres impôts.`,
+  },
+  'f.tip.blue': {
+    en: k => `${k === 'white' ? `You get none with a white return. A blue return would take ¥650,000 off.` : `¥650,000 off your income for full bookkeeping and online filing. On paper it is ¥550,000, with simple books ¥100,000.`} From 2027 the maximum is ¥750,000, with a certified digital ledger.`,
+    nl: k => `${k === 'white' ? `Met een witte aangifte krijg je er geen. Met een blauwe aangifte ging er ¥ 650.000 af.` : `¥ 650.000 af van je inkomen voor een volledige boekhouding en een online aangifte. Op papier is het ¥ 550.000, met een eenvoudige boekhouding ¥ 100.000.`} Vanaf 2027 is het maximum ¥ 750.000, met een erkend digitaal grootboek.`,
+    fr: k => `${k === 'white' ? `Avec une déclaration blanche, vous n'en avez pas. Une déclaration bleue retirerait 650 000 ¥.` : `650 000 ¥ de moins sur votre revenu pour une comptabilité complète et une déclaration en ligne. Sur papier, c'est 550 000 ¥ ; avec une comptabilité simple, 100 000 ¥.`} Dès 2027, le maximum passe à 750 000 ¥, avec un registre numérique agréé.`,
+  },
+  'f.tip.taxable': {
+    en: `Your turnover minus business tax, the blue return deduction, the pension and health insurance you paid, the tax-free basic amount and any deduction for your family situation. Rounded down to the nearest ¥1,000.`,
+    nl: `Je omzet min de bedrijfsbelasting, de blauwe-aangifteaftrek, je betaalde pensioen en ziekteverzekering, het belastingvrije basisbedrag en een eventuele aftrek voor je gezinssituatie. Afgerond naar beneden op ¥ 1.000.`,
+    fr: `Votre chiffre d'affaires moins la taxe d'activité, la déduction bleue, la retraite et l'assurance maladie payées, le montant de base non imposé et une éventuelle déduction liée à votre famille. Arrondi au millier de yens inférieur.`,
+  },
+  'f.tip.net': {
+    en: `What is left over the year after the National Pension, National Health Insurance, business tax, income tax and resident tax.`,
+    nl: `Wat er over het jaar overblijft na National Pension, National Health Insurance, bedrijfsbelasting, inkomstenbelasting en inwonersbelasting.`,
+    fr: `Ce qui reste sur l'année après le National Pension, la National Health Insurance, la taxe d'activité, l'impôt sur le revenu et la taxe de résidence.`,
+  },
+  'tip.childAdj': {
+    en: `With a child, an extra 10% of the part of your salary between ¥8,500,000 and ¥10,000,000 comes off.`,
+    nl: `Met een kind gaat er nog 10% af van het deel van je loon tussen ¥ 8.500.000 en ¥ 10.000.000.`,
+    fr: `Avec un enfant, 10% de la part de votre salaire entre 8 500 000 ¥ et 10 000 000 ¥ sont retirés en plus.`,
   },
 
   // Rules used
@@ -328,41 +514,46 @@ window.TAX_STRINGS = {
     fr: br => ({ h: `4 · Impôt national sur le revenu`, li: [`Chaque tranche du revenu imposé a son propre taux :${br}`, `Plus <span class="num">2,1%</span> de l'impôt en supplément pour la reconstruction après le séisme de 2011.`] }),
   },
   'ref.res': {
-    en: { h: `5 · Resident tax`, li: [`<span class="num">10%</span> of the taxed income. Before that, a ¥430,000 tax-free basic amount and the work deduction (at least ¥650,000) are taken off. Then a small reduction of at least ¥2,500 comes off, and a flat <span class="num">¥5,000</span> per person is added.`, `A single person pays none up to ¥450,000 of income (about ¥1,100,000 of salary).`] },
-    nl: { h: `5 · Inwonersbelasting`, li: [`<span class="num">10%</span> van het belaste inkomen. Daarvoor gaan een belastingvrij basisbedrag van ¥ 430.000 en de aftrek voor werk (minstens ¥ 650.000) af. Daarna gaat er een kleine vermindering van minstens ¥ 2.500 af, en komt er een vast bedrag van <span class="num">¥ 5.000</span> per persoon bij.`, `Een alleenstaande betaalt niets tot ¥ 450.000 inkomen (ongeveer ¥ 1.100.000 loon).`] },
-    fr: { h: `5 · Taxe de résidence`, li: [`<span class="num">10%</span> du revenu imposé. Avant cela, on retire un montant de base non imposé de 430 000 ¥ et la déduction pour le travail (au moins 650 000 ¥). Puis une petite réduction d'au moins 2 500 ¥ est retirée, et un montant fixe de <span class="num">5 000 ¥</span> par personne s'ajoute.`, `Une personne seule ne paie rien jusqu'à 450 000 ¥ de revenu (environ 1 100 000 ¥ de salaire).`] },
+    en: { h: `5 · Resident tax`, li: [`<span class="num">10%</span> of the taxed income. Before that, a ¥430,000 tax-free basic amount and the work deduction (at least ¥740,000) are taken off. Then a small reduction of at least ¥2,500 comes off, and a flat <span class="num">¥5,000</span> per person is added.`, `A single person pays none up to ¥450,000 of income (about ¥1,190,000 of salary).`] },
+    nl: { h: `5 · Inwonersbelasting`, li: [`<span class="num">10%</span> van het belaste inkomen. Daarvoor gaan een belastingvrij basisbedrag van ¥ 430.000 en de aftrek voor werk (minstens ¥ 740.000) af. Daarna gaat er een kleine vermindering van minstens ¥ 2.500 af, en komt er een vast bedrag van <span class="num">¥ 5.000</span> per persoon bij.`, `Een alleenstaande betaalt niets tot ¥ 450.000 inkomen (ongeveer ¥ 1.190.000 loon).`] },
+    fr: { h: `5 · Taxe de résidence`, li: [`<span class="num">10%</span> du revenu imposé. Avant cela, on retire un montant de base non imposé de 430 000 ¥ et la déduction pour le travail (au moins 740 000 ¥). Puis une petite réduction d'au moins 2 500 ¥ est retirée, et un montant fixe de <span class="num">5 000 ¥</span> par personne s'ajoute.`, `Une personne seule ne paie rien jusqu'à 450 000 ¥ de revenu (environ 1 190 000 ¥ de salaire).`] },
   },
   'ref.couple': {
     en: { h: `6 · Spouse`, li: [`If your spouse's income is ¥620,000 or less, you take <span class="num">¥380,000</span> off your taxed income (¥330,000 for resident tax). Above that a smaller amount applies, falling to zero at ¥1,330,000 of their income. You get less once your own income passes ¥9 million, and nothing above ¥10 million.`] },
     nl: { h: `6 · Echtgenoot`, li: [`Is het inkomen van je partner ¥ 620.000 of minder, dan trek je <span class="num">¥ 380.000</span> af van je belast inkomen (¥ 330.000 voor de inwonersbelasting). Daarboven geldt een kleiner bedrag, dat daalt tot nul bij ¥ 1.330.000 inkomen van je partner. Je krijgt minder zodra je eigen inkomen boven ¥ 9 miljoen komt, en niets boven ¥ 10 miljoen.`] },
     fr: { h: `6 · Conjoint`, li: [`Si le revenu de votre conjoint est de 620 000 ¥ ou moins, vous retirez <span class="num">380 000 ¥</span> de votre revenu imposé (330 000 ¥ pour la taxe de résidence). Au-delà, un montant plus petit s'applique, qui tombe à zéro à 1 330 000 ¥ de revenu du conjoint. Vous recevez moins dès que votre propre revenu dépasse 9 millions ¥, et rien au-delà de 10 millions.`] },
   },
+  'ref.fl': {
+    en: { h: `7 · Freelancers`, li: [`National Pension: <span class="num">¥17,920</span> a month per adult without employee insurance.`, `National Health Insurance (Tokyo wards): medical <span class="num">7.51%</span> + ¥47,600 per person, support for the over-75s <span class="num">2.80%</span> + ¥17,600, child support <span class="num">0.27%</span> + ¥1,873 per adult, and from 40 to 64 long-term care <span class="num">2.43%</span> + ¥17,800. Yearly maximums: ¥670,000, ¥260,000, ¥30,000 and ¥170,000.`, `Business tax: <span class="num">5%</span> of the profit above ¥2,900,000. Blue return deduction: <span class="num">¥650,000</span>.`] },
+    nl: { h: `7 · Zelfstandigen`, li: [`National Pension: <span class="num">¥ 17.920</span> per maand per volwassene zonder werknemersverzekering.`, `National Health Insurance (wijken van Tokio): medisch <span class="num">7,51%</span> + ¥ 47.600 per persoon, steun voor 75-plussers <span class="num">2,80%</span> + ¥ 17.600, kinderheffing <span class="num">0,27%</span> + ¥ 1.873 per volwassene, en van 40 tot 64 langdurige zorg <span class="num">2,43%</span> + ¥ 17.800. Jaarmaxima: ¥ 670.000, ¥ 260.000, ¥ 30.000 en ¥ 170.000.`, `Bedrijfsbelasting: <span class="num">5%</span> van de winst boven ¥ 2.900.000. Blauwe-aangifteaftrek: <span class="num">¥ 650.000</span>.`] },
+    fr: { h: `7 · Indépendants`, li: [`National Pension : <span class="num">17 920 ¥</span> par mois et par adulte sans assurance de salarié.`, `National Health Insurance (arrondissements de Tokyo) : soins <span class="num">7,51%</span> + 47 600 ¥ par personne, soutien aux plus de 75 ans <span class="num">2,80%</span> + 17 600 ¥, contribution enfance <span class="num">0,27%</span> + 1 873 ¥ par adulte, et de 40 à 64 ans dépendance <span class="num">2,43%</span> + 17 800 ¥. Maximums annuels : 670 000 ¥, 260 000 ¥, 30 000 ¥ et 170 000 ¥.`, `Taxe d'activité : <span class="num">5%</span> du bénéfice au-delà de 2 900 000 ¥. Déduction bleue : <span class="num">650 000 ¥</span>.`] },
+  },
   'ref.vat': {
-    en: { h: `7 · Consumption tax`, li: [
+    en: { h: `8 · Consumption tax`, li: [
       `Usual rate <span class="num">10%</span> (7.8% to the state, 2.2% local). We count it on all your take-home pay, as if you spent it all.`,
       `How much of a price is tax: price × r / (100 + r). At 10% that's 10 / 110 = <span class="num">9.09%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Verbruiksbelasting`, li: [
+    nl: { h: `8 · Verbruiksbelasting`, li: [
       `Gewoon tarief <span class="num">10%</span> (7,8% voor de staat, 2,2% lokaal). We rekenen het op je hele nettoloon, alsof je alles uitgeeft.`,
       `Hoeveel van een prijs belasting is: prijs × r / (100 + r). Bij 10% is dat 10 / 110 = <span class="num">9,09%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · Taxe sur la consommation`, li: [
+    fr: { h: `8 · Taxe sur la consommation`, li: [
       `Taux habituel <span class="num">10%</span> (7,8% pour l'État, 2,2% local). On l'applique à tout votre salaire net, comme si vous dépensiez tout.`,
       `La part de taxe dans un prix : prix × r / (100 + r). À 10%, cela fait 10 / 110 = <span class="num">9,09%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Diet and government`, li: [
+    en: { h: `9 · Diet and government`, li: [
       `Diet members: <span class="num">¥1,294,000</span> a month plus two bonuses a year, about ¥21.9 million a year, and ¥1,000,000 a month tax-free. Since December 2025, Diet members in government get no extra minister's pay.`,
-      `Pay set by law: Prime Minister ¥2,095,000 a month, minister ¥1,528,000, senior vice-minister ¥1,466,000, parliamentary vice-minister ¥1,250,000.`,
+      `Pay set by law: Prime Minister ¥2,158,000 a month, minister ¥1,574,000, senior vice-minister ¥1,510,000, parliamentary vice-minister ¥1,288,000.`,
     ] },
-    nl: { h: `8 · Diète en regering`, li: [
+    nl: { h: `9 · Diète en regering`, li: [
       `Parlementsleden: <span class="num">¥ 1.294.000</span> per maand plus twee bonussen per jaar, ongeveer ¥ 21,9 miljoen per jaar, en ¥ 1.000.000 per maand belastingvrij. Sinds december 2025 krijgen parlementsleden in de regering geen extra ministersloon.`,
-      `Loon volgens de wet: premier ¥ 2.095.000 per maand, minister ¥ 1.528.000, viceminister ¥ 1.466.000, parlementair viceminister ¥ 1.250.000.`,
+      `Loon volgens de wet: premier ¥ 2.158.000 per maand, minister ¥ 1.574.000, viceminister ¥ 1.510.000, parlementair viceminister ¥ 1.288.000.`,
     ] },
-    fr: { h: `8 · Diète et gouvernement`, li: [
+    fr: { h: `9 · Diète et gouvernement`, li: [
       `Parlementaires : <span class="num">1 294 000 ¥</span> par mois plus deux primes par an, environ 21,9 millions ¥ par an, et 1 000 000 ¥ par mois sans impôt. Depuis décembre 2025, les parlementaires au gouvernement ne touchent plus de supplément de ministre.`,
-      `Paie fixée par la loi : Premier ministre 2 095 000 ¥ par mois, ministre 1 528 000 ¥, vice-ministre 1 466 000 ¥, vice-ministre parlementaire 1 250 000 ¥.`,
+      `Paie fixée par la loi : Premier ministre 2 158 000 ¥ par mois, ministre 1 574 000 ¥, vice-ministre 1 510 000 ¥, vice-ministre parlementaire 1 288 000 ¥.`,
     ] },
   },
   'ref.notIncl': {
@@ -397,7 +588,15 @@ window.TAX_STRINGS = {
   'src.reform': { en: `NTA: 2026 reform Q&A`, nl: `NTA: vragen over de hervorming van 2026`, fr: `NTA : questions-réponses sur la réforme 2026` },
   'src.spouse': { en: `NTA: spouse deduction`, nl: `NTA: aftrek echtgenoot`, fr: `NTA : déduction pour conjoint` },
   'src.spouseSp': { en: `NTA: special spouse deduction`, nl: `NTA: bijzondere aftrek echtgenoot`, fr: `NTA : déduction spéciale pour conjoint` },
-  'src.pwc': { en: `PwC: Japan individual taxes`, nl: `PwC: Japanse personenbelasting`, fr: `PwC : impôts des particuliers au Japon` },
+  'src.res': { en: `Ota City: resident tax changes`, nl: `Ota: wijzigingen inwonersbelasting`, fr: `Ota : changements de la taxe de résidence` },
+  'src.childAdj': { en: `NTA: income adjustment deduction`, nl: `NTA: aanpassingsaftrek met kinderen`, fr: `NTA : déduction d'ajustement avec enfants` },
+  'src.solo': { en: `NTA: single parent deduction`, nl: `NTA: aftrek alleenstaande ouder`, fr: `NTA : déduction pour parent seul` },
+  'src.nhi': { en: `Shinjuku City: health insurance 2026`, nl: `Shinjuku: ziekteverzekering 2026`, fr: `Shinjuku : assurance maladie 2026` },
+  'src.wards': { en: `Tokyo: health insurance rates of the 23 wards`, nl: `Tokio: ziekteverzekering in de 23 wijken`, fr: `Tokyo : taux maladie des 23 arrondissements` },
+  'src.blue': { en: `NTA: blue return deduction`, nl: `NTA: blauwe-aangifteaftrek`, fr: `NTA : déduction bleue` },
+  'src.bizTax': { en: `Tokyo tax office: business tax`, nl: `Belastingkantoor Tokio: bedrijfsbelasting`, fr: `Fisc de Tokyo : taxe d'activité` },
+  'src.govPay': { en: `Cabinet: special posts pay, November 2026`, nl: `Kabinet: loon bijzondere ambten, november 2026`, fr: `Cabinet : rémunération des postes spéciaux, novembre 2026` },
+  'src.next': { en: `NTA: 2026 tax reform, including 2027`, nl: `NTA: belastinghervorming 2026, ook voor 2027`, fr: `NTA : réforme fiscale 2026, y compris 2027` },
   'src.kenpo': { en: `Kyokai Kenpo: rates FY2026`, nl: `Kyokai Kenpo: tarieven 2026`, fr: `Kyokai Kenpo : taux 2026` },
   'src.ei': { en: `MHLW: employment insurance rates`, nl: `MHLW: tarieven werkloosheidsverzekering`, fr: `MHLW : taux d'assurance chômage` },
   'src.np': { en: `Japan Pension Service: National Pension`, nl: `Japan Pension Service: National Pension`, fr: `Japan Pension Service : National Pension` },
@@ -408,20 +607,50 @@ window.TAX_STRINGS = {
   'src.dietPay': { en: `e-Gov: Diet members' pay act`, nl: `e-Gov: wet op het parlementsloon`, fr: `e-Gov : loi sur l'indemnité des parlementaires` },
 
   // Known gaps and caveats
-  'gap.noCheck': {
-    en: `We put these rules together without a last check online, and we didn't compare any result with an official or payroll calculator.`,
-    nl: `We hebben deze regels samengesteld zonder laatste controle online, en geen enkel resultaat vergeleken met een officiële of loonrekentool.`,
-    fr: `Nous avons rassemblé ces règles sans dernière vérification en ligne, et n'avons comparé aucun résultat à un calculateur officiel ou de paie.`,
-  },
   'gap.basicReform': {
     en: `The bigger tax-free basic amount from the 2026 reform (¥1,040,000 for income up to ¥4.89 million) is used for the whole year here. In real life it starts on 1 December 2026, through the year-end tax correction your employer makes.`,
     nl: `Het hogere belastingvrije basisbedrag van de hervorming van 2026 (¥ 1.040.000 bij een inkomen tot ¥ 4,89 miljoen) geldt hier voor het hele jaar. In het echt start het op 1 december 2026, via de eindejaarscorrectie die je werkgever maakt.`,
     fr: `Le montant de base non imposé relevé par la réforme 2026 (1 040 000 ¥ pour un revenu jusqu'à 4,89 millions ¥) s'applique ici à toute l'année. En réalité, il démarre le 1er décembre 2026, via la régularisation de fin d'année faite par votre employeur.`,
   },
-  'gap.resTax': {
-    en: `Some resident tax details are not confirmed: the ¥430,000 tax-free basic amount, the ¥650,000 minimum work deduction, the small reduction, and the ¥450,000 income below which you pay none.`,
-    nl: `Enkele details van de inwonersbelasting zijn niet bevestigd: het belastingvrije basisbedrag van ¥ 430.000, de minimale aftrek voor werk van ¥ 650.000, de kleine vermindering, en de ¥ 450.000 inkomen waaronder je niets betaalt.`,
-    fr: `Certains détails de la taxe de résidence ne sont pas confirmés : le montant de base non imposé de 430 000 ¥, la déduction minimale pour le travail de 650 000 ¥, la petite réduction, et le revenu de 450 000 ¥ sous lequel on ne paie rien.`,
+  'gap.next': {
+    en: `Voted for 2027, not applied here: a 1% defence tax while the reconstruction extra falls from 2.1% to 1.1%, a single parent deduction of ¥380,000 and a blue return deduction of up to ¥750,000.`,
+    nl: `Goedgekeurd voor 2027, hier niet toegepast: een defensiebelasting van 1% terwijl de wederopbouwtoeslag van 2,1% naar 1,1% zakt, een aftrek van ¥ 380.000 voor alleenstaande ouders en een blauwe-aangifteaftrek tot ¥ 750.000.`,
+    fr: `Voté pour 2027, non appliqué ici : un impôt de défense de 1% tandis que la surtaxe de reconstruction passe de 2,1% à 1,1%, une déduction pour parent seul de 380 000 ¥ et une déduction bleue jusqu'à 750 000 ¥.`,
+  },
+  'gap.flNhi': {
+    en: `Freelancers: health insurance uses the rates shared by 20 of Tokyo's 23 wards (Meguro, Nakano and Edogawa differ slightly). Other cities can be quite different. Children pay the full amount per person here; it is halved before primary school. Some professions have their own, often cheaper, health fund.`,
+    nl: `Zelfstandigen: de ziekteverzekering gebruikt de tarieven die 20 van de 23 wijken van Tokio delen (Meguro, Nakano en Edogawa wijken licht af). Andere steden kunnen flink verschillen. Kinderen betalen hier het volle bedrag per persoon; vóór de lagere school is het de helft. Sommige beroepen hebben een eigen, vaak goedkoper ziekenfonds.`,
+    fr: `Indépendants : l'assurance maladie suit les taux communs à 20 des 23 arrondissements de Tokyo (Meguro, Nakano et Edogawa diffèrent un peu). D'autres villes peuvent être très différentes. Les enfants paient ici le montant entier par personne ; il est réduit de moitié avant l'école primaire. Certains métiers ont leur propre caisse, souvent moins chère.`,
+  },
+  'gap.flNp': {
+    en: `Freelancers: we always count the full National Pension. With a low income you can ask to pay less or nothing.`,
+    nl: `Zelfstandigen: we rekenen altijd het volle National Pension. Met een laag inkomen kun je vragen om minder of niets te betalen.`,
+    fr: `Indépendants : nous comptons toujours le National Pension entier. Avec un petit revenu, vous pouvez demander à payer moins ou rien.`,
+  },
+  'gap.flBiz': {
+    en: `Freelancers: we count the 5% business tax for everyone, and take it off your income as a cost in the same year. In real life it is billed the year after, and some jobs don't pay it.`,
+    nl: `Zelfstandigen: we rekenen de bedrijfsbelasting van 5% voor iedereen, en trekken ze in hetzelfde jaar als kost af. In het echt komt de rekening een jaar later, en sommige beroepen betalen ze niet.`,
+    fr: `Indépendants : nous comptons la taxe d'activité de 5% pour tous, et la déduisons comme charge la même année. En réalité, elle est réclamée l'année suivante, et certains métiers ne la paient pas.`,
+  },
+  'gap.flVat': {
+    en: `Freelancers: the consumption tax you charge clients is left out. Small businesses that don't register for it may lose part of it in the price they can ask.`,
+    nl: `Zelfstandigen: de verbruiksbelasting die je aan klanten aanrekent, telt niet mee. Kleine zaken die zich er niet voor registreren, verliezen er soms een deel van in de prijs die ze kunnen vragen.`,
+    fr: `Indépendants : la taxe sur la consommation facturée aux clients n'est pas comptée. Les petites activités qui ne s'y enregistrent pas en perdent parfois une part dans le prix qu'elles peuvent demander.`,
+  },
+  'gap.flCompany': {
+    en: `Freelancers: working through your own company, which can pay off at higher incomes, isn't covered.`,
+    nl: `Zelfstandigen: werken via een eigen vennootschap, wat bij hogere inkomens voordelig kan zijn, zit er niet in.`,
+    fr: `Indépendants : travailler via sa propre société, ce qui peut être avantageux pour les revenus élevés, n'est pas traité.`,
+  },
+  'gap.soloCredit': {
+    en: `Someone on their own with children is treated as an official single parent. The small resident tax reduction uses the amount for mothers; for fathers it is ¥2,000 a year less.`,
+    nl: `Wie alleen is met kinderen, behandelen we als een officiële alleenstaande ouder. De kleine vermindering van de inwonersbelasting gebruikt het bedrag voor moeders; voor vaders is het ¥ 2.000 per jaar minder.`,
+    fr: `Une personne seule avec enfants est traitée comme un parent seul officiel. La petite réduction de taxe de résidence prend le montant prévu pour les mères ; pour les pères, c'est 2 000 ¥ de moins par an.`,
+  },
+  'gap.check': {
+    en: `We checked freelance results against a published 2026 example for Tokyo (within ¥200 on ¥5 million, before counting business tax as a cost) and health insurance against Shinjuku's table. The employee result was only compared with a private calculator that uses an older basic deduction.`,
+    nl: `We hebben de resultaten voor zelfstandigen vergeleken met een gepubliceerd voorbeeld voor Tokio in 2026 (minder dan ¥ 200 verschil op ¥ 5 miljoen, zonder de bedrijfsbelasting als kost) en de ziekteverzekering met de tabel van Shinjuku. Het resultaat voor werknemers is alleen vergeleken met een privé-rekentool die een oudere basisaftrek gebruikt.`,
+    fr: `Nous avons comparé les résultats des indépendants à un exemple 2026 publié pour Tokyo (moins de 200 ¥ d'écart sur 5 millions ¥, sans déduire la taxe d'activité) et l'assurance maladie au tableau de Shinjuku. Le résultat des salariés n'a été comparé qu'à un calculateur privé qui utilise une ancienne déduction de base.`,
   },
   'gap.insRates': {
     en: `Unemployment insurance (0.5% for the employee) and insurance for accidents at work (0.3%) use the rates for ordinary businesses and office work. Building, farming and some other trades pay more.`,
@@ -443,20 +672,15 @@ window.TAX_STRINGS = {
     nl: `De mediaan (de helft van de werknemers verdient meer, de helft minder) en het gemiddelde komen uit de loonenquête van 2025. Ze gaan over het gewone maandloon, zonder overuren of bonussen.`,
     fr: `La médiane (la moitié des salariés gagne plus, l'autre moitié moins) et la moyenne viennent de l'enquête sur les salaires 2025. Elles portent sur le salaire mensuel normal, sans heures supplémentaires ni primes.`,
   },
-  'gap.topup': {
-    en: `The Prime Minister and ministers who sit in the Diet are shown with Diet pay only. That's how we read the December 2025 law that stops the minister's extra pay; no published pay figure confirms it.`,
-    nl: `De premier en ministers die in de Diète zetelen, staan hier alleen met hun parlementsloon. Zo lezen wij de wet van december 2025 die het extra ministersloon stopt; geen gepubliceerd loonbedrag bevestigt het.`,
-    fr: `Le Premier ministre et les ministres qui siègent à la Diète sont montrés avec la seule indemnité parlementaire. C'est notre lecture de la loi de décembre 2025 qui suspend le supplément de ministre ; aucun montant publié ne le confirme.`,
-  },
   'gap.termEnd': {
-    en: `Diet members' two yearly bonuses (about ¥6.35 million a year) are our estimate: 3.4 months of pay times 1.45. The full minister's pay (about ¥29 million) and the Prime Minister's pay set by law (about ¥40 million) are estimates too.`,
-    nl: `De twee jaarlijkse bonussen van parlementsleden (ongeveer ¥ 6,35 miljoen per jaar) zijn onze schatting: 3,4 maanden loon maal 1,45. Het volle ministersloon (ongeveer ¥ 29 miljoen) en het wettelijke loon van de premier (ongeveer ¥ 40 miljoen) zijn ook schattingen.`,
-    fr: `Les deux primes annuelles des parlementaires (environ 6,35 millions ¥ par an) sont notre estimation : 3,4 mois d'indemnité fois 1,45. La paie complète de ministre (environ 29 millions ¥) et celle fixée par la loi pour le Premier ministre (environ 40 millions ¥) sont aussi des estimations.`,
+    en: `Diet members' two yearly bonuses are worked out as 3.4 months of pay times 1.45, about ¥6.38 million a year. That matches the ¥3.19 million the press reported for December 2026. The full minister's pay (about ¥32 million) and the Prime Minister's pay set by law (about ¥44 million) are our sums: monthly pay, 20% Tokyo allowance and 3.55 months of bonus.`,
+    nl: `De twee jaarlijkse bonussen van parlementsleden zijn berekend als 3,4 maanden loon maal 1,45, ongeveer ¥ 6,38 miljoen per jaar. Dat klopt met de ¥ 3,19 miljoen die de pers meldde voor december 2026. Het volle ministersloon (ongeveer ¥ 32 miljoen) en het wettelijke loon van de premier (ongeveer ¥ 44 miljoen) rekenden we zelf uit: maandloon, 20% toelage voor Tokio en 3,55 maanden bonus.`,
+    fr: `Les deux primes annuelles des parlementaires sont calculées à 3,4 mois d'indemnité fois 1,45, soit environ 6,38 millions ¥ par an. Cela correspond aux 3,19 millions ¥ cités par la presse pour décembre 2026. La paie complète de ministre (environ 32 millions ¥) et celle fixée par la loi pour le Premier ministre (environ 44 millions ¥) sont nos calculs : mensuel, indemnité de Tokyo de 20% et 3,55 mois de prime.`,
   },
   'gap.dietNhi': {
-    en: `We assume Diet members pay the most anyone pays for National Health Insurance in a year. That maximum and the rates depend on the city, so this isn't confirmed.`,
-    nl: `We gaan ervan uit dat parlementsleden het maximum betalen dat iemand per jaar voor de nationale ziekteverzekering betaalt. Dat maximum en de tarieven hangen af van de gemeente, dus dit is niet bevestigd.`,
-    fr: `Nous supposons que les parlementaires paient le maximum annuel de l'assurance maladie nationale. Ce maximum et les taux dépendent de la commune : ce n'est donc pas confirmé.`,
+    en: `We assume Diet members are 40 to 64 and pay Tokyo's National Health Insurance rates. At their pay this is the yearly maximum almost everywhere.`,
+    nl: `We gaan ervan uit dat parlementsleden 40 tot 64 zijn en de tarieven van Tokio betalen voor de National Health Insurance. Bij hun loon is dat bijna overal het jaarmaximum.`,
+    fr: `Nous supposons que les parlementaires ont 40 à 64 ans et paient la National Health Insurance aux taux de Tokyo. À leur niveau de revenu, c'est presque partout le maximum annuel.`,
   },
   'gap.dietAllow': {
     en: `The Diet's ¥1 million a month for research and communication is added, tax-free, to what Diet members take home, even though it is meant to cover costs.`,

@@ -14,6 +14,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const SOURCES = [
     ['tus', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1990-10-31;346'],
     ['reform', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2024-09-18;139'],
+    ['circ', 'https://lavoripubblici.it/documenti2025/lvpb2/circolare-ade-16042025-3.pdf'],
+    ['gifts', 'https://www.agenziaentrate.gov.it/portale/documents/20143/5589638/Circolare+n.+29+del+19+ottobre+2023.pdf'],
     ['ipocat', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:1990-10-31;347'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
@@ -25,11 +27,10 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     if (exempt > 0) lines.push({ label: t('line.exempt'), amt: -exempt, cls: 'sub' });
     const base = share - exempt;
 
-    // Gifts the deceased made you use up the allowance first.
+    // Past gifts leave the allowance alone (circular 29/E of 2023, then D.Lgs. 139/2024).
     const allow = inp.disabled ? DISABLED_ALLOW : g.allow;
-    const used = Math.min(pos(inp.gifts), allow), left = allow - used;
-    if (allow > 0) lines.push({ label: used > 0 ? t('line.allowUsed', eur(allow), eur(used)) : t('line.allow', eur(allow)), amt: -Math.min(base, left), cls: 'sub' });
-    const taxable = Math.max(0, base - left);
+    if (allow > 0) lines.push({ label: t('line.allow', eur(allow)), amt: -Math.min(base, allow), cls: 'sub' });
+    const taxable = Math.max(0, base - allow);
     const inh = taxable * g.rate;
     lines.push({ label: t('line.taxable'), amt: taxable, rate: g.rate, tax: inh });
 
@@ -44,15 +45,15 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     return { tax, inh, ipocat, lines, total: share, avg: share > 0 ? tax / share : 0 };
   }
 
-  const plain = { share: 0, disabled: false, exempt: 0, gifts: 0, realEstate: 0, primaCasa: false };
+  const plain = { share: 0, disabled: false, exempt: 0, realEstate: 0, primaCasa: false };
 
   return {
     SOURCES,
-    GAPS: ['law', 'gifts', 'ipocat', 'cadastral', 'exempt', 'abroad', 'giftTax'],
-    state: { share: 300000, rel: 'child', disabled: false, realEstate: 0, primaCasa: false, exempt: 0, gifts: 0 },
+    GAPS: ['code', 'ipocat', 'cadastral', 'exempt', 'abroad', 'giftTax'],
+    state: { share: 300000, rel: 'child', disabled: false, realEstate: 0, primaCasa: false, exempt: 0 },
     urlFields: {
       share: ['share', 'num'], rel: ['rel', 'str', RELS], dis: ['disabled', 'bool'],
-      re: ['realEstate', 'num'], home: ['primaCasa', 'bool'], ex: ['exempt', 'num'], gifts: ['gifts', 'num'],
+      re: ['realEstate', 'num'], home: ['primaCasa', 'bool'], ex: ['exempt', 'num'],
     },
     moreLabel: 'more',
     fields: [
@@ -62,7 +63,6 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
       { key: 'realEstate', type: 'money', label: 'realEstate', hint: 'realEstateHint', more: true },
       { key: 'primaCasa', type: 'check', label: 'primaCasa', hint: 'primaCasaHint', show: s => pos(s.realEstate) > 0, more: true },
       { key: 'exempt', type: 'money', label: 'exempt', hint: 'exemptHint', more: true },
-      { key: 'gifts', type: 'money', label: 'gifts', hint: 'giftsHint', more: true },
     ],
     totalLabel: 'totalTax',
     compute: s => {

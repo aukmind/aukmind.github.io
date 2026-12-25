@@ -4,7 +4,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const COLORS = { partner: 'partner', child: 'child', parent: 'parent', sibling: 'sibling', other: 'other' };
   const SOURCES = [
     ['noTax', 'https://taxsummaries.pwc.com/saudi-arabia/individual/other-taxes'],
-    ['rett', 'https://taxsummaries.pwc.com/saudi-arabia/corporate/other-taxes'],
+    ['rett', 'https://zatca.gov.sa/en/HelpCenter/guidelines/Documents/Detailed-Guideline-for-RETT-In-accordance-with-provision-of-RETT-Law-and-its-Implementing-Regulations.pdf'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 

@@ -43,9 +43,9 @@ window.TAX_STRINGS = {
     fr: 'Les donations sont différentes. Entre conjoints, et entre parents, enfants, grands-parents et petits-enfants, elles sont exonérées. Entre frères et sœurs, ou de quelqu\'un d\'autre, seuls les premiers 128 384 MX$ par an sont exonérés ; le reste est imposé comme un revenu.',
   },
   'who.report': {
-    en: 'If you file a yearly tax return, you must list inheritances and gifts above MX$500,000 in total, even though they are tax-free. If you leave them out, they can become taxable.',
-    nl: 'Doe je een jaarlijkse aangifte, dan moet je erfenissen en schenkingen boven MX$ 500.000 in totaal vermelden, ook al zijn ze belastingvrij. Laat je ze weg, dan kunnen ze belastbaar worden.',
-    fr: 'Si vous faites une déclaration annuelle, vous devez y inscrire les héritages et donations dépassant 500 000 MX$ au total, même s\'ils sont exonérés. Si vous les omettez, ils peuvent devenir imposables.',
+    en: `If your income of the year, tax-free money included, is above MX$500,000, you must list the inheritance in your yearly tax return. If you leave it out, it can become taxable. Gifts, loans and prizes above MX$600,000 in total must be reported too.`,
+    nl: `Is je inkomen van het jaar, belastingvrij geld inbegrepen, hoger dan MX$ 500.000, dan moet je de erfenis in je jaaraangifte vermelden. Laat je ze weg, dan kan ze belastbaar worden. Ook schenkingen, leningen en prijzen boven MX$ 600.000 in totaal moet je melden.`,
+    fr: `Si votre revenu de l'année, argent exonéré compris, dépasse 500 000 MX$, vous devez inscrire l'héritage dans votre déclaration annuelle. Si vous l'omettez, il peut devenir imposable. Les donations, prêts et prix dépassant 600 000 MX$ au total doivent aussi être signalés.`,
   },
   'who.isai': {
     en: 'Houses and land: the town where the property is can charge its transfer tax (ISAI) when it passes to you, usually 2 to 5% of the value. Some states let heirs off or charge spouses and children less. Notary and land registry fees come on top.',
@@ -83,14 +83,14 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.noWeb': {
-    en: 'Researched without searching the web, and the tax office (SAT) and Congress websites refused or did not respond: the rules come from PwC.',
-    nl: 'Opgezocht zonder op het web te zoeken, en de websites van de belastingdienst (SAT) en het Congres weigerden of antwoordden niet: de regels komen van PwC.',
-    fr: 'Recherché sans recherche web, et les sites du fisc (SAT) et du Congrès ont refusé ou n\'ont pas répondu : les règles viennent de PwC.',
+    en: `The law itself could not be opened on the Congress website: the rules were read at PwC (reviewed in August 2026) and in summaries of the income tax law.`,
+    nl: `De wet zelf kon niet worden geopend op de site van het Congres: de regels zijn gelezen bij PwC (herzien in augustus 2026) en in samenvattingen van de wet op de inkomstenbelasting.`,
+    fr: `La loi elle-même n'a pas pu être ouverte sur le site du Congrès : les règles ont été lues chez PwC (revu en août 2026) et dans des résumés de la loi de l'impôt sur le revenu.`,
   },
   'gap.isai': {
-    en: 'The town tax on inherited houses and land (ISAI, usually 2 to 5%, from memory) is not counted. Rates and exemptions for heirs differ by state and town.',
-    nl: 'De gemeentebelasting op geërfde huizen en grond (ISAI, meestal 2 tot 5%, uit het geheugen) telt niet mee. Tarieven en vrijstellingen voor erfgenamen verschillen per deelstaat en gemeente.',
-    fr: 'L\'impôt communal sur les maisons et terrains hérités (ISAI, en général 2 à 5%, de mémoire) n\'est pas compté. Taux et exonérations pour les héritiers varient selon l\'État et la commune.',
+    en: 'The town tax on inherited houses and land (ISAI, usually 2 to 5%, not checked town by town) is not counted. Rates and exemptions for heirs differ by state and town.',
+    nl: 'De gemeentebelasting op geërfde huizen en grond (ISAI, meestal 2 tot 5%, niet per gemeente nagekeken) telt niet mee. Tarieven en vrijstellingen voor erfgenamen verschillen per deelstaat en gemeente.',
+    fr: 'L\'impôt communal sur les maisons et terrains hérités (ISAI, en général 2 à 5%, non vérifié commune par commune) n\'est pas compté. Taux et exonérations pour les héritiers varient selon l\'État et la commune.',
   },
   'gap.fees': {
     en: 'Notary, land registry and court fees for settling the estate are not counted.',
@@ -98,9 +98,9 @@ window.TAX_STRINGS = {
     fr: 'Les frais de notaire, de cadastre et de justice pour régler la succession ne sont pas comptés.',
   },
   'gap.report': {
-    en: 'Tax-free treatment assumes inheritances above MX$500,000 are listed on your yearly tax return when you have to file one. That duty is not checked here.',
-    nl: 'De belastingvrijheid gaat ervan uit dat erfenissen boven MX$ 500.000 in je jaarlijkse aangifte staan als je er een moet indienen. Die plicht wordt hier niet nagekeken.',
-    fr: 'L\'exonération suppose que les héritages au-delà de 500 000 MX$ figurent dans votre déclaration annuelle quand vous devez en faire une. Cette obligation n\'est pas vérifiée ici.',
+    en: `Tax-free treatment assumes the inheritance is listed in your yearly tax return when your total income, tax-free money included, is above MX$500,000. That limit could not be read again in the law.`,
+    nl: `De belastingvrijheid gaat ervan uit dat de erfenis in je jaaraangifte staat als je totale inkomen, belastingvrij geld inbegrepen, boven MX$ 500.000 ligt. Die grens kon niet opnieuw in de wet worden nagelezen.`,
+    fr: `L'exonération suppose que l'héritage figure dans votre déclaration annuelle quand votre revenu total, argent exonéré compris, dépasse 500 000 MX$. Cette limite n'a pas pu être relue dans la loi.`,
   },
   'gap.cgt': {
     en: 'The income tax on your gain when you later sell what you inherited is not calculated.',

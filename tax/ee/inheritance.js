@@ -6,7 +6,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['emta', 'https://emta.ee/eraklient/maksud-ja-tasumine/muud-maksud/parandvara'],
     ['tums', 'https://www.riigiteataja.ee/akt/TuMS'],
     ['pars', 'https://www.riigiteataja.ee/akt/PärS'],
-    ['court', 'https://www.emta.ee/uudised/paritud-vara-voorandamisel-saadud-kasu-maksustamine-taiendatud-10062015'],
+    ['sell', 'https://emta.ee/eraklient/maksud-ja-tasumine/maksustatavad-tulud/kinnisvara-voorandamine/kui-voorandatakse-paritud-kinnisvara'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 

@@ -88,11 +88,6 @@ window.TAX_STRINGS = {
     nl: `We berekenen de jaarlijkse belasting op wat je erft niet. De pagina toont alleen de 4% die elk jaar bij je inkomen komt. De echte belasting hangt af van je andere inkomen en je gemeente.`,
     fr: `Nous ne calculons pas l'impôt annuel sur ce dont vous héritez. La page montre seulement les 4% ajoutés chaque année à votre revenu. L'impôt réel dépend de vos autres revenus et de votre commune.`,
   },
-  'gap.sollertrag': {
-    en: `The 4% (the Sollertrag) is set each year in the budget law. 4% is the recent figure; the 2026 one isn't confirmed.`,
-    nl: `De 4% (de Sollertrag) wordt elk jaar in de begrotingswet vastgelegd. 4% is het recente cijfer; dat voor 2026 is niet bevestigd.`,
-    fr: `Les 4% (le Sollertrag) sont fixés chaque année dans la loi de finances. 4% est le chiffre récent ; celui de 2026 n'est pas confirmé.`,
-  },
   'gap.payouts': {
     en: `Money paid out by a foundation or trust, and pension savings paid at death, are taxed as income. We don't calculate them here.`,
     nl: `Geld uitgekeerd door een stichting of trust, en pensioenspaargeld uitbetaald bij overlijden, worden als inkomen belast. We berekenen ze hier niet.`,

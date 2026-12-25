@@ -3,7 +3,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const INF = Infinity;
   const SCALES = {
     A: [[150000, 0], [300000, .01], [600000, .05], [INF, .10]],
-    // Spouse after 5 years, or a minor child: 400,000 free, eating into the 1% and 5% bands.
+    // Spouse after 5 years, or a minor child: 400,000 free, taken out of the lower bands (art. 75).
     A400: [[400000, 0], [600000, .05], [INF, .10]],
     B: [[30000, 0], [100000, .05], [300000, .10], [INF, .20]],
     C: [[6000, 0], [72000, .20], [267000, .30], [INF, .40]],
@@ -17,6 +17,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['cats', 'https://www.taxheaven.gr/law/5219/2025/arthro/78'],
     ['exempt', 'https://www.taxheaven.gr/law/5219/2025/arthro/75'],
     ['home', 'https://www.taxheaven.gr/law/5219/2025/arthro/76'],
+    ['scales', 'https://www.taxheaven.gr/news/75344/klimakes-forologias-2026'],
     ['pwc', 'https://taxsummaries.pwc.com/greece/individual/other-taxes'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
@@ -51,7 +52,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   }
 
   return {
-    GAPS: ['a400', 'homeCond', 'value', 'gifts'],
+    GAPS: ['homeBase', 'homeCond', 'value', 'gifts', 'disability'],
     SOURCES,
     currency: 'EUR',
     nextStep: 100,

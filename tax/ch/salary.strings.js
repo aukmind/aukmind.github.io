@@ -1,6 +1,7 @@
 window.TAX_STRINGS = {
   title: { en: `Swiss Buying Power`, nl: `Zwitserse koopkracht`, fr: `Pouvoir d'achat en Suisse` },
   eyebrow: { en: `Switzerland · income year 2026 · private-sector employee`, nl: `Zwitserland · inkomstenjaar 2026 · werknemer in de privésector`, fr: `Suisse · revenus 2026 · salarié du privé` },
+  'f.eyebrow': { en: `Switzerland · income year 2026 · freelancer`, nl: `Zwitserland · inkomstenjaar 2026 · zelfstandige`, fr: `Suisse · revenus 2026 · indépendant` },
   eyebrowMinister: { en: `Switzerland · income year 2026 · Federal Council`, nl: `Zwitserland · inkomstenjaar 2026 · Bondsraad`, fr: `Suisse · revenus 2026 · Conseil fédéral` },
   lead: {
     en: `Every tax on a Swiss salary in 2026, from what your employer pays to what you can buy: social insurance, the pension fund, and federal, cantonal and communal income tax for all 2,110 communes.`,
@@ -8,9 +9,18 @@ window.TAX_STRINGS = {
     fr: `Tous les prélèvements sur un salaire suisse en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : assurances sociales, caisse de pension et impôt sur le revenu fédéral, cantonal et communal pour les 2 110 communes.`,
   },
 
+  'f.lead': {
+    en: `Every tax on a Swiss freelancer's income in 2026, from what clients pay you to what you can buy: social contributions, and federal, cantonal and communal income tax for all 2,110 communes.`,
+    nl: `Alle belastingen op het inkomen van een Zwitserse zelfstandige in 2026, van wat klanten je betalen tot wat jij ermee kunt kopen: sociale bijdragen en de federale, kantonnale en gemeentelijke inkomstenbelasting voor alle 2.110 gemeenten.`,
+    fr: `Tous les prélèvements sur le revenu d'un indépendant en Suisse en 2026, de ce que paient vos clients à ce que vous pouvez acheter : cotisations sociales et impôt sur le revenu fédéral, cantonal et communal pour les 2 110 communes.`,
+  },
+
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
-  coupleHint: { en: `Married or registered partners: taxed together as one household.`, nl: `Gehuwd of geregistreerd partnerschap: samen belast als één gezin.`, fr: `Mariés ou partenaires enregistrés : imposés ensemble comme un seul foyer.` },
+  'coupleHint': {
+    en: `Married or registered partners: taxed together as one household. If you just live together, each of you is taxed as a single person.`,
+    nl: `Gehuwd of geregistreerd partnerschap: samen belast als één gezin. Woon je gewoon samen, dan wordt elk van jullie als alleenstaande belast.`,
+    fr: `Mariés ou partenaires enregistrés : imposés ensemble comme un seul foyer. Si vous vivez simplement ensemble, chacun est imposé comme une personne seule.`,
+  },
   cadre: { en: `Church member (Roman Catholic)`, nl: `Kerklid (rooms-katholiek)`, fr: `Membre d'une Église (catholique romaine)` },
   communesError: {
     en: `Couldn't load the commune list (communes.js next to this page). Set the canton and the communal multiplier by hand below.`,
@@ -136,9 +146,18 @@ window.TAX_STRINGS = {
   'pol.stat.minister': { en: `Salary set by law`, nl: `Loon vastgelegd bij wet`, fr: `Traitement fixé par la loi` },
   'pol.stat.mp': { en: `2023 average taxed pay, without the untaxed money for expenses`, nl: `Gemiddeld belast loon 2023, zonder het onbelaste geld voor onkosten`, fr: `Revenu imposé moyen 2023, sans l'argent pour frais non imposé` },
   'pol.stat.senator': { en: `2023 average taxed pay, without the untaxed money for expenses`, nl: `Gemiddeld belast loon 2023, zonder het onbelaste geld voor onkosten`, fr: `Revenu imposé moyen 2023, sans l'argent pour frais non imposé` },
+  'pol.snb': { en: `Chair of the National Bank (SNB)`, nl: `Voorzitter van de Nationale Bank (SNB)`, fr: `Président de la Banque nationale (BNS)` },
+  'pol.swisscom': { en: `CEO, Swisscom`, nl: `CEO, Swisscom`, fr: `CEO, Swisscom` },
+  'pol.postfinance': { en: `CEO, PostFinance`, nl: `CEO, PostFinance`, fr: `CEO, PostFinance` },
+  'pol.sbb': { en: `CEO, SBB (railways)`, nl: `CEO, SBB (spoorwegen)`, fr: `CEO, CFF (chemins de fer)` },
+  'pol.suva': { en: `CEO, Suva (accident insurance)`, nl: `CEO, Suva (ongevallenverzekering)`, fr: `CEO, Suva (assurance accidents)` },
+  'pol.finma': { en: `Director, FINMA (bank watchdog)`, nl: `Directeur, FINMA (bankentoezicht)`, fr: `Directeur, FINMA (surveillance des banques)` },
+  'pol.srg': { en: `Director-general, SRG SSR (public broadcaster)`, nl: `Directeur-generaal, SRG SSR (openbare omroep)`, fr: `Directrice générale, SSR (radio et télévision publiques)` },
+  'polTipNote.corp': { en: `Gross pay for 2025 with bonus, allowances and perks. The employer's pension payments are not in it.`, nl: `Brutoloon voor 2025 met bonus, vergoedingen en voordelen. De pensioenstortingen van de werkgever zitten er niet in.`, fr: `Rémunération brute 2025 avec bonus, indemnités et avantages. Les versements de l'employeur pour la retraite n'y sont pas.` },
+  'polTipNote.snb': { en: `Base salary for 2025. A fee of CHF 78,898 for a seat on the board of the BIS is not in it.`, nl: `Basisloon voor 2025. Een vergoeding van CHF 78.898 voor een zitje in de raad van de BIB zit er niet in.`, fr: `Salaire de base 2025. Des honoraires de 78 898 CHF pour un siège au conseil de la BRI n'y sont pas.` },
   polAllow: { en: `Tax-free allowances`, nl: `Belastingvrije vergoedingen`, fr: `Indemnités exonérées` },
   'polTitle.gov': { en: `Other public offices, gross pay`, nl: `Andere openbare ambten, brutoloon`, fr: `Autres fonctions publiques, rémunération brute` },
-  'polTitle.corp': { en: `Heads of federal companies, gross pay`, nl: `Topmensen van federale bedrijven, brutoloon`, fr: `Dirigeants d'entreprises fédérales, rémunération brute` },
+  'polTitle.corp': { en: `Heads of federal companies and bodies, gross pay`, nl: `Topmensen van federale bedrijven en instellingen, brutoloon`, fr: `Dirigeants d'entreprises et d'organismes fédéraux, rémunération brute` },
   'polNote.pm': {
     en: `AHV/IV/EO and unemployment contributions, no pension fund, taxed like a salary in your town and household. The CHF 42,000 for expenses is not taxed and is added to the net. The head shows which employee salary would leave the same net pay; the dot shows what they really earn before tax.`,
     nl: `AHV/IV/EO- en werkloosheidsbijdragen, geen pensioenfonds, belast als loon in jouw gemeente en gezin. De CHF 42.000 voor onkosten wordt niet belast en komt bij het netto. Het hoofdje toont welk werknemersloon hetzelfde netto zou opleveren; het bolletje toont wat ze echt verdienen voor belastingen.`,
@@ -164,31 +183,253 @@ window.TAX_STRINGS = {
   'polTipNote.mp': { en: `Average taxed pay in 2023. It varies a lot from one member to another, because they are paid per day of sitting.`, nl: `Gemiddeld belast loon in 2023. Het verschilt sterk van lid tot lid, omdat ze per vergaderdag betaald worden.`, fr: `Revenu imposé moyen en 2023. Il varie beaucoup d'un membre à l'autre, car ils sont payés par jour de séance.` },
   'polTipNote.senator': { en: `Average taxed pay in 2023. It varies a lot from one member to another, because they are paid per day of sitting.`, nl: `Gemiddeld belast loon in 2023. Het verschilt sterk van lid tot lid, omdat ze per vergaderdag betaald worden.`, fr: `Revenu imposé moyen en 2023. Il varie beaucoup d'un membre à l'autre, car ils sont payés par jour de séance.` },
   polNote: {
-    en: links => `Point at a name to see details, click it to zoom in. Yearly pay before tax, placed on the chart as yearly ÷ months paid. Federal Councillors and members of parliament are placed where an employee would take home the same net pay, with your town and household. Parliament figures are 2023 averages (${links}).`,
-    nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Jaarloon voor belastingen, op de grafiek geplaatst als jaarbedrag ÷ betaalde maanden. Bondsraadsleden en parlementsleden staan waar een werknemer hetzelfde netto zou overhouden, met jouw gemeente en gezin. De cijfers van het parlement zijn gemiddelden van 2023 (${links}).`,
-    fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. Rémunération annuelle brute, placée sur le graphique en montant annuel ÷ mois payés. Les conseillers fédéraux et les parlementaires sont placés là où un salarié toucherait le même net, avec votre commune et votre foyer. Les chiffres du Parlement sont des moyennes 2023 (${links}).`,
+    en: links => `Point at a name to see details, click it to zoom in. Yearly pay before tax, placed on the chart as yearly ÷ months paid. Federal Councillors and members of parliament are placed where an employee would take home the same net pay, with your town and household. The heads of federal companies sit at their gross pay of 2025. Parliament figures are 2023 averages (${links}).`,
+    nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Jaarloon voor belastingen, op de grafiek geplaatst als jaarbedrag ÷ betaalde maanden. Bondsraadsleden en parlementsleden staan waar een werknemer hetzelfde netto zou overhouden, met jouw gemeente en gezin. De topmensen van federale bedrijven staan op hun brutoloon van 2025. De cijfers van het parlement zijn gemiddelden van 2023 (${links}).`,
+    fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. Rémunération annuelle brute, placée sur le graphique en montant annuel ÷ mois payés. Les conseillers fédéraux et les parlementaires sont placés là où un salarié toucherait le même net, avec votre commune et votre foyer. Les dirigeants d'entreprises fédérales sont placés à leur brut de 2025. Les chiffres du Parlement sont des moyennes 2023 (${links}).`,
   },
-  'src.pol.pm': { en: `Federal act on the pay of magistrates`, nl: `Federale wet op de bezoldiging van magistraten`, fr: `Loi fédérale sur le traitement des magistrats` },
-  'src.pol.minister': { en: `Federal act on the pay of magistrates`, nl: `Federale wet op de bezoldiging van magistraten`, fr: `Loi fédérale sur le traitement des magistrats` },
+  'src.pol.pm': { en: `Federal Chancellery: pay of the Federal Council`, nl: `Bondskanselarij: loon van de Bondsraad`, fr: `Chancellerie fédérale : revenus du Conseil fédéral` },
+  'src.pol.minister': { en: `Federal Chancellery: pay of the Federal Council`, nl: `Bondskanselarij: loon van de Bondsraad`, fr: `Chancellerie fédérale : revenus du Conseil fédéral` },
   'src.pol.mp': { en: `Parliamentary Services figures for 2023 (via Wikipedia)`, nl: `Cijfers van de parlementaire diensten voor 2023 (via Wikipedia)`, fr: `Chiffres des Services du Parlement pour 2023 (via Wikipedia)` },
   'src.pol.senator': { en: `Parliamentary Services figures for 2023 (via Wikipedia)`, nl: `Cijfers van de parlementaire diensten voor 2023 (via Wikipedia)`, fr: `Chiffres des Services du Parlement pour 2023 (via Wikipedia)` },
 
   // Chart notes
-  bracketTop: { en: `federal tax flat at 11.5%`, nl: `federale belasting vlak op 11,5%`, fr: `impôt fédéral fixe à 11,5%` },
+  // Zones
+  'zone.kids': {
+    en: `Child allowance starts`,
+    nl: `Kinderbijslag begint`,
+    fr: `Début des allocations`,
+  },
+  'zoneTitle.kids': {
+    en: z => `Why the dip just below ${z.to}?`,
+    nl: z => `Waarom de dip net onder ${z.to}?`,
+    fr: z => `Pourquoi le creux juste sous ${z.to} ?`,
+  },
+  'zoneBody.kids': {
+    en: (z, min, v) => `Child allowance needs an income of at least ${min} a year. Reach that and the household gets ${v} a year at once, so the raise that crosses the line brings in far more than the raise itself.`,
+    nl: (z, min, v) => `Voor kinderbijslag is een inkomen van minstens ${min} per jaar nodig. Haal je dat, dan krijgt het gezin in één keer ${v} per jaar. De opslag die de grens overschrijdt, brengt dus veel meer op dan de opslag zelf.`,
+    fr: (z, min, v) => `Les allocations familiales exigent un revenu d'au moins ${min} par an. Dès ce seuil, le foyer reçoit d'un coup ${v} par an : la hausse qui le franchit rapporte bien plus que la hausse elle-même.`,
+  },
+  'zone.bvgIn': {
+    en: `Pension fund starts`,
+    nl: `Pensioenfonds begint`,
+    fr: `Début de la caisse de pension`,
+  },
+  'zoneTitle.bvgIn': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.bvgIn': {
+    en: (z, entry, min, v) => `From ${entry} a year you join the pension fund (BVG), all at once. The first contribution is worked out on a minimum of ${min}: ${v} a year from you, and the same from your employer. Between here and the next step it stays the same.`,
+    nl: (z, entry, min, v) => `Vanaf ${entry} per jaar kom je in één keer in het pensioenfonds (BVG). De eerste bijdrage wordt berekend op minstens ${min}: ${v} per jaar van jou en evenveel van je werkgever. Tot de volgende stap verandert ze niet.`,
+    fr: (z, entry, min, v) => `Dès ${entry} par an, vous entrez d'un coup dans la caisse de pension (LPP). La première cotisation se calcule sur un minimum de ${min} : ${v} par an pour vous, et autant pour votre employeur. Elle ne bouge plus jusqu'à la marche suivante.`,
+  },
+  'zone.bvgGrow': {
+    en: `Pension grows with pay`,
+    nl: `Pensioen groeit mee`,
+    fr: `La pension suit la paie`,
+  },
+  'zoneTitle.bvgGrow': {
+    en: z => `Why does a raise cost more from ${z.from}?`,
+    nl: z => `Waarom kost opslag meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus dès ${z.from} ?`,
+  },
+  'zoneBody.bvgGrow': {
+    en: (z, v, rate) => `Up to ${v} a year the pension contribution is a fixed minimum. Above it, ${rate} of every extra franc goes to your pension fund, half from you and half from your employer. It is your own savings, but you can't spend it now. An older worker pays a higher rate.`,
+    nl: (z, v, rate) => `Tot ${v} per jaar is de pensioenbijdrage een vast minimum. Daarboven gaat ${rate} van elke extra frank naar je pensioenfonds, de helft van jou en de helft van je werkgever. Het is je eigen spaargeld, maar je kunt het nu niet uitgeven. Wie ouder is, betaalt een hoger tarief.`,
+    fr: (z, v, rate) => `Jusqu'à ${v} par an, la cotisation de pension est un minimum fixe. Au-delà, ${rate} de chaque franc en plus va à votre caisse de pension, moitié par vous, moitié par votre employeur. C'est votre épargne, mais vous ne pouvez pas la dépenser maintenant. Le taux monte avec l'âge.`,
+  },
+  'zone.bvgMax': {
+    en: `Pension limit`,
+    nl: `Grens pensioenfonds`,
+    fr: `Plafond de la pension`,
+  },
+  'zoneTitle.bvgMax': {
+    en: z => `Why the drop at ${z.from}?`,
+    nl: z => `Waarom de daling bij ${z.from}?`,
+    fr: z => `Pourquoi la baisse à ${z.from} ?`,
+  },
+  'zoneBody.bvgMax': {
+    en: (z, v, rate) => `The compulsory pension fund stops counting pay above ${v} a year. Past that point the ${rate} contribution no longer grows. Many employers do insure pay above the limit: for them there is no drop here.`,
+    nl: (z, v, rate) => `Het verplichte pensioenfonds telt loon boven ${v} per jaar niet mee. Voorbij dat punt groeit de bijdrage van ${rate} niet meer. Veel werkgevers verzekeren ook het loon daarboven: bij hen is er hier geen daling.`,
+    fr: (z, v, rate) => `La caisse de pension obligatoire ne compte plus le salaire au-delà de ${v} par an. Passé ce point, la cotisation de ${rate} n'augmente plus. Beaucoup d'employeurs assurent aussi la partie au-dessus : chez eux, il n'y a pas de baisse ici.`,
+  },
+  'zone.alvCap': {
+    en: `Unemployment limit`,
+    nl: `Grens werkloosheid`,
+    fr: `Plafond du chômage`,
+  },
+  'zoneTitle.alvCap': {
+    en: z => `Why the drop at ${z.from}?`,
+    nl: z => `Waarom de daling bij ${z.from}?`,
+    fr: z => `Pourquoi la baisse à ${z.from} ?`,
+  },
+  'zoneBody.alvCap': {
+    en: (z, v, rate) => `Unemployment insurance (${rate} from you, ${rate} from your employer) and accident insurance are only due on pay up to ${v} a year. Above it, only AHV/IV/EO keeps growing, and it buys almost no extra pension.`,
+    nl: (z, v, rate) => `De werkloosheidsverzekering (${rate} van jou, ${rate} van je werkgever) en de ongevallenverzekering zijn alleen verschuldigd op loon tot ${v} per jaar. Daarboven groeit alleen AHV/IV/EO nog mee, en dat levert bijna geen extra pensioen op.`,
+    fr: (z, v, rate) => `L'assurance chômage (${rate} pour vous, ${rate} pour votre employeur) et l'assurance accidents ne sont dues que jusqu'à ${v} par an. Au-dessus, seule l'AVS/AI/APG continue d'augmenter, et elle ne donne presque plus de retraite en plus.`,
+  },
+  'zone.modest': {
+    en: `Modest-income deduction fades`,
+    nl: `Aftrek bescheiden inkomen`,
+    fr: `Déduction revenus modestes`,
+  },
+  'zoneTitle.modest': {
+    en: z => `Why is a raise taxed more from ${z.from} to ${z.to}?`,
+    nl: z => `Waarom wordt opslag zwaarder belast van ${z.from} tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse est-elle plus taxée de ${z.from} à ${z.to} ?`,
+  },
+  'zoneBody.modest': {
+    en: (z, canton, v) => `${canton} gives modest incomes a tax deduction of up to ${v}. It shrinks as your income grows, often in small steps. In this range each raise is taxed, and it also makes the deduction smaller. Past ${z.to} the deduction has reached its lowest point.`,
+    nl: (z, canton, v) => `${canton} geeft bescheiden inkomens een belastingaftrek tot ${v}. Die krimpt als je inkomen stijgt, vaak in kleine stappen. In deze zone wordt elke opslag belast en wordt ook de aftrek kleiner. Voorbij ${z.to} is de aftrek op haar laagste punt.`,
+    fr: (z, canton, v) => `${canton} accorde aux revenus modestes une déduction d'impôt de ${v} au plus. Elle diminue quand le revenu monte, souvent par petites marches. Dans cette zone, chaque hausse est imposée et réduit aussi la déduction. Après ${z.to}, la déduction est au plus bas.`,
+  },
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, canton) => `Here your household has used up its deductions and tax-free amount in ${canton}. Below this point there is no cantonal or town tax. From here on every raise pays both.`,
+    nl: (z, canton) => `Hier heeft je gezin zijn aftrekposten en belastingvrij bedrag in ${canton} opgebruikt. Onder dit punt is er geen kantonnale of gemeentebelasting. Vanaf hier betaalt elke opslag beide.`,
+    fr: (z, canton) => `Ici, votre foyer a utilisé toutes ses déductions et son montant sans impôt (${canton}). En dessous, il n'y a ni impôt cantonal ni impôt communal. À partir d'ici, chaque hausse paie les deux.`,
+  },
+  'zone.rebateCap': { en: `Family rebate limit`, nl: `Grens gezinskorting`, fr: `Plafond du rabais familial` },
+  'zoneTitle.rebateCap': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus dès ${z.from} ?` },
+  'zoneBody.rebateCap': {
+    en: (z, canton, rate, max) => `${canton} takes ${rate} off the cantonal tax of couples and families, but never more than ${max}. Here the rebate reaches that limit, so tax on a raise is no longer softened.`,
+    nl: (z, canton, rate, max) => `${canton} haalt ${rate} van de kantonnale belasting van koppels en gezinnen af, maar nooit meer dan ${max}. Hier bereikt de korting die grens. De belasting op opslag wordt dus niet langer verzacht.`,
+    fr: (z, canton, rate, max) => `${canton} retire ${rate} de l'impôt cantonal des couples et des familles, mais jamais plus de ${max}. Ici, le rabais atteint cette limite : l'impôt sur une hausse n'est plus adouci.`,
+  },
+  'zone.flatter': { en: `Rate climbs more slowly`, nl: `Tarief stijgt trager`, fr: `Le taux monte moins vite` },
+  'zoneTitle.flatter': { en: z => `Why the drop at ${z.from}?`, nl: z => `Waarom de daling bij ${z.from}?`, fr: z => `Pourquoi la baisse à ${z.from} ?` },
+  'zoneBody.flatter': {
+    en: (z, canton) => `In ${canton} one rate applies to your whole income, and it goes up with every franc. Up to here it climbs fast, so a raise also makes the rest of your pay dearer. From here on it barely rises.`,
+    nl: (z, canton) => `In ${canton} geldt één tarief voor je hele inkomen, en dat stijgt met elke frank. Tot hier klimt het snel, dus maakt opslag ook de belasting op de rest van je loon hoger. Vanaf hier stijgt het nog nauwelijks.`,
+    fr: (z, canton) => `En ${canton}, un seul taux s'applique à tout votre revenu, et il monte à chaque franc. Jusqu'ici il grimpe vite : une hausse alourdit donc aussi l'impôt sur le reste. À partir d'ici, il ne monte presque plus.`,
+  },
+  'zone.upper': { en: `Next cantonal bracket`, nl: `Volgende kantonnale schijf`, fr: `Tranche cantonale suivante` },
+  'zoneTitle.upper': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus dès ${z.from} ?` },
+  'zoneBody.upper': {
+    en: (z, canton, v, a, b) => `${canton} has only a few brackets. The first one takes ${a} of taxable income. Above ${v} of taxable income the rate goes up to ${b}, on the part above that amount.`,
+    nl: (z, canton, v, a, b) => `${canton} heeft maar enkele schijven. De eerste neemt ${a} van het belastbaar inkomen. Boven ${v} belastbaar inkomen stijgt het tarief naar ${b}, op het deel boven dat bedrag.`,
+    fr: (z, canton, v, a, b) => `${canton} n'a que quelques tranches. La première prend ${a} du revenu imposable. Au-delà de ${v} de revenu imposable, le taux passe à ${b}, sur la partie au-dessus.`,
+  },
+  'zone.family': {
+    en: `Family deduction fades`,
+    nl: `Gezinsaftrek krimpt`,
+    fr: `Déduction familiale réduite`,
+  },
+  'zoneTitle.family': {
+    en: z => `Why is a raise taxed more from ${z.from} to ${z.to}?`,
+    nl: z => `Waarom wordt opslag zwaarder belast van ${z.from} tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse est-elle plus taxée de ${z.from} à ${z.to} ?`,
+  },
+  'zoneBody.family': {
+    en: (z, canton, v) => `${canton} takes back part of the deduction for families, worth up to ${v}, as income rises. In this range a raise is taxed and also lowers that deduction. Past ${z.to} there is nothing left to take back.`,
+    nl: (z, canton, v) => `${canton} neemt een deel van de aftrek voor gezinnen, tot ${v}, terug als het inkomen stijgt. In deze zone wordt opslag belast en wordt ook die aftrek kleiner. Voorbij ${z.to} valt er niets meer terug te nemen.`,
+    fr: (z, canton, v) => `${canton} reprend une partie de la déduction pour les familles, ${v} au plus, quand le revenu monte. Dans cette zone, une hausse est imposée et réduit aussi cette déduction. Après ${z.to}, il n'y a plus rien à reprendre.`,
+  },
+  'zone.selfMin': {
+    en: `Minimum contribution ends`,
+    nl: `Einde minimumbijdrage`,
+    fr: `Fin de la cotisation minimale`,
+  },
+  'zoneTitle.selfMin': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.selfMin': {
+    en: (z, min, v, rate) => `Below ${v} a year you owe the same AHV/IV/EO contribution whatever you earn: ${min}. From here on you pay ${rate} of all your income.`,
+    nl: (z, min, v, rate) => `Onder ${v} per jaar betaal je altijd dezelfde bijdrage voor AHV/IV/EO: ${min}. Vanaf hier betaal je ${rate} van je hele inkomen.`,
+    fr: (z, min, v, rate) => `Sous ${v} par an, vous devez toujours la même cotisation AVS/AI/APG : ${min}. À partir d'ici, vous payez ${rate} de tout votre revenu.`,
+  },
+  'zone.selfScale': {
+    en: `Rising AHV rate`,
+    nl: `Stijgend AHV-tarief`,
+    fr: `Taux AVS croissant`,
+  },
+  'zoneTitle.selfScale': {
+    en: z => `Why the saw teeth up to ${z.to}?`,
+    nl: z => `Waarom de zaagtanden tot ${z.to}?`,
+    fr: z => `Pourquoi les dents de scie jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.selfScale': {
+    en: (z, lo, hi, top, jump) => `On a small income a self-employed person pays a lower AHV/IV/EO rate. It climbs in steps from ${lo} to ${hi}. Each step applies to your whole income, not only to the extra part, so the raise that crosses one costs much more. The last step, at ${top} a year, costs ${jump} at once. After it the rate stays at ${hi}.`,
+    nl: (z, lo, hi, top, jump) => `Op een klein inkomen betaalt een zelfstandige een lager AHV/IV/EO-tarief. Het klimt in stappen van ${lo} naar ${hi}. Elke stap geldt voor je hele inkomen, niet alleen voor het extra deel. De verhoging die een stap overschrijdt, kost dus veel meer. De laatste stap, bij ${top} per jaar, kost in één keer ${jump}. Daarna blijft het tarief ${hi}.`,
+    fr: (z, lo, hi, top, jump) => `Sur un petit revenu, un indépendant paie un taux AVS/AI/APG réduit. Il monte par marches de ${lo} à ${hi}. Chaque marche s'applique à tout le revenu, pas seulement à la partie en plus : la hausse qui en franchit une coûte donc bien plus. La dernière marche, à ${top} par an, coûte ${jump} d'un coup. Ensuite, le taux reste à ${hi}.`,
+  },
+  'zone.fakCap': {
+    en: `Family fund limit`,
+    nl: `Grens kinderbijslagfonds`,
+    fr: `Plafond allocations familiales`,
+  },
+  'zoneTitle.fakCap': {
+    en: z => `Why the drop at ${z.from}?`,
+    nl: z => `Waarom de daling bij ${z.from}?`,
+    fr: z => `Pourquoi la baisse à ${z.from} ?`,
+  },
+  'zoneBody.fakCap': {
+    en: (z, v, rate) => `Your contribution to the cantonal child allowance fund (${rate}) is only due on income up to ${v} a year. Above that, only AHV/IV/EO and income tax keep growing.`,
+    nl: (z, v, rate) => `Je bijdrage aan het kantonnale kinderbijslagfonds (${rate}) is alleen verschuldigd op inkomen tot ${v} per jaar. Daarboven groeien alleen AHV/IV/EO en de inkomstenbelasting nog mee.`,
+    fr: (z, v, rate) => `Votre cotisation à la caisse cantonale d'allocations familiales (${rate}) n'est due que jusqu'à ${v} par an. Au-dessus, seuls l'AVS/AI/APG et l'impôt sur le revenu continuent d'augmenter.`,
+  },
+
+  // Freelance
+  'fl.sole': {
+    en: `Sole proprietor`,
+    nl: `Eenmanszaak`,
+    fr: `Raison individuelle`,
+  },
+  'flHint.sole': {
+    en: `Sole proprietorship (Einzelfirma), no business expenses, no pension fund.`,
+    nl: `Eenmanszaak (Einzelfirma), zonder beroepskosten en zonder pensioenfonds.`,
+    fr: `Raison individuelle (Einzelfirma), sans frais professionnels ni caisse de pension.`,
+  },
+  'flTip.sole': {
+    en: `You pay AHV/IV/EO yourself: 10% of your profit, less on a small income. You also pay the cantonal child allowance fund. Your profit is taxed as income, like a salary. You have no unemployment insurance. Accident insurance and the pension fund are optional and are not counted here.`,
+    nl: `Je betaalt AHV/IV/EO zelf: 10% van je winst, minder op een klein inkomen. Je betaalt ook aan het kantonnale kinderbijslagfonds. Je winst wordt belast als inkomen, zoals een loon. Je hebt geen werkloosheidsverzekering. De ongevallenverzekering en het pensioenfonds zijn vrijwillig en tellen hier niet mee.`,
+    fr: `Vous payez vous-même l'AVS/AI/APG : 10% de votre bénéfice, moins sur un petit revenu. Vous payez aussi la caisse cantonale d'allocations familiales. Votre bénéfice est imposé comme un salaire. Vous n'avez pas d'assurance chômage. L'assurance accidents et la caisse de pension sont facultatives et ne sont pas comptées ici.`,
+  },
+  'comp.sf': {
+    en: `Your social contributions`,
+    nl: `Jouw sociale bijdragen`,
+    fr: `Vos cotisations sociales`,
+  },
+  'f.bd.netSalary': {
+    en: `Income after contributions`,
+    nl: `Inkomen na bijdragen`,
+    fr: `Revenu après cotisations`,
+  },
+  'tip.sf': {
+    en: (full, min) => `AHV/IV/EO (pension, disability, loss of earnings) on all your profit. The full rate starts at ${full} a year. Below that a lower rate applies, and you always owe at least ${min}. The cantonal child allowance fund comes on top.`,
+    nl: (full, min) => `AHV/IV/EO (pensioen, invaliditeit, inkomensverlies) op je hele winst. Het volle tarief geldt vanaf ${full} per jaar. Daaronder geldt een lager tarief, en je betaalt altijd minstens ${min}. Het kantonnale kinderbijslagfonds komt erbovenop.`,
+    fr: (full, min) => `AVS/AI/APG (retraite, invalidité, perte de gain) sur tout votre bénéfice. Le taux plein commence à ${full} par an. En dessous, le taux est réduit, et vous devez toujours au moins ${min}. La caisse cantonale d'allocations familiales s'ajoute.`,
+  },
+  'tip.sfM': {
+    en: cap => `The child allowance fund counts income up to ${cap}. The AHV office may add an admin fee of up to 5% of the contributions, not counted here.`,
+    nl: cap => `Het kinderbijslagfonds telt inkomen tot ${cap}. De AHV-kas mag tot 5% van de bijdragen aanrekenen als administratiekosten. Die tellen hier niet mee.`,
+    fr: cap => `La caisse d'allocations familiales compte le revenu jusqu'à ${cap}. La caisse AVS peut ajouter des frais d'administration, au plus 5% des cotisations, non comptés ici.`,
+  },
+  'tip.selfNet': {
+    en: `Turnover − social contributions. This is the income you declare for tax.`,
+    nl: `Omzet − sociale bijdragen. Dit is het inkomen dat je aangeeft voor de belasting.`,
+    fr: `Chiffre d'affaires − cotisations sociales. C'est le revenu que vous déclarez aux impôts.`,
+  },
+  'tip.selfKeep': {
+    en: calc => `What's left over the year${calc}. Turnover − social contributions − federal, cantonal, communal and church tax, + child allowances. Nothing is set aside for a pension fund.`,
+    nl: calc => `Wat er over het jaar overblijft${calc}. Omzet − sociale bijdragen − federale, kantonnale, gemeentelijke en kerkbelasting, + kinderbijslag. Er is niets opzijgezet voor een pensioenfonds.`,
+    fr: calc => `Ce qui reste sur l'année${calc}. Chiffre d'affaires − cotisations sociales − impôts fédéral, cantonal, communal et ecclésiastique, + allocations familiales. Rien n'est mis de côté pour une caisse de pension.`,
+  },
+
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: { en: (a, b) => `Why the jump between ${a} and ${b}?`, nl: (a, b) => `Waarom de sprong tussen ${a} en ${b}?`, fr: (a, b) => `Pourquoi le saut entre ${a} et ${b} ?` },
-  trapBody: {
-    en: (a, b, coord, contrib) => `At ${a} you join the pension fund (BVG), all at once. Contributions start on a minimum amount of ${coord} (the "coordinated salary"): about ${contrib} a year from you and the same from your employer. Up to ${b} this minimum applies; after that, contributions grow with your pay. Many cantons also give a tax deduction for modest incomes that disappears in this range.`,
-    nl: (a, b, coord, contrib) => `Bij ${a} kom je in één keer in het pensioenfonds (BVG). De bijdragen beginnen op een minimumbedrag van ${coord} (het "gecoördineerd loon"): ongeveer ${contrib} per jaar van jou en evenveel van je werkgever. Tot ${b} geldt dat minimum; daarna groeien de bijdragen mee met je loon. Veel kantons geven ook een belastingaftrek voor bescheiden inkomens die in deze zone verdwijnt.`,
-    fr: (a, b, coord, contrib) => `À ${a}, vous entrez d'un coup dans la caisse de pension (LPP). Les cotisations démarrent sur un montant minimum de ${coord} (le « salaire coordonné ») : environ ${contrib} par an pour vous et autant pour votre employeur. Jusqu'à ${b}, ce minimum s'applique ; ensuite, les cotisations suivent votre salaire. Beaucoup de cantons donnent aussi une déduction d'impôt pour revenus modestes qui disparaît dans cette zone.`,
-  },
-  topTitle: { en: top => `Why the drop at ${top}?`, nl: top => `Waarom de daling bij ${top}?`, fr: top => `Pourquoi la baisse à ${top} ?` },
-  topBody: {
-    en: (top, cap) => `From ${top}, your federal taxable income goes above ${cap}. Above that, the federal tax no longer goes up with income: it is simply 11.5% of all taxable income. So the next franc is taxed less than the one before. Cantonal tax stays at its highest rate.`,
-    nl: (top, cap) => `Vanaf ${top} komt je federaal belastbaar inkomen boven ${cap}. Daarboven stijgt de federale belasting niet meer mee met het inkomen: ze is gewoon 11,5% van het hele belastbare inkomen. De volgende frank wordt dus lager belast dan de vorige. De kantonnale belasting blijft op haar hoogste tarief.`,
-    fr: (top, cap) => `À partir de ${top}, votre revenu imposable fédéral dépasse ${cap}. Au-delà, l'impôt fédéral n'augmente plus avec le revenu : il vaut simplement 11,5% de tout le revenu imposable. Le franc suivant est donc moins taxé que le précédent. L'impôt cantonal reste à son taux le plus haut.`,
-  },
 
   // Components
   'comp.er': { en: `Employer social insurance`, nl: `Sociale verzekering werkgever`, fr: `Assurances sociales employeur` },
@@ -235,9 +476,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Joint taxation`, nl: `Gezamenlijke belasting`, fr: `Imposition commune` },
   'tip.joint': {
-    en: `Married couples are taxed on their incomes added together. A special rate for couples, or dividing the income before the rate is applied ("splitting"), keeps the tax lower. There is also a deduction when both work. Here, your tax = the couple's tax − what the couple would pay if you earned nothing.`,
-    nl: `Gehuwden worden belast op hun samengetelde inkomens. Een apart tarief voor koppels, of het inkomen delen voor het tarief toegepast wordt ("splitting"), houdt de belasting lager. Er is ook een aftrek als beiden werken. Hier is jouw belasting = de belasting van het koppel − wat het koppel zou betalen als jij niets verdiende.`,
-    fr: `Les couples mariés sont imposés sur leurs revenus additionnés. Un barème spécial pour couples, ou la division du revenu avant d'appliquer le taux (« splitting »), garde l'impôt plus bas. Il y a aussi une déduction quand les deux travaillent. Ici, votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien.`,
+    en: `Married couples are taxed on their incomes added together. A special rate for couples, or dividing the income before the rate is applied ("splitting"), keeps the tax lower. There is also a deduction when both work. Here, your tax = the couple's tax − what the couple would pay if you earned nothing. With one income, all the couple's deductions lower your tax. With two, your pay sits on top of your partner's and is often taxed at a higher rate. From 2032, each partner will be taxed alone.`,
+    nl: `Gehuwden worden belast op hun samengetelde inkomens. Een apart tarief voor koppels, of het inkomen delen voor het tarief toegepast wordt ("splitting"), houdt de belasting lager. Er is ook een aftrek als beiden werken. Hier is jouw belasting = de belasting van het koppel − wat het koppel zou betalen als jij niets verdiende. Met één inkomen verlagen alle aftrekposten van het koppel jouw belasting. Met twee komt jouw loon boven op dat van je partner en wordt het vaak zwaarder belast. Vanaf 2032 wordt elke partner apart belast.`,
+    fr: `Les couples mariés sont imposés sur leurs revenus additionnés. Un barème spécial pour couples, ou la division du revenu avant d'appliquer le taux (« splitting »), garde l'impôt plus bas. Il y a aussi une déduction quand les deux travaillent. Ici, votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien. Avec un seul revenu, toutes les déductions du couple réduisent votre impôt. Avec deux, votre paie s'ajoute à celle de l'autre et est souvent taxée à un taux plus haut. Dès 2032, chacun sera imposé séparément.`,
   },
   'tip.reg': {
     en: `Each canton has its own income tax law, rates and deductions. Choosing a town also sets the canton; choosing another canton clears the town.`,
@@ -308,9 +549,9 @@ window.TAX_STRINGS = {
     fr: calc => `Ce qu'affiche votre fiche de salaire${calc} : brut − assurances sociales − caisse de pension. Pour les Suisses et les permis C, l'impôt n'est pas retenu sur la paie ; ils le paient plus tard sur leur bordereau.`,
   },
   'tip.taxable': {
-    en: canton => `The household's net salary (plus child allowances) minus the deductions of ${canton}, the way the federal tax office's calculator (ESTV) applies them to a household of employees with children aged 10.`,
-    nl: canton => `Het nettoloon van het gezin (plus kinderbijslag) min de aftrekposten van ${canton}, zoals de rekenmodule van de federale belastingdienst (ESTV) ze toepast op een gezin van werknemers met kinderen van 10.`,
-    fr: canton => `Le salaire net du foyer (plus allocations familiales) moins les déductions de ${canton}, comme le calculateur de l'administration fiscale fédérale (AFC) les applique à un foyer de salariés avec des enfants de 10 ans.`,
+    en: canton => `The household's income after contributions (plus child allowances) minus the deductions of ${canton}, the way the federal tax office's calculator (ESTV) applies them. Children are 10 years old here.`,
+    nl: canton => `Het gezinsinkomen na bijdragen (plus kinderbijslag) min de aftrekposten van ${canton}, zoals de rekenmodule van de federale belastingdienst (ESTV) ze toepast. Kinderen zijn hier 10 jaar.`,
+    fr: canton => `Le revenu du foyer après cotisations (plus allocations familiales) moins les déductions de ${canton}, comme le calculateur de l'administration fiscale fédérale (AFC) les applique. Les enfants ont ici 10 ans.`,
   },
   'tip.hhNet': { en: `Household net income`, nl: `Netto-inkomen van het gezin`, fr: `Revenu net du foyer` },
   'tip.taxableM': {
@@ -329,7 +570,7 @@ window.TAX_STRINGS = {
     fr: kid => `Impôt fédéral sur le revenu imposable fédéral du foyer. Les couples et les familles monoparentales utilisent un barème plus bas pour personnes mariées. Ensuite, ${kid} sont retirés par enfant. Au plus 11,5%.`,
   },
   'tip.taxOn': { en: x => `Household tax on ${x}`, nl: x => `Belasting van het gezin op ${x}`, fr: x => `Impôt du foyer sur ${x}` },
-  'tip.without': { en: `Household tax without your pay`, nl: `Belasting van het gezin zonder jouw loon`, fr: `Impôt du foyer sans votre salaire` },
+  'tip.without': { en: `Household tax without your income`, nl: `Belasting van het gezin zonder jouw inkomen`, fr: `Impôt du foyer sans votre revenu` },
   'tip.withoutShort': { en: `without you`, nl: `zonder jou`, fr: `sans vous` },
   'tip.yours': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
   'tip.fedM': {
@@ -347,9 +588,9 @@ window.TAX_STRINGS = {
   'tip.personal': { en: `Small fixed tax per person`, nl: `Kleine vaste belasting per persoon`, fr: `Petit impôt fixe par personne` },
   'tip.credit': { en: `Tax discount for children`, nl: `Belastingkorting voor kinderen`, fr: `Réduction d'impôt pour enfants` },
   'tip.canM': {
-    en: `Includes each canton's own rules, the way the ESTV calculator applies them: lower rates for couples (by dividing the income or the household's size), discounts (Geneva, Vaud, Valais) and discounts for children. Small fixed taxes per person (CHF 20 to CHF 100) are owed whatever you earn, so they aren't counted as yours.`,
-    nl: `Met de eigen regels van elk kanton, zoals de ESTV-rekenmodule ze toepast: lagere tarieven voor koppels (door het inkomen of de grootte van het gezin te delen), kortingen (Genève, Vaud, Wallis) en kortingen voor kinderen. Kleine vaste belastingen per persoon (CHF 20 tot CHF 100) zijn hoe dan ook verschuldigd, dus tellen ze niet als de jouwe.`,
-    fr: `Avec les règles propres à chaque canton, comme le calculateur de l'AFC les applique : taux plus bas pour les couples (en divisant le revenu, ou selon la taille du foyer), rabais (Genève, Vaud, Valais) et réductions pour enfants. Les petits impôts fixes par personne (20 à 100 CHF) sont dus quel que soit le revenu : ils ne sont pas comptés comme les vôtres.`,
+    en: `Includes each canton's own rules, the way the ESTV calculator applies them: lower rates for couples (by dividing the income or the household's size), discounts (Geneva, Vaud, Valais) and discounts for children. Small fixed taxes per person (CHF 24 to CHF 100) are owed whatever you earn, so they aren't counted as yours.`,
+    nl: `Met de eigen regels van elk kanton, zoals de ESTV-rekenmodule ze toepast: lagere tarieven voor koppels (door het inkomen of de grootte van het gezin te delen), kortingen (Genève, Vaud, Wallis) en kortingen voor kinderen. Kleine vaste belastingen per persoon (CHF 24 tot CHF 100) zijn hoe dan ook verschuldigd, dus tellen ze niet als de jouwe.`,
+    fr: `Avec les règles propres à chaque canton, comme le calculateur de l'AFC les applique : taux plus bas pour les couples (en divisant le revenu, ou selon la taille du foyer), rabais (Genève, Vaud, Valais) et réductions pour enfants. Les petits impôts fixes par personne (24 à 100 CHF) sont dus quel que soit le revenu : ils ne sont pas comptés comme les vôtres.`,
   },
   'tip.com': {
     en: (where, rate, lo, hi) => `${where} charges ${rate}% of the canton's simple tax. In this canton, towns range from ${lo} to ${hi}.`,
@@ -357,14 +598,14 @@ window.TAX_STRINGS = {
     fr: (where, rate, lo, hi) => `${where} prélève ${rate}% de l'impôt simple du canton. Dans ce canton, les communes vont de ${lo} à ${hi}.`,
   },
   'tip.kz': {
-    en: (canton, a, b, min) => `${canton} pays ${a} a month per child (${b} from the third child), through the employer of a parent who earns at least ${min} a year. It is taxed as income. Here children are under 12; older ones in training get more.`,
-    nl: (canton, a, b, min) => `${canton} betaalt ${a} per maand per kind (${b} vanaf het derde kind), via de werkgever van een ouder die minstens ${min} per jaar verdient. Het wordt belast als inkomen. Hier zijn de kinderen jonger dan 12; oudere kinderen in opleiding krijgen meer.`,
-    fr: (canton, a, b, min) => `${canton} verse ${a} par mois et par enfant (${b} dès le troisième), par l'employeur d'un parent qui gagne au moins ${min} par an. C'est imposé comme un revenu. Ici, les enfants ont moins de 12 ans ; les plus âgés en formation reçoivent plus.`,
+    en: (canton, a, b, min) => `${canton} pays ${a} a month per child (${b} from the third child), to a parent who earns at least ${min} a year. It is taxed as income. Here children are under 12; older ones in training get more.`,
+    nl: (canton, a, b, min) => `${canton} betaalt ${a} per maand per kind (${b} vanaf het derde kind), aan een ouder die minstens ${min} per jaar verdient. Het wordt belast als inkomen. Hier zijn de kinderen jonger dan 12; oudere kinderen in opleiding krijgen meer.`,
+    fr: (canton, a, b, min) => `${canton} verse ${a} par mois et par enfant (${b} dès le troisième), à un parent qui gagne au moins ${min} par an. C'est imposé comme un revenu. Ici, les enfants ont moins de 12 ans ; les plus âgés en formation reçoivent plus.`,
   },
   'tip.kzCalc': {
-    en: (all, yours) => `The household receives ${all} a year; ${yours} of it depends on your pay.`,
-    nl: (all, yours) => `Het gezin ontvangt ${all} per jaar; ${yours} daarvan hangt af van jouw loon.`,
-    fr: (all, yours) => `Le foyer reçoit ${all} par an ; ${yours} dépendent de votre salaire.`,
+    en: (all, yours) => `The household receives ${all} a year; ${yours} of it depends on your income.`,
+    nl: (all, yours) => `Het gezin ontvangt ${all} per jaar; ${yours} daarvan hangt af van jouw inkomen.`,
+    fr: (all, yours) => `Le foyer reçoit ${all} par an ; ${yours} dépendent de votre revenu.`,
   },
   'tip.vatM': {
     en: `Some things have lower VAT: 2.6% (food, books, medicines) or 3.8% (hotels). Rent and health insurance have none. We ignore that here, so the real VAT you pay is probably lower.`,
@@ -416,92 +657,112 @@ window.TAX_STRINGS = {
       `Seul le minimum légal est inclus ; la plupart des caisses font plus.`,
     ] },
   },
+  'ref.self': {
+    en: { h: `3 · Freelancer (sole proprietor)`, li: [
+      `AHV/IV/EO <span class="num">10%</span> of your profit from <span class="num">CHF 60,500</span> a year. Below that, a scale from <span class="num">5.371%</span> to <span class="num">9.321%</span> of your whole income. Under <span class="num">CHF 10,100</span>, a flat <span class="num">CHF 530</span>.`,
+      `Cantonal child allowance fund, from <span class="num">1%</span> (Ticino) to <span class="num">3.04%</span> (Vaud), on income up to <span class="num">CHF 148,200</span>.`,
+      `Both come off your income before tax. The flat deduction for work costs is for employees only. Without a pension fund you can deduct more insurance premiums.`,
+      `No unemployment insurance. Accident insurance and the pension fund are optional.`,
+    ] },
+    nl: { h: `3 · Zelfstandige (eenmanszaak)`, li: [
+      `AHV/IV/EO <span class="num">10%</span> van je winst vanaf <span class="num">CHF 60.500</span> per jaar. Daaronder een schaal van <span class="num">5,371%</span> tot <span class="num">9,321%</span> van je hele inkomen. Onder <span class="num">CHF 10.100</span> een vast bedrag van <span class="num">CHF 530</span>.`,
+      `Kantonnaal kinderbijslagfonds, van <span class="num">1%</span> (Ticino) tot <span class="num">3,04%</span> (Vaud), op inkomen tot <span class="num">CHF 148.200</span>.`,
+      `Beide gaan van je inkomen af voor de belasting. De vaste aftrek voor beroepskosten is er alleen voor werknemers. Zonder pensioenfonds mag je meer verzekeringspremies aftrekken.`,
+      `Geen werkloosheidsverzekering. De ongevallenverzekering en het pensioenfonds zijn vrijwillig.`,
+    ] },
+    fr: { h: `3 · Indépendant (raison individuelle)`, li: [
+      `AVS/AI/APG <span class="num">10%</span> de votre bénéfice dès <span class="num">60 500 CHF</span> par an. En dessous, un barème de <span class="num">5,371%</span> à <span class="num">9,321%</span> de tout votre revenu. Sous <span class="num">10 100 CHF</span>, un montant fixe de <span class="num">530 CHF</span>.`,
+      `Caisse cantonale d'allocations familiales, de <span class="num">1%</span> (Tessin) à <span class="num">3,04%</span> (Vaud), sur le revenu jusqu'à <span class="num">148 200 CHF</span>.`,
+      `Les deux sont déduits de votre revenu avant l'impôt. Le forfait pour frais professionnels ne vaut que pour les salariés. Sans caisse de pension, vous pouvez déduire plus de primes d'assurance.`,
+      `Pas d'assurance chômage. L'assurance accidents et la caisse de pension sont facultatives.`,
+    ] },
+  },
   'ref.fed': {
-    en: { h: `3 · Federal income tax`, li: [
+    en: { h: `4 · Federal income tax`, li: [
       `Single people pay from <span class="num">CHF 15,200</span> of taxable income; couples and single parents (married rate table) from <span class="num">CHF 29,700</span>. The rate rises with income, up to <span class="num">11.5%</span> of all income at the top.`,
       `Deductions: work costs 3% (<span class="num">CHF 2,000</span> to <span class="num">CHF 4,000</span>), insurance premiums, <span class="num">CHF 6,800</span> per child, <span class="num">CHF 2,800</span> for couples, and when both work, 50% of the lower income (<span class="num">CHF 8,600</span> to <span class="num">CHF 14,100</span>).`,
       `<span class="num">CHF 263</span> less tax per child.`,
     ] },
-    nl: { h: `3 · Federale inkomstenbelasting`, li: [
+    nl: { h: `4 · Federale inkomstenbelasting`, li: [
       `Alleenstaanden betalen vanaf <span class="num">CHF 15.200</span> belastbaar inkomen; koppels en alleenstaande ouders (tarieftabel voor gehuwden) vanaf <span class="num">CHF 29.700</span>. Het tarief stijgt met het inkomen, tot <span class="num">11,5%</span> van het hele inkomen bovenaan.`,
       `Aftrekposten: beroepskosten 3% (<span class="num">CHF 2.000</span> tot <span class="num">CHF 4.000</span>), verzekeringspremies, <span class="num">CHF 6.800</span> per kind, <span class="num">CHF 2.800</span> voor koppels, en als beiden werken 50% van het laagste inkomen (<span class="num">CHF 8.600</span> tot <span class="num">CHF 14.100</span>).`,
       `<span class="num">CHF 263</span> minder belasting per kind.`,
     ] },
-    fr: { h: `3 · Impôt fédéral direct`, li: [
+    fr: { h: `4 · Impôt fédéral direct`, li: [
       `Les personnes seules paient dès <span class="num">15 200 CHF</span> de revenu imposable ; les couples et familles monoparentales (barème des mariés) dès <span class="num">29 700 CHF</span>. Le taux monte avec le revenu, jusqu'à <span class="num">11,5%</span> de tout le revenu en haut.`,
       `Déductions : frais professionnels 3% (<span class="num">2 000</span> à <span class="num">4 000 CHF</span>), primes d'assurance, <span class="num">6 800 CHF</span> par enfant, <span class="num">2 800 CHF</span> pour les couples, et quand les deux travaillent, 50% du revenu le plus bas (<span class="num">8 600</span> à <span class="num">14 100 CHF</span>).`,
       `<span class="num">263 CHF</span> d'impôt en moins par enfant.`,
     ] },
   },
   'ref.canton': {
-    en: { h: `4 · Cantonal and town tax`, li: [
+    en: { h: `5 · Cantonal and town tax`, li: [
       `Each canton's 2026 rate table, from the federal tax office's (ESTV) data, applied to the cantonal taxable income. The result is the "simple tax".`,
       `The canton charges a percentage of it (Zug <span class="num">78%</span>, Bern <span class="num">297.5%</span>: the rate tables differ, so compare the taxes, not these percentages). Your town charges its own percentage, and the parish an optional church tax.`,
       `Couples: income divided by 1.7 to 2 before the rate ("splitting") or a special rate table; Vaud divides by household size. Geneva, Vaud and Valais give discounts; a few cantons add a small fixed tax per person.`,
     ] },
-    nl: { h: `4 · Kantonnale en gemeentebelasting`, li: [
+    nl: { h: `5 · Kantonnale en gemeentebelasting`, li: [
       `De tarieftabel 2026 van elk kanton, uit de gegevens van de federale belastingdienst (ESTV), toegepast op het kantonnaal belastbaar inkomen. Het resultaat is de "enkelvoudige belasting".`,
       `Het kanton rekent daar een percentage van aan (Zug <span class="num">78%</span>, Bern <span class="num">297,5%</span>: de tarieftabellen verschillen, vergelijk dus de belastingen, niet deze percentages). Je gemeente rekent haar eigen percentage, en de parochie een optionele kerkbelasting.`,
       `Koppels: inkomen gedeeld door 1,7 tot 2 voor het tarief ("splitting") of een aparte tarieftabel; Vaud deelt door de grootte van het gezin. Genève, Vaud en Wallis geven kortingen; enkele kantons heffen een kleine vaste belasting per persoon.`,
     ] },
-    fr: { h: `4 · Impôts cantonal et communal`, li: [
+    fr: { h: `5 · Impôts cantonal et communal`, li: [
       `Le barème 2026 de chaque canton, tiré des données de l'administration fiscale fédérale (AFC), appliqué au revenu imposable cantonal. Le résultat est l'« impôt simple ».`,
       `Le canton en prélève un pourcentage (Zoug <span class="num">78%</span>, Berne <span class="num">297,5%</span> : les barèmes diffèrent, comparez donc les impôts, pas ces pourcentages). Votre commune prélève son propre pourcentage, et la paroisse un impôt ecclésiastique facultatif.`,
       `Couples : revenu divisé par 1,7 à 2 avant le taux (« splitting ») ou barème spécial ; Vaud divise selon la taille du foyer. Genève, Vaud et le Valais accordent des rabais ; quelques cantons ajoutent un petit impôt fixe par personne.`,
     ] },
   },
   'ref.deductions': {
-    en: { h: `5 · Deductions`, li: [
+    en: { h: `6 · Deductions`, li: [
       `Each canton's fixed deductions, from the ESTV data: work costs, insurance premiums (limited to what a household usually pays, as the ESTV calculator assumes), both partners working, children (aged 10 here), personal and modest-income deductions.`,
-      `Checked against the ESTV calculator for five kinds of household and eleven salaries in each canton's capital: within 2% of its total tax in nearly all cases.`,
+      `Checked against the ESTV calculator in each canton's capital, for employees and self-employed people in four kinds of household: within 1% of its tax, or CHF 30, in all 1,248 cases.`,
     ] },
-    nl: { h: `5 · Aftrekposten`, li: [
+    nl: { h: `6 · Aftrekposten`, li: [
       `De vaste aftrekposten van elk kanton, uit de ESTV-gegevens: beroepskosten, verzekeringspremies (beperkt tot wat een gezin gewoonlijk betaalt, zoals de ESTV-rekenmodule aanneemt), beide partners aan het werk, kinderen (hier 10 jaar), persoonlijke aftrek en aftrek voor bescheiden inkomens.`,
-      `Nagekeken met de ESTV-rekenmodule voor vijf soorten gezinnen en elf lonen in de hoofdplaats van elk kanton: in bijna alle gevallen binnen 2% van de totale belasting.`,
+      `Nagekeken met de ESTV-rekenmodule in de hoofdplaats van elk kanton, voor werknemers en zelfstandigen in vier soorten gezinnen: in alle 1.248 gevallen hoogstens 1% of CHF 30 verschil.`,
     ] },
-    fr: { h: `5 · Déductions`, li: [
+    fr: { h: `6 · Déductions`, li: [
       `Les déductions fixes de chaque canton, tirées des données de l'AFC : frais professionnels, primes d'assurance (limitées à ce qu'un foyer paie en général, comme le suppose le calculateur de l'AFC), deux partenaires qui travaillent, enfants (10 ans ici), déductions personnelles et pour revenus modestes.`,
-      `Vérifié avec le calculateur de l'AFC pour cinq types de foyer et onze salaires dans le chef-lieu de chaque canton : à moins de 2% de l'impôt total dans presque tous les cas.`,
+      `Vérifié avec le calculateur de l'AFC dans le chef-lieu de chaque canton, pour des salariés et des indépendants dans quatre types de foyer : au plus 1% ou 30 CHF d'écart dans les 1 248 cas.`,
     ] },
   },
   'ref.family': {
-    en: { h: `6 · Child allowances`, li: [
+    en: { h: `7 · Child allowances`, li: [
       `At least <span class="num">CHF 215</span> a month per child under 16, more in most cantons (up to <span class="num">CHF 330</span> in Zug). Taxed as income.`,
       `Paid through the employer of a parent who earns at least <span class="num">CHF 7,560</span> a year. In a couple where the other parent can get them, your pay doesn't change them.`,
     ] },
-    nl: { h: `6 · Kinderbijslag`, li: [
+    nl: { h: `7 · Kinderbijslag`, li: [
       `Minstens <span class="num">CHF 215</span> per maand per kind onder 16, meer in de meeste kantons (tot <span class="num">CHF 330</span> in Zug). Belast als inkomen.`,
       `Betaald via de werkgever van een ouder die minstens <span class="num">CHF 7.560</span> per jaar verdient. In een koppel waar de andere ouder ze kan krijgen, verandert jouw loon er niets aan.`,
     ] },
-    fr: { h: `6 · Allocations familiales`, li: [
+    fr: { h: `7 · Allocations familiales`, li: [
       `Au moins <span class="num">215 CHF</span> par mois et par enfant de moins de 16 ans, davantage dans la plupart des cantons (jusqu'à <span class="num">330 CHF</span> à Zoug). Imposées comme un revenu.`,
       `Versées par l'employeur d'un parent qui gagne au moins <span class="num">7 560 CHF</span> par an. Dans un couple où l'autre parent peut les toucher, votre salaire n'y change rien.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `VAT is the tax included in shop prices. Normal rate <span class="num">8.1%</span>. We act as if you spend all your net pay. Use the slider for other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 8.1% that's 8.1 / 108.1 = <span class="num">7.49%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">8,1%</span>. We doen alsof je je hele nettoloon uitgeeft. Gebruik de schuifregelaar voor andere tarieven.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 8,1% is dat 8,1 / 108,1 = <span class="num">7,49%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `La TVA est l'impôt compris dans les prix en magasin. Taux normal <span class="num">8,1%</span>. Nous faisons comme si vous dépensiez tout votre salaire net. Le curseur montre d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 8,1%, cela fait 8,1 / 108,1 = <span class="num">7,49%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Federal Council and parliament`, li: [
+    en: { h: `9 · Federal Council and parliament`, li: [
       `Federal Councillor: <span class="num">CHF 478,166</span> a year from 2026, taxed like a salary, pays AHV and unemployment, no pension fund; <span class="num">CHF 30,000</span> for expenses with no tax (President <span class="num">+CHF 12,000</span>).`,
       `Parliament, 2023 averages: National Council <span class="num">CHF 76,138</span> taxed + <span class="num">CHF 61,782</span> not taxed; Council of States <span class="num">CHF 89,023</span> + <span class="num">CHF 66,584</span>.`,
     ] },
-    nl: { h: `8 · Bondsraad en parlement`, li: [
+    nl: { h: `9 · Bondsraad en parlement`, li: [
       `Bondsraadslid: <span class="num">CHF 478.166</span> per jaar vanaf 2026, belast als loon, betaalt AHV en werkloosheid, geen pensioenfonds; <span class="num">CHF 30.000</span> voor onkosten zonder belasting (president <span class="num">+CHF 12.000</span>).`,
       `Parlement, gemiddelden 2023: Nationale Raad <span class="num">CHF 76.138</span> belast + <span class="num">CHF 61.782</span> onbelast; Kantonsraad <span class="num">CHF 89.023</span> + <span class="num">CHF 66.584</span>.`,
     ] },
-    fr: { h: `8 · Conseil fédéral et Parlement`, li: [
+    fr: { h: `9 · Conseil fédéral et Parlement`, li: [
       `Conseiller fédéral : <span class="num">478 166 CHF</span> par an dès 2026, imposés comme un salaire, paie l'AVS et le chômage, pas de caisse de pension ; <span class="num">30 000 CHF</span> pour frais sans impôt (président <span class="num">+12 000 CHF</span>).`,
       `Parlement, moyennes 2023 : Conseil national <span class="num">76 138 CHF</span> imposés + <span class="num">61 782 CHF</span> non imposés ; Conseil des États <span class="num">89 023 CHF</span> + <span class="num">66 584 CHF</span>.`,
     ] },
@@ -532,29 +793,53 @@ window.TAX_STRINGS = {
   },
   'src.estv': { en: `ESTV tax calculator and tax data 2026`, nl: `ESTV-belastingrekenmodule en belastinggegevens 2026`, fr: `Calculateur et données fiscales de l'AFC 2026` },
   'src.ahv': { en: `AHV/IV leaflet 2.01: contributions`, nl: `AHV/IV-memo 2.01: bijdragen`, fr: `Mémento AVS/AI 2.01 : cotisations` },
+  'src.ahvSelf': { en: `AHV/IV leaflet 2.02: self-employed contributions`, nl: `AHV/IV-memo 2.02: bijdragen van zelfstandigen`, fr: `Mémento AVS/AI 2.02 : cotisations des indépendants` },
+  'src.reform': { en: `ESTV: individual taxation`, nl: `ESTV: individuele belasting`, fr: `AFC : imposition individuelle` },
+  'src.minWage': { en: `Canton of Geneva: minimum wage 2026`, nl: `Kanton Genève: minimumloon 2026`, fr: `Canton de Genève : salaire minimum 2026` },
+  'src.corpPay': { en: `Federal report on top managers' pay 2025`, nl: `Federaal rapport over topsalarissen 2025`, fr: `Rapport fédéral sur les salaires des cadres 2025` },
+  'src.snbPay': { en: `Pay of the SNB chair 2025 (cash.ch)`, nl: `Loon van de SNB-voorzitter 2025 (cash.ch)`, fr: `Rémunération du président de la BNS 2025 (cash.ch)` },
+  'src.swisscomPay': { en: `Swisscom annual report 2025`, nl: `Swisscom-jaarverslag 2025`, fr: `Rapport annuel Swisscom 2025` },
   'src.fz': { en: `FSIO: family allowances and FAK rates 2026`, nl: `BSV: kinderbijslag en FAK-tarieven 2026`, fr: `OFAS : allocations familiales et taux CAF 2026` },
   'src.fzMemo': { en: `AHV/IV leaflet 6.08: family allowances`, nl: `AHV/IV-memo 6.08: kinderbijslag`, fr: `Mémento AVS/AI 6.08 : allocations familiales` },
   'src.bvv2': { en: `BVV 2 ordinance (BVG amounts)`, nl: `Verordening BVV 2 (BVG-bedragen)`, fr: `Ordonnance OPP 2 (montants LPP)` },
   'src.vat': { en: `ESTV: VAT rates`, nl: `ESTV: btw-tarieven`, fr: `AFC : taux de TVA` },
   'src.wages': { en: `FSO: wage structure survey`, nl: `BFS: loonstructuuronderzoek`, fr: `OFS : enquête sur la structure des salaires` },
-  'src.govPay': { en: `Federal act on the pay of magistrates`, nl: `Federale wet op de bezoldiging van magistraten`, fr: `Loi fédérale sur le traitement des magistrats` },
+  'src.govPay': { en: `Federal Chancellery: pay of the Federal Council`, nl: `Bondskanselarij: loon van de Bondsraad`, fr: `Chancellerie fédérale : revenus du Conseil fédéral` },
   'src.parlPay': { en: `Parliamentary Resources Act`, nl: `Wet op de middelen van het parlement`, fr: `Loi sur les moyens alloués aux parlementaires` },
   'src.parlAvg': { en: `Parliament pay averages 2023 (Wikipedia)`, nl: `Gemiddelde vergoedingen parlement 2023 (Wikipedia)`, fr: `Rémunérations moyennes du Parlement 2023 (Wikipedia)` },
 
-  'gap.fcPay': { en: `Federal Councillor pay: CHF 478,166 for 2026, as Wikipedia quotes it from the pay rules. Lohncheck.ch gives CHF 477,124.`, nl: `Loon van een bondsraadslid: CHF 478.166 voor 2026, zoals Wikipedia het uit de loonregels citeert. Lohncheck.ch geeft CHF 477.124.`, fr: `Traitement d'un conseiller fédéral : CHF 478 166 pour 2026, tel que Wikipédia le cite d'après les règles de rémunération. Lohncheck.ch donne CHF 477 124.` },
   'gap.president': { en: `The President's extra CHF 12,000 is treated as not taxed, like the CHF 30,000 for expenses. We couldn't confirm how it is taxed.`, nl: `De extra CHF 12.000 van de bondspresident wordt als onbelast behandeld, zoals de CHF 30.000 voor onkosten. We konden niet bevestigen hoe die belast wordt.`, fr: `Les 12 000 CHF en plus du président sont traités comme non imposés, comme les 30 000 CHF pour frais. Nous n'avons pas pu confirmer leur imposition.` },
   'gap.fcPension': { en: `Federal Councillors pay nothing into a pension fund here, because the Confederation pays their pension (half the salary). Fairly, but not fully, sure.`, nl: `Bondsraadsleden betalen hier niets aan een pensioenfonds, omdat de Bond hun pensioen betaalt (de helft van het loon). Redelijk, maar niet helemaal zeker.`, fr: `Les conseillers fédéraux ne versent ici rien à une caisse de pension, car la Confédération paie leur retraite (la moitié du traitement). Assez, mais pas tout à fait, sûr.` },
   'gap.parl': { en: `Members of parliament: 2023 averages (National Council CHF 76,138 taxed, Council of States CHF 89,023). Real pay depends on the days they sit and their committees.`, nl: `Parlementsleden: gemiddelden van 2023 (Nationale Raad CHF 76.138 belast, Kantonsraad CHF 89.023). Het echte loon hangt af van de zittingsdagen en de commissies.`, fr: `Parlementaires : moyennes 2023 (Conseil national CHF 76 138 imposés, Conseil des États CHF 89 023). Le revenu réel dépend des jours de séance et des commissions.` },
-  'gap.companies': { en: `The bosses of federal companies and bodies (SBB, Post, Swisscom, SNB, FINMA) are missing: we couldn't download the federal report on top managers' pay.`, nl: `De topmensen van federale bedrijven en instellingen (SBB, Post, Swisscom, SNB, FINMA) ontbreken: we konden het federale rapport over de lonen van topmanagers niet downloaden.`, fr: `Les patrons des entreprises et organismes fédéraux (CFF, Poste, Swisscom, BNS, FINMA) manquent : nous n'avons pas pu télécharger le rapport fédéral sur les salaires des cadres.` },
-  'gap.wages': { en: `Typical pay: half of employees earn more than CHF 6,788 a month (federal statistics office, 2022, written from memory). No average wage is shown.`, nl: `Gangbaar loon: de helft van de werknemers verdient meer dan CHF 6.788 per maand (federaal bureau voor de statistiek, 2022, uit het geheugen geschreven). Er wordt geen gemiddeld loon getoond.`, fr: `Salaire courant : la moitié des salariés gagnent plus de CHF 6 788 par mois (Office fédéral de la statistique, 2022, écrit de mémoire). Aucun salaire moyen n'est affiché.` },
-  'gap.genevaMin': { en: `Minimum wage line: Geneva's CHF 24.48 an hour (2025) for 40 hours a week, written from memory. We didn't find the 2026 rate, and most cantons have no minimum wage.`, nl: `Lijn van het minimumloon: CHF 24,48 per uur in Genève (2025) voor 40 uur per week, uit het geheugen geschreven. Het tarief voor 2026 vonden we niet, en de meeste kantons hebben geen minimumloon.`, fr: `Ligne du salaire minimum : CHF 24,48 de l'heure à Genève (2025) pour 40 heures par semaine, écrit de mémoire. Nous n'avons pas trouvé le taux 2026, et la plupart des cantons n'ont pas de salaire minimum.` },
+  'gap.companies': {
+    en: `Heads of federal companies: gross pay of 2025. For Swisscom we left out the employer's social and pension payments. The Post is missing, because three people held the job in 2025. The head of Suva changes on 1 January 2027.`,
+    nl: `Topmensen van federale bedrijven: brutoloon van 2025. Voor Swisscom lieten we de sociale en pensioenbijdragen van de werkgever weg. De Post ontbreekt, omdat drie mensen in 2025 die functie hadden. Suva krijgt een nieuwe topman op 1 januari 2027.`,
+    fr: `Dirigeants d'entreprises fédérales : rémunération brute 2025. Pour Swisscom, nous avons retiré les cotisations sociales et de retraite de l'employeur. La Poste manque, car trois personnes ont occupé le poste en 2025. Le directeur de la Suva change le 1er janvier 2027.`,
+  },
+  'gap.genevaMin': {
+    en: `Minimum wage line: Geneva's CHF 24.59 an hour for 40 hours a week. It becomes CHF 24.73 in 2027. Neuchâtel, Jura, Ticino and Basel-Stadt have their own, lower minimum; the other cantons have none.`,
+    nl: `Lijn van het minimumloon: CHF 24,59 per uur in Genève voor 40 uur per week. In 2027 wordt dat CHF 24,73. Neuchâtel, Jura, Ticino en Basel-Stadt hebben een eigen, lager minimum; de andere kantons hebben er geen.`,
+    fr: `Ligne du salaire minimum : 24,59 CHF de l'heure à Genève pour 40 heures par semaine. Il passe à 24,73 CHF en 2027. Neuchâtel, le Jura, le Tessin et Bâle-Ville ont leur propre minimum, plus bas ; les autres cantons n'en ont pas.`,
+  },
   'gap.nbu': { en: `Insurance for accidents outside work: 0.4% of pay, as the federal tax office's calculator assumes. Real prices depend on the insurer and are often about 1%.`, nl: `Verzekering voor ongevallen buiten het werk: 0,4% van het loon, zoals de rekenmodule van de federale belastingdienst aanneemt. Echte prijzen hangen af van de verzekeraar en liggen vaak rond 1%.`, fr: `Assurance accidents hors travail : 0,4% du salaire, comme le suppose le calculateur de l'administration fiscale fédérale. Les vrais prix dépendent de l'assureur et tournent souvent autour de 1%.` },
-  'gap.fak': { en: `Child allowance charges use the canton's own fund. Funds run by trade groups charge other rates. Schaffhausen's employee charge (0.04%) comes from an unclear table.`, nl: `De heffingen voor kinderbijslag volgen het eigen fonds van het kanton. Fondsen van beroepsgroepen rekenen andere tarieven. De werknemersheffing in Schaffhausen (0,04%) komt uit een onduidelijke tabel.`, fr: `Les contributions d'allocations familiales suivent la caisse du canton. Les caisses des branches professionnelles appliquent d'autres taux. La contribution salariée de Schaffhouse (0,04%) vient d'un tableau peu clair.` },
-  'gap.fzFloor': { en: `Child allowances need at least CHF 7,560 a year of pay. We didn't check this amount again in the 2026 leaflet.`, nl: `Voor kinderbijslag is minstens CHF 7.560 loon per jaar nodig. Dat bedrag hebben we niet opnieuw nagekeken in de folder van 2026.`, fr: `Les allocations familiales exigent au moins CHF 7 560 de salaire par an. Nous n'avons pas revérifié ce montant dans le mémento 2026.` },
-  'gap.estvFit': { en: `Income tax copies how the federal tax office's calculator works. Tested on 1,430 cases in the cantons' capitals: 26 are more than 1% off, the worst a couple both working on CHF 15,000 in Uri (14.8%). The low-income rules of Bern and Fribourg are close guesses.`, nl: `De inkomstenbelasting doet na hoe de rekenmodule van de federale belastingdienst werkt. Getest op 1.430 gevallen in de hoofdplaatsen van de kantons: 26 wijken meer dan 1% af, het ergst een koppel waarvan beiden werken met CHF 15.000 in Uri (14,8%). De regels voor lage inkomens in Bern en Fribourg zijn goede schattingen.`, fr: `L'impôt sur le revenu reproduit le fonctionnement du calculateur de l'administration fiscale fédérale. Testé sur 1 430 cas dans les chefs-lieux : 26 s'écartent de plus de 1%, au pire un couple où les deux travaillent avec CHF 15 000 à Uri (14,8%). Les règles pour bas revenus de Berne et Fribourg sont des estimations proches.` },
+  'gap.fak': {
+    en: `Child allowance charges use the canton's own fund. Funds run by trade groups charge other rates.`,
+    nl: `De heffingen voor kinderbijslag volgen het eigen fonds van het kanton. Fondsen van beroepsgroepen rekenen andere tarieven.`,
+    fr: `Les contributions d'allocations familiales suivent la caisse du canton. Les caisses des branches professionnelles appliquent d'autres taux.`,
+  },
+  'gap.estvFit': {
+    en: `Income tax copies how the federal tax office's calculator works, and matches it within 1% or CHF 30 in the 1,248 cases we tested in the cantons' capitals. Above CHF 90,720 of pay, that calculator also counts pension payments beyond the legal minimum. We don't, so our tax is about 3% higher there.`,
+    nl: `De inkomstenbelasting doet na hoe de rekenmodule van de federale belastingdienst werkt. In de 1.248 gevallen die we testten in de hoofdplaatsen van de kantons is het verschil hoogstens 1% of CHF 30. Boven CHF 90.720 loon telt die rekenmodule ook pensioenbijdragen boven het wettelijke minimum mee. Wij niet, dus ligt onze belasting daar ongeveer 3% hoger.`,
+    fr: `L'impôt sur le revenu reproduit le calculateur de l'administration fiscale fédérale, à 1% ou 30 CHF près dans les 1 248 cas testés dans les chefs-lieux. Au-delà de 90 720 CHF de salaire, ce calculateur compte aussi des cotisations de pension au-dessus du minimum légal. Pas nous : notre impôt y est environ 3% plus haut.`,
+  },
   'gap.premiums': { en: `Insurance premium deduction: the federal tax office assumes CHF 4,560 a year per adult and CHF 1,200 per child, limited by the canton. Your real premiums may be different.`, nl: `Aftrek voor verzekeringspremies: de federale belastingdienst gaat uit van CHF 4.560 per jaar per volwassene en CHF 1.200 per kind, beperkt door het kanton. Je echte premies kunnen anders zijn.`, fr: `Déduction des primes d'assurance : l'administration fiscale fédérale suppose CHF 4 560 par an par adulte et CHF 1 200 par enfant, limités par le canton. Vos vraies primes peuvent être différentes.` },
   'gap.rent': { en: `Rent deductions in Vaud and Zug: we guess your rent is a quarter of your net pay, as the federal tax office does.`, nl: `Huuraftrek in Vaud en Zug: we schatten je huur op een kwart van je nettoloon, zoals de federale belastingdienst doet.`, fr: `Déductions de loyer de Vaud et Zoug : nous estimons votre loyer au quart du salaire net, comme l'administration fiscale fédérale.` },
-  'gap.perHead': { en: `Small fixed taxes per person (CHF 20 to 70 in some cantons) are owed with or without your job, so they don't show in your share.`, nl: `Kleine vaste belastingen per persoon (CHF 20 tot 70 in sommige kantons) zijn verschuldigd met of zonder je job, dus ze staan niet in jouw deel.`, fr: `Les petits impôts fixes par personne (CHF 20 à 70 dans certains cantons) sont dus avec ou sans votre emploi, ils n'apparaissent donc pas dans votre part.` },
+  'gap.perHead': { en: `Small fixed taxes per person (CHF 24 to 100 in some cantons) are owed with or without your work, so they don't show in your share.`, nl: `Kleine vaste belastingen per persoon (CHF 24 tot 100 in sommige kantons) zijn verschuldigd met of zonder je werk, dus ze staan niet in jouw deel.`, fr: `Les petits impôts fixes par personne (CHF 24 à 100 dans certains cantons) sont dus avec ou sans votre travail, ils n'apparaissent donc pas dans votre part.` },
   'gap.church': { en: `Church tax uses your town's Roman Catholic rate. The Reformed rate can be a little different.`, nl: `De kerkbelasting gebruikt het rooms-katholieke tarief van je gemeente. Het hervormde tarief kan iets anders zijn.`, fr: `L'impôt ecclésiastique utilise le taux catholique romain de votre commune. Le taux réformé peut être un peu différent.` },
+  'gap.flBase': { en: `Freelancer: sole proprietor with no business expenses, no accident insurance and no pension fund. All three are your choice, and all three would lower your tax. A private pension (3rd pillar) would too, up to CHF 36,288 a year.`, nl: `Zelfstandige: eenmanszaak zonder beroepskosten, zonder ongevallenverzekering en zonder pensioenfonds. Alle drie kies je zelf, en alle drie zouden je belasting verlagen. Een privépensioen (3e pijler) ook, tot CHF 36.288 per jaar.`, fr: `Indépendant : raison individuelle sans frais professionnels, sans assurance accidents ni caisse de pension. Les trois sont votre choix, et les trois réduiraient votre impôt. Un pilier 3a aussi, jusqu'à 36 288 CHF par an.` },
+  'gap.flScale': { en: `Freelancer: AHV/IV/EO is worked out on your turnover. The AHV office rounds income down to CHF 100, deducts interest on the money you put in your business and may add an admin fee. We leave these out.`, nl: `Zelfstandige: AHV/IV/EO wordt berekend op je omzet. De AHV-kas rondt het inkomen af op CHF 100 naar beneden, trekt rente af op het geld dat je in je zaak stak en kan administratiekosten aanrekenen. Die laten we weg.`, fr: `Indépendant : l'AVS/AI/APG est calculée sur votre chiffre d'affaires. La caisse AVS arrondit le revenu aux 100 CHF inférieurs, déduit un intérêt sur l'argent placé dans votre entreprise et peut ajouter des frais. Nous les laissons de côté.` },
+  'gap.flLeft': { en: `Freelancing through your own company (GmbH or AG) is not covered. There you are an employee of your company, and profits are taxed differently. Above CHF 100,000 of turnover you must also charge VAT to clients.`, nl: `Werken via je eigen vennootschap (GmbH of AG) zit er niet in. Dan ben je werknemer van je vennootschap en wordt winst anders belast. Boven CHF 100.000 omzet moet je ook btw aanrekenen aan klanten.`, fr: `Travailler via votre propre société (Sàrl ou SA) n'est pas couvert. Vous y êtes salarié de votre société, et les bénéfices sont taxés autrement. Au-delà de 100 000 CHF de chiffre d'affaires, vous devez aussi facturer la TVA.` },
+  'gap.reform': { en: `Married couples will be taxed one by one from 1 January 2032, for federal, cantonal and communal tax. Voters agreed on 8 March 2026. Until then the joint rules shown here apply.`, nl: `Gehuwden worden vanaf 1 januari 2032 elk apart belast, voor de federale, kantonnale en gemeentelijke belasting. De kiezers stemden daarmee in op 8 maart 2026. Tot dan gelden de gezamenlijke regels van deze pagina.`, fr: `Les couples mariés seront imposés séparément dès le 1er janvier 2032, pour l'impôt fédéral, cantonal et communal. Le peuple a accepté le 8 mars 2026. D'ici là, les règles communes affichées ici s'appliquent.` },
+  'gap.y2027': { en: `Set for 2027, not counted here: pension fund entry at CHF 23,040, deduction CHF 26,880, limit CHF 92,160; full freelance AHV rate from CHF 61,500, minimum CHF 541; federal brackets up 0.47%.`, nl: `Vastgelegd voor 2027, hier niet meegerekend: pensioenfonds vanaf CHF 23.040, aftrek CHF 26.880, grens CHF 92.160; vol AHV-tarief voor zelfstandigen vanaf CHF 61.500, minimum CHF 541; federale schijven 0,47% hoger.`, fr: `Fixé pour 2027, non compté ici : caisse de pension dès 23 040 CHF, déduction 26 880 CHF, plafond 92 160 CHF ; taux AVS plein des indépendants dès 61 500 CHF, minimum 541 CHF ; tranches fédérales relevées de 0,47%.` },
   'gap.notIncl': { en: `Health insurance, pension fund payments above the minimum, private pension savings, the tax on wealth and other things are left out. See "What's not included".`, nl: `Ziekteverzekering, pensioenfondsstortingen boven het minimum, privé-pensioensparen, de vermogensbelasting en andere zaken zijn weggelaten. Zie "Wat niet is meegerekend".`, fr: `Assurance maladie, versements de caisse de pension au-delà du minimum, épargne retraite privée, impôt sur la fortune et d'autres éléments sont laissés de côté. Voir « Ce qui n'est pas inclus ».` },
 };

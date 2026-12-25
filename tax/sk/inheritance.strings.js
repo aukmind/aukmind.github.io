@@ -78,12 +78,13 @@ window.TAX_STRINGS = {
     fr: 'Si le défunt vivait dans un autre pays, ou y possédait des biens, ce pays peut encore prélever ses propres droits de succession.',
   },
   refNote: {
-    en: 'Not checked in the law itself: the 5-year rule for selling inherited property. Like Sweden and Czechia, Slovakia has no inheritance tax at all.',
-    nl: 'Niet nagekeken in de wet zelf: de 5-jarenregel bij de verkoop van geërfd vastgoed. Net als Zweden en Tsjechië heeft Slowakije helemaal geen erfbelasting.',
-    fr: 'Non vérifié dans la loi elle-même : la règle des 5 ans pour la vente d\'un bien hérité. Comme la Suède et la Tchéquie, la Slovaquie n\'a aucun droit de succession.',
+    en: 'Like Sweden and Czechia, Slovakia has no inheritance tax at all.',
+    nl: 'Net als Zweden en Tsjechië heeft Slowakije helemaal geen erfbelasting.',
+    fr: 'Comme la Suède et la Tchéquie, la Slovaquie n\'a aucun droit de succession.',
   },
 
   'src.abolished': { en: 'Act 554/2003: end of inheritance and gift tax', nl: 'Wet 554/2003: einde van erf- en schenkbelasting', fr: 'Loi 554/2003 : fin des droits de succession et de donation' },
+  'src.incomeTax': { en: 'Income Tax Act 595/2003, sections 3 and 9, 2026 text', nl: 'Wet op de inkomstenbelasting 595/2003, artikels 3 en 9, tekst 2026', fr: 'Loi sur l\'impôt sur le revenu 595/2003, articles 3 et 9, texte 2026' },
   'src.exempt': { en: 'PwC: Slovakia, other taxes', nl: 'PwC: Slowakije, andere belastingen', fr: 'PwC : Slovaquie, autres impôts' },
   disclaimer: {
     en: 'This is an estimate for orientation only. Check with a notary or the Financial Administration for your case.',
@@ -91,20 +92,10 @@ window.TAX_STRINGS = {
     fr: 'Ceci n\'est qu\'une estimation indicative. Renseignez-vous auprès d\'un notaire ou de l\'administration fiscale.',
   },
 
-  'gap.law': {
-    en: 'We did not reread the law for the 2004 abolition and the income tax exemption. They rest on PwC\'s summary and on how things have long worked in practice.',
-    nl: 'Voor de afschaffing in 2004 en de vrijstelling van inkomstenbelasting hebben we de wet niet opnieuw gelezen. Ze steunen op de samenvatting van PwC en op hoe het al lang in de praktijk gaat.',
-    fr: 'Nous n\'avons pas relu la loi pour l\'abolition de 2004 et l\'exonération d\'impôt sur le revenu. Elles reposent sur le résumé de PwC et sur la pratique établie depuis longtemps.',
-  },
   'gap.notary': {
     en: 'The notary\'s fee for settling the estate (set by law from the estate\'s value) is not calculated.',
     nl: 'De vergoeding van de notaris voor het regelen van de erfenis (bij wet bepaald volgens de waarde) wordt niet berekend.',
     fr: 'Les honoraires du notaire pour régler la succession (fixés par la loi selon sa valeur) ne sont pas calculés.',
-  },
-  'gap.sale': {
-    en: 'We did not check the law for the 5-year rule on selling inherited property, or for the deceased\'s years counting for close family.',
-    nl: 'We hebben de wet niet nagekeken voor de 5-jarenregel bij de verkoop van geërfd vastgoed, noch voor het meetellen van de jaren van de overledene voor naaste familie.',
-    fr: 'Nous n\'avons pas vérifié dans la loi la règle des 5 ans pour la vente d\'un bien hérité, ni le fait que les années du défunt comptent pour la famille proche.',
   },
   'gap.work': {
     en: 'A gift from an employer or business partner is taxed like pay or business income. We don\'t calculate that tax.',

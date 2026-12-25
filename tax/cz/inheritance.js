@@ -5,9 +5,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const RELS = ['partner', 'child', 'sibling', 'relative', 'other'];
   const HOW = ['inherit', 'gift'];
   const SOURCES = [
+    ['law', 'https://www.zakonyprolidi.cz/cs/1992-586'],
     ['exempt', 'https://portal.pohoda.cz/dane-ucetnictvi-mzdy/ostatni-dane/majetkove-dane/dan-dedicka'],
     ['since2014', 'https://portal.pohoda.cz/dane-ucetnictvi-mzdy/ostatni-dane/dan-dedicka-a-darovaci-od-roku-2014'],
-    ['giftLimit', 'https://rulecalc.com/cs/dan/osvobozeni-bezplatne-plneni-limit'],
     ['limits', 'https://www.forvismazars.com/cz/cs/prehledy/newslettery/newslettery-ze-mzdove-oblasti/payroll-newslettery-2026/payroll-newsletter-archiv-2026/zmeny-ve-mzdovych-limitech-a-sazbach-od-roku-2026'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
@@ -35,7 +35,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
 
   return {
     SOURCES,
-    GAPS: ['perGiver', 'wholeTaxed', 'report', 'siblings', 'inheritOthers', 'resident'],
+    GAPS: ['household', 'costs', 'resident'],
     currency: 'CZK', nextStep: 2500,
     state: { share: 3000000, rel: 'child', how: 'inherit', otherIncome: 600000 },
     urlFields: {

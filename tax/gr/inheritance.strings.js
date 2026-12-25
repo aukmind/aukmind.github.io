@@ -29,9 +29,9 @@ window.TAX_STRINGS = {
   more: { en: 'Main home', nl: 'Hoofdwoning', fr: 'Résidence principale' },
   home: { en: 'Of which a home the heir will live in', nl: 'Waarvan een woning waar de erfgenaam gaat wonen', fr: 'Dont un logement que l\'héritier habitera' },
   homeHint: {
-    en: 'A spouse, partner or child who has no other home pays no tax on a home in a town of more than 3,000 people, up to a limit. They must keep it 5 years, it works only once, and the home can\'t be too big.',
-    nl: 'Een echtgeno(o)t(e), partner of kind zonder andere woning betaalt geen belasting op een woning in een gemeente met meer dan 3.000 inwoners, tot een grens. Ze moeten ze 5 jaar houden, het kan maar één keer en de woning mag niet te groot zijn.',
-    fr: 'Un conjoint, partenaire ou enfant qui n\'a pas d\'autre logement ne paie pas d\'impôt sur un logement dans une commune de plus de 3 000 habitants, jusqu\'à une limite. Il faut le garder 5 ans, cela ne joue qu\'une fois et le logement ne doit pas être trop grand.',
+    en: 'A spouse, partner or child who has no other suitable home in a town of more than 3,000 people pays no tax on this home, up to a limit. They must keep it 5 years, and it works only once.',
+    nl: 'Een echtgeno(o)t(e), partner of kind zonder andere geschikte woning in een gemeente met meer dan 3.000 inwoners betaalt geen belasting op deze woning, tot een grens. Ze moeten ze 5 jaar houden en het kan maar één keer.',
+    fr: 'Un conjoint, partenaire ou enfant qui n\'a pas d\'autre logement adapté dans une commune de plus de 3 000 habitants ne paie pas d\'impôt sur ce logement, jusqu\'à une limite. Il faut le garder 5 ans et cela ne joue qu\'une fois.',
   },
   homeStatus: { en: 'The heir is', nl: 'De erfgenaam is', fr: 'L\'héritier est' },
   'hs.single': { en: 'Single or minor', nl: 'Alleenstaand of minderjarig', fr: 'Célibataire ou mineur' },
@@ -58,9 +58,9 @@ window.TAX_STRINGS = {
     fr: 'Chaque héritier paie l\'impôt sur sa propre part. Plus le lien familial est proche, plus les taux sont bas, et le taux monte quand le montant grandit. Un partenaire de pacte compte comme un conjoint, les enfants adoptés comme des enfants.',
   },
   'allow.spouse': {
-    en: 'A spouse or civil partner after five years together, and each child under 18, inherits 400,000 € without tax instead of 150,000 €. Our reading of the law: the 1% step disappears and the 5% step runs from 400,000 € to 600,000 €.',
-    nl: 'Een echtgeno(o)t(e) of partner na vijf jaar samen, en elk kind jonger dan 18, erft 400.000 € zonder belasting in plaats van 150.000 €. Zo lezen wij de wet: de stap van 1% verdwijnt en die van 5% loopt van 400.000 € tot 600.000 €.',
-    fr: 'Un conjoint ou partenaire après cinq ans de vie commune, et chaque enfant de moins de 18 ans, hérite de 400 000 € sans impôt au lieu de 150 000 €. Notre lecture de la loi : le palier à 1% disparaît et celui à 5% va de 400 000 € à 600 000 €.',
+    en: 'A spouse or civil partner after five years together, and each child under 18, inherits 400,000 € without tax instead of 150,000 €. The lower steps shrink to match: the 1% step disappears and the 5% step runs from 400,000 € to 600,000 €.',
+    nl: 'Een echtgeno(o)t(e) of partner na vijf jaar samen, en elk kind jonger dan 18, erft 400.000 € zonder belasting in plaats van 150.000 €. De lagere stappen krimpen mee: de stap van 1% verdwijnt en die van 5% loopt van 400.000 € tot 600.000 €.',
+    fr: 'Un conjoint ou partenaire après cinq ans de vie commune, et chaque enfant de moins de 18 ans, hérite de 400 000 € sans impôt au lieu de 150 000 €. Les premiers paliers se réduisent d\'autant : celui à 1% disparaît et celui à 5% va de 400 000 € à 600 000 €.',
   },
   'allow.home': {
     en: 'A spouse, partner or child with no other home pays no tax on the main home, up to 200,000 € (single or under 18) or 250,000 € (married, partnered or single parent). Add 25,000 € for each of the first two children and 30,000 € for each child after that. For building land: 50,000 € or 100,000 €.',
@@ -68,14 +68,14 @@ window.TAX_STRINGS = {
     fr: 'Un conjoint, partenaire ou enfant sans autre logement ne paie pas d\'impôt sur la résidence principale, jusqu\'à 200 000 € (célibataire ou mineur) ou 250 000 € (marié, pacsé ou parent isolé). On ajoute 25 000 € pour chacun des deux premiers enfants et 30 000 € par enfant ensuite. Pour un terrain à bâtir : 50 000 € ou 100 000 €.',
   },
   'allow.gifts': {
-    en: 'Gifts made while alive use the same rates, but gifts of money pay a single rate of 10%, 20% or 40%. Parents can give each child up to 800,000 € in total without tax. Gifts made in the past are not added in when the parent dies.',
-    nl: 'Schenkingen tijdens het leven volgen dezelfde tarieven, maar geldschenkingen betalen één vast tarief van 10%, 20% of 40%. Ouders kunnen elk kind in totaal tot 800.000 € zonder belasting schenken. Vroegere schenkingen worden bij het overlijden niet meegeteld.',
-    fr: 'Les donations faites de son vivant suivent les mêmes taux, mais les dons d\'argent paient un taux unique de 10%, 20% ou 40%. Les parents peuvent donner à chaque enfant jusqu\'à 800 000 € au total sans impôt. Les dons passés ne sont pas ajoutés au décès.',
+    en: 'A gift to close family (category A) is tax-free up to 800,000 € in total per giver and receiver, then taxed at 10%. These gifts are not added to the inheritance later. Money given in cash pays 10% from the first euro. Other heirs pay the inheritance scale on gifts, or a flat 20% or 40% on money, and their past gifts are added in when the giver dies.',
+    nl: 'Een schenking aan naaste familie (categorie A) is belastingvrij tot 800.000 € in totaal per schenker en ontvanger, daarna 10%. Die schenkingen worden later niet bij de erfenis geteld. Geld dat contant wordt gegeven, betaalt 10% vanaf de eerste euro. Andere erfgenamen betalen de erfbelastingschaal op schenkingen, of een vast tarief van 20% of 40% op geld, en hun vroegere schenkingen tellen mee als de schenker overlijdt.',
+    fr: 'Une donation à la famille proche (catégorie A) est sans impôt jusqu\'à 800 000 € au total par donateur et bénéficiaire, puis taxée à 10%. Elle n\'est pas ajoutée plus tard à la succession. L\'argent donné en liquide paie 10% dès le premier euro. Les autres paient le barème des successions sur les dons, ou un taux fixe de 20% ou 40% sur l\'argent, et leurs dons passés sont ajoutés au décès du donateur.',
   },
   'allow.other': {
-    en: 'A shared bank account goes to the other account holder with no tax. Property in another country is not taxed in Greece. Ships over 1,500 tons, charities and the state pay nothing.',
-    nl: 'Een gedeelde bankrekening gaat zonder belasting naar de andere rekeninghouder. Vastgoed in een ander land wordt in Griekenland niet belast. Schepen boven 1.500 ton, goede doelen en de staat betalen niets.',
-    fr: 'Un compte bancaire joint passe à l\'autre titulaire sans impôt. Les biens situés dans un autre pays ne sont pas taxés en Grèce. Les navires de plus de 1 500 tonneaux, les œuvres caritatives et l\'État ne paient rien.',
+    en: 'A shared bank account goes to the other account holder with no tax. Property in another country is not taxed in Greece. Ships over 1,500 tons, registered charities and the state pay nothing; churches, towns and non-profits pay 0.5%. An heir with a disability of 67% or more pays 10% less tax.',
+    nl: 'Een gedeelde bankrekening gaat zonder belasting naar de andere rekeninghouder. Vastgoed in een ander land wordt in Griekenland niet belast. Schepen boven 1.500 ton, erkende goede doelen en de staat betalen niets; kerken, gemeenten en vzw\'s betalen 0,5%. Een erfgenaam met een handicap van 67% of meer betaalt 10% minder belasting.',
+    fr: 'Un compte bancaire joint passe à l\'autre titulaire sans impôt. Les biens immobiliers situés dans un autre pays ne sont pas taxés en Grèce. Les navires de plus de 1 500 tonneaux, les fondations caritatives enregistrées et l\'État ne paient rien ; les églises, communes et associations paient 0,5%. Un héritier handicapé à 67% ou plus paie 10% d\'impôt en moins.',
   },
   refNote: {
     en: 'A partner you live with but are not married or in a civil partnership with counts as "anyone else". Life insurance paid to a named person is not counted here.',
@@ -93,6 +93,7 @@ window.TAX_STRINGS = {
   'src.cats': { en: 'Art. 78: categories', nl: 'Art. 78: categorieën', fr: 'Art. 78 : catégories' },
   'src.exempt': { en: 'Art. 75: exemptions, 400,000 €', nl: 'Art. 75: vrijstellingen, 400.000 €', fr: 'Art. 75 : exonérations, 400 000 €' },
   'src.home': { en: 'Art. 76: main home', nl: 'Art. 76: hoofdwoning', fr: 'Art. 76 : résidence principale' },
+  'src.scales': { en: 'Taxheaven: 2026 scales and exemptions', nl: 'Taxheaven: schalen en vrijstellingen 2026', fr: 'Taxheaven : barèmes et exonérations 2026' },
   'src.pwc': { en: 'PwC: Greece, other taxes', nl: 'PwC: Griekenland, andere belastingen', fr: 'PwC : Grèce, autres impôts' },
   disclaimer: {
     en: 'This is an estimate for orientation only. The notary and AADE decide.',
@@ -100,15 +101,15 @@ window.TAX_STRINGS = {
     fr: 'Ceci n\'est qu\'une estimation indicative. Seuls le notaire et l\'AADE font foi.',
   },
 
-  'gap.a400': {
-    en: 'Spouse of 5 years or child under 18: the law gives 400,000 € without tax. We read it as the 1% step disappearing and the 5% step starting at 400,000 €. Read another way, the tax above 400,000 € would be different.',
-    nl: 'Partner na 5 jaar of kind jonger dan 18: de wet geeft 400.000 € zonder belasting. Wij lezen dat als het wegvallen van de stap van 1% en een stap van 5% die begint bij 400.000 €. Anders gelezen zou de belasting boven 400.000 € verschillen.',
-    fr: 'Conjoint de 5 ans ou enfant mineur : la loi accorde 400 000 € sans impôt. Nous la lisons comme la disparition du palier à 1% et un palier à 5% qui commence à 400 000 €. Lue autrement, l\'impôt au-delà de 400 000 € serait différent.',
+  'gap.homeBase': {
+    en: 'Main home worth more than its limit: we take the exempt part off, then apply the full scale to the rest, tax-free step included, as the law reads (articles 76, 77 and 79). Two published examples use up the lower steps instead. With 100,000 € left after a 300,000 € exemption, they find 5,000 € of tax where we find 0 €.',
+    nl: 'Hoofdwoning die meer waard is dan de grens: we trekken het vrijgestelde deel af en passen dan de volledige schaal toe op de rest, met de belastingvrije stap, zoals de wet luidt (artikels 76, 77 en 79). Twee gepubliceerde voorbeelden laten de lagere stappen wegvallen. Blijft er 100.000 € over na een vrijstelling van 300.000 €, dan komen zij op 5.000 € belasting en wij op 0 €.',
+    fr: 'Résidence principale valant plus que la limite : nous retirons la part exonérée, puis appliquons tout le barème au reste, palier gratuit compris, comme le dit la loi (articles 76, 77 et 79). Deux exemples publiés font disparaître les premiers paliers. S\'il reste 100 000 € après une exonération de 300 000 €, ils trouvent 5 000 € d\'impôt, et nous 0 €.',
   },
   'gap.homeCond': {
-    en: 'For the main home, we only apply the money limit. We don\'t check the conditions (no other home, town over 3,000 people, size limit, keep it 5 years, only once), and building land is not covered.',
-    nl: 'Voor de hoofdwoning passen we alleen de bedraggrens toe. De voorwaarden (geen andere woning, gemeente boven 3.000 inwoners, maximale grootte, 5 jaar houden, maar één keer) controleren we niet, en bouwgrond valt erbuiten.',
-    fr: 'Pour la résidence principale, nous n\'appliquons que la limite en euros. Nous ne vérifions pas les conditions (aucun autre logement, commune de plus de 3 000 habitants, taille maximale, garder 5 ans, une seule fois), et les terrains à bâtir ne sont pas couverts.',
+    en: 'For the main home, we only apply the money limit. We don\'t check the conditions (Greek or EU citizen, no other suitable home in a town over 3,000 people, keep it 5 years, only once). The extra for children needs a whole home, not a share of one. Building land is not covered.',
+    nl: 'Voor de hoofdwoning passen we alleen de bedraggrens toe. De voorwaarden (Griek of EU-burger, geen andere geschikte woning in een gemeente boven 3.000 inwoners, 5 jaar houden, maar één keer) controleren we niet. De verhoging voor kinderen geldt alleen voor een volledige woning, niet voor een aandeel. Bouwgrond valt erbuiten.',
+    fr: 'Pour la résidence principale, nous n\'appliquons que la limite en euros. Nous ne vérifions pas les conditions (citoyen grec ou de l\'UE, aucun autre logement adapté dans une commune de plus de 3 000 habitants, garder 5 ans, une seule fois). Le supplément pour enfants exige un logement entier, pas une part. Les terrains à bâtir ne sont pas couverts.',
   },
   'gap.value': {
     en: 'We use the amount you type in. The tax office values property using an official price per area, which can be different from what it would sell for.',
@@ -119,5 +120,10 @@ window.TAX_STRINGS = {
     en: 'Gifts, the 800,000 € that parents can give without tax and the single rates on gifts of money are explained but not calculated.',
     nl: 'Schenkingen, de 800.000 € die ouders zonder belasting kunnen schenken en de vaste tarieven op geldschenkingen worden uitgelegd maar niet berekend.',
     fr: 'Les donations, les 800 000 € que les parents peuvent donner sans impôt et les taux uniques sur les dons d\'argent sont expliqués mais pas calculés.',
+  },
+  'gap.disability': {
+    en: 'The 10% cut for heirs with a disability of 67% or more is not calculated.',
+    nl: 'De korting van 10% voor erfgenamen met een handicap van 67% of meer wordt niet berekend.',
+    fr: 'La réduction de 10% pour les héritiers handicapés à 67% ou plus n\'est pas calculée.',
   },
 };

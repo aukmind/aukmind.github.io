@@ -8,7 +8,6 @@ window.TAX_STRINGS = {
     fr: `Tous les impôts sur un salaire danois en 2026, de ce que paie votre employeur à ce que vous pouvez acheter.`,
   },
   salaryPh: { en: `e.g. 45000`, nl: `bv. 45000`, fr: `p. ex. 45000` },
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul` },
   coupleHint: {
     en: `Married. Couples who are not married are taxed as two single people.`,
     nl: `Gehuwd. Koppels die niet gehuwd zijn, worden belast als twee alleenstaanden.`,
@@ -30,7 +29,6 @@ window.TAX_STRINGS = {
     fr: (k, c) => `Impôt communal ${k} · impôt d'Église ${c}`,
   },
   vatStandard: { en: `(Denmark has a single 25% rate)`, nl: `(Denemarken heeft één tarief van 25%)`, fr: `(le Danemark a un taux unique de 25%)` },
-  lowWageTrap: { en: `Work deductions grow with pay`, nl: `Arbeidsaftrekken groeien mee met het loon`, fr: `Les déductions liées au travail grandissent` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Impôts et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux d'imposition par salaire` },
 
@@ -139,27 +137,6 @@ window.TAX_STRINGS = {
     fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. Rémunération annuelle, placée sur le graphique en montant annuel ÷ mois payés. Ministres et députés sont placés là où un salarié toucherait le même net. Sources : ${links} et le rapport de chaque entreprise.`,
   },
 
-  bracketTop: { en: `mellemskat (middle-income tax)`, nl: `mellemskat (middenbelasting)`, fr: `mellemskat (impôt moyen)` },
-  trapTitle: {
-    en: (a, b) => `Why is the rate lower between ${a} and ${b}?`,
-    nl: (a, b) => `Waarom is het tarief lager tussen ${a} en ${b}?`,
-    fr: (a, b) => `Pourquoi le taux est-il plus bas entre ${a} et ${b} ?`,
-  },
-  trapBody: {
-    en: (a, b, job, max) => `Below ${a}, your pay is under the tax-free amount, so only the 8% labour market contribution (AM-bidrag) is taken. Above it, two deductions for working grow with your pay: the employment deduction (12.75%) and, from ${job}, the job deduction (4.5%). Part of each extra krone is not taxed, so it is taxed a bit less. At ${b} the employment deduction reaches its maximum of ${max}, and the rate on the next krone goes up. Your employer's fixed charges (ATP pension, AUB training fund, Barsel.dk parental leave fund) weigh more on low pay, so the full rate is higher at the very bottom.`,
-    nl: (a, b, job, max) => `Onder ${a} ligt je loon onder het belastingvrije bedrag, dus gaat er alleen de arbeidsmarktbijdrage van 8% (AM-bidrag) af. Daarboven groeien twee aftrekken voor werkenden mee met je loon: de arbeidsaftrek (12,75%) en vanaf ${job} de jobaftrek (4,5%). Een deel van elke extra kroon wordt niet belast, dus wordt hij iets minder belast. Bij ${b} bereikt de arbeidsaftrek zijn maximum van ${max}, en stijgt het tarief op de volgende kroon. De vaste lasten van je werkgever (ATP-pensioen, opleidingsfonds AUB, fonds voor ouderschapsverlof Barsel.dk) wegen zwaarder op lage lonen, daarom is het totale tarief helemaal onderaan hoger.`,
-    fr: (a, b, job, max) => `Sous ${a}, votre salaire est sous le montant sans impôt : seule la contribution de 8% au marché du travail (AM-bidrag) est prise. Au-delà, deux déductions pour ceux qui travaillent grandissent avec votre salaire : la déduction pour emploi (12,75%) et, à partir de ${job}, la déduction « job » (4,5%). Une partie de chaque couronne en plus n'est pas imposée, elle est donc un peu moins taxée. À ${b}, la déduction pour emploi atteint son maximum de ${max}, et le taux sur la couronne suivante monte. Les charges fixes de votre employeur (retraite ATP, fonds de formation AUB, fonds de congé parental Barsel.dk) pèsent plus sur les bas salaires, d'où un taux total plus élevé tout en bas.`,
-  },
-  topTitle: {
-    en: (mel, top) => `Why the steps at ${mel}${top ? ` and ${top}` : ''}?`,
-    nl: (mel, top) => `Waarom de sprongen bij ${mel}${top ? ` en ${top}` : ''}?`,
-    fr: (mel, top) => `Pourquoi les marches à ${mel}${top ? ` et ${top}` : ''} ?`,
-  },
-  topBody: {
-    en: (mel, top, tt, amt) => `From ${mel}, your income after the labour market contribution goes above ${amt}, and the 7.5% middle-income tax (mellemskat) starts.${top ? ` From ${top}, the new 7.5% top tax (topskat) is added.` : ''}${tt ? ` From ${tt}, the 5% extra top tax (toptopskat) comes on top.` : ''} There is a ceiling: municipal tax + basic state tax (bundskat) + middle-income tax can't go above 44.57% together. The top taxes come on top of that ceiling.`,
-    nl: (mel, top, tt, amt) => `Vanaf ${mel} komt je inkomen na de arbeidsmarktbijdrage boven ${amt}, en begint de middenbelasting van 7,5% (mellemskat).${top ? ` Vanaf ${top} komt de nieuwe topbelasting van 7,5% (topskat) erbij.` : ''}${tt ? ` Vanaf ${tt} komt daar nog de extra topbelasting van 5% (toptopskat) bij.` : ''} Er is een plafond: gemeentebelasting + basisbelasting van de staat (bundskat) + middenbelasting samen mogen niet boven 44,57%. De topbelastingen komen bovenop dat plafond.`,
-    fr: (mel, top, tt, amt) => `À partir de ${mel}, votre revenu après la contribution au marché du travail dépasse ${amt}, et l'impôt moyen de 7,5% (mellemskat) commence.${top ? ` À partir de ${top}, le nouvel impôt supérieur de 7,5% (topskat) s'ajoute.` : ''}${tt ? ` À partir de ${tt}, l'impôt supérieur en plus de 5% (toptopskat) vient par-dessus.` : ''} Il y a un plafond : impôt communal + impôt d'État de base (bundskat) + impôt moyen ne peuvent pas dépasser ensemble 44,57%. Les impôts supérieurs s'ajoutent au-dessus de ce plafond.`,
-  },
 
   'comp.er': { en: `Employer contributions`, nl: `Werkgeversbijdragen`, fr: `Contributions patronales` },
   'comp.ee': { en: `ATP pension (your share)`, nl: `ATP-pensioen (jouw deel)`, fr: `Retraite ATP (votre part)` },
@@ -196,11 +173,6 @@ window.TAX_STRINGS = {
     fr: `12 mois + la prime de vacances en plus de 1% (særlig feriegodtgørelse) que reçoivent la plupart des salariés.`,
   },
   'tip.jointH': { en: `Married couples`, nl: `Gehuwde koppels`, fr: `Couples mariés` },
-  'tip.joint': {
-    en: pf => `Husband and wife are taxed separately. Only one thing is shared: if one of them can't use all of their tax-free amount (${pf}), the rest goes to the other. Child benefit is split in two, and each half is cut based on that parent's own income. The limits for the middle and top taxes can't be shared.`,
-    nl: pf => `Man en vrouw worden apart belast. Maar één ding wordt gedeeld: kan de ene zijn belastingvrije bedrag (${pf}) niet helemaal gebruiken, dan gaat de rest naar de andere. Kinderbijslag wordt in twee gedeeld, en elke helft wordt verminderd op basis van het eigen inkomen van die ouder. De grenzen voor de midden- en topbelastingen kunnen niet gedeeld worden.`,
-    fr: pf => `Les époux sont imposés séparément. Une seule chose est partagée : si l'un ne peut pas utiliser tout son montant sans impôt (${pf}), le reste passe à l'autre. Les allocations familiales sont partagées en deux, et chaque moitié est réduite selon le revenu de ce parent. Les seuils des impôts moyen et supérieurs ne se partagent pas.`,
-  },
   'tip.jointCalc': {
     en: `Your share = the couple's tax with your pay − the couple's tax if you earned nothing. If you earned nothing, your unused tax-free amount would lower your spouse's tax.`,
     nl: `Jouw deel = de belasting van het koppel met jouw loon − de belasting van het koppel als jij niets verdiende. Verdiende je niets, dan zou je ongebruikte belastingvrije bedrag de belasting van je partner verlagen.`,
@@ -356,20 +328,6 @@ window.TAX_STRINGS = {
       `Plafond de <span class="num">44,57%</span> sur impôt communal + impôt de base + impôt moyen ensemble (sans impôt d'Église) : au-delà, l'impôt moyen est réduit. L'impôt supérieur et l'impôt supérieur en plus sont hors plafond : le taux le plus haut est donc de 57,07% avant la contribution au marché du travail.`,
     ] },
   },
-  'ref.couple': {
-    en: { h: `5 · Couples`, li: [
-      `Husband and wife are taxed separately. Only the unused tax-free amount moves from one to the other.`,
-      `Here, your tax = the couple's tax − what the couple would pay if you earned nothing. Unmarried couples are two single people.`,
-    ] },
-    nl: { h: `5 · Koppels`, li: [
-      `Man en vrouw worden apart belast. Alleen het ongebruikte belastingvrije bedrag gaat van de ene naar de andere.`,
-      `Hier is jouw belasting = de belasting van het koppel − wat het koppel zou betalen als jij niets verdiende. Ongehuwde koppels zijn twee alleenstaanden.`,
-    ] },
-    fr: { h: `5 · Couples`, li: [
-      `Les époux sont imposés séparément. Seul le montant sans impôt inutilisé passe de l'un à l'autre.`,
-      `Ici, votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien. Les couples non mariés sont deux personnes seules.`,
-    ] },
-  },
   'ref.fam': {
     en: { h: `6 · Children`, li: [
       `Children don't lower your tax. Child benefit per year: <span class="num">kr 21,480</span> (0 to 2), kr 16,992 (3 to 6), kr 13,368 (7 to 17); this page uses kr 13,368.`,
@@ -442,7 +400,7 @@ window.TAX_STRINGS = {
   'src.skatRates': { en: `Skattestyrelsen: state tax rates 2026`, nl: `Skattestyrelsen: rijksbelasting 2026`, fr: `Skattestyrelsen : impôt d'État 2026` },
   'src.rsm': { en: `RSM: rates and limits 2025/2026`, nl: `RSM: tarieven en grenzen 2025/2026`, fr: `RSM : taux et seuils 2025/2026` },
   'src.themis': { en: `Themis: amounts in tax law 2026`, nl: `Themis: bedragen in de belastingwet 2026`, fr: `Themis : montants fiscaux 2026` },
-  'src.besk': { en: `Ministry of Taxation: employment deduction`, nl: `Ministerie van Belastingen: arbeidsaftrek`, fr: `Ministère des Impôts : déduction pour emploi` },
+  'src.besk': { en: `Skattestyrelsen: employment and job deductions 2026`, nl: `Skattestyrelsen: arbeids- en jobaftrek 2026`, fr: `Skattestyrelsen : déductions pour emploi 2026` },
   'src.pskat': { en: `Statistics Denmark: municipal and church tax (PSKAT)`, nl: `Statistics Denmark: gemeente- en kerkbelasting (PSKAT)`, fr: `Statistics Denmark : impôt communal et d'Église (PSKAT)` },
   'src.atp': { en: `borger.dk: ATP rates 2026`, nl: `borger.dk: ATP-tarieven 2026`, fr: `borger.dk : taux ATP 2026` },
   'src.sb': { en: `Virk: employer contribution rates 2026`, nl: `Virk: werkgeversbijdragen 2026`, fr: `Virk : contributions patronales 2026` },
@@ -462,11 +420,294 @@ window.TAX_STRINGS = {
   'gap.minNew': { en: `Ministers are shown under the rules from before 2026. Ministers appointed for the first time after the 2026 election earn more (up to 2,620,499 kr. for the Prime Minister) with no untaxed expense money.`, nl: `Ministers staan erin volgens de regels van voor 2026. Wie na de verkiezingen van 2026 voor het eerst minister wordt, verdient meer (tot 2.620.499 kr. voor de premier) zonder onbelast onkostengeld.`, fr: `Les ministres suivent les règles d'avant 2026. Ceux nommés pour la première fois après l'élection de 2026 gagnent plus (jusqu'à 2 620 499 kr. pour le chef du gouvernement) sans argent pour frais non imposé.` },
   'gap.nbSplit': { en: `Nationalbank governor: 5.1 million kr. in total for 2025. The 4.3 million kr. salary without pension is our own estimate, taking the pension off in proportion.`, nl: `Gouverneur van de Nationalbank: in totaal 5,1 miljoen kr. voor 2025. Het loon zonder pensioen van 4,3 miljoen kr. is onze eigen schatting, met het pensioen naar verhouding afgetrokken.`, fr: `Gouverneur de la Nationalbank : 5,1 millions kr. au total pour 2025. Le salaire de 4,3 millions kr. hors retraite est notre propre estimation, la retraite étant retirée au prorata.` },
   'gap.orsted': { en: `Ørsted CEO: the 2025 pay covered 11 months, and we scaled it up to a full year.`, nl: `CEO van Ørsted: het loon voor 2025 dekte 11 maanden, en wij hebben het omgerekend naar een volledig jaar.`, fr: `PDG d'Ørsted : la rémunération 2025 couvrait 11 mois, et nous l'avons ramenée à une année entière.` },
-  'gap.wages': { en: `Typical pay in 2025: half of employees earn more than 42,070 kr. a month, and the average is 46,250 kr. Worked out from Statistics Denmark figures by taking off pension payments; not published in that form.`, nl: `Gangbare lonen in 2025: de helft van de werknemers verdient meer dan 42.070 kr. per maand, en het gemiddelde is 46.250 kr. Berekend uit cijfers van Danmarks Statistik door de pensioenstortingen eraf te halen; niet in die vorm gepubliceerd.`, fr: `Salaires courants en 2025 : la moitié des salariés gagnent plus de 42 070 kr. par mois, et la moyenne est de 46 250 kr. Calculé d'après les chiffres de Danmarks Statistik en retirant les versements de retraite ; pas publié sous cette forme.` },
   'gap.childAge': { en: `Every child gets the child benefit amount for ages 7 to 14 (13,368 kr. a year). Children under 7 get more, up to 21,480 kr. a year.`, nl: `Elk kind krijgt de kinderbijslag voor 7 tot 14 jaar (13.368 kr. per jaar). Kinderen onder 7 krijgen meer, tot 21.480 kr. per jaar.`, fr: `Chaque enfant reçoit le montant d'allocations des 7 à 14 ans (13 368 kr. par an). Les moins de 7 ans touchent davantage, jusqu'à 21 480 kr. par an.` },
-  'gap.singleParent': { en: `Extra work deduction for single parents: 11.5%, up to 50,600 kr. One payroll company still shows 48,300 kr., the 2025 amount.`, nl: `Extra arbeidsaftrek voor alleenstaande ouders: 11,5%, tot 50.600 kr. Eén loonbedrijf toont nog 48.300 kr., het bedrag van 2025.`, fr: `Déduction pour emploi en plus pour les parents seuls : 11,5%, jusqu'à 50 600 kr. Une société de paie affiche encore 48 300 kr., le montant de 2025.` },
   'gap.senior': { en: `The extra deduction for workers close to the state pension age is not included.`, nl: `De extra aftrek voor werknemers dicht bij de pensioenleeftijd zit er niet in.`, fr: `La déduction en plus pour les salariés proches de l'âge de la retraite n'est pas incluse.` },
   'gap.erFunds': { en: `Employer charges assume a full-time job in the private sector: full ATP and fixed amounts per full-time employee, with the office rate for work illness insurance (457 kr.). Other sectors pay other rates.`, nl: `De werkgeverslasten gaan uit van een voltijdse job in de privésector: volledige ATP en vaste bedragen per voltijdse werknemer, met het kantoortarief voor de verzekering tegen beroepsziekten (457 kr.). Andere sectoren betalen andere tarieven.`, fr: `Les charges patronales supposent un emploi à temps plein dans le privé : ATP complète et montants fixes par salarié à temps plein, au taux bureau de l'assurance maladies du travail (457 kr.). D'autres secteurs paient d'autres taux.` },
-  'gap.noCheck': { en: `No result was checked against the Danish tax agency's (SKAT) calculator, which we couldn't reach.`, nl: `Geen enkel resultaat is nagekeken met de rekentool van de Deense belastingdienst (SKAT), die we niet konden bereiken.`, fr: `Aucun résultat n'a été vérifié avec le simulateur de l'administration fiscale danoise (SKAT), que nous n'avons pas pu joindre.` },
   'gap.notIncl': { en: `Pension through work, union and unemployment insurance fees, the travel-to-work deduction and the 2026 family check are left out. See "What's not included".`, nl: `Pensioen via het werk, bijdragen aan vakbond en werkloosheidskas, de aftrek voor woon-werkverkeer en de gezinscheque van 2026 zijn weggelaten. Zie "Wat niet is meegerekend".`, fr: `Retraite par le travail, cotisations syndicales et de caisse de chômage, déduction pour trajets et chèque familles 2026 sont laissés de côté. Voir « Ce qui n'est pas inclus ».` },
+
+  // Zones
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.taxStart': {
+    en: z => `Why does tax jump between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom springt de belasting omhoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi l'impôt bondit-il entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, pf, joint) => `Below ${z.from}, only the 8% labour market contribution (AM-bidrag) is taken. Everyone has ${pf} a year free of income tax.${joint ? ' Your spouse leaves some or all of theirs unused, and it goes to you, so your tax starts later than for a single person.' : ''} The basic state tax (bundskat) starts first, at ${z.from}. Municipal tax starts at ${z.to}, because the deductions for working come off before it.`,
+    nl: (z, pf, joint) => `Onder ${z.from} gaat er alleen de arbeidsmarktbijdrage van 8% (AM-bidrag) af. Iedereen heeft ${pf} per jaar vrij van inkomstenbelasting.${joint ? ' Je partner gebruikt het eigen bedrag niet of niet helemaal, en de rest gaat naar jou. Daarom begint je belasting later dan bij een alleenstaande.' : ''} Eerst begint de basisbelasting van de staat (bundskat), bij ${z.from}. De gemeentebelasting begint bij ${z.to}, omdat de aftrekken voor werkenden er eerst af gaan.`,
+    fr: (z, pf, joint) => `Sous ${z.from}, seule la contribution de 8% au marché du travail (AM-bidrag) est prise. Chacun a ${pf} par an sans impôt sur le revenu.${joint ? ' Votre conjoint n\'utilise pas tout le sien, et le reste vous revient : votre impôt commence donc plus tard que pour une personne seule.' : ''} L'impôt d'État de base (bundskat) commence en premier, à ${z.from}. L'impôt communal commence à ${z.to}, car les déductions liées au travail sont retirées avant.`,
+  },
+  'zone.barsel': {
+    en: `Barsel.dk contribution`,
+    nl: `Bijdrage Barsel.dk`,
+    fr: `Contribution Barsel.dk`,
+  },
+  'zoneTitle.barsel': {
+    en: z => `Why the sudden loss at ${z.from}?`,
+    nl: z => `Waarom het plotse verlies bij ${z.from}?`,
+    fr: z => `Pourquoi cette perte soudaine à ${z.from} ?`,
+  },
+  'zoneBody.barsel': {
+    en: (z, fee, lim) => `Once your profit is above ${lim} a year, you pay ${fee} a year to Barsel.dk, the fund that tops up parental leave pay. It is all or nothing: one krone over the limit and the whole amount is due. It lowers your taxable profit, so it costs you a bit less than that. Above the limit it stays the same.`,
+    nl: (z, fee, lim) => `Zodra je winst boven ${lim} per jaar komt, betaal je ${fee} per jaar aan Barsel.dk, het fonds dat de uitkering bij ouderschapsverlof aanvult. Het is alles of niets: één kroon boven de grens en je betaalt het hele bedrag. Het verlaagt je belastbare winst, dus het kost je iets minder dan dat. Boven de grens blijft het gelijk.`,
+    fr: (z, fee, lim) => `Dès que votre bénéfice dépasse ${lim} par an, vous payez ${fee} par an à Barsel.dk, le fonds qui complète les indemnités de congé parental. C'est tout ou rien : une couronne de trop et le montant entier est dû. Il réduit votre bénéfice imposable, donc il vous coûte un peu moins. Au-delà du seuil, il ne change plus.`,
+  },
+  'zone.beskSingle': {
+    en: `Single parent deduction full`,
+    nl: `Aftrek alleenstaande ouder vol`,
+    fr: `Déduction parent isolé au maximum`,
+  },
+  'zoneTitle.beskSingle': {
+    en: z => `Why the small step at ${z.from}?`,
+    nl: z => `Waarom de kleine sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la petite marche à ${z.from} ?`,
+  },
+  'zoneBody.beskSingle': {
+    en: (z, rate, max) => `As a single parent, you get an extra deduction of ${rate} of what you earn. It stops growing at ${max} a year. Below ${z.from}, part of each extra krone is free of municipal tax. Above it, that part is taxed.`,
+    nl: (z, rate, max) => `Als alleenstaande ouder krijg je een extra aftrek van ${rate} van wat je verdient. Die groeit niet meer vanaf ${max} per jaar. Onder ${z.from} is een deel van elke extra kroon vrij van gemeentebelasting. Daarboven wordt dat deel belast.`,
+    fr: (z, rate, max) => `En tant que parent seul, vous avez une déduction en plus de ${rate} de ce que vous gagnez. Elle s'arrête à ${max} par an. Sous ${z.from}, une partie de chaque couronne en plus échappe à l'impôt communal. Au-delà, cette partie est imposée.`,
+  },
+  'zone.beskMax': {
+    en: `Work deduction full`,
+    nl: `Arbeidsaftrek vol`,
+    fr: `Déduction pour emploi au maximum`,
+  },
+  'zoneTitle.beskMax': {
+    en: z => `Why the small step at ${z.from}?`,
+    nl: z => `Waarom de kleine sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la petite marche à ${z.from} ?`,
+  },
+  'zoneBody.beskMax': {
+    en: (z, rate, max) => `Everyone who works can deduct ${rate} of what they earn before municipal tax (beskæftigelsesfradrag), up to ${max} a year. You reach that maximum at ${z.from}. From there, each extra krone is taxed in full.`,
+    nl: (z, rate, max) => `Wie werkt, mag ${rate} van wat hij verdient aftrekken voor de gemeentebelasting (beskæftigelsesfradrag), tot ${max} per jaar. Bij ${z.from} zit je aan dat maximum. Vanaf daar wordt elke extra kroon volledig belast.`,
+    fr: (z, rate, max) => `Toute personne qui travaille peut déduire ${rate} de ce qu'elle gagne avant l'impôt communal (beskæftigelsesfradrag), jusqu'à ${max} par an. Vous atteignez ce maximum à ${z.from}. À partir de là, chaque couronne en plus est imposée en entier.`,
+  },
+  'zone.green': {
+    en: `Green check fades`,
+    nl: `Groene cheque verdwijnt`,
+    fr: `Fin du chèque vert`,
+  },
+  'zoneTitle.green': {
+    en: z => `Why the bump around ${z.from}?`,
+    nl: z => `Waarom de piek rond ${z.from}?`,
+    fr: z => `Pourquoi la bosse autour de ${z.from} ?`,
+  },
+  'zoneBody.green': {
+    en: (z, max, rate, lim) => `Parents get a small green check (grøn check), ${max} a year for you. Once your income after the labour market contribution passes ${lim}, it shrinks by ${rate} of what is above. It is gone at ${z.to}, and the rate drops back.`,
+    nl: (z, max, rate, lim) => `Ouders krijgen een kleine groene cheque (grøn check), voor jou ${max} per jaar. Komt je inkomen na de arbeidsmarktbijdrage boven ${lim}, dan daalt hij met ${rate} van wat erboven ligt. Bij ${z.to} is hij weg, en zakt het tarief weer.`,
+    fr: (z, max, rate, lim) => `Les parents reçoivent un petit chèque vert (grøn check), ${max} par an pour vous. Dès que votre revenu après la contribution au marché du travail dépasse ${lim}, il baisse de ${rate} de ce qui dépasse. À ${z.to}, il a disparu et le taux redescend.`,
+  },
+  'zone.mellem': {
+    en: `Middle tax (mellemskat)`,
+    nl: `Middenbelasting (mellemskat)`,
+    fr: `Impôt moyen (mellemskat)`,
+  },
+  'zoneTitle.mellem': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.mellem': {
+    en: (z, lim, rate, cut, loft) => `Here your income after the labour market contribution passes ${lim}, and the middle tax of ${rate} (mellemskat) starts on what is above.${cut ? ` In your municipality it is only ${cut}: municipal tax, basic state tax and middle tax together can't go above ${loft}.` : ''} Each person has their own limit: a couple can't share it.`,
+    nl: (z, lim, rate, cut, loft) => `Hier komt je inkomen na de arbeidsmarktbijdrage boven ${lim}, en begint de middenbelasting van ${rate} (mellemskat) op wat erboven ligt.${cut ? ` In jouw gemeente is dat maar ${cut}: gemeentebelasting, basisbelasting en middenbelasting samen mogen niet boven ${loft} komen.` : ''} Iedereen heeft een eigen grens: een koppel kan die niet delen.`,
+    fr: (z, lim, rate, cut, loft) => `Ici, votre revenu après la contribution au marché du travail dépasse ${lim}, et l'impôt moyen de ${rate} (mellemskat) commence sur ce qui dépasse.${cut ? ` Dans votre commune, il n'est que de ${cut} : impôt communal, impôt de base et impôt moyen ne peuvent pas dépasser ${loft} ensemble.` : ''} Chacun a son propre seuil : un couple ne peut pas le partager.`,
+  },
+  'zone.top': {
+    en: `Top tax (topskat)`,
+    nl: `Topbelasting (topskat)`,
+    fr: `Impôt supérieur (topskat)`,
+  },
+  'zoneTitle.top': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.top': {
+    en: (z, lim, rate) => `Since 2026 there is a second high tax: ${rate} (topskat) on income above ${lim} after the labour market contribution. It comes on top of the middle tax, and the tax ceiling doesn't lower it.`,
+    nl: (z, lim, rate) => `Sinds 2026 is er een tweede hoge belasting: ${rate} (topskat) op inkomen boven ${lim} na de arbeidsmarktbijdrage. Die komt bovenop de middenbelasting, en het belastingplafond verlaagt ze niet.`,
+    fr: (z, lim, rate) => `Depuis 2026, il y a un deuxième impôt élevé : ${rate} (topskat) sur le revenu au-delà de ${lim}, après la contribution au marché du travail. Il s'ajoute à l'impôt moyen, et le plafond d'impôt ne le réduit pas.`,
+  },
+  'zone.child': {
+    en: `Child benefit shrinks`,
+    nl: `Kinderbijslag daalt`,
+    fr: `Allocations en baisse`,
+  },
+  'zoneTitle.child': {
+    en: z => `Why is the rate higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom is het tarief hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi le taux est-il plus haut entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.child': {
+    en: (z, max, rate, lim, joint) => `${joint ? 'Your half of the child benefit is' : 'Your child benefit is'} ${max} a year. It goes down by ${rate} of your income above ${lim}, after the labour market contribution.${joint ? ' Only your own income counts, not your spouse\'s.' : ''} At ${z.to} nothing is left, and the extra loss stops.`,
+    nl: (z, max, rate, lim, joint) => `${joint ? 'Jouw helft van de kinderbijslag is' : 'Je kinderbijslag is'} ${max} per jaar. Die daalt met ${rate} van je inkomen boven ${lim}, na de arbeidsmarktbijdrage.${joint ? ' Alleen je eigen inkomen telt, niet dat van je partner.' : ''} Bij ${z.to} blijft er niets over, en stopt het extra verlies.`,
+    fr: (z, max, rate, lim, joint) => `${joint ? 'Votre moitié des allocations familiales est de' : 'Vos allocations familiales sont de'} ${max} par an. Elles baissent de ${rate} de votre revenu au-delà de ${lim}, après la contribution au marché du travail.${joint ? ' Seul votre revenu compte, pas celui de votre conjoint.' : ''} À ${z.to}, il ne reste rien et la perte s'arrête.`,
+  },
+  'zone.toptop': {
+    en: `Extra top tax (toptopskat)`,
+    nl: `Extra topbelasting (toptopskat)`,
+    fr: `Impôt toptopskat`,
+  },
+  'zoneTitle.toptop': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.toptop': {
+    en: (z, lim, rate) => `The last step: ${rate} more (toptopskat) on income above ${lim} after the labour market contribution. It is new since 2026 too. There is no higher rate above it.`,
+    nl: (z, lim, rate) => `De laatste sprong: ${rate} extra (toptopskat) op inkomen boven ${lim} na de arbeidsmarktbijdrage. Ook die is nieuw sinds 2026. Daarboven is er geen hoger tarief.`,
+    fr: (z, lim, rate) => `La dernière marche : ${rate} de plus (toptopskat) sur le revenu au-delà de ${lim}, après la contribution au marché du travail. Elle aussi date de 2026. Il n'y a pas de taux plus haut.`,
+  },
+
+  // Freelance
+  'f.eyebrow': {
+    en: `Denmark · income year 2026 · freelancer`,
+    nl: `Denemarken · inkomstenjaar 2026 · zelfstandige`,
+    fr: `Danemark · revenus 2026 · indépendant`,
+  },
+  'f.lead': {
+    en: `Every tax on a Danish freelancer in 2026, from what your clients pay to what you can buy.`,
+    nl: `Alle belastingen voor een Deense zelfstandige in 2026, van wat je klanten betalen tot wat jij ermee kunt kopen.`,
+    fr: `Tous les impôts d'un indépendant danois en 2026, de ce que paient vos clients à ce que vous pouvez acheter.`,
+  },
+  'fl.enk': {
+    en: `Sole trader`,
+    nl: `Eenmanszaak`,
+    fr: `Entreprise individuelle`,
+  },
+  'flHint.enk': {
+    en: `Enkeltmandsvirksomhed under the normal personal tax rules, no business expenses.`,
+    nl: `Enkeltmandsvirksomhed volgens de gewone personenbelasting, zonder beroepskosten.`,
+    fr: `Enkeltmandsvirksomhed aux règles normales de l'impôt personnel, sans frais professionnels.`,
+  },
+  'flTip.enk': {
+    en: `Your whole profit is taxed as your personal income: 8% labour market contribution (AM-bidrag), then the same income tax and work deductions as an employee. There are no social contributions, apart from a small yearly amount to Barsel.dk above a certain profit. You also get no ATP pension and no paid holidays.`,
+    nl: `Je hele winst wordt belast als je persoonlijk inkomen: 8% arbeidsmarktbijdrage (AM-bidrag), daarna dezelfde inkomstenbelasting en arbeidsaftrekken als een werknemer. Er zijn geen sociale bijdragen, behalve een klein jaarlijks bedrag aan Barsel.dk boven een bepaalde winst. Je krijgt ook geen ATP-pensioen en geen betaalde vakantie.`,
+    fr: `Tout votre bénéfice est imposé comme votre revenu personnel : 8% de contribution au marché du travail (AM-bidrag), puis le même impôt et les mêmes déductions qu'un salarié. Il n'y a pas de cotisations sociales, sauf un petit montant annuel à Barsel.dk au-delà d'un certain bénéfice. Vous n'avez pas non plus de retraite ATP ni de congés payés.`,
+  },
+  'comp.sf': {
+    en: `Barsel.dk contribution`,
+    nl: `Bijdrage Barsel.dk`,
+    fr: `Contribution Barsel.dk`,
+  },
+  'tip.sf': {
+    en: (fee, lim) => `Barsel.dk is the fund that tops up parental leave pay. If your profit is above ${lim} a year, you pay ${fee} a year, whether you take leave or not. You can deduct it from your profit.`,
+    nl: (fee, lim) => `Barsel.dk is het fonds dat de uitkering bij ouderschapsverlof aanvult. Is je winst hoger dan ${lim} per jaar, dan betaal je ${fee} per jaar, of je nu verlof neemt of niet. Je mag het van je winst aftrekken.`,
+    fr: (fee, lim) => `Barsel.dk est le fonds qui complète les indemnités de congé parental. Si votre bénéfice dépasse ${lim} par an, vous payez ${fee} par an, que vous preniez un congé ou non. Vous pouvez le déduire de votre bénéfice.`,
+  },
+  'f.tip.am': {
+    en: `The labour market contribution (AM-bidrag): 8% of your profit, taken before any other tax. Nothing is tax-free and there is no maximum.`,
+    nl: `De arbeidsmarktbijdrage (AM-bidrag): 8% van je winst, afgehouden voor elke andere belasting. Niets is belastingvrij en er is geen maximum.`,
+    fr: `La contribution au marché du travail (AM-bidrag) : 8% de votre bénéfice, prise avant tout autre impôt. Rien n'est exonéré et il n'y a pas de maximum.`,
+  },
+  'f.bd.pi': {
+    en: `Personal income (after AM-bidrag)`,
+    nl: `Persoonlijk inkomen (na AM-bidrag)`,
+    fr: `Revenu personnel (après AM-bidrag)`,
+  },
+  'f.tip.pi': {
+    en: calc => `Profit − labour market contribution${calc}. The state taxes (basic, middle-income, top and extra top) are worked out on this.`,
+    nl: calc => `Winst − arbeidsmarktbijdrage${calc}. De staatsbelastingen (basis, midden, top en extra top) worden hierop berekend.`,
+    fr: calc => `Bénéfice − contribution au marché du travail${calc}. Les impôts d'État (de base, moyen, supérieur et supérieur en plus) se calculent sur ce montant.`,
+  },
+  'f.tip.besk': {
+    en: `For a freelancer, "pay" means your profit. The tax agency gives you these deductions by itself.`,
+    nl: `Voor een zelfstandige is "loon" je winst. De belastingdienst geeft je deze aftrekken vanzelf.`,
+    fr: `Pour un indépendant, le « salaire » est votre bénéfice. L'administration applique ces déductions d'elle-même.`,
+  },
+  'f.tip.net': {
+    en: calc => `What is left for you over the year${calc}. Turnover − Barsel.dk − labour market contribution − state, municipal and church tax − child benefits you lose.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − Barsel.dk − arbeidsmarktbijdrage − rijks-, gemeente- en kerkbelasting − kinderbijslag die je verliest.`,
+    fr: calc => `Ce qu'il vous reste sur l'année${calc}. Chiffre d'affaires − Barsel.dk − contribution au marché du travail − impôts d'État, communal et d'Église − allocations familiales perdues.`,
+  },
+
+  'tip.joint': {
+    en: pf => `Husband and wife are taxed separately, but one thing is shared: the part of the tax-free amount (${pf}) that one of them can't use goes to the other. So with one income, you get both amounts. With two normal incomes, each uses their own and nothing moves. The limits for the middle and top taxes can't be shared. Child benefit is split in two, and each half is cut based on that parent's own income.`,
+    nl: pf => `Man en vrouw worden apart belast, maar één ding wordt gedeeld: het deel van het belastingvrije bedrag (${pf}) dat de ene niet kan gebruiken, gaat naar de andere. Met één inkomen krijg je dus beide bedragen. Met twee gewone inkomens gebruikt ieder het eigen bedrag en verschuift er niets. De grenzen voor de midden- en topbelastingen kunnen niet gedeeld worden. Kinderbijslag wordt in twee gedeeld, en elke helft daalt volgens het eigen inkomen van die ouder.`,
+    fr: pf => `Les époux sont imposés séparément, mais une chose est partagée : la part du montant sans impôt (${pf}) que l'un ne peut pas utiliser passe à l'autre. Avec un seul revenu, vous avez donc les deux montants. Avec deux revenus normaux, chacun utilise le sien et rien ne bouge. Les seuils des impôts moyen et supérieurs ne se partagent pas. Les allocations familiales sont partagées en deux, et chaque moitié baisse selon le revenu de ce parent.`,
+  },
+  'ref.couple': {
+    en: { h: `5 · Couples`, li: [
+      `Husband and wife are taxed separately. Only the unused tax-free amount moves from one to the other: up to <span class="num">kr 54,100</span> more for a couple with one income. The limits for middle and top tax can't be shared.`,
+      `Here, your tax = the couple's tax − what the couple would pay if you earned nothing. With two incomes, your pay also uses up the tax-free amount your spouse could have had, so your share is higher than the tax on your own tax return.`,
+      `Unmarried couples are two single people.`,
+    ] },
+    nl: { h: `5 · Koppels`, li: [
+      `Man en vrouw worden apart belast. Alleen het ongebruikte belastingvrije bedrag gaat van de ene naar de andere: tot <span class="num">kr 54.100</span> extra voor een koppel met één inkomen. De grenzen voor midden- en topbelasting kunnen niet gedeeld worden.`,
+      `Hier is jouw belasting = de belasting van het koppel − wat het koppel zou betalen als jij niets verdiende. Met twee inkomens gebruikt jouw loon ook het belastingvrije bedrag dat je partner had kunnen krijgen. Daarom is jouw deel hoger dan de belasting op je eigen aangifte.`,
+      `Ongehuwde koppels zijn twee alleenstaanden.`,
+    ] },
+    fr: { h: `5 · Couples`, li: [
+      `Les époux sont imposés séparément. Seul le montant sans impôt inutilisé passe de l'un à l'autre : jusqu'à <span class="num">54 100 kr</span> de plus pour un couple à un revenu. Les seuils des impôts moyen et supérieurs ne se partagent pas.`,
+      `Ici, votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien. Avec deux revenus, votre salaire utilise aussi le montant sans impôt que votre conjoint aurait pu avoir : votre part dépasse donc l'impôt de votre propre déclaration.`,
+      `Les couples non mariés sont deux personnes seules.`,
+    ] },
+  },
+  'ref.free': {
+    en: { h: `9 · Freelancers`, li: [
+      `Sole trader (enkeltmandsvirksomhed): the whole profit is personal income. <span class="num">8%</span> labour market contribution, then the same income tax, tax-free amount and work deductions as an employee.`,
+      `No ATP and no other social contributions. If the profit is above <span class="num">kr 264,420</span> a year, kr 2,200 goes to Barsel.dk, the parental leave fund. It can be deducted.`,
+    ] },
+    nl: { h: `9 · Zelfstandigen`, li: [
+      `Eenmanszaak (enkeltmandsvirksomhed): de hele winst is persoonlijk inkomen. <span class="num">8%</span> arbeidsmarktbijdrage, daarna dezelfde inkomstenbelasting, hetzelfde belastingvrije bedrag en dezelfde arbeidsaftrekken als een werknemer.`,
+      `Geen ATP en geen andere sociale bijdragen. Is de winst hoger dan <span class="num">kr 264.420</span> per jaar, dan gaat kr 2.200 naar Barsel.dk, het fonds voor ouderschapsverlof. Dat is aftrekbaar.`,
+    ] },
+    fr: { h: `9 · Indépendants`, li: [
+      `Entreprise individuelle (enkeltmandsvirksomhed) : tout le bénéfice est un revenu personnel. <span class="num">8%</span> de contribution au marché du travail, puis le même impôt, le même montant sans impôt et les mêmes déductions qu'un salarié.`,
+      `Pas d'ATP ni d'autres cotisations sociales. Si le bénéfice dépasse <span class="num">264 420 kr</span> par an, 2 200 kr vont à Barsel.dk, le fonds de congé parental. Ce montant est déductible.`,
+    ] },
+  },
+  'src.couple': {
+    en: `Skattestyrelsen: marriage and tax`,
+    nl: `Skattestyrelsen: huwelijk en belasting`,
+    fr: `Skattestyrelsen : mariage et impôt`,
+  },
+  'src.noShare': {
+    en: `TAX.DK: middle tax and couples`,
+    nl: `TAX.DK: middenbelasting en koppels`,
+    fr: `TAX.DK : impôt moyen et couples`,
+  },
+  'src.own': {
+    en: `Skattestyrelsen: tax on your own business`,
+    nl: `Skattestyrelsen: belasting op je eigen zaak`,
+    fr: `Skattestyrelsen : impôt sur votre entreprise`,
+  },
+  'src.barsel': {
+    en: `Virk: Barsel.dk for self-employed people`,
+    nl: `Virk: Barsel.dk voor zelfstandigen`,
+    fr: `Virk : Barsel.dk pour les indépendants`,
+  },
+  'gap.y2027': {
+    en: `This page uses the 2026 rules. In 2027 the tax limits go up with wages, and a tax deal from November 2026 raises the middle tax limit further. We couldn't confirm that parliament has passed it.`,
+    nl: `Deze pagina gebruikt de regels van 2026. In 2027 stijgen de belastinggrenzen mee met de lonen, en een belastingakkoord van november 2026 trekt de grens voor de middenbelasting verder op. We konden niet bevestigen dat het parlement dat heeft goedgekeurd.`,
+    fr: `Cette page utilise les règles de 2026. En 2027, les seuils montent avec les salaires, et un accord fiscal de novembre 2026 relève encore le seuil de l'impôt moyen. Nous n'avons pas pu confirmer son vote au parlement.`,
+  },
+  'gap.flBarsel': {
+    en: `Freelancer: Barsel.dk looks at the profit of your last finished tax year, and you don't pay if you earned more as an employee that year. We use this year's profit and no other job.`,
+    nl: `Zelfstandige: Barsel.dk kijkt naar de winst van je laatste afgesloten belastingjaar, en je betaalt niet als je dat jaar meer verdiende als werknemer. Wij gebruiken de winst van dit jaar en geen andere job.`,
+    fr: `Indépendant : Barsel.dk regarde le bénéfice de votre dernière année fiscale terminée, et vous ne payez pas si vous avez gagné plus comme salarié cette année-là. Nous prenons le bénéfice de l'année en cours, sans autre emploi.`,
+  },
+  'gap.flVso': {
+    en: `Freelancer: we tax the whole profit as your income of the year. With the business tax scheme (virksomhedsordningen), profit you leave in the business is taxed at only 22% for now, and the rest when you take it out. That can keep you under the middle and top tax limits. Interest is also deducted at a better rate.`,
+    nl: `Zelfstandige: we belasten de hele winst als je inkomen van het jaar. Met de regeling voor ondernemers (virksomhedsordningen) betaal je op winst die in de zaak blijft voorlopig maar 22%, en de rest als je ze eruit haalt. Zo kun je onder de grenzen voor midden- en topbelasting blijven. Ook rente is dan voordeliger aftrekbaar.`,
+    fr: `Indépendant : nous imposons tout le bénéfice comme votre revenu de l'année. Avec le régime des entreprises (virksomhedsordningen), le bénéfice laissé dans l'entreprise n'est taxé qu'à 22% pour l'instant, et le reste quand vous le retirez. Cela peut vous garder sous les seuils des impôts moyen et supérieurs. Les intérêts sont aussi mieux déduits.`,
+  },
+  'gap.flCover': {
+    en: `Freelancer: voluntary cover is left out: ATP, work illness and accident insurance, unemployment insurance, extra sick pay and private pension. Sharing profit with a spouse who works in the business is not calculated.`,
+    nl: `Zelfstandige: vrijwillige dekking is weggelaten: ATP, verzekering voor beroepsziekten en arbeidsongevallen, werkloosheidskas, extra ziekte-uitkering en privépensioen. Winst delen met een partner die meewerkt in de zaak is niet berekend.`,
+    fr: `Indépendant : les protections facultatives sont laissées de côté : ATP, assurance maladies et accidents du travail, caisse de chômage, indemnités maladie en plus et retraite privée. Le partage du bénéfice avec un conjoint qui travaille dans l'entreprise n'est pas calculé.`,
+  },
+  'gap.wages': {
+    en: `Typical pay in 2025: half of employees earn more than 42,610 kr. a month, and the average is 47,180 kr. Statistics Denmark publishes 48,700 and 53,916 kr. with pension payments in; we took off about 12.5% for those.`,
+    nl: `Gangbare lonen in 2025: de helft van de werknemers verdient meer dan 42.610 kr. per maand, en het gemiddelde is 47.180 kr. Danmarks Statistik publiceert 48.700 en 53.916 kr. met pensioenstortingen erbij; wij trokken daar ongeveer 12,5% voor af.`,
+    fr: `Salaires courants en 2025 : la moitié des salariés gagnent plus de 42 610 kr. par mois, et la moyenne est de 47 180 kr. Danmarks Statistik publie 48 700 et 53 916 kr. avec les versements de retraite ; nous avons retiré environ 12,5% pour ceux-ci.`,
+  },
+  'gap.noCheck': {
+    en: `We checked the tax on 45,000 kr. a month in Copenhagen against the calculator of loen.dk, and it matches. We couldn't reach the calculator of the Danish tax agency (SKAT). The freelancer's rates match the 2026 sheet of Jyske Bank; the full result was worked out by hand.`,
+    nl: `We hebben de belasting op 45.000 kr. per maand in Kopenhagen vergeleken met de rekentool van loen.dk, en die klopt. De rekentool van de Deense belastingdienst (SKAT) konden we niet bereiken. De tarieven voor zelfstandigen kloppen met het blad 2026 van Jyske Bank; het volledige resultaat is met de hand nagerekend.`,
+    fr: `Nous avons comparé l'impôt sur 45 000 kr. par mois à Copenhague avec le simulateur de loen.dk, et il correspond. Nous n'avons pas pu joindre celui de l'administration fiscale danoise (SKAT). Les taux des indépendants correspondent à la fiche 2026 de Jyske Bank ; le résultat complet a été recalculé à la main.`,
+  },
 };

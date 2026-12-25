@@ -1,20 +1,29 @@
 window.TAX_STRINGS = {
   title: { en: `Croatian Buying Power`, nl: `Kroatische koopkracht`, fr: `Pouvoir d'achat en Croatie` },
   eyebrow: { en: `Croatia · income year 2026 · employee`, nl: `Kroatië · inkomstenjaar 2026 · werknemer`, fr: `Croatie · revenus 2026 · salarié` },
+  'f.eyebrow': {
+    en: `Croatia · income year 2026 · freelancer`,
+    nl: `Kroatië · inkomstenjaar 2026 · zelfstandige`,
+    fr: `Croatie · revenus 2026 · indépendant`,
+  },
   eyebrowMinister: { en: `Croatia · income year 2026 · member of government`, nl: `Kroatië · inkomstenjaar 2026 · regeringslid`, fr: `Croatie · revenus 2026 · membre du gouvernement` },
   lead: {
     en: `Every tax on a Croatian salary in 2026, from what your employer pays to what you can buy.`,
     nl: `Alle belastingen op een Kroatisch loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen.`,
     fr: `Tous les prélèvements sur un salaire croate en 2026, de ce que paie votre employeur à ce que vous pouvez acheter.`,
   },
-  salaryPh: { en: `e.g. 1993`, nl: `bv. 1993`, fr: `p. ex. 1993` },
+  'f.lead': {
+    en: `Every tax on a Croatian freelancer's turnover in 2026, from what your clients pay to what you can buy.`,
+    nl: `Alle belastingen op de omzet van een Kroatische zelfstandige in 2026, van wat je klanten betalen tot wat jij ermee kunt kopen.`,
+    fr: `Tous les prélèvements sur le chiffre d'affaires d'un indépendant croate en 2026, de ce que paient vos clients à ce que vous pouvez acheter.`,
+  },
+  salaryPh: { en: `e.g. 2166`, nl: `bv. 2166`, fr: `p. ex. 2166` },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Croatia taxes each person on their own pay. A partner who earns up to 3 600 € a year counts as someone you support. The tax break for children goes to whichever parent can use it.`,
-    nl: `Kroatië belast iedereen apart op het eigen loon. Een partner die tot € 3.600 per jaar verdient, telt als iemand die je onderhoudt. Het belastingvoordeel voor kinderen gaat naar de ouder die het kan gebruiken.`,
-    fr: `La Croatie impose chacun sur son propre salaire. Un conjoint qui gagne jusqu'à 3 600 € par an compte comme personne à votre charge. L'avantage fiscal pour enfants va au parent qui peut l'utiliser.`,
+    en: `Croatia taxes each person alone. If one of you earns up to 3 600 € a year, the other gets 300 € a month more free of tax. The tax break for children goes to the parent who saves the most with it.`,
+    nl: `Kroatië belast iedereen apart. Verdient een van jullie hoogstens € 3.600 per jaar, dan krijgt de ander € 300 per maand extra vrij van belasting. Het belastingvoordeel voor kinderen gaat naar de ouder die er het meest mee bespaart.`,
+    fr: `La Croatie impose chacun séparément. Si l'un de vous gagne au plus 3 600 € par an, l'autre a 300 € de plus par mois sans impôt. L'avantage fiscal pour enfants va au parent à qui il rapporte le plus.`,
   },
   cadre: { en: `State pension only (no private pension fund)`, nl: `Alleen staatspensioen (geen privé-pensioenfonds)`, fr: `Retraite publique seulement (pas de fonds de pension privé)` },
   includePa: { en: `Count child benefit (doplatak za djecu)`, nl: `Kinderbijslag (doplatak za djecu) meetellen`, fr: `Compter les allocations familiales (doplatak za djecu)` },
@@ -43,37 +52,40 @@ window.TAX_STRINGS = {
   region: { en: `Where you live`, nl: `Waar je woont`, fr: `Où vous habitez` },
   'region.std': { en: `Most of Croatia`, nl: `Grootste deel van Kroatië`, fr: `La plupart de la Croatie` },
   'region.pp': { en: `Assisted area (group I) or Vukovar`, nl: `Steungebied (groep I) of Vukovar`, fr: `Zone aidée (groupe I) ou Vukovar` },
-  lowWageTrap: { en: `Pension discount fading out`, nl: `Pensioenkorting bouwt af`, fr: `Remise retraite qui diminue` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  bracketTop: { en: `higher income tax rate`, nl: `hoog tarief inkomstenbelasting`, fr: `taux haut de l'impôt sur le revenu` },
 
   // Minister mode
   ministerOn: { en: `💼 I AM A MINISTER`, nl: `💼 IK BEN MINISTER`, fr: `💼 JE SUIS MINISTRE` },
   'minRole.minister': { en: `Minister`, nl: `Minister`, fr: `Ministre` },
   'minRole.dpm': { en: `Deputy Prime Minister`, nl: `Vicepremier`, fr: `Vice-Premier ministre` },
   'minRole.pm': { en: `Prime Minister`, nl: `Premier`, fr: `Premier ministre` },
+  'minRole.mp': {
+    en: `MP`,
+    nl: `Parlementslid`,
+    fr: `Député`,
+  },
   ministerHint: {
     en: `A minister's salary is taxed like any salary: the same pension contributions and income tax. The State also pays the 16.5% health contribution on top.`,
     nl: `Het loon van een minister wordt belast zoals elk loon: dezelfde pensioenbijdragen en inkomstenbelasting. De staat betaalt er ook de gezondheidsbijdrage van 16,5% bovenop.`,
     fr: `Le salaire d'un ministre est imposé comme tout salaire : mêmes cotisations retraite et même impôt sur le revenu. L'État paie aussi en plus la cotisation santé de 16,5%.`,
   },
   minSalaryHint: {
-    en: `Pay for the whole year before tax, since the July 2024 pay decision, without the 0.5% extra per year of service. It starts at the official amount.`,
-    nl: `Loon voor het hele jaar vóór belasting, sinds het loonbesluit van juli 2024, zonder de 0,5% extra per dienstjaar. Het begint bij het officiële bedrag.`,
-    fr: `Paie de toute l'année avant impôts, depuis la décision salariale de juillet 2024, sans les 0,5% de plus par année de service. On part du montant officiel.`,
+    en: `Pay for the whole year before tax, without the extra for years of work (0.5% a year, up to 20%). It starts at the official amount.`,
+    nl: `Loon voor het hele jaar vóór belasting, zonder de toeslag voor gewerkte jaren (0,5% per jaar, tot 20%). Het begint bij het officiële bedrag.`,
+    fr: `Paie de toute l'année avant impôts, sans le supplément pour années de travail (0,5% par an, jusqu'à 20%). On part du montant officiel.`,
   },
   'tip.ministerRules': {
-    en: `Top state officials get a base amount (947.18 € since July 2024, the same as civil servants) multiplied by a number set by law: about 5.84 for the Prime Minister, 5.04 for a deputy Prime Minister and 4.40 for a minister. Each year of service adds 0.5%. The pay is taxed like any salary.`,
-    nl: `Hoge staatsambtsdragers krijgen een basisbedrag (€ 947,18 sinds juli 2024, hetzelfde als ambtenaren) vermenigvuldigd met een getal dat de wet vastlegt: ongeveer 5,84 voor de premier, 5,04 voor een vicepremier en 4,40 voor een minister. Elk dienstjaar voegt 0,5% toe. Het loon wordt belast zoals elk loon.`,
-    fr: `Les hauts responsables de l'État touchent un montant de base (947,18 € depuis juillet 2024, le même que les fonctionnaires) multiplié par un chiffre fixé par la loi : environ 5,84 pour le Premier ministre, 5,04 pour un vice-Premier ministre et 4,40 pour un ministre. Chaque année de service ajoute 0,5%. Le salaire est imposé comme tout salaire.`,
+    en: (base, c) => `Officials get a base amount (${base} since July 2024) times a number set by law: ${c.pm} for the Prime Minister, ${c.dpm} for a deputy Prime Minister, ${c.minister} for a minister, ${c.mp} for an MP. Each year they have worked adds 0.5%, up to 20%. The pay is taxed like any salary.`,
+    nl: (base, c) => { const n = v => String(v).replace('.', ','); return `Ambtsdragers krijgen een basisbedrag (${base} sinds juli 2024) maal een getal dat de wet vastlegt: ${n(c.pm)} voor de premier, ${n(c.dpm)} voor een vicepremier, ${n(c.minister)} voor een minister, ${n(c.mp)} voor een parlementslid. Elk gewerkt jaar voegt 0,5% toe, tot 20%. Het loon wordt belast zoals elk loon.`; },
+    fr: (base, c) => { const n = v => String(v).replace('.', ','); return `Les responsables touchent un montant de base (${base} depuis juillet 2024) multiplié par un chiffre fixé par la loi : ${n(c.pm)} pour le Premier ministre, ${n(c.dpm)} pour un vice-Premier ministre, ${n(c.minister)} pour un ministre, ${n(c.mp)} pour un député. Chaque année de travail ajoute 0,5%, jusqu'à 20%. La paie est imposée comme tout salaire.`; },
   },
   'bd.minGross': { en: `Minister's gross salary`, nl: `Brutoloon van de minister`, fr: `Salaire brut du ministre` },
   'bd.stateCost': { en: `Total paid by the State`, nl: `Totaal betaald door de staat`, fr: `Total payé par l'État` },
   'tip.minGross': {
-    en: (pm, dpm, min) => `Per month before tax: ${pm} for the Prime Minister, ${dpm} for a deputy Prime Minister who is also finance minister, ${min} for a minister. These are the amounts reported for the July 2024 decision.`,
-    nl: (pm, dpm, min) => `Per maand vóór belasting: ${pm} voor de premier, ${dpm} voor een vicepremier die ook minister van Financiën is, ${min} voor een minister. Dit zijn de bedragen die gemeld werden bij het besluit van juli 2024.`,
-    fr: (pm, dpm, min) => `Par mois avant impôts : ${pm} pour le Premier ministre, ${dpm} pour un vice-Premier ministre qui est aussi ministre des Finances, ${min} pour un ministre. Ce sont les montants publiés pour la décision de juillet 2024.`,
+    en: (base, coef, pay) => `${base} × ${coef} = ${pay} a month before tax. Years of work add 0.5% each, up to 20%, and are not counted here.`,
+    nl: (base, coef, pay) => `${base} × ${coef} = ${pay} per maand vóór belasting. Elk gewerkt jaar voegt 0,5% toe, tot 20%. Dat tellen we hier niet mee.`,
+    fr: (base, coef, pay) => `${base} × ${coef} = ${pay} par mois avant impôts. Chaque année de travail ajoute 0,5%, jusqu'à 20%. Ce n'est pas compté ici.`,
   },
   'tip.stateCost': {
     en: `The salary plus the 16.5% health contribution the State pays on it. The tax rates on the chart are measured against this total.`,
@@ -83,13 +95,49 @@ window.TAX_STRINGS = {
 
   // Politicians on the chart
   'stat.pm': { en: `Prime Minister`, nl: `Premier`, fr: `Premier ministre` },
+  'stat.pres': {
+    en: `President`,
+    nl: `President`,
+    fr: `Président`,
+  },
+  'stat.mp': {
+    en: `MP`,
+    nl: `Parlementslid`,
+    fr: `Député`,
+  },
   'stat.speaker': { en: `Speaker of the Sabor`, nl: `Voorzitter van de Sabor`, fr: `Président du Sabor` },
   'stat.dpm': { en: `Deputy Prime Minister`, nl: `Vicepremier`, fr: `Vice-Premier ministre` },
   'stat.minister': { en: `Minister`, nl: `Minister`, fr: `Ministre` },
-  'pol.stat.pm': { en: `Gross pay since July 2024`, nl: `Brutoloon sinds juli 2024`, fr: `Salaire brut depuis juillet 2024` },
-  'pol.stat.speaker': { en: `Gross pay since July 2024`, nl: `Brutoloon sinds juli 2024`, fr: `Salaire brut depuis juillet 2024` },
-  'pol.stat.dpm': { en: `Gross pay since July 2024`, nl: `Brutoloon sinds juli 2024`, fr: `Salaire brut depuis juillet 2024` },
-  'pol.stat.minister': { en: `Gross pay since July 2024`, nl: `Brutoloon sinds juli 2024`, fr: `Salaire brut depuis juillet 2024` },
+  'pol.stat.pm': {
+    en: `Gross pay by law, 2026`,
+    nl: `Brutoloon volgens de wet, 2026`,
+    fr: `Salaire brut selon la loi, 2026`,
+  },
+  'pol.stat.pres': {
+    en: `Gross pay by law, 2026`,
+    nl: `Brutoloon volgens de wet, 2026`,
+    fr: `Salaire brut selon la loi, 2026`,
+  },
+  'pol.stat.mp': {
+    en: `Gross pay by law, 2026`,
+    nl: `Brutoloon volgens de wet, 2026`,
+    fr: `Salaire brut selon la loi, 2026`,
+  },
+  'pol.stat.speaker': {
+    en: `Gross pay by law, 2026`,
+    nl: `Brutoloon volgens de wet, 2026`,
+    fr: `Salaire brut selon la loi, 2026`,
+  },
+  'pol.stat.dpm': {
+    en: `Gross pay by law, 2026`,
+    nl: `Brutoloon volgens de wet, 2026`,
+    fr: `Salaire brut selon la loi, 2026`,
+  },
+  'pol.stat.minister': {
+    en: `Gross pay by law, 2026`,
+    nl: `Brutoloon volgens de wet, 2026`,
+    fr: `Salaire brut selon la loi, 2026`,
+  },
   'polNote.pm': {
     en: `Taxed exactly like a normal salary, so the face and the dot sit at the same pay before tax.`,
     nl: `Belast precies zoals een gewoon loon, dus het gezichtje en het bolletje staan op hetzelfde loon vóór belasting.`,
@@ -101,24 +149,34 @@ window.TAX_STRINGS = {
     fr: `Imposé exactement comme un salaire normal : le visage et le point sont au même salaire avant impôts.`,
   },
   'polTipNote.pm': {
-    en: `Andrej Plenković. 5 535 € a month before tax after the July 2024 raise (3 263 € before). We could not confirm any later raise of the base amount.`,
-    nl: `Andrej Plenković. € 5.535 per maand vóór belasting na de verhoging van juli 2024 (€ 3.263 ervoor). Een latere verhoging van het basisbedrag konden we niet bevestigen.`,
-    fr: `Andrej Plenković. 5 535 € par mois avant impôts après la hausse de juillet 2024 (3 263 € avant). Nous n'avons pas pu confirmer de hausse ultérieure du montant de base.`,
+    en: `Andrej Plenković. 947.18 € × 7.86 a month before tax. Years of work add up to 20%, not counted here.`,
+    nl: `Andrej Plenković. € 947,18 × 7,86 per maand vóór belasting. Gewerkte jaren voegen tot 20% toe; dat tellen we niet mee.`,
+    fr: `Andrej Plenković. 947,18 € × 7,86 par mois avant impôts. Les années de travail ajoutent jusqu'à 20%, non comptés ici.`,
+  },
+  'polTipNote.pres': {
+    en: `Zoran Milanović. 947.18 € × 9.30 a month before tax. Years of work add up to 20%, not counted here.`,
+    nl: `Zoran Milanović. € 947,18 × 9,30 per maand vóór belasting. Gewerkte jaren voegen tot 20% toe; dat tellen we niet mee.`,
+    fr: `Zoran Milanović. 947,18 € × 9,30 par mois avant impôts. Les années de travail ajoutent jusqu'à 20%, non comptés ici.`,
+  },
+  'polTipNote.mp': {
+    en: `One of the 151 members of the Sabor. Committee chairs get more. 947.18 € × 5.27 a month before tax. Years of work add up to 20%, not counted here.`,
+    nl: `Een van de 151 leden van de Sabor. Commissievoorzitters krijgen meer. € 947,18 × 5,27 per maand vóór belasting. Gewerkte jaren voegen tot 20% toe; dat tellen we niet mee.`,
+    fr: `Un des 151 membres du Sabor. Les présidents de commission touchent plus. 947,18 € × 5,27 par mois avant impôts. Les années de travail ajoutent jusqu'à 20%, non comptés ici.`,
   },
   'polTipNote.speaker': {
-    en: `Gordan Jandroković. 5 314 € a month before tax after the July 2024 raise (3 113 € before).`,
-    nl: `Gordan Jandroković. € 5.314 per maand vóór belasting na de verhoging van juli 2024 (€ 3.113 ervoor).`,
-    fr: `Gordan Jandroković. 5 314 € par mois avant impôts après la hausse de juillet 2024 (3 113 € avant).`,
+    en: `Gordan Jandroković. 947.18 € × 7.86 a month before tax. Years of work add up to 20%, not counted here.`,
+    nl: `Gordan Jandroković. € 947,18 × 7,86 per maand vóór belasting. Gewerkte jaren voegen tot 20% toe; dat tellen we niet mee.`,
+    fr: `Gordan Jandroković. 947,18 € × 7,86 par mois avant impôts. Les années de travail ajoutent jusqu'à 20%, non comptés ici.`,
   },
   'polTipNote.dpm': {
-    en: `Deputy Prime Minister and finance minister: 4 776 € a month before tax after the July 2024 raise (2 769 € before).`,
-    nl: `Vicepremier en minister van Financiën: € 4.776 per maand vóór belasting na de verhoging van juli 2024 (€ 2.769 ervoor).`,
-    fr: `Vice-Premier ministre et ministre des Finances : 4 776 € par mois avant impôts après la hausse de juillet 2024 (2 769 € avant).`,
+    en: `Tomislav Ćorić (finance) and the other deputy Prime Ministers. 947.18 € × 7.14 a month before tax. Years of work add up to 20%, not counted here.`,
+    nl: `Tomislav Ćorić (Financiën) en de andere vicepremiers. € 947,18 × 7,14 per maand vóór belasting. Gewerkte jaren voegen tot 20% toe; dat tellen we niet mee.`,
+    fr: `Tomislav Ćorić (Finances) et les autres vice-Premiers ministres. 947,18 € × 7,14 par mois avant impôts. Les années de travail ajoutent jusqu'à 20%, non comptés ici.`,
   },
   'polTipNote.minister': {
-    en: `For example, the justice minister: 4 167 € a month before tax after the July 2024 raise (2 357 € before). Each year of service adds 0.5%.`,
-    nl: `Bijvoorbeeld de minister van Justitie: € 4.167 per maand vóór belasting na de verhoging van juli 2024 (€ 2.357 ervoor). Elk dienstjaar voegt 0,5% toe.`,
-    fr: `Par exemple, le ministre de la Justice : 4 167 € par mois avant impôts après la hausse de juillet 2024 (2 357 € avant). Chaque année de service ajoute 0,5%.`,
+    en: `The same for every minister who is not also deputy Prime Minister. 947.18 € × 6.42 a month before tax. Years of work add up to 20%, not counted here.`,
+    nl: `Hetzelfde voor elke minister die niet ook vicepremier is. € 947,18 × 6,42 per maand vóór belasting. Gewerkte jaren voegen tot 20% toe; dat tellen we niet mee.`,
+    fr: `Pareil pour chaque ministre qui n'est pas aussi vice-Premier ministre. 947,18 € × 6,42 par mois avant impôts. Les années de travail ajoutent jusqu'à 20%, non comptés ici.`,
   },
   polNote: {
     en: links => `Point at a name to see details, click it to zoom in. Pay is for the year before tax; the chart shows it per month (÷ 12). Top state officials are taxed like normal employees. Pay: ${links}.`,
@@ -126,22 +184,235 @@ window.TAX_STRINGS = {
     fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. La paie est celle de l'année avant impôts ; le graphique la montre par mois (÷ 12). Les hauts responsables de l'État sont imposés comme des salariés ordinaires. Salaires : ${links}.`,
   },
 
-  trapTitle: { en: (a, b) => `Why higher between ${a} and ${b}?`, nl: (a, b) => `Waarom hoger tussen ${a} en ${b}?`, fr: (a, b) => `Pourquoi plus élevé entre ${a} et ${b} ?` },
-  trapBody: {
-    en: (a, b, extra) => `If you earn up to ${a} a month, you pay no state pension contribution on 300 € of your pay. Between ${a} and ${b}, that discount gets 50 cents smaller for each extra euro you earn, so each euro also costs you ${extra} more in contributions. Above ${b}, the discount is gone. Your future pension is still based on your full pay.`,
-    nl: (a, b, extra) => `Verdien je tot ${a} per maand, dan betaal je op € 300 van je loon geen bijdrage voor het staatspensioen. Tussen ${a} en ${b} wordt die korting 50 cent kleiner per extra euro die je verdient, dus kost elke euro je ook ${extra} meer aan bijdragen. Boven ${b} is de korting weg. Je latere pensioen wordt nog altijd berekend op je volle loon.`,
-    fr: (a, b, extra) => `Si vous gagnez jusqu'à ${a} par mois, vous ne payez pas de cotisation à la retraite publique sur 300 € de votre salaire. Entre ${a} et ${b}, cette remise baisse de 50 centimes par euro gagné en plus : chaque euro vous coûte donc aussi ${extra} de cotisations en plus. Au-delà de ${b}, la remise disparaît. Votre future retraite reste calculée sur tout votre salaire.`,
+  // Zones
+  'zone.depLost': {
+    en: `Partner loses tax break`,
+    nl: `Partner verliest voordeel`,
+    fr: `Le conjoint perd un avantage`,
   },
-  topTitle: {
-    en: top => `Why the step at ${top}?`,
-    nl: top => `Waarom de sprong bij ${top}?`,
-    fr: top => `Pourquoi la marche à ${top} ?`,
+  'zoneTitle.depLost': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perdez-vous à ${z.from} ?`,
   },
-  topBody: {
-    en: (top, thr, hi) => `From ${top}, your taxable income goes over ${thr} a year (5 000 € a month). The part above that is taxed at your city's higher rate, ${hi} here, instead of the lower one.`,
-    nl: (top, thr, hi) => `Vanaf ${top} komt je belastbaar inkomen boven ${thr} per jaar (€ 5.000 per maand). Het deel daarboven wordt belast aan het hoge tarief van je stad, hier ${hi}, in plaats van het lage.`,
-    fr: (top, thr, hi) => `À partir de ${top}, votre revenu imposable dépasse ${thr} par an (5 000 € par mois). La part au-delà est imposée au taux haut de votre ville, ${hi} ici, au lieu du taux bas.`,
+  'zoneBody.depLost': {
+    en: (z, max, ded, lost) => `As long as you earn at most ${max} a year, your partner counts you as someone to support and has ${ded} a month more free of tax. One euro above it, that is gone for the whole year. Your partner then pays about ${lost} a month more, and this page counts that as a cost of your work.`,
+    nl: (z, max, ded, lost) => `Zolang je hoogstens ${max} per jaar verdient, telt je partner jou als iemand ten laste en is ${ded} per maand extra vrij van belasting. Eén euro erboven is dat voor het hele jaar weg. Je partner betaalt dan ongeveer ${lost} per maand meer, en deze pagina telt dat als een kost van jouw werk.`,
+    fr: (z, max, ded, lost) => `Tant que vous gagnez au plus ${max} par an, votre conjoint vous compte à charge et a ${ded} de plus par mois sans impôt. Un euro au-dessus, c'est perdu pour toute l'année. Votre conjoint paie alors environ ${lost} de plus par mois, et cette page le compte comme un coût de votre travail.`,
   },
+  'zone.relief': {
+    en: `Pension discount fades out`,
+    nl: `Pensioenkorting bouwt af`,
+    fr: `La remise retraite diminue`,
+  },
+  'zoneTitle.relief': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.relief': {
+    en: (z, full, rate) => `If you earn up to ${z.from} a month, ${full} of your pay is skipped when the ${rate} state pension contribution is worked out. Above that, the skipped part shrinks by 50 cents for each extra euro, so a raise is charged on one and a half times its amount. At ${z.to} the discount is gone and each extra euro pays the normal contribution again. Your future pension is still based on your full pay.`,
+    nl: (z, full, rate) => `Verdien je tot ${z.from} per maand, dan wordt ${full} van je loon overgeslagen bij de bijdrage van ${rate} voor het staatspensioen. Daarboven krimpt dat overgeslagen deel met 50 cent per extra euro, dus betaal je op anderhalve keer je opslag. Bij ${z.to} is de korting weg en betaalt elke extra euro weer de gewone bijdrage. Je latere pensioen wordt nog altijd berekend op je volle loon.`,
+    fr: (z, full, rate) => `Si vous gagnez jusqu'à ${z.from} par mois, ${full} de votre salaire ne comptent pas pour la cotisation de ${rate} à la retraite publique. Au-delà, cette part baisse de 50 centimes par euro en plus : une hausse cotise donc sur une fois et demie son montant. À ${z.to}, la remise a disparu et chaque euro en plus paie de nouveau la cotisation normale. Votre future retraite reste calculée sur tout votre salaire.`,
+  },
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, basic, more, lo, half, fl) => `The first ${basic} a month left after contributions is free of income tax${more ? ', and more with children or a partner to support' : ''}. Here that amount is used up, and each extra euro pays your city's lower rate of ${lo}${half ? ', cut in half until you turn 31' : ''}.${fl ? ' Your contributions are fixed, so income tax is the only thing that grows with your turnover.' : ''}`,
+    nl: (z, basic, more, lo, half, fl) => `De eerste ${basic} per maand die na de bijdragen overblijft, is vrij van inkomstenbelasting${more ? ', en meer met kinderen of een partner ten laste' : ''}. Hier is dat bedrag op en betaalt elke extra euro het lage tarief van je stad, ${lo}${half ? ', gehalveerd tot je 31 wordt' : ''}.${fl ? ' Je bijdragen liggen vast, dus alleen de inkomstenbelasting groeit mee met je omzet.' : ''}`,
+    fr: (z, basic, more, lo, half, fl) => `La première part de ${basic} par mois qui reste après cotisations est sans impôt${more ? ', et davantage avec des enfants ou un conjoint à charge' : ''}. Ici ce montant est épuisé : chaque euro en plus paie le taux bas de votre ville, ${lo}${half ? ', divisé par deux avant vos 31 ans' : ''}.${fl ? ` Vos cotisations sont fixes : seul l'impôt augmente avec votre chiffre d'affaires.` : ''}`,
+  },
+  'zone.top': {
+    en: `Higher tax rate`,
+    nl: `Hoog belastingtarief`,
+    fr: `Taux haut de l'impôt`,
+  },
+  'zoneTitle.top': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.top': {
+    en: (z, thr, lo, hi, young) => `Your taxable income passes ${thr} a year here. What comes above it is taxed at your city's higher rate, ${hi}, instead of ${lo}.${young ? ' The tax cut for young people does not touch this part.' : ''}`,
+    nl: (z, thr, lo, hi, young) => `Hier komt je belastbaar inkomen boven ${thr} per jaar. Wat erboven komt, wordt belast aan het hoge tarief van je stad, ${hi}, in plaats van ${lo}.${young ? ' De korting voor jongeren geldt niet voor dit deel.' : ''}`,
+    fr: (z, thr, lo, hi, young) => `Votre revenu imposable dépasse ici ${thr} par an. Ce qui est au-dessus est imposé au taux haut de votre ville, ${hi}, au lieu de ${lo}.${young ? ' La réduction pour les jeunes ne touche pas cette part.' : ''}`,
+  },
+  'zone.cap': {
+    en: `Pension contributions stop`,
+    nl: `Pensioenbijdragen stoppen`,
+    fr: `Fin des cotisations retraite`,
+  },
+  'zoneTitle.cap': {
+    en: z => `Why lower from ${z.from}?`,
+    nl: z => `Waarom lager vanaf ${z.from}?`,
+    fr: z => `Pourquoi plus bas à partir de ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, rate) => `The ${rate} pension contributions are only charged on pay up to ${z.from} a month. Above that you pay only income tax and your employer still pays health insurance, which has no limit.`,
+    nl: (z, rate) => `De pensioenbijdragen van ${rate} gelden alleen op loon tot ${z.from} per maand. Daarboven betaal je alleen inkomstenbelasting, en je werkgever betaalt nog de ziekteverzekering, die geen grens heeft.`,
+    fr: (z, rate) => `Les cotisations retraite de ${rate} ne portent que sur la paie jusqu'à ${z.from} par mois. Au-delà, vous ne payez que l'impôt, et votre employeur paie encore l'assurance maladie, qui n'a pas de plafond.`,
+  },
+  'zone.dzDown': {
+    en: `Child benefit shrinks`,
+    nl: `Kinderbijslag daalt`,
+    fr: `Les allocations baissent`,
+  },
+  'zoneTitle.dzDown': {
+    en: z => z.point ? `Why the spike at ${z.from}?` : `Why the spikes between ${z.from} and ${z.to}?`,
+    nl: z => z.point ? `Waarom de piek bij ${z.from}?` : `Waarom de pieken tussen ${z.from} en ${z.to}?`,
+    fr: z => z.point ? `Pourquoi le pic à ${z.from} ?` : `Pourquoi des pics entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.dzDown': {
+    en: (z, points) => `Child benefit (doplatak za djecu) goes down in steps when the household's net income per person goes up. In your situation it drops at ${points}. A raise that crosses such a point costs you part of the benefit; between the points nothing changes.`,
+    nl: (z, points) => `De kinderbijslag (doplatak za djecu) daalt in stappen als het netto-inkomen per gezinslid stijgt. In jouw situatie daalt ze bij ${points}. Een opslag over zo'n punt kost je een deel van de bijslag; tussen de punten verandert er niets.`,
+    fr: (z, points) => `Les allocations familiales (doplatak za djecu) baissent par paliers quand le revenu net par personne du ménage monte. Dans votre situation, elles baissent à ${points}. Une hausse qui franchit un de ces points vous coûte une partie des allocations ; entre deux points, rien ne change.`,
+  },
+  'zone.dzEnd': {
+    en: `Child benefit ends`,
+    nl: `Kinderbijslag stopt`,
+    fr: `Fin des allocations`,
+  },
+  'zoneTitle.dzEnd': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perdez-vous à ${z.from} ?`,
+  },
+  'zoneBody.dzEnd': {
+    en: (z, cap, month) => `Child benefit stops once the household's net income is above ${cap} a month per person. The last ${month} a month disappears at once. In real life it follows last year's income, so the loss comes a year later.`,
+    nl: (z, cap, month) => `De kinderbijslag stopt zodra het gezin netto meer dan ${cap} per maand per persoon heeft. De laatste ${month} per maand valt in één keer weg. In het echt telt het inkomen van vorig jaar, dus komt het verlies een jaar later.`,
+    fr: (z, cap, month) => `Les allocations familiales s'arrêtent dès que le revenu net du ménage dépasse ${cap} par mois et par personne. Les derniers ${month} par mois disparaissent d'un coup. En réalité, c'est le revenu de l'année précédente qui compte : la perte arrive un an plus tard.`,
+  },
+  'zone.fixedFee': {
+    en: `Fixed contributions covered`,
+    nl: `Vaste bijdragen betaald`,
+    fr: `Cotisations fixes couvertes`,
+  },
+  'zoneTitle.fixedFee': {
+    en: z => `Why lower from ${z.from}?`,
+    nl: z => `Waarom lager vanaf ${z.from}?`,
+    fr: z => `Pourquoi plus bas à partir de ${z.from} ?`,
+  },
+  'zoneBody.fixedFee': {
+    en: (z, fee, base, lump) => `A sole trader pays the same contributions every month, ${fee}, worked out on a fixed ${base} and not on what you earn. Until your turnover covers them, everything goes there. Above it, ${lump ? 'only the small lump-sum tax still grows, a step at a time' : 'you keep each extra euro until income tax starts'}.`,
+    nl: (z, fee, base, lump) => `Een zelfstandige betaalt elke maand dezelfde bijdragen, ${fee}, berekend op een vast bedrag van ${base} en niet op wat je verdient. Tot je omzet ze dekt, gaat alles daarheen. Daarboven ${lump ? 'stijgt alleen de kleine forfaitaire belasting nog, stap voor stap' : 'houd je elke extra euro tot de inkomstenbelasting begint'}.`,
+    fr: (z, fee, base, lump) => `Un indépendant paie chaque mois les mêmes cotisations, ${fee}, calculées sur un montant fixe de ${base} et non sur ce qu'il gagne. Tant que votre chiffre d'affaires ne les couvre pas, tout y passe. Au-delà, ${lump ? `seul le petit impôt forfaitaire augmente encore, palier par palier` : `vous gardez chaque euro en plus jusqu'au début de l'impôt`}.`,
+  },
+  'zone.bands': {
+    en: `Lump-sum tax steps`,
+    nl: `Stappen forfaitaire belasting`,
+    fr: `Paliers de l'impôt forfaitaire`,
+  },
+  'zoneTitle.bands': {
+    en: z => `Why the spikes between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom de pieken tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi des pics entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.bands': {
+    en: (z, lo, hi, points, kids) => `The lump-sum tax is a fixed amount per turnover band, from ${lo} a year in the lowest band to ${hi} in the highest. You move to the next band at ${points} a month. Only the raise that crosses such a point is taxed; between the points you keep all of it.${kids ? ' Child benefit can drop at the same points, because it counts the fixed income of your band.' : ''}`,
+    nl: (z, lo, hi, points, kids) => `De forfaitaire belasting is een vast bedrag per omzetschijf, van ${lo} per jaar in de laagste tot ${hi} in de hoogste. Je gaat naar de volgende schijf bij ${points} per maand. Alleen de stijging over zo'n punt wordt belast; tussen de punten houd je alles.${kids ? ' De kinderbijslag kan op dezelfde punten dalen, omdat ze rekent met het vaste inkomen van je schijf.' : ''}`,
+    fr: (z, lo, hi, points, kids) => `L'impôt forfaitaire est un montant fixe par tranche de chiffre d'affaires, de ${lo} par an dans la plus basse à ${hi} dans la plus haute. Vous passez à la tranche suivante à ${points} par mois. Seule la hausse qui franchit un de ces points est taxée ; entre deux points, vous gardez tout.${kids ? ' Les allocations familiales peuvent baisser aux mêmes points, car elles comptent le revenu fixe de votre tranche.' : ''}`,
+  },
+
+  // Freelance
+  'fl.pausal': {
+    en: `Flat-rate (paušalni obrt)`,
+    nl: `Forfaitair (paušalni obrt)`,
+    fr: `Forfait (paušalni obrt)`,
+  },
+  'fl.obrt': {
+    en: `With accounts (obrt)`,
+    nl: `Met boekhouding (obrt)`,
+    fr: `Avec comptabilité (obrt)`,
+  },
+  'flHint.pausal': {
+    en: `Sole trader with a small fixed tax and fixed contributions, up to 60 000 € of turnover a year.`,
+    nl: `Zelfstandige met een kleine vaste belasting en vaste bijdragen, tot € 60.000 omzet per jaar.`,
+    fr: `Indépendant avec un petit impôt fixe et des cotisations fixes, jusqu'à 60 000 € de chiffre d'affaires par an.`,
+  },
+  'flHint.obrt': {
+    en: `Sole trader taxed on real profit, at your city's income tax rates. No business expenses counted here.`,
+    nl: `Zelfstandige belast op de echte winst, aan de tarieven van je stad. Hier zonder beroepskosten.`,
+    fr: `Indépendant imposé sur le bénéfice réel, aux taux de votre ville. Ici sans frais professionnels.`,
+  },
+  'flTip.pausal': {
+    en: `You need no accounts, only a list of your sales. The law assumes a profit of 15% of the top of your turnover band and taxes it at 12%. You can't be registered for VAT, and at 60 000 € a year the scheme stops. It has no tax-free amount: deductions for children or a partner are lost, unless your partner can use them. The cuts for young people and poorer areas don't apply. Tax offices can treat you as an employee if you really work for one client only.`,
+    nl: `Je hebt geen boekhouding nodig, alleen een lijst van je verkopen. De wet gaat uit van een winst van 15% van de bovengrens van je omzetschijf en belast die aan 12%. Je mag niet btw-plichtig zijn, en bij € 60.000 per jaar stopt het stelsel. Er is geen belastingvrij bedrag: aftrek voor kinderen of een partner gaat verloren, tenzij je partner die kan gebruiken. De kortingen voor jongeren en armere gebieden gelden niet. De belastingdienst kan je als werknemer behandelen als je in feite voor één klant werkt.`,
+    fr: `Pas de comptabilité, juste une liste de vos ventes. La loi suppose un bénéfice de 15% du haut de votre tranche de chiffre d'affaires et le taxe à 12%. Il ne faut pas être assujetti à la TVA, et le régime s'arrête à 60 000 € par an. Il n'y a pas de montant libre d'impôt : les déductions pour enfants ou conjoint sont perdues, sauf si votre conjoint peut les utiliser. Les réductions pour les jeunes et les zones moins riches ne s'appliquent pas. Le fisc peut vous traiter comme salarié si vous travaillez en fait pour un seul client.`,
+  },
+  'flTip.obrt': {
+    en: `You pay income tax on turnover minus expenses and contributions, with the normal tax-free amount and deductions for children. Contributions are fixed: 36.5% of 1 295.45 € a month. Free professions with their own register, such as lawyers or architects, pay on 2 192.30 €, so about 327 € a month more. Tax cuts for young people and poorer areas are only for salaries.`,
+    nl: `Je betaalt inkomstenbelasting op je omzet min kosten en bijdragen, met het gewone belastingvrije bedrag en de aftrek voor kinderen. De bijdragen liggen vast: 36,5% van € 1.295,45 per maand. Vrije beroepen met een eigen register, zoals advocaten of architecten, betalen op € 2.192,30, dus ongeveer € 327 per maand meer. De kortingen voor jongeren en armere gebieden gelden alleen voor lonen.`,
+    fr: `Vous payez l'impôt sur le chiffre d'affaires moins les frais et les cotisations, avec le montant libre d'impôt normal et les déductions pour enfants. Les cotisations sont fixes : 36,5% de 1 295,45 € par mois. Les professions libérales avec leur propre registre, comme les avocats ou les architectes, paient sur 2 192,30 €, soit environ 327 € de plus par mois. Les réductions pour les jeunes et les zones moins riches ne valent que pour les salaires.`,
+  },
+  'comp.zdr': {
+    en: `Health insurance`,
+    nl: `Ziekteverzekering`,
+    fr: `Assurance maladie`,
+  },
+  'bd.pausal': {
+    en: `Lump-sum tax`,
+    nl: `Forfaitaire belasting`,
+    fr: `Impôt forfaitaire`,
+  },
+  'tip.flBase': {
+    en: `Fixed monthly base`,
+    nl: `Vaste maandbasis`,
+    fr: `Base mensuelle fixe`,
+  },
+  'tip.upTo': {
+    en: v => `up to ${v}`,
+    nl: v => `tot ${v}`,
+    fr: v => `jusqu'à ${v}`,
+  },
+  'tip.pausal': {
+    en: (rate, share) => `A fixed amount for the year that depends only on your turnover band: ${rate} of ${share} of the top of the band. The table shows the tax per band.`,
+    nl: (rate, share) => `Een vast bedrag per jaar dat alleen van je omzetschijf afhangt: ${rate} van ${share} van de bovengrens. De tabel toont de belasting per schijf.`,
+    fr: (rate, share) => `Un montant fixe par an qui ne dépend que de votre tranche de chiffre d'affaires : ${rate} de ${share} du haut de la tranche. Le tableau montre l'impôt par tranche.`,
+  },
+  'f.tip.mio1': {
+    en: `Your contribution to the state pension. It is charged on a fixed base, not on what you earn, and there is no discount for low income.`,
+    nl: `Je bijdrage voor het staatspensioen. Ze wordt berekend op een vaste basis, niet op wat je verdient, en er is geen korting voor lage inkomens.`,
+    fr: `Votre cotisation à la retraite publique. Elle porte sur une base fixe, pas sur ce que vous gagnez, et il n'y a pas de remise pour bas revenus.`,
+  },
+  'f.tip.mio2': {
+    en: `Goes into your own private pension fund, saved in your name. It is charged on the same fixed base.`,
+    nl: `Gaat naar je eigen privé-pensioenfonds, gespaard op jouw naam. Ze wordt berekend op dezelfde vaste basis.`,
+    fr: `Va dans votre propre fonds de pension privé, épargné à votre nom. Elle porte sur la même base fixe.`,
+  },
+  'f.tip.zdr': {
+    en: `You pay your own health insurance, on the same fixed base.`,
+    nl: `Je betaalt je ziekteverzekering zelf, op dezelfde vaste basis.`,
+    fr: `Vous payez vous-même votre assurance maladie, sur la même base fixe.`,
+  },
+  'f.tip.cadre': {
+    en: `Some people only pay into the state pension and have no private pension fund. They pay the whole 20% to the state pension, so the total is the same.`,
+    nl: `Sommige mensen betalen alleen voor het staatspensioen en hebben geen privé-pensioenfonds. Zij betalen de hele 20% aan het staatspensioen, dus het totaal blijft gelijk.`,
+    fr: `Certaines personnes ne cotisent qu'à la retraite publique, sans fonds de pension privé. Elles y versent les 20% entiers : le total ne change pas.`,
+  },
+  'f.tip.reg': {
+    en: `The 50% tax cut in poorer areas is for salaries only. It does not lower a freelancer's own tax, but a partner with a salary can still get it.`,
+    nl: `De belastingkorting van 50% in armere gebieden geldt alleen voor lonen. Ze verlaagt de belasting van een zelfstandige niet, maar een partner met een loon kan ze wel krijgen.`,
+    fr: `La réduction de 50% dans les zones moins riches ne vaut que pour les salaires. Elle ne baisse pas l'impôt d'un indépendant, mais un conjoint salarié peut l'avoir.`,
+  },
+  'f.tip.doh': {
+    en: `Your turnover minus the contributions you pay. Real business expenses would come off here too.`,
+    nl: `Je omzet min de bijdragen die je betaalt. Echte beroepskosten zouden hier ook afgaan.`,
+    fr: `Votre chiffre d'affaires moins les cotisations que vous payez. De vrais frais professionnels seraient aussi déduits ici.`,
+  },
+  'f.tip.net': {
+    en: calc => `What you keep over the year${calc}: turnover minus contributions and income tax, plus child benefit if counted.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}: omzet min bijdragen en inkomstenbelasting, plus kinderbijslag als die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc} : chiffre d'affaires moins cotisations et impôt, plus allocations familiales si elles sont comptées.`,
+  },
+
 
   // Tax components
   'comp.er': { en: `Health insurance, paid by the employer`, nl: `Ziekteverzekering, betaald door de werkgever`, fr: `Assurance maladie, payée par l'employeur` },
@@ -150,6 +421,31 @@ window.TAX_STRINGS = {
   'comp.pd': { en: `Income tax (porez na dohodak)`, nl: `Inkomstenbelasting (porez na dohodak)`, fr: `Impôt sur le revenu (porez na dohodak)` },
   'comp.dz': { en: `Child benefit (doplatak za djecu)`, nl: `Kinderbijslag (doplatak za djecu)`, fr: `Allocations familiales (doplatak za djecu)` },
   dzReceived: { en: `+ Child benefit, paid by HZMO`, nl: `+ Kinderbijslag, betaald door HZMO`, fr: `+ Allocations familiales, versées par le HZMO` },
+  dzLost: {
+    en: `Child benefit lost`,
+    nl: `Verloren kinderbijslag`,
+    fr: `Allocations familiales perdues`,
+  },
+  'tip.dzMember': {
+    en: `Net income per person`,
+    nl: `Netto-inkomen per persoon`,
+    fr: `Revenu net par personne`,
+  },
+  'tip.dzHome': {
+    en: r => `Household benefit (${r} per child)`,
+    nl: r => `Bijslag van het gezin (${r} per kind)`,
+    fr: r => `Allocations du ménage (${r} par enfant)`,
+  },
+  'tip.dzWithout': {
+    en: `Without your income`,
+    nl: `Zonder jouw inkomen`,
+    fr: `Sans vos revenus`,
+  },
+  'tip.dzYours': {
+    en: `Your share for the year`,
+    nl: `Jouw deel voor het jaar`,
+    fr: `Votre part pour l'année`,
+  },
   'bd.relief': { en: `State pension discount for low pay`, nl: `Korting staatspensioen voor lage lonen`, fr: `Remise retraite publique pour bas salaires` },
   'bd.doh': { en: `Income after contributions (dohodak)`, nl: `Inkomen na bijdragen (dohodak)`, fr: `Revenu après cotisations (dohodak)` },
   'bd.ded': { en: `Personal deduction (osobni odbitak)`, nl: `Persoonlijke aftrek (osobni odbitak)`, fr: `Abattement personnel (osobni odbitak)` },
@@ -166,9 +462,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: max => `Couples don't file together: each partner is taxed on their own pay. A partner who earns at most ${max} a year counts as someone you support, so you can earn 300 € a month more without tax. The tax break for children can go to either parent. This page gives it to whoever saves the most, so your tax = the household's tax with your pay − the household's tax without it.`,
-    nl: max => `Koppels doen geen gezamenlijke aangifte: elke partner wordt belast op het eigen loon. Een partner die hoogstens ${max} per jaar verdient, telt als iemand die je onderhoudt, dus mag jij € 300 per maand meer verdienen zonder belasting. Het voordeel voor kinderen kan naar elke ouder. Deze pagina geeft het aan wie het meest bespaart, dus jouw belasting = de belasting van het gezin met jouw loon − zonder jouw loon.`,
-    fr: max => `Les couples ne déclarent pas ensemble : chacun est imposé sur son salaire. Un conjoint qui gagne au plus ${max} par an compte comme personne à votre charge : vous pouvez alors gagner 300 € de plus par mois sans impôt. L'avantage pour enfants peut aller à l'un ou l'autre parent. Cette page le donne à celui qui économise le plus, donc votre impôt = l'impôt du ménage avec votre salaire − sans votre salaire.`,
+    en: max => `Couples don't file together: each partner is taxed on their own income. A partner who earns at most ${max} a year counts as someone you support, so 300 € a month more of your income is free of tax. This works the other way too: if you earn more than ${max}, your partner loses it. The tax break for children can go to either parent, and this page gives it to whoever saves the most. Your tax here = the household's tax with your income − the household's tax without it.`,
+    nl: max => `Koppels doen geen gezamenlijke aangifte: elke partner wordt belast op het eigen inkomen. Een partner die hoogstens ${max} per jaar verdient, telt als iemand die je onderhoudt, dus is € 300 per maand extra van je inkomen vrij van belasting. Dat werkt ook omgekeerd: verdien jij meer dan ${max}, dan verliest je partner dat voordeel. Het voordeel voor kinderen kan naar elke ouder, en deze pagina geeft het aan wie er het meest mee bespaart. Jouw belasting hier = de belasting van het gezin met jouw inkomen − zonder jouw inkomen.`,
+    fr: max => `Les couples ne déclarent pas ensemble : chacun est imposé sur ses revenus. Un conjoint qui gagne au plus ${max} par an compte comme personne à votre charge : 300 € de plus par mois de vos revenus sont alors sans impôt. Cela marche aussi dans l'autre sens : si vous gagnez plus de ${max}, votre conjoint perd cet avantage. L'avantage pour enfants peut aller à l'un ou l'autre parent, et cette page le donne à celui qui économise le plus. Votre impôt ici = l'impôt du ménage avec vos revenus − sans vos revenus.`,
   },
   'tip.cadre': {
     en: `Some workers only pay into the state pension and have no private pension fund (mostly people who were over 50 in 2002, or who left the private fund). They pay the whole 20% to the state pension. The discount for low pay then applies to all 20%.`,
@@ -176,9 +472,9 @@ window.TAX_STRINGS = {
     fr: `Certains salariés ne cotisent qu'à la retraite publique, sans fonds de pension privé (surtout ceux qui avaient plus de 50 ans en 2002, ou qui ont quitté le fonds privé). Ils versent les 20% entiers à la retraite publique. La remise pour bas salaires s'applique alors aux 20%.`,
   },
   'tip.dzToggle': {
-    en: `Paid by the pension office (HZMO) for children until they finish school. You get it if, the year before, the household's net income was at most 618.02 € a month per person. The amount drops in steps as income goes up, so a raise can make you lose part of it.`,
-    nl: `Betaald door de pensioendienst (HZMO) voor kinderen tot ze klaar zijn met school. Je krijgt het als het netto-inkomen van het gezin het jaar ervoor hoogstens € 618,02 per maand per persoon was. Het bedrag daalt in stappen als het inkomen stijgt, dus door een opslag kun je een deel ervan verliezen.`,
-    fr: `Versées par la caisse de retraite (HZMO) pour les enfants jusqu'à la fin de leur scolarité. Vous y avez droit si, l'année d'avant, le revenu net du ménage était au plus de 618,02 € par mois et par personne. Le montant baisse par paliers quand le revenu monte : une augmentation peut vous en faire perdre une partie.`,
+    en: cap => `Paid by the pension office (HZMO) for children until they finish school. You get it if, the year before, the household's net income was at most ${cap} a month per person. The amount drops in steps as income goes up, so a raise can make you lose part of it.`,
+    nl: cap => `Betaald door de pensioendienst (HZMO) voor kinderen tot ze klaar zijn met school. Je krijgt het als het netto-inkomen van het gezin het jaar ervoor hoogstens ${cap} per maand per persoon was. Het bedrag daalt in stappen als het inkomen stijgt, dus door een opslag kun je een deel ervan verliezen.`,
+    fr: cap => `Versées par la caisse de retraite (HZMO) pour les enfants jusqu'à la fin de leur scolarité. Vous y avez droit si, l'année d'avant, le revenu net du ménage était au plus de ${cap} par mois et par personne. Le montant baisse par paliers quand le revenu monte : une augmentation peut vous en faire perdre une partie.`,
   },
   'tip.pdRule': {
     en: `Since 2024, each city and town sets its own two income tax rates, within limits: towns 15 to 20% and 25 to 30%, cities up to 21% and 31%, large cities and regional capitals up to 22% and 32%, Zagreb up to 23% and 33%. If a city decided nothing, 20% and 30% apply. Pick your city above, or set the lower rate here; the higher one is then 10 points more.`,
@@ -248,9 +544,9 @@ window.TAX_STRINGS = {
   },
   'tip.pdPartner': { en: `Change in your partner's tax`, nl: `Verschil in de belasting van je partner`, fr: `Variation de l'impôt de votre conjoint` },
   'tip.dz': {
-    en: (base, cap, max, min, extra) => `It depends on the household's net income per person per month. Up to 20% of a reference amount set in the state budget (${base}), you get 14% of it per child (${max}). Then 12.5%, 11%, 9% and 7% (${min}) up to ${cap}; nothing above that. Plus ${extra} for the 3rd and 4th child. Here a couple splits it half and half.`,
-    nl: (base, cap, max, min, extra) => `Het hangt af van het netto-inkomen van het gezin per persoon per maand. Tot 20% van een referentiebedrag uit de staatsbegroting (${base}) krijg je 14% ervan per kind (${max}). Daarna 12,5%, 11%, 9% en 7% (${min}) tot ${cap}; daarboven niets. Plus ${extra} voor het 3e en 4e kind. Hier verdeelt een koppel het half om half.`,
-    fr: (base, cap, max, min, extra) => `Cela dépend du revenu net du ménage par personne et par mois. Jusqu'à 20% d'un montant de référence fixé dans le budget de l'État (${base}), vous recevez 14% de celui-ci par enfant (${max}). Puis 12,5%, 11%, 9% et 7% (${min}) jusqu'à ${cap} ; rien au-delà. Plus ${extra} pour le 3e et le 4e enfant. Ici, un couple les partage à moitié.`,
+    en: (base, cap, max, min, extra) => `It depends on the household's net income per person per month. Up to 20% of a reference amount set in the state budget (${base}), you get 14% of it per child (${max}). Then 12.5%, 11%, 9% and 7% (${min}) up to ${cap}; nothing above that. Plus ${extra} for the 3rd and 4th child. If your partner also earns, your share = what the household gets with your income − without it, so your work can cost part of it.`,
+    nl: (base, cap, max, min, extra) => `Het hangt af van het netto-inkomen van het gezin per persoon per maand. Tot 20% van een referentiebedrag uit de staatsbegroting (${base}) krijg je 14% ervan per kind (${max}). Daarna 12,5%, 11%, 9% en 7% (${min}) tot ${cap}; daarboven niets. Plus ${extra} voor het 3e en 4e kind. Verdient je partner ook, dan is jouw deel = wat het gezin krijgt met jouw inkomen − zonder, dus je werk kan een deel ervan kosten.`,
+    fr: (base, cap, max, min, extra) => `Cela dépend du revenu net du ménage par personne et par mois. Jusqu'à 20% d'un montant de référence fixé dans le budget de l'État (${base}), vous recevez 14% de celui-ci par enfant (${max}). Puis 12,5%, 11%, 9% et 7% (${min}) jusqu'à ${cap} ; rien au-delà. Plus ${extra} pour le 3e et le 4e enfant. Si votre conjoint gagne aussi, votre part = ce que touche le ménage avec vos revenus − sans, donc votre travail peut en coûter une partie.`,
   },
   'tip.vatM': {
     en: `Restaurants, hotels and some food have 13% VAT, bread, milk, books and medicine 5%, and things like rent have none. We don't count those, so the real VAT you pay is probably lower than this.`,
@@ -345,32 +641,49 @@ window.TAX_STRINGS = {
       `La part de TVA dans un prix = prix × r / (100 + r). À 25%, cela fait 25 / 125 = <span class="num">20%</span> de ce que vous payez.`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `6 · Freelancers`, li: [
+      `Contributions are <span class="num">36.5%</span> of a fixed base: <span class="num">797.20 €</span> a month in the flat-rate scheme (290.98 €), <span class="num">1 295.45 €</span> with accounts (472.84 €).`,
+      `Flat-rate scheme: <span class="num">12%</span> tax on 15% of the top of your turnover band, from <span class="num">203.40 €</span> a year (up to 11 300 €) to <span class="num">1 080 €</span> (up to 60 000 €).`,
+      `With accounts: your city's rates on turnover − expenses − contributions − tax-free amount.`,
+    ] },
+    nl: { h: `6 · Zelfstandigen`, li: [
+      `De bijdragen zijn <span class="num">36,5%</span> van een vaste basis: <span class="num">€ 797,20</span> per maand in het forfaitaire stelsel (€ 290,98), <span class="num">€ 1.295,45</span> met boekhouding (€ 472,84).`,
+      `Forfaitair stelsel: <span class="num">12%</span> belasting op 15% van de bovengrens van je omzetschijf, van <span class="num">€ 203,40</span> per jaar (tot € 11.300) tot <span class="num">€ 1.080</span> (tot € 60.000).`,
+      `Met boekhouding: de tarieven van je stad op omzet − kosten − bijdragen − belastingvrij bedrag.`,
+    ] },
+    fr: { h: `6 · Indépendants`, li: [
+      `Les cotisations sont de <span class="num">36,5%</span> d'une base fixe : <span class="num">797,20 €</span> par mois au forfait (290,98 €), <span class="num">1 295,45 €</span> avec comptabilité (472,84 €).`,
+      `Forfait : <span class="num">12%</span> d'impôt sur 15% du haut de votre tranche de chiffre d'affaires, de <span class="num">203,40 €</span> par an (jusqu'à 11 300 €) à <span class="num">1 080 €</span> (jusqu'à 60 000 €).`,
+      `Avec comptabilité : les taux de votre ville sur chiffre d'affaires − frais − cotisations − montant libre d'impôt.`,
+    ] },
+  },
   'ref.minister': {
-    en: { h: `6 · Government`, li: [
-      `Per month before tax: Prime Minister <span class="num">5 535 €</span>, deputy Prime Minister and finance minister <span class="num">4 776 €</span>, minister <span class="num">4 167 €</span>, as reported for July 2024 (base amount 947.18 €).`,
+    en: { h: `7 · Officials`, li: [
+      `Base of <span class="num">947.18 €</span> a month × 9.30 for the President, 7.86 for the Prime Minister and the Speaker, 7.14 for a deputy Prime Minister, 6.42 for a minister, 5.27 for an MP. Plus 0.5% per year of work, up to 20%.`,
       `Taxed like salaries; the State pays the health contribution on them.`,
     ] },
-    nl: { h: `6 · Regering`, li: [
-      `Per maand vóór belasting: premier <span class="num">€ 5.535</span>, vicepremier en minister van Financiën <span class="num">€ 4.776</span>, minister <span class="num">€ 4.167</span>, zoals gemeld voor juli 2024 (basisbedrag € 947,18).`,
+    nl: { h: `7 · Ambtsdragers`, li: [
+      `Basis van <span class="num">€ 947,18</span> per maand × 9,30 voor de president, 7,86 voor de premier en de parlementsvoorzitter, 7,14 voor een vicepremier, 6,42 voor een minister, 5,27 voor een parlementslid. Plus 0,5% per gewerkt jaar, tot 20%.`,
       `Belast als lonen; de staat betaalt er de gezondheidsbijdrage op.`,
     ] },
-    fr: { h: `6 · Gouvernement`, li: [
-      `Par mois avant impôts : Premier ministre <span class="num">5 535 €</span>, vice-Premier ministre et ministre des Finances <span class="num">4 776 €</span>, ministre <span class="num">4 167 €</span>, selon la décision de juillet 2024 (montant de base 947,18 €).`,
+    fr: { h: `7 · Responsables publics`, li: [
+      `Base de <span class="num">947,18 €</span> par mois × 9,30 pour le président, 7,86 pour le Premier ministre et le président du Parlement, 7,14 pour un vice-Premier ministre, 6,42 pour un ministre, 5,27 pour un député. Plus 0,5% par année de travail, jusqu'à 20%.`,
       `Imposés comme des salaires ; l'État paie la cotisation santé dessus.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Tax-free extras (Christmas bonus, meal and travel money), the tax cut for Croatians coming back from abroad, tax breaks for disability, voluntary private pension savings, other income and the yearly tax return.`,
-      `Child benefit is really based on last year's income; here we use this year's. For reference wages, no median is shown.`,
+      `Child benefit is really based on last year's income; here we use this year's. `,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Belastingvrije extra's (kerstpremie, maaltijd- en reisgeld), de belastingkorting voor Kroaten die uit het buitenland terugkeren, belastingvoordelen bij handicap, vrijwillig privé-pensioensparen, ander inkomen en de jaarlijkse aangifte.`,
-      `Kinderbijslag hangt eigenlijk af van het inkomen van vorig jaar; hier gebruiken we dat van dit jaar. Bij de referentielonen staat geen mediaan.`,
+      `Kinderbijslag hangt eigenlijk af van het inkomen van vorig jaar; hier gebruiken we dat van dit jaar.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Les extras non imposés (prime de Noël, indemnités de repas et de transport), la baisse d'impôt pour les Croates qui reviennent de l'étranger, les avantages liés au handicap, l'épargne retraite privée volontaire, les autres revenus et la déclaration annuelle.`,
-      `Les allocations familiales se calculent en réalité sur les revenus de l'année précédente ; ici sur ceux de l'année. Pour les salaires de référence, aucune médiane n'est affichée.`,
+      `Les allocations familiales se calculent en réalité sur les revenus de l'année précédente ; ici sur ceux de l'année.`,
     ] },
   },
 
@@ -392,44 +705,82 @@ window.TAX_STRINGS = {
   'src.bases': { en: `Contribution bases for 2026 (NN 150/25)`, nl: `Grondslagen voor bijdragen 2026 (NN 150/25)`, fr: `Bases de cotisations 2026 (NN 150/25)` },
   'src.relief': { en: `Government: 2024 tax changes and pillar I relief`, nl: `Regering: belastingwijzigingen 2024 en korting pijler I`, fr: `Gouvernement : réforme fiscale 2024 et allègement pilier I` },
   'src.dz': { en: `Child Benefit Act (zakon.hr)`, nl: `Wet op de kinderbijslag (zakon.hr)`, fr: `Loi sur les allocations familiales (zakon.hr)` },
-  'src.minWage': { en: `Moja Firma: payroll guide 2026 (minimum wage)`, nl: `Moja Firma: loongids 2026 (minimumloon)`, fr: `Moja Firma : guide de la paie 2026 (salaire minimum)` },
+  'src.minWage': {
+    en: `Minimum wage decree for 2026 (NN 132/25)`,
+    nl: `Besluit minimumloon 2026 (NN 132/25)`,
+    fr: `Décret sur le salaire minimum 2026 (NN 132/25)`,
+  },
   'src.vat': { en: `PwC: Croatia, VAT and other taxes`, nl: `PwC: Kroatië, btw en andere belastingen`, fr: `PwC : Croatie, TVA et autres impôts` },
-  'src.govPay': { en: `tportal: pay of state officials from July 2024`, nl: `tportal: lonen van staatsambtsdragers vanaf juli 2024`, fr: `tportal : salaires des dignitaires depuis juillet 2024` },
+  'src.govPay': {
+    en: `Act on the rights of state officials: pay coefficients (zakon.hr)`,
+    nl: `Wet op de rechten van ambtsdragers: looncoëfficiënten (zakon.hr)`,
+    fr: `Loi sur les droits des dignitaires : coefficients de paie (zakon.hr)`,
+  },
+  'src.govBase': {
+    en: `Base amount for officials' pay (NN 88/24)`,
+    nl: `Basisbedrag voor het loon van ambtsdragers (NN 88/24)`,
+    fr: `Montant de base de la paie des dignitaires (NN 88/24)`,
+  },
+  'src.pausal': {
+    en: `Tax Administration: guide for flat-rate sole traders`,
+    nl: `Belastingdienst: gids voor het forfaitaire stelsel`,
+    fr: `Administration fiscale : guide du régime forfaitaire`,
+  },
+  'src.dzBase': {
+    en: `RRiF: child benefit in 2026`,
+    nl: `RRiF: kinderbijslag in 2026`,
+    fr: `RRiF : allocations familiales en 2026`,
+  },
+  'src.wages': {
+    en: `Average wage January to August 2026 (NN 136/26)`,
+    nl: `Gemiddeld loon januari tot augustus 2026 (NN 136/26)`,
+    fr: `Salaire moyen janvier à août 2026 (NN 136/26)`,
+  },
+  'src.median': {
+    en: `Statistics office: wages in June 2026, with the median`,
+    nl: `Statistiekbureau: lonen in juni 2026, met de mediaan`,
+    fr: `Office statistique : salaires de juin 2026, avec la médiane`,
+  },
 
-  'gap.polPay': {
-    en: `Officials' pay is the July 2024 decision, as reported in the press (tportal). We could not confirm any raise of the 947.18 € base amount for 2026.`,
-    nl: `Het loon van ambtsdragers is het besluit van juli 2024, zoals de pers het meldde (tportal). Een verhoging van het basisbedrag van € 947,18 voor 2026 konden we niet bevestigen.`,
-    fr: `La paie des responsables est celle de la décision de juillet 2024, rapportée par la presse (tportal). Nous n'avons pas pu confirmer de hausse du montant de base de 947,18 € pour 2026.`,
+  'gap.next': {
+    en: `From 2027: the minimum wage becomes 1 130 €, some towns change their rates, and flat-rate freelancers pay more tax and contributions above 40 000 € of turnover (tax of 1 800 € or 3 240 € a year instead of 900 € or 1 080 €).`,
+    nl: `Vanaf 2027: het minimumloon wordt € 1.130, sommige gemeenten wijzigen hun tarieven, en zelfstandigen in het forfait betalen meer belasting en bijdragen boven € 40.000 omzet (€ 1.800 of € 3.240 belasting per jaar in plaats van € 900 of € 1.080).`,
+    fr: `À partir de 2027 : le salaire minimum passe à 1 130 €, certaines communes changent leurs taux, et les indépendants au forfait paient plus d'impôt et de cotisations au-delà de 40 000 € de chiffre d'affaires (1 800 € ou 3 240 € d'impôt par an au lieu de 900 € ou 1 080 €).`,
+  },
+  'gap.polBase': {
+    en: `Officials' pay uses the 947.18 € base of July 2024. We found no newer decision for them, while civil servants got a raise in 2026.`,
+    nl: `Voor het loon van ambtsdragers gebruiken we de basis van € 947,18 van juli 2024. We vonden geen nieuwer besluit voor hen, terwijl ambtenaren in 2026 wel opslag kregen.`,
+    fr: `La paie des responsables utilise la base de 947,18 € de juillet 2024. Nous n'avons pas trouvé de décision plus récente pour eux, alors que les fonctionnaires ont été augmentés en 2026.`,
+  },
+  'gap.flScope': {
+    en: `Free professions such as lawyers pay contributions on a higher base (2 192.30 € a month) and have no button here. A freelance job next to a normal job, or a sole trader who pays company tax, follows other rules.`,
+    nl: `Vrije beroepen zoals advocaten betalen bijdragen op een hogere basis (€ 2.192,30 per maand) en hebben hier geen knop. Voor een zaak naast een gewone job, of een zelfstandige die vennootschapsbelasting betaalt, gelden andere regels.`,
+    fr: `Les professions libérales comme les avocats cotisent sur une base plus élevée (2 192,30 € par mois) et n'ont pas de bouton ici. Une activité à côté d'un emploi, ou un indépendant à l'impôt des sociétés, suit d'autres règles.`,
+  },
+  'gap.flCosts': {
+    en: `Freelancers: business expenses, chamber of trades fees and an accountant are not counted. We count a full year of work.`,
+    nl: `Zelfstandigen: beroepskosten, de bijdrage aan de ambachtskamer en een boekhouder tellen niet mee. We rekenen met een volledig jaar.`,
+    fr: `Indépendants : les frais professionnels, la cotisation à la chambre des métiers et un comptable ne sont pas comptés. Nous comptons une année complète.`,
+  },
+  'gap.flDz': {
+    en: `For child benefit, we count a flat-rate freelancer's fixed income (15% of the band, minus tax). That is how we read the law; we found no official example.`,
+    nl: `Voor de kinderbijslag tellen we het vaste inkomen van een zelfstandige in het forfait (15% van de schijf, min belasting). Zo lezen we de wet; een officieel voorbeeld vonden we niet.`,
+    fr: `Pour les allocations familiales, nous comptons le revenu fixe de l'indépendant au forfait (15% de la tranche, moins l'impôt). C'est notre lecture de la loi ; nous n'avons pas trouvé d'exemple officiel.`,
   },
   'gap.seniority': {
-    en: `We leave out the 0.5% extra per year of service on officials' pay.`,
-    nl: `De 0,5% extra per dienstjaar op het loon van ambtsdragers laten we weg.`,
-    fr: `Nous ne comptons pas les 0,5% de plus par année de service sur la paie des responsables.`,
-  },
-  'gap.noMp': {
-    en: `There's no line for MPs: we could not find their 2026 pay. The Speaker of Parliament is shown instead.`,
-    nl: `Er is geen lijn voor parlementsleden: we vonden hun loon van 2026 niet. De voorzitter van het parlement staat er wel.`,
-    fr: `Pas de ligne pour les députés : nous n'avons pas trouvé leur paie 2026. Le président du Parlement est affiché à la place.`,
-  },
-  'gap.minWage': {
-    en: `The minimum wage (1 050 €) comes from a payroll company's guide. We did not read the official decree itself.`,
-    nl: `Het minimumloon (€ 1.050) komt uit de gids van een loonbureau. Het officiële besluit zelf hebben we niet gelezen.`,
-    fr: `Le salaire minimum (1 050 €) vient du guide d'un cabinet de paie. Nous n'avons pas lu le décret officiel lui-même.`,
-  },
-  'gap.wages': {
-    en: `The average wage is for January to August 2025, the figure used to set the 2026 contribution limits. We found no median wage (the pay that half of workers earn more than), so there is no line for it.`,
-    nl: `Het gemiddelde loon is dat van januari tot augustus 2025, het cijfer waarmee de bijdragegrenzen van 2026 werden bepaald. We vonden geen mediaanloon (het loon waarboven de helft van de werknemers zit), dus daar is geen lijn voor.`,
-    fr: `Le salaire moyen est celui de janvier à août 2025, le chiffre qui sert à fixer les plafonds de cotisation 2026. Nous n'avons pas trouvé de salaire médian (celui au-dessus duquel gagne la moitié des salariés), donc il n'a pas de ligne.`,
+    en: `Officials get 0.5% more per year of work, up to 20%. It depends on the person, so we leave it out: real pay is higher.`,
+    nl: `Ambtsdragers krijgen 0,5% extra per gewerkt jaar, tot 20%. Dat hangt van de persoon af, dus laten we het weg: het echte loon ligt hoger.`,
+    fr: `Les responsables touchent 0,5% de plus par année de travail, jusqu'à 20%. Cela dépend de la personne, donc nous ne le comptons pas : la vraie paie est plus élevée.`,
   },
   'gap.areas': {
-    en: `Poorer areas use the January 2024 list of group I towns plus Vukovar. We assume it still holds in 2026.`,
-    nl: `Voor armere gebieden gebruiken we de lijst van groep I van januari 2024 plus Vukovar. We gaan ervan uit dat die in 2026 nog geldt.`,
-    fr: `Les zones moins riches suivent la liste du groupe I de janvier 2024 plus Vukovar. Nous supposons qu'elle vaut encore en 2026.`,
+    en: `Poorer areas use the January 2024 list of group I towns plus Vukovar. We found no newer list, but one is due.`,
+    nl: `Voor armere gebieden gebruiken we de lijst van groep I van januari 2024 plus Vukovar. We vonden geen nieuwere, maar er moet er een komen.`,
+    fr: `Les zones moins riches suivent la liste du groupe I de janvier 2024 plus Vukovar. Nous n'en avons pas trouvé de plus récente, mais une mise à jour est attendue.`,
   },
   'gap.dz': {
-    en: `Child benefit uses a reference amount of 441.44 €. We worked it out from a 618.02 € income limit reported in the press, not from the law.`,
-    nl: `De kinderbijslag gebruikt een referentiebedrag van € 441,44. Dat hebben we afgeleid uit een inkomensgrens van € 618,02 die de pers meldde, niet uit de wet.`,
-    fr: `Les allocations familiales utilisent un montant de référence de 441,44 €. Nous l'avons calculé à partir d'un plafond de revenu de 618,02 € publié par la presse, pas à partir de la loi.`,
+    en: `Child benefit really follows last year's income; we use this year's. The extra for single parents whose partner died or is unknown is left out.`,
+    nl: `De kinderbijslag hangt eigenlijk af van het inkomen van vorig jaar; wij nemen dat van dit jaar. De toeslag voor wie alleen is omdat de andere ouder overleden of onbekend is, telt niet mee.`,
+    fr: `Les allocations familiales suivent en réalité les revenus de l'année précédente ; nous prenons ceux de l'année. Le supplément quand l'autre parent est décédé ou inconnu n'est pas compté.`,
   },
   'gap.hiRate': {
     en: `When you set the city's lower rate yourself, we put the higher rate 10 points above it. A city can choose a different gap within the limits.`,

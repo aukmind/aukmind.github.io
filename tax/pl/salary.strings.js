@@ -2,18 +2,18 @@ window.TAX_STRINGS = {
   title: { en: `Polish Buying Power`, nl: `Poolse koopkracht`, fr: `Pouvoir d'achat en Pologne` },
   eyebrow: { en: `Poland · 2026 income · employment contract`, nl: `Polen · inkomen 2026 · arbeidsovereenkomst`, fr: `Pologne · revenus 2026 · contrat de travail` },
   eyebrowMinister: { en: `Poland · 2026 income · minister`, nl: `Polen · inkomen 2026 · minister`, fr: `Pologne · revenus 2026 · ministre` },
+  'f.eyebrow': { en: `Poland · 2026 income · freelancer (B2B)`, nl: `Polen · inkomen 2026 · zelfstandige (B2B)`, fr: `Pologne · revenus 2026 · indépendant (B2B)` },
   lead: {
-    en: `Every tax on a Polish salary in 2026, from what your employer pays to what you can buy. For a regular employment contract (umowa o pracę), taxed at the normal rates.`,
-    nl: `Alle belastingen op een Pools loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. Voor een gewone arbeidsovereenkomst (umowa o pracę), belast tegen de normale tarieven.`,
-    fr: `Tous les prélèvements sur un salaire polonais en 2026, de ce que paie votre employeur à ce que vous pouvez acheter. Pour un contrat de travail classique (umowa o pracę), imposé aux taux normaux.`,
+    en: `Every tax on Polish pay in 2026, from what your employer or client pays to what you can buy. For an employment contract (umowa o pracę), or for working for yourself (B2B).`,
+    nl: `Alle belastingen op een Pools inkomen in 2026, van wat je werkgever of klant betaalt tot wat jij ermee kunt kopen. Voor een arbeidsovereenkomst (umowa o pracę) of als zelfstandige (B2B).`,
+    fr: `Tous les prélèvements sur un revenu polonais en 2026, de ce que paie votre employeur ou votre client à ce que vous pouvez acheter. Pour un contrat de travail (umowa o pracę) ou à votre compte (B2B).`,
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Married, filing one tax return together. The tax is worked out on half of what the couple earns, then doubled. The family allowance looks at the household's income per person.`,
-    nl: `Getrouwd, met één gezamenlijke belastingaangifte. De belasting wordt berekend op de helft van wat het koppel verdient, en dan verdubbeld. De gezinsbijslag kijkt naar het inkomen per persoon in het gezin.`,
-    fr: `Mariés, avec une seule déclaration commune. L'impôt est calculé sur la moitié de ce que gagne le couple, puis doublé. L'allocation familiale regarde le revenu du foyer par personne.`,
+    en: `Married, filing one tax return together. The tax is worked out on half of what the couple earns, then doubled. It isn't allowed when one of you is a freelancer on the lump-sum or flat tax.`,
+    nl: `Getrouwd, met één gezamenlijke belastingaangifte. De belasting wordt berekend op de helft van wat het koppel verdient, en dan verdubbeld. Dat mag niet als een van jullie zelfstandige is met de forfaitaire belasting of de vlaktaks.`,
+    fr: `Mariés, avec une seule déclaration commune. L'impôt est calculé sur la moitié de ce que gagne le couple, puis doublé. Ce n'est pas permis si l'un de vous est indépendant au forfait ou à l'impôt fixe.`,
   },
   partsHint: {
     en: a => `The 800+ child payment gives ${a} a month whatever you earn. It doesn't change your tax rate, so it isn't counted.`,
@@ -92,9 +92,9 @@ window.TAX_STRINGS = {
     fr: `Salaire de député avec sécurité sociale (ZUS), cotisation santé et impôt sur le revenu (PIT), plus l'indemnité parlementaire. Celle-ci est exonérée jusqu'à 3 000 zł par mois, le reste est imposé. Les sommes fixes pour un bureau et un logement ne sont pas comptées. La tête marque le salaire d'un salarié qui donne le même net.`,
   },
   'polTipNote.nbp': {
-    en: `zł 1,379,946 paid in 2024 (the bank's own figure: salary, allowance for the post and bonuses). One news site reported zł 1,591,068 for 2025; the bank hasn't confirmed it yet.`,
-    nl: `zł 1.379.946 uitbetaald in 2024 (het cijfer van de bank zelf: loon, toeslag voor de functie en premies). Eén nieuwssite meldde zł 1.591.068 voor 2025; de bank heeft dat nog niet bevestigd.`,
-    fr: `1 379 946 zł versés en 2024 (chiffre de la banque elle-même : salaire, indemnité de fonction et primes). Un site d'info a annoncé 1 591 068 zł pour 2025 ; la banque ne l'a pas encore confirmé.`,
+    en: `zł 1,591,068 paid in 2025, bonuses included, according to the press. The monthly bonus went up from 130% to 150% of base pay in October 2026.`,
+    nl: `zł 1.591.068 uitbetaald in 2025, premies inbegrepen, volgens de pers. De maandpremie steeg in oktober 2026 van 130% naar 150% van het basisloon.`,
+    fr: `1 591 068 zł versés en 2025, primes comprises, d'après la presse. La prime mensuelle est passée de 130% à 150% du salaire de base en octobre 2026.`,
   },
   'polTipNote.orlen': {
     en: `Fixed pay of zł 1,498,000 agreed for 2025. A bonus of up to 100% of that can come on top, and isn't counted.`,
@@ -111,36 +111,308 @@ window.TAX_STRINGS = {
   'src.pol.min': { en: `Presidential regulation on state officials' pay`, nl: `Presidentieel besluit over de lonen van staatsambten`, fr: `Règlement présidentiel sur la rémunération des hauts responsables` },
   'src.pol.sec': { en: `Presidential regulation on state officials' pay`, nl: `Presidentieel besluit over de lonen van staatsambten`, fr: `Règlement présidentiel sur la rémunération des hauts responsables` },
   'src.pol.mp': { en: `RMF24: MPs' pay in 2026`, nl: `RMF24: loon parlementsleden 2026`, fr: `RMF24 : salaire des députés en 2026` },
-  'src.pol.nbp': { en: `Bankier.pl: NBP president's pay`, nl: `Bankier.pl: loon van de NBP-president`, fr: `Bankier.pl : rémunération du président de la NBP` },
+  'src.pol.nbp': { en: `Money.pl: NBP president's pay`, nl: `Money.pl: loon van de NBP-president`, fr: `Money.pl : rémunération du président de la NBP` },
   'src.pol.orlen': { en: `Money.pl: Orlen board pay`, nl: `Money.pl: loon van het Orlen-bestuur`, fr: `Money.pl : rémunération du directoire d'Orlen` },
-  bracketTop: { en: `32% bracket`, nl: `schijf van 32%`, fr: `tranche à 32%` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why so high between ${a} and ${b}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom zo hoog tussen ${a} en ${b}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi si élevé entre ${a} et ${b} ?` : `Que se passe-t-il aux bas salaires ?`,
+
+  // Freelance (sole trader, B2B)
+  'fl.ryczalt': {
+    en: `Lump sum 12%`,
+    nl: `Forfait 12%`,
+    fr: `Forfait 12%`,
   },
-  trapBody: {
-    en: (a, b, mw) => b
-      ? `Your household's income per person goes above zł 674 a month, the limit for the family allowance. Above it, you lose one zloty of allowance for each zloty of net income. That comes on top of social security (ZUS), the health contribution and income tax (PIT), so the next zloty you earn can leave you almost nothing. The allowance is gone at ${b}. The minimum wage is ${mw}.`
-      : `Social security (13.71%) and the 9% health contribution are taken from the very first zloty. Income tax (PIT) starts once your taxed income passes zł 30,000 a year, so you already pay it at the minimum wage of ${a}. The health contribution can't be taken off your tax.`,
-    nl: (a, b, mw) => b
-      ? `Het inkomen per persoon in je gezin gaat boven zł 674 per maand, de grens voor de gezinsbijslag. Daarboven verlies je één zloty bijslag per zloty netto-inkomen. Dat komt bovenop sociale zekerheid (ZUS), gezondheidsbijdrage en inkomstenbelasting (PIT), dus van de volgende zloty die je verdient, kan bijna niets overblijven. De bijslag is weg bij ${b}. Het minimumloon is ${mw}.`
-      : `Sociale zekerheid (13,71%) en de gezondheidsbijdrage van 9% gaan er al vanaf de eerste zloty af. Inkomstenbelasting (PIT) begint zodra je belast inkomen zł 30.000 per jaar passeert, dus je betaalt ze al op het minimumloon van ${a}. De gezondheidsbijdrage mag niet van je belasting af.`,
-    fr: (a, b, mw) => b
-      ? `Le revenu par personne de votre foyer dépasse 674 zł par mois, la limite de l'allocation familiale. Au-delà, vous perdez un zloty d'allocation par zloty de revenu net. Cela s'ajoute à la sécurité sociale (ZUS), à la cotisation santé et à l'impôt (PIT) : le zloty suivant peut ne vous laisser presque rien. L'allocation disparaît à ${b}. Le salaire minimum est de ${mw}.`
-      : `La sécurité sociale (13,71%) et la cotisation santé de 9% sont prises dès le premier zloty. L'impôt sur le revenu (PIT) commence quand votre revenu imposé dépasse 30 000 zł par an : vous le payez donc déjà au salaire minimum de ${a}. La cotisation santé ne peut pas être déduite de l'impôt.`,
+  'fl.liniowy': {
+    en: `Flat tax 19%`,
+    nl: `Vlaktaks 19%`,
+    fr: `Impôt fixe 19%`,
   },
-  topTitle: {
-    en: (top, end) => `What changes at ${top} and ${end}?`,
-    nl: (top, end) => `Wat verandert er bij ${top} en ${end}?`,
-    fr: (top, end) => `Que se passe-t-il à ${top} et à ${end} ?`,
+  'fl.skala': {
+    en: `Tax scale`,
+    nl: `Belastingschijven`,
+    fr: `Barème`,
   },
-  topBody: {
-    en: (top, end, cap) => `From about ${top} gross, your taxed income passes zł 120,000 a year, and income tax on each extra zloty jumps from 12% to 32%. From ${end}, your pay for the year passes ${cap}, the upper limit for pension and disability contributions. They stop for the rest of the year, so the share taken from the next zloty falls again. The health contribution has no upper limit.`,
-    nl: (top, end, cap) => `Vanaf ongeveer ${top} bruto passeert je belast inkomen zł 120.000 per jaar, en de inkomstenbelasting op elke extra zloty springt van 12% naar 32%. Vanaf ${end} passeert je jaarloon ${cap}, de bovengrens voor pensioen- en arbeidsongeschiktheidsbijdragen. Die stoppen voor de rest van het jaar, dus het deel dat van de volgende zloty afgaat, daalt weer. De gezondheidsbijdrage heeft geen bovengrens.`,
-    fr: (top, end, cap) => `À partir d'environ ${top} brut, votre revenu imposé dépasse 120 000 zł par an, et l'impôt sur chaque zloty en plus passe de 12% à 32%. À partir de ${end}, votre salaire de l'année dépasse ${cap}, le plafond des cotisations retraite et invalidité. Elles s'arrêtent pour le reste de l'année, donc la part prise sur le zloty suivant redescend. La cotisation santé n'a pas de plafond.`,
+  'flHint.ryczalt': {
+    en: `Lump sum on turnover (ryczałt), at the 12% rate for IT services. Full ZUS.`,
+    nl: `Forfait op de omzet (ryczałt), aan het tarief van 12% voor IT-diensten. Volledige ZUS.`,
+    fr: `Forfait sur le chiffre d'affaires (ryczałt), au taux de 12% des services informatiques. ZUS complet.`,
+  },
+  'flHint.liniowy': {
+    en: `19% on your profit (podatek liniowy), whatever you earn. Full ZUS.`,
+    nl: `19% op je winst (podatek liniowy), wat je ook verdient. Volledige ZUS.`,
+    fr: `19% sur votre bénéfice (podatek liniowy), quel que soit le montant. ZUS complet.`,
+  },
+  'flHint.skala': {
+    en: `The same 12% and 32% rates as an employee (skala podatkowa). Full ZUS.`,
+    nl: `Dezelfde tarieven van 12% en 32% als een werknemer (skala podatkowa). Volledige ZUS.`,
+    fr: `Les mêmes taux de 12% et 32% qu'un salarié (skala podatkowa). ZUS complet.`,
+  },
+  'flTip.ryczalt': {
+    en: `You pay 12% of your turnover, after your social contributions and half of your health contribution. No costs can be taken off, so it suits people with few costs. The rate depends on the work: 12% for most software work, 8.5% for many other services, 14% for engineers and architects, 15% for management consulting. No tax-free amount, no child credit, no joint return.`,
+    nl: `Je betaalt 12% van je omzet, na je sociale bijdragen en de helft van je gezondheidsbijdrage. Kosten mag je niet aftrekken, dus het past bij wie weinig kosten heeft. Het tarief hangt af van het werk: 12% voor het meeste softwarewerk, 8,5% voor veel andere diensten, 14% voor ingenieurs en architecten, 15% voor managementadvies. Geen belastingvrij bedrag, geen kinderkorting, geen gezamenlijke aangifte.`,
+    fr: `Vous payez 12% de votre chiffre d'affaires, après vos cotisations sociales et la moitié de la cotisation santé. Aucun frais n'est déductible : ce régime convient à ceux qui en ont peu. Le taux dépend de l'activité : 12% pour la plupart des métiers du logiciel, 8,5% pour beaucoup d'autres services, 14% pour les ingénieurs et architectes, 15% pour le conseil en gestion. Pas de montant non imposé, pas de crédit enfants, pas de déclaration commune.`,
+  },
+  'flTip.liniowy': {
+    en: `You pay 19% of your profit, with no higher rate above it. The health contribution is 4.9% instead of 9%, and part of it is deductible. No tax-free amount, no child credit, no joint return.`,
+    nl: `Je betaalt 19% van je winst, zonder hoger tarief daarboven. De gezondheidsbijdrage is 4,9% in plaats van 9%, en een deel is aftrekbaar. Geen belastingvrij bedrag, geen kinderkorting, geen gezamenlijke aangifte.`,
+    fr: `Vous payez 19% de votre bénéfice, sans taux plus élevé au-delà. La cotisation santé est de 4,9% au lieu de 9%, et une partie est déductible. Pas de montant non imposé, pas de crédit enfants, pas de déclaration commune.`,
+  },
+  'flTip.skala': {
+    en: `Your profit is taxed like a salary: nothing on the first zł 30,000, then 12%, then 32% above zł 120,000. The health contribution is 9% of your profit and isn't deductible. You keep the child credit and the joint return.`,
+    nl: `Je winst wordt belast zoals een loon: niets op de eerste zł 30.000, dan 12%, dan 32% boven zł 120.000. De gezondheidsbijdrage is 9% van je winst en is niet aftrekbaar. Je houdt de kinderkorting en de gezamenlijke aangifte.`,
+    fr: `Votre bénéfice est imposé comme un salaire : rien sur les 30 000 premiers zł, puis 12%, puis 32% au-delà de 120 000 zł. La cotisation santé est de 9% du bénéfice et n'est pas déductible. Vous gardez le crédit enfants et la déclaration commune.`,
+  },
+  'comp.sf': {
+    en: `Social contributions (ZUS)`,
+    nl: `Sociale bijdragen (ZUS)`,
+    fr: `Cotisations sociales (ZUS)`,
+  },
+  'tip.sf': {
+    en: b => `A fixed amount, whatever you invoice. It is worked out on ${b} a month, 60% of the average wage expected for 2026. Voluntary sickness cover and the Labour Fund are included.`,
+    nl: b => `Een vast bedrag, wat je ook factureert. Het wordt berekend op ${b} per maand, 60% van het verwachte gemiddelde loon voor 2026. De vrijwillige ziekteverzekering en het Arbeidsfonds zijn inbegrepen.`,
+    fr: b => `Un montant fixe, quel que soit votre chiffre d'affaires. Il est calculé sur ${b} par mois, 60% du salaire moyen prévu pour 2026. L'assurance maladie facultative et le Fonds du travail sont compris.`,
+  },
+  'tip.nfzLump': {
+    en: (a, b) => `A fixed amount that depends on your turnover for the year, after social contributions: one amount up to ${a}, a second up to ${b}, a third above. Half of it comes off your taxed turnover.`,
+    nl: (a, b) => `Een vast bedrag dat afhangt van je jaaromzet na sociale bijdragen: één bedrag tot ${a}, een tweede tot ${b}, een derde daarboven. De helft gaat van je belaste omzet af.`,
+    fr: (a, b) => `Un montant fixe qui dépend de votre chiffre d'affaires annuel après cotisations sociales : un montant jusqu'à ${a}, un deuxième jusqu'à ${b}, un troisième au-delà. La moitié est déduite du chiffre d'affaires imposé.`,
+  },
+  'tip.nfzInc': {
+    en: (r, min, ded) => `${r} of your profit, and at least ${min} a month. ${ded ? `You can take up to ${ded} a year of it off your taxed profit.` : `It can't be taken off your tax.`}`,
+    nl: (r, min, ded) => `${r} van je winst, en minstens ${min} per maand. ${ded ? `Tot ${ded} per jaar mag van je belaste winst af.` : `Ze mag niet van je belasting af.`}`,
+    fr: (r, min, ded) => `${r} de votre bénéfice, et au moins ${min} par mois. ${ded ? `Vous pouvez en déduire jusqu'à ${ded} par an de votre bénéfice imposé.` : `Elle ne peut pas être déduite de l'impôt.`}`,
+  },
+  'bd.taxableLump': {
+    en: `Taxed turnover`,
+    nl: `Belaste omzet`,
+    fr: `Chiffre d'affaires imposé`,
+  },
+  'bd.taxableSelf': {
+    en: `Taxed profit`,
+    nl: `Belaste winst`,
+    fr: `Bénéfice imposé`,
+  },
+  'tip.taxableSelf': {
+    en: k => k === 'ryczalt' ? `Turnover − social contributions − half of the health contribution. The Labour Fund can't be taken off.` : k === 'liniowy' ? `Turnover − social contributions and Labour Fund − the deductible part of the health contribution.` : `Turnover − social contributions and Labour Fund. The health contribution can't be taken off.`,
+    nl: k => k === 'ryczalt' ? `Omzet − sociale bijdragen − de helft van de gezondheidsbijdrage. Het Arbeidsfonds mag er niet af.` : k === 'liniowy' ? `Omzet − sociale bijdragen en Arbeidsfonds − het aftrekbare deel van de gezondheidsbijdrage.` : `Omzet − sociale bijdragen en Arbeidsfonds. De gezondheidsbijdrage mag er niet af.`,
+    fr: k => k === 'ryczalt' ? `Chiffre d'affaires − cotisations sociales − la moitié de la cotisation santé. Le Fonds du travail n'est pas déductible.` : k === 'liniowy' ? `Chiffre d'affaires − cotisations sociales et Fonds du travail − la part déductible de la cotisation santé.` : `Chiffre d'affaires − cotisations sociales et Fonds du travail. La cotisation santé n'est pas déductible.`,
+  },
+  'tip.netSelf': {
+    en: `What is left once your ZUS, health contribution and tax are paid.`,
+    nl: `Wat overblijft als je ZUS, gezondheidsbijdrage en belasting betaald zijn.`,
+    fr: `Ce qui reste une fois payés le ZUS, la cotisation santé et l'impôt.`,
+  },
+  'bd.apart': {
+    en: `of which joint return lost`,
+    nl: `waarvan verlies gezamenlijke aangifte`,
+    fr: `dont perte de la déclaration commune`,
+  },
+  'tip.apart': {
+    en: `With the lump sum or the flat tax, a couple can't file together. Your partner is taxed alone, and pays more than if you had no income and filed together.`,
+    nl: `Met het forfait of de vlaktaks kan een koppel niet samen aangifte doen. Je partner wordt alleen belast, en betaalt meer dan wanneer jij geen inkomen had en jullie samen aangifte deden.`,
+    fr: `Au forfait ou à l'impôt fixe, un couple ne peut pas déclarer ensemble. Votre conjoint est imposé seul et paie plus que si vous n'aviez aucun revenu et déclariez à deux.`,
+  },
+  'bd.sol': {
+    en: `Solidarity levy`,
+    nl: `Solidariteitsheffing`,
+    fr: `Contribution de solidarité`,
+  },
+  'bd.solIn': {
+    en: `of which solidarity levy`,
+    nl: `waarvan solidariteitsheffing`,
+    fr: `dont contribution de solidarité`,
+  },
+  'tip.sol': {
+    en: (lim, r) => `${r} on the part of your taxable income above ${lim} a year. Each person has their own limit, even on a joint return.`,
+    nl: (lim, r) => `${r} op het deel van je belastbaar inkomen boven ${lim} per jaar. Iedereen heeft een eigen grens, ook bij een gezamenlijke aangifte.`,
+    fr: (lim, r) => `${r} sur la part de votre revenu imposable au-delà de ${lim} par an. Chacun a sa propre limite, même en déclaration commune.`,
+  },
+  'tip.big': {
+    en: lim => `With 4 children or more, each parent pays no income tax on the first ${lim} of work income a year. Social security and the health contribution are still due.`,
+    nl: lim => `Met 4 kinderen of meer betaalt elke ouder geen inkomstenbelasting op de eerste ${lim} arbeidsinkomen per jaar. Sociale zekerheid en gezondheidsbijdrage blijven verschuldigd.`,
+    fr: lim => `Avec 4 enfants ou plus, chaque parent ne paie pas d'impôt sur les premiers ${lim} de revenus du travail par an. La sécurité sociale et la cotisation santé restent dues.`,
+  },
+
+  // Zones on the chart
+  'zone.allowance': {
+    en: `Family allowance fades`,
+    nl: `Gezinsbijslag verdwijnt`,
+    fr: `Allocation qui fond`,
+  },
+  'zoneTitle.allowance': {
+    en: z => `Why is a raise taxed so much up to ${z.to}?`,
+    nl: z => `Waarom gaat er zoveel van opslag af tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse est-elle si taxée jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.allowance': {
+    en: (z, crit, full, min, mw, fl) => `From ${z.from}, your household has more than ${crit} net per person a month. Each extra zloty of net income then takes one zloty off the family allowance (${full} a month at most). It is gone at ${z.to}, once less than ${min} would be left.${fl ? '' : ` The full-time minimum wage is ${mw}.`}`,
+    nl: (z, crit, full, min, mw, fl) => `Vanaf ${z.from} heeft je gezin meer dan ${crit} netto per persoon per maand. Elke extra zloty netto kost dan één zloty gezinsbijslag (hoogstens ${full} per maand). Bij ${z.to} is ze weg, zodra er minder dan ${min} zou overblijven.${fl ? '' : ` Het voltijdse minimumloon is ${mw}.`}`,
+    fr: (z, crit, full, min, mw, fl) => `À partir de ${z.from}, votre foyer dépasse ${crit} nets par personne et par mois. Chaque zloty net en plus retire alors un zloty d'allocation familiale (${full} par mois au maximum). Elle disparaît à ${z.to}, quand il en resterait moins de ${min}.${fl ? '' : ` Le salaire minimum à temps plein est de ${mw}.`}`,
+  },
+  'zone.oneChild': {
+    en: `Child credit lost`,
+    nl: `Kinderkorting weg`,
+    fr: `Crédit enfant perdu`,
+  },
+  'zoneTitle.oneChild': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perdez-vous à ${z.from} ?`,
+  },
+  'zoneBody.oneChild': {
+    en: (z, c, lim) => `With one child, the tax credit of ${c} a year only exists while the parents' taxable income stays under ${lim} a year. One zloty over, and all of it goes at once. With two children or more there is no limit.`,
+    nl: (z, c, lim) => `Met één kind bestaat de belastingkorting van ${c} per jaar alleen zolang het belastbaar inkomen van de ouders onder ${lim} per jaar blijft. Eén zloty erboven en ze valt in één keer weg. Vanaf twee kinderen is er geen grens.`,
+    fr: (z, c, lim) => `Avec un enfant, le crédit d'impôt de ${c} par an n'existe que si le revenu imposable des parents reste sous ${lim} par an. Un zloty de plus, et il disparaît d'un coup. À partir de deux enfants, il n'y a pas de limite.`,
+  },
+  'zone.fixed': {
+    en: `Fixed contributions first`,
+    nl: `Eerst vaste bijdragen`,
+    fr: `Cotisations fixes d'abord`,
+  },
+  'zoneTitle.fixed': {
+    en: z => `Why does nothing stay below ${z.to}?`,
+    nl: z => `Waarom blijft er niets over onder ${z.to}?`,
+    fr: z => `Pourquoi ne reste-t-il rien sous ${z.to} ?`,
+  },
+  'zoneBody.fixed': {
+    en: (z, soc, h) => `Every month you owe ${soc} of social contributions and at least ${h} for health, even without a client. Your first turnover only pays for that. In reality you would owe the difference: the page stops at zero.`,
+    nl: (z, soc, h) => `Elke maand ben je ${soc} sociale bijdragen verschuldigd en minstens ${h} voor gezondheid, ook zonder klant. Je eerste omzet betaalt alleen dat. In werkelijkheid moet je het verschil bijleggen: de pagina stopt bij nul.`,
+    fr: (z, soc, h) => `Chaque mois, vous devez ${soc} de cotisations sociales et au moins ${h} pour la santé, même sans client. Votre premier chiffre d'affaires ne sert qu'à cela. En réalité, vous devriez la différence : la page s'arrête à zéro.`,
+  },
+  'zone.health2': {
+    en: `Second health band`,
+    nl: `Tweede gezondheidsschijf`,
+    fr: `2e palier santé`,
+  },
+  'zoneTitle.health2': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.health2': {
+    en: (z, lim, a, b, y) => `The health contribution is a fixed amount per turnover band. Once your turnover after social contributions passes ${lim} a year, it goes from ${a} to ${b} a month, for the whole year. That is ${y} more a year for one zloty of turnover. Half of it comes off your taxed turnover.`,
+    nl: (z, lim, a, b, y) => `De gezondheidsbijdrage is een vast bedrag per omzetschijf. Zodra je omzet na sociale bijdragen boven ${lim} per jaar komt, gaat ze van ${a} naar ${b} per maand, voor het hele jaar. Dat is ${y} meer per jaar voor één zloty omzet. De helft gaat van je belaste omzet af.`,
+    fr: (z, lim, a, b, y) => `La cotisation santé est un montant fixe par tranche de chiffre d'affaires. Dès que votre chiffre d'affaires après cotisations sociales dépasse ${lim} par an, elle passe de ${a} à ${b} par mois, pour toute l'année. Cela fait ${y} de plus par an pour un zloty de chiffre d'affaires. La moitié est déduite du chiffre d'affaires imposé.`,
+  },
+  'zone.health3': {
+    en: `Third health band`,
+    nl: `Derde gezondheidsschijf`,
+    fr: `3e palier santé`,
+  },
+  'zoneTitle.health3': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.health3': {
+    en: (z, lim, a, b, y) => `The health contribution is a fixed amount per turnover band. Once your turnover after social contributions passes ${lim} a year, it goes from ${a} to ${b} a month, for the whole year. That is ${y} more a year for one zloty of turnover. Half of it comes off your taxed turnover.`,
+    nl: (z, lim, a, b, y) => `De gezondheidsbijdrage is een vast bedrag per omzetschijf. Zodra je omzet na sociale bijdragen boven ${lim} per jaar komt, gaat ze van ${a} naar ${b} per maand, voor het hele jaar. Dat is ${y} meer per jaar voor één zloty omzet. De helft gaat van je belaste omzet af.`,
+    fr: (z, lim, a, b, y) => `La cotisation santé est un montant fixe par tranche de chiffre d'affaires. Dès que votre chiffre d'affaires après cotisations sociales dépasse ${lim} par an, elle passe de ${a} à ${b} par mois, pour toute l'année. Cela fait ${y} de plus par an pour un zloty de chiffre d'affaires. La moitié est déduite du chiffre d'affaires imposé.`,
+  },
+  'zone.ownStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.ownStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.ownStart': {
+    en: (z, r, lim) => `With 4 children or more, your first ${lim} of turnover a year is free of income tax. Above it, the ${r} rate applies.`,
+    nl: (z, r, lim) => `Met 4 kinderen of meer is je eerste ${lim} omzet per jaar vrij van inkomstenbelasting. Daarboven geldt het tarief van ${r}.`,
+    fr: (z, r, lim) => `Avec 4 enfants ou plus, vos premiers ${lim} de chiffre d'affaires par an sont exonérés d'impôt. Au-delà, le taux de ${r} s'applique.`,
+  },
+  'zone.healthUp': {
+    en: `Health above the minimum`,
+    nl: `Gezondheid boven minimum`,
+    fr: `Santé au-delà du minimum`,
+  },
+  'zoneTitle.healthUp': {
+    en: z => `Why does more go from ${z.from}?`,
+    nl: z => `Waarom gaat er meer af vanaf ${z.from}?`,
+    fr: z => `Pourquoi en part-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.healthUp': {
+    en: (z, min, r, k) => `Up to here you pay the minimum health contribution of ${min} a month, so earning more doesn't raise it. Past this point it is ${r} of your profit${k === 'liniowy' ? ', part of which comes off your taxed profit' : ''}.`,
+    nl: (z, min, r, k) => `Tot hier betaal je de minimale gezondheidsbijdrage van ${min} per maand, dus meer verdienen verhoogt ze niet. Voorbij dit punt is ze ${r} van je winst${k === 'liniowy' ? ', waarvan een deel van je belaste winst af mag' : ''}.`,
+    fr: (z, min, r, k) => `Jusqu'ici, vous payez la cotisation santé minimale de ${min} par mois : gagner plus ne l'augmente pas. Au-delà, elle vaut ${r} de votre bénéfice${k === 'liniowy' ? ', dont une partie est déductible du bénéfice imposé' : ''}.`,
+  },
+  'zone.taxStart': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, one, two, way, r, relief, lim) => `${way === 'joint' ? `A couple filing together pays no income tax on its first ${two} of taxable income a year (${one} each).` : way === 'parent' ? `A single parent pays no income tax on the first ${two} of taxable income a year, twice the normal ${one}.` : `The first ${one} of taxable income a year is free of income tax.`}${relief === 'big' ? ` With 4 children or more, the first ${lim} of each parent's work income is exempt on top.` : relief ? ` Under 26, the first ${lim} of pay is exempt on top.` : ''} Past that, the ${r} rate starts.`,
+    nl: (z, one, two, way, r, relief, lim) => `${way === 'joint' ? `Een koppel met gezamenlijke aangifte betaalt geen inkomstenbelasting op de eerste ${two} belastbaar inkomen per jaar (${one} elk).` : way === 'parent' ? `Een alleenstaande ouder betaalt geen inkomstenbelasting op de eerste ${two} belastbaar inkomen per jaar, het dubbele van de gewone ${one}.` : `De eerste ${one} belastbaar inkomen per jaar is vrij van inkomstenbelasting.`}${relief === 'big' ? ` Met 4 kinderen of meer is ook de eerste ${lim} arbeidsinkomen van elke ouder vrijgesteld.` : relief ? ` Onder 26 is ook de eerste ${lim} loon vrijgesteld.` : ''} Daarboven begint het tarief van ${r}.`,
+    fr: (z, one, two, way, r, relief, lim) => `${way === 'joint' ? `Un couple en déclaration commune ne paie pas d'impôt sur ses premiers ${two} de revenu imposable par an (${one} chacun).` : way === 'parent' ? `Un parent isolé ne paie pas d'impôt sur les premiers ${two} de revenu imposable par an, le double des ${one} habituels.` : `Les premiers ${one} de revenu imposable par an ne sont pas imposés.`}${relief === 'big' ? ` Avec 4 enfants ou plus, les premiers ${lim} de revenus du travail de chaque parent sont exonérés en plus.` : relief ? ` Avant 26 ans, les premiers ${lim} de salaire sont exonérés en plus.` : ''} Au-delà, le taux de ${r} commence.`,
+  },
+  'zone.startBoth': {
+    en: `Tax and health start`,
+    nl: `Belasting en gezondheid`,
+    fr: `Impôt et santé démarrent`,
+  },
+  'zoneTitle.startBoth': {
+    en: z => `Why the step near ${z.from}?`,
+    nl: z => `Waarom de sprong rond ${z.from}?`,
+    fr: z => `Pourquoi la marche vers ${z.from} ?`,
+  },
+  'zoneBody.startBoth': {
+    en: (z, one, two, way, r, relief, lim, min) => `Two things start almost together. Your profit is now high enough to pay more than the minimum health contribution of ${min} a month. ${way === 'joint' ? `A couple filing together pays no income tax on its first ${two} of taxable income a year (${one} each).` : way === 'parent' ? `A single parent pays no income tax on the first ${two} of taxable income a year, twice the normal ${one}.` : `The first ${one} of taxable income a year is free of income tax.`}${relief === 'big' ? ` With 4 children or more, the first ${lim} of each parent's work income is exempt on top.` : relief ? ` Under 26, the first ${lim} of pay is exempt on top.` : ''} Past that, the ${r} rate starts.`,
+    nl: (z, one, two, way, r, relief, lim, min) => `Twee dingen beginnen bijna samen. Je winst is nu hoog genoeg om meer dan de minimale gezondheidsbijdrage van ${min} per maand te betalen. ${way === 'joint' ? `Een koppel met gezamenlijke aangifte betaalt geen inkomstenbelasting op de eerste ${two} belastbaar inkomen per jaar (${one} elk).` : way === 'parent' ? `Een alleenstaande ouder betaalt geen inkomstenbelasting op de eerste ${two} belastbaar inkomen per jaar, het dubbele van de gewone ${one}.` : `De eerste ${one} belastbaar inkomen per jaar is vrij van inkomstenbelasting.`}${relief === 'big' ? ` Met 4 kinderen of meer is ook de eerste ${lim} arbeidsinkomen van elke ouder vrijgesteld.` : relief ? ` Onder 26 is ook de eerste ${lim} loon vrijgesteld.` : ''} Daarboven begint het tarief van ${r}.`,
+    fr: (z, one, two, way, r, relief, lim, min) => `Deux choses commencent presque ensemble. Votre bénéfice est assez élevé pour payer plus que la cotisation santé minimale de ${min} par mois. ${way === 'joint' ? `Un couple en déclaration commune ne paie pas d'impôt sur ses premiers ${two} de revenu imposable par an (${one} chacun).` : way === 'parent' ? `Un parent isolé ne paie pas d'impôt sur les premiers ${two} de revenu imposable par an, le double des ${one} habituels.` : `Les premiers ${one} de revenu imposable par an ne sont pas imposés.`}${relief === 'big' ? ` Avec 4 enfants ou plus, les premiers ${lim} de revenus du travail de chaque parent sont exonérés en plus.` : relief ? ` Avant 26 ans, les premiers ${lim} de salaire sont exonérés en plus.` : ''} Au-delà, le taux de ${r} commence.`,
+  },
+  'zone.bracket': {
+    en: `32% rate starts`,
+    nl: `Tarief van 32% begint`,
+    fr: `Début du taux à 32%`,
+  },
+  'zoneTitle.bracket': {
+    en: z => `Why the jump at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi le saut à ${z.from} ?`,
+  },
+  'zoneBody.bracket': {
+    en: (z, one, two, way, lo, hi) => `Income tax goes from ${lo} to ${hi} on each extra zloty. ${way === 'alone' ? `That happens once your taxable income passes ${one} a year.` : way === 'joint' ? `On a joint return, that happens once the couple's taxable income passes ${two} a year.` : `For a single parent, that happens once taxable income passes ${two} a year, twice the normal limit.`}`,
+    nl: (z, one, two, way, lo, hi) => `De inkomstenbelasting gaat van ${lo} naar ${hi} op elke extra zloty. ${way === 'alone' ? `Dat gebeurt zodra je belastbaar inkomen boven ${one} per jaar komt.` : way === 'joint' ? `Bij een gezamenlijke aangifte gebeurt dat zodra het belastbaar inkomen van het koppel boven ${two} per jaar komt.` : `Bij een alleenstaande ouder gebeurt dat zodra het belastbaar inkomen boven ${two} per jaar komt, het dubbele van de gewone grens.`}`,
+    fr: (z, one, two, way, lo, hi) => `L'impôt sur chaque zloty en plus passe de ${lo} à ${hi}. ${way === 'alone' ? `Cela arrive dès que votre revenu imposable dépasse ${one} par an.` : way === 'joint' ? `En déclaration commune, cela arrive dès que le revenu imposable du couple dépasse ${two} par an.` : `Pour un parent isolé, cela arrive dès que le revenu imposable dépasse ${two} par an, le double de la limite habituelle.`}`,
+  },
+  'zone.ceiling': {
+    en: `ZUS ceiling`,
+    nl: `ZUS-plafond`,
+    fr: `Plafond ZUS`,
+  },
+  'zoneTitle.ceiling': {
+    en: z => `Why does the tax drop at ${z.from}?`,
+    nl: z => `Waarom zakt de belasting bij ${z.from}?`,
+    fr: z => `Pourquoi la taxation baisse-t-elle à ${z.from} ?`,
+  },
+  'zoneBody.ceiling': {
+    en: (z, cap, ee, er) => `Pension and disability contributions stop once your pay for the year reaches ${cap}. Above that, you no longer pay ${ee} and your employer no longer pays ${er}. Part of the gain goes back in income tax, because less is deducted. Sickness, health and the Labour Fund have no ceiling.`,
+    nl: (z, cap, ee, er) => `De bijdragen voor pensioen en arbeidsongeschiktheid stoppen zodra je jaarloon ${cap} bereikt. Daarboven betaal jij geen ${ee} meer en je werkgever geen ${er}. Een deel van de winst gaat terug naar de inkomstenbelasting, omdat er minder wordt afgetrokken. Ziekte, gezondheid en het Arbeidsfonds hebben geen plafond.`,
+    fr: (z, cap, ee, er) => `Les cotisations retraite et invalidité s'arrêtent quand votre salaire de l'année atteint ${cap}. Au-delà, vous ne payez plus ${ee} et votre employeur ne paie plus ${er}. Une partie du gain repart en impôt, car il y a moins à déduire. La maladie, la santé et le Fonds du travail n'ont pas de plafond.`,
+  },
+  'zone.solidarity': {
+    en: `Solidarity levy`,
+    nl: `Solidariteitsheffing`,
+    fr: `Solidarité`,
+  },
+  'zoneTitle.solidarity': {
+    en: z => `What is added from ${z.from}?`,
+    nl: z => `Wat komt erbij vanaf ${z.from}?`,
+    fr: z => `Qu'est-ce qui s'ajoute à partir de ${z.from} ?`,
+  },
+  'zoneBody.solidarity': {
+    en: (z, lim, r) => `A solidarity levy of ${r} is due on taxable income above ${lim} a year. It pays for support for people with disabilities. Each person has their own limit, even on a joint return.`,
+    nl: (z, lim, r) => `Op belastbaar inkomen boven ${lim} per jaar komt een solidariteitsheffing van ${r}. Ze betaalt steun voor mensen met een handicap. Iedereen heeft een eigen grens, ook bij een gezamenlijke aangifte.`,
+    fr: (z, lim, r) => `Une contribution de solidarité de ${r} est due sur le revenu imposable au-delà de ${lim} par an. Elle finance l'aide aux personnes handicapées. Chacun a sa propre limite, même en déclaration commune.`,
   },
 
   // Tax components
@@ -172,9 +444,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples and parents`, nl: `Koppels en ouders`, fr: `Couples et parents` },
   'tip.joint': {
-    en: `A married couple can file one return. The tax is worked out on half of what they earn together, then doubled. That helps when one earns much more than the other. A single parent can do the same with their child. Here, your tax is the household's tax minus what it would pay if you earned nothing.`,
-    nl: `Een getrouwd koppel kan één aangifte doen. De belasting wordt berekend op de helft van wat ze samen verdienen, en dan verdubbeld. Dat helpt als de ene veel meer verdient dan de andere. Een alleenstaande ouder kan hetzelfde doen met het kind. Hier is jouw belasting die van het gezin min wat het zou betalen als jij niets verdiende.`,
-    fr: `Un couple marié peut faire une seule déclaration. L'impôt est calculé sur la moitié de ce qu'ils gagnent ensemble, puis doublé. Cela aide quand l'un gagne beaucoup plus que l'autre. Un parent isolé peut faire de même avec son enfant. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien.`,
+    en: `A married couple can file one return. The tax is worked out on half of what they earn together, then doubled. That helps when one earns much more than the other: with one income, the tax-free amount and the 12% band both count twice. A single parent can do the same with their child. A freelancer on the lump-sum or flat tax can't, and their partner then files alone. Here, your tax is the household's tax minus what it would pay if you earned nothing.`,
+    nl: `Een getrouwd koppel kan één aangifte doen. De belasting wordt berekend op de helft van wat ze samen verdienen, en dan verdubbeld. Dat helpt als de ene veel meer verdient dan de andere: met één inkomen tellen het belastingvrije bedrag en de schijf van 12% allebei dubbel. Een alleenstaande ouder kan hetzelfde doen met het kind. Een zelfstandige met de forfaitaire belasting of de vlaktaks kan dat niet, en de partner doet dan alleen aangifte. Hier is jouw belasting die van het gezin min wat het zou betalen als jij niets verdiende.`,
+    fr: `Un couple marié peut faire une seule déclaration. L'impôt est calculé sur la moitié de ce qu'ils gagnent ensemble, puis doublé. Cela aide quand l'un gagne beaucoup plus que l'autre : avec un seul revenu, le montant non imposé et la tranche à 12% comptent deux fois. Un parent isolé peut faire de même avec son enfant. Un indépendant au forfait ou à l'impôt fixe ne peut pas, et son conjoint déclare alors seul. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien.`,
   },
   'tip.paToggle': {
     en: (crit, amt) => `A monthly payment for low-income families, about ${amt} per child (zł 95 to zł 135 depending on age). You get it when the household earns less than ${crit} per person per month. It really looks at last year's income; here this year's pay is used. Extras (single parent, big family, start of school) are left out.`,
@@ -219,16 +491,17 @@ window.TAX_STRINGS = {
     fr: calc => `Salaire brut − votre sécurité sociale (ZUS) − le forfait pour frais de travail${calc}. La cotisation santé ne peut pas être déduite.`,
   },
   'tip.irShort': {
-    en: `12% on taxed income up to zł 120,000, 32% above, minus zł 3,600 (so the first zł 30,000 is tax-free). Then the tax credit for children comes off.`,
-    nl: `12% op belast inkomen tot zł 120.000, 32% daarboven, min zł 3.600 (dus de eerste zł 30.000 is belastingvrij). Daarna gaat de belastingkorting voor kinderen eraf.`,
-    fr: `12% sur le revenu imposé jusqu'à 120 000 zł, 32% au-delà, moins 3 600 zł (les 30 000 premiers zł ne sont donc pas imposés). Puis le crédit d'impôt pour enfants est retiré.`,
+    en: `12% on taxed income up to zł 120,000, 32% above, minus zł 3,600 (so the first zł 30,000 is tax-free). Then the tax credit for children comes off. Above zł 1,000,000 a year, a solidarity levy of 4% is added.`,
+    nl: `12% op belast inkomen tot zł 120.000, 32% daarboven, min zł 3.600 (dus de eerste zł 30.000 is belastingvrij). Daarna gaat de belastingkorting voor kinderen eraf. Boven zł 1.000.000 per jaar komt er een solidariteitsheffing van 4% bij.`,
+    fr: `12% sur le revenu imposé jusqu'à 120 000 zł, 32% au-delà, moins 3 600 zł (les 30 000 premiers zł ne sont donc pas imposés). Puis le crédit d'impôt pour enfants est retiré. Au-delà de 1 000 000 zł par an, une contribution de solidarité de 4% s'ajoute.`,
   },
   'tip.irM': {
-    en: m => m === 'joint' ? `Married couple filing together: the tax on half of what they earn together, doubled.` : m === 'parent' ? `Single parent filing with their child: the tax on half of your income, doubled.` : `Filing alone, at the 2026 rates.`,
-    nl: m => m === 'joint' ? `Getrouwd koppel met gezamenlijke aangifte: de belasting op de helft van wat ze samen verdienen, verdubbeld.` : m === 'parent' ? `Alleenstaande ouder met aangifte samen met het kind: de belasting op de helft van je inkomen, verdubbeld.` : `Eigen aangifte, tegen de tarieven van 2026.`,
-    fr: m => m === 'joint' ? `Couple marié en déclaration commune : l'impôt sur la moitié de ce qu'ils gagnent ensemble, doublé.` : m === 'parent' ? `Parent isolé déclarant avec son enfant : l'impôt sur la moitié de vos revenus, doublé.` : `Déclaration seule, au barème 2026.`,
+    en: m => ({ joint: `Married couple filing together: the tax on half of what they earn together, doubled.`, parent: `Single parent filing with their child: the tax on half of your income, doubled.`, ryczalt: `Lump-sum tax on your turnover, on a return of your own. A partner files alone.`, liniowy: `Flat tax on your profit, on a return of your own. A partner files alone.` })[m] || `Each person at the 2026 rates.`,
+    nl: m => ({ joint: `Getrouwd koppel met gezamenlijke aangifte: de belasting op de helft van wat ze samen verdienen, verdubbeld.`, parent: `Alleenstaande ouder met aangifte samen met het kind: de belasting op de helft van je inkomen, verdubbeld.`, ryczalt: `Forfaitaire belasting op je omzet, in een eigen aangifte. Een partner doet alleen aangifte.`, liniowy: `Vlaktaks op je winst, in een eigen aangifte. Een partner doet alleen aangifte.` })[m] || `Elke persoon tegen de tarieven van 2026.`,
+    fr: m => ({ joint: `Couple marié en déclaration commune : l'impôt sur la moitié de ce qu'ils gagnent ensemble, doublé.`, parent: `Parent isolé déclarant avec son enfant : l'impôt sur la moitié de vos revenus, doublé.`, ryczalt: `Impôt forfaitaire sur votre chiffre d'affaires, dans une déclaration à part. Le conjoint déclare seul.`, liniowy: `Impôt fixe sur votre bénéfice, dans une déclaration à part. Le conjoint déclare seul.` })[m] || `Chacun au barème 2026.`,
   },
   'tip.irIncome': { en: `Taxable income`, nl: `Belastbaar inkomen`, fr: `Revenu imposable` },
+  'tip.irPartner': { en: `Partner's taxable income`, nl: `Belastbaar inkomen van je partner`, fr: `Revenu imposable du conjoint` },
   'tip.irReduction': { en: `Amount taken off the tax`, nl: `Bedrag dat van de belasting afgaat`, fr: `Montant retiré de l'impôt` },
   'tip.irBase': { en: `PIT before credits`, nl: `PIT vóór kortingen`, fr: `PIT avant crédits` },
   'tip.irHousehold': { en: `Household PIT`, nl: `PIT van het gezin`, fr: `PIT du foyer` },
@@ -301,17 +574,20 @@ window.TAX_STRINGS = {
     en: br => ({ h: `4 · Income tax (PIT)`, li: [
       `Rates on taxed income (gross − social security − zł 3,000 flat for work costs), with the zł 3,600 discount already included:${br}`,
       `Married couples filing together, and single parents: the tax on half the income, doubled.`,
-      `Under 26: pay up to <span class="num">zł 85,528</span> a year has no income tax.`,
+      `Under 26, or with 4 children or more: pay up to <span class="num">zł 85,528</span> a year has no income tax.`,
+      `Solidarity levy: <span class="num">4%</span> on taxable income above <span class="num">zł 1,000,000</span> a year, per person.`,
     ] }),
     nl: br => ({ h: `4 · Inkomstenbelasting (PIT)`, li: [
       `Tarieven op belast inkomen (bruto − sociale zekerheid − zł 3.000 vast voor werkkosten), met de korting van zł 3.600 er al in verwerkt:${br}`,
       `Getrouwde koppels met gezamenlijke aangifte, en alleenstaande ouders: de belasting op de helft van het inkomen, verdubbeld.`,
-      `Onder 26: op loon tot <span class="num">zł 85.528</span> per jaar betaal je geen inkomstenbelasting.`,
+      `Onder 26, of met 4 kinderen of meer: op loon tot <span class="num">zł 85.528</span> per jaar betaal je geen inkomstenbelasting.`,
+      `Solidariteitsheffing: <span class="num">4%</span> op belastbaar inkomen boven <span class="num">zł 1.000.000</span> per jaar, per persoon.`,
     ] }),
     fr: br => ({ h: `4 · Impôt sur le revenu (PIT)`, li: [
       `Taux sur le revenu imposé (brut − sécurité sociale − 3 000 zł fixes de frais de travail), avec la réduction de 3 600 zł déjà incluse :${br}`,
       `Couples mariés en déclaration commune, et parents isolés : l'impôt sur la moitié des revenus, doublé.`,
-      `Moins de 26 ans : pas d'impôt sur le revenu jusqu'à <span class="num">85 528 zł</span> de salaire par an.`,
+      `Moins de 26 ans, ou 4 enfants ou plus : pas d'impôt sur le revenu jusqu'à <span class="num">85 528 zł</span> de salaire par an.`,
+      `Contribution de solidarité : <span class="num">4%</span> du revenu imposable au-delà de <span class="num">1 000 000 zł</span> par an, par personne.`,
     ] }),
   },
   'ref.child': {
@@ -370,18 +646,38 @@ window.TAX_STRINGS = {
       `Salaire de député <span class="num">13 871,94 zł</span> (80% d'un vice-ministre) + indemnité parlementaire <span class="num">4 334,98 zł</span> (25%), exonérée jusqu'à 3 000 zł par mois.`,
     ] },
   },
+  'ref.freelance': {
+    en: { h: `9 · Freelancer (sole trader)`, li: [
+      `Full ZUS: <span class="num">zł 1,926.76</span> a month, sickness cover (<span class="num">zł 138.47</span>, voluntary) and Labour Fund (<span class="num">zł 138.47</span>) included.`,
+      `Lump sum: <span class="num">12%</span> of turnover for IT services, up to zł 8,517,200 a year. Health <span class="num">zł 498.35</span>, <span class="num">zł 830.58</span> or <span class="num">zł 1,495.04</span> a month (turnover up to zł 60,000, up to zł 300,000, above).`,
+      `Flat tax: <span class="num">19%</span> of profit. Health <span class="num">4.9%</span>, deductible up to <span class="num">zł 14,100</span> a year.`,
+      `Tax scale: <span class="num">12%</span> and <span class="num">32%</span>, as in 4. Health <span class="num">9%</span>, not deductible. Minimum health on profit: <span class="num">zł 432.54</span> a month.`,
+    ] },
+    nl: { h: `9 · Zelfstandige (eenmanszaak)`, li: [
+      `Volledige ZUS: <span class="num">zł 1.926,76</span> per maand, met ziekteverzekering (<span class="num">zł 138,47</span>, vrijwillig) en Arbeidsfonds (<span class="num">zł 138,47</span>) inbegrepen.`,
+      `Forfait: <span class="num">12%</span> van de omzet voor IT-diensten, tot zł 8.517.200 per jaar. Gezondheid <span class="num">zł 498,35</span>, <span class="num">zł 830,58</span> of <span class="num">zł 1.495,04</span> per maand (omzet tot zł 60.000, tot zł 300.000, daarboven).`,
+      `Vlaktaks: <span class="num">19%</span> van de winst. Gezondheid <span class="num">4,9%</span>, aftrekbaar tot <span class="num">zł 14.100</span> per jaar.`,
+      `Belastingschijven: <span class="num">12%</span> en <span class="num">32%</span>, zoals in 4. Gezondheid <span class="num">9%</span>, niet aftrekbaar. Minimum voor gezondheid op winst: <span class="num">zł 432,54</span> per maand.`,
+    ] },
+    fr: { h: `9 · Indépendant (entreprise individuelle)`, li: [
+      `ZUS complet : <span class="num">1 926,76 zł</span> par mois, assurance maladie (<span class="num">138,47 zł</span>, facultative) et Fonds du travail (<span class="num">138,47 zł</span>) compris.`,
+      `Forfait : <span class="num">12%</span> du chiffre d'affaires pour les services informatiques, jusqu'à 8 517 200 zł par an. Santé <span class="num">498,35 zł</span>, <span class="num">830,58 zł</span> ou <span class="num">1 495,04 zł</span> par mois (chiffre d'affaires jusqu'à 60 000 zł, jusqu'à 300 000 zł, au-delà).`,
+      `Impôt fixe : <span class="num">19%</span> du bénéfice. Santé <span class="num">4,9%</span>, déductible jusqu'à <span class="num">14 100 zł</span> par an.`,
+      `Barème : <span class="num">12%</span> et <span class="num">32%</span>, comme au point 4. Santé <span class="num">9%</span>, non déductible. Minimum santé sur le bénéfice : <span class="num">432,54 zł</span> par mois.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Working for yourself (B2B, 19% flat tax, simplified flat rates) and civil-law contracts (zlecenie, dzieło). Only a regular employment contract is calculated.`,
-      `The PPK workplace pension savings (2% from you, 1.5% from the employer, you can opt out), the higher zł 300 work-cost amount, other tax breaks (4+ children, moving back to Poland, working pensioners), perks like a company car, extras on the family allowance, and housing benefit.`,
+      `Civil-law contracts (zlecenie, dzieło), and the reduced ZUS for new or small businesses.`,
+      `The PPK workplace pension savings (2% from you, 1.5% from the employer, you can opt out), the higher zł 300 work-cost amount, other tax breaks (moving back to Poland, working pensioners), perks like a company car, extras on the family allowance, and housing benefit.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Werken als zelfstandige (B2B, vlaktaks van 19%, vereenvoudigde vaste tarieven) en burgerrechtelijke contracten (zlecenie, dzieło). Alleen een gewone arbeidsovereenkomst wordt berekend.`,
-      `Het PPK-pensioensparen via het werk (2% van jou, 1,5% van de werkgever, je kunt uitstappen), het hogere vaste bedrag van zł 300 voor werkkosten, andere belastingvoordelen (4+ kinderen, terugkeer naar Polen, werkende gepensioneerden), voordelen zoals een auto van de zaak, extra's op de gezinsbijslag, en huursteun.`,
+      `Burgerrechtelijke contracten (zlecenie, dzieło), en de verlaagde ZUS voor nieuwe of kleine zaken.`,
+      `Het PPK-pensioensparen via het werk (2% van jou, 1,5% van de werkgever, je kunt uitstappen), het hogere vaste bedrag van zł 300 voor werkkosten, andere belastingvoordelen (terugkeer naar Polen, werkende gepensioneerden), voordelen zoals een auto van de zaak, extra's op de gezinsbijslag, en huursteun.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Le travail à son compte (B2B, impôt fixe de 19%, forfaits simplifiés) et les contrats de droit civil (zlecenie, dzieło). Seul un contrat de travail classique est calculé.`,
-      `L'épargne retraite d'entreprise PPK (2% de votre part, 1,5% de l'employeur, vous pouvez en sortir), le forfait majoré de 300 zł pour frais de travail, les autres avantages fiscaux (4 enfants et plus, retour en Pologne, retraités qui travaillent), les avantages comme une voiture de société, les suppléments de l'allocation familiale et l'aide au logement.`,
+      `Les contrats de droit civil (zlecenie, dzieło), et le ZUS réduit des entreprises nouvelles ou petites.`,
+      `L'épargne retraite d'entreprise PPK (2% de votre part, 1,5% de l'employeur, vous pouvez en sortir), le forfait majoré de 300 zł pour frais de travail, les autres avantages fiscaux (retour en Pologne, retraités qui travaillent), les avantages comme une voiture de société, les suppléments de l'allocation familiale et l'aide au logement.`,
     ] },
   },
 
@@ -400,26 +696,40 @@ window.TAX_STRINGS = {
   'src.pit': { en: `podatki.gov.pl: PIT`, nl: `podatki.gov.pl: PIT`, fr: `podatki.gov.pl : PIT` },
   'src.zus': { en: `ZUS: contribution rates`, nl: `ZUS: bijdragevoeten`, fr: `ZUS : taux de cotisation` },
   'src.cap': { en: `Ministry notice: 2026 contribution ceiling`, nl: `Ministeriële bekendmaking: bijdrageplafond 2026`, fr: `Avis ministériel : plafond des cotisations 2026` },
-  'src.zr': { en: `gov.pl: family allowance`, nl: `gov.pl: gezinsbijslag`, fr: `gov.pl : allocation familiale` },
+  'src.zr': {
+    en: `Family benefits act, consolidated text`,
+    nl: `Wet op de gezinsbijslagen, gecoördineerde tekst`,
+    fr: `Loi sur les prestations familiales, texte consolidé`,
+  },
   'src.b800': { en: `gov.pl: 800+`, nl: `gov.pl: 800+`, fr: `gov.pl : 800+` },
   'src.minWage': { en: `gov.pl: minimum wage 2026`, nl: `gov.pl: minimumloon 2026`, fr: `gov.pl : salaire minimum 2026` },
-  'src.gus': { en: `GUS: average wage 2025`, nl: `GUS: gemiddeld loon 2025`, fr: `GUS : salaire moyen 2025` },
-  'src.median': { en: `Money.pl: GUS median wage (October 2024)`, nl: `Money.pl: mediaanloon GUS (oktober 2024)`, fr: `Money.pl : salaire médian GUS (octobre 2024)` },
+  'src.gus': {
+    en: `GUS: average wage, 3rd quarter 2026`,
+    nl: `GUS: gemiddeld loon, 3de kwartaal 2026`,
+    fr: `GUS : salaire moyen, 3e trimestre 2026`,
+  },
+  'src.median': {
+    en: `GUS: median wage, June 2026`,
+    nl: `GUS: mediaanloon, juni 2026`,
+    fr: `GUS : salaire médian, juin 2026`,
+  },
   'src.vat': { en: `podatki.gov.pl: VAT`, nl: `podatki.gov.pl: btw`, fr: `podatki.gov.pl : TVA` },
+  'src.lump': { en: `Lump-sum tax act (ryczałt)`, nl: `Wet op de forfaitaire belasting (ryczałt)`, fr: `Loi sur l'impôt forfaitaire (ryczałt)` },
+  'src.healthCap': { en: `Finance Minister: health deduction limit 2026`, nl: `Minister van Financiën: aftrekgrens gezondheidsbijdrage 2026`, fr: `Ministre des Finances : plafond de déduction santé 2026` },
   'src.reg': { en: `the presidential regulation on state officials' pay`, nl: `het presidentieel besluit over de lonen van staatsambten`, fr: `le règlement présidentiel sur la rémunération des hauts responsables` },
   'src.budget': { en: `Budget act 2026 (base amount)`, nl: `Begrotingswet 2026 (basisbedrag)`, fr: `Loi de finances 2026 (montant de base)` },
   'src.mpPay': { en: `RMF24: MPs' pay 2026`, nl: `RMF24: loon parlementsleden 2026`, fr: `RMF24 : salaire des députés 2026` },
 
   // Known gaps
   'gap.zr': {
-    en: `Family allowance: zł 124 a month per child (the middle of zł 95 to zł 135, depending on age) and the zł 674 per person limit come from other websites, not from the law itself. The real check uses last year's income; here this year's pay is used.`,
-    nl: `Gezinsbijslag: zł 124 per maand per kind (het midden van zł 95 tot zł 135, naargelang de leeftijd) en de grens van zł 674 per persoon komen van andere websites, niet uit de wet zelf. De echte toets kijkt naar het inkomen van vorig jaar; hier wordt het loon van dit jaar gebruikt.`,
-    fr: `Allocation familiale : 124 zł par mois et par enfant (le milieu de 95 à 135 zł selon l'âge) et la limite de 674 zł par personne viennent d'autres sites, pas de la loi elle-même. Le vrai calcul regarde les revenus de l'année précédente ; ici, le salaire de l'année est utilisé.`,
+    en: `Family allowance: zł 124 a month per child, the amount for ages 5 to 18 (zł 95 below, zł 135 above). The real check uses last year's income; here this year's pay is used.`,
+    nl: `Gezinsbijslag: zł 124 per maand per kind, het bedrag voor 5 tot 18 jaar (zł 95 eronder, zł 135 erboven). De echte toets kijkt naar het inkomen van vorig jaar; hier wordt het inkomen van dit jaar gebruikt.`,
+    fr: `Allocation familiale : 124 zł par mois et par enfant, le montant de 5 à 18 ans (95 zł avant, 135 zł après). Le vrai calcul regarde les revenus de l'année précédente ; ici, ceux de l'année sont utilisés.`,
   },
   'gap.accident': {
-    en: `Work-accident insurance at 1.67% is the rate for employers with up to 9 insured people (from other websites). Bigger employers get their own rate, from 0.67% to 3.33%.`,
-    nl: `De ongevallenverzekering van 1,67% is het tarief voor werkgevers met hoogstens 9 verzekerden (van andere websites). Grotere werkgevers krijgen een eigen tarief, van 0,67% tot 3,33%.`,
-    fr: `L'assurance accidents du travail à 1,67% est le taux des employeurs de 9 assurés au plus (d'après d'autres sites). Les plus grands employeurs ont leur propre taux, de 0,67% à 3,33%.`,
+    en: `Work-accident insurance at 1.67% is the rate for employers with up to 9 insured people. Bigger employers get their own rate, from 0.67% to 3.33%.`,
+    nl: `De ongevallenverzekering van 1,67% is het tarief voor werkgevers met hoogstens 9 verzekerden. Grotere werkgevers krijgen een eigen tarief, van 0,67% tot 3,33%.`,
+    fr: `L'assurance accidents du travail à 1,67% est le taux des employeurs de 9 assurés au plus. Les plus grands employeurs ont leur propre taux, de 0,67% à 3,33%.`,
   },
   'gap.labourFund': {
     en: `The Labour Fund (2.45%) is counted on all pay. It isn't really due on pay below the minimum wage or for older workers, but that isn't applied here.`,
@@ -436,15 +746,35 @@ window.TAX_STRINGS = {
     nl: `De belasting wordt voor het hele jaar berekend, zoals in de jaarlijkse aangifte. Het bedrag dat elke maand van je loon gaat, is wat anders, en het verschil wordt in het voorjaar verrekend.`,
     fr: `L'impôt est calculé sur toute l'année, comme dans la déclaration annuelle. Le montant retenu chaque mois sur la fiche de paie est un peu différent, et l'écart est régularisé au printemps.`,
   },
+  'gap.freelance': {
+    en: `Freelancers: full ZUS with voluntary sickness cover, no start-up relief and no real costs. The minimum health contribution is counted at zł 432.54 for all 12 months, though January 2026 was still at zł 314.96. The lump sum and the flat tax aren't allowed if you do the same work for your employer of this year.`,
+    nl: `Zelfstandigen: volledige ZUS met vrijwillige ziekteverzekering, zonder startersvoordeel en zonder echte kosten. De minimale gezondheidsbijdrage telt aan zł 432,54 voor alle 12 maanden, al was januari 2026 nog zł 314,96. Het forfait en de vlaktaks mogen niet als je hetzelfde werk doet voor je werkgever van dit jaar.`,
+    fr: `Indépendants : ZUS complet avec assurance maladie facultative, sans aide au démarrage et sans frais réels. La cotisation santé minimale est comptée à 432,54 zł sur 12 mois, alors que janvier 2026 était encore à 314,96 zł. Le forfait et l'impôt fixe sont interdits si vous faites le même travail pour votre employeur de l'année.`,
+  },
+  'gap.lumpRate': {
+    en: `The lump sum is worked out at 12%, the rate for most software work. Other jobs have another rate (8.5%, 14%, 15%), which isn't calculated.`,
+    nl: `Het forfait is berekend aan 12%, het tarief voor het meeste softwarewerk. Andere beroepen hebben een ander tarief (8,5%, 14%, 15%), dat niet wordt berekend.`,
+    fr: `Le forfait est calculé à 12%, le taux de la plupart des métiers du logiciel. D'autres activités ont un autre taux (8,5%, 14%, 15%), non calculé.`,
+  },
+  'gap.lumpAllowance': {
+    en: `With the lump sum, the family allowance really looks at an income table published by the ministry. Here your real net income is used. We also assume that a freelancer on the lump sum or flat tax gets no child credit without a partner's salary.`,
+    nl: `Bij het forfait kijkt de gezinsbijslag in werkelijkheid naar een inkomenstabel van het ministerie. Hier wordt je echte netto-inkomen gebruikt. We nemen ook aan dat een zelfstandige met forfait of vlaktaks geen kinderkorting krijgt zonder het loon van een partner.`,
+    fr: `Au forfait, l'allocation familiale se base en réalité sur un tableau de revenus publié par le ministère. Ici, votre vrai revenu net est utilisé. On suppose aussi qu'un indépendant au forfait ou à l'impôt fixe n'a pas de crédit enfants sans le salaire d'un conjoint.`,
+  },
   'gap.check': {
-    en: `No net pay was checked against an official Polish calculator.`,
-    nl: `Geen enkel nettoloon werd nagekeken met een officiële Poolse rekenmodule.`,
-    fr: `Aucun net n'a été vérifié avec un simulateur officiel polonais.`,
+    en: `No net was checked against an official Polish calculator. The minimum wage net (zł 3,606) and the freelance nets match commercial calculators.`,
+    nl: `Geen enkel netto werd nagekeken met een officiële Poolse rekenmodule. Het netto van het minimumloon (zł 3.606) en de netto's van zelfstandigen kloppen met commerciële rekenmodules.`,
+    fr: `Aucun net n'a été vérifié avec un simulateur officiel polonais. Le net du salaire minimum (3 606 zł) et ceux des indépendants concordent avec des simulateurs privés.`,
+  },
+  'gap.y2027': {
+    en: `From 2027: minimum wage zł 4,950, ZUS ceiling zł 300,990, health deduction limit zł 15,100 for the flat tax. The planned new tax scale was vetoed, so the 12% and 32% rates stay.`,
+    nl: `Vanaf 2027: minimumloon zł 4.950, ZUS-plafond zł 300.990, aftrekgrens gezondheidsbijdrage zł 15.100 voor de vlaktaks. De geplande nieuwe belastingschalen kregen een veto, dus de tarieven van 12% en 32% blijven.`,
+    fr: `À partir de 2027 : salaire minimum 4 950 zł, plafond ZUS 300 990 zł, plafond de déduction santé 15 100 zł pour l'impôt fixe. Le nouveau barème prévu a fait l'objet d'un veto : les taux de 12% et 32% restent.`,
   },
   'gap.wages': {
-    en: `The reference wages are older than 2026. The median (zł 6,856.75: half of workers earn more, half less) is from October 2024, reported by the press. The average (zł 8,903.56) is for 2025.`,
-    nl: `De referentielonen zijn ouder dan 2026. De mediaan (zł 6.856,75: de helft van de werknemers verdient meer, de helft minder) is van oktober 2024, via de pers. Het gemiddelde (zł 8.903,56) geldt voor 2025.`,
-    fr: `Les salaires de référence sont antérieurs à 2026. La médiane (6 856,75 zł : la moitié des salariés gagne plus, l'autre moitié moins) date d'octobre 2024, d'après la presse. La moyenne (8 903,56 zł) vaut pour 2025.`,
+    en: `The reference wages aren't from the same period: the median (zł 7,574.76) is for June 2026, the average (zł 9,317.01) for the third quarter of 2026.`,
+    nl: `De referentielonen gelden niet voor dezelfde periode: de mediaan (zł 7.574,76) is van juni 2026, het gemiddelde (zł 9.317,01) van het derde kwartaal van 2026.`,
+    fr: `Les salaires de référence ne portent pas sur la même période : la médiane (7 574,76 zł) date de juin 2026, la moyenne (9 317,01 zł) du troisième trimestre 2026.`,
   },
   'gap.mpInsurance': {
     en: `MPs are treated like employees for social security, sickness insurance included, but pay nothing to the Labour Fund since they aren't employees. Both are our assumptions, not confirmed in the law.`,
@@ -462,9 +792,9 @@ window.TAX_STRINGS = {
     fr: `La paie des ministres ne compte ici que le salaire de base et l'indemnité de fonction. La prime d'ancienneté, jusqu'à 20%, est omise : la plupart gagnent donc plus que ce qui est affiché.`,
   },
   'gap.nbp': {
-    en: `Central bank president: zł 1,379,946 for 2024 is the bank's own figure. zł 1,591,068 for 2025 comes from only one news site.`,
-    nl: `President van de centrale bank: zł 1.379.946 voor 2024 is het cijfer van de bank zelf. zł 1.591.068 voor 2025 komt van maar één nieuwssite.`,
-    fr: `Président de la banque centrale : 1 379 946 zł pour 2024 est le chiffre de la banque elle-même. 1 591 068 zł pour 2025 ne vient que d'un seul site d'info.`,
+    en: `Central bank president: zł 1,591,068 for 2025 comes from the press. The bank's own page couldn't be read, and another outlet gives zł 1,591,689.`,
+    nl: `President van de centrale bank: zł 1.591.068 voor 2025 komt uit de pers. De pagina van de bank zelf konden we niet lezen, en een andere krant geeft zł 1.591.689.`,
+    fr: `Président de la banque centrale : 1 591 068 zł pour 2025 vient de la presse. La page de la banque n'a pas pu être lue, et un autre média donne 1 591 689 zł.`,
   },
   'gap.orlen': {
     en: `Orlen CEO: the zł 1,498,000 fixed pay agreed for 2025, from the press. We didn't find the 2025 pay report, and the bonus isn't counted.`,
@@ -472,8 +802,8 @@ window.TAX_STRINGS = {
     fr: `PDG d'Orlen : la rémunération fixe de 1 498 000 zł convenue pour 2025, d'après la presse. Nous n'avons pas trouvé le rapport de rémunération 2025, et le bonus n'est pas compté.`,
   },
   'gap.notIncl': {
-    en: `Working for yourself, civil-law contracts, PPK pension savings and several tax breaks aren't calculated: see "What's not included" above.`,
-    nl: `Werken als zelfstandige, burgerrechtelijke contracten, PPK-pensioensparen en verschillende belastingvoordelen worden niet berekend: zie "Wat niet is meegerekend" hierboven.`,
-    fr: `Le travail à son compte, les contrats de droit civil, l'épargne retraite PPK et plusieurs avantages fiscaux ne sont pas calculés : voir « Ce qui n'est pas inclus » plus haut.`,
+    en: `Civil-law contracts, PPK pension savings and several tax breaks aren't calculated: see "What's not included" above.`,
+    nl: `Burgerrechtelijke contracten, PPK-pensioensparen en verschillende belastingvoordelen worden niet berekend: zie "Wat niet is meegerekend" hierboven.`,
+    fr: `Les contrats de droit civil, l'épargne retraite PPK et plusieurs avantages fiscaux ne sont pas calculés : voir « Ce qui n'est pas inclus » plus haut.`,
   },
 };

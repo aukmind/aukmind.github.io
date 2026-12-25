@@ -7,6 +7,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['island', 'https://island.is/erfdafjarskattur'],
     ['free', 'https://island.is/erfdafjarskattur/skattfrelsismork'],
     ['heirs', 'https://island.is/erfdafjarskattur/erfingjar'],
+    ['changes', 'https://www.stjornarradid.is/efst-a-baugi/frettir/stok-frett/2025-12-23-Skattabreytingar-a-arinu-2026'],
     ['pwc', 'https://taxsummaries.pwc.com/iceland/individual/other-taxes'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);

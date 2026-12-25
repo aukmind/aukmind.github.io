@@ -12,6 +12,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ps: { r: .01, max: 1184 },
     fi: { lo: 40000, r: .0075, max: 1500 },
     er: { std: .3142, youth: .2081, youthCap: 25000, youthMonths: 9, senior: .1021 },
+    // Own contributions of a sole trader: standard deduction before tax, then a 7.5% cut on the profit.
+    ega: { std: .2897, senior: .1021, off: { std: .25, senior: .10 }, cut: .075, cutFrom: 40000, cutMax: 15000 },
     // National averages, used when the rate is set by hand rather than from a municipality.
     begrAvg: .26, kyrkaAvg: 1.06,
     bb: { child: 1250, extra: [0, 0, 150, 730, 1740, 2990] },
@@ -46,6 +48,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     agFees: 'https://www.livsmedelsforetagen.se/app/uploads/2026/02/cirkular-avgifter-och-premier-for-ar-2026.pdf',
     youth: 'https://skatteverket.se/omoss/pressochmedia/nyheter/2026/nyheter/lagrearbetsgivaravgifterforungdomar.5.70685bee19c85dd5dd02b10.html',
     bb: 'https://www.forsakringskassan.se/privatperson/e-tjanster-blanketter-och-informationsmaterial/aktuella-belopp',
+    skvPct: 'https://skatteverket.se/download/18.1522bf3f19aea8075ba3285/1767885159120/belopp-och-procentsatser-for-inkomstaret-2026.pdf',
+    ega: 'https://skatteverket.se/foretag/drivaforetag/foretagsformer/enskildnaringsverksamhet/egenavgifter.4.361dc8c15312eff6fd1f678.html',
+    foodVat: 'https://www.riksdagen.se/en/news/articles/2026/feb/25/temporarily-reduced-vat-on-food_cmsd274f5ec-c794-4c1f-8eaf-7811a27dfcb5en/',
     vat: 'https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/momssatspavarorochtjanster.4.58d555751259e4d66168000409.html',
     wages: 'https://www.ekonomifakta.se/sakomraden/arbetsmarknad/loner/medianlon-och-genomsnittslon-i-sverige_1210924.html',
     minPay: DOC_MIN,
@@ -133,7 +138,25 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { er: e.std * G - youthCut, youthCut };
   }
 
+  const seniorKey = s => s.size === 'senior' ? 'senior' : 'std';
+  const vatOf = (net, s) => s.vat ? pos(net) * s.vatRate / (100 + s.vatRate) : 0;
+
+  // Enskild firma: tax and contributions are both worked out on the profit after the standard deduction.
+  function computeFreelance(G, s) {
+    const e = P.ega, k = seniorKey(s), off = e.off[k] * G, profit = G - off;
+    const cut = k === 'std' && profit > e.cutFrom ? Math.min(e.cutMax, e.cut * profit) : 0;
+    const ega = e[k] * profit - cut;
+    const u = { ...employeeSide(profit, s.size), G, m: G / 12, off, profit, cut, ega };
+    const tax = incomeTaxes(u, s), bb = childBenefit(s);
+    const net = G - ega - u.fee - tax.kom - tax.stat - tax.begr - tax.ps - tax.kyrka + bb.v;
+    return {
+      G, cost: G, net, u, tax, bb, youthCut: 0, age: s.size, vatShare: s.vatRate / (100 + s.vatRate), regime: 'freelance',
+      parts: { er: 0, ega, pf: u.fee, kom: tax.kom, stat: tax.stat, fee: tax.begr + tax.ps, kyrka: tax.kyrka, bb: -bb.v, vat: vatOf(net, s) },
+    };
+  }
+
   function compute(G, s) {
+    if (s.regime === 'freelance') return computeFreelance(G, s);
     const min = s.regime === 'minister', age = min ? 'std' : s.size;
     const u = employeeSide(G, age);
     u.m = G / (min ? 12 : s.factor);
@@ -142,15 +165,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const cost = G + er;
     const net = G - u.fee - tax.kom - tax.stat - tax.begr - tax.ps - tax.kyrka + bb.v;
     const vatShare = s.vatRate / (100 + s.vatRate);
-    const vat = s.vat ? pos(net) * vatShare : 0;
     return {
       G, cost, net, u, tax, bb, youthCut, age, vatShare, regime: min ? 'minister' : undefined,
-      parts: { er, pf: u.fee, kom: tax.kom, stat: tax.stat, fee: tax.begr + tax.ps, kyrka: tax.kyrka, bb: -bb.v, vat },
+      parts: { er, ega: 0, pf: u.fee, kom: tax.kom, stat: tax.stat, fee: tax.begr + tax.ps, kyrka: tax.kyrka, bb: -bb.v, vat: vatOf(net, s) },
     };
   }
 
-  const COMP_KEYS = ['er', 'pf', 'kom', 'stat', 'fee', 'kyrka', 'bb', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', pf: 'var(--k-ee)', kom: 'var(--k-com)', stat: 'var(--k-fed)', fee: 'var(--k-csg)', kyrka: 'var(--k-reg)', bb: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ega', 'pf', 'kom', 'stat', 'fee', 'kyrka', 'bb', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ega: 'var(--k-er)', pf: 'var(--k-ee)', kom: 'var(--k-com)', stat: 'var(--k-fed)', fee: 'var(--k-csg)', kyrka: 'var(--k-reg)', bb: 'var(--k-pa)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
     { key: 'full', color: 'var(--c-full)', set: COMP_KEYS, base: 'cost' },
     { key: 'work', color: 'var(--c-work)', set: COMP_KEYS.filter(k => k !== 'vat'), base: 'cost' },
@@ -165,7 +187,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       gross: () => `<h4>${t('bd.minGross')}</h4><p>${t('tip.minGross', eur(GOV.pm / 12), eur(GOV.minister / 12))}</p>${sources('minPay')}`,
       cost: () => `<h4>${t('bd.stateCost')}</h4><p>${t('tip.stateCost')}</p>`,
     };
-    const ageTip = () => `<h4>${t('employerSize')}</h4><p>${t('tip.size')}</p>${sources('agFees', 'youth', 'skv433')}`;
+    const ageTip = () => `<h4>${t('employerSize')}</h4><p>${t('tip.size')}</p>${sources('skvPct', 'youth', 'skv433')}`;
     const tipBuilders = {
       ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('minPay', 'mpPay')}`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
@@ -192,7 +214,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
             <tr><td>${pct(age === 'senior' ? P.er.senior : P.er.std, 2)} × ${eur(r.G)}</td><td>${eur(r.parts.er + r.youthCut)}</td></tr>
             ${r.youthCut > 0 ? `<tr><td>− ${t('tip.youthCut')}</td><td>−${eur(r.youthCut)}</td></tr>` : ''}
             <tr class="t"><td>${t('total')} ${pct(r.parts.er / r.G, 2)}</td><td>${eur(r.parts.er)}</td></tr></table>` : ''}
-          <p class="m">${t('tip.erM')}</p>${sources('agFees', 'youth')}`;
+          <p class="m">${t('tip.erM')}</p>${sources('skvPct', 'agFees', 'youth')}`;
       },
       pf: r => `<h4>${t('comp.pf')}</h4><p>${t('tip.pf', eur(P.pf.min), eur(P.pf.cap))}</p>
           ${r ? `<table><tr><td>7% × ${eur(Math.min(r.u.f, P.pf.cap))}</td><td>${eur(r.u.fee)}</td></tr>
@@ -231,16 +253,44 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
         <p>${t('tip.vat2', vr(s.vatRate), vr(100 + s.vatRate), pct(x.vatShare(), 2))}</p>
         ${r ? `<p>${t('tip.vat3', eur(r.net), pct(x.vatShare(), 2), eur(r.parts.vat))}</p>` : ''}
-        <p class="m">${t('tip.vatM')}</p>${sources('vat')}`,
+        <p class="m">${t('tip.vatM')}</p>${sources('vat', 'foodVat')}`,
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const k = seniorKey(s), e = P.ega;
+    const row = (label, v, cls = '') => `<tr${cls}><td>${label}</td><td>${eur(v)}</td></tr>`;
+    const turnover = () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`;
+    const freelanceTips = {
+      cost: turnover,
+      gross: turnover,
+      size: () => `<h4>${t('employerSize')}</h4><p>${t('tip.flSize')}</p>${sources('ega', 'skv433')}`,
+      off: r => `<h4>${t('bd.off')}</h4><p>${t('tip.off', pct(e.off[k], 0))}</p>
+          ${r ? `<p>${t('tip.offNext', eur(r.u.off), eur(r.u.ega), eur(r.u.off - r.u.ega))}</p>` : ''}${sources('ega')}`,
+      profit: r => `<h4>${t('bd.profit')}</h4><p>${t('tip.profit')}</p>${r ? `<p><b>${eur(r.u.profit)}</b></p>` : ''}${sources('ega')}`,
+      ega: r => `<h4>${t('comp.ega')}</h4><p>${t(k === 'senior' ? 'tip.egaSenior' : 'tip.ega')}</p>
+          ${r ? `<table>${row(`${pct(e[k], 2)} × ${eur(r.u.profit)}`, r.u.ega + r.u.cut)}
+            ${r.u.cut > 0 ? row(`− ${t('tip.egaCut')}`, -r.u.cut) : ''}${row(t('total'), r.u.ega, ' class="t"')}</table>` : ''}${sources('ega', 'skvPct')}`,
+      pf: r => `<h4>${t('comp.pf')}</h4><p>${t('tip.flPf', eur(P.pf.min), eur(P.pf.cap))}</p>
+          ${r ? `<table>${row(`7% × ${eur(Math.min(r.u.f, P.pf.cap))}`, r.u.fee)}${row(t('tip.pfCredit'), -r.tax.pfCredit)}</table>` : ''}${sources('skv433')}`,
+      taxable: r => `<h4>${t('bd.taxable')}</h4><p>${t('tip.flTaxable', r ? ` = <b>${eur(r.u.T)}</b>` : '')}</p>`,
+      jsa: r => `<h4>${t('bd.jsa')}</h4><p>${t(k === 'senior' ? 'tip.jsaSenior' : 'tip.flJsa')}</p>${r ? `<p><b>${eur(r.tax.jsaUsed)}</b>${t('aYear')}</p>` : ''}${sources('skv433')}`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('tip.flNet', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
+      yours: r => `<h4>${t('tip.yoursH')}</h4><p>${t(s.vat ? 'tip.flYoursVat' : 'tip.flYours')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
   }
 
   function breakdown(r, x) {
-    const s = x.s, p = r.parts, u = r.u, tx = r.tax, c = x.commune(), min = r.regime === 'minister';
-    const L = [
+    const s = x.s, p = r.parts, u = r.u, tx = r.tax, c = x.commune(), min = r.regime === 'minister', fl = r.regime === 'freelance';
+    const L = fl ? [
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      { op: '−', k: 'off', label: t('bd.off'), v: u.off, cls: 'sub' },
+      { op: '=', k: 'profit', label: t('bd.profit'), v: u.profit, cls: 'sub' },
+      { op: '−', k: 'ga', label: t('bd.ga'), v: u.ga, cls: 'sub' },
+      { op: '=', k: 'taxable', label: t('bd.taxable'), v: u.T, cls: 'sub' },
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      { op: '−', k: 'ega', label: t('comp.ega'), v: p.ega, tax: p.ega },
+    ] : [
       { op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G },
       { op: '+', k: 'er', label: t('comp.er'), v: p.er, tax: p.er, cls: 'sub' },
       { op: '=', k: 'cost', label: t(min ? 'bd.stateCost' : 'bd.cost'), v: r.cost, cls: 'tot' },
@@ -258,33 +308,36 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     L.push({ op: '−', k: 'fee', label: t('comp.fee'), v: p.fee, tax: p.fee });
     if (p.kyrka > 0) L.push({ op: '−', k: 'kyrka', label: `${t('comp.kyrka')} (${num(feesOf(s).kyrka, 2)}%)`, v: p.kyrka, tax: p.kyrka });
     if (r.bb.v > 0) L.push({ op: '+', k: 'bb', label: t('comp.bb'), v: r.bb.v, tax: p.bb });
-    L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
+    L.push({ op: '=', k: 'net', label: t(fl ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
 
-  // Low pay: the pension fee starts at 0.423 PBB before there is any tax to credit it against.
-  function trap(x) {
-    const s = x.s, m = v => v / s.factor;
-    const covered = x.firstMonthly(mm => {
-      const r = compute(mm * s.factor, { ...s, regime: 'employee' });
-      return r.u.fee > 0 && r.tax.pfCredit >= r.u.fee - .5;
-    }, 0, 20000);
-    const band = [m(P.pf.min), covered || m(P.pf.min) * 2];
-    return { band, text: [x.fmtM(band[0], 10), x.fmtM(band[1], 10) + x.perUnit(), eur(P.pf.r * P.pf.min)] };
-  }
-
-  function top(x) {
-    const s = x.s, age = s.size;
-    const at = x.firstMonthly(m => employeeSide(m * s.factor, age).T > P.state.at, 0, 1e6);
-    if (!at) return null;
-    // Above 8.08 price base amounts the earned income credit stops growing (5.24 from 66).
-    const flat = x.firstMonthly(m => m * s.factor > (age === 'senior' ? 5.24 : 8.08) * PBB, 0, 1e6);
-    return { at, text: [x.fmtM(at, 100) + x.perUnit(), x.fmtM(flat, 100) + x.perUnit(), eur(P.state.at)] };
+  // The basic deduction cancels out against the earned income credit, so the curve follows the credit's own thresholds.
+  function zones(x) {
+    const s = x.s, fl = s.regime === 'freelance', age = s.regime === 'minister' ? 'std' : s.size, senior = age === 'senior';
+    const keep = fl ? 1 - P.ega.off[seniorKey(s)] : 1, ki = s.local / 100, m = v => v / keep / x.months(), at = v => [m(v), m(v)];
+    const first = test => x.firstMonthly(mm => test(compute(mm * x.months(), s)), 0, 1e6) || 0;
+    const covered = first(r => r.u.fee > 0 && r.tax.pfCredit >= r.u.fee - .5), taxed = first(r => r.parts.kom > .5);
+    const month = v => x.fmtM(v, 100) + x.perUnit(), slow = 3.24 * PBB, flat = 8.08 * PBB, fade = [11.16 * PBB, 12.84 * PBB];
+    const slopes = [.3874, .251].map(v => pct(v * ki, 1));
+    const cutFull = P.ega.cutMax / P.ega.cut;
+    return [
+      { k: 'pension', kind: 'cliff', band: at(P.pf.min), args: [eur(P.pf.r * P.pf.min), eur(P.pf.min), month(covered), fl] },
+      fl && !senior && { k: 'cutStart', kind: 'relief', band: [m(P.ega.cutFrom) - 1000, m(P.ega.cutFrom)], args: [eur(P.ega.cutFrom), eur(P.ega.cut * P.ega.cutFrom)] },
+      { k: senior ? 'taxStartSenior' : 'taxStart', kind: 'step', band: [taxed, taxed], args: [num(s.local, 2) + '%', fl] },
+      !senior && !fl && { k: 'creditSlow', kind: 'step', band: at(slow), args: slopes },
+      !senior && fl && { k: 'cutMax', kind: 'step', band: [m(slow), m(cutFull)], args: [...slopes, eur(P.ega.cutMax)] },
+      age === 'youth' && !fl && { k: 'youthCap', kind: 'step', band: at(12 * P.er.youthCap), args: [eur(P.er.youthCap), pct(P.er.youth, 2), pct(P.er.std, 2)] },
+      !senior && { k: 'creditMax', kind: 'step', band: at(flat), args: [eur(flat), slopes[1], fl] },
+      senior && { k: 'seniorMax', kind: 'step', band: at(flat), args: [eur(flat), fl] },
+      !senior && { k: 'state', kind: 'step', band: at(P.state.at + .293 * PBB), args: [eur(P.state.at)] },
+      senior && { k: 'seniorFade', kind: 'step', band: at(fade[0]), args: [month(m(fade[1])), eur(P.state.at)] },
+    ];
   }
 
   return {
     P, SRC, REF_WAGES, POLITICIANS,
-    GAPS: ['creditOrder', 'rounding', 'youth', 'age', 'church', 'vatFood', 'bb', 'wages', 'minYear', 'minFees', 'corpPay', 'notIncl'], ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
+    GAPS: ['next', 'schablon', 'flLeft', 'creditOrder', 'rounding', 'youth', 'age', 'church', 'vatFood', 'bb', 'wages', 'minYear', 'minFees', 'corpPay', 'notIncl'], ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'SEK', nextStep: 1000,
     regions: [], sizes: AGES, minRoles: MIN_ROLES, factors: [12, 12.11], factorDigits: 2, vatStandard: 25,
     features: { cadre: true, pa: true },
@@ -310,7 +363,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.' + (p.role || (p.regime === 'mp' ? 'mpPay' : 'minPay'))),
     polNoteLink: 'minPay',
-    refKeys: ['er', 'taxable', 'credits', 'fees', 'bb', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['er', 'fl', 'taxable', 'credits', 'fees', 'bb', 'vat', 'minister', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['firma'], keepSizes: true, src: { firma: ['ega', 'skvPct'] } },
   };
 };

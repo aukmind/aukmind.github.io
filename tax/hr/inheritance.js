@@ -3,13 +3,13 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   // Zakon o lokalnim porezima art. 4-9: 4% on cash, claims, securities and movables worth over 6 700 € each.
   // Real estate pays the 3% transfer tax instead (Zakon o porezu na promet nekretnina art. 12, 15).
   const RATE = .04, RETT = .03, MOVABLE_MIN = 6700;
-  // Spouse, descendants, ascendants and adoption relatives are exempt from both.
+  // Spouse, descendants, ascendants and adoption relatives are exempt from both; a 3-year cohabitant counts as a spouse (Obiteljski zakon art. 11).
   const EXEMPT = ['partner', 'child', 'grandchild', 'parent'];
   const RELS = ['partner', 'child', 'grandchild', 'parent', 'sibling', 'nephew', 'relative', 'other'];
   const SOURCES = [
-    ['zlp', 'https://narodne-novine.nn.hr/clanci/sluzbeni/2016_12_115_2524.html'],
+    ['zlp', 'https://www.zakon.hr/z/875/zakon-o-lokalnim-porezima'],
     ['rett', 'https://www.zakon.hr/z/69/zakon-o-porezu-na-promet-nekretnina'],
-    ['pwc', 'https://taxsummaries.pwc.com/croatia/individual/other-taxes'],
+    ['family', 'https://www.zakon.hr/z/88/obiteljski-zakon'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -36,7 +36,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const plain = { share: 0, property: 0, movables: 0, bigItems: true };
 
   return {
-    GAPS: ['threshold', 'partner', 'items', 'value'],
+    GAPS: ['partner', 'items', 'value'],
     SOURCES,
     currency: 'EUR', nextStep: 100,
     state: { share: 200000, rel: 'sibling', property: 0, movables: 0, bigItems: true },

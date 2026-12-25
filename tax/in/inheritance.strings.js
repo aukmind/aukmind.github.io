@@ -48,9 +48,9 @@ window.TAX_STRINGS = {
     fr: `Donations du vivant : exonérées venant de la famille (conjoint, frères et sœurs, parents, enfants et leurs conjoints, et autres proches parents). De quelqu'un d'autre, si vous recevez plus de 50 000 ₹ dans l'année, tout est imposé comme votre revenu, à votre taux normal.`,
   },
   'who.cost': {
-    en: `When you sell later, you take over the price the previous owner paid and the time they owned it. Gains on things held a long time are taxed at 12.5% (listed shares only above ₹125,000 a year; for most heirs, property gains are not adjusted for inflation).`,
-    nl: `Verkoop je later, dan neem je de prijs die de vorige eigenaar betaalde en de tijd dat die het bezat over. Winst op wat lang werd gehouden, wordt belast aan 12,5% (beursaandelen pas boven ₹ 125.000 per jaar; voor de meeste erfgenamen wordt winst op vastgoed niet aangepast aan de inflatie).`,
-    fr: `Quand vous vendez plus tard, vous reprenez le prix payé par l'ancien propriétaire et sa durée de détention. Les gains sur des biens gardés longtemps sont taxés à 12,5% (actions cotées seulement au-delà de 125 000 ₹ par an ; pour la plupart des héritiers, les gains immobiliers ne sont pas corrigés de l'inflation).`,
+    en: `When you sell later, you take over the price the previous owner paid and the time they owned it. Gains on things held a long time are taxed at 12.5% (listed shares only above ₹125,000 a year). For land or a home bought before 23 July 2024, a resident pays 20% of the gain after inflation instead when that is lower.`,
+    nl: `Verkoop je later, dan neem je de prijs die de vorige eigenaar betaalde en de tijd dat die het bezat over. Winst op wat lang werd gehouden, wordt belast aan 12,5% (beursaandelen pas boven ₹ 125.000 per jaar). Voor grond of een woning gekocht vóór 23 juli 2024 betaalt een inwoner in plaats daarvan 20% op de winst na inflatie als dat lager is.`,
+    fr: `Quand vous vendez plus tard, vous reprenez le prix payé par l'ancien propriétaire et sa durée de détention. Les gains sur des biens gardés longtemps sont taxés à 12,5% (actions cotées seulement au-delà de 125 000 ₹ par an). Pour un terrain ou un logement acheté avant le 23 juillet 2024, un résident paie à la place 20% du gain corrigé de l'inflation si c'est moins.`,
   },
   'who.home': {
     en: `In most states, a home passed on by will or inheritance has no stamp duty (the tax on property deeds). The heir only pays a small fee to have the records changed. A deed where one heir gives their share to another can have stamp duty, set by each state.`,
@@ -74,8 +74,8 @@ window.TAX_STRINGS = {
   },
 
   'src.pwc': { en: `PwC: India other taxes`, nl: `PwC: andere belastingen India`, fr: `PwC : autres impôts en Inde` },
-  'src.estate': { en: `Inheritance tax by country`, nl: `Erfbelasting per land`, fr: `Droits de succession par pays` },
-  'src.slabs': { en: `ClearTax: income tax slabs`, nl: `ClearTax: belastingschijven`, fr: `ClearTax : tranches d'impôt` },
+  'src.estate': { en: `History of estate duty in India`, nl: `Geschiedenis van de estate duty in India`, fr: `Histoire de l'estate duty en Inde` },
+  'src.act': { en: `Income-tax Act, 2025 (Gazette)`, nl: `Income-tax Act, 2025 (staatsblad)`, fr: `Income-tax Act, 2025 (journal officiel)` },
   disclaimer: {
     en: `This is an estimate for orientation only. Check with the Income Tax Department or a lawyer for your estate.`,
     nl: `Dit is enkel een schatting ter oriëntatie. Vraag het Income Tax Department of een jurist naar jouw nalatenschap.`,
@@ -83,15 +83,10 @@ window.TAX_STRINGS = {
   },
 
   // Known gaps and caveats
-  'gap.noWeb': {
-    en: `Researched without searching the web: the rules come from PwC, ClearTax and Wikipedia, not from the tax office.`,
-    nl: `Opgezocht zonder op het web te zoeken: de regels komen van PwC, ClearTax en Wikipedia, niet van de belastingdienst.`,
-    fr: `Recherché sans recherche web : les règles viennent de PwC, ClearTax et Wikipédia, pas du fisc.`,
-  },
   'gap.act2025': {
-    en: `We assume the new 2025 income tax law, in force since 1 April 2026, kept the tax-free treatment of inheritances and the ₹50,000 gift rule; its text was not read.`,
-    nl: `We nemen aan dat de nieuwe wet op de inkomstenbelasting van 2025, van kracht sinds 1 april 2026, de belastingvrijheid van erfenissen en de schenkingsregel van ₹ 50.000 behield; de tekst is niet gelezen.`,
-    fr: `On suppose que la nouvelle loi de 2025 sur l'impôt sur le revenu, en vigueur depuis le 1er avril 2026, a gardé l'exonération des héritages et la règle des 50 000 ₹ pour les donations ; son texte n'a pas été lu.`,
+    en: `The tax-free treatment of inheritances, the ₹50,000 gift rule and the 12.5% on gains were read in the Income-tax Act, 2025 as passed (sections 92, 197 and 198), not in the version updated by the Finance Act 2026.`,
+    nl: `De belastingvrijheid van erfenissen, de schenkingsregel van ₹ 50.000 en de 12,5% op winst zijn nagelezen in de Income-tax Act, 2025 zoals goedgekeurd (secties 92, 197 en 198), niet in de versie die de Finance Act 2026 bijwerkte.`,
+    fr: `L'exonération des héritages, la règle des 50 000 ₹ pour les donations et les 12,5% sur les gains ont été lues dans l'Income-tax Act, 2025 telle que votée (sections 92, 197 et 198), pas dans la version mise à jour par le Finance Act 2026.`,
   },
   'gap.stamp': {
     en: `Stamp duty and the fees to change records or register an inherited property are from memory and not counted. They depend on the state.`,

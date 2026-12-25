@@ -103,9 +103,9 @@ window.TAX_STRINGS = {
     fr: `Déposer la déclaration à temps, dans les 6 mois après la fin du mois du décès, retire 3% de l'impôt.`,
   },
   refNote: {
-    en: `Not calculated: the tax-free amounts for a family business or farm, and for heirs who are minors, older or disabled; valuation fees and rules for valuing property; paying in instalments or with assets; and people who lived abroad (they only get the ₩200 million basic amount). A 2025 plan to tax each heir's share instead of the whole estate has not become law.`,
-    nl: `Niet berekend: de belastingvrije bedragen voor een familiebedrijf of boerderij, en voor erfgenamen die minderjarig, ouder of gehandicapt zijn; schattingskosten en regels om vastgoed te waarderen; betalen in schijven of met bezittingen; en mensen die in het buitenland woonden (zij krijgen enkel het basisbedrag van ₩ 200 miljoen). Een plan van 2025 om het deel van elke erfgenaam te belasten in plaats van de hele nalatenschap is geen wet geworden.`,
-    fr: `Non calculés : les montants exonérés pour une entreprise familiale ou une ferme, et pour les héritiers mineurs, âgés ou handicapés ; les frais et règles d'évaluation des biens ; le paiement échelonné ou en biens ; et les personnes qui vivaient à l'étranger (elles n'ont que la base de 200 millions ₩). Un projet de 2025 de taxer la part de chaque héritier plutôt que toute la succession n'est pas devenu loi.`,
+    en: `Not calculated: the tax-free amounts for a family business or farm, and for heirs who are minors, older or disabled; valuation fees and rules for valuing property; paying in instalments or with assets; and people who lived abroad (they only get the ₩200 million basic amount). A 2025 plan to tax each heir's share instead of the whole estate had not become law by December 2026.`,
+    nl: `Niet berekend: de belastingvrije bedragen voor een familiebedrijf of boerderij, en voor erfgenamen die minderjarig, ouder of gehandicapt zijn; schattingskosten en regels om vastgoed te waarderen; betalen in schijven of met bezittingen; en mensen die in het buitenland woonden (zij krijgen enkel het basisbedrag van ₩ 200 miljoen). Een plan van 2025 om het deel van elke erfgenaam te belasten in plaats van de hele nalatenschap was in december 2026 nog geen wet.`,
+    fr: `Non calculés : les montants exonérés pour une entreprise familiale ou une ferme, et pour les héritiers mineurs, âgés ou handicapés ; les frais et règles d'évaluation des biens ; le paiement échelonné ou en biens ; et les personnes qui vivaient à l'étranger (elles n'ont que la base de 200 millions ₩). Un projet de 2025 de taxer la part de chaque héritier plutôt que toute la succession n'était pas devenu loi en décembre 2026.`,
   },
   'line.estate': { en: `Estate`, nl: `Nalatenschap`, fr: `Succession` },
   'line.gifts': { en: `Gifts added back`, nl: `Opgetelde schenkingen`, fr: `Donations réintégrées` },
@@ -135,23 +135,24 @@ window.TAX_STRINGS = {
   },
   'src.law': { en: `Inheritance and Gift Tax Act (law.go.kr)`, nl: `Wet op erf- en schenkbelasting (law.go.kr)`, fr: `Loi sur l'impôt sur les successions et donations (law.go.kr)` },
   'src.pwc': { en: `PwC: Korea other taxes`, nl: `PwC: andere Koreaanse belastingen`, fr: `PwC : autres impôts en Corée` },
+  'src.reform': { en: `National Assembly Budget Office: tax laws voted in December 2026`, nl: `Budgetdienst van het parlement: belastingwetten van december 2026`, fr: `Bureau du budget de l'Assemblée : lois fiscales de décembre 2026` },
   'src.nts': { en: `National Tax Service`, nl: `Nationale Belastingdienst`, fr: `Service national des impôts` },
 
   // Known gaps and caveats
   'gap.noWeb': {
-    en: `Researched without searching the web, from the law text of 1 October 2025 on law.go.kr. No result was checked with the tax office (National Tax Service).`,
-    nl: `Opgezocht zonder op het web te zoeken, op basis van de wettekst van 1 oktober 2025 op law.go.kr. Geen enkel resultaat is nagekeken bij de belastingdienst (National Tax Service).`,
-    fr: `Recherché sans recherche web, à partir du texte de loi du 1er octobre 2025 sur law.go.kr. Aucun résultat n'a été vérifié auprès du fisc (Service national des impôts).`,
+    en: `The rates and tax-free amounts were read in the law and confirmed for late 2026 with recent articles, but no result was checked with the tax office's own calculator.`,
+    nl: `De tarieven en belastingvrije bedragen komen uit de wet en zijn voor eind 2026 bevestigd met recente artikels, maar geen enkel resultaat is nagerekend met de rekentool van de belastingdienst.`,
+    fr: `Les taux et montants exonérés viennent de la loi et ont été confirmés pour fin 2026 par des articles récents, mais aucun résultat n'a été vérifié avec le simulateur du fisc.`,
   },
   'gap.reform': {
-    en: `The plan to tax each heir's share instead of the whole estate was not in the law text we read. If it applies to deaths in 2026, the bill changes a lot.`,
-    nl: `Het plan om het deel van elke erfgenaam te belasten in plaats van de hele nalatenschap stond niet in de wettekst die we lazen. Geldt het voor overlijdens in 2026, dan verandert de rekening sterk.`,
-    fr: `Le projet de taxer la part de chaque héritier plutôt que toute la succession ne figurait pas dans le texte lu. S'il s'applique aux décès de 2026, la facture change beaucoup.`,
+    en: `The plan to tax each heir's share instead of the whole estate, with ₩500 million tax-free per child, was not adopted. The changes voted in December 2026 only touch family businesses (from July 2027) and how some listed shares are valued.`,
+    nl: `Het plan om het deel van elke erfgenaam te belasten in plaats van de hele nalatenschap, met ₩ 500 miljoen belastingvrij per kind, is niet goedgekeurd. De wijzigingen van december 2026 gaan enkel over familiebedrijven (vanaf juli 2027) en de waardering van sommige beursaandelen.`,
+    fr: `Le projet de taxer la part de chaque héritier plutôt que toute la succession, avec 500 millions ₩ exonérés par enfant, n'a pas été adopté. Les changements votés en décembre 2026 ne touchent que les entreprises familiales (dès juillet 2027) et l'évaluation de certaines actions cotées.`,
   },
   'gap.giftCredit': {
-    en: `The gift tax already paid is a guess: we apply the inheritance rates to the gifts above the 10-year tax-free amount. The real amount is the tax that was actually paid back then.`,
-    nl: `De al betaalde schenkbelasting is een schatting: we passen de tarieven van de erfbelasting toe op de schenkingen boven het belastingvrije bedrag over 10 jaar. Het echte bedrag is de belasting die toen werkelijk betaald is.`,
-    fr: `L'impôt sur les donations déjà payé est une estimation : on applique les taux des successions aux donations au-delà du montant exonéré sur 10 ans. Le vrai montant est l'impôt réellement payé à l'époque.`,
+    en: `The gift tax already paid is a guess: we apply the inheritance rates to the gifts above the 10-year tax-free amount. The real amount is the tax that was actually paid back then. The extra ₩100 million tax-free for a gift around a wedding or a birth is left out.`,
+    nl: `De al betaalde schenkbelasting is een schatting: we passen de tarieven van de erfbelasting toe op de schenkingen boven het belastingvrije bedrag over 10 jaar. Het echte bedrag is de belasting die toen werkelijk betaald is. De extra ₩ 100 miljoen belastingvrij rond een huwelijk of geboorte telt niet mee.`,
+    fr: `L'impôt sur les donations déjà payé est une estimation : on applique les taux des successions aux donations au-delà du montant exonéré sur 10 ans. Le vrai montant est l'impôt réellement payé à l'époque. Les 100 millions ₩ exonérés en plus pour un mariage ou une naissance sont laissés de côté.`,
   },
   'gap.limit': {
     en: `The limit on tax-free amounts is simplified: past gifts only reduce it for an estate above ₩500 million, and gifts to people who are not heirs are not counted.`,

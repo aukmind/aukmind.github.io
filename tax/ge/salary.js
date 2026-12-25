@@ -12,6 +12,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     stateBands: [[24000, .02], [60000, .01]],
     exempt: { std: 0, lone: 3000, dis: 6000 },
     brackets: [[INF, .20]],
+    small: { rate: .01, over: .03, max: 500000 },
   };
 
   const REF_WAGES = [
@@ -19,16 +20,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     { key: 'avg', m: 2165, year: 2025, color: '--w-avg' },
   ];
 
-  const TOP = 10000 * 12, TOP_MAX = 13000 * 12;
-  const GOV = { pm: TOP, pres: TOP, min: 8500 * 12, mp: 7250 * 12 };
-  const DOC_PAY = 'https://www.transparency.ge/sites/default/files/labor-remuneration.pdf';
-  const POLITICIANS = [
-    { kind: 'stat', key: 'pm', icon: '⭐', lo: TOP, hi: TOP_MAX, url: 'https://en.wikipedia.org/wiki/Prime_Minister_of_Georgia' },
-    { kind: 'stat', key: 'pres', icon: '🇬🇪', lo: TOP, hi: TOP_MAX, url: 'https://en.wikipedia.org/wiki/President_of_Georgia' },
-    { kind: 'stat', key: 'speaker', icon: '🏛️', lo: TOP, hi: TOP_MAX, url: DOC_PAY },
-    { kind: 'stat', key: 'min', icon: '💼', lo: 8500 * 12, hi: 11050 * 12, url: DOC_PAY },
-    { kind: 'stat', key: 'mp', icon: '🗳️', lo: 7250 * 12, hi: 9425 * 12, url: DOC_PAY },
-  ];
+  // Pay = coefficient by law × the base amount of the 2026 budget. No extras for political posts.
+  const BASE_PAY = 1600;
+  const GOV = Object.fromEntries(Object.entries({ pm: 10, pres: 10, speaker: 10, min: 8.5, mp: 8 }).map(([k, c]) => [k, c * BASE_PAY * 12]));
+  const DOC_PAY = 'https://georgiatoday.ge/salaries-of-top-political-officials-to-increase/';
+  const ICONS = { pm: '⭐', pres: '🇬🇪', speaker: '🏛️', min: '💼', mp: '🗳️' };
+  const POLITICIANS = Object.entries(ICONS).map(([key, icon]) => ({ kind: 'stat', key, icon, lo: GOV[key], hi: GOV[key], url: DOC_PAY }));
 
   const SRC = {
     pit: 'https://matsne.gov.ge/en/document/view/1043717',
@@ -36,7 +33,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     fund: 'https://matsne.gov.ge/en/document/view/4280127',
     other: 'https://taxsummaries.pwc.com/georgia/individual/other-taxes',
     wages: 'https://www.geostat.ge/en/modules/categories/39/wages',
-    pay: DOC_PAY,
+    wageMed: 'https://madloba.info/ka/business-news/jobs-wages/georgia-average-median-wage-growth/',
+    wageQ3: 'https://georgiatoday.ge/geostat-average-monthly-salary-in-georgia-rises-9-to-gel-2475-8-in-q3-2026/',
+    pay: 'https://matsne.gov.ge/ka/document/view/3971683',
+    payNow: DOC_PAY,
+    d415: 'https://matsne.gov.ge/ka/document/view/1164635',
+    flGuide: 'https://www.expatden.com/georgia/georgia-small-business-status-1-percent-tax/',
   };
 
   function stateTopUp(G) {
@@ -45,7 +47,17 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return v;
   }
 
+  function computeFreelance(G, s) {
+    const small = s.fl !== 'ie', q = P.small;
+    const exempt = small ? 0 : Math.min(G, P.exempt[s.region] || 0), taxable = G - exempt;
+    const ir = small ? q.rate * Math.min(G, q.max) + q.over * Math.max(0, G - q.max) : P.pit * taxable;
+    const net = G - ir, vatShare = s.vatRate / (100 + s.vatRate);
+    return { G, cost: G, net, vatShare, regime: 'freelance', u: { m: G / 12, small, exempt, taxable },
+      parts: { ir, fund: 0, vat: s.vat ? net * vatShare : 0 } };
+  }
+
   function compute(G, s) {
+    if (s.regime === 'freelance') return computeFreelance(G, s);
     const inFund = s.size !== 'out';
     const fee = inFund ? P.fundEe * G : 0, fer = inFund ? P.fundEr * G : 0;
     const state = inFund ? stateTopUp(G) : 0;
@@ -76,7 +88,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const tot = (label, v) => `<tr class="t"><td>${label}</td><td>${eur(v)}</td></tr>`;
     const fundTable = u => `<table>${row(t('bd.fundEe'), u.fee)}${row(t('bd.fundEr'), u.fer)}${row(t('tip.fundState'), u.state)}${tot(t('tip.fundPot'), u.fee + u.fer + u.state)}</table>`;
     const tipBuilders = {
-      ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('pay')}`,
+      ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('pay', 'payNow')}`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>`,
       reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg', eur(P.exempt.lone), eur(P.exempt.dis))}</p>${sources('pit')}`,
@@ -86,12 +98,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         if (!r) return `<h4>${t('tip.costH')}</h4><p>${t('tip.costShort')}</p>`;
         return `<h4>${t('bd.cost')}</h4><table>${row(t('bd.gross'), r.G)}${row(t('bd.fundEr'), r.u.fer)}${tot(t('tip.costH'), r.cost)}</table><p class="m">${t('tip.costM')}</p>`;
       },
-      fund: r => `<h4>${t('comp.fund')}</h4><p>${t('tip.fund', eur(24000), eur(60000))}</p>${r && r.u.inFund ? fundTable(r.u) : ''}${sources('fund')}`,
+      fund: r => `<h4>${t('comp.fund')}</h4><p>${t('tip.fund', eur(P.stateBands[0][0]), eur(P.stateBands[1][0]))}</p>${r && r.u.inFund ? fundTable(r.u) : ''}${sources('fund')}`,
       fundEe: r => `<h4>${t('bd.fundEe')}</h4><p>${t('tip.fundEe')}</p>${r && r.u.inFund ? fundTable(r.u) : ''}${sources('fund')}`,
       fundEr: r => `<h4>${t('bd.fundEr')}</h4><p>${t('tip.fundEr')}</p>${sources('fund')}`,
       taxable: r => `<h4>${t('bd.taxableGe')}</h4><p>${t('tip.taxable', r ? ` = <b>${eur(r.u.taxable)}</b>` : '')}</p>${sources('pit')}`,
       ex: r => `<h4>${t('bd.ex')}</h4><p>${t('tip.reg', eur(P.exempt.lone), eur(P.exempt.dis))}</p>${sources('pit')}`,
-      ir: r => `<h4>${t('comp.ir')}</h4><p>${t('tip.ir')}</p>${r ? `<table>${tot(`20% × ${eur(r.u.taxable)}`, r.parts.ir)}</table>` : ''}${sources('pit', 'pwc')}`,
+      ir: r => `<h4>${t('comp.ir')}</h4><p>${t('tip.ir')}</p>${r ? `<table>${tot(`${pct(P.pit, 0)} × ${eur(r.u.taxable)}`, r.parts.ir)}</table>` : ''}${sources('pit', 'pwc')}`,
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(1000), eur(1000 + s.vatRate * 10), eur(s.vatRate * 10))}</p>
         <p>${t('tip.vat2', vr(s.vatRate), vr(100 + s.vatRate), pct(x.vatShare(), 2))}</p>
@@ -100,11 +112,29 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips: {} };
+    const flSrc = s.fl === 'ie' ? ['pit'] : ['pit', 'pwc'];
+    const freelanceTips = {
+      cost: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      gross: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      taxable: r => `<h4>${t('bd.taxableGe')}</h4><p>${t('f.tip.taxable', s.fl !== 'ie')}${r ? ` <b>${eur(r.u.taxable)}</b>` : ''}</p>${sources(...flSrc)}`,
+      ir: r => `<h4>${t('comp.ir')}</h4><p>${t('f.tip.ir', s.fl !== 'ie')}</p>${r ? `<table>${r.u.small && r.G > P.small.max
+        ? row(`${pct(P.small.rate, 0)} × ${eur(P.small.max)}`, P.small.rate * P.small.max) + row(`${pct(P.small.over, 0)} × ${eur(r.G - P.small.max)}`, P.small.over * (r.G - P.small.max)) + tot(t('comp.ir'), r.parts.ir)
+        : tot(`${pct(r.u.small ? P.small.rate : P.pit, 0)} × ${eur(r.u.taxable)}`, r.parts.ir)}</table>` : ''}${sources(...flSrc)}`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('f.tip.net')}${r ? ` <b>${eur(r.net)}</b>` : ''}</p>${sources('fund')}`,
+      yours: r => `<h4>${t('tip.yoursH')}</h4><p>${s.vat ? t('f.tip.yoursVat') : t('f.tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips: {}, freelanceTips };
   }
 
   function breakdown(r) {
     const u = r.u, p = r.parts;
+    if (r.regime === 'freelance') return [
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      u.exempt > 0 && { op: '−', k: 'ex', label: t('bd.ex'), v: u.exempt, cls: 'sub' },
+      u.exempt > 0 && { op: '', k: 'taxable', label: t('bd.taxableGe'), v: u.taxable, cls: 'sub' },
+      { op: '−', k: 'ir', label: t('comp.ir'), v: p.ir, tax: p.ir },
+      { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
+    ].filter(Boolean);
     const L = [
       { op: '', k: 'gross', label: t('bd.gross'), v: r.G },
     ];
@@ -119,19 +149,15 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return L;
   }
 
-  function trap(x) {
-    return { band: [0, 0], text: [eur(P.exempt.lone), eur(P.exempt.dis)] };
-  }
-
-  // The state's top-up stops at 60,000 a year; it changes what goes into the pension pot, not the tax.
-  function top(x) {
-    if (x.s.size === 'out') return null;
-    const at = 60000 / x.s.factor;
-    return { at, text: [x.fmtM(at, 1) + x.perUnit(), x.fmtM(24000 / x.s.factor, 1) + x.perUnit()] };
+  function zones(x) {
+    const s = x.s, fl = s.regime === 'freelance', ex = P.exempt[s.region] || 0;
+    if (!ex || (fl && s.fl !== 'ie')) return [];
+    const at = ex / (1 - (fl || s.size === 'out' ? 0 : P.fundEe)) / x.months();
+    return [{ k: 'taxStart', kind: 'step', band: [at, at], args: [eur(ex)] }];
   }
 
   return {
-    GAPS: ['noCheck', 'pensionBase', 'polPay', 'exempt', 'wages', 'notIncl'],
+    GAPS: ['pensionBase', 'fl3', 'flList', 'flOut', 'exempt', 'wages', 'next', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'GEL', nextStep: 300,
     regions: REGIONS, sizes: SIZES, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 18,
@@ -146,9 +172,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     own: (p, plain, env) => ({ net: compute(p.lo, plain, env).net, allow: 0 }),
     polNote: () => 'polNote.stat',
     polTipNote: p => 'polTipNote.' + p.key,
-    polSrc: p => t('src.pol.' + p.key),
+    polSrc: () => t('src.payNow'),
     polNoteLink: 'pay',
-    refKeys: ['ir', 'fund', 'ex', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['ir', 'fund', 'ex', 'fl', 'vat', 'minister', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['small', 'ie'], max: { small: P.small.max }, noCommune: ['small'], src: { small: ['pit', 'd415', 'flGuide'], ie: ['pit', 'd415'] } },
   };
 };

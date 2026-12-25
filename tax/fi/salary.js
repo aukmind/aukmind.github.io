@@ -8,7 +8,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     // TVL 124 § 5: Åland kept its old municipal rates, so its residents get a lower state scale.
     bracketsAx: [[22000, 0], [32600, .0636], [40100, .1761], [52100, .2061], [Infinity, .2486]],
     ee: { pension: .073, unemp: .0089, day: .0088, dayMin: 17255 },
-    er: { pension: .1755, sick: .0191, unempSmall: .0031, unempBig: .0123, accident: .0051, life: .0006 },
+    er: { pension: .171, sick: .0191, unempSmall: .0031, unempBig: .0123, accident: .0051, life: .0006 },
+    yel: { rate: .244, newCut: .22, lo: 9423.09, hi: 214000, day: .0111, dayLow: .0023 },
+    entrepreneurDed: .05,
     earnedDed: 750,
     basic: { max: 4265, k: .18 },
     basicAx: { max: 3925, k: .084 },
@@ -21,8 +23,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   // Monthly gross, full-time, total earnings without the holiday bonus. No legal minimum wage.
   const REF_WAGES = [
-    { key: 'med', m: 3611, year: 2024, color: '--w-med' },
-    { key: 'avg', m: 4070, year: 2024, color: '--w-avg' },
+    { key: 'med', m: 3739, year: 2025, color: '--w-med' },
+    { key: 'avg', m: 4201, year: 2025, color: '--w-avg' },
   ];
 
   // Fees after the 5% government cut (until the end of the term), plus half the MP fee for a minister who is an MP.
@@ -45,7 +47,6 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     { kind: 'gov', key: 'speaker', icon: '🔔', lo: GOV.speaker, hi: GOV.speaker, url: DOC_MP },
     { kind: 'corp', name: 'Markus Rauramo', role: 'fortum', lo: 1200000, hi: 1741200, url: 'https://www.fortum.com/fi/tietoa-meista/sijoittajille/hallinto-ja-johtaminen/palkitseminen' },
     { kind: 'corp', name: 'Antti Jääskeläinen', role: 'posti', note: 'taxdata', lo: 1100000, hi: 1100000, url: DOC_CEO },
-    { kind: 'corp', name: 'Esa Rautalinko', role: 'patria', note: 'taxdata', lo: 1000000, hi: 1000000, url: DOC_CEO },
     { kind: 'corp', name: 'Turkka Kuusisto', role: 'finnair', note: 'taxdata', lo: 980000, hi: 980000, url: DOC_CEO },
     { kind: 'corp', name: 'Elisa Markula', role: 'vr', note: 'taxdata', lo: 700000, hi: 700000, url: DOC_CEO },
     { kind: 'corp', name: 'Olli Sarekoski', role: 'veikkaus', note: 'taxdata', lo: 470000, hi: 470000, url: DOC_CEO },
@@ -54,7 +55,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const SRC = {
     scale: 'https://www.veronmaksajat.fi/neuvot/henkiloverotus/tyo-elake-ja-etuudet/ansiotulojen-verot-ja-maksut/valtion-tulovero/',
-    veroperusteet: 'https://vero.fi/henkiloasiakkaat/verokortti-ja-veroilmoitus/verokortti/veroprosentti-ja-tuloraja/veroperusteet/',
+    veroperusteet: 'https://www.vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/49038/verotettavan-tulon-laskeminen-henkiloverotuksessa9/',
     deductions: 'https://www.veronmaksajat.fi/neuvot/henkiloverotus/tyo-elake-ja-etuudet/verovahennykset/2026/ansiotulosta-tehtavat-vahennykset-2026/',
     changes: 'https://www.veronmaksajat.fi/tutkimus-ja-tilastot/suomen-verot-ja-menot/veromuutokset/veromuutoksia-2026/',
     rates: 'https://www.vero.fi/syventavat-vero-ohjeet/paatokset/47465/kuntien-ja-seurakuntien-tuloveroprosentit-vuonna-2026/',
@@ -63,8 +64,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     yle: 'https://vero.fi/tietoa-verohallinnosta/uutishuone/esitys_ja_opetusmateriaali/ylevero/',
     social: 'https://www.elo.fi/-/media/files/vakuuttaminen-esitteet/sosiaalivakuutusmaksut_2026.pdf',
     etk: 'https://www.etk.fi/wp-content/uploads/2026/01/lakisaateiset-sosiaalivakuutusmaksut-suomessa-2026-suomi-1.pdf',
-    check: 'https://www.veronmaksajat.fi/luvut/Laskelmat/Palkansaajan-veroprosentit/',
-    wages: 'https://stat.fi/julkaisu/cm1ks981cdm5107w7zeme1ot7',
+    check: 'https://www.veronmaksajat.fi/tutkimus-ja-tilastot/tuloverot/palkansaajan-veroprosentit/palkansaajan-veroprosentit-2026/',
+    wages: 'https://stat.fi/fi/julkaisu/cmfze9wqm434w07ul7yg8y08r',
+    yel: 'https://www.varma.fi/globalassets/tyonantaja/sosiaalivakuutusmaksut-ja-rajamaarat.pdf',
+    sava: 'https://vero.fi/syventavat-vero-ohjeet/ohje-hakusivu/338472/vakuutetun-sairausvakuutusmaksu2/',
+    entDed: 'https://vero.fi/en/businesses-and-corporations/taxes-and-charges/taxation-of-self-employed-individuals/deductions/deduction-for-entrepreneurs/',
     vat: 'https://vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/arvonlisaverotus/arvonlisaveroprosentit/',
     govPay: DOC_GOV,
     govCut: DOC_CUT,
@@ -92,10 +96,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { aland: c ? c.region === 'ax' : false, church: c ? c.church : P.churchAvg };
   };
 
-  // Income taxes on earned income for one person. ee = their deductible contributions.
-  function incomeTax(G, ee, s) {
+  // Income taxes on earned income for one person. ee = their deductible contributions, fl = a freelancer's pension income and charge.
+  function incomeTax(G, ee, s, fl) {
     const pl = place(s), aland = pl.aland;
-    const earnedDed = Math.min(P.earnedDed, G);
+    const earnedDed = fl ? P.entrepreneurDed * G : Math.min(P.earnedDed, G);
     const pure = G - earnedDed;
     const net = Math.max(0, pure - ee);
     const basic = basicDed(net, P.basic);
@@ -105,11 +109,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const muniGross = s.local / 100 * muniBase;
     const churchRate = s.cadre ? pl.church : 0;
     const churchGross = churchRate / 100 * muniBase;
-    const hcGross = P.hc * muniBase;
+    // SVL 18:14: with a YEL insurance, the health charge follows the pension income, without deducting the premium.
+    const flNet = fl && fl.y > 0 ? fl.y - fl.day : 0;
+    const hcBase = flNet ? flNet - basicDed(flNet, aland ? P.basicAx : P.basic) : muniBase;
+    const hcGross = P.hc * hcBase;
 
     const kids = s.children || 0, sole = s.household !== 'joint' && kids > 0;
     const workMax = P.work.max + kids * P.work.child * (sole ? 2 : 1);
-    const workFull = Math.min(P.work.rate * G, workMax);
+    const workFull = Math.min(P.work.rate * (fl ? pure : G), workMax);
     const workCut = P.work.k * Math.max(0, Math.min(pure, P.work.hi) - P.work.lo);
     const work = Math.max(0, workFull - workCut);
     // The credit goes against state tax first, then the other income taxes in proportion.
@@ -118,9 +125,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const fromOthers = Math.min(others, work - fromState);
     const share = others > 0 ? 1 - fromOthers / others : 1;
 
-    const yle = aland ? (pure > P.media.lo ? P.media.fee : 0) : Math.min(P.yle.max, Math.max(0, P.yle.rate * (pure - P.yle.lo)));
+    const yleBase = fl && fl.y > 0 ? fl.y : pure;
+    const yle = aland ? (yleBase > P.media.lo ? P.media.fee : 0) : Math.min(P.yle.max, Math.max(0, P.yle.rate * (yleBase - P.yle.lo)));
     return {
-      G, earnedDed, pure, ee, net, basic, basicMuni, stateBase, muniBase, aland, churchRate,
+      G, earnedDed, pure, ee, net, basic, basicMuni, stateBase, muniBase, hcBase, aland, churchRate,
       stateGross, muniGross, churchGross, hcGross, workMax, workFull, workCut, work, fromState, fromOthers, unused: work - fromState - fromOthers,
       state: stateGross - fromState, muni: muniGross * share, church: churchGross * share, hc: hcGross * share, yle,
     };
@@ -161,22 +169,37 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
     return {
       G, cost, net, u, ees, ers, vatShare, regime,
-      parts: { er, ee, state: u.state, muni: u.muni, church: u.church, hc: u.hc, yle: u.yle, vat },
+      parts: { er, yel: 0, day: 0, ee, state: u.state, muni: u.muni, church: u.church, hc: u.hc, yle: u.yle, vat },
     };
   }
 
   const computeMinister = (G, s) => finish(G, s, eeParts(G, true), erElected(G), 'minister');
 
+  // Sole trader: the YEL pension income is set equal to turnover, within the legal limits. Below the minimum there is no YEL.
+  function computeFreelance(G, s) {
+    const e = P.yel, y = G < e.lo ? 0 : Math.min(G, e.hi);
+    const yelRate = e.rate * (s.fl === 'new' ? 1 - e.newCut : 1), dayRate = y >= P.ee.dayMin ? e.day : e.dayLow;
+    const yel = yelRate * y, day = dayRate * y;
+    const u = incomeTax(G, yel + day, s, { y, day });
+    const net = G - yel - day - u.state - u.muni - u.church - u.hc - u.yle;
+    const vatShare = s.vatRate / (100 + s.vatRate);
+    return {
+      G, cost: G, net, u, y, yelRate, dayRate, vatShare, regime: 'freelance',
+      parts: { er: 0, yel, day, ee: 0, state: u.state, muni: u.muni, church: u.church, hc: u.hc, yle: u.yle, vat: s.vat ? Math.max(0, net) * vatShare : 0 },
+    };
+  }
+
   function compute(G, s, env) {
+    if (s.regime === 'freelance') return computeFreelance(G, s);
     if (s.regime === 'minister') return computeMinister(G, s);
     return finish(G, s, eeParts(G, false), erParts(G, s));
   }
 
-  const COMP_KEYS = ['er', 'ee', 'state', 'muni', 'church', 'hc', 'yle', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', state: 'var(--k-fed)', muni: 'var(--k-com)', church: 'var(--k-vm)', hc: 'var(--k-csg)', yle: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'yel', 'day', 'ee', 'state', 'muni', 'church', 'hc', 'yle', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', yel: 'var(--k-er)', day: 'var(--k-ee)', ee: 'var(--k-ee)', state: 'var(--k-fed)', muni: 'var(--k-com)', church: 'var(--k-vm)', hc: 'var(--k-csg)', yle: 'var(--k-pa)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'state', 'muni', 'church', 'hc', 'yle', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'state', 'muni', 'church', 'hc', 'yle'], base: 'cost' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'yel', 'day', 'ee', 'state', 'muni', 'church', 'hc', 'yle', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'yel', 'day', 'ee', 'state', 'muni', 'church', 'hc', 'yle'], base: 'cost' },
     { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'state', 'muni', 'church', 'hc', 'yle'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
@@ -255,12 +278,43 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const plain = k => () => `<h4>${t('f.' + k)}</h4><p>${t('f.basisTip.gross')}</p>`;
+    const calc = (label, v, cls) => `<tr${cls ? ' class="t"' : ''}><td>${label}</td><td>${eur(v)}</td></tr>`;
+    const freelanceTips = {
+      cost: plain('basis.gross'), gross: plain('basis.gross'),
+      yel: r => `<h4>${t('comp.yel')}</h4><p>${t('tip.yel', eur(P.yel.lo), eur(P.yel.hi))}</p>${r ? `<table>${calc(t('tip.yelBase'), r.y)}${calc(`${pct(r.yelRate, 2)} × ${eur(r.y)}`, r.parts.yel, 1)}</table>` : ''}<p class="m">${t('tip.yelM')}</p>${sources('yel')}`,
+      day: r => `<h4>${t('comp.day')}</h4><p>${t('tip.day', eur(P.ee.dayMin), pct(P.yel.day, 2), pct(P.yel.dayLow, 2))}</p>${r ? `<table>${calc(`${pct(r.dayRate, 2)} × ${eur(r.y)}`, r.parts.day, 1)}</table>` : ''}${sources('sava')}`,
+      netPay: () => `<h4>${t('bd.flAfter')}</h4><p>${t('tip.flAfter')}</p>`,
+      deductions: r => `<h4>${t('bd.flDeductions')}</h4><p>${t('tip.flDeductions', eur(P.basic.max))}</p>${r ? `<table>
+          ${calc(t('f.basis.gross'), r.G)}${calc('− ' + t('tip.entDed'), -r.u.earnedDed)}${calc('− ' + t('comp.yel'), -r.parts.yel)}${calc('− ' + t('comp.day'), -r.parts.day)}
+          ${calc(t('tip.netIncome'), r.u.net, 1)}${calc('− ' + t('tip.basic'), -r.u.basic)}${calc(t('bd.taxable'), r.u.stateBase, 1)}
+          ${r.u.aland ? calc(t('tip.muniBaseAx'), r.u.muniBase) : ''}</table>` : ''}${sources('entDed', 'deductions')}`,
+      taxable: r => freelanceTips.deductions(r),
+      work: r => `<h4>${t('bd.work')}</h4><p>${t('tip.flWork', eur(P.work.max), eur(P.work.child), eur(P.work.lo), eur(P.work.hi))}</p>${r ? `<table>
+          ${calc(`18% × ${eur(r.u.pure)}, ${t('tip.workMax', eur(r.u.workMax))}`, r.u.workFull)}${r.u.workCut > 0 ? calc(`− 2% × (${eur(Math.min(r.u.pure, P.work.hi))} − ${eur(P.work.lo)})`, -r.u.workCut) : ''}
+          ${calc(t('bd.work'), r.u.work, 1)}${calc(t('tip.workState'), r.u.fromState)}${calc(t('tip.workOthers'), r.u.fromOthers)}
+          ${r.u.unused > .5 ? calc(t('tip.workUnused'), r.u.unused) : ''}</table>` : ''}${sources('deductions')}`,
+      hc: r => `<h4>${t('comp.hc')}</h4><p>${t('tip.flHc')}</p>${r ? `<p>${pct(P.hc, 2)} × ${eur(r.u.hcBase)} = ${eur(r.u.hcGross)}${r.u.fromOthers > 0 ? `, ${t('tip.afterWork')} <b>${eur(r.parts.hc)}</b>` : ''}</p>` : ''}${sources('sava')}`,
+      yle: r => `<h4>${t('comp.yle')}</h4><p>${t(r && r.u.aland ? 'tip.media' : 'tip.yle', eur(P.yle.lo), eur(P.yle.max), eur(P.media.fee), eur(P.media.lo))} ${t('tip.flYle')}</p>${sources('yle')}`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('tip.flNet')}${r ? ` <b>${eur(r.net)}</b>` : ''}</p>`,
+      yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('f.yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
   }
 
   function breakdown(r, x) {
-    const p = r.parts, u = r.u, min = r.regime === 'minister', c = x.commune();
-    const L = [
+    const p = r.parts, u = r.u, min = r.regime === 'minister', fl = r.regime === 'freelance', c = x.commune();
+    const L = fl ? [
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      { op: '−', k: 'yel', label: `${t('comp.yel')} (${pct(r.yelRate, 2)})`, v: p.yel, tax: p.yel },
+      { op: '−', k: 'day', label: t('comp.day'), v: p.day, tax: p.day },
+      { op: '=', k: 'netPay', label: t('bd.flAfter'), v: r.G - p.yel - p.day, cls: 'tot' },
+      { op: '−', k: 'deductions', label: t('bd.flDeductions'), v: u.earnedDed + u.basic, cls: 'sub' },
+      { op: '=', k: 'taxable', label: t('bd.taxable'), v: u.stateBase, cls: 'sub' },
+      { op: '', k: 'work', label: t('bd.workLine'), v: u.work, cls: 'sub' },
+      { op: '−', k: 'state', label: t('comp.state'), v: p.state, tax: p.state },
+      { op: '−', k: 'muni', label: `${t('comp.muni')} (${num(x.s.local, 2)}%${c ? ', ' + c.name : ''})`, v: p.muni, tax: p.muni },
+    ] : [
       { op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G },
       { op: '+', k: 'er', label: t(min ? 'bd.minEr' : 'comp.er'), v: p.er, tax: p.er, cls: 'sub' },
       { op: '=', k: 'cost', label: t(min ? 'bd.stateCost' : 'bd.cost'), v: r.cost, cls: 'tot' },
@@ -278,36 +332,40 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     L.push(
       { op: '−', k: 'hc', label: t('comp.hc'), v: p.hc, tax: p.hc },
       { op: '−', k: 'yle', label: t(u.aland ? 'comp.media' : 'comp.yle'), v: p.yle, tax: p.yle },
-      { op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' },
+      { op: '=', k: 'net', label: t(fl ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' },
     );
     return L;
   }
 
-  // Annual gross where the basic deduction has run out, for this household.
-  const basicEnd = s => {
-    let lo = 0, hi = 100000;
-    for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (compute(m, s, {}).u.basic > 0) lo = m; else hi = m; }
-    return hi;
-  };
-
-  // Low-wage zone: the work income deduction stops growing, the daily allowance charge starts, and the basic deduction fades.
-  function trap(x) {
-    const s = x.s, kids = s.children || 0, sole = s.household !== 'joint' && kids > 0;
-    const workCap = (P.work.max + kids * P.work.child * (sole ? 2 : 1)) / P.work.rate;
-    const band = [Math.min(P.ee.dayMin, workCap) / s.factor, basicEnd({ ...s, regime: 'employee' }) / s.factor];
-    return { band, text: [x.fmtM(band[0], 10), x.fmtM(band[1], 10) + x.perUnit(), x.fmtM(workCap / s.factor, 10) + x.perUnit(), eur(P.ee.dayMin)] };
-  }
-
-  function top(x) {
-    const s = x.s, top = P.brackets[3][0];
-    const at = x.firstMonthly(m => compute(m * s.factor, { ...s, regime: 'employee' }, {}).u.stateBase > top);
-    if (!at) return null;
-    return { at, text: [x.fmtM(at, 50) + x.perUnit(), null, eur(top)] };
+  // Every threshold is read off the model: the yearly amount from which a test on the result holds.
+  function zones(x) {
+    const s = x.s, fl = s.regime === 'freelance', k = x.months();
+    const from = test => {
+      let lo = 0, hi = 1e6;
+      for (let i = 0; i < 45; i++) { const m = (lo + hi) / 2; if (test(compute(m, s, {}))) hi = m; else lo = m; }
+      return hi;
+    };
+    const base = v => from(r => r.u.stateBase > v), pure = v => from(r => r.u.pure > v);
+    const [b1, b2, b3, b4] = P.brackets.map(b => b[0]), rate = i => pct((place(s).aland ? P.bracketsAx : P.brackets)[i][1], 2);
+    const start = from(r => r.G > P.yel.lo && r.u.unused <= 0), mid = Math.max(start, base(b1)), basicEnd = from(r => r.G > P.basic.max && r.u.basic <= 0);
+    const z = (key, kind, a, b, ...args) => ({ k: key, kind, band: [a / k, b / k], args });
+    return [
+      fl && z('yelMin', 'cliff', P.yel.lo, P.yel.lo, eur(P.yel.lo), pct(P.yel.rate * (s.fl === 'new' ? 1 - P.yel.newCut : 1), 2)),
+      z('day', 'cliff', P.ee.dayMin, P.ee.dayMin, eur(P.ee.dayMin), pct(fl ? P.yel.day : P.ee.day, 2), pct(P.yel.dayLow, 2), fl),
+      z('start', 'step', start, start, fl),
+      basicEnd > mid && z('basic', 'trap', mid, basicEnd, eur(b1), rate(1)),
+      z('mid', 'step', base(b2), base(b2), eur(b2), rate(1), rate(2)),
+      // For a freelancer the shrinking discount can stop right at the fourth bracket: the two cancel out.
+      ...(fl ? [Math.abs(base(b3) - pure(P.work.hi)) > 1200 && z('upper', 'step', base(b3), base(b3), eur(b3), rate(2), rate(3))]
+        : [z('fade', 'trap', base(b3), pure(P.work.hi), eur(b3), rate(3), eur(P.work.hi))]),
+      z('top', 'step', base(b4), base(b4), eur(b4), rate(3), rate(4)),
+      fl && z('yelMax', 'relief', P.yel.hi, P.yel.hi, eur(P.yel.hi)),
+    ];
   }
 
   return {
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
-    GAPS: ['earnedAllow', 'alandBase', 'erPension', 'erInsurance', 'erUnemp', 'church', 'holiday', 'onlyWage', 'check', 'notIncl', 'wages', 'govPay', 'ministerMp', 'govSocial', 'mpAllow', 'ceoPay'],
+    GAPS: ['next', 'flYel', 'flSimple', 'flCheck', 'alandBase', 'erPension', 'erInsurance', 'erUnemp', 'church', 'holiday', 'onlyWage', 'check', 'notIncl', 'wages', 'govPay', 'ministerMp', 'govSocial', 'mpAllow', 'ceoPay'],
     currency: 'EUR',
     regions: [], sizes: SIZES, minRoles: MIN_ROLES, factors: [12, 12.5], factorDigits: 1, vatStandard: 25.5,
     features: { cadre: true, partsHint: true },
@@ -317,6 +375,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       commune: ['commune', 'str'], muni: ['local', 'num'],
       size: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES],
     },
+    freelance: { kinds: ['tmi', 'new'], src: { tmi: ['yel', 'entDed', 'sava'], new: ['yel', 'entDed', 'sava'] } },
     local: { label: 'muniLabel', tip: 'muniRule', digits: 2, step: .05, range: list => list.length ? [Math.min(...list.map(c => c.rate)), Math.max(...list.map(c => c.rate))] : [4.7, 19.7], notDue: () => false, hideInMinister: false },
     parseCommunes: list => {
       const out = [];
@@ -350,7 +409,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: p => 'polTipNote.' + (p.note || p.role || p.key),
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'govCut',
-    refKeys: ['er', 'ee', 'taxable', 'work', 'muni', 'aland', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['er', 'ee', 'taxable', 'work', 'muni', 'aland', 'freelance', 'vat', 'minister', 'notIncl'],
+    tips, breakdown, zones,
   };
 };

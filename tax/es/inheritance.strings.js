@@ -248,4 +248,9 @@ window.TAX_STRINGS = {
     nl: `Baskenland, Navarra, levensverzekeringen, huisraad, eerdere schenkingen en erfgenamen die al meer dan ongeveer € 400.000 bezitten zijn weggelaten: zie de noot bij de nationale regels.`,
     fr: `Pays basque, Navarre, assurance vie, mobilier, donations antérieures et héritiers possédant déjà plus de 400 000 € environ sont laissés de côté : voir la note sous les règles nationales.`,
   },
+  'gap.next': {
+    en: `Aragón passed a 2027 budget in December 2026 that gives 99% off to husband or wife, adult children and parents too. It was not published when we checked and is not used here.`,
+    nl: `Aragón keurde in december 2026 een begroting voor 2027 goed die ook echtgenoten, volwassen kinderen en ouders 99% korting geeft. Die was nog niet gepubliceerd toen we keken en telt hier niet mee.`,
+    fr: `L'Aragon a voté en décembre 2026 un budget 2027 qui donne aussi 99 % de réduction au conjoint, aux enfants majeurs et aux parents. Il n'était pas publié lors de notre vérification et n'est pas utilisé ici.`,
+  },
 };

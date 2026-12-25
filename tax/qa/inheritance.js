@@ -3,6 +3,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const RELS = ['partner', 'child', 'parent', 'sibling', 'other'];
   const LAWS = ['sharia', 'own'];
   const SOURCES = [
+    ['law', 'https://www.gta.gov.qa/assets/pdf/Income%20Tax%20Law%20EN%202024.pdf'],
     ['noTax', 'https://taxsummaries.pwc.com/qatar/individual/other-taxes'],
     ['pit', 'https://taxsummaries.pwc.com/qatar/individual/taxes-on-personal-income'],
   ];

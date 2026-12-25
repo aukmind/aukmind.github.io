@@ -3,9 +3,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const RELS = ['partner', 'child', 'grandchild', 'parent', 'sibling', 'other'];
   const COLORS = { partner: 'partner', child: 'child', grandchild: 'grandchild', parent: 'nephew', sibling: 'sibling', other: 'other' };
   const SOURCES = [
+    ['act', 'https://egazette.gov.in/WriteReadData/2025/265620.pdf'],
     ['pwc', 'https://taxsummaries.pwc.com/india/individual/other-taxes'],
-    ['estate', 'https://en.wikipedia.org/wiki/Inheritance_tax#By_country'],
-    ['slabs', 'https://cleartax.in/s/income-tax-slabs'],
+    ['estate', 'https://www.drishtiias.com/daily-updates/daily-news-analysis/inheritance-tax'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -21,7 +21,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   }
 
   return {
-    GAPS: ['noWeb', 'act2025', 'stamp', 'cgt', 'abroad'],
+    GAPS: ['act2025', 'stamp', 'cgt', 'abroad'],
     SOURCES, currency: 'INR', nextStep: 10000,
     state: { share: 5000000, rel: 'child' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS] },

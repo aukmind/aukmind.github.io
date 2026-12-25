@@ -85,13 +85,18 @@ window.TAX_STRINGS = {
   'src.island': { en: 'island.is: inheritance tax', nl: 'island.is: erfbelasting', fr: 'island.is : droits de succession' },
   'src.free': { en: 'island.is: tax-free amounts', nl: 'island.is: vrijstellingen', fr: 'island.is : abattements' },
   'src.heirs': { en: 'island.is: heirs', nl: 'island.is: erfgenamen', fr: 'island.is : héritiers' },
+  'src.changes': {
+    en: `Government: tax changes 2026`,
+    nl: `Regering: belastingwijzigingen 2026`,
+    fr: `Gouvernement : changements fiscaux 2026`,
+  },
   'src.pwc': { en: 'PwC: Iceland, other taxes', nl: 'PwC: IJsland, andere belastingen', fr: 'PwC : Islande, autres impôts' },
 
   // Known gaps and caveats
   'gap.noWeb': {
-    en: 'Researched without searching the web; the rules come from the government site island.is and PwC.',
-    nl: 'Opgezocht zonder op het web te zoeken; de regels komen van de overheidssite island.is en PwC.',
-    fr: 'Recherché sans recherche web ; les règles viennent du site public island.is et de PwC.',
+    en: `The rate and the 2026 tax-free amount come from the government. The 2027 tax-free amount goes up with prices and was not found yet. Seven MPs asked to abolish the tax; nothing has been voted.`,
+    nl: `Het tarief en het belastingvrije bedrag van 2026 komen van de regering. Het bedrag van 2027 stijgt mee met de prijzen en is nog niet gevonden. Zeven parlementsleden vroegen de belasting af te schaffen; daarover is niets gestemd.`,
+    fr: `Le taux et le montant exonéré de 2026 viennent du gouvernement. Celui de 2027 suivra les prix et n'a pas encore été trouvé. Sept députés ont demandé la suppression de l'impôt ; rien n'a été voté.`,
   },
   'gap.equal': {
     en: 'The kr 6,789,790 tax-free amount is split equally between the heirs. If they get unequal parts, each one\'s tax-free share is different.',

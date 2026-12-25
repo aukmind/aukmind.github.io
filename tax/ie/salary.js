@@ -4,14 +4,15 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const INF = Infinity;
 
   const P = {
-    // Rates and bands unchanged by Budget 2026 (Finance Act 2025); Budget 2027 moves the band to €46 500 from 2027.
+    // Income year 2026: Finance Act 2025.
     brackets: [[44000, .20], [INF, .40]],
     band: { single: 44000, parent: 48000, couple: 53000, coupleInc: 35000 },
     credit: { personal: 2000, married: 4000, employee: 2000, spccc: 1900, homeCarer: 1950, hcLimit: 7200 },
-    usc: { exempt: 13000, brackets: [[12012, .005], [28700, .02], [70044, .03], [INF, .08]] },
+    usc: { exempt: 13000, brackets: [[12012, .005], [28700, .02], [70044, .03], [INF, .08]], selfFrom: 100000, selfRate: .03 },
     // PRSI rises 0.15 points on 1 Oct 2026: 9 months at the first rate, 3 at the second.
     prsi: {
       split: [.75, .25], ee: [.042, .0435], erLow: [.09, .0915], erHigh: [.1125, .114], k: [.042, .0435],
+      self: [.042, .0435], selfFloor: 5000, selfMin: 650,
       eeFloor: 352, creditMax: 12, creditEnd: 424, erThreshold: 552, kFloor: 100,
     },
     ae: { ee: .015, er: .015, state: .005, min: 20000, cap: 80000 },
@@ -20,6 +21,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     membersPension: .06,
     minWageHour: 14.15,
   };
+  const WFP_PAY = P.wfp.hours * P.minWageHour * 52;
   const blend = rates => P.prsi.split.reduce((tot, f, i) => tot + f * rates[i], 0);
 
   // Full-time minimum wage (39 h), CSO median and mean weekly earnings of all employments (EAADS 2025).
@@ -49,12 +51,17 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const SRC = {
     taxCharts: 'https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/tax-relief-charts/index.aspx',
     usc: 'https://www.revenue.ie/en/jobs-and-pensions/usc/standard-rates-thresholds.aspx',
-    prsi: 'https://www.brightpay.ie/docs/2026/payroll-deductions/prsi/',
+    prsi: 'https://www.gov.ie/en/publication/ffa563-prsi-class-a-rates',
+    prsiSelf: 'https://www.gov.ie/en/publication/6e5b2e-prsi-class-s-rates',
+    uscSelf: 'https://www.revenue.ie/en/jobs-and-pensions/usc/other-rates.aspx',
+    earned: 'https://www.revenue.ie/en/tax-professionals/tdm/income-tax-capital-gains-tax-corporation-tax/part-15/15-01-44.pdf',
+    homeCarer: 'https://www.revenue.ie/en/personal-tax-credits-reliefs-and-exemptions/health-and-age/home-carer-credit/home-carer-tax-credit-rates.aspx',
+    booklet: 'https://www.citizensinformationboard.ie/downloads/benefits_and_taxes/benefits_and_taxes_booklet_2026.pdf',
     taxFacts: 'https://www.zellis.com/wp-content/uploads/2026/01/Tax-Facts-Ireland-v1.0-Jan-2026_220126.pdf',
     budget2026: 'https://www.brightpay.ie/docs/2026/2026-budget-employer-summary/',
     ae: 'https://www.gov.ie/en/department-of-social-protection/campaigns/auto-enrolment/',
     wfp: 'https://www.gov.ie/en/department-of-social-protection/services/working-family-payment-wfp/',
-    wfpRules: 'https://inou.ie/information/back-to-work-supports1/working-family-payment',
+    wfpRules: 'https://www.gov.ie/en/department-of-social-protection/publications/operational-guidelines-working-family-payment-formerly-known-as-fis/',
     minWage: 'https://www.gov.ie/ga/an-roinn-fiontar-turas%C3%B3ireachta-agus-fosta%C3%ADochta/feachtais/low-pay-commission',
     cso: 'https://www.cso.ie/en/releasesandpublications/ep/p-eaads/earningsanalysisusingadministrativedatasources2025/keyfindings/',
     vat: 'https://www.revenue.ie/en/vat/vat-rates/index.aspx',
@@ -84,6 +91,13 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const usc = uscOf(G);
     const ae = s.cadre && G >= P.ae.min ? Math.min(G, P.ae.cap) : 0;
     return { G, prsi, er, usc, aeEe: P.ae.ee * ae, aeEr: P.ae.er * ae, aeState: P.ae.state * ae, taxable: G, pension: 0, asc: 0 };
+  }
+
+  // Sole trader: Class S PRSI with a yearly minimum, and extra USC on the part of self-employed income above €100,000.
+  function selfSide(G) {
+    const p = P.prsi, rate = blend(p.self), prsi = G < p.selfFloor ? 0 : Math.max(p.selfMin, rate * G);
+    const extra = P.usc.selfRate * Math.max(0, G - P.usc.selfFrom);
+    return { G, self: true, rate, prsi, er: 0, usc: uscOf(G) + extra, extra, aeEe: 0, aeEr: 0, aeState: 0, taxable: G, pension: 0, asc: 0 };
   }
 
   // Office holders: Class K PRSI, members' pension and ASC, both relieved from income tax. No employer side.
@@ -120,10 +134,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   function wfpFor(sides, it, kids) {
     if (!kids) return { wfp: 0, net: 0, limit: 0 };
     const p = P.wfp, limit = p.limits[Math.min(kids, p.limits.length) - 1];
-    const G = sides.reduce((tot, u) => tot + u.G, 0);
     const net = (sides.reduce((tot, u) => tot + u.G - u.prsi - u.usc - u.aeEe - u.pension - u.asc, 0) - it) / 52;
-    // Needs 38 hours a fortnight between the couple: taken as at least 19 hours a week at the minimum wage.
-    if (G < p.hours * P.minWageHour * 52) return { wfp: 0, net, limit, hoursShort: true };
+    // Needs 38 hours a fortnight as an employee, partners added up: taken as 19 hours a week at the minimum wage.
+    if (sides.reduce((tot, u) => tot + (u.self ? 0 : u.G), 0) < WFP_PAY) return { wfp: 0, net, limit, hoursShort: true };
     const gap = p.rate * (limit - net);
     return { wfp: gap > 0 ? Math.max(p.min, gap) : 0, net, limit };
   }
@@ -135,7 +148,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const without = couple ? householdTax([0, pu.taxable], true, kids) : null;
     const it = Math.max(0, hh.it - (without ? without.it : 0));
     let wfp = 0, wfpDet = null;
-    if (s.pa && s.regime === 'employee' && kids > 0) {
+    if (s.pa && s.regime !== 'minister' && kids > 0) {
       const w = wfpFor(pu ? [u, pu] : [u], hh.it, kids);
       const wo = pu ? wfpFor([pu], without.it, kids) : { wfp: 0 };
       wfp = 52 * (w.wfp - wo.wfp);
@@ -151,26 +164,26 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const tax = incomeTaxes(u, { ...s, regime: 'minister' }, env);
     const net = G - u.prsi - u.pension - u.asc - u.usc - tax.it;
     return { G, cost: G, net, u, tax, regime: 'minister',
-      parts: { er: 0, ae: 0, ee: u.prsi, pen: u.pension + u.asc, usc: u.usc, it: tax.it, wfp: 0, vat: vatOf(net, s) } };
+      parts: { er: 0, ae: 0, ee: u.prsi, sf: 0, pen: u.pension + u.asc, usc: u.usc, it: tax.it, wfp: 0, vat: vatOf(net, s) } };
   }
 
   function compute(G, s, env) {
     if (s.regime === 'minister') return computeOffice(G, s, env, s.minRole);
-    const u = employeeSide(G, s);
-    u.m = G / s.factor;
+    const self = s.regime === 'freelance', u = self ? selfSide(G) : employeeSide(G, s);
+    u.m = G / (self ? 12 : s.factor);
     const tax = incomeTaxes(u, s, env);
     const cost = G + u.er + u.aeEr;
     const net = G - u.prsi - u.usc - tax.it - u.aeEe + tax.wfp;
-    return { G, cost, net, u, tax,
-      parts: { er: u.er, ae: u.aeEe + u.aeEr, ee: u.prsi, pen: 0, usc: u.usc, it: tax.it, wfp: -tax.wfp, vat: vatOf(net, s) } };
+    return { G, cost, net, u, tax, regime: self ? 'freelance' : undefined,
+      parts: { er: u.er, ae: u.aeEe + u.aeEr, ee: self ? 0 : u.prsi, sf: self ? u.prsi : 0, pen: 0, usc: u.usc, it: tax.it, wfp: -tax.wfp, vat: vatOf(net, s) } };
   }
 
   // Auto-enrolment goes into your own pension pot, so it's shown but never counted as tax.
-  const COMP_KEYS = ['er', 'ee', 'pen', 'usc', 'it', 'wfp', 'ae', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', pen: 'var(--k-bbsz)', usc: 'var(--k-csg)', it: 'var(--k-ir)', wfp: 'var(--k-pa)', ae: 'var(--k-vm)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'sf', 'pen', 'usc', 'it', 'wfp', 'ae', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', pen: 'var(--k-bbsz)', usc: 'var(--k-csg)', it: 'var(--k-ir)', wfp: 'var(--k-pa)', ae: 'var(--k-vm)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'pen', 'usc', 'it', 'wfp', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'pen', 'usc', 'it', 'wfp'], base: 'cost' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'pen', 'usc', 'it', 'wfp', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'pen', 'usc', 'it', 'wfp'], base: 'cost' },
     { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'pen', 'usc', 'it', 'wfp'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
@@ -203,14 +216,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         <tr class="t"><td>${t('total')}</td><td>${eur(r.G)}</td></tr></table>` : ''}${sources('oirPay')}`,
       cost: () => `<h4>${t('bd.stateCost')}</h4><p>${t('tip.stateCost')}</p>`,
       er: () => `<h4>${t('comp.er')}</h4><p>${t('tip.minEr')}</p>`,
-      ee: r => `<h4>${t('bd.prsiK')}</h4><p>${t('tip.minPrsi')}</p>${r ? `<p><b>${eur(r.u.prsi)}</b>${t('aYear')}</p>` : ''}${sources('oirGuide', 'taxFacts')}`,
+      ee: r => `<h4>${t('bd.prsiK')}</h4><p>${t('tip.minPrsi')}</p>${r ? `<p><b>${eur(r.u.prsi)}</b>${t('aYear')}</p>` : ''}${sources('oirGuide', 'booklet')}`,
       wfp: () => `<h4>${t('comp.wfp')}</h4><p>${t('tip.minWfp')}</p>`,
     };
     const tipBuilders = {
       ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('oirPay', 'oirGuide', 'asc')}`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       cadre: () => `<h4>${t('comp.ae')}</h4><p>${t('tip.aeToggle')}</p>${sources('ae')}`,
-      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('taxCharts')}`,
+      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('taxCharts', 'homeCarer')}`,
       paToggle: () => `<h4>${t('comp.wfp')}</h4><p>${t('tip.wfpToggle')}</p>${sources('wfp', 'wfpRules')}`,
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r ? t('tip.grossCalc', eur2(r.u.m), s.factor, eur(r.G)) : ''} ${t('tip.gross')}</p>`,
       cost: r => {
@@ -223,7 +236,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           <p class="m">${t('tip.costM')}</p>`;
       },
       er: r => `<h4>${t('comp.er')}</h4><p>${t('tip.er', eur(P.prsi.erThreshold))}</p>
-        ${r ? `<p>${pct(r.u.er / r.G, 2)} × ${eur(r.G)} = <b>${eur(r.u.er)}</b></p>` : ''}<p class="m">${t('tip.erM')}</p>${sources('taxFacts', 'prsi')}`,
+        ${r ? `<p>${pct(r.u.er / r.G, 2)} × ${eur(r.G)} = <b>${eur(r.u.er)}</b></p>` : ''}<p class="m">${t('tip.erM')}</p>${sources('prsi', 'taxFacts')}`,
       ee: r => `<h4>${t('comp.ee')}</h4><p>${t('tip.ee', eur(P.prsi.eeFloor), eur(P.prsi.creditEnd))}</p>
         ${r ? `<table><tr><td>${t('tip.eeWeek')}</td><td>${eur2(r.G / 52)}</td></tr>
           ${r.G / 52 > P.prsi.eeFloor && r.G / 52 < P.prsi.creditEnd ? `<tr><td>− ${t('tip.eeCredit')}</td><td>−${eur2(prsiOf(r.G).credit / 52)}</td></tr>` : ''}
@@ -259,11 +272,35 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const row = (label, v) => `<tr><td>${label}</td><td>${eur(v)}</td></tr>`;
+    const tot = (label, v) => `<tr class="t"><td>${label}</td><td>${eur(v)}</td></tr>`;
+    const turnover = () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`;
+    const freelanceTips = {
+      cost: turnover, gross: turnover,
+      sf: r => `<h4>${t('comp.sf')}</h4><p>${t('tip.sf', eur(P.prsi.selfFloor), eur(P.prsi.selfMin))}</p>${r ? `<table>
+        ${row(`${pct(r.u.rate, 4)} × ${eur(r.G)}`, r.u.rate * r.G)}${tot(t('youPay'), r.parts.sf)}</table>` : ''}${sources('prsiSelf', 'booklet')}`,
+      usc: r => `<h4>${t('comp.usc')}</h4><p>${t('tip.usc', eur(P.usc.exempt))} ${t('tip.uscSelf', eur(P.usc.selfFrom), pct(P.usc.selfRate, 0))}</p>${r ? `<table>${uscRows(r.G)}
+        ${r.u.extra > 0 ? row(`${t('tip.uscExtra')}: ${pct(P.usc.selfRate, 0)} × ${eur(r.G - P.usc.selfFrom)}`, r.u.extra) : ''}${tot(t('total'), r.u.usc)}</table>` : ''}${sources('usc', 'uscSelf')}`,
+      it: r => `<h4>${t('comp.it')}</h4><p class="m">${t('tip.itSelf', eur(P.credit.employee))}</p>${r ? itTable(r) : ''}${sources('taxCharts', 'earned')}`,
+      wfp: r => `${tipBuilders.wfp(r)}<p class="m">${t('tip.wfpSelf')}</p>`,
+      paToggle: () => `<h4>${t('comp.wfp')}</h4><p>${t('tip.wfpToggle')} ${t('tip.wfpSelf')}</p>${sources('wfp', 'wfpRules')}`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('tip.netSelf', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
+      yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('f.yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
   }
 
   function breakdown(r) {
     const p = r.parts, u = r.u, office = r.regime === 'minister';
+    const wfp = Math.abs(p.wfp) > .5 ? [{ op: p.wfp < 0 ? '+' : '−', k: 'wfp', label: t('comp.wfp'), v: Math.abs(p.wfp), tax: p.wfp }] : [];
+    if (r.regime === 'freelance') return [
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      { op: '−', k: 'sf', label: t('comp.sf'), v: p.sf, tax: p.sf },
+      { op: '−', k: 'usc', label: t('comp.usc'), v: p.usc, tax: p.usc },
+      { op: '−', k: 'it', label: t('comp.it'), v: p.it, tax: p.it },
+      ...wfp,
+      { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
+    ];
     const L = [{ op: '', k: 'gross', label: t(office ? 'bd.minGross' : 'bd.gross'), v: r.G }];
     if (!office) {
       L.push({ op: '+', k: 'er', label: t('comp.er'), v: u.er, tax: u.er, cls: 'sub' });
@@ -284,34 +321,75 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       { op: '−', k: 'it', label: t('comp.it'), v: p.it, tax: p.it },
     );
     if (u.aeEe > 0) L.push({ op: '−', k: 'ae', label: t('bd.aeEe'), v: u.aeEe });
-    if (Math.abs(p.wfp) > .5) L.push({ op: p.wfp < 0 ? '+' : '−', k: 'wfp', label: t('comp.wfp'), v: Math.abs(p.wfp), tax: p.wfp });
+    L.push(...wfp);
     L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
 
-  // Low-pay zone: from the end of the USC exemption to the employer's higher PRSI rate.
-  function trap(x) {
-    const s = x.s, band = [P.usc.exempt / s.factor, P.prsi.erThreshold * 52 / s.factor];
-    const lo = P.wfp.hours * P.minWageHour * 52 / s.factor;
-    const wfpEnd = s.pa && s.children > 0 ? x.firstMonthly(m => m > lo && compute(m * s.factor, s, x.env()).tax.wfp <= 0, lo, 20000) : null;
-    return { band, text: [x.fmtM(band[0], 10), x.fmtM(band[1], 10) + x.perUnit(), wfpEnd ? x.fmtM(wfpEnd, 10) + x.perUnit() : null, eur(P.prsi.eeFloor), eur(P.prsi.erThreshold)] };
-  }
+  function zones(x) {
+    const s = x.s, env = x.env(), k = x.months(), fl = s.regime === 'freelance', couple = s.household === 'joint', p = P.prsi;
+    const kids = s.children, pu = couple ? env.partner : null, pay = pu ? pu.G : 0;
+    const at = G => compute(G, s, env), on = v => [v / k - .01, v / k - .01];
+    const home = G => householdTax(pu ? [G, pay] : [G], couple, kids), itRate = G => (home(G + 50).it - home(G).it) / 50;
+    // Smallest G from lo on that passes the test, by steps and then bisection.
+    const first = (test, lo, hi) => {
+      for (let b = lo; b <= hi; b += 100) if (test(b)) {
+        let a = Math.max(lo, b - 100);
+        for (let i = 0; i < 20; i++) { const mid = (a + b) / 2; if (test(mid)) b = mid; else a = mid; }
+        return b;
+      }
+      return null;
+    };
+    const out = [];
 
-  function top(x) {
-    const s = x.s, env = x.env();
-    if (s.regime === 'minister') return null;
-    const at = x.firstMonthly(m => {
-      const G = m * s.factor, h = compute(G, s, env).tax.hh;
-      return h.I > h.band;
-    });
-    if (!at) return null;
-    const usc8 = x.firstMonthly(m => m * s.factor > P.usc.brackets[2][0]);
-    const h = x.cur() ? x.cur().tax.hh : null;
-    return { at, text: [x.fmtM(at, 50) + x.perUnit(), usc8 ? x.fmtM(usc8, 50) + x.perUnit() : null, eur(h ? h.band : P.band.single)] };
+    // Where the Working Family Payment starts, falls to its minimum, and stops.
+    let wfp = null;
+    if (s.pa && kids > 0) {
+      const from = fl ? (pay >= WFP_PAY ? 0 : null) : Math.max(0, WFP_PAY - pay), paid = G => at(G).tax.wfpDet.wfp;
+      if (from != null && paid(from + 1) > 0) wfp = { from, min: first(G => paid(G) <= P.wfp.min, from + 1, 200000), end: first(G => paid(G) <= 0, from + 1, 200000) };
+    }
+
+    // Working while the partner earns too: past €7,200 each euro takes half a euro off the home carer credit.
+    const lim = P.credit.hcLimit, fading = pay > lim ? first(G => home(G).hc > 0 && itRate(G) >= .3, lim, lim + 2 * P.credit.homeCarer) : null;
+    const faded = fading ? first(G => home(G).hc <= 0, fading, lim + 2 * P.credit.homeCarer + 100) : null;
+    if (faded) out.push({ k: 'carer', kind: 'trap', band: [fading / k, faded / k], args: [eur(P.credit.homeCarer), eur(lim)] });
+
+    // itRate looks 50 € ahead, so it crosses the middle value 25 € early.
+    const start = first(G => itRate(G) >= .1, 0, 60000) + 25, thr = p.erThreshold * 52;
+    // Too close to the employer's spike to be told apart on the chart: that zone mentions it.
+    const merged = !fl && start > thr && start < thr + 1.5 * 100 * k;
+    if (start > 1200 && !merged && !(faded && start >= fading - 100 && start <= faded)) out.push({ k: 'taxStart', kind: 'step', band: on(start), args: [eur(start), couple, pay > 0] });
+
+    // Above both the €53,000 band and €35,000 + €53,000 for two earners, the rate is 40% for sure: walk down from there.
+    let top = P.band.couple + P.band.coupleInc + 1000;
+    while (top > 0 && itRate(top) >= .3) top -= 100;
+    top = first(G => itRate(G) >= .3, top, top + 200) + 25;
+    if (top) out.push({ k: 'band40', kind: 'step', band: on(top), args: [eur(home(top).band), pay > 0 ? 'two' : couple ? 'one' : 'single', eur(P.band.coupleInc)] });
+
+    // The first Working Family Payment hides this one when both fall on the same raise.
+    if (!(wfp && Math.abs(wfp.from - P.usc.exempt) < 100 * k)) out.push({ k: 'usc', kind: 'cliff', band: on(P.usc.exempt), args: [eur(P.usc.exempt), eur(uscOf(P.usc.exempt + .01))] });
+    out.push({ k: 'usc8', kind: 'step', band: on(P.usc.brackets[2][0]), args: [eur(P.usc.brackets[2][0])] });
+
+    if (fl) {
+      const full = p.selfMin / blend(p.self);
+      out.push({ k: 'prsiMin', kind: 'cliff', band: on(p.selfFloor), args: [eur(p.selfFloor), eur(p.selfMin)] });
+      out.push({ k: 'prsiFull', kind: 'step', band: on(full), args: [eur(full), eur(p.selfMin)] });
+      out.push({ k: 'uscSelf', kind: 'step', band: on(P.usc.selfFrom), args: [eur(P.usc.selfFrom)] });
+    } else {
+      const jump = thr * (blend(p.erHigh) - blend(p.erLow));
+      out.push({ k: 'prsi', kind: 'trap', band: [p.eeFloor * 52 / k - .01, p.creditEnd * 52 / k], args: [eur(p.eeFloor), eur(p.creditEnd), eur(p.creditMax)] });
+      out.push({ k: 'erJump', kind: 'cliff', band: on(thr), args: [eur(p.erThreshold), eur(jump), merged ? x.fmtM(start / k, 10) + x.perUnit() : null] });
+    }
+
+    if (wfp) {
+      if (wfp.min > wfp.from + 1) out.push({ k: 'wfp', kind: 'trap', band: [wfp.from / k, wfp.min / k], args: [wfp.from > 0, eur(P.wfp.min)] });
+      out.push({ k: 'wfpEnd', kind: 'cliff', band: [Math.min(wfp.min, wfp.end) / k, wfp.end / k - .01], args: [eur(P.wfp.min)] });
+    }
+    return out;
   }
 
   return {
-    GAPS: ['classK', 'homeCarer', 'empCap', 'wfpHours', 'wfpAssess', 'ministerPension', 'cabinetReturn', 'tdRate', 'prsiSteady', 'autoEnrol', 'wages', 'publicCos', 'budget2027', 'notIncl'],
+    GAPS: ['wfpHours', 'wfpAssess', 'self', 'selfWfp', 'ministerPension', 'cabinetReturn', 'tdRate', 'prsiSteady', 'autoEnrol', 'wages', 'publicCos', 'budget2027', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR',
     regions: [], sizes: [], minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 23,
@@ -331,7 +409,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'oirPay',
-    refKeys: ['prsi', 'usc', 'it', 'couple', 'wfp', 'ae', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['prsi', 'usc', 'it', 'couple', 'wfp', 'ae', 'vat', 'minister', 'self', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['sole'], src: { sole: ['prsiSelf', 'uscSelf', 'earned'] }, hideCadre: true },
   };
 };

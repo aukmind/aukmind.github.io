@@ -2,6 +2,11 @@ window.TAX_STRINGS = {
   title: { en: `Chinese Buying Power`, nl: `Chinese koopkracht`, fr: `Pouvoir d'achat en Chine` },
   eyebrow: { en: `China · income 2026 · employee · Beijing or Shanghai`, nl: `China · inkomen 2026 · werknemer · Peking of Shanghai`, fr: `Chine · revenus 2026 · salarié · Pékin ou Shanghai` },
   eyebrowMinister: { en: `China · income 2026 · head of state · Beijing`, nl: `China · inkomen 2026 · staatshoofd · Peking`, fr: `Chine · revenus 2026 · chef d'État · Pékin` },
+  'f.eyebrow': {
+    en: `China · income 2026 · freelancer · Beijing or Shanghai`,
+    nl: `China · inkomen 2026 · zelfstandige · Peking of Shanghai`,
+    fr: `Chine · revenus 2026 · indépendant · Pékin ou Shanghai`,
+  },
   lead: {
     en: `Every tax on a Chinese salary in 2026, from what your employer pays to what you can buy. Social insurance with city-set floors and ceilings, a housing fund that goes into your own account, and an income tax from 3% to 45% after a CN¥60,000 basic deduction. Shown for Beijing or Shanghai.`,
     nl: `Alle belastingen op een Chinees loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. Sociale verzekering met een bodem en plafond per stad, een woningfonds dat op je eigen rekening komt, en een inkomstenbelasting van 3% tot 45% na een basisaftrek van CN¥ 60.000. Voor Peking of Shanghai.`,
@@ -9,11 +14,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Living together, married or not. In China each person is taxed alone, so your partner's pay doesn't change your taxes. The full tax break for children is counted on your pay.`,
-    nl: `Samenwonend, getrouwd of niet. In China wordt elke persoon apart belast, dus het loon van je partner verandert niets aan jouw belastingen. Het volledige belastingvoordeel voor kinderen telt op jouw loon.`,
-    fr: `En couple, marié ou non. En Chine, chacun est imposé seul : la paie de votre partenaire ne change pas vos impôts. Tout l'avantage fiscal pour les enfants est compté sur votre salaire.`,
+    en: `In China each person is taxed alone. But a couple can choose who uses the tax breaks for children and rent. We put them where they save the most tax.`,
+    nl: `In China wordt elke persoon apart belast. Een koppel mag wel kiezen wie de belastingvoordelen voor kinderen en huur gebruikt. We zetten ze waar ze het meeste belasting besparen.`,
+    fr: `En Chine, chacun est imposé seul. Mais un couple choisit qui utilise les avantages pour enfants et loyer. On les place là où ils font économiser le plus d'impôt.`,
   },
   region: { en: `City (social insurance and housing fund)`, nl: `Stad (sociale verzekering en woningfonds)`, fr: `Ville (assurance sociale et fonds de logement)` },
   'region.bj': { en: `Beijing`, nl: `Peking`, fr: `Pékin` },
@@ -89,28 +93,331 @@ window.TAX_STRINGS = {
   'src.pol.premier': { en: `Foreign Policy: the 2015 pay raise`, nl: `Foreign Policy: de loonsverhoging van 2015`, fr: `Foreign Policy : la hausse de 2015` },
   'src.pol.cmccCeo': { en: `China Mobile annual report 2025, note 11`, nl: `Jaarverslag China Mobile 2025, toelichting 11`, fr: `Rapport annuel 2025 de China Mobile, note 11` },
   'src.pol.cmccChair': { en: `China Mobile annual report 2025, note 11`, nl: `Jaarverslag China Mobile 2025, toelichting 11`, fr: `Rapport annuel 2025 de China Mobile, note 11` },
-  bracketTop: { en: `contribution ceiling`, nl: `bijdrageplafond`, fr: `plafond des cotisations` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => `Why so heavy below ${b}?`,
-    nl: (a, b) => `Waarom zo zwaar onder ${b}?`,
-    fr: (a, b) => `Pourquoi si lourd sous ${b} ?`,
+
+  // Chart zones
+  'zone.floor': {
+    en: `Contribution floor`,
+    nl: `Bodem van de bijdragen`,
+    fr: `Plancher des cotisations`,
   },
-  trapBody: {
-    en: (a, b, share) => `Social insurance is charged as if you earned at least ${b}, the city's minimum, even if you earn less. At the minimum wage of ${a}, your 10.5% of that minimum takes ${share} of your pay, and your employer's part is just as oversized. That's why the minimum wage in Beijing and Shanghai doesn't include these payments: the employer pays them on top. Income tax only starts above CN¥5,000 a month plus your social insurance.`,
-    nl: (a, b, share) => `Sociale verzekering wordt aangerekend alsof je minstens ${b} verdient, het minimum van de stad, ook als je minder verdient. Op het minimumloon van ${a} neemt jouw 10,5% van dat minimum ${share} van je loon, en het deel van je werkgever is even buiten verhouding. Daarom zitten die bijdragen niet in het minimumloon van Peking en Shanghai: de werkgever betaalt ze erbovenop. Inkomstenbelasting begint pas boven CN¥ 5.000 per maand plus je sociale verzekering.`,
-    fr: (a, b, share) => `L'assurance sociale est calculée comme si vous gagniez au moins ${b}, le minimum de la ville, même si vous gagnez moins. Au salaire minimum de ${a}, vos 10,5% de ce minimum prennent ${share} de votre paie, et la part de l'employeur est tout aussi démesurée. C'est pourquoi le salaire minimum de Pékin et Shanghai n'inclut pas ces cotisations : l'employeur les paie en plus. L'impôt sur le revenu ne commence qu'au-delà de 5 000 CN¥ par mois plus votre assurance sociale.`,
+  'zoneTitle.floor': {
+    en: z => `Why does a raise cost more from ${z.from}?`,
+    nl: z => `Waarom kost opslag meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?`,
   },
-  topTitle: {
-    en: top => `Why the drop at ${top}?`,
-    nl: top => `Waarom de daling bij ${top}?`,
-    fr: top => `Pourquoi la baisse à ${top} ?`,
+  'zoneBody.floor': {
+    en: (z, lo, min, share) => `Social insurance is charged as if you earned at least ${lo} a month, even if you earn less. Below that line a raise adds nothing to it. Above it, you and your employer both pay on every extra yuan. For low pay the fixed amount is heavy: at your city's minimum wage of ${min} it would take ${share} of your pay. That is why the employer has to pay it on top of the minimum wage in both cities. The page doesn't model that rule.`,
+    nl: (z, lo, min, share) => `Sociale verzekering wordt aangerekend alsof je minstens ${lo} per maand verdient, ook als je minder verdient. Onder die grens komt er bij opslag niets bij. Erboven betalen jij en je werkgever op elke extra yuan. Voor lage lonen weegt het vaste bedrag zwaar: bij het minimumloon van ${min} in jouw stad zou het ${share} van je loon nemen. Daarom moet de werkgever het in Peking en Shanghai bovenop het minimumloon betalen. Die regel zit niet in de berekening.`,
+    fr: (z, lo, min, share) => `L'assurance sociale est calculée comme si vous gagniez au moins ${lo} par mois, même si vous gagnez moins. Sous cette limite, une hausse n'y ajoute rien. Au-dessus, vous et votre employeur payez sur chaque yuan en plus. Pour les bas salaires, ce montant fixe pèse lourd : au salaire minimum de ${min} de votre ville, il prendrait ${share} de votre paie. C'est pourquoi, à Pékin et Shanghai, l'employeur doit le payer en plus du salaire minimum. Le calcul ne tient pas compte de cette règle.`,
   },
-  topBody: {
-    en: top => `Social insurance and the housing fund stop growing at the city's maximum, three times the local average wage (${top}). Above it, each extra yuan only pays income tax, which keeps rising up to 45% on taxable income above CN¥960,000 a year.`,
-    nl: top => `Sociale verzekering en woningfonds stijgen niet meer boven het maximum van de stad, drie keer het lokale gemiddelde loon (${top}). Daarboven betaalt elke extra yuan enkel inkomstenbelasting, die blijft stijgen tot 45% op belastbaar inkomen boven CN¥ 960.000 per jaar.`,
-    fr: top => `L'assurance sociale et le fonds de logement cessent d'augmenter au maximum de la ville, trois fois le salaire moyen local (${top}). Au-delà, chaque yuan en plus ne paie que l'impôt, qui monte jusqu'à 45% sur le revenu imposable au-delà de 960 000 CN¥ par an.`,
+  'zone.cap': {
+    en: `Contribution ceiling`,
+    nl: `Plafond van de bijdragen`,
+    fr: `Plafond des cotisations`,
+  },
+  'zoneTitle.cap': {
+    en: z => `Why does a raise cost less from ${z.from}?`,
+    nl: z => `Waarom kost opslag minder vanaf ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle moins à partir de ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, hi) => `Social insurance is charged on ${hi} a month at most, three times the city's average wage. Above it, neither you nor your employer pays more. A raise then only pays income tax. The housing fund stops growing at the same point.`,
+    nl: (z, hi) => `Sociale verzekering wordt aangerekend op hoogstens ${hi} per maand, drie keer het gemiddelde loon van de stad. Daarboven betalen jij en je werkgever niets extra. Op opslag betaal je dan enkel nog inkomstenbelasting. Het woningfonds stopt op hetzelfde punt met stijgen.`,
+    fr: (z, hi) => `L'assurance sociale est calculée sur ${hi} par mois au plus, trois fois le salaire moyen de la ville. Au-delà, ni vous ni votre employeur ne payez davantage. Une hausse ne paie alors plus que l'impôt. Le fonds de logement cesse d'augmenter au même point.`,
+  },
+  'zone.b10': {
+    en: `10% income tax`,
+    nl: `10% inkomstenbelasting`,
+    fr: `Impôt à 10%`,
+  },
+  'zoneTitle.b10': {
+    en: z => `Why does extra income cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra inkomen meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.b10': {
+    en: (z, lim) => `Your taxable income passes ${lim} a year here. The income tax rate on what comes above goes from 3% to 10%. Below it, the rate is so low that you hardly notice it. Only the part above the limit pays the new rate.`,
+    nl: (z, lim) => `Je belastbaar inkomen gaat hier over ${lim} per jaar. Het tarief op wat erboven komt, gaat van 3% naar 10%. Eronder is het tarief zo laag dat je het amper merkt. Alleen het deel boven de grens betaalt het nieuwe tarief.`,
+    fr: (z, lim) => `Votre revenu imposable dépasse ici ${lim} par an. Le taux d'impôt sur ce qui dépasse passe de 3% à 10%. En dessous, le taux est si bas qu'on le remarque à peine. Seule la part au-dessus de la limite paie le nouveau taux.`,
+  },
+  'zone.b20': {
+    en: `20% income tax`,
+    nl: `20% inkomstenbelasting`,
+    fr: `Impôt à 20%`,
+  },
+  'zoneTitle.b20': {
+    en: z => `Why does extra income cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra inkomen meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.b20': {
+    en: (z, lim) => `Your taxable income passes ${lim} a year here. The income tax rate on what comes above goes from 10% to 20%. Only the part above the limit pays the new rate.`,
+    nl: (z, lim) => `Je belastbaar inkomen gaat hier over ${lim} per jaar. Het tarief op wat erboven komt, gaat van 10% naar 20%. Alleen het deel boven de grens betaalt het nieuwe tarief.`,
+    fr: (z, lim) => `Votre revenu imposable dépasse ici ${lim} par an. Le taux d'impôt sur ce qui dépasse passe de 10% à 20%. Seule la part au-dessus de la limite paie le nouveau taux.`,
+  },
+  'zone.b45': {
+    en: `45% income tax`,
+    nl: `45% inkomstenbelasting`,
+    fr: `Impôt à 45%`,
+  },
+  'zoneTitle.b45': {
+    en: z => `Why does extra income cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra inkomen meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.b45': {
+    en: (z, lim) => `Your taxable income passes ${lim} a year here. The income tax rate on what comes above goes from 35% to 45%. This is the highest rate. Only the part above the limit pays the new rate.`,
+    nl: (z, lim) => `Je belastbaar inkomen gaat hier over ${lim} per jaar. Het tarief op wat erboven komt, gaat van 35% naar 45%. Dit is het hoogste tarief. Alleen het deel boven de grens betaalt het nieuwe tarief.`,
+    fr: (z, lim) => `Votre revenu imposable dépasse ici ${lim} par an. Le taux d'impôt sur ce qui dépasse passe de 35% à 45%. C'est le taux le plus haut. Seule la part au-dessus de la limite paie le nouveau taux.`,
+  },
+  'zone.bonus1': {
+    en: `Bonus cliff`,
+    nl: `Bonusval`,
+    fr: `Piège de la prime`,
+  },
+  'zoneTitle.bonus1': {
+    en: z => `Why does a raise backfire at ${z.from}?`,
+    nl: z => `Waarom keert opslag zich tegen je bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse se retourne-t-elle contre vous à ${z.from} ?`,
+  },
+  'zoneBody.bonus1': {
+    en: (z, lim) => `Your year-end bonus passes ${lim} here. When it is taxed apart, one rate applies to the whole bonus, not only to the part above the limit. So one yuan more moves the entire bonus to a higher rate, and you can end up with less. Many employers keep the bonus just under this limit.`,
+    nl: (z, lim) => `Je eindejaarsbonus gaat hier over ${lim}. Als hij apart belast wordt, geldt één tarief voor de hele bonus, niet alleen voor het deel boven de grens. Eén yuan meer brengt dus de hele bonus naar een hoger tarief, en je kunt minder overhouden. Veel werkgevers houden de bonus net onder deze grens.`,
+    fr: (z, lim) => `Votre prime de fin d'année dépasse ici ${lim}. Quand elle est imposée à part, un seul taux s'applique à toute la prime, pas seulement à ce qui dépasse. Un yuan de plus fait donc passer toute la prime à un taux plus haut, et il peut vous rester moins. Beaucoup d'employeurs gardent la prime juste sous cette limite.`,
+  },
+  'zone.bonus2': {
+    en: `Bonus cliff`,
+    nl: `Bonusval`,
+    fr: `Piège de la prime`,
+  },
+  'zoneTitle.bonus2': {
+    en: z => `Why does a raise backfire at ${z.from}?`,
+    nl: z => `Waarom keert opslag zich tegen je bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse se retourne-t-elle contre vous à ${z.from} ?`,
+  },
+  'zoneBody.bonus2': {
+    en: (z, lim) => `Your year-end bonus passes ${lim} here. When it is taxed apart, one rate applies to the whole bonus, not only to the part above the limit. So one yuan more moves the entire bonus to a higher rate, and you can end up with less. Many employers keep the bonus just under this limit.`,
+    nl: (z, lim) => `Je eindejaarsbonus gaat hier over ${lim}. Als hij apart belast wordt, geldt één tarief voor de hele bonus, niet alleen voor het deel boven de grens. Eén yuan meer brengt dus de hele bonus naar een hoger tarief, en je kunt minder overhouden. Veel werkgevers houden de bonus net onder deze grens.`,
+    fr: (z, lim) => `Votre prime de fin d'année dépasse ici ${lim}. Quand elle est imposée à part, un seul taux s'applique à toute la prime, pas seulement à ce qui dépasse. Un yuan de plus fait donc passer toute la prime à un taux plus haut, et il peut vous rester moins. Beaucoup d'employeurs gardent la prime juste sous cette limite.`,
+  },
+  'zone.bonus3': {
+    en: `Bonus cliff`,
+    nl: `Bonusval`,
+    fr: `Piège de la prime`,
+  },
+  'zoneTitle.bonus3': {
+    en: z => `Why does a raise backfire at ${z.from}?`,
+    nl: z => `Waarom keert opslag zich tegen je bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse se retourne-t-elle contre vous à ${z.from} ?`,
+  },
+  'zoneBody.bonus3': {
+    en: (z, lim) => `Your year-end bonus passes ${lim} here. When it is taxed apart, one rate applies to the whole bonus, not only to the part above the limit. So one yuan more moves the entire bonus to a higher rate, and you can end up with less. Many employers keep the bonus just under this limit.`,
+    nl: (z, lim) => `Je eindejaarsbonus gaat hier over ${lim}. Als hij apart belast wordt, geldt één tarief voor de hele bonus, niet alleen voor het deel boven de grens. Eén yuan meer brengt dus de hele bonus naar een hoger tarief, en je kunt minder overhouden. Veel werkgevers houden de bonus net onder deze grens.`,
+    fr: (z, lim) => `Votre prime de fin d'année dépasse ici ${lim}. Quand elle est imposée à part, un seul taux s'applique à toute la prime, pas seulement à ce qui dépasse. Un yuan de plus fait donc passer toute la prime à un taux plus haut, et il peut vous rester moins. Beaucoup d'employeurs gardent la prime juste sous cette limite.`,
+  },
+  'zone.bonus4': {
+    en: `Bonus cliff`,
+    nl: `Bonusval`,
+    fr: `Piège de la prime`,
+  },
+  'zoneTitle.bonus4': {
+    en: z => `Why does a raise backfire at ${z.from}?`,
+    nl: z => `Waarom keert opslag zich tegen je bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse se retourne-t-elle contre vous à ${z.from} ?`,
+  },
+  'zoneBody.bonus4': {
+    en: (z, lim) => `Your year-end bonus passes ${lim} here. When it is taxed apart, one rate applies to the whole bonus, not only to the part above the limit. So one yuan more moves the entire bonus to a higher rate, and you can end up with less. Many employers keep the bonus just under this limit.`,
+    nl: (z, lim) => `Je eindejaarsbonus gaat hier over ${lim}. Als hij apart belast wordt, geldt één tarief voor de hele bonus, niet alleen voor het deel boven de grens. Eén yuan meer brengt dus de hele bonus naar een hoger tarief, en je kunt minder overhouden. Veel werkgevers houden de bonus net onder deze grens.`,
+    fr: (z, lim) => `Votre prime de fin d'année dépasse ici ${lim}. Quand elle est imposée à part, un seul taux s'applique à toute la prime, pas seulement à ce qui dépasse. Un yuan de plus fait donc passer toute la prime à un taux plus haut, et il peut vous rester moins. Beaucoup d'employeurs gardent la prime juste sous cette limite.`,
+  },
+  'zone.bonus5': {
+    en: `Bonus cliff`,
+    nl: `Bonusval`,
+    fr: `Piège de la prime`,
+  },
+  'zoneTitle.bonus5': {
+    en: z => `Why does a raise backfire at ${z.from}?`,
+    nl: z => `Waarom keert opslag zich tegen je bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse se retourne-t-elle contre vous à ${z.from} ?`,
+  },
+  'zoneBody.bonus5': {
+    en: (z, lim) => `Your year-end bonus passes ${lim} here. When it is taxed apart, one rate applies to the whole bonus, not only to the part above the limit. So one yuan more moves the entire bonus to a higher rate, and you can end up with less. Many employers keep the bonus just under this limit.`,
+    nl: (z, lim) => `Je eindejaarsbonus gaat hier over ${lim}. Als hij apart belast wordt, geldt één tarief voor de hele bonus, niet alleen voor het deel boven de grens. Eén yuan meer brengt dus de hele bonus naar een hoger tarief, en je kunt minder overhouden. Veel werkgevers houden de bonus net onder deze grens.`,
+    fr: (z, lim) => `Votre prime de fin d'année dépasse ici ${lim}. Quand elle est imposée à part, un seul taux s'applique à toute la prime, pas seulement à ce qui dépasse. Un yuan de plus fait donc passer toute la prime à un taux plus haut, et il peut vous rester moins. Beaucoup d'employeurs gardent la prime juste sous cette limite.`,
+  },
+  'zone.bonus6': {
+    en: `Bonus cliff`,
+    nl: `Bonusval`,
+    fr: `Piège de la prime`,
+  },
+  'zoneTitle.bonus6': {
+    en: z => `Why does a raise backfire at ${z.from}?`,
+    nl: z => `Waarom keert opslag zich tegen je bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse se retourne-t-elle contre vous à ${z.from} ?`,
+  },
+  'zoneBody.bonus6': {
+    en: (z, lim) => `Your year-end bonus passes ${lim} here. When it is taxed apart, one rate applies to the whole bonus, not only to the part above the limit. So one yuan more moves the entire bonus to a higher rate, and you can end up with less. Many employers keep the bonus just under this limit.`,
+    nl: (z, lim) => `Je eindejaarsbonus gaat hier over ${lim}. Als hij apart belast wordt, geldt één tarief voor de hele bonus, niet alleen voor het deel boven de grens. Eén yuan meer brengt dus de hele bonus naar een hoger tarief, en je kunt minder overhouden. Veel werkgevers houden de bonus net onder deze grens.`,
+    fr: (z, lim) => `Votre prime de fin d'année dépasse ici ${lim}. Quand elle est imposée à part, un seul taux s'applique à toute la prime, pas seulement à ce qui dépasse. Un yuan de plus fait donc passer toute la prime à un taux plus haut, et il peut vous rester moins. Beaucoup d'employeurs gardent la prime juste sous cette limite.`,
+  },
+  'zone.sfMin': {
+    en: `Fixed insurance payment`,
+    nl: `Vaste verzekeringsbijdrage`,
+    fr: `Cotisation fixe`,
+  },
+  'zoneTitle.sfMin': {
+    en: z => `Why do you keep nothing below ${z.to}?`,
+    nl: z => `Waarom hou je niets over onder ${z.to}?`,
+    fr: z => `Pourquoi ne gardez-vous rien sous ${z.to} ?`,
+  },
+  'zoneBody.sfMin': {
+    en: (z, amt) => `The page assumes you pay social insurance yourself at the city's lowest level: ${amt} a month, whatever you earn. Your first income only covers that. After it, extra income pays no more social insurance. You may also choose not to join, or to pay into the cheaper plan for residents, but then you build up little or no pension.`,
+    nl: (z, amt) => `De pagina gaat ervan uit dat je zelf sociale verzekering betaalt op het laagste niveau van de stad: ${amt} per maand, wat je ook verdient. Je eerste inkomsten dekken alleen dat. Daarna betaal je op extra inkomen geen sociale verzekering meer. Je mag ook niet aansluiten, of kiezen voor het goedkopere stelsel voor inwoners, maar dan bouw je weinig of geen pensioen op.`,
+    fr: (z, amt) => `La page suppose que vous payez vous-même l'assurance sociale au niveau le plus bas de la ville : ${amt} par mois, quel que soit votre revenu. Vos premiers revenus ne couvrent que cela. Ensuite, un revenu en plus ne paie plus d'assurance sociale. Vous pouvez aussi ne pas cotiser, ou choisir le régime moins cher des résidents, mais vous aurez alors peu ou pas de retraite.`,
+  },
+  'zone.g20': {
+    en: `Higher tax band`,
+    nl: `Hogere belastingschijf`,
+    fr: `Tranche plus haute`,
+  },
+  'zoneTitle.g20': {
+    en: z => `Why does extra income cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra inkomen meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.g20': {
+    en: (z, lim, a, b) => `Your taxable profit passes ${lim} a year here. With the half cut counted, the rate on what comes above goes from ${a}% to ${b}%.`,
+    nl: (z, lim, a, b) => `Je belastbare winst gaat hier over ${lim} per jaar. Met de halvering meegerekend gaat het tarief op wat erboven komt van ${a}% naar ${b}%.`,
+    fr: (z, lim, a, b) => `Votre bénéfice imposable dépasse ici ${lim} par an. Une fois la réduction de moitié comptée, le taux sur ce qui dépasse passe de ${a}% à ${b}%.`,
+  },
+  'zone.g30': {
+    en: `Next tax band`,
+    nl: `Volgende belastingschijf`,
+    fr: `Tranche suivante`,
+  },
+  'zoneTitle.g30': {
+    en: z => `Why does extra income cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra inkomen meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.g30': {
+    en: (z, lim, a, b) => `Your taxable profit passes ${lim} a year here. With the half cut counted, the rate on what comes above goes from ${a}% to ${b}%.`,
+    nl: (z, lim, a, b) => `Je belastbare winst gaat hier over ${lim} per jaar. Met de halvering meegerekend gaat het tarief op wat erboven komt van ${a}% naar ${b}%.`,
+    fr: (z, lim, a, b) => `Votre bénéfice imposable dépasse ici ${lim} par an. Une fois la réduction de moitié comptée, le taux sur ce qui dépasse passe de ${a}% à ${b}%.`,
+  },
+  'zone.gHalf': {
+    en: `Half cut ends`,
+    nl: `Einde van de halvering`,
+    fr: `Fin de la réduction`,
+  },
+  'zoneTitle.gHalf': {
+    en: z => `Why does extra income cost more from ${z.from}?`,
+    nl: z => `Waarom kost extra inkomen meer vanaf ${z.from}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus à partir de ${z.from} ?`,
+  },
+  'zoneBody.gHalf': {
+    en: (z, lim) => `The state halves the income tax of a registered sole trader on the first ${lim} of taxable profit a year. Above that you pay the full top rate, so the tax on extra income doubles. The part below keeps its cut.`,
+    nl: (z, lim) => `De staat halveert de inkomstenbelasting van een geregistreerde eenmanszaak op de eerste ${lim} belastbare winst per jaar. Daarboven betaal je het volle toptarief, dus de belasting op extra inkomen verdubbelt. Het deel eronder houdt zijn halvering.`,
+    fr: (z, lim) => `L'État réduit de moitié l'impôt d'un entrepreneur individuel inscrit sur les premiers ${lim} de bénéfice imposable par an. Au-delà, vous payez le taux maximal en entier : l'impôt sur un revenu en plus double. La part en dessous garde sa réduction.`,
+  },
+
+  // Freelance status
+  'fl.labour': {
+    en: `Independent (no registration)`,
+    nl: `Zelfstandige (zonder inschrijving)`,
+    fr: `Indépendant (sans inscription)`,
+  },
+  'fl.gt': {
+    en: `Sole trader (个体工商户)`,
+    nl: `Eenmanszaak (个体工商户)`,
+    fr: `Entrepreneur individuel (个体工商户)`,
+  },
+  'flHint.labour': {
+    en: `You work in your own name. 20% of your fees is tax-free for costs, the rest is taxed like a salary.`,
+    nl: `Je werkt op eigen naam. 20% van je inkomsten is belastingvrij voor kosten, de rest wordt belast als loon.`,
+    fr: `Vous travaillez en votre nom. 20% de vos honoraires sont exonérés pour frais, le reste est imposé comme un salaire.`,
+  },
+  'flHint.gt': {
+    en: `A registered one-person business, with its own tax scale cut by half until the end of 2027.`,
+    nl: `Een geregistreerde zaak van één persoon, met een eigen belastingschaal die tot eind 2027 gehalveerd is.`,
+    fr: `Une activité inscrite au registre, avec son propre barème réduit de moitié jusqu'à fin 2027.`,
+  },
+  'flTip.labour': {
+    en: `The most common way to freelance: you bill for your work as a private person (劳务报酬, labour remuneration). 20% of your fees is taken off for costs, without proof. The rest is added to the year's income and taxed from 3% to 45%. Clients hold back 20% to 40% in advance, and the yearly tax return between March and June gives back what was too much. The page shows the final tax of the year.`,
+    nl: `De meest gebruikte manier om te freelancen: je factureert als privépersoon (劳务报酬, vergoeding voor diensten). 20% van je inkomsten gaat eraf voor kosten, zonder bewijs. De rest telt bij het inkomen van het jaar en wordt belast van 3% tot 45%. Klanten houden vooraf 20% tot 40% in, en de jaarlijkse aangifte tussen maart en juni geeft terug wat te veel was. De pagina toont de definitieve belasting van het jaar.`,
+    fr: `La façon la plus courante de travailler en indépendant : vous facturez en tant que particulier (劳务报酬, rémunération de services). 20% de vos honoraires sont déduits pour frais, sans justificatif. Le reste s'ajoute au revenu de l'année, imposé de 3% à 45%. Les clients retiennent 20% à 40% d'avance, et la déclaration annuelle, entre mars et juin, rend le trop-perçu. La page montre l'impôt final de l'année.`,
+  },
+  'flTip.gt': {
+    en: `You register a small business in your own name. Profit has its own scale, from 5% to 35%, and the tax on the first CN¥2 million of taxable profit is cut by half until 31 December 2027. There is no 20% deduction: only real costs with receipts count, and the page assumes you have none.`,
+    nl: `Je schrijft een kleine zaak in op je eigen naam. Winst heeft een eigen schaal, van 5% tot 35%, en de belasting op de eerste CN¥ 2 miljoen belastbare winst is gehalveerd tot 31 december 2027. Er is geen aftrek van 20%: alleen echte kosten met bewijs tellen, en de pagina gaat ervan uit dat je er geen hebt.`,
+    fr: `Vous inscrivez une petite activité à votre nom. Le bénéfice a son propre barème, de 5% à 35%, et l'impôt sur les 2 premiers millions de CN¥ de bénéfice imposable est réduit de moitié jusqu'au 31 décembre 2027. Il n'y a pas de déduction de 20% : seuls les vrais frais justifiés comptent, et la page suppose que vous n'en avez pas.`,
+  },
+  'comp.sf': {
+    en: `Your own social insurance`,
+    nl: `Je eigen sociale verzekering`,
+    fr: `Votre propre assurance sociale`,
+  },
+  'bd.costs': {
+    en: `Fixed 20% for costs, not taxed`,
+    nl: `Vaste 20% voor kosten, niet belast`,
+    fr: `20% forfaitaires pour frais, non imposés`,
+  },
+  'bd.given': {
+    en: `of which tax break your partner gives up`,
+    nl: `waarvan voordeel dat je partner afstaat`,
+    fr: `dont avantage cédé par votre partenaire`,
+  },
+  'tip.given': {
+    en: amt => `<b>${amt}</b> of this is tax your partner pays because you take part of the shared breaks (children, rent). As a couple you still pay less that way.`,
+    nl: amt => `<b>${amt}</b> hiervan is belasting die je partner betaalt omdat jij een deel van de gedeelde voordelen neemt (kinderen, huur). Als koppel betalen jullie zo toch minder.`,
+    fr: amt => `<b>${amt}</b> de ce montant est l'impôt que paie votre partenaire parce que vous prenez une part des avantages partagés (enfants, loyer). À deux, vous payez quand même moins ainsi.`,
+  },
+  'tip.bizFull': {
+    en: `Tax on the 5% to 35% scale`,
+    nl: `Belasting volgens de schaal van 5% tot 35%`,
+    fr: `Impôt selon le barème de 5% à 35%`,
+  },
+  'tip.bizHalf': {
+    en: `Half cut`,
+    nl: `Halvering`,
+    fr: `Réduction de moitié`,
+  },
+  'f.tip.sf': {
+    en: (lo, sh) => `You pay both shares yourself, as a flexible worker (灵活就业人员). You choose the monthly amount it is based on. The page uses the lowest one allowed, ${lo}. ${sh ? 'In Shanghai: pension 20% and health 10%.' : 'In Beijing: pension 20%, unemployment 1%, and a fixed amount for health.'} The full amount comes off your taxable income.`,
+    nl: (lo, sh) => `Je betaalt beide delen zelf, als flexibele werker (灵活就业人员). Je kiest zelf op welk maandbedrag. De pagina gebruikt het laagste dat mag, ${lo}. ${sh ? 'In Shanghai: pensioen 20% en ziekte 10%.' : 'In Peking: pensioen 20%, werkloosheid 1% en een vast bedrag voor ziekte.'} Het hele bedrag gaat van je belastbaar inkomen af.`,
+    fr: (lo, sh) => `Vous payez les deux parts vous-même, comme travailleur flexible (灵活就业人员). Vous choisissez le montant mensuel de référence. La page prend le plus bas autorisé, ${lo}. ${sh ? 'À Shanghai : retraite 20% et maladie 10%.' : 'À Pékin : retraite 20%, chômage 1% et un montant fixe pour la maladie.'} Le tout est déduit de votre revenu imposable.`,
+  },
+  'f.tip.sfM': {
+    en: `It is voluntary. Paying on a higher amount gives a higher pension later. The housing fund is left out.`,
+    nl: `Het is vrijwillig. Op een hoger bedrag betalen geeft later een hoger pensioen. Het woningfonds is weggelaten.`,
+    fr: `C'est facultatif. Cotiser sur un montant plus élevé donne une meilleure retraite. Le fonds de logement est laissé de côté.`,
+  },
+  'f.tip.reg': {
+    en: `The city sets the lowest base for your social insurance and its rates. Beijing: CN¥7,270 a month, with a fixed CN¥593.68 for health. Shanghai: CN¥7,546 a month, with 30% in all. Both since July 2026.`,
+    nl: `De stad bepaalt de laagste basis voor je sociale verzekering en de tarieven. Peking: CN¥ 7.270 per maand, met een vaste CN¥ 593,68 voor ziekte. Shanghai: CN¥ 7.546 per maand, met 30% in totaal. Beide sinds juli 2026.`,
+    fr: `La ville fixe la base la plus basse de votre assurance sociale et ses taux. Pékin : 7 270 CN¥ par mois, avec 593,68 CN¥ fixes pour la maladie. Shanghai : 7 546 CN¥ par mois, avec 30% au total. Les deux depuis juillet 2026.`,
+  },
+  'f.tip.costs': {
+    en: `The law takes 20% off your fees for costs before income tax. You don't need any receipts, and the money stays yours.`,
+    nl: `De wet trekt 20% van je inkomsten af voor kosten, voor de inkomstenbelasting. Je hebt geen bewijzen nodig, en het geld blijft van jou.`,
+    fr: `La loi retire 20% de vos honoraires pour frais avant l'impôt. Aucun justificatif n'est demandé, et l'argent reste à vous.`,
+  },
+  'f.tip.taxable': {
+    en: k => k === 'gt' ? `The part of your turnover that is taxed, after your social insurance, the CN¥60,000 everyone gets and the extra breaks you picked. This holds if you have no salary or fees next to the business.` : `The part of your fees that is taxed, after 20% for costs, your social insurance, the CN¥60,000 everyone gets and the extra breaks you picked.`,
+    nl: k => k === 'gt' ? `Het deel van je omzet dat belast wordt, na je sociale verzekering, de CN¥ 60.000 die iedereen krijgt en de extra voordelen die je koos. Dit geldt als je naast de zaak geen loon of vergoedingen hebt.` : `Het deel van je inkomsten dat belast wordt, na 20% voor kosten, je sociale verzekering, de CN¥ 60.000 die iedereen krijgt en de extra voordelen die je koos.`,
+    fr: k => k === 'gt' ? `La part de votre chiffre d'affaires qui est imposée, après votre assurance sociale, les 60 000 CN¥ accordés à tous et les avantages choisis. C'est vrai si vous n'avez ni salaire ni honoraires à côté de l'activité.` : `La part de vos honoraires qui est imposée, après 20% pour frais, votre assurance sociale, les 60 000 CN¥ accordés à tous et les avantages choisis.`,
+  },
+  'f.tip.ir': {
+    en: (k, lim) => k === 'gt' ? `Five bands from 5% to 35% on the year's taxable profit. The tax on the first ${lim} is cut by half until the end of 2027.` : `The same seven bands as a salary, from 3% to 45%, on the year's taxable income. What clients held back in advance is settled in the yearly return.`,
+    nl: (k, lim) => k === 'gt' ? `Vijf schijven van 5% tot 35% op de belastbare winst van het jaar. De belasting op de eerste ${lim} is gehalveerd tot eind 2027.` : `Dezelfde zeven schijven als voor loon, van 3% tot 45%, op het belastbaar inkomen van het jaar. Wat klanten vooraf inhielden, wordt verrekend in de jaarlijkse aangifte.`,
+    fr: (k, lim) => k === 'gt' ? `Cinq tranches de 5% à 35% sur le bénéfice imposable de l'année. L'impôt sur les premiers ${lim} est réduit de moitié jusqu'à fin 2027.` : `Les sept mêmes tranches qu'un salaire, de 3% à 45%, sur le revenu imposable de l'année. Ce que les clients ont retenu d'avance est réglé dans la déclaration annuelle.`,
+  },
+  'f.tip.net': {
+    en: `What you keep over the year: turnover minus your social insurance and income tax.`,
+    nl: `Wat je over het jaar overhoudt: omzet min je sociale verzekering en inkomstenbelasting.`,
+    fr: `Ce que vous gardez sur l'année : chiffre d'affaires moins votre assurance sociale et l'impôt.`,
   },
 
   // Tax components
@@ -135,14 +442,14 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In China each person is taxed alone; couples never file together. Parents choose who uses the CN¥2,000 a month per child tax break: one of them takes it all, or they take half each. Here you take all of it.`,
-    nl: `In China wordt elke persoon apart belast; koppels doen nooit samen aangifte. Ouders kiezen wie het belastingvoordeel van CN¥ 2.000 per maand per kind gebruikt: één van hen neemt alles, of elk de helft. Hier neem jij alles.`,
-    fr: `En Chine, chacun est imposé seul ; les couples ne déclarent jamais ensemble. Les parents choisissent qui utilise l'avantage de 2 000 CN¥ par mois et par enfant : l'un prend tout, ou chacun la moitié. Ici, vous prenez tout.`,
+    en: `Couples never file together in China. Your partner's pay only matters for shared tax breaks. For each child, one parent takes the full CN¥2,000 a month, or both take half. The rent break goes to one of you if you work in the same city. The page tries every split and keeps the best one. If your partner could already use the breaks alone, your work adds no new saving, or only the difference.`,
+    nl: `Koppels doen in China nooit samen aangifte. Het loon van je partner telt alleen voor de gedeelde belastingvoordelen. Per kind neemt één ouder de volle CN¥ 2.000 per maand, of allebei de helft. Het voordeel voor huur gaat naar één van jullie als jullie in dezelfde stad werken. De pagina probeert elke verdeling en houdt de beste. Kon je partner de voordelen al alleen gebruiken, dan levert jouw werk geen nieuwe besparing op, of enkel het verschil.`,
+    fr: `En Chine, les couples ne déclarent jamais ensemble. La paie de votre partenaire ne compte que pour les avantages partagés. Pour chaque enfant, un parent prend les 2 000 CN¥ par mois en entier, ou chacun la moitié. L'avantage pour le loyer va à un seul de vous deux si vous travaillez dans la même ville. La page essaie chaque partage et garde le meilleur. Si votre partenaire pouvait déjà utiliser ces avantages, votre travail n'apporte pas d'économie en plus, ou seulement la différence.`,
   },
   'tip.reg': {
-    en: `Each city sets the lowest and highest pay that social insurance is charged on (60% and 300% of the local average wage), plus limits for the housing fund. Beijing: CN¥7,270 to CN¥36,348 from July 2026. Shanghai: CN¥7,460 to CN¥37,302, the July 2025 limits, because the July 2026 update could not be confirmed. The rates are about the same: 10.5% for you, about 26% for your employer. Other cities differ; Shenzhen and Guangzhou use lower amounts.`,
-    nl: `Elke stad legt het laagste en hoogste loon vast waarop sociale verzekering wordt aangerekend (60% en 300% van het lokale gemiddelde loon), plus grenzen voor het woningfonds. Peking: CN¥ 7.270 tot CN¥ 36.348 vanaf juli 2026. Shanghai: CN¥ 7.460 tot CN¥ 37.302, de grenzen van juli 2025, omdat de aanpassing van juli 2026 niet bevestigd kon worden. De tarieven zijn ongeveer gelijk: 10,5% voor jou, ongeveer 26% voor je werkgever. Andere steden verschillen; Shenzhen en Guangzhou gebruiken lagere bedragen.`,
-    fr: `Chaque ville fixe la paie la plus basse et la plus haute sur laquelle l'assurance sociale est calculée (60% et 300% du salaire moyen local), plus des limites pour le fonds de logement. Pékin : 7 270 CN¥ à 36 348 CN¥ depuis juillet 2026. Shanghai : 7 460 CN¥ à 37 302 CN¥, les limites de juillet 2025, faute d'avoir pu confirmer la mise à jour de juillet 2026. Les taux sont à peu près les mêmes : 10,5% pour vous, environ 26% pour l'employeur. Les autres villes diffèrent ; Shenzhen et Guangzhou utilisent des montants plus bas.`,
+    en: `Each city sets the lowest and highest pay that social insurance is charged on (60% and 300% of the local average wage), plus limits for the housing fund. Beijing: CN¥7,270 to CN¥36,348 from July 2026. Shanghai: CN¥7,546 to CN¥37,731, also from July 2026. The rates are about the same: 10.5% for you, about 26% for your employer. Other cities differ; Shenzhen and Guangzhou use lower amounts.`,
+    nl: `Elke stad legt het laagste en hoogste loon vast waarop sociale verzekering wordt aangerekend (60% en 300% van het lokale gemiddelde loon), plus grenzen voor het woningfonds. Peking: CN¥ 7.270 tot CN¥ 36.348 vanaf juli 2026. Shanghai: CN¥ 7.546 tot CN¥ 37.731, ook vanaf juli 2026. De tarieven zijn ongeveer gelijk: 10,5% voor jou, ongeveer 26% voor je werkgever. Andere steden verschillen; Shenzhen en Guangzhou gebruiken lagere bedragen.`,
+    fr: `Chaque ville fixe la paie la plus basse et la plus haute sur laquelle l'assurance sociale est calculée (60% et 300% du salaire moyen local), plus des limites pour le fonds de logement. Pékin : 7 270 CN¥ à 36 348 CN¥ depuis juillet 2026. Shanghai : 7 546 CN¥ à 37 731 CN¥, aussi depuis juillet 2026. Les taux sont à peu près les mêmes : 10,5% pour vous, environ 26% pour l'employeur. Les autres villes diffèrent ; Shenzhen et Guangzhou utilisent des montants plus bas.`,
   },
   'tip.size': {
     en: (only, half) => `If you support a parent aged 60 or older, ${only} a month of your income is tax-free if you are an only child. Brothers and sisters split ${only} between them, at most ${half} each; "Shared" uses the maximum, ${half}.`,
@@ -217,34 +524,34 @@ window.TAX_STRINGS = {
   'ref.si': {
     en: { h: `1 · Social insurance`, li: [
       `You pay <span class="num">10.5%</span>: pension 8%, health 2%, unemployment 0.5% (Beijing adds CN¥3 a month). Your employer pays about <span class="num">26%</span>: pension 16%, health and maternity 9.8% in Beijing or 9% in Shanghai, unemployment 0.5%, work injury 0.2%.`,
-      `Charged on monthly pay counted between <span class="num">CN¥7,270</span> and <span class="num">CN¥36,348</span> in Beijing (from July 2026), and between CN¥7,460 and CN¥37,302 in Shanghai (July 2025 limits).`,
+      `Charged on monthly pay counted between <span class="num">CN¥7,270</span> and <span class="num">CN¥36,348</span> in Beijing, and between CN¥7,546 and CN¥37,731 in Shanghai, both from July 2026.`,
     ] },
     nl: { h: `1 · Sociale verzekering`, li: [
       `Jij betaalt <span class="num">10,5%</span>: pensioen 8%, ziekte 2%, werkloosheid 0,5% (Peking voegt CN¥ 3 per maand toe). Je werkgever betaalt ongeveer <span class="num">26%</span>: pensioen 16%, ziekte en moederschap 9,8% in Peking of 9% in Shanghai, werkloosheid 0,5%, arbeidsongevallen 0,2%.`,
-      `Aangerekend op een maandloon gerekend tussen <span class="num">CN¥ 7.270</span> en <span class="num">CN¥ 36.348</span> in Peking (vanaf juli 2026), en tussen CN¥ 7.460 en CN¥ 37.302 in Shanghai (grenzen van juli 2025).`,
+      `Aangerekend op een maandloon gerekend tussen <span class="num">CN¥ 7.270</span> en <span class="num">CN¥ 36.348</span> in Peking, en tussen CN¥ 7.546 en CN¥ 37.731 in Shanghai, beide vanaf juli 2026.`,
     ] },
     fr: { h: `1 · Assurance sociale`, li: [
       `Vous payez <span class="num">10,5%</span> : retraite 8%, maladie 2%, chômage 0,5% (Pékin ajoute 3 CN¥ par mois). L'employeur paie environ <span class="num">26%</span> : retraite 16%, maladie et maternité 9,8% à Pékin ou 9% à Shanghai, chômage 0,5%, accidents du travail 0,2%.`,
-      `Calculée sur un salaire mensuel compté entre <span class="num">7 270 CN¥</span> et <span class="num">36 348 CN¥</span> à Pékin (depuis juillet 2026), et entre 7 460 CN¥ et 37 302 CN¥ à Shanghai (limites de juillet 2025).`,
+      `Calculée sur un salaire mensuel compté entre <span class="num">7 270 CN¥</span> et <span class="num">36 348 CN¥</span> à Pékin, et entre 7 546 CN¥ et 37 731 CN¥ à Shanghai, les deux depuis juillet 2026.`,
     ] },
   },
   'ref.hf': {
-    en: { h: `2 · Housing fund`, li: [`<span class="num">5% to 12%</span> each for you and your employer, into your own savings account. On pay counted between CN¥2,540 and CN¥36,348 in Beijing, CN¥2,740 and CN¥37,302 in Shanghai. Not taxed, and not counted as tax here.`] },
-    nl: { h: `2 · Woningfonds`, li: [`<span class="num">5% tot 12%</span> elk voor jou en je werkgever, op je eigen spaarrekening. Op een loon gerekend tussen CN¥ 2.540 en CN¥ 36.348 in Peking, CN¥ 2.740 en CN¥ 37.302 in Shanghai. Niet belast, en hier niet als belasting geteld.`] },
-    fr: { h: `2 · Fonds de logement`, li: [`<span class="num">5% à 12%</span> chacun pour vous et votre employeur, sur votre propre compte d'épargne. Sur une paie comptée entre 2 540 CN¥ et 36 348 CN¥ à Pékin, 2 740 CN¥ et 37 302 CN¥ à Shanghai. Non imposé, et pas compté comme un impôt ici.`] },
+    en: { h: `2 · Housing fund`, li: [`<span class="num">5% to 12%</span> each for you and your employer, into your own savings account. On pay counted between CN¥2,540 and CN¥36,348 in Beijing, CN¥2,740 and CN¥37,731 in Shanghai. Not taxed, and not counted as tax here.`] },
+    nl: { h: `2 · Woningfonds`, li: [`<span class="num">5% tot 12%</span> elk voor jou en je werkgever, op je eigen spaarrekening. Op een loon gerekend tussen CN¥ 2.540 en CN¥ 36.348 in Peking, CN¥ 2.740 en CN¥ 37.731 in Shanghai. Niet belast, en hier niet als belasting geteld.`] },
+    fr: { h: `2 · Fonds de logement`, li: [`<span class="num">5% à 12%</span> chacun pour vous et votre employeur, sur votre propre compte d'épargne. Sur une paie comptée entre 2 540 CN¥ et 36 348 CN¥ à Pékin, 2 740 CN¥ et 37 731 CN¥ à Shanghai. Non imposé, et pas compté comme un impôt ici.`] },
   },
   'ref.ded': {
     en: { h: `3 · Tax-free amounts`, li: [
       `<span class="num">CN¥60,000</span> a year for everyone, plus your social insurance and housing fund.`,
-      `Extra tax breaks per month: each child (from birth to the end of school or university) CN¥2,000; a parent aged 60+ CN¥3,000 for an only child, at most CN¥1,500 if shared with siblings; rent in a big city CN¥1,500, or home loan interest CN¥1,000; adult education CN¥400.`,
+      `Extra tax breaks per month: each child (from birth to the end of school or university) CN¥2,000; a parent aged 60+ CN¥3,000 for an only child, at most CN¥1,500 if shared with siblings; rent in a big city CN¥1,500, or home loan interest CN¥1,000; adult education CN¥400. Each child break goes to one parent or half to each, and the rent break to one of you.`,
     ] },
     nl: { h: `3 · Belastingvrije bedragen`, li: [
       `<span class="num">CN¥ 60.000</span> per jaar voor iedereen, plus je sociale verzekering en woningfonds.`,
-      `Extra belastingvoordelen per maand: elk kind (van geboorte tot het einde van school of universiteit) CN¥ 2.000; een ouder van 60+ CN¥ 3.000 voor een enig kind, hoogstens CN¥ 1.500 als je het deelt met broers en zussen; huur in een grote stad CN¥ 1.500, of hypotheekrente CN¥ 1.000; volwassenenonderwijs CN¥ 400.`,
+      `Extra belastingvoordelen per maand: elk kind (van geboorte tot het einde van school of universiteit) CN¥ 2.000; een ouder van 60+ CN¥ 3.000 voor een enig kind, hoogstens CN¥ 1.500 als je het deelt met broers en zussen; huur in een grote stad CN¥ 1.500, of hypotheekrente CN¥ 1.000; volwassenenonderwijs CN¥ 400. Het voordeel per kind gaat naar één ouder of half naar elk, dat voor huur naar één van jullie.`,
     ] },
     fr: { h: `3 · Montants exonérés`, li: [
       `<span class="num">60 000 CN¥</span> par an pour tout le monde, plus votre assurance sociale et votre fonds de logement.`,
-      `Avantages en plus par mois : chaque enfant (de la naissance à la fin des études) 2 000 CN¥ ; un parent de 60 ans ou plus 3 000 CN¥ pour un enfant unique, au plus 1 500 CN¥ si partagé avec frères et sœurs ; loyer dans une grande ville 1 500 CN¥, ou intérêts d'emprunt 1 000 CN¥ ; formation pour adultes 400 CN¥.`,
+      `Avantages en plus par mois : chaque enfant (de la naissance à la fin des études) 2 000 CN¥ ; un parent de 60 ans ou plus 3 000 CN¥ pour un enfant unique, au plus 1 500 CN¥ si partagé avec frères et sœurs ; loyer dans une grande ville 1 500 CN¥, ou intérêts d'emprunt 1 000 CN¥ ; formation pour adultes 400 CN¥. L'avantage par enfant va à un parent ou par moitié à chacun, celui du loyer à un seul de vous deux.`,
     ] },
   },
   'ref.ir': {
@@ -257,30 +564,47 @@ window.TAX_STRINGS = {
     nl: { h: `5 · Eindejaarsbonus`, li: [`Tot 31 december 2027 mag een jaarlijkse bonus apart belast worden. Deel hem door 12 en zoek het tarief van dat bedrag in de maandtabel (3% tot CN¥ 3.000 per maand, tot 45% boven CN¥ 80.000). Pas dat tarief toe op de hele bonus, min een vast bedrag uit dezelfde tabel. De goedkoopste optie wordt gebruikt.`] },
     fr: { h: `5 · Prime de fin d'année`, li: [`Jusqu'au 31 décembre 2027, une prime annuelle peut être imposée à part. On la divise par 12 et on cherche le taux de ce montant dans le barème mensuel (3% jusqu'à 3 000 CN¥ par mois, jusqu'à 45% au-delà de 80 000 CN¥). On applique ce taux à toute la prime, moins un montant fixe du même barème. L'option la moins chère est retenue.`] },
   },
+  'ref.fl': {
+    en: { h: `6 · Freelancers`, li: [
+      `Social insurance paid by yourself, on the lowest base: <span class="num">CN¥2,120.38</span> a month in Beijing (pension 20% and unemployment 1% of CN¥7,270, plus CN¥593.68 for health), <span class="num">CN¥2,263.80</span> in Shanghai (30% of CN¥7,546).`,
+      `Independent: fees minus <span class="num">20%</span> for costs, then the same tax-free amounts and the same scale as a salary.`,
+      `Sole trader: taxable profit up to CN¥30,000 at <span class="num">5%</span>, to CN¥90,000 at 10%, to CN¥300,000 at 20%, to CN¥500,000 at 30%, above that <span class="num">35%</span>. The tax on the first CN¥2 million is cut by half until 31 December 2027.`,
+    ] },
+    nl: { h: `6 · Zelfstandigen`, li: [
+      `Sociale verzekering die je zelf betaalt, op de laagste basis: <span class="num">CN¥ 2.120,38</span> per maand in Peking (pensioen 20% en werkloosheid 1% van CN¥ 7.270, plus CN¥ 593,68 voor ziekte), <span class="num">CN¥ 2.263,80</span> in Shanghai (30% van CN¥ 7.546).`,
+      `Zelfstandige: inkomsten min <span class="num">20%</span> voor kosten, daarna dezelfde belastingvrije bedragen en dezelfde schaal als voor loon.`,
+      `Eenmanszaak: belastbare winst tot CN¥ 30.000 aan <span class="num">5%</span>, tot CN¥ 90.000 aan 10%, tot CN¥ 300.000 aan 20%, tot CN¥ 500.000 aan 30%, daarboven <span class="num">35%</span>. De belasting op de eerste CN¥ 2 miljoen is gehalveerd tot 31 december 2027.`,
+    ] },
+    fr: { h: `6 · Indépendants`, li: [
+      `Assurance sociale payée par vous-même, sur la base la plus basse : <span class="num">2 120,38 CN¥</span> par mois à Pékin (retraite 20% et chômage 1% de 7 270 CN¥, plus 593,68 CN¥ pour la maladie), <span class="num">2 263,80 CN¥</span> à Shanghai (30% de 7 546 CN¥).`,
+      `Indépendant : honoraires moins <span class="num">20%</span> pour frais, puis les mêmes montants exonérés et le même barème qu'un salaire.`,
+      `Entrepreneur individuel : bénéfice imposable jusqu'à 30 000 CN¥ à <span class="num">5%</span>, jusqu'à 90 000 CN¥ à 10%, jusqu'à 300 000 CN¥ à 20%, jusqu'à 500 000 CN¥ à 30%, au-delà <span class="num">35%</span>. L'impôt sur les 2 premiers millions de CN¥ est réduit de moitié jusqu'au 31 décembre 2027.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `6 · VAT on spending`, li: [
+    en: { h: `7 · VAT on spending`, li: [
       `Standard rate <span class="num">13%</span>, applied to all of your net pay as if you spent all of it.`,
       `The VAT hidden in a price = price × r / (100 + r). At 13% that is 13 / 113 = <span class="num">11.50%</span> of what you pay.`,
     ] },
-    nl: { h: `6 · Btw op uitgaven`, li: [
+    nl: { h: `7 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">13%</span>, toegepast op je hele nettoloon alsof je het helemaal uitgeeft.`,
       `De btw verstopt in een prijs = prijs × r / (100 + r). Bij 13% is dat 13 / 113 = <span class="num">11,50%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `6 · TVA sur les dépenses`, li: [
+    fr: { h: `7 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">13%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 13%, cela fait 13 / 113 = <span class="num">11,50%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · State leaders`, li: [
+    en: { h: `8 · State leaders`, li: [
       `President and Premier: <span class="num">CN¥11,385</span> a month of base pay since the 2015 reform, the last amount made public. Taxed like any salary.`,
       `Bosses of big state-owned companies: pay capped since 2015; China Mobile's CEO got CN¥625,000 for 2025.`,
     ] },
-    nl: { h: `7 · Staatsleiders`, li: [
+    nl: { h: `8 · Staatsleiders`, li: [
       `President en premier: <span class="num">CN¥ 11.385</span> per maand basisloon sinds de hervorming van 2015, het laatste bedrag dat bekend werd gemaakt. Belast zoals elk loon.`,
       `Bazen van grote staatsbedrijven: loon begrensd sinds 2015; de CEO van China Mobile kreeg CN¥ 625.000 voor 2025.`,
     ] },
-    fr: { h: `7 · Dirigeants de l'État`, li: [
+    fr: { h: `8 · Dirigeants de l'État`, li: [
       `Président et Premier ministre : <span class="num">11 385 CN¥</span> par mois de traitement de base depuis la réforme de 2015, le dernier montant rendu public. Imposés comme tout salaire.`,
       `Patrons des grandes entreprises publiques : paie plafonnée depuis 2015 ; le directeur général de China Mobile a reçu 625 000 CN¥ pour 2025.`,
     ] },
@@ -319,20 +643,27 @@ window.TAX_STRINGS = {
   'src.si': { en: `PwC: social insurance and VAT`, nl: `PwC: sociale verzekering en btw`, fr: `PwC : assurance sociale et TVA` },
   'src.bjBase': { en: `Beijing HRSS: 2026 contribution bases`, nl: `Peking HRSS: bijdragebasissen 2026`, fr: `Pékin, ressources humaines : bases de cotisation 2026` },
   'src.bjHf': { en: `Beijing Housing Fund: 2026 year`, nl: `Woningfonds Peking: jaar 2026`, fr: `Fonds de logement de Pékin : année 2026` },
+  'src.shBase': { en: `Shanghai: 2026 contribution bases (press)`, nl: `Shanghai: bijdragebasissen 2026 (pers)`, fr: `Shanghai : bases de cotisation 2026 (presse)` },
+  'src.shMed': { en: `Shanghai: health insurance rates 2026`, nl: `Shanghai: tarieven ziekteverzekering 2026`, fr: `Shanghai : taux d'assurance maladie 2026` },
+  'src.share': { en: `Tax office: rules on extra tax breaks`, nl: `Belastingdienst: regels extra belastingvoordelen`, fr: `Administration fiscale : règles des avantages en plus` },
+  'src.law': { en: `Individual Income Tax Law`, nl: `Wet op de personenbelasting`, fr: `Loi sur l'impôt sur le revenu` },
+  'src.rules': { en: `State Council: income tax rules, article 15`, nl: `Staatsraad: regels inkomstenbelasting, artikel 15`, fr: `Conseil d'État : règles de l'impôt, article 15` },
+  'src.half': { en: `Tax office: half cut for sole traders`, nl: `Belastingdienst: halvering voor eenmanszaken`, fr: `Administration fiscale : réduction de moitié` },
+  'src.vatSmall': { en: `Tax office: VAT thresholds 2026`, nl: `Belastingdienst: btw-drempels 2026`, fr: `Administration fiscale : seuils de TVA 2026` },
   'src.vat': { en: `PwC: VAT rates`, nl: `PwC: btw-tarieven`, fr: `PwC : taux de TVA` },
   'src.leaderPay': { en: `Foreign Policy: leaders' pay`, nl: `Foreign Policy: loon van leiders`, fr: `Foreign Policy : rémunération des dirigeants` },
   'src.cmcc': { en: `China Mobile annual report 2025`, nl: `Jaarverslag China Mobile 2025`, fr: `Rapport annuel 2025 de China Mobile` },
 
   // Known gaps and caveats
-  'gap.noCheck': {
-    en: `Researched without searching the web, and no take-home pay was checked against an official or payroll calculator.`,
-    nl: `Opgezocht zonder op het web te zoeken, en geen enkel nettoloon is nagerekend met een officiële rekentool of een loonrekentool.`,
-    fr: `Recherché sans recherche web, et aucun salaire net n'a été vérifié avec un simulateur officiel ou de paie.`,
+  'gap.check': {
+    en: `No official calculator covers a full year. The take-home amounts were worked out by hand from the rates, and the sole trader tax follows the tax office's own formula.`,
+    nl: `Geen enkele officiële rekentool dekt een heel jaar. De nettobedragen zijn met de hand nagerekend op basis van de tarieven, en de belasting van de eenmanszaak volgt de formule van de belastingdienst.`,
+    fr: `Aucun simulateur officiel ne couvre une année entière. Les nets ont été recalculés à la main d'après les taux, et l'impôt de l'entrepreneur individuel suit la formule de l'administration fiscale.`,
   },
-  'gap.shBase': {
-    en: `Shanghai uses its July 2025 limits for social insurance and the housing fund (CN¥7,460 to CN¥37,302); the July 2026 update was not found.`,
-    nl: `Shanghai gebruikt zijn grenzen van juli 2025 voor sociale verzekering en woningfonds (CN¥ 7.460 tot CN¥ 37.302); de aanpassing van juli 2026 is niet gevonden.`,
-    fr: `Shanghai utilise ses limites de juillet 2025 pour l'assurance sociale et le fonds de logement (7 460 CN¥ à 37 302 CN¥) ; la mise à jour de juillet 2026 n'a pas été trouvée.`,
+  'gap.halfYear': {
+    en: `The July 2026 limits are used for all of 2026. January to June still ran on slightly lower ones (Beijing CN¥7,162 to CN¥35,811, Shanghai CN¥7,460 to CN¥37,302). The Shanghai figures come from the press and an accounting firm, not from the city's own notice.`,
+    nl: `De grenzen van juli 2026 gelden hier voor heel 2026. Januari tot juni liep nog op iets lagere (Peking CN¥ 7.162 tot CN¥ 35.811, Shanghai CN¥ 7.460 tot CN¥ 37.302). De cijfers voor Shanghai komen uit de pers en van een accountantskantoor, niet uit het bericht van de stad zelf.`,
+    fr: `Les limites de juillet 2026 sont appliquées à toute l'année. De janvier à juin, elles étaient un peu plus basses (Pékin 7 162 CN¥ à 35 811 CN¥, Shanghai 7 460 CN¥ à 37 302 CN¥). Les chiffres de Shanghai viennent de la presse et d'un cabinet comptable, pas de l'avis de la ville.`,
   },
   'gap.inj': {
     en: `Work injury insurance uses the office rate, 0.2%. Riskier jobs pay up to about 1.9%.`,
@@ -340,14 +671,34 @@ window.TAX_STRINGS = {
     fr: `L'assurance accidents du travail utilise le taux de bureau, 0,2%. Les emplois plus risqués paient jusqu'à environ 1,9%.`,
   },
   'gap.child': {
-    en: `You take the whole tax break for children (CN¥2,000 a month per child). Parents who split it half each would pay more than shown.`,
-    nl: `Jij neemt het hele belastingvoordeel voor kinderen (CN¥ 2.000 per maand per kind). Ouders die het elk voor de helft nemen, zouden meer betalen dan getoond.`,
-    fr: `Vous prenez tout l'avantage pour enfants (2 000 CN¥ par mois par enfant). Des parents qui le partagent par moitié paieraient plus qu'affiché.`,
+    en: `For a couple with two incomes, the breaks for children and rent are split in the way that saves the most tax, and both partners are assumed to work in the same city. Your partner is an employee with 12 monthly salaries and the same housing fund rate. Another split costs more.`,
+    nl: `Bij een koppel met twee inkomens worden de voordelen voor kinderen en huur zo verdeeld dat ze het meeste belasting besparen, en werken beide partners in dezelfde stad. Je partner is werknemer met 12 maandlonen en hetzelfde tarief voor het woningfonds. Een andere verdeling kost meer.`,
+    fr: `Pour un couple à deux revenus, les avantages pour enfants et loyer sont partagés de la façon qui économise le plus d'impôt, et les deux travaillent dans la même ville. Votre partenaire est salarié, avec 12 salaires mensuels et le même taux de fonds de logement. Un autre partage coûte plus.`,
   },
   'gap.rent': {
     en: `The rent tax break is the big-city amount, CN¥1,500 a month. Smaller cities give less.`,
     nl: `Het belastingvoordeel voor huur is het bedrag voor grote steden, CN¥ 1.500 per maand. Kleinere steden geven minder.`,
     fr: `L'avantage pour le loyer est le montant des grandes villes, 1 500 CN¥ par mois. Les villes plus petites accordent moins.`,
+  },
+  'gap.flBase': {
+    en: `Freelancers may choose how much social insurance to pay, or pay none. The page uses the lowest base in the workers' plan. No survey was found that shows how many people choose it. The 20% pension rate in Shanghai comes from the press.`,
+    nl: `Zelfstandigen kiezen zelf hoeveel sociale verzekering ze betalen, of betalen er geen. De pagina gebruikt de laagste basis in het stelsel voor werkers. Er is geen onderzoek gevonden dat toont hoeveel mensen die kiezen. Het pensioentarief van 20% in Shanghai komt uit de pers.`,
+    fr: `Un indépendant choisit combien il paie d'assurance sociale, ou n'en paie pas. La page prend la base la plus basse du régime des travailleurs. Aucune enquête trouvée ne dit combien de personnes la choisissent. Le taux de retraite de 20% à Shanghai vient de la presse.`,
+  },
+  'gap.flVat': {
+    en: `Turnover is without VAT. Under the 2026 VAT law a registered small business pays none up to CN¥100,000 of sales a month, then 1% until the end of 2027. A private person is exempt only up to CN¥1,000 per sale. The small local taxes added to VAT are not counted.`,
+    nl: `De omzet is zonder btw. Volgens de btw-wet van 2026 betaalt een geregistreerde kleine zaak niets tot CN¥ 100.000 verkoop per maand, daarna 1% tot eind 2027. Een privépersoon is enkel vrijgesteld tot CN¥ 1.000 per verkoop. De kleine lokale belastingen bovenop de btw tellen niet mee.`,
+    fr: `Le chiffre d'affaires est hors TVA. Selon la loi TVA de 2026, une petite entreprise inscrite ne paie rien jusqu'à 100 000 CN¥ de ventes par mois, puis 1% jusqu'à fin 2027. Un particulier n'est exonéré que jusqu'à 1 000 CN¥ par vente. Les petites taxes locales ajoutées à la TVA ne sont pas comptées.`,
+  },
+  'gap.flAssess': {
+    en: `Some sole traders are taxed on an estimated profit, a share of turnover set by the local tax office. They often pay much less than shown here.`,
+    nl: `Sommige eenmanszaken worden belast op een geschatte winst, een deel van de omzet dat het lokale belastingkantoor vastlegt. Ze betalen vaak veel minder dan hier getoond.`,
+    fr: `Certains entrepreneurs individuels sont imposés sur un bénéfice estimé, une part du chiffre d'affaires fixée par le bureau fiscal local. Ils paient souvent bien moins qu'affiché.`,
+  },
+  'gap.flHf': {
+    en: `Freelancers can join the housing fund in some cities. It is voluntary and left out.`,
+    nl: `In sommige steden kunnen zelfstandigen aansluiten bij het woningfonds. Het is vrijwillig en weggelaten.`,
+    fr: `Dans certaines villes, les indépendants peuvent cotiser au fonds de logement. C'est facultatif et laissé de côté.`,
   },
   'gap.leaders': {
     en: `The President's and Premier's pay is the 2015 base pay (CN¥11,385 a month), from a press article. Later raises were never made public.`,
@@ -355,14 +706,14 @@ window.TAX_STRINGS = {
     fr: `La paie du Président et du Premier ministre est le traitement de base de 2015 (11 385 CN¥ par mois), tiré d'un article de presse. Les hausses suivantes n'ont jamais été rendues publiques.`,
   },
   'gap.cmcc': {
-    en: `China Mobile pay is for 2025, from its annual report. Both people shown have since left their jobs, and what their successors earn is not known.`,
-    nl: `Het loon bij China Mobile is dat van 2025, uit het jaarverslag. Beide getoonde personen hebben hun functie intussen verlaten, en wat hun opvolgers verdienen is niet bekend.`,
-    fr: `La paie chez China Mobile est celle de 2025, tirée du rapport annuel. Les deux personnes affichées ont depuis quitté leur poste, et on ne sait pas ce que gagnent leurs successeurs.`,
+    en: `China Mobile pay is for 2025, from its annual report. Both people shown have since left: Chen Zhongyue is chairman since 22 December 2025, and the press names Chen Yangfan as CEO since June 2026. A full year of their pay is not published yet.`,
+    nl: `Het loon bij China Mobile is dat van 2025, uit het jaarverslag. Beide getoonde personen zijn intussen vertrokken: Chen Zhongyue is voorzitter sinds 22 december 2025, en de pers noemt Chen Yangfan als CEO sinds juni 2026. Een volledig jaar van hun loon is nog niet gepubliceerd.`,
+    fr: `La paie chez China Mobile est celle de 2025, tirée du rapport annuel. Les deux personnes affichées sont parties depuis : Chen Zhongyue préside depuis le 22 décembre 2025, et la presse donne Chen Yangfan comme directeur général depuis juin 2026. Une année complète de leur paie n'est pas encore publiée.`,
   },
   'gap.wages': {
-    en: `The reference wages are 2025 figures (minimum CN¥2,540, average CN¥12,116 a month) and don't change with the city you pick.`,
-    nl: `De referentielonen zijn cijfers van 2025 (minimum CN¥ 2.540, gemiddeld CN¥ 12.116 per maand) en veranderen niet met de stad die je kiest.`,
-    fr: `Les salaires de référence sont des chiffres de 2025 (minimum 2 540 CN¥, moyenne 12 116 CN¥ par mois) et ne changent pas avec la ville choisie.`,
+    en: `The reference wages are for Beijing and don't change with the city you pick. The minimum (CN¥2,540) dates from September 2025 and was still in force in late 2026. The average (CN¥12,116) is for 2025, worked out as a third of the 2026 contribution ceiling. Shanghai: CN¥2,740 and CN¥12,577.`,
+    nl: `De referentielonen gelden voor Peking en veranderen niet met de stad die je kiest. Het minimum (CN¥ 2.540) dateert van september 2025 en gold eind 2026 nog. Het gemiddelde (CN¥ 12.116) is van 2025, berekend als een derde van het bijdrageplafond van 2026. Shanghai: CN¥ 2.740 en CN¥ 12.577.`,
+    fr: `Les salaires de référence sont ceux de Pékin et ne changent pas avec la ville choisie. Le minimum (2 540 CN¥) date de septembre 2025 et valait encore fin 2026. La moyenne (12 116 CN¥) est celle de 2025, calculée comme un tiers du plafond de cotisation 2026. Shanghai : 2 740 CN¥ et 12 577 CN¥.`,
   },
   'gap.notIncl': {
     en: `Only Beijing and Shanghai are covered. Other cities are left out, social insurance uses this year's pay instead of last year's, and the rest of "What's not included" is left out too.`,

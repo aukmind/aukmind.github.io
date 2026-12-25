@@ -91,6 +91,7 @@ LI_UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, li
 LI_FLOOR = 150
 
 # Each Gemeinderat fixes its surcharge for tax year Y in November of Y. name, region, id, source URL, pattern (on whitespace-normalised text) capturing the rate
+# Eschen, Mauren and Ruggell went from 160 to 150 for 2026 (November 2026); the patterns left still read the 2025 decisions, all at 150.
 LI_SOURCES = [
     ('Vaduz', 'Oberland', 'vaduz', 'https://www.vaduz.li/news/voranschlag-der-gemeinde-vaduz-2026',
      r'Gemeindesteuerzuschlag 2026 beraten\. Dieser wird .{0,80}?bei (\d{3}) Prozent'),
@@ -102,13 +103,10 @@ LI_SOURCES = [
     ('Triesenberg', 'Oberland', 'triesenberg', None, None),
     ('Planken', 'Oberland', 'planken', 'https://www.planken.li/download_file/view/1450/588',
      r'Steuerjahr 2025 wiederum auf (\d{3}) ?%'),
-    ('Eschen', 'Unterland', 'eschen', 'https://www.eschen.li/wp-content/uploads/2025/11/GR-Protokoll-16-2025-Aushang.pdf',
-     r'Kalenderjahr 2026 \(Veranlagungsjahr 2025\) mit (\d{3}) ?%'),
-    ('Mauren', 'Unterland', 'mauren', 'https://landesspiegel.li/2025/11/mauren-senkt-steuerzuschlag-auf-160-prozent/',
-     r'ab dem Steuerjahr 2025 von \d{3} auf (\d{3}) Prozent'),
+    ('Eschen', 'Unterland', 'eschen', None, None),
+    ('Mauren', 'Unterland', 'mauren', None, None),
     ('Gamprin', 'Unterland', 'gamprin', None, None),
-    ('Ruggell', 'Unterland', 'ruggell', 'https://www.ruggell.li/files/medienarchiv/Protokollveroeffentlichung-GR-1525.pdf',
-     r'Gemeindesteuerzuschlag f\S*r das Steuerjahr 2025 auf (\d{3}) ?% festgelegt'),
+    ('Ruggell', 'Unterland', 'ruggell', None, None),
     ('Schellenberg', 'Unterland', 'schellenberg', None, None),
 ]
 
@@ -443,6 +441,9 @@ def it_schedule(row):
     """(exemption threshold, flat rate or [[upper bound or None, rate %], ...]) for one MEF row, or None if unset."""
     if row['ALIQUOTA'].startswith('0*'):
         return None
+    # Castegnero Nanto, merged from two comuni that kept their own rates: the higher one.
+    if row['CODICE_CATASTALE'] == 'M439':
+        return 0, .75
     if 'INAPPLICABILI' in row['NOTE'].upper():
         return None
     specific = row['FLAG_NUOVA'] in ('5', '6')
@@ -498,6 +499,8 @@ def update_it():
         prov_region = {}
         for r in istat:
             prov_region[r[14]] = {'TN': 'tn', 'BZ': 'bz'}.get(r[14]) or IT_REGIONS[r[10]]
+        # By comune first: the new Sardinian provinces aren't in both lists.
+        code_region = {r[19]: prov_region[r[14]] for r in istat}
 
     rows, fallback, unset = [], 0, 0
     for code, row in years[IT_YEARS[0]].items():
@@ -512,7 +515,7 @@ def update_it():
             sched, unset = (0, 0), unset + 1
         name = names.get(code) or row['COMUNE'].title()
         ex, s = sched
-        rows.append([name, row['PR'], prov_region[row['PR']], int(ex), s])
+        rows.append([name, row['PR'], code_region.get(code) or prov_region[row['PR']], int(ex), s])
     rows.sort(key=lambda r: (r[0], r[1]))
     print(f"{fallback} communes on last year's rates, {unset} without addizionale")
     write_js(os.path.join(HERE, 'it', 'communes.js'), rows)
@@ -577,7 +580,7 @@ def build_li(tmpdir):
         rows.append([name, rate, region, cid])
     body = ',\n'.join('  ' + repr(r).replace("'", '"') for r in rows)
     return ('// Liechtenstein Gemeinden: [name, Gemeindesteuerzuschlag % of the national tax, region, id].\n'
-            '// Rates for tax year 2025, the latest each Gemeinderat has fixed. Built by update_communes.py li.\n'
+            '// Rates for tax year 2026, set by each Gemeinderat with the 2027 budget.\n'
             f'window.COMMUNES = [\n{body},\n];\n')
 
 
@@ -817,10 +820,47 @@ def build_us(tmpdir):
 
 
 
+# State laws of 2026 newer than the Tax Foundation table (February), and its July sales tax averages.
+# Drop both once US_INCOME_XLSX and US_SALES_XLSX point to a later edition.
+US_LATE_LAWS = {
+    'AZ': {"sd": [16100, 32200]},
+    'AR': {"s": [[0, 0.02], [4600, 0.037]], "low": {"to": 94700, "end": 97800, "s": [[0, 0], [5600, 0.02], [11200, 0.03], [16000, 0.034], [26400, 0.037]]}},
+    'CA': {"s": [[0, 0.01], [11456, 0.02], [27157, 0.04], [42861, 0.06], [59498, 0.08], [75197, 0.093], [384109, 0.103], [460927, 0.113], [768213, 0.123], [1000000, 0.133]], "m": [[0, 0.01], [22912, 0.02], [54314, 0.04], [85722, 0.06], [118996, 0.08], [150394, 0.093], [768218, 0.103], [921854, 0.113], [1000000, 0.123], [1536426, 0.133]], "sd": [5900, 11800], "cr": [158, 316, 491]},
+    'GA': {"s": [[0, 0.0499]], "sd": [15000, 30000], "ex": [0, 0, 5000]},
+    'HI': {"sd": [8000, 16000]},
+    'ME': {"s": [[0, 0.058], [27400, 0.0675], [64850, 0.0715], [1000000, 0.0915]], "m": [[0, 0.058], [54850, 0.0675], [129750, 0.0715], [1500000, 0.0915]], "sd": [15700, 31400], "po": [{"k": "sd", "a": [102250, 204550], "b": [177250, 354550], "f": [0, 0]}]},
+    'MD': {"sd": [3400, 6800]},
+    'MA': {"s": [[0, 0.05], [1107750, 0.09]]},
+    'ND': {"s": [[0, 0], [49575, 0.0195], [250400, 0.025]], "m": [[0, 0], [82800, 0.0195], [304850, 0.025]]},
+    'OH': {"base": [26050, 332]},
+    'SC': {"s": [[0, 0.0199], [30000, 0.0521]], "sd": [15000, 30000], "po": [{"k": "sd", "a": [40000, 80000], "b": [95000, 190000], "f": [0, 0]}]},
+    'UT': {"s": [[0, 0.0445]], "ut": {"rate": 0.06, "dep": 2167, "po": 0.013, "a": [18696, 37392], "base": [966, 1932]}},
+    'VT': {"s": [[0, 0.0335], [50750, 0.066], [122850, 0.076], [256300, 0.0875]], "m": [[0, 0.0335], [84700, 0.066], [204750, 0.076], [312050, 0.0875]], "sd": [7850, 15700], "ex": [5400, 10800, 5400]},
+    'WV': {"s": [[0, 0.0211], [10000, 0.0281], [25000, 0.0316], [40000, 0.0422], [60000, 0.0458]]},
+    'philadelphia': {"r": 0.03735},
+}
+US_LATE_SALES = {"AL": 9.46, "AK": 1.82, "AZ": 8.54, "AR": 9.48, "CA": 9.03, "CO": 7.89, "CT": 6.35, "DE": 0, "DC": 6, "FL": 6.98, "GA": 7.56, "HI": 4.5, "ID": 6.03, "IL": 8.98, "IN": 7, "IA": 6.94, "KS": 8.71, "KY": 6, "LA": 10.13, "ME": 5.5, "MD": 6, "MA": 6.25, "MI": 6, "MN": 8.14, "MS": 7.06, "MO": 8.44, "MT": 0, "NE": 6.98, "NV": 8.24, "NH": 0, "NJ": 6.6, "NM": 7.68, "NY": 8.54, "NC": 7.1, "ND": 7.09, "OH": 7.29, "OK": 9.06, "OR": 0, "PA": 6.34, "RI": 7, "SC": 7.49, "SD": 6.11, "TN": 9.61, "TX": 8.2, "UT": 7.42, "VT": 6.43, "VA": 5.77, "WA": 9.57, "WV": 6.6, "WI": 5.72, "WY": 5.39}
+
+
+def us_late(js):
+    rows = json.loads(js.split('=', 1)[1].strip().rstrip(';'))
+    for r in rows:
+        r[4] = US_LATE_SALES[r[1]]
+        for k, v in US_LATE_LAWS.get(r[2], {}).items():
+            if v is None:
+                r[5].pop(k, None)
+            else:
+                r[5][k] = v
+        sp = r[5]
+        rates = [b[1] for k in 'smb' for b in sp.get(k) or []] + ([sp['r']] if sp.get('r') is not None else [])
+        r[3] = 0 if sp.get('none') else round(max(rates) * 100, 3)
+    return 'window.COMMUNES = ' + json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + ';\n'
+
+
 def update_us():
     path = os.path.join(HERE, 'us', 'communes.js')
     with tempfile.TemporaryDirectory() as tmp:
-        js = build_us(tmp)
+        js = us_late(build_us(tmp))
     with open(path, 'w', encoding='utf-8') as f:
         f.write(js)
     print(f'{path}: {os.path.getsize(path) // 1024} KB')
@@ -1013,15 +1053,17 @@ def update_ca():
 
 # State payroll tax (ISN) by state, 2026: [name, rate %, INEGI code]. No dataset to download; flat approximations.
 MX_ISN = [
-    ('Aguascalientes', 2.5, '01'), ('Baja California', 3.0, '02'), ('Baja California Sur', 2.5, '03'),
-    ('Campeche', 3.0, '04'), ('Coahuila', 3.0, '05'), ('Colima', 3.0, '06'), ('Chiapas', 2.0, '07'),
-    ('Chihuahua', 4.0, '08'), ('Ciudad de México', 4.0, '09'), ('Durango', 2.5, '10'),
-    ('Guanajuato', 3.0, '11'), ('Guerrero', 2.3, '12'), ('Hidalgo', 3.0, '13'), ('Jalisco', 3.0, '14'),
-    ('Estado de México', 3.0, '15'), ('Michoacán', 3.0, '16'), ('Morelos', 2.0, '17'), ('Nayarit', 2.0, '18'),
-    ('Nuevo León', 4.0, '19'), ('Oaxaca', 3.0, '20'), ('Puebla', 3.0, '21'), ('Querétaro', 2.0, '22'),
-    ('Quintana Roo', 3.0, '23'), ('San Luis Potosí', 2.5, '24'), ('Sinaloa', 3.0, '25'), ('Sonora', 2.0, '26'),
-    ('Tabasco', 3.0, '27'), ('Tamaulipas', 3.0, '28'), ('Tlaxcala', 3.0, '29'), ('Veracruz', 3.0, '30'),
-    ('Yucatán', 3.0, '31'), ('Zacatecas', 3.0, '32'),
+    ('Aguascalientes', 2.5, '01'), ('Baja California', 4.25, '02'), ('Baja California Sur', 3.0, '03'),
+    ('Campeche', 3.0, '04'), ('Coahuila', 3.0, '05'), ('Colima', 3.0, '06'),
+    ('Chiapas', 3.0, '07'), ('Chihuahua', 4.0, '08'), ('Ciudad de México', 4.0, '09'),
+    ('Durango', 3.0, '10'), ('Guanajuato', 3.0, '11'), ('Guerrero', 3.0, '12'),
+    ('Hidalgo', 3.0, '13'), ('Jalisco', 3.0, '14'), ('Estado de México', 3.0, '15'),
+    ('Michoacán', 3.0, '16'), ('Morelos', 3.0, '17'), ('Nayarit', 3.0, '18'),
+    ('Nuevo León', 3.0, '19'), ('Oaxaca', 3.0, '20'), ('Puebla', 3.0, '21'),
+    ('Querétaro', 3.0, '22'), ('Quintana Roo', 4.0, '23'), ('San Luis Potosí', 3.0, '24'),
+    ('Sinaloa', 3.0, '25'), ('Sonora', 3.0, '26'), ('Tabasco', 3.5, '27'),
+    ('Tamaulipas', 3.0, '28'), ('Tlaxcala', 3.0, '29'), ('Veracruz', 3.0, '30'),
+    ('Yucatán', 3.75, '31'), ('Zacatecas', 3.5, '32'),
 ]
 
 

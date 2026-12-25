@@ -3,13 +3,102 @@ window.TAX_STRINGS = {
   eyebrow: { en: `Georgia · income 2026 · employee`, nl: `Georgië · inkomen 2026 · werknemer`, fr: `Géorgie · revenus 2026 · salarié` },
   eyebrowMinister: { en: `Georgia · income 2026 · minister`, nl: `Georgië · inkomen 2026 · minister`, fr: `Géorgie · revenus 2026 · ministre` },
   lead: {
-    en: `Every tax on a Georgian salary in 2026, from what your employer pays to what you can buy. Income tax is the same 20% for everyone. There are no social security contributions. You, your employer and the state each put about 2% of your pay into your own pension savings account.`,
-    nl: `Alle belastingen op een Georgisch loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. De inkomstenbelasting is voor iedereen dezelfde 20%. Sociale bijdragen zijn er niet. Jij, je werkgever en de staat storten elk ongeveer 2% van je loon op je eigen pensioenspaarrekening.`,
-    fr: `Tous les prélèvements sur un salaire géorgien en 2026, de ce que paie votre employeur à ce que vous pouvez acheter. L'impôt sur le revenu est le même pour tous : 20%. Il n'y a pas de cotisations de sécurité sociale. Vous, votre employeur et l'État versez chacun environ 2% de votre salaire sur votre propre compte d'épargne retraite.`,
+    en: `Every tax on a Georgian salary in 2026, from what your employer pays to what you can buy. Income tax is the same 20% for almost everyone. There are no social security contributions. You and your employer each put 2% of your pay into your own pension savings account, and the state adds up to 2%.`,
+    nl: `Alle belastingen op een Georgisch loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. De inkomstenbelasting is voor bijna iedereen dezelfde 20%. Sociale bijdragen zijn er niet. Jij en je werkgever storten elk 2% van je loon op je eigen pensioenspaarrekening, en de staat legt tot 2% bij.`,
+    fr: `Tous les prélèvements sur un salaire géorgien en 2026, de ce que paie votre employeur à ce que vous pouvez acheter. L'impôt sur le revenu est de 20% pour presque tout le monde. Il n'y a pas de cotisations de sécurité sociale. Vous et votre employeur versez chacun 2% de votre salaire sur votre propre compte d'épargne retraite, et l'État ajoute jusqu'à 2%.`,
+  },
+  'f.eyebrow': {
+    en: `Georgia · income 2026 · freelancer`,
+    nl: `Georgië · inkomen 2026 · zelfstandige`,
+    fr: `Géorgie · revenus 2026 · indépendant`,
+  },
+  'f.lead': {
+    en: `Every tax on a Georgian freelancer in 2026, from what your clients pay to what you can buy. With Small Business Status you pay 1% of your turnover. Without it, 20% income tax. There are no social security contributions either way.`,
+    nl: `Alle belastingen voor een Georgische zelfstandige in 2026, van wat je klanten betalen tot wat je kunt kopen. Met het statuut van klein bedrijf betaal je 1% van je omzet. Zonder dat statuut 20% inkomstenbelasting. Sociale bijdragen zijn er in geen van beide gevallen.`,
+    fr: `Tous les prélèvements sur un indépendant géorgien en 2026, de ce que paient vos clients à ce que vous pouvez acheter. Avec le statut de petite entreprise, vous payez 1% de votre chiffre d'affaires. Sans lui, 20% d'impôt sur le revenu. Dans les deux cas, il n'y a pas de cotisations sociales.`,
+  },
+  'rowDesc.full': {
+    en: `income tax + VAT`,
+    nl: `inkomstenbelasting + btw`,
+    fr: `impôt sur le revenu + TVA`,
+  },
+  'rowDesc.work': {
+    en: `income tax`,
+    nl: `inkomstenbelasting`,
+    fr: `impôt sur le revenu`,
+  },
+  'rowDesc.employee': {
+    en: `income tax, as a share of gross pay`,
+    nl: `inkomstenbelasting, als deel van het brutoloon`,
+    fr: `impôt sur le revenu, en part du brut`,
+  },
+  'f.rowDesc.full': {
+    en: `income tax + VAT`,
+    nl: `inkomstenbelasting + btw`,
+    fr: `impôt sur le revenu + TVA`,
+  },
+  'f.rowDesc.work': {
+    en: `income tax`,
+    nl: `inkomstenbelasting`,
+    fr: `impôt sur le revenu`,
+  },
+  'chip.work': {
+    en: `<b>Work tax</b>: of all the money your employer spends on you, the share taken by income tax before you are paid. Your pension savings don't count: they stay yours.`,
+    nl: `<b>Belasting op arbeid</b>: van al het geld dat je werkgever aan jou uitgeeft, het deel dat naar inkomstenbelasting gaat voor je betaald wordt. Je pensioenspaargeld telt niet mee: dat blijft van jou.`,
+    fr: `<b>Taxation du travail</b> : sur tout l'argent que votre employeur dépense pour vous, la part prise par l'impôt avant que vous soyez payé. Votre épargne retraite ne compte pas : elle reste à vous.`,
+  },
+  'chip.power': {
+    en: vat => `<b>Buying power</b>: of all the money your employer spends on you, the share you can really spend on things${vat ? ' once VAT is paid' : ''}. Add ${vat ? 'Full' : 'Work'} tax and your pension savings to it and you get 100%.`,
+    nl: vat => `<b>Koopkracht</b>: van al het geld dat je werkgever aan jou uitgeeft, het deel dat je echt kunt besteden${vat ? ' als de btw betaald is' : ''}. Tel er de ${vat ? 'totale belasting' : 'belasting op arbeid'} en je pensioenspaargeld bij en je komt op 100%.`,
+    fr: vat => `<b>Pouvoir d'achat</b> : sur tout l'argent que votre employeur dépense pour vous, la part que vous pouvez vraiment dépenser${vat ? ' une fois la TVA payée' : ''}. Ajoutez-y la ${vat ? 'taxation totale' : 'taxation du travail'} et votre épargne retraite et vous obtenez 100 %.`,
+  },
+  'chip.employee': {
+    en: `<b>Employee</b>: the share of your gross salary taken by income tax.`,
+    nl: `<b>Werknemer</b>: het deel van je brutoloon dat naar inkomstenbelasting gaat.`,
+    fr: `<b>Travailleur</b> : la part de votre salaire brut prise par l'impôt sur le revenu.`,
+  },
+  'rowTipM.full': {
+    en: `Your income tax plus the VAT on what you buy, divided by the total employer cost. Pension savings aren't counted as tax.`,
+    nl: `Je inkomstenbelasting plus de btw op je aankopen, gedeeld door de totale loonkost. Pensioenspaargeld telt niet als belasting.`,
+    fr: `Votre impôt sur le revenu plus la TVA sur vos achats, divisé par le coût employeur total. L'épargne retraite n'est pas comptée comme un impôt.`,
+  },
+  'rowTip.work': {
+    en: `Of all the money your employer spends on your job, the share that goes to income tax before you see any of it.`,
+    nl: `Van al het geld dat je werkgever aan je job uitgeeft, het deel dat naar inkomstenbelasting gaat voor jij er iets van ziet.`,
+    fr: `Sur tout l'argent que votre employeur dépense pour votre emploi, la part qui part en impôt avant que vous en voyiez la couleur.`,
+  },
+  'rowTipM.work': {
+    en: `Your income tax divided by the total employer cost. Pension savings aren't counted as tax.`,
+    nl: `Je inkomstenbelasting gedeeld door de totale loonkost. Pensioenspaargeld telt niet als belasting.`,
+    fr: `Votre impôt sur le revenu divisé par le coût employeur total. L'épargne retraite n'est pas comptée comme un impôt.`,
+  },
+  'rowTip.employee': {
+    en: `The share of your gross salary that goes to income tax.`,
+    nl: `Het deel van je brutoloon dat naar inkomstenbelasting gaat.`,
+    fr: `La part de votre salaire brut qui part en impôt.`,
+  },
+  'rowTipM.employee': {
+    en: `Your income tax divided by your gross salary.`,
+    nl: `Je inkomstenbelasting gedeeld door je brutoloon.`,
+    fr: `Votre impôt sur le revenu divisé par votre salaire brut.`,
+  },
+  'f.chip.work': {
+    en: `<b>Work tax</b>: of all the money your clients pay you, the share taken by income tax.`,
+    nl: `<b>Belasting op arbeid</b>: van al het geld dat je klanten je betalen, het deel dat naar inkomstenbelasting gaat.`,
+    fr: `<b>Taxation du travail</b> : sur tout l'argent que vos clients vous versent, la part prise par l'impôt sur le revenu.`,
+  },
+  'f.rowTipM.full': {
+    en: `Your income tax and the VAT you pay when you spend the rest, as a share of your turnover.`,
+    nl: `Je inkomstenbelasting en de btw die je betaalt als je de rest uitgeeft, als deel van je omzet.`,
+    fr: `Votre impôt et la TVA que vous payez en dépensant le reste, en part de votre chiffre d'affaires.`,
+  },
+  'f.rowTipM.work': {
+    en: `Your income tax, as a share of your turnover. No VAT.`,
+    nl: `Je inkomstenbelasting, als deel van je omzet. Zonder btw.`,
+    fr: `Votre impôt, en part de votre chiffre d'affaires. Sans TVA.`,
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
     en: `Living together, married or not. In Georgia each person pays tax on their own pay. Your partner's salary doesn't change your tax.`,
     nl: `Samenwonend, gehuwd of niet. In Georgië betaalt elke persoon belasting op het eigen loon. Het loon van je partner verandert niets aan jouw belasting.`,
@@ -21,7 +110,11 @@ window.TAX_STRINGS = {
   'region.dis': { en: `Disability (₾6,000 exempt)`, nl: `Handicap (₾ 6.000 vrijgesteld)`, fr: `Handicap (6 000 ₾ exonérés)` },
   employerSize: { en: `Funded pension scheme`, nl: `Kapitaalgedekt pensioen`, fr: `Retraite par capitalisation` },
   'size.in': { en: `Member`, nl: `Aangesloten`, fr: `Affilié` },
-  'size.out': { en: `Opted out (born before 1979)`, nl: `Uitgestapt (geboren voor 1979)`, fr: `Sorti (né avant 1979)` },
+  'size.out': {
+    en: `Opted out (40+ in August 2018)`,
+    nl: `Uitgestapt (40+ in augustus 2018)`,
+    fr: `Sorti (40 ans ou plus en août 2018)`,
+  },
   vatStandard: { en: `(Georgia's standard rate is 18%)`, nl: `(het Georgische normale tarief is 18%)`, fr: `(le taux normal géorgien est de 18%)` },
 
   // Minister mode
@@ -36,14 +129,14 @@ window.TAX_STRINGS = {
     fr: `Imposé comme n'importe quel salaire : 20% d'impôt sur le revenu, et 2% sur le compte retraite comme tout salarié.`,
   },
   minSalaryHint: {
-    en: `Basic yearly salary set by the law on pay in public institutions. Extras and bonuses not included.`,
-    nl: `Jaarlijks basisloon volgens de wet op de lonen in openbare instellingen. Toeslagen en premies niet inbegrepen.`,
-    fr: `Salaire de base annuel fixé par la loi sur la rémunération dans les institutions publiques. Suppléments et primes non compris.`,
+    en: `Yearly salary: the post's coefficient × the 2026 base amount of ₾1,600 × 12. Extras and bonuses aren't allowed for these posts.`,
+    nl: `Jaarloon: de coëfficiënt van de functie × het basisbedrag 2026 van ₾ 1.600 × 12. Toeslagen en premies zijn voor deze functies niet toegestaan.`,
+    fr: `Salaire annuel : le coefficient du poste × le montant de base 2026 de 1 600 ₾ × 12. Suppléments et primes sont interdits pour ces postes.`,
   },
   'tip.ministerRules': {
-    en: `Since 2018, public pay in Georgia works like this: a base amount set in the budget (₾1,000) times a multiplier for each post. The Prime Minister, the President and the Speaker of Parliament have a multiplier of 10, so ₾10,000 a month. Extras (at most 20%) and bonuses (at most 10%) can bring that to ₾13,000. Ministers get up to ₾11,050 and MPs up to ₾9,425. All of it is taxed like a normal salary.`,
-    nl: `Sinds 2018 werkt het loon in de Georgische overheid zo: een basisbedrag uit de begroting (₾ 1.000) maal een vermenigvuldiger per functie. De premier, de president en de parlementsvoorzitter hebben vermenigvuldiger 10, dus ₾ 10.000 per maand. Toeslagen (hoogstens 20%) en premies (hoogstens 10%) brengen dat tot ₾ 13.000. Ministers krijgen tot ₾ 11.050, parlementsleden tot ₾ 9.425. Alles wordt belast zoals een gewoon loon.`,
-    fr: `Depuis 2018, la paie publique en Géorgie fonctionne ainsi : un montant de base fixé au budget (1 000 ₾) multiplié par un coefficient propre à chaque poste. Le Premier ministre, le Président et le président du Parlement ont un coefficient de 10, soit 10 000 ₾ par mois. Les suppléments (20% au plus) et les primes (10% au plus) peuvent porter ce montant à 13 000 ₾. Les ministres touchent jusqu'à 11 050 ₾ et les députés jusqu'à 9 425 ₾. Tout est imposé comme un salaire normal.`,
+    en: `Public pay in Georgia is a base amount set in the budget (₾1,600 in 2026) times a coefficient for each post. The Prime Minister, the President and the Speaker of Parliament have 10, so ₾16,000 a month. A minister has 8.5 (₾13,600) and an MP 8 (₾12,800). The law bans extras and bonuses for them. All of it is taxed like a normal salary.`,
+    nl: `Een overheidsloon in Georgië is een basisbedrag uit de begroting (₾ 1.600 in 2026) maal een coëfficiënt per functie. De premier, de president en de parlementsvoorzitter hebben 10, dus ₾ 16.000 per maand. Een minister heeft 8,5 (₾ 13.600) en een parlementslid 8 (₾ 12.800). De wet verbiedt hun toeslagen en premies. Alles wordt belast zoals een gewoon loon.`,
+    fr: `En Géorgie, un salaire public est un montant de base fixé au budget (1 600 ₾ en 2026) multiplié par un coefficient propre à chaque poste. Le Premier ministre, le Président et le président du Parlement ont 10, soit 16 000 ₾ par mois. Un ministre a 8,5 (13 600 ₾) et un député 8 (12 800 ₾). La loi leur interdit suppléments et primes. Tout est imposé comme un salaire normal.`,
   },
 
   // Politicians on the chart
@@ -52,70 +145,68 @@ window.TAX_STRINGS = {
   'stat.speaker': { en: `Speaker of Parliament`, nl: `Parlementsvoorzitter`, fr: `Président du Parlement` },
   'stat.min': { en: `Minister`, nl: `Minister`, fr: `Ministre` },
   'stat.mp': { en: `MP`, nl: `Parlementslid`, fr: `Député` },
-  'pol.stat.pm': { en: `From base salary up to the maximum with extras`, nl: `Van basisloon tot het maximum met toeslagen`, fr: `Du salaire de base au maximum avec suppléments` },
-  'pol.stat.pres': { en: `From base salary up to the maximum with extras`, nl: `Van basisloon tot het maximum met toeslagen`, fr: `Du salaire de base au maximum avec suppléments` },
-  'pol.stat.speaker': { en: `From base salary up to the maximum with extras`, nl: `Van basisloon tot het maximum met toeslagen`, fr: `Du salaire de base au maximum avec suppléments` },
-  'pol.stat.min': { en: `From base salary up to the maximum with extras`, nl: `Van basisloon tot het maximum met toeslagen`, fr: `Du salaire de base au maximum avec suppléments` },
-  'pol.stat.mp': { en: `From base salary up to the maximum with extras`, nl: `Van basisloon tot het maximum met toeslagen`, fr: `Du salaire de base au maximum avec suppléments` },
+  'pol.stat.pm': {
+    en: `10 × the ₾1,600 base amount`,
+    nl: `10 × het basisbedrag van ₾ 1.600`,
+    fr: `10 × le montant de base de 1 600 ₾`,
+  },
+  'pol.stat.pres': {
+    en: `10 × the ₾1,600 base amount`,
+    nl: `10 × het basisbedrag van ₾ 1.600`,
+    fr: `10 × le montant de base de 1 600 ₾`,
+  },
+  'pol.stat.speaker': {
+    en: `10 × the ₾1,600 base amount`,
+    nl: `10 × het basisbedrag van ₾ 1.600`,
+    fr: `10 × le montant de base de 1 600 ₾`,
+  },
+  'pol.stat.min': {
+    en: `8.5 × the ₾1,600 base amount`,
+    nl: `8,5 × het basisbedrag van ₾ 1.600`,
+    fr: `8,5 × le montant de base de 1 600 ₾`,
+  },
+  'pol.stat.mp': {
+    en: `8 × the ₾1,600 base amount`,
+    nl: `8 × het basisbedrag van ₾ 1.600`,
+    fr: `8 × le montant de base de 1 600 ₾`,
+  },
   'polNote.stat': {
     en: `Taxed like any salary. The head is placed at their gross pay.`,
     nl: `Belast zoals elk loon. Het hoofdje staat bij hun brutoloon.`,
     fr: `Imposé comme tout salaire. La tête est placée à leur salaire brut.`,
   },
   'polTipNote.pm': {
-    en: `₾10,000 a month (10 × the ₾1,000 base amount), up to ₾13,000 with extras and bonuses. Irakli Kobakhidze has held the post since February 2024.`,
-    nl: `₾ 10.000 per maand (10 × het basisbedrag van ₾ 1.000), tot ₾ 13.000 met toeslagen en premies. Irakli Kobachidze bekleedt de functie sinds februari 2024.`,
-    fr: `10 000 ₾ par mois (10 × le montant de base de 1 000 ₾), jusqu'à 13 000 ₾ avec suppléments et primes. Irakli Kobakhidze occupe le poste depuis février 2024.`,
+    en: `₾16,000 a month in 2026, up from ₾14,600 in 2025. No extras or bonuses. Irakli Kobakhidze has held the post since February 2024.`,
+    nl: `₾ 16.000 per maand in 2026, tegen ₾ 14.600 in 2025. Geen toeslagen of premies. Irakli Kobachidze bekleedt de functie sinds februari 2024.`,
+    fr: `16 000 ₾ par mois en 2026, contre 14 600 ₾ en 2025. Ni suppléments ni primes. Irakli Kobakhidze occupe le poste depuis février 2024.`,
   },
   'polTipNote.pres': {
-    en: `Paid the same as the Prime Minister: ₾10,000 to ₾13,000 a month. Mikheil Kavelashvili has held the post since December 2024. The opposition and the European Parliament don't accept his election.`,
-    nl: `Zelfde loon als de premier: ₾ 10.000 tot ₾ 13.000 per maand. Micheil Kavelasjvili bekleedt de functie sinds december 2024. De oppositie en het Europees Parlement erkennen zijn verkiezing niet.`,
-    fr: `Payé comme le Premier ministre : 10 000 à 13 000 ₾ par mois. Mikheil Kavelachvili occupe le poste depuis décembre 2024. L'opposition et le Parlement européen ne reconnaissent pas son élection.`,
+    en: `Paid the same as the Prime Minister: ₾16,000 a month. Mikheil Kavelashvili has held the post since December 2024. The opposition and the European Parliament don't accept his election.`,
+    nl: `Zelfde loon als de premier: ₾ 16.000 per maand. Micheil Kavelasjvili bekleedt de functie sinds december 2024. De oppositie en het Europees Parlement erkennen zijn verkiezing niet.`,
+    fr: `Payé comme le Premier ministre : 16 000 ₾ par mois. Mikheil Kavelachvili occupe le poste depuis décembre 2024. L'opposition et le Parlement européen ne reconnaissent pas son élection.`,
   },
   'polTipNote.speaker': {
-    en: `Paid the same as the Prime Minister: ₾10,000 to ₾13,000 a month. Shalva Papuashvili has led Parliament since December 2021.`,
-    nl: `Zelfde loon als de premier: ₾ 10.000 tot ₾ 13.000 per maand. Sjalva Papoeasjvili leidt het parlement sinds december 2021.`,
-    fr: `Payé comme le Premier ministre : 10 000 à 13 000 ₾ par mois. Chalva Papouachvili dirige le Parlement depuis décembre 2021.`,
+    en: `Paid the same as the Prime Minister: ₾16,000 a month. Shalva Papuashvili has led Parliament since December 2021.`,
+    nl: `Zelfde loon als de premier: ₾ 16.000 per maand. Sjalva Papoeasjvili leidt het parlement sinds december 2021.`,
+    fr: `Payé comme le Premier ministre : 16 000 ₾ par mois. Chalva Papouachvili dirige le Parlement depuis décembre 2021.`,
   },
   'polTipNote.min': {
-    en: `About ₾8,500 a month base salary, up to ₾11,050 with extras and bonuses.`,
-    nl: `Ongeveer ₾ 8.500 per maand basisloon, tot ₾ 11.050 met toeslagen en premies.`,
-    fr: `Environ 8 500 ₾ par mois de salaire de base, jusqu'à 11 050 ₾ avec suppléments et primes.`,
+    en: `₾13,600 a month. A deputy minister has a coefficient of 7.25 and may also get extras and bonuses since June 2026.`,
+    nl: `₾ 13.600 per maand. Een viceminister heeft coëfficiënt 7,25 en mag sinds juni 2026 ook toeslagen en premies krijgen.`,
+    fr: `13 600 ₾ par mois. Un vice-ministre a un coefficient de 7,25 et peut aussi recevoir suppléments et primes depuis juin 2026.`,
   },
   'polTipNote.mp': {
-    en: `About ₾7,250 a month base salary, up to ₾9,425 with extras and bonuses. MPs who chair a committee get up to ₾11,180.`,
-    nl: `Ongeveer ₾ 7.250 per maand basisloon, tot ₾ 9.425 met toeslagen en premies. Parlementsleden die een commissie voorzitten, krijgen tot ₾ 11.180.`,
-    fr: `Environ 7 250 ₾ par mois de salaire de base, jusqu'à 9 425 ₾ avec suppléments et primes. Les députés qui président une commission touchent jusqu'à 11 180 ₾.`,
+    en: `₾12,800 a month. MPs who chair a committee have a coefficient of 8.6: ₾13,760.`,
+    nl: `₾ 12.800 per maand. Parlementsleden die een commissie voorzitten, hebben coëfficiënt 8,6: ₾ 13.760.`,
+    fr: `12 800 ₾ par mois. Les députés qui président une commission ont un coefficient de 8,6 : 13 760 ₾.`,
   },
   polNote: {
-    en: links => `Hover a name for details, click to zoom in on them. Their yearly gross pay is shown on the chart as a monthly amount (yearly ÷ 12). Georgian politicians pay tax like employees, so each one sits at their own gross pay. The pay scale comes from a 2017 law; check recent payslips before quoting it. Sources: ${links}.`,
-    nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Hun jaarlijkse brutoloon staat op de grafiek als maandbedrag (jaarbedrag ÷ 12). Georgische politici betalen belasting zoals werknemers, dus elk staat bij het eigen brutoloon. De loonschaal komt uit een wet van 2017; kijk recente loonstroken na voor je ze citeert. Bronnen: ${links}.`,
-    fr: links => `Survolez un nom pour les détails, cliquez pour zoomer dessus. Leur salaire brut annuel est placé sur le graphique en montant mensuel (annuel ÷ 12). Les politiciens géorgiens paient l'impôt comme des salariés : chacun est placé à son propre brut. Le barème vient d'une loi de 2017 ; vérifiez des fiches de paie récentes avant de le citer. Sources : ${links}.`,
+    en: links => `Hover a name for details, click to zoom in on them. Their yearly gross pay is shown on the chart as a monthly amount (yearly ÷ 12). Georgian politicians pay tax like employees, so each one sits at their own gross pay. Pay is a coefficient set by law times the base amount in the 2026 budget. Sources: ${links}.`,
+    nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Hun jaarlijkse brutoloon staat op de grafiek als maandbedrag (jaarbedrag ÷ 12). Georgische politici betalen belasting zoals werknemers, dus elk staat bij het eigen brutoloon. Het loon is een wettelijke coëfficiënt maal het basisbedrag uit de begroting van 2026. Bronnen: ${links}.`,
+    fr: links => `Survolez un nom pour les détails, cliquez pour zoomer dessus. Leur salaire brut annuel est placé sur le graphique en montant mensuel (annuel ÷ 12). Les politiciens géorgiens paient l'impôt comme des salariés : chacun est placé à son propre brut. La paie est un coefficient fixé par la loi multiplié par le montant de base du budget 2026. Sources : ${links}.`,
   },
-  'src.pol.pm': { en: `Wikipedia: Prime Minister of Georgia`, nl: `Wikipedia: premier van Georgië`, fr: `Wikipédia : Premier ministre de Géorgie` },
-  'src.pol.pres': { en: `Wikipedia: President of Georgia`, nl: `Wikipedia: president van Georgië`, fr: `Wikipédia : président de la Géorgie` },
-  'src.pol.speaker': { en: `Transparency International Georgia: public pay law`, nl: `Transparency International Georgia: wet op de openbare lonen`, fr: `Transparency International Géorgie : loi sur la rémunération publique` },
-  'src.pol.min': { en: `Transparency International Georgia: public pay law`, nl: `Transparency International Georgia: wet op de openbare lonen`, fr: `Transparency International Géorgie : loi sur la rémunération publique` },
-  'src.pol.mp': { en: `Transparency International Georgia: public pay law`, nl: `Transparency International Georgia: wet op de openbare lonen`, fr: `Transparency International Géorgie : loi sur la rémunération publique` },
-  bracketTop: { en: `flat rate`, nl: `vlak tarief`, fr: `taux unique` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: { en: `What happens at low pay?`, nl: `Wat gebeurt er bij een laag loon?`, fr: `Que se passe-t-il aux bas salaires ?` },
-  trapBody: {
-    en: (lone, dis) => `In Georgia, nobody gets a tax-free first slice of pay. You pay 20% income tax from the very first lari, on what is left after your 2% pension contribution. Only a few groups get a yearly tax-free amount: ${lone} for single parents, adoptive and foster parents and veterans, and ${dis} for people disabled since childhood or with a severe disability. The legal minimum wage is only ₾20 a month and hasn't changed since 1999, so it isn't shown.`,
-    nl: (lone, dis) => `In Georgië is voor niemand het eerste deel van het loon belastingvrij. Je betaalt 20% inkomstenbelasting vanaf de allereerste lari, op wat overblijft na je pensioenbijdrage van 2%. Enkel een paar groepen krijgen een belastingvrij bedrag per jaar: ${lone} voor alleenstaande ouders, adoptie- en pleegouders en veteranen, en ${dis} voor mensen met een handicap sinds hun kindertijd of een zware handicap. Het wettelijke minimumloon is maar ₾ 20 per maand en is sinds 1999 niet veranderd, dus het wordt niet getoond.`,
-    fr: (lone, dis) => `En Géorgie, personne n'a une première tranche de salaire exonérée. Vous payez 20% d'impôt dès le tout premier lari, sur ce qui reste après votre cotisation retraite de 2%. Seuls quelques groupes ont un montant exonéré par an : ${lone} pour les parents isolés, adoptifs ou d'accueil et les anciens combattants, et ${dis} pour les personnes handicapées depuis l'enfance ou lourdement handicapées. Le salaire minimum légal n'est que de 20 ₾ par mois et n'a pas bougé depuis 1999 : il n'est donc pas affiché.`,
-  },
-  topTitle: {
-    en: top => `What changes at ${top}?`,
-    nl: top => `Wat verandert er bij ${top}?`,
-    fr: top => `Qu'est-ce qui change à ${top} ?`,
-  },
-  topBody: {
-    en: (top, mid) => `The state adds money to your pension account: 2% of your pay up to ${mid}, then 1% up to ${top}, and nothing above that. Your tax stays the same: always 20%. The pension money goes into your own account, so this page doesn't count it as tax.`,
-    nl: (top, mid) => `De staat stort geld bij op je pensioenrekening: 2% van je loon tot ${mid}, daarna 1% tot ${top}, en daarboven niets. Je belasting blijft dezelfde: altijd 20%. Het pensioengeld gaat naar je eigen rekening, dus deze pagina telt het niet als belasting.`,
-    fr: (top, mid) => `L'État ajoute de l'argent sur votre compte retraite : 2% de votre salaire jusqu'à ${mid}, puis 1% jusqu'à ${top}, et rien au-delà. Votre impôt ne change pas : toujours 20%. L'argent de la retraite va sur votre propre compte, cette page ne le compte donc pas comme un impôt.`,
-  },
 
   // Tax components
   'comp.ir': { en: `Personal income tax`, nl: `Personenbelasting`, fr: `Impôt sur le revenu` },
@@ -124,6 +215,76 @@ window.TAX_STRINGS = {
   'bd.fundEr': { en: `Employer pension contribution (2%)`, nl: `Pensioenbijdrage van de werkgever (2%)`, fr: `Cotisation retraite de l'employeur (2%)` },
   'bd.ex': { en: `Yearly income tax exemption`, nl: `Jaarlijkse vrijstelling`, fr: `Exonération annuelle` },
   'bd.taxableGe': { en: `Taxable income`, nl: `Belastbaar inkomen`, fr: `Revenu imposable` },
+  'fl.small': {
+    en: `Small business (1%)`,
+    nl: `Klein bedrijf (1%)`,
+    fr: `Petite entreprise (1%)`,
+  },
+  'fl.ie': {
+    en: `Ordinary entrepreneur (20%)`,
+    nl: `Gewone ondernemer (20%)`,
+    fr: `Entrepreneur ordinaire (20%)`,
+  },
+  'flHint.small': {
+    en: `For developers, designers, translators and the like. Not for consultants. Up to ₾500,000 a year.`,
+    nl: `Voor ontwikkelaars, ontwerpers, vertalers en dergelijke. Niet voor consultants. Tot ₾ 500.000 per jaar.`,
+    fr: `Pour développeurs, designers, traducteurs, etc. Pas pour les consultants. Jusqu'à 500 000 ₾ par an.`,
+  },
+  'flHint.ie': {
+    en: `What a consultant pays: consulting is shut out of the 1% scheme. No business costs assumed.`,
+    nl: `Wat een consultant betaalt: consultancy mag niet in het stelsel van 1%. Zonder beroepskosten.`,
+    fr: `Ce que paie un consultant : le conseil est exclu du régime à 1%. Sans frais professionnels.`,
+  },
+  'flTip.small': {
+    en: `You register as an individual entrepreneur and ask the tax office for Small Business Status. You then pay 1% of what you invoice, filed every month, and can't deduct costs. Writing software qualifies. Consulting doesn't: if your invoices or contract say "IT consulting", the tax office can cancel the status and charge 20% from January. Medical, legal, notary, audit and architecture work are shut out too.`,
+    nl: `Je schrijft je in als individuele ondernemer en vraagt bij de belastingdienst het statuut van klein bedrijf aan. Daarna betaal je 1% van wat je factureert, met elke maand een aangifte, en je mag geen kosten aftrekken. Software schrijven mag. Consultancy niet: staat er "IT-consulting" op je facturen of contract, dan kan de belastingdienst het statuut schrappen en 20% rekenen vanaf januari. Ook medisch, juridisch, notarieel, audit- en architectenwerk zijn uitgesloten.`,
+    fr: `Vous vous inscrivez comme entrepreneur individuel et demandez au fisc le statut de petite entreprise. Vous payez ensuite 1% de ce que vous facturez, déclaré chaque mois, sans pouvoir déduire de frais. Écrire des logiciels est admis. Le conseil ne l'est pas : si vos factures ou votre contrat parlent de « conseil informatique », le fisc peut annuler le statut et réclamer 20% depuis janvier. La médecine, le droit, le notariat, l'audit et l'architecture sont exclus aussi.`,
+  },
+  'flTip.ie': {
+    en: `An individual entrepreneur without a special status. You pay 20% income tax on your turnover minus the business costs you can prove. There is no flat-rate deduction. This page assumes you have no costs, so the tax falls on all of your turnover.`,
+    nl: `Een individuele ondernemer zonder bijzonder statuut. Je betaalt 20% inkomstenbelasting op je omzet min de beroepskosten die je kunt bewijzen. Er is geen forfaitaire aftrek. Deze pagina gaat ervan uit dat je geen kosten hebt, dus de belasting valt op je hele omzet.`,
+    fr: `Un entrepreneur individuel sans statut spécial. Vous payez 20% d'impôt sur votre chiffre d'affaires moins les frais professionnels que vous pouvez prouver. Il n'y a pas d'abattement forfaitaire. Cette page suppose que vous n'avez pas de frais : l'impôt porte donc sur tout votre chiffre d'affaires.`,
+  },
+  'f.tip.ir': {
+    en: small => small ? `1% of everything you invoice, up to ₾500,000 a year. You file and pay it every month. Costs change nothing.` : `20% of your turnover minus your real costs (none here) and minus your yearly tax-free amount if you have one.`,
+    nl: small => small ? `1% van alles wat je factureert, tot ₾ 500.000 per jaar. Je doet elke maand aangifte en betaalt meteen. Kosten veranderen niets.` : `20% van je omzet min je echte kosten (hier geen) en min je belastingvrije bedrag per jaar als je dat hebt.`,
+    fr: small => small ? `1% de tout ce que vous facturez, jusqu'à 500 000 ₾ par an. Vous déclarez et payez chaque mois. Les frais n'y changent rien.` : `20% de votre chiffre d'affaires moins vos frais réels (aucun ici) et moins votre montant exonéré annuel si vous y avez droit.`,
+  },
+  'f.tip.taxable': {
+    en: small => small ? `Your whole turnover. The 1% scheme allows no deductions.` : `Your turnover minus your real costs (none here) and your yearly tax-free amount if you have one.`,
+    nl: small => small ? `Je hele omzet. In het stelsel van 1% mag je niets aftrekken.` : `Je omzet min je echte kosten (hier geen) en je belastingvrije bedrag per jaar als je dat hebt.`,
+    fr: small => small ? `Tout votre chiffre d'affaires. Le régime à 1% n'admet aucune déduction.` : `Votre chiffre d'affaires moins vos frais réels (aucun ici) et votre montant exonéré annuel si vous y avez droit.`,
+  },
+  'f.tip.net': {
+    en: `Your turnover minus income tax. Nothing goes to a pension: joining the pension savings scheme is a choice for freelancers and costs 4% of your income. Set money aside yourself.`,
+    nl: `Je omzet min inkomstenbelasting. Er gaat niets naar een pensioen: meedoen aan het pensioenspaarstelsel is voor zelfstandigen een keuze en kost 4% van je inkomen. Leg zelf geld opzij.`,
+    fr: `Votre chiffre d'affaires moins l'impôt sur le revenu. Rien ne va à la retraite : adhérer à l'épargne retraite est un choix pour les indépendants et coûte 4% de votre revenu. Mettez vous-même de l'argent de côté.`,
+  },
+  'f.tip.yoursVat': {
+    en: `What you keep, minus the VAT hidden in the price of everything you buy with it.`,
+    nl: `Wat je overhoudt, min de btw die verstopt zit in de prijs van alles wat je ermee koopt.`,
+    fr: `Ce que vous gardez, moins la TVA cachée dans le prix de tout ce que vous achetez avec.`,
+  },
+  'f.tip.yoursNoVat': {
+    en: `What you keep after tax.`,
+    nl: `Wat je overhoudt na belasting.`,
+    fr: `Ce que vous gardez après impôt.`,
+  },
+  'zone.taxStart': {
+    en: `Tax starts`,
+    nl: `Belasting begint`,
+    fr: `L'impôt commence`,
+  },
+  'zoneTitle.taxStart': {
+    en: z => `Why does tax start at ${z.from}?`,
+    nl: z => `Waarom begint de belasting bij ${z.from}?`,
+    fr: z => `Pourquoi l'impôt commence-t-il à ${z.from} ?`,
+  },
+  'zoneBody.taxStart': {
+    en: (z, ex) => `Your personal status makes the first ${ex} of taxable income a year free of tax. Past that, every extra lari is taxed at the normal flat rate, and it stays that way however much you earn.`,
+    nl: (z, ex) => `Door je persoonlijke situatie is de eerste ${ex} belastbaar inkomen per jaar belastingvrij. Daarboven wordt elke extra lari belast tegen het gewone vlakke tarief, en dat blijft zo hoeveel je ook verdient.`,
+    fr: (z, ex) => `Votre situation personnelle rend les premiers ${ex} de revenu imposable par an libres d'impôt. Au-delà, chaque lari en plus est imposé au taux unique normal, et cela ne change plus, quel que soit votre revenu.`,
+  },
 
   // Tooltips
   'tip.f12': {
@@ -138,14 +299,14 @@ window.TAX_STRINGS = {
     fr: `En Géorgie, chacun est imposé seul. Un couple ne peut pas déclarer ensemble, et il n'y a aucun avantage fiscal pour un conjoint ou des enfants.`,
   },
   'tip.reg': {
-    en: (lone, dis) => `A few groups pay no income tax on the first part of their taxable income each year. ${lone} for a single parent, an adoptive or foster parent, war and military veterans, and women given the "Kartvlis Deda" (Mother of Georgia) honour. ${dis} for someone disabled since childhood or with a severe or significant disability. Everyone else pays tax from the first lari.`,
-    nl: (lone, dis) => `Enkele groepen betalen elk jaar geen inkomstenbelasting op het eerste deel van hun belastbaar inkomen. ${lone} voor een alleenstaande ouder, een adoptie- of pleegouder, oorlogs- en militaire veteranen, en vrouwen met de eretitel "Kartvlis Deda" (Moeder van Georgië). ${dis} voor wie een handicap heeft sinds de kindertijd of een zware of aanzienlijke handicap. Alle anderen betalen belasting vanaf de eerste lari.`,
-    fr: (lone, dis) => `Quelques groupes ne paient pas d'impôt sur la première part de leur revenu imposable chaque année. ${lone} pour un parent isolé, un parent adoptif ou d'accueil, les anciens combattants et militaires, et les femmes honorées du titre « Kartvlis Deda » (Mère de Géorgie). ${dis} pour une personne handicapée depuis l'enfance ou avec un handicap lourd ou important. Tous les autres paient l'impôt dès le premier lari.`,
+    en: (lone, dis) => `A few groups pay no income tax on the first part of their taxable income each year. ${lone} for a single parent, an adoptive parent (for one year) or foster parent, war and military veterans, and women given the "Kartvlis Deda" (Mother of Georgia) honour. ${dis} for someone disabled since childhood or with a severe or significant disability. Everyone else pays tax from the first lari.`,
+    nl: (lone, dis) => `Enkele groepen betalen elk jaar geen inkomstenbelasting op het eerste deel van hun belastbaar inkomen. ${lone} voor een alleenstaande ouder, een adoptieouder (één jaar lang) of pleegouder, oorlogs- en militaire veteranen, en vrouwen met de eretitel "Kartvlis Deda" (Moeder van Georgië). ${dis} voor wie een handicap heeft sinds de kindertijd of een zware of aanzienlijke handicap. Alle anderen betalen belasting vanaf de eerste lari.`,
+    fr: (lone, dis) => `Quelques groupes ne paient pas d'impôt sur la première part de leur revenu imposable chaque année. ${lone} pour un parent isolé, un parent adoptif (pendant un an) ou d'accueil, les anciens combattants et militaires, et les femmes honorées du titre « Kartvlis Deda » (Mère de Géorgie). ${dis} pour une personne handicapée depuis l'enfance ou avec un handicap lourd ou important. Tous les autres paient l'impôt dès le premier lari.`,
   },
   'tip.size': {
-    en: `This pension savings scheme started on 1 January 2019. Employees must join. People who were 40 or older back then could leave within the first few months, and can come back whenever they want. If you're not in the scheme, nobody pays the 2% and the state adds nothing.`,
-    nl: `Dit pensioenspaarstelsel startte op 1 januari 2019. Werknemers moeten meedoen. Wie toen 40 of ouder was, kon er in de eerste maanden uitstappen en kan altijd terugkomen. Zit je niet in het stelsel, dan betaalt niemand de 2% en legt de staat niets bij.`,
-    fr: `Ce régime d'épargne retraite a démarré le 1er janvier 2019. Les salariés doivent y adhérer. Ceux qui avaient 40 ans ou plus à l'époque pouvaient en sortir dans les premiers mois, et peuvent y revenir quand ils veulent. Hors du régime, personne ne paie les 2% et l'État ne verse rien.`,
+    en: `This pension savings scheme started on 1 January 2019. Employees must join. People who had turned 40 before the law came out in August 2018 could choose to leave, and can come back later. For women who were 55 and men who were 60 by then, joining is a choice. If you're not in the scheme, nobody pays the 2% and the state adds nothing.`,
+    nl: `Dit pensioenspaarstelsel startte op 1 januari 2019. Werknemers moeten meedoen. Wie 40 was voor de wet in augustus 2018 verscheen, kon eruit stappen en kan later terugkomen. Voor vrouwen die toen 55 waren en mannen die 60 waren, is meedoen een keuze. Zit je niet in het stelsel, dan betaalt niemand de 2% en legt de staat niets bij.`,
+    fr: `Ce régime d'épargne retraite a démarré le 1er janvier 2019. Les salariés doivent y adhérer. Ceux qui avaient déjà 40 ans à la parution de la loi, en août 2018, pouvaient en sortir et peuvent y revenir plus tard. Pour les femmes de 55 ans et les hommes de 60 ans à cette date, l'adhésion est un choix. Hors du régime, personne ne paie les 2% et l'État ne verse rien.`,
   },
   'tip.costShort': { en: `Gross salary + the 2% your employer puts into your pension.`, nl: `Brutoloon + de 2% die je werkgever in je pensioen stort.`, fr: `Salaire brut + les 2% que votre employeur verse pour votre retraite.` },
   'tip.fund': {
@@ -171,9 +332,9 @@ window.TAX_STRINGS = {
     fr: calc => `La part de votre salaire qui est imposée : salaire brut − votre cotisation retraite de 2% − votre montant exonéré annuel si vous y avez droit${calc}. Les salariés ne peuvent rien déduire d'autre.`,
   },
   'tip.ir': {
-    en: `Everyone pays the same 20% on all their pay, whatever they earn. There is no tax-free first slice. Your employer takes it from your pay every month.`,
-    nl: `Iedereen betaalt dezelfde 20% op het hele loon, hoeveel je ook verdient. Er is geen belastingvrij eerste deel. Je werkgever houdt het elke maand af van je loon.`,
-    fr: `Tout le monde paie les mêmes 20% sur tout son salaire, quel que soit le montant. Il n'y a pas de première tranche exonérée. Votre employeur le prélève chaque mois sur votre paie.`,
+    en: `Everyone pays the same 20% on all their pay, whatever they earn. There is no tax-free first slice, except for the few groups under "Personal status". Your employer takes it from your pay every month.`,
+    nl: `Iedereen betaalt dezelfde 20% op het hele loon, hoeveel je ook verdient. Er is geen belastingvrij eerste deel, behalve voor de enkele groepen onder "Persoonlijke situatie". Je werkgever houdt het elke maand af van je loon.`,
+    fr: `Tout le monde paie les mêmes 20% sur tout son salaire, quel que soit le montant. Il n'y a pas de première tranche exonérée, sauf pour les quelques groupes de « Situation personnelle ». Votre employeur le prélève chaque mois sur votre paie.`,
   },
   'tip.vatM': {
     en: `Health care, education and some financial services have no VAT, so the real amount is likely a bit lower.`,
@@ -197,17 +358,17 @@ window.TAX_STRINGS = {
     en: { h: `2 · Funded pension`, li: [
       `You pay <span class="num">2%</span>, with no income tax on it. Your employer pays <span class="num">2%</span>. Both apply to all of your pay.`,
       `The state adds <span class="num">2%</span> of yearly pay up to ₾24,000, <span class="num">1%</span> of the part from ₾24,000 to ₾60,000, and nothing above.`,
-      `All of it goes into your own account, so it is shown but not counted as tax. People aged 40 or more in 2019 could choose to leave.`,
+      `All of it goes into your own account, so it is shown but not counted as tax. People who were 40 or older in August 2018 could choose to leave.`,
     ] },
     nl: { h: `2 · Kapitaalgedekt pensioen`, li: [
       `Jij betaalt <span class="num">2%</span>, zonder inkomstenbelasting erop. Je werkgever betaalt <span class="num">2%</span>. Allebei op je hele loon.`,
       `De staat legt <span class="num">2%</span> van het jaarloon bij tot ₾ 24.000, <span class="num">1%</span> van het deel van ₾ 24.000 tot ₾ 60.000, en daarboven niets.`,
-      `Alles gaat naar je eigen rekening, dus het wordt getoond maar niet als belasting geteld. Wie in 2019 40 of ouder was, mocht uitstappen.`,
+      `Alles gaat naar je eigen rekening, dus het wordt getoond maar niet als belasting geteld. Wie in augustus 2018 40 of ouder was, mocht uitstappen.`,
     ] },
     fr: { h: `2 · Retraite par capitalisation`, li: [
       `Vous payez <span class="num">2%</span>, sans impôt dessus. Votre employeur paie <span class="num">2%</span>. Les deux portent sur tout votre salaire.`,
       `L'État ajoute <span class="num">2%</span> du salaire annuel jusqu'à 24 000 ₾, <span class="num">1%</span> de la part entre 24 000 et 60 000 ₾, et rien au-delà.`,
-      `Tout va sur votre propre compte : c'est affiché, mais pas compté comme un impôt. Les personnes de 40 ans ou plus en 2019 pouvaient choisir d'en sortir.`,
+      `Tout va sur votre propre compte : c'est affiché, mais pas compté comme un impôt. Les personnes de 40 ans ou plus en août 2018 pouvaient choisir d'en sortir.`,
     ] },
   },
   'ref.ex': {
@@ -215,45 +376,62 @@ window.TAX_STRINGS = {
     nl: { h: `3 · Jaarlijkse vrijstellingen`, li: [`<span class="num">₾ 3.000</span> per jaar belastingvrij voor alleenstaande ouders, adoptie- en pleegouders, en veteranen. <span class="num">₾ 6.000</span> voor wie een handicap heeft sinds de kindertijd of een zware of aanzienlijke handicap (Belastingwetboek art. 82(2)).`] },
     fr: { h: `3 · Exonérations annuelles`, li: [`<span class="num">3 000 ₾</span> par an sans impôt pour les parents isolés, adoptifs ou d'accueil, et les anciens combattants. <span class="num">6 000 ₾</span> pour les personnes handicapées depuis l'enfance ou avec un handicap lourd ou important (Code des impôts art. 82(2)).`] },
   },
+  'ref.fl': {
+    en: { h: `4 · Freelancers`, li: [
+      `Small Business Status: <span class="num">1%</span> of turnover, no costs deducted (Tax Code art. 90). From the month your turnover for the year passes ₾500,000, <span class="num">3%</span> until December. Pass it two years in a row and you lose the status.`,
+      `Not open to consulting, medical, architecture, law, notary and audit work, licensed activities, currency exchange, gambling, staffing or excise goods (Government Decree 415).`,
+      `Without the status: <span class="num">20%</span> on turnover minus real costs. No social contributions in either case.`,
+    ] },
+    nl: { h: `4 · Zelfstandigen`, li: [
+      `Statuut van klein bedrijf: <span class="num">1%</span> van de omzet, zonder kosten af te trekken (Belastingwetboek art. 90). Vanaf de maand waarin je jaaromzet boven ₾ 500.000 komt, <span class="num">3%</span> tot december. Ga je er twee jaar na elkaar over, dan verlies je het statuut.`,
+      `Niet voor consultancy, medisch werk, architectuur, advocatuur, notariaat en audit, activiteiten met een vergunning, wisselkantoren, gokken, uitzendwerk of accijnsgoederen (regeringsbesluit 415).`,
+      `Zonder het statuut: <span class="num">20%</span> op de omzet min echte kosten. In geen van beide gevallen sociale bijdragen.`,
+    ] },
+    fr: { h: `4 · Indépendants`, li: [
+      `Statut de petite entreprise : <span class="num">1%</span> du chiffre d'affaires, sans déduire de frais (Code des impôts art. 90). Dès le mois où le chiffre d'affaires de l'année dépasse 500 000 ₾, <span class="num">3%</span> jusqu'en décembre. Si vous dépassez deux années de suite, vous perdez le statut.`,
+      `Fermé au conseil, à la médecine, à l'architecture, aux avocats, notaires et auditeurs, aux activités sous licence, au change, aux jeux d'argent, à la mise à disposition de personnel et aux produits soumis à accise (décret 415).`,
+      `Sans le statut : <span class="num">20%</span> sur le chiffre d'affaires moins les frais réels. Pas de cotisations sociales dans les deux cas.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `4 · VAT on spending`, li: [
+    en: { h: `5 · VAT on spending`, li: [
       `Standard rate <span class="num">18%</span>, counted as if you spent all of your net pay.`,
       `The VAT hidden in a price = price × r / (100 + r). At 18% that's 18 / 118 = <span class="num">15.25%</span> of what you pay at the till.`,
     ] },
-    nl: { h: `4 · Btw op uitgaven`, li: [
+    nl: { h: `5 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">18%</span>, gerekend alsof je je hele nettoloon uitgeeft.`,
       `De btw in een prijs = prijs × r / (100 + r). Bij 18% is dat 18 / 118 = <span class="num">15,25%</span> van wat je aan de kassa betaalt.`,
     ] },
-    fr: { h: `4 · TVA sur les dépenses`, li: [
+    fr: { h: `5 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">18%</span>, compté comme si vous dépensiez tout votre salaire net.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 18%, cela fait 18 / 118 = <span class="num">15,25%</span> de ce que vous payez en caisse.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `5 · Government and Parliament`, li: [
-      `Pay = a multiplier for the post × a base amount of ₾1,000. Prime Minister, President and Speaker get <span class="num">₾10,000</span> a month, up to ₾13,000 with extras. Ministers up to ₾11,050, MPs up to ₾9,425.`,
+    en: { h: `6 · Government and Parliament`, li: [
+      `Pay = the post's coefficient × a base amount, ₾1,600 a month in 2026. Prime Minister, President and Speaker <span class="num">₾16,000</span> a month, ministers <span class="num">₾13,600</span>, MPs <span class="num">₾12,800</span>. No extras or bonuses.`,
       `Taxed like any salary.`,
     ] },
-    nl: { h: `5 · Regering en parlement`, li: [
-      `Loon = een vermenigvuldiger per functie × een basisbedrag van ₾ 1.000. Premier, president en parlementsvoorzitter krijgen <span class="num">₾ 10.000</span> per maand, tot ₾ 13.000 met toeslagen. Ministers tot ₾ 11.050, parlementsleden tot ₾ 9.425.`,
+    nl: { h: `6 · Regering en parlement`, li: [
+      `Loon = de coëfficiënt van de functie × een basisbedrag, ₾ 1.600 per maand in 2026. Premier, president en parlementsvoorzitter <span class="num">₾ 16.000</span> per maand, ministers <span class="num">₾ 13.600</span>, parlementsleden <span class="num">₾ 12.800</span>. Geen toeslagen of premies.`,
       `Belast zoals elk loon.`,
     ] },
-    fr: { h: `5 · Gouvernement et Parlement`, li: [
-      `Paie = un coefficient propre au poste × un montant de base de 1 000 ₾. Premier ministre, Président et président du Parlement touchent <span class="num">10 000 ₾</span> par mois, jusqu'à 13 000 ₾ avec suppléments. Ministres jusqu'à 11 050 ₾, députés jusqu'à 9 425 ₾.`,
+    fr: { h: `6 · Gouvernement et Parlement`, li: [
+      `Paie = le coefficient du poste × un montant de base, 1 600 ₾ par mois en 2026. Premier ministre, Président et président du Parlement <span class="num">16 000 ₾</span> par mois, ministres <span class="num">13 600 ₾</span>, députés <span class="num">12 800 ₾</span>. Ni suppléments ni primes.`,
       `Imposés comme tout salaire.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Bigger tax-free amounts for people living in high-mountain villages. Special low-tax setups for very small and small businesses (0% and 1% of sales). Social help for poor households and other aid that depends on income.`,
+      `Bigger tax-free amounts for people living in high-mountain villages. Micro business status: 0% tax up to ₾30,000 of sales a year, without staff. Social help for poor households and other aid that depends on income.`,
       `Extra pension savings you choose to make (tax-free up to ₾6,000 a year) and private health insurance paid by an employer. The figures are the tax for the whole year, assuming the same pay every month from one employer.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Grotere belastingvrije bedragen voor wie in een hooggebergtedorp woont. Speciale stelsels met lage belasting voor zeer kleine en kleine ondernemingen (0% en 1% van de omzet). Bijstand voor arme gezinnen en andere steun die van het inkomen afhangt.`,
+      `Grotere belastingvrije bedragen voor wie in een hooggebergtedorp woont. Het statuut van microbedrijf: 0% belasting tot ₾ 30.000 omzet per jaar, zonder personeel. Bijstand voor arme gezinnen en andere steun die van het inkomen afhangt.`,
       `Extra pensioensparen dat je zelf kiest (belastingvrij tot ₾ 6.000 per jaar) en private ziekteverzekering betaald door een werkgever. De bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon bij één werkgever.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les montants exonérés plus élevés pour les habitants des villages de haute montagne. Les régimes à faible impôt pour les très petites et petites entreprises (0% et 1% du chiffre d'affaires). L'aide sociale aux foyers pauvres et les autres aides qui dépendent du revenu.`,
+      `Les montants exonérés plus élevés pour les habitants des villages de haute montagne. Le statut de micro-entreprise : 0% d'impôt jusqu'à 30 000 ₾ de chiffre d'affaires par an, sans salarié. L'aide sociale aux foyers pauvres et les autres aides qui dépendent du revenu.`,
       `L'épargne retraite en plus que vous choisissez de faire (sans impôt jusqu'à 6 000 ₾ par an) et l'assurance santé privée payée par un employeur. Les montants sont l'impôt de toute l'année, avec le même salaire chaque mois chez un seul employeur.`,
     ] },
   },
@@ -273,22 +451,61 @@ window.TAX_STRINGS = {
   'src.pwc': { en: `PwC: Georgia, personal income tax`, nl: `PwC: Georgië, personenbelasting`, fr: `PwC : Géorgie, impôt sur le revenu` },
   'src.fund': { en: `Law on Funded Pensions (Matsne)`, nl: `Wet op het kapitaalgedekt pensioen (Matsne)`, fr: `Loi sur la retraite par capitalisation (Matsne)` },
   'src.other': { en: `PwC: Georgia, other taxes`, nl: `PwC: Georgië, andere belastingen`, fr: `PwC : Géorgie, autres impôts` },
+  'src.pay': {
+    en: `Law on pay in public institutions (Matsne)`,
+    nl: `Wet op de lonen in openbare instellingen (Matsne)`,
+    fr: `Loi sur la rémunération dans les institutions publiques (Matsne)`,
+  },
+  'src.payNow': {
+    en: `Georgia Today: officials' pay, base amount 2026 and 2027`,
+    nl: `Georgia Today: lonen van politici, basisbedrag 2026 en 2027`,
+    fr: `Georgia Today : paie des dirigeants, montant de base 2026 et 2027`,
+  },
+  'src.d415': {
+    en: `Government Decree 415: activities shut out of the 1% scheme (Matsne)`,
+    nl: `Regeringsbesluit 415: activiteiten uitgesloten van het stelsel van 1% (Matsne)`,
+    fr: `Décret 415 : activités exclues du régime à 1% (Matsne)`,
+  },
+  'src.flGuide': {
+    en: `ExpatDen: Small Business Status for freelancers`,
+    nl: `ExpatDen: statuut van klein bedrijf voor zelfstandigen`,
+    fr: `ExpatDen : statut de petite entreprise pour indépendants`,
+  },
+  'src.wageQ3': {
+    en: `Georgia Today: average pay, third quarter of 2026`,
+    nl: `Georgia Today: gemiddeld loon, derde kwartaal van 2026`,
+    fr: `Georgia Today : salaire moyen, 3e trimestre 2026`,
+  },
+  'src.wageMed': {
+    en: `Madloba: average and median pay in 2025 (Geostat)`,
+    nl: `Madloba: gemiddeld en mediaan loon in 2025 (Geostat)`,
+    fr: `Madloba : salaires moyen et médian en 2025 (Geostat)`,
+  },
   'src.wages': { en: `Geostat: wages`, nl: `Geostat: lonen`, fr: `Geostat : salaires` },
-  'src.pay': { en: `Transparency International Georgia: public pay law`, nl: `Transparency International Georgia: wet op de openbare lonen`, fr: `Transparency International Géorgie : loi sur la rémunération publique` },
-  'gap.noCheck': {
-    en: `Researched without a web search engine. No net pay was checked against an official calculator or a Georgian payroll company, because their websites blocked automated access.`,
-    nl: `Onderzocht zonder zoekmachine. Geen enkel nettoloon is nagekeken met een officiële rekenmodule of een Georgisch loonbureau, omdat hun websites geautomatiseerde toegang blokkeerden.`,
-    fr: `Recherches faites sans moteur de recherche. Aucun salaire net n'a été vérifié avec un simulateur officiel ou une société de paie géorgienne, car leurs sites bloquaient l'accès automatisé.`,
-  },
   'gap.pensionBase': {
-    en: `Income tax is worked out on pay after the 2% pension contribution, so net pay is 78.4% of gross. The law says so (Tax Code art. 82), but we didn't compare with real payslips.`,
-    nl: `De inkomstenbelasting wordt berekend op het loon na de pensioenbijdrage van 2%, dus het nettoloon is 78,4% van het bruto. De wet zegt dat (Belastingwetboek art. 82), maar we hebben het niet vergeleken met echte loonstroken.`,
-    fr: `L'impôt est calculé sur le salaire après la cotisation retraite de 2%, le net vaut donc 78,4% du brut. La loi le dit (Code des impôts art. 82), mais nous n'avons pas comparé avec de vraies fiches de paie.`,
+    en: `Income tax is worked out on pay after the 2% pension contribution, so net pay is 78.4% of gross. The Tax Code says so (art. 82). Some online calculators take the 20% on full gross pay and show 78%. No official calculator covers the pension part, so this wasn't checked against one.`,
+    nl: `De inkomstenbelasting wordt berekend op het loon na de pensioenbijdrage van 2%, dus het nettoloon is 78,4% van het bruto. Zo staat het in het Belastingwetboek (art. 82). Sommige online rekenmodules nemen 20% van het volle brutoloon en tonen 78%. Geen enkele officiële rekenmodule bevat het pensioendeel, dus daarmee is dit niet nagekeken.`,
+    fr: `L'impôt est calculé sur le salaire après la cotisation retraite de 2%, le net vaut donc 78,4% du brut. C'est ce que dit le Code des impôts (art. 82). Certains simulateurs en ligne prennent 20% du brut entier et affichent 78%. Aucun simulateur officiel n'inclut la partie retraite : le calcul n'a donc pas pu y être comparé.`,
   },
-  'gap.polPay': {
-    en: `Politicians' pay comes from the 2017 pay law, with a base amount of ₾1,000 we assume hasn't changed since 2018. We're not very sure of this. The range goes from base salary alone up to the maximum with extras and bonuses.`,
-    nl: `Het loon van de politici komt uit de loonwet van 2017, met een basisbedrag van ₾ 1.000 waarvan we aannemen dat het sinds 2018 niet veranderd is. Dat is niet erg zeker. De vork gaat van het basisloon alleen tot het maximum met toeslagen en premies.`,
-    fr: `La paie des élus vient de la loi de 2017, avec un montant de base de 1 000 ₾ que nous supposons inchangé depuis 2018. Ce n'est pas très sûr. La fourchette va du salaire de base seul au maximum avec suppléments et primes.`,
+  'gap.fl3': {
+    en: `Above ₾500,000 a year, the 1% scheme charges 3% from the start of the month you pass the limit until December. You keep the status that year, but lose it if it happens two years in a row. The chart stops at the limit.`,
+    nl: `Boven ₾ 500.000 per jaar rekent het stelsel van 1% een tarief van 3%, vanaf het begin van de maand waarin je over de grens gaat tot december. Dat jaar houd je het statuut, maar gebeurt het twee jaar na elkaar, dan ben je het kwijt. De grafiek stopt bij de grens.`,
+    fr: `Au-dessus de 500 000 ₾ par an, le régime à 1% passe à 3%, du début du mois où vous dépassez la limite jusqu'en décembre. Vous gardez le statut cette année-là, mais vous le perdez si cela arrive deux années de suite. Le graphique s'arrête à la limite.`,
+  },
+  'gap.flList': {
+    en: `The list of activities shut out of the 1% scheme comes from the first version of Decree 415 and recent guides. Its latest full text is behind a paywall. Guides agree that consulting is out and software development is in, but no official text says so for developers.`,
+    nl: `De lijst van activiteiten die niet in het stelsel van 1% mogen, komt uit de eerste versie van besluit 415 en recente gidsen. De laatste volledige tekst zit achter een betaalmuur. De gidsen zijn het eens dat consultancy niet mag en software ontwikkelen wel, maar geen officiële tekst zegt dat over ontwikkelaars.`,
+    fr: `La liste des activités exclues du régime à 1% vient de la première version du décret 415 et de guides récents. Son dernier texte complet est payant. Les guides s'accordent : le conseil est exclu, le développement de logiciels est admis, mais aucun texte officiel ne le dit pour les développeurs.`,
+  },
+  'gap.flOut': {
+    en: `Left out for freelancers: joining the pension scheme by choice (4% of income, plus the state top-up), your own company (LLC), micro business status, and the small tax-free amounts on top of the 1% scheme. You must register for VAT once your taxable sales pass ₾100,000 in 12 months. The turnover here is without VAT.`,
+    nl: `Niet meegerekend voor zelfstandigen: vrijwillig meedoen aan het pensioenstelsel (4% van je inkomen, plus de bijdrage van de staat), een eigen vennootschap (LLC), het statuut van microbedrijf en de kleine belastingvrije bedragen boven op het stelsel van 1%. Je moet je voor btw inschrijven zodra je belastbare verkoop in 12 maanden boven ₾ 100.000 komt. De omzet hier is zonder btw.`,
+    fr: `Laissés de côté pour les indépendants : l'adhésion volontaire à la retraite (4% du revenu, plus l'abondement de l'État), la société (LLC), le statut de micro-entreprise et les petits montants exonérés en plus du régime à 1%. Vous devez vous inscrire à la TVA dès que vos ventes taxables dépassent 100 000 ₾ sur 12 mois. Le chiffre d'affaires est ici hors TVA.`,
+  },
+  'gap.next': {
+    en: `The 2027 budget plans to raise the base amount for public pay from ₾1,600 to ₾1,735, so ₾17,350 a month for the Prime Minister. We found no change voted for 2027 to the 20%, the 1% scheme or the pension rates.`,
+    nl: `De begroting van 2027 wil het basisbedrag voor overheidslonen optrekken van ₾ 1.600 naar ₾ 1.735, dus ₾ 17.350 per maand voor de premier. Voor 2027 vonden we geen goedgekeurde wijziging van de 20%, het stelsel van 1% of de pensioenpercentages.`,
+    fr: `Le budget 2027 prévoit de relever le montant de base des salaires publics de 1 600 à 1 735 ₾, soit 17 350 ₾ par mois pour le Premier ministre. Nous n'avons trouvé aucun changement voté pour 2027 sur les 20%, le régime à 1% ou les taux de retraite.`,
   },
   'gap.exempt': {
     en: `The ₾3,000 and ₾6,000 yearly tax-free amounts are applied in full to the pay of one job. If you belong to both groups, only the bigger one is used here.`,
@@ -296,13 +513,13 @@ window.TAX_STRINGS = {
     fr: `Les montants exonérés de 3 000 ₾ et 6 000 ₾ par an s'appliquent en entier au salaire d'un seul emploi. Si vous êtes dans les deux groupes, seul le plus grand est utilisé ici.`,
   },
   'gap.wages': {
-    en: `There's no minimum wage line: the legal minimum of ₾20 a month (set in 1999) is symbolic, so it wasn't looked up. The average wage line uses 2025 (₾2,165); by the second quarter of 2026 it was already ₾2,389.`,
-    nl: `Er is geen lijn voor het minimumloon: het wettelijke minimum van ₾ 20 per maand (uit 1999) is symbolisch en werd niet opgezocht. De lijn van het gemiddelde loon gebruikt 2025 (₾ 2.165); in het tweede kwartaal van 2026 was het al ₾ 2.389.`,
-    fr: `Il n'y a pas de ligne du salaire minimum : le minimum légal de 20 ₾ par mois (fixé en 1999) est symbolique et n'a pas été recherché. La ligne du salaire moyen utilise 2025 (2 165 ₾) ; au 2e trimestre 2026, il était déjà de 2 389 ₾.`,
+    en: `There's no minimum wage line: the legal minimum for private jobs is still ₾20 a month, set in 1999, so it means nothing in practice. The median (₾1,531) and average (₾2,165) are for 2025. The median comes from a news site quoting Geostat. In the third quarter of 2026 the average was ₾2,476.`,
+    nl: `Er is geen lijn voor het minimumloon: het wettelijke minimum voor privéjobs is nog altijd ₾ 20 per maand, uit 1999, dus in de praktijk betekent het niets. De mediaan (₾ 1.531) en het gemiddelde (₾ 2.165) zijn van 2025. De mediaan komt van een nieuwssite die Geostat citeert. In het derde kwartaal van 2026 was het gemiddelde ₾ 2.476.`,
+    fr: `Il n'y a pas de ligne du salaire minimum : le minimum légal du privé est toujours de 20 ₾ par mois, fixé en 1999, et ne veut rien dire en pratique. La médiane (1 531 ₾) et la moyenne (2 165 ₾) sont celles de 2025. La médiane vient d'un site d'information qui cite Geostat. Au 3e trimestre 2026, la moyenne était de 2 476 ₾.`,
   },
   'gap.notIncl': {
-    en: `Tax breaks for mountain villages, small business setups, social help and the other items under "What's not included" are left out.`,
-    nl: `Belastingvoordelen voor bergdorpen, stelsels voor kleine ondernemingen, bijstand en de andere punten onder "Wat niet is meegerekend" blijven buiten beschouwing.`,
-    fr: `Les avantages pour les villages de montagne, les régimes des petites entreprises, l'aide sociale et les autres points de « Ce qui n'est pas inclus » sont laissés de côté.`,
+    en: `Tax breaks for mountain villages, social help and the other items under "What's not included" are left out.`,
+    nl: `Belastingvoordelen voor bergdorpen, bijstand en de andere punten onder "Wat niet is meegerekend" blijven buiten beschouwing.`,
+    fr: `Les avantages pour les villages de montagne, l'aide sociale et les autres points de « Ce qui n'est pas inclus » sont laissés de côté.`,
   },
 };

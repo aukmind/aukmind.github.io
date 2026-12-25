@@ -63,9 +63,9 @@ window.TAX_STRINGS = {
     fr: 'Les maisons et terrains comptent pour leur valeur fiscale officielle (VPT). L\'argent, l\'épargne et les actions comptent pour leur valeur au jour du décès.',
   },
   'rule.gifts': {
-    en: 'Gifts while alive pay the same 10%, and the same people pay nothing. On top, houses and land pay 0.8% for everyone. Usual small gifts up to €500 pay nothing.',
-    nl: 'Schenkingen bij leven betalen dezelfde 10%, en dezelfde mensen betalen niets. Daarbovenop betalen huizen en grond 0,8% voor iedereen. Gewone kleine cadeaus tot € 500 betalen niets.',
-    fr: 'Les donations du vivant paient les mêmes 10%, et les mêmes personnes ne paient rien. En plus, les maisons et terrains paient 0,8% pour tous. Les petits cadeaux habituels jusqu\'à 500 € ne paient rien.',
+    en: 'Gifts while alive pay the same 10%, and the same people pay nothing. On top, houses and land pay 0.8% for everyone. Usual small gifts up to €500 pay nothing. Life insurance payouts, retirement savings plans (PPR) and personal or household goods don\'t either.',
+    nl: 'Schenkingen bij leven betalen dezelfde 10%, en dezelfde mensen betalen niets. Daarbovenop betalen huizen en grond 0,8% voor iedereen. Gewone kleine cadeaus tot € 500 betalen niets. Uitkeringen van levensverzekeringen, pensioenspaarplannen (PPR) en persoonlijke of huishoudelijke spullen ook niet.',
+    fr: 'Les donations du vivant paient les mêmes 10%, et les mêmes personnes ne paient rien. En plus, les maisons et terrains paient 0,8% pour tous. Les petits cadeaux habituels jusqu\'à 500 € ne paient rien. Les assurances vie, les plans d\'épargne retraite (PPR) et les objets personnels ou du ménage non plus.',
   },
   'rule.noAllowance': {
     en: 'No first amount without tax and no brackets: the 10% applies from the first euro.',
@@ -82,6 +82,8 @@ window.TAX_STRINGS = {
   'line.exempt.grandchild': { en: 'No tax: grandchild or grandparent', nl: 'Geen belasting: kleinkind of grootouder', fr: 'Aucun impôt : petit-enfant ou grand-parent' },
   'line.main': { en: 'Stamp duty on what you receive for free', nl: 'Zegelrecht op wat je gratis krijgt', fr: 'Droit de timbre sur ce que vous recevez gratuitement' },
   'line.property': { en: 'Property given during life', nl: 'Vastgoed geschonken bij leven', fr: 'Immeuble donné du vivant' },
+  'src.cis1': { en: 'Stamp Duty Code art. 1: what is taxed', nl: 'Wetboek zegelrecht art. 1: wat belast wordt', fr: 'Code du timbre art. 1 : ce qui est taxé' },
+  'src.cis6': { en: 'Stamp Duty Code art. 6: who is exempt', nl: 'Wetboek zegelrecht art. 6: wie vrijgesteld is', fr: 'Code du timbre art. 6 : qui est exonéré' },
   'src.simula': { en: 'Simula: inheritance and gifts 2026', nl: 'Simula: erfenissen en schenkingen 2026', fr: 'Simula : héritages et donations 2026' },
   'src.occ': { en: 'OCC: stamp duty on a property gift', nl: 'OCC: zegelrecht op een schenking van vastgoed', fr: 'OCC : droit de timbre sur la donation d\'un immeuble' },
   'src.piv': { en: 'Tax authority ruling: 0.8% on a family gift', nl: 'Ruling belastingdienst: 0,8% op een familieschenking', fr: 'Rescrit du fisc : 0,8% sur une donation familiale' },
@@ -89,6 +91,11 @@ window.TAX_STRINGS = {
     en: 'Estimate only. Notary and registry fees, the part of the estate the law keeps for close family (legítima), debts and funeral costs are not included.',
     nl: 'Enkel een schatting. Notaris- en registratiekosten, het deel van de erfenis dat de wet voor naaste familie houdt (legítima), schulden en begrafeniskosten zijn niet meegerekend.',
     fr: 'Estimation uniquement. Frais de notaire et d\'enregistrement, la part de l\'héritage que la loi réserve à la famille proche (legítima), les dettes et les frais d\'obsèques ne sont pas pris en compte.',
+  },
+  'gap.next': {
+    en: `Voted with the 2027 budget, not used here: no more 0.8% when someone aged 60 or over gives property to their close family. We read this in the press, not in the published law.`,
+    nl: `Gestemd met de begroting 2027, hier niet gebruikt: geen 0,8% meer als iemand van 60 of ouder vastgoed schenkt aan naaste familie. Dit komt uit de pers, niet uit de gepubliceerde wet.`,
+    fr: `Voté avec le budget 2027, non utilisé ici : plus de 0,8% quand une personne de 60 ans ou plus donne un immeuble à sa famille proche. Lu dans la presse, pas dans la loi publiée.`,
   },
   'gap.deFacto': {
     en: `Unmarried partners: they only pay nothing after more than two years living together. The page assumes this is the case and that you can prove it.`,
@@ -116,8 +123,8 @@ window.TAX_STRINGS = {
     fr: `Donations : les petits cadeaux habituels jusqu'à 500 € ne paient rien, mais la page ne les retire pas. Saisissez seulement la partie taxée.`,
   },
   'gap.insurance': {
-    en: `Money paid out by life insurance or pension plans to the people named on them is not covered.`,
-    nl: `Geld dat levensverzekeringen of pensioenplannen uitbetalen aan de begunstigden zit er niet in.`,
-    fr: `L'argent versé par une assurance vie ou un plan de retraite aux bénéficiaires n'est pas pris en compte.`,
+    en: `Life insurance payouts, retirement savings plans (PPR) and personal or household goods pay no stamp duty. Leave them out of the amount you enter.`,
+    nl: `Uitkeringen van levensverzekeringen, pensioenspaarplannen (PPR) en persoonlijke of huishoudelijke spullen betalen geen zegelrecht. Laat ze weg uit het bedrag dat je invult.`,
+    fr: `Les assurances vie, les plans d'épargne retraite (PPR) et les objets personnels ou du ménage ne paient pas de droit de timbre. Ne les comptez pas dans le montant saisi.`,
   },
 };

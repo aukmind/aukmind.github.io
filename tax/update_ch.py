@@ -25,8 +25,7 @@ STEP_TABLES = {'FR': {'single': '1667566344', 'family': '1667641399'}, 'NE': {'s
 # Rules the ESTV calculator applies that its exports don't carry. Fitted on the 2026 calculator.
 QUIRKS = {
     'ZH': {'personal': [24, 24]},
-    'BE': {'zusMarried': True, 'zvSum': True, 'parentSingle': True,
-           'relief': {'full': {'single': 1100, 'married': 2200, 'parent': 1700, 'kid': 600}, 'T': {'single': 24000, 'married': 31700}, 'kidT': 8800, 'W': {'single': 16000, 'other': 25000}}},
+    'BE': {'zusMarried': True, 'zvSum': True, 'parentSingle': True, 'relief': {'step': 2000, 'full': {'single': 1100, 'married': 2200, 'kid': 600}, 'cut': {'single': 150, 'married': 300}, 'T': {'single': 16700, 'married': 22300}}, 'parentPerKid': True},
     'LU': {'personal': [50, 0], 'relief': {'rate': 0.14, 'T': {'single': 50400, 'married': 80700}}},
     'UR': {'personal': [70, 0]},
     'SZ': {'parentSingle': True, 'relief': {'rate': 0.3, 'T': {'single': 35000, 'married': 70000, 'parent': 35000}, 'kid': 25000}},
@@ -38,15 +37,11 @@ QUIRKS = {
     'SH': {'personal': [60, 0], 'creditKid': 320},
     'SO': {'personal': [50, 50]},
     'TG': {'creditKid': 100},
-    'TI': {'personal': [20, 20]},
-    'VD': {'canMul': 0.95, 'simpleCap': 0.13289,
-           'quot': {'single': 1, 'married': 1.8, 'parent': 1.3, 'kid': 0.5, 'cap': 22180, 'capFirst': 43000},
-           'relief': {'rate': 0.5, 'full': {'single': 17000, 'married': 22700, 'parent': 23700, 'kid': 3500}},
-           'rent': {'share': 0.25, 'pct': 1, 'minus': 0.2, 'max': 6800, 'flat': {'single': 11100, 'family': 13700, 'kid': 3700}},
-           'famPhase': {'from': 126400, 'to': 164200, 'step': 2000, 'cut': 100}},
+    'TI': {'personal': [40, 40]},
+    'VD': {'canMul': 0.95, 'simpleCap': 0.13289, 'quot': {'single': 1, 'married': 1.8, 'parent': 1.3, 'kid': 0.5, 'from': 178500, 'perKid': 22290}, 'relief': {'rate': 0.5, 'full': {'single': 17000, 'married': 22700, 'parent': 23700, 'kid': 3500}}, 'rent': {'share': 0.25, 'pct': 1, 'minus': 0.2, 'max': 6800, 'flat': {'single': 11100, 'family': 13700, 'kid': 3700}}, 'famPhase': {'from': 126400, 'to': 164200, 'step': 2000, 'cut': 100}},
     'VS': {'personal': [24, 0], 'churchOnCanton': True, 'idx': 2.0071, 'idxGem': 2.0657, 'rebate': {'rate': 0.35, 'min': 680, 'max': 4900}, 'cantonKid': 300, 'cantonMin': 10},
     'JU': {'churchOnCanton': True},
-    'FR': {'kidPhase': {'from': 67000, 'step': 5000, 'cut': 500}},
+    'FR': {'kidPhase': {'from': 52000, 'perKid': 10000, 'step': 1000, 'cut': 100}},
     'AG': {'stepBase': 'all'},
     'ZG': {'rent': {'share': 0.25, 'pct': 0.3, 'minus': 0, 'max': 10800}},
 }

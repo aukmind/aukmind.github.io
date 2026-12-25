@@ -28,9 +28,9 @@ window.TAX_STRINGS = {
   more: { en: 'Special cases', nl: 'Bijzondere gevallen', fr: 'Cas particuliers' },
   vuln: { en: 'The heir has a group I disability, is an orphan or a child with a disability', nl: 'De erfgenaam heeft een handicap van groep I, is wees of een kind met een handicap', fr: 'L\'héritier a un handicap de groupe I, est orphelin ou enfant handicapé' },
   vulnHint: {
-    en: 'Group I is the most severe disability level. These heirs pay 0% on property, shares and cash, whoever leaves it to them.',
-    nl: 'Groep I is de zwaarste graad van handicap. Deze erfgenamen betalen 0% op bezittingen, aandelen en geld, van wie ze het ook erven.',
-    fr: 'Le groupe I est le niveau de handicap le plus lourd. Ces héritiers paient 0% sur les biens, parts et liquidités, quelle que soit la personne qui les leur laisse.',
+    en: 'Group I is the most severe disability level. These heirs pay 0% on homes, land, belongings and money, whoever leaves it to them. Company shares and business assets are taxed as for anyone else: leave this box off for those.',
+    nl: 'Groep I is de zwaarste graad van handicap. Deze erfgenamen betalen 0% op woningen, grond, spullen en geld, van wie ze het ook erven. Aandelen en bedrijfsvermogen worden belast zoals bij ieder ander: vink dit daarvoor niet aan.',
+    fr: 'Le groupe I est le niveau de handicap le plus lourd. Ces héritiers paient 0% sur les logements, terrains, objets et argent, quelle que soit la personne qui les leur laisse. Les parts de société et biens professionnels sont imposés comme pour tout le monde : ne cochez pas la case pour ceux-là.',
   },
   totalTax: { en: 'Tax on the inheritance', nl: 'Belasting op de erfenis', fr: 'Impôt sur la succession' },
   otherRels: { en: 'The same share for other heirs', nl: 'Hetzelfde deel voor andere erfgenamen', fr: 'La même part pour d\'autres héritiers' },
@@ -38,7 +38,7 @@ window.TAX_STRINGS = {
   chartTitle: { en: 'Average rate by amount received: one rate, no brackets', nl: 'Gemiddeld tarief per ontvangen bedrag: één tarief, geen schijven', fr: 'Taux moyen selon le montant reçu : un seul taux, sans tranches' },
   chartFamily: { en: 'Family up to the second degree', nl: 'Familie tot de tweede graad', fr: 'Famille jusqu\'au deuxième degré' },
   chartAbroad: { en: 'Deceased or heir abroad', nl: 'Overledene of erfgenaam in het buitenland', fr: 'Défunt ou héritier à l\'étranger' },
-  refEyebrow: { en: 'Rules used · Tax Code art. 174, in force on 1 October 2026', nl: 'Gebruikte regels · Belastingwetboek art. 174, van kracht op 1 oktober 2026', fr: 'Règles utilisées · Code des impôts art. 174, en vigueur au 1er octobre 2026' },
+  refEyebrow: { en: 'Rules used · Tax Code art. 174, in force in December 2026', nl: 'Gebruikte regels · Belastingwetboek art. 174, van kracht in december 2026', fr: 'Règles utilisées · Code des impôts art. 174, en vigueur en décembre 2026' },
   refPdfo: { en: 'Income tax', nl: 'Inkomstenbelasting', fr: 'Impôt sur le revenu' },
   refVz: { en: 'Military levy', nl: 'Militaire heffing', fr: 'Contribution militaire' },
   refTotal: { en: 'Total', nl: 'Totaal', fr: 'Total' },
@@ -51,9 +51,9 @@ window.TAX_STRINGS = {
     fr: '0% pour la famille proche : conjoint, enfants et parents (adoptifs compris), et aussi frères et sœurs, grands-parents et petits-enfants. Ils n\'ont pas de déclaration à faire.',
   },
   'rule.vuln': {
-    en: '0% also for heirs with a group I disability (the most severe level), orphans, children without parents to care for them, and children with a disability.',
-    nl: '0% ook voor erfgenamen met een handicap van groep I (de zwaarste graad), wezen, kinderen zonder ouders die voor hen zorgen, en kinderen met een handicap.',
-    fr: '0% aussi pour les héritiers avec un handicap de groupe I (le niveau le plus lourd), les orphelins, les enfants sans parents pour s\'occuper d\'eux et les enfants handicapés.',
+    en: '0% also for heirs with a group I disability (the most severe level), orphans, children without parents to care for them, and children with a disability, but not on company shares or business assets.',
+    nl: '0% ook voor erfgenamen met een handicap van groep I (de zwaarste graad), wezen, kinderen zonder ouders die voor hen zorgen, en kinderen met een handicap, maar niet op aandelen of bedrijfsvermogen.',
+    fr: '0% aussi pour les héritiers avec un handicap de groupe I (le niveau le plus lourd), les orphelins, les enfants sans parents pour s\'occuper d\'eux et les enfants handicapés, mais pas sur les parts de société ni les biens professionnels.',
   },
   'rule.abroad': {
     en: 'If the deceased lived abroad, or the heir lives abroad and the deceased lived in Ukraine: 18% income tax plus 5% military levy. The tax office charges this even to close family.',
@@ -90,6 +90,8 @@ window.TAX_STRINGS = {
   'src.zero': { en: 'Yankiv: gifts and inheritances', nl: 'Yankiv: schenkingen en erfenissen', fr: 'Yankiv : donations et successions' },
   'src.vz': { en: 'Sud.ua: 5% military levy on inheritances', nl: 'Sud.ua: 5% militaire heffing op erfenissen', fr: 'Sud.ua : contribution militaire de 5% sur les successions' },
   'src.abroad': { en: 'DTKT: inheritance from a non-resident, 2026', nl: 'DTKT: erfenis van een niet-inwoner, 2026', fr: 'DTKT : succession d\'un non-résident, 2026' },
+  'src.kin': { en: 'DTKT: relatives and inheritances from abroad, 2026', nl: 'DTKT: familie en erfenissen uit het buitenland, 2026', fr: 'DTKT : famille et successions de l\'étranger, 2026' },
+  'src.vuln': { en: 'DTKT: company shares inherited by a disabled heir', nl: 'DTKT: aandelen geërfd door iemand met een handicap', fr: 'DTKT : parts de société héritées par une personne handicapée' },
   disclaimer: {
     en: 'This is an estimate for orientation only. The notary and the State Tax Service decide.',
     nl: 'Dit is enkel een schatting ter oriëntatie. De notaris en de Staatsbelastingdienst zijn bepalend.',
@@ -108,9 +110,9 @@ window.TAX_STRINGS = {
     fr: `La contribution militaire sur les héritages imposés est de 5%, comme le fixe la loi de décembre 2024. Certains sites fiscaux disent encore 1,5% ; nous suivons la loi.`,
   },
   'gap.vulnAssets': {
-    en: `We apply the 0% for heirs with a group I disability, orphans and children with a disability to everything they receive. The Code may only allow it for some kinds of property.`,
-    nl: `We passen de 0% voor erfgenamen met een handicap van groep I, wezen en kinderen met een handicap toe op alles wat ze krijgen. Het wetboek staat dat misschien maar toe voor bepaalde soorten goederen.`,
-    fr: `Nous appliquons le 0% des héritiers avec un handicap de groupe I, des orphelins et des enfants handicapés à tout ce qu'ils reçoivent. Le Code ne le permet peut-être que pour certains types de biens.`,
+    en: `We apply the 0% for heirs with a group I disability, orphans and children with a disability to everything they receive. It doesn't cover company shares or business assets, according to an accounting journal from 2012; we could not open the current text of the Code to check.`,
+    nl: `We passen de 0% voor erfgenamen met een handicap van groep I, wezen en kinderen met een handicap toe op alles wat ze krijgen. Ze geldt niet voor aandelen of bedrijfsvermogen, volgens een vakblad voor boekhouders uit 2012; we konden de huidige tekst van het wetboek niet openen om dat na te gaan.`,
+    fr: `Nous appliquons le 0% des héritiers avec un handicap de groupe I, des orphelins et des enfants handicapés à tout ce qu'ils reçoivent. Il ne couvre pas les parts de société ni les biens professionnels, selon une revue comptable de 2012 ; nous n'avons pas pu ouvrir le texte actuel du Code pour le vérifier.`,
   },
   'gap.notary': {
     en: `The notary's fee or the state fee for the inheritance certificate isn't counted. Sources don't agree: some say 0.5% or 1% of the value, others say close family doesn't pay it.`,
@@ -118,8 +120,8 @@ window.TAX_STRINGS = {
     fr: `Les honoraires du notaire ou le droit d'État pour le certificat d'hérédité ne sont pas comptés. Les sources ne sont pas d'accord : certaines disent 0,5% ou 1% de la valeur, d'autres que la famille proche ne paie rien.`,
   },
   'gap.wartime': {
-    en: `These are the rates under martial law in 2026. They may change when martial law ends.`,
-    nl: `Dit zijn de tarieven onder de staat van beleg in 2026. Ze kunnen veranderen wanneer de staat van beleg afloopt.`,
-    fr: `Ce sont les taux en vigueur sous la loi martiale en 2026. Ils peuvent changer quand elle sera levée.`,
+    en: `These are the rates under martial law in 2026. The 5% military levy stays for three more years after the year martial law ends (law of April 2026).`,
+    nl: `Dit zijn de tarieven onder de staat van beleg in 2026. De militaire heffing van 5% blijft tot drie jaar na het jaar waarin de staat van beleg eindigt (wet van april 2026).`,
+    fr: `Ce sont les taux en vigueur sous la loi martiale en 2026. La contribution militaire de 5% reste trois ans après l'année où finira la loi martiale (loi d'avril 2026).`,
   },
 };

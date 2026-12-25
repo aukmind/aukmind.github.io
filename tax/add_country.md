@@ -67,6 +67,16 @@ Give each fork its country, code, currency and `nextStep`, plus what is specific
 - No commits. No em-dashes in strings.
 - Final report, short: files, key figures with confidence, what isn't confirmed, modelling choices to revisit, colour tokens needed, shell hooks used or still missing, test results.
 
+## Yearly review
+
+All 52 countries were reviewed in December 2026 (one agent per country, 10 at a time), for income year 2026. To do it again:
+
+- Give each agent its folder, this file, and what is specific to the country. It checks every figure against primary sources, then household, freelance, zones and `GAPS`.
+- When an agent changes `communes.js` by hand, move the change into `update_communes.py` (or `QUIRKS` in `update_ch.py`) and check that a rebuild gives the same file. `US_LATE_LAWS`, `MX_ISN` and `LI_SOURCES` need a look every year.
+- Compulsory savings in your own name (housing fund, pension account) sit in no `ROW_DEFS` set: the page then leaves them out of every tax figure and names them apart in the raise sentence.
+- `shared/update_meta.py` also rewrites pages outside `tax/`: check `git status` after running it.
+- On a busy machine, run the browser checks with `--jobs 2`.
+
 ## Research checklist
 
 Use primary sources (tax office, social security, legal texts), cross-check with a payroll firm, and flag what isn't confirmed.
@@ -114,10 +124,26 @@ The inputs:
 
 The page hooks receive `x` = `{ s, cur(), env(), commune(), vatShare(), localRange(), localMax(), firstMonthly(test, lo, hi), fmtM(v, step), perUnit() }`:
 - `breakdown(r, x)` returns the full-breakdown lines `[{ op, k, label, v, tax?, cls? }]`, without VAT (the shell appends it). `tax` feeds the cumulative column; negative for reductions.
-- `tips(x)` returns `{ tipBuilders, ministerTips }`, where each entry is `key: r => html`. Keys match `v-tip` values: part keys, breakdown `k`s, `factor<n>`, `joint`, `reg`, `size`, `ministerRules`, plus country ones. The shell adds the chips, rows and politicians.
-- `trap(x)` returns `{ band: [m0, m1] (monthly gross), text: [...] }` for the low-wage note and the shaded band.
-- `top(x)` returns `{ at, text }` or `null` for the top-bracket note. `text` is spread into `t('trapBody')` / `t('topBody')`, so string signatures must match.
+- `tips(x)` returns `{ tipBuilders, ministerTips, freelanceTips }`, where each entry is `key: r => html`. Keys match `v-tip` values: part keys, breakdown `k`s, `factor<n>`, `joint`, `reg`, `size`, `ministerRules`, plus country ones. The shell adds the chips, rows and politicians.
+- `zones(x)` returns the stretches of the chart that need a word, see "Chart zones" below. It replaced `trap(x)` and `top(x)`.
 - `partsHint?(x)` returns the hint under the children stepper.
+
+Chart zones:
+- `zones(x)` returns `[{ k, kind, band: [m0, m1], args? }]`, falsy entries allowed. `band` is monthly pay (monthly turnover for a freelancer): legal yearly amount ÷ `x.months()`. A single threshold has `m0 === m1`.
+- `kind`: `trap` (the raise tax is higher inside than next to it), `cliff` (a sudden loss at one point), `step` (the rate goes up and stays up), `relief` (it goes down, e.g. a contribution ceiling).
+- Three strings per zone: `zone.<k>` (label on the chart, 2 to 4 words), `zoneTitle.<k>` and `zoneBody.<k>`, functions of `(z, ...args)`.
+- `z` comes from the shell: `from`, `to`, `per`, `peak`, `low`, `before`, `after` (work tax on a raise, read off the model). Never type such a rate by hand in the text: use `z`, or compute it. The shell already prints one line with these numbers.
+- Zones depend on `x.s`: status, household, children, region. Leave out one that doesn't exist in that situation. Thresholds come from `P`, not from typed numbers.
+- One zone per visible jump. Explain what causes it and what happens past it.
+
+Freelance (`s.regime === 'freelance'`, scheme in `s.fl`):
+- `freelance: { kinds: [...], max?: { kind: yearly turnover limit }, src?: { kind: [SRC keys] }, taxKeys?: [...], noCommune?: [kinds], hideCadre? }`. `noCommune` hides the commune and region pickers for the schemes they don't affect. `taxKeys` lists the freelance-only part keys that are a tax (company tax, dividend tax) rather than a contribution, for the compare page. The first kind is the default and the one the compare page uses: the most common scheme for a full-time independent professional (consultant, developer). Add others only when many people use them.
+- `compute(G, s, env)`: `G` is the yearly turnover without VAT, `cost === G`, no real business expenses (flat-rate deductions that need no proof do count). It ignores `s.factor`, and `s.size` too unless `freelance.keepSizes: true` keeps that row on screen (for countries where `sizes` is something personal: age, youth relief, exemptions). Set `regime: 'freelance'` on the result. `parts` keeps every key of `COMP_KEYS`; employee results carry 0 for keys only a freelancer has, and the other way round. New keys go in `COMP_KEYS`, `COMP_COLORS` and the `full` and `work` sets of `ROW_DEFS`.
+- Strings per kind: `fl.<k>` (button), `flHint.<k>` (one line under it), `flTip.<k>` (tooltip). Plus `f.eyebrow`. Any shared key has a freelance twin `f.<key>` that a country can override.
+- `freelanceTips` overrides tooltips in that mode (at least `cost`, `gross`, `yours`, and every part whose calculation differs). No text may mention an employer there. `breakdown` branches on `r.regime`.
+- The partner is always an employee.
+
+Household: the shell shows single, couple with 1 income (`household: 'joint'`, `partnerGross: 0`) and couple with 2 incomes (`partnerGross > 0`). It compares the model's results and hides what changes nothing, so `compute` must really take the partner into account when the law does.
 
 Politicians and public pay:
 - `POLITICIANS`: `[{ kind: 'stat'|'gov'|'corp', key?|name, role?, regime?, icon?, lo, hi, pub?, note?, url }]`. Entries with a `regime` are placed at the employee gross that nets the same; the others sit at their gross.
@@ -167,7 +193,7 @@ Reference data:
 
 - **The "next" rate is the next `nextStep` a month (about 100 €), not the next unit.** Legal thresholds (benefit phase-outs, ceilings, the RGDU cliff) otherwise show as spikes.
 - **Don't round a smooth formula the way payslips do.** The 4-decimal RGDU rounding made the curve saw-toothed for a few euros of accuracy.
-- **Real cliffs stay visible on purpose:** the end of the RGDU at 3 SMIC, CET applying to the whole salary above the ceiling, Ireland's USC exemption at €13,000, Luxembourg's inheritance surcharge on the whole share. Explain them in the trap/top notes.
+- **Real cliffs stay visible on purpose:** the end of the RGDU at 3 SMIC, CET applying to the whole salary above the ceiling, Ireland's USC exemption at €13,000, Luxembourg's inheritance surcharge on the whole share. Give each its own chart zone.
 - **For a couple, "your" tax or benefit = the household with your pay − the household without it.** A benefit your pay cancels is a tax. A benefit paid whatever you earn cancels out (Hungary: családi pótlék).
 - **Out-of-work benefits** for a single person aren't counted as taken away by the job (France, UK, Netherlands do the same). Keep that consistent.
 - **Benefits can push buying power above 100% and rates below 0%.** The chart's y-axis adapts in 5% steps, between −100% and 150%.
@@ -185,6 +211,7 @@ The harness is `tests/run.js`. It serves the repo itself, so it needs no other s
 - `node strings.js [cc ...]` is the static half: every key the shells, `i18n.js` and the country modules can ask for (literal keys, and keys built from `regions`, `sizes`, `minRoles`, `REF_WAGES`, `ROW_DEFS`, `SRC`, `refKeys`, `POLITICIANS`, `SOURCES`, `fields`) must exist with en, nl and fr. Shell keys tied to a feature (`under3`, `pa`, communes, `local`) are only required when the country turns it on. It runs in a second, so run it yourself; `npm test` runs it before the browser checks.
 - Generic labels belong in `common.strings.js`; a country file only overrides them. `polAllow` was missing for every country that didn't define its own.
 
+- `node model.js [cc ...] [-v]` runs the model without a browser: NaN, `cost = net + parts`, zones that show nothing, jumps on the curve with no zone, missing strings, for every status, household and 0 or 2 children. `-v` prints each zone's numbers and a few nets. Runs in a second.
 - `strings.js` also checks the compare page: its literal keys and the ones it builds from its `v-for` lists, `MARKERS` and `COLS`, against `common.strings.js` and `compare/compare.strings.js`.
 - A full run (or `node run.js compare`) also opens `tax/compare/?c=be,fr,gb,us,jp` (5 rows, no NaN, both charts drawn) and switches gross/net/cost on `be` and `gb` (URL gets `basis=`, the amount changes and comes back).
 - With no country it runs every country in `COUNTRIES` that has a `salary.js`. `--shots` writes full-page screenshots to `tests/shots/` (git-ignored).

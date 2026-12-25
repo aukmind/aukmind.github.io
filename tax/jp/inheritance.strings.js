@@ -111,9 +111,9 @@ window.TAX_STRINGS = {
     fr: 'L\'assurance vie, et l\'argent qu\'un employeur verse quand un salarié décède : pour chacun, 5 millions ¥ par héritier légal sont sans impôt.',
   },
   'rule.gifts': {
-    en: 'Gifts to heirs in the 3 years before the death are added back to the estate, and any gift tax already paid is taken off. For deaths from 2027 this period grows a little each year, up to 7 years.',
-    nl: 'Schenkingen aan erfgenamen in de 3 jaar voor het overlijden worden weer bij de nalatenschap geteld, en de al betaalde schenkbelasting gaat eraf. Voor overlijdens vanaf 2027 wordt die periode elk jaar wat langer, tot 7 jaar.',
-    fr: 'Les donations aux héritiers dans les 3 ans avant le décès sont rajoutées à la succession, et l\'impôt sur les donations déjà payé est retiré. Pour les décès dès 2027, cette période s\'allonge un peu chaque année, jusqu\'à 7 ans.',
+    en: 'Gifts to heirs in the 3 years before the death are added back to the estate, and any gift tax already paid is taken off. For deaths from 2027, every gift made since 1 January 2024 counts, and from 2031 those of the last 7 years.',
+    nl: 'Schenkingen aan erfgenamen in de 3 jaar voor het overlijden worden weer bij de nalatenschap geteld, en de al betaalde schenkbelasting gaat eraf. Voor overlijdens vanaf 2027 telt elke schenking sinds 1 januari 2024 mee, en vanaf 2031 die van de laatste 7 jaar.',
+    fr: 'Les donations aux héritiers dans les 3 ans avant le décès sont rajoutées à la succession, et l\'impôt sur les donations déjà payé est retiré. Pour les décès dès 2027, toute donation faite depuis le 1er janvier 2024 compte, et dès 2031 celles des 7 dernières années.',
   },
   'rule.minors': {
     en: 'Not counted here: ¥100,000 off for each year a young heir has left until 18, ¥100,000 for each year until 85 for a disabled heir, and a cut when the same things were already taxed on another death in the last 10 years.',
@@ -139,10 +139,10 @@ window.TAX_STRINGS = {
   },
 
   // Known gaps and caveats
-  'gap.noCheck': {
-    en: `We put these rules together without a last check against the National Tax Agency's website.`,
-    nl: `We hebben deze regels samengesteld zonder laatste controle op de website van de nationale belastingdienst.`,
-    fr: `Nous avons rassemblé ces règles sans dernière vérification sur le site de l'Agence nationale des impôts.`,
+  'gap.next': {
+    en: `From 2027, rental property bought in the 5 years before the death counts at about 80% of its market price instead of the lower official value.`,
+    nl: `Vanaf 2027 telt vastgoed om te verhuren dat in de 5 jaar vóór het overlijden is gekocht voor ongeveer 80% van de marktprijs, in plaats van de lagere officiële waarde.`,
+    fr: `Dès 2027, un bien locatif acheté dans les 5 ans avant le décès compte pour environ 80% de son prix de marché, au lieu de la valeur officielle plus basse.`,
   },
   'gap.homeLand': {
     en: `The 80% cut is applied to all of the land value you enter. We don't check the 330 m² limit, or the conditions on the heir who takes it over (living there, keeping it).`,

@@ -43,14 +43,14 @@ window.TAX_STRINGS = {
     fr: 'Les donations sont sans impôt, quel que soit le montant. Elles peuvent encore compter plus tard : si le donateur demande à l\'État d\'aider à payer une maison de retraite, ou si des personnes à qui il doit de l\'argent le réclament.',
   },
   'who.estate': {
-    en: 'The person handling the estate (the executor) files the last income tax return of the person who died. While the estate is being settled, it pays income tax on what it earns, such as rent or interest. Income it keeps instead of handing out is taxed at 39%.',
-    nl: 'Wie de nalatenschap regelt (de executeur) doet de laatste aangifte inkomstenbelasting van de overledene. Zolang de nalatenschap wordt afgewikkeld, betaalt ze inkomstenbelasting op wat ze opbrengt, zoals huur of rente. Inkomen dat ze bijhoudt in plaats van uit te delen, wordt belast aan 39%.',
-    fr: 'La personne qui gère la succession (l\'exécuteur) dépose la dernière déclaration d\'impôt du défunt. Tant que la succession est en cours de règlement, elle paie l\'impôt sur ce qu\'elle rapporte, comme des loyers ou des intérêts. Le revenu qu\'elle garde au lieu de le distribuer est taxé à 39%.',
+    en: 'The person handling the estate (the executor) files the last income tax return of the person who died. While the estate is being settled, it pays income tax on what it earns, such as rent or interest. Income it keeps instead of handing out is taxed at 33% in the tax year of death and the three years after. Later it is taxed like a trust: 33% if that income is NZ$10,000 a year or less, 39% if it is more.',
+    nl: 'Wie de nalatenschap regelt (de executeur) doet de laatste aangifte inkomstenbelasting van de overledene. Zolang de nalatenschap wordt afgewikkeld, betaalt ze inkomstenbelasting op wat ze opbrengt, zoals huur of rente. Inkomen dat ze bijhoudt in plaats van uit te delen, wordt belast aan 33% in het belastingjaar van het overlijden en de drie jaren erna. Later wordt ze belast als een trust: 33% als dat inkomen NZ$ 10.000 per jaar of minder is, 39% als het meer is.',
+    fr: 'La personne qui gère la succession (l\'exécuteur) dépose la dernière déclaration d\'impôt du défunt. Tant que la succession est en cours de règlement, elle paie l\'impôt sur ce qu\'elle rapporte, comme des loyers ou des intérêts. Le revenu qu\'elle garde au lieu de le distribuer est taxé à 33% l\'année fiscale du décès et les trois suivantes. Ensuite, elle est taxée comme un trust : 33% si ce revenu ne dépasse pas 10 000 NZ$ par an, 39% s\'il est plus élevé.',
   },
   'who.cost': {
-    en: 'Things the person held to sell for profit, like shop stock or shares bought to resell, may be taxed as if they were sold at their market price on the day of death. That does not happen if they go to a partner or close relative. The details are not confirmed here.',
-    nl: 'Spullen die de overledene had om met winst te verkopen, zoals winkelvoorraad of aandelen gekocht om door te verkopen, kunnen belast worden alsof ze op de dag van overlijden tegen marktprijs verkocht zijn. Dat gebeurt niet als ze naar een partner of naaste verwant gaan. De details zijn hier niet bevestigd.',
-    fr: 'Les biens détenus pour être revendus avec profit, comme un stock de magasin ou des actions achetées pour la revente, peuvent être taxés comme s\'ils avaient été vendus au prix du marché le jour du décès. Ce n\'est pas le cas s\'ils vont au conjoint ou à un proche parent. Les détails ne sont pas confirmés ici.',
+    en: 'Things the person held to sell for profit, like shop stock or shares bought to resell, may be taxed as if they were sold at their market price on the day of death. That usually does not happen if everything goes to a partner or close relatives.',
+    nl: 'Spullen die de overledene had om met winst te verkopen, zoals winkelvoorraad of aandelen gekocht om door te verkopen, kunnen belast worden alsof ze op de dag van overlijden tegen marktprijs verkocht zijn. Dat gebeurt meestal niet als alles naar een partner of naaste verwanten gaat.',
+    fr: 'Les biens détenus pour être revendus avec profit, comme un stock de magasin ou des actions achetées pour la revente, peuvent être taxés comme s\'ils avaient été vendus au prix du marché le jour du décès. Ce n\'est en général pas le cas si tout va au conjoint ou à de proches parents.',
   },
   'who.home': {
     en: 'New Zealand has no tax on buying or transferring land. Putting an inherited home in your name only costs the registration fees of Land Information NZ.',
@@ -81,21 +81,18 @@ window.TAX_STRINGS = {
   'src.giftDuty': { en: 'Inland Revenue: gift duty abolition (2011)', nl: 'Inland Revenue: afschaffing gift duty (2011)', fr: 'Inland Revenue : suppression de la gift duty (2011)' },
   'src.ris': { en: 'Inland Revenue: gift duty repeal impact statement (2010)', nl: 'Inland Revenue: effectbeoordeling afschaffing gift duty (2010)', fr: 'Inland Revenue : étude d\'impact de la suppression de la gift duty (2010)' },
   'src.died': { en: 'Inland Revenue: looking after the affairs of someone who has died', nl: 'Inland Revenue: zaken regelen van een overledene', fr: 'Inland Revenue : gérer les affaires d\'une personne décédée' },
+  'src.trustRates': { en: 'Inland Revenue: tax rates for estates and trusts', nl: 'Inland Revenue: belastingtarieven voor nalatenschappen en trusts', fr: 'Inland Revenue : taux d\'imposition des successions et des trusts' },
+  'src.brightLine': { en: 'Inland Revenue: inherited property and the bright-line test', nl: 'Inland Revenue: geërfd vastgoed en de bright-line test', fr: 'Inland Revenue : biens hérités et bright-line test' },
   'src.estates': { en: 'Inland Revenue: trusts and estates', nl: 'Inland Revenue: trusts en nalatenschappen', fr: 'Inland Revenue : trusts et successions' },
   disclaimer: {
     en: 'This is an estimate to give you an idea. For your own case, check with Inland Revenue or a lawyer.',
     nl: 'Dit is een schatting om je een idee te geven. Vraag voor jouw situatie raad aan Inland Revenue of een jurist.',
     fr: 'Ceci est une estimation pour vous donner une idée. Pour votre cas, renseignez-vous auprès de l\'Inland Revenue ou d\'un juriste.',
   },
-  'gap.brightLine': {
-    en: 'Inherited land is said to be outside the bright-line test (the tax on homes sold soon after buying), so selling it later is usually not taxed. This comes from memory and was not confirmed with Inland Revenue.',
-    nl: 'Geërfde grond zou buiten de bright-line test vallen (de belasting op woningen die snel na aankoop verkocht worden), dus een latere verkoop is meestal onbelast. Dat komt uit het geheugen en is niet bevestigd bij Inland Revenue.',
-    fr: 'Un terrain hérité serait hors du bright-line test (l\'impôt sur les logements revendus peu après l\'achat) : le revendre plus tard n\'est donc en général pas taxé. Cela vient de mémoire et n\'a pas été confirmé auprès d\'Inland Revenue.',
-  },
   'gap.trading': {
-    en: 'Stock and other things held to resell may be taxed as if sold on the day of death, unless they go to a partner or close relative. This is not confirmed, and not calculated here.',
-    nl: 'Voorraad en andere spullen om door te verkopen kunnen belast worden alsof ze op de dag van overlijden verkocht zijn, tenzij ze naar een partner of naaste verwant gaan. Dat is niet bevestigd en hier niet berekend.',
-    fr: 'Les stocks et autres biens détenus pour la revente peuvent être taxés comme s\'ils étaient vendus le jour du décès, sauf s\'ils vont au conjoint ou à un proche parent. Ce n\'est pas confirmé, ni calculé ici.',
+    en: 'Stock and other things held to resell may be taxed as if sold on the day of death, unless everything goes to a partner or close relatives. That exception has conditions (Inland Revenue note on the 2005 rules) and is not calculated here.',
+    nl: 'Voorraad en andere spullen om door te verkopen kunnen belast worden alsof ze op de dag van overlijden verkocht zijn, tenzij alles naar een partner of naaste verwanten gaat. Aan die uitzondering hangen voorwaarden vast (nota van Inland Revenue over de regels van 2005) en ze is hier niet berekend.',
+    fr: 'Les stocks et autres biens détenus pour la revente peuvent être taxés comme s\'ils étaient vendus le jour du décès, sauf si tout va au conjoint ou à de proches parents. Cette exception a des conditions (note d\'Inland Revenue sur les règles de 2005) et n\'est pas calculée ici.',
   },
   'gap.estateIncome': {
     en: 'Not calculated: the income tax the estate pays on its earnings while it is being settled, and the last tax return of the person who died.',

@@ -47,10 +47,15 @@ window.TAX_STRINGS = {
     nl: 'Particulieren betalen geen belasting op winst, dus geërfde aandelen of vastgoed kunnen belastingvrij verkocht worden, tenzij de belastingdienst het als handel ziet.',
     fr: 'Les particuliers ne paient pas d\'impôt sur les gains : actions ou biens hérités peuvent être vendus sans impôt, sauf si le fisc y voit une activité commerciale.',
   },
+  'who.inherited': {
+    en: 'Inheriting a home by will or by law brings no stamp duty (a tax on property deeds). If the family shares things out differently, the buyer\'s stamp duty can be due. If you sell a home within 4 years of the day the person who died bought it, the seller\'s stamp duty is 4% to 16%. And the home counts as one you own if you buy another.',
+    nl: 'Een woning erven via testament of volgens de wet kost geen zegelrecht (een belasting op eigendomsakten). Verdeelt de familie de zaken anders, dan kan het zegelrecht voor kopers verschuldigd zijn. Verkoop je een woning binnen 4 jaar na de dag waarop de overledene ze kocht, dan is het zegelrecht voor verkopers 4% tot 16%. En de woning telt mee als je er nog een koopt.',
+    fr: 'Hériter d\'un logement par testament ou selon la loi n\'entraîne aucun droit de timbre (une taxe sur les actes de propriété). Si la famille partage autrement, le droit de timbre de l\'acheteur peut être dû. Si vous vendez un logement moins de 4 ans après son achat par le défunt, le droit de timbre du vendeur est de 4% à 16%. Et ce logement compte parmi ceux que vous possédez si vous en achetez un autre.',
+  },
   'who.stamp': {
-    en: 'Giving property away while alive is different: the person who receives it pays the buyer\'s stamp duty (a tax on property deeds, up to 6%) on its market value. Extra stamp duty can apply if they already own a home. Selling it again within a few years can bring a seller\'s stamp duty.',
-    nl: 'Vastgoed weggeven bij leven is anders: wie het krijgt, betaalt het zegelrecht voor kopers (een belasting op eigendomsakten, tot 6%) op de marktwaarde. Extra zegelrecht kan gelden als die al een woning heeft. Het binnen enkele jaren doorverkopen kan zegelrecht voor verkopers meebrengen.',
-    fr: 'Donner un bien immobilier de son vivant, c\'est différent : celui qui le reçoit paie le droit de timbre de l\'acheteur (une taxe sur les actes de propriété, jusqu\'à 6%) sur sa valeur de marché. Un droit de timbre en plus peut s\'appliquer s\'il possède déjà un logement. Le revendre dans les premières années peut entraîner un droit de timbre du vendeur.',
+    en: 'Giving property away while alive is different: the person who receives it pays the buyer\'s stamp duty, up to 6% of its market value. Extra stamp duty can apply if they already own a home. For them the 4 years of the seller\'s stamp duty start on the day of the gift.',
+    nl: 'Vastgoed weggeven bij leven is anders: wie het krijgt, betaalt het zegelrecht voor kopers, tot 6% van de marktwaarde. Extra zegelrecht kan gelden als die al een woning heeft. Voor die persoon beginnen de 4 jaar van het zegelrecht voor verkopers op de dag van de schenking.',
+    fr: 'Donner un bien immobilier de son vivant, c\'est différent : celui qui le reçoit paie le droit de timbre de l\'acheteur, jusqu\'à 6% de sa valeur de marché. Un droit de timbre en plus peut s\'appliquer s\'il possède déjà un logement. Pour lui, les 4 ans du droit de timbre du vendeur commencent le jour de la donation.',
   },
   'who.cpf': {
     en: 'CPF savings (the compulsory savings account) don\'t follow the will. They go to the people named for it with CPF, or, if no one is named, to the family through the Public Trustee. No tax either way.',
@@ -73,6 +78,9 @@ window.TAX_STRINGS = {
     fr: 'Comme la Suède, la Norvège et Hong Kong, Singapour n\'a plus aucun droit de succession.',
   },
 
+  'src.iras': { en: 'IRAS: estate duty', nl: 'IRAS: erfbelasting', fr: 'IRAS : droits de succession' },
+  'src.bsd': { en: 'IRAS: buyer\'s stamp duty', nl: 'IRAS: zegelrecht voor kopers', fr: 'IRAS : droit de timbre de l\'acheteur' },
+  'src.ssd': { en: 'IRAS: seller\'s stamp duty', nl: 'IRAS: zegelrecht voor verkopers', fr: 'IRAS : droit de timbre du vendeur' },
   'src.pwc': { en: 'PwC: Singapore, estate duty and stamp duties', nl: 'PwC: Singapore, erfbelasting en zegelrechten', fr: 'PwC : Singapour, droits de succession et de timbre' },
   disclaimer: {
     en: 'This is an estimate for orientation only. Check with IRAS or a lawyer for your estate.',
@@ -81,20 +89,10 @@ window.TAX_STRINGS = {
   },
 
   // Known gaps and caveats
-  'gap.noWeb': {
-    en: 'Researched without searching the web; the rules come only from PwC, not from the tax office (IRAS).',
-    nl: 'Opgezocht zonder op het web te zoeken; de regels komen alleen van PwC, niet van de belastingdienst (IRAS).',
-    fr: 'Recherché sans recherche web ; les règles viennent seulement de PwC, pas du fisc (IRAS).',
-  },
   'gap.stamp': {
-    en: 'We assume no buyer\'s stamp duty is due when inherited property passes to the heir. This was not checked with the tax office (IRAS).',
-    nl: 'We nemen aan dat er geen zegelrecht voor kopers verschuldigd is als geërfd vastgoed naar de erfgenaam gaat. Dat is niet nagekeken bij de belastingdienst (IRAS).',
-    fr: 'On suppose qu\'aucun droit de timbre de l\'acheteur n\'est dû quand un bien hérité passe à l\'héritier. Cela n\'a pas été vérifié auprès du fisc (IRAS).',
-  },
-  'gap.ssd': {
-    en: 'Whether the seller\'s stamp duty applies when you sell inherited property soon after was not checked.',
-    nl: 'Of het zegelrecht voor verkopers geldt als je geërfd vastgoed snel verkoopt, is niet nagekeken.',
-    fr: 'On n\'a pas vérifié si le droit de timbre du vendeur s\'applique quand vous revendez vite un bien hérité.',
+    en: 'Stamp duties on property are explained but not calculated: they depend on what you sell, buy or give, and when.',
+    nl: 'Zegelrechten op vastgoed zijn uitgelegd maar niet berekend: ze hangen af van wat je verkoopt, koopt of schenkt, en wanneer.',
+    fr: 'Les droits de timbre sur l\'immobilier sont expliqués mais pas calculés : ils dépendent de ce que vous vendez, achetez ou donnez, et quand.',
   },
   'gap.fees': {
     en: 'Court fees to confirm the will and settle the estate are not counted.',

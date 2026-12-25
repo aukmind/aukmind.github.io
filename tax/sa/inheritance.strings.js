@@ -94,16 +94,20 @@ window.TAX_STRINGS = {
   },
 
   'src.noTax': { en: 'PwC: no inheritance tax', nl: 'PwC: geen erfbelasting', fr: 'PwC : pas de droits de succession' },
-  'src.rett': { en: 'PwC: real estate transaction tax', nl: 'PwC: belasting op vastgoedtransacties', fr: 'PwC : taxe sur les transactions immobilières' },
+  'src.rett': {
+    en: `ZATCA: guide to the property sales tax`,
+    nl: `ZATCA: gids over de belasting op vastgoed`,
+    fr: `ZATCA : guide de la taxe immobilière`,
+  },
   disclaimer: {
     en: 'This is only an estimate to give you an idea. For your own case, ask a Saudi lawyer or the courts.',
     nl: 'Dit is enkel een schatting om je een idee te geven. Vraag voor jouw situatie raad aan een Saudische jurist of de rechtbank.',
     fr: 'Ceci n\'est qu\'une estimation pour vous donner une idée. Pour votre cas, renseignez-vous auprès d\'un juriste saoudien ou des tribunaux.',
   },
   'gap.rett': {
-    en: 'That inherited property is free of the 5% tax on property sales is from memory (medium confidence). Only the 5% rate itself comes from PwC.',
-    nl: 'Dat geërfd vastgoed vrij is van de belasting van 5% op de verkoop van vastgoed, komt uit het geheugen (matig betrouwbaar). Enkel het tarief van 5% zelf komt van PwC.',
-    fr: 'Que les biens hérités soient libres de la taxe de 5% sur les ventes immobilières vient de mémoire (fiabilité moyenne). Seul le taux de 5% vient de PwC.',
+    en: `The 5% tax is waived only for your legal share of the property. It is due if the heirs sell it before the split, if one heir sells a share to another, or on the difference if you get more than your share and pay the others for it.`,
+    nl: `De belasting van 5% valt enkel weg voor jouw wettelijke aandeel in het vastgoed. Ze is wel verschuldigd als de erfgenamen verkopen voor de verdeling, als een erfgenaam zijn aandeel aan een andere verkoopt, of op het verschil als je meer krijgt dan je aandeel en de anderen daarvoor betaalt.`,
+    fr: `La taxe de 5% ne disparaît que pour votre part légale du bien. Elle est due si les héritiers vendent avant le partage, si un héritier vend sa part à un autre, ou sur la différence si vous recevez plus que votre part et payez les autres pour cela.`,
   },
   'gap.shares': {
     en: 'The page doesn\'t work out your Sharia share. Enter the amount you actually receive.',

@@ -11,7 +11,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     pf: 114540,
     minst: { r: .46, max: 95700 },
     north: 45000,
-    tryg: { r: .076, lo: 99650, cap: .25 },
+    tryg: { r: .076, free: .108, lo: 99650, cap: .25 },
     brackets: [[226100, 0], [318300, .017], [725050, .04], [980100, .137], [1467200, .168], [INF, .178]],
   };
 
@@ -39,6 +39,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     minst: 'https://www.skatteetaten.no/satser/minstefradrag/',
     trinn: 'https://www.skatteetaten.no/satser/trinnskatt/',
     tryg: 'https://www.skatteetaten.no/satser/trygdeavgift/',
+    self: 'https://www.skatteetaten.no/nn/bedrift-og-organisasjon/skatt-for-bedrift-og-organisasjon/skattemelding-for-naringsdrivande/fradrag/inntekt-formue-og-gjeld/personinntekt-i-enkeltpersonforetak/',
     aga: 'https://www.skatteetaten.no/satser/arbeidsgiveravgift/',
     north: 'https://www.skatteetaten.no/satser/finnmarksfradraget/',
     pwc: 'https://taxsummaries.pwc.com/norway/individual/other-taxes',
@@ -50,9 +51,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const pos = v => Math.max(0, v);
   const north = s => s.region === 'z5';
 
-  function person(G, s) {
-    const n = north(s);
-    const minst = Math.min(P.minst.max, P.minst.r * G);
+  // A sole trader has a higher trygdeavgift rate and no minstefradrag; the rest is the same.
+  function person(G, s, self) {
+    const n = north(s), tr = self ? P.tryg.free : P.tryg.r;
+    const minst = self ? 0 : Math.min(P.minst.max, P.minst.r * G);
     const ai = G - minst;
     const nd = n ? Math.min(P.north, pos(ai)) : 0;
     const base = pos(ai - nd - P.pf);
@@ -65,27 +67,28 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       if (part > 0 && r > 0) { trinn += part * r; steps.push({ lo, hi, r, part, v: part * r }); }
       lo = hi;
     }
-    const tryg = G > P.tryg.lo ? Math.min(P.tryg.r * G, P.tryg.cap * (G - P.tryg.lo)) : 0;
-    return { G, minst, ai, nd, base, rate, general, trinn, steps, tryg, capped: tryg < P.tryg.r * G - .5 && tryg > 0 };
+    const tryg = G > P.tryg.lo ? Math.min(tr * G, P.tryg.cap * (G - P.tryg.lo)) : 0;
+    return { G, minst, ai, nd, base, rate, general, trinn, steps, tryg, tr, capped: tryg < tr * G - .5 && tryg > 0 };
   }
 
   function compute(G, s) {
-    const u = person(G, s);
-    u.m = G / s.factor;
-    const erRate = ZONES[s.region] ?? ZONES.z1;
+    const self = s.regime === 'freelance';
+    const u = person(G, s, self);
+    u.m = G / (self ? 12 : s.factor);
+    const erRate = self ? 0 : ZONES[s.region] ?? ZONES.z1;
     const er = erRate * G;
     const net = G - u.tryg - u.general - u.trinn;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? pos(net) * vatShare : 0;
-    return { G, cost: G + er, net, u, erRate, vatShare,
-      parts: { er, ee: u.tryg, ir: u.general, trinn: u.trinn, vat } };
+    return { G, cost: G + er, net, u, erRate, vatShare, regime: self ? 'freelance' : undefined,
+      parts: { er, ee: self ? 0 : u.tryg, sf: self ? u.tryg : 0, ir: u.general, trinn: u.trinn, vat } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'ir', 'trinn', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', trinn: 'var(--k-fed)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'sf', 'ir', 'trinn', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', ir: 'var(--k-ir)', trinn: 'var(--k-fed)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'ir', 'trinn', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'ir', 'trinn'], base: 'cost' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'ir', 'trinn', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'ir', 'trinn'], base: 'cost' },
     { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'trinn'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
@@ -124,12 +127,29 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips: {} };
+    const freelanceTips = {
+      cost: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      gross: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      reg: () => `<h4>${t('f.region')}</h4><p>${t('f.tip.reg', eur(P.north), rate(P.generalNorth), rate(P.general))}</p>${sources('north')}`,
+      sf: r => `<h4>${t('comp.sf')}</h4><p>${t('tip.sf', eur(P.tryg.lo), rate(P.tryg.free), rate(P.tryg.r), pct(P.tryg.cap, 0))}</p>${r && r.G > P.tryg.lo ? `<table>${r.u.capped ? tot(`${pct(P.tryg.cap, 0)} × (${eur(r.G)} − ${eur(P.tryg.lo)})`, r.u.tryg) : tot(`${rate(P.tryg.free)} × ${eur(r.G)}`, r.u.tryg)}</table>` : ''}${sources('tryg', 'self')}`,
+      taxable: r => `<h4>${t('bd.taxableNo')}</h4><p>${t('f.tip.taxable', r ? ` = <b>${eur(r.u.base)}</b>` : '')}</p>${sources('self')}`,
+      trinn: r => {
+        const body = r && r.u.steps.length ? `<table>${r.u.steps.map((st, i) => row(`${t('tax.step', i + 1)}: ${rate(st.r)} × ${eur(st.part)}`, st.v)).join('')}${tot(t('total'), r.u.trinn)}</table>` : '';
+        return `<h4>${t('comp.trinn')}</h4><p>${t('f.tip.trinn', eur(P.brackets[0][0]))}</p>${body}${sources('trinn', 'self')}`;
+      },
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('f.tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
+      yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('f.yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips: {}, freelanceTips };
   }
 
   function breakdown(r) {
-    const p = r.parts, u = r.u;
-    const L = [
+    const p = r.parts, u = r.u, self = r.regime === 'freelance';
+    const L = self ? [
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      { op: '−', k: 'sf', label: `${t('comp.sf')} (${rate(u.tr)})`, v: p.sf, tax: p.sf },
+      { op: '−', k: 'trinn', label: t('comp.trinn'), v: p.trinn, tax: p.trinn },
+    ] : [
       { op: '', k: 'gross', label: t('bd.gross'), v: r.G },
       { op: '+', k: 'er', label: `${t('comp.er')} (${rate(r.erRate)})`, v: p.er, tax: p.er, cls: 'sub' },
       { op: '=', k: 'cost', label: t('bd.cost'), v: r.cost, cls: 'tot' },
@@ -143,28 +163,28 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       { op: '', k: 'pf', label: t('bd.pf'), v: P.pf, cls: 'sub' },
       { op: '', k: 'taxable', label: t('bd.taxableNo'), v: u.base, cls: 'sub' },
       { op: '−', k: 'ir', label: `${t('comp.ir')} (${rate(u.rate)})`, v: p.ir, tax: p.ir },
-      { op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' },
+      { op: '=', k: 'net', label: t(self ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' },
     );
     return L;
   }
 
-  // Trygdeavgift starts at 99,650 and is phased in at 25% of the excess; income tax starts once the deductions are used up.
-  function trap(x) {
-    const s = x.s, f = s.factor;
-    const lo = P.tryg.lo / f;
-    const capEnd = P.tryg.cap * P.tryg.lo / (P.tryg.cap - P.tryg.r) / f;
-    const taxAt = x.firstMonthly(m => person(m * f, s).base > 0, 0, 1e6) || capEnd;
-    return { band: [lo, capEnd], text: [x.fmtM(lo, 100), x.fmtM(capEnd, 100) + x.perUnit(), x.fmtM(taxAt, 100)] };
-  }
-
-  function top(x) {
-    const s = x.s, f = s.factor;
-    const at = P.brackets[4][0] / f;
-    return { at, text: [x.fmtM(at, 100) + x.perUnit(), x.fmtM(P.brackets[2][0] / f, 100), rate(P.general + P.brackets[5][1] + P.tryg.r)] };
+  // The phase-in of trygdeavgift, the point where the deductions are used up, then the trinnskatt steps.
+  function zones(x) {
+    const s = x.s, self = s.regime === 'freelance', f = x.months();
+    const tr = self ? P.tryg.free : P.tryg.r;
+    const caught = P.tryg.cap * P.tryg.lo / (P.tryg.cap - tr);
+    const taxAt = x.firstMonthly(m => person(m * f, s, self).base > 0);
+    const step = (k, i) => ({ k, kind: 'step', band: [P.brackets[i][0] / f, P.brackets[i][0] / f],
+      args: [rate(P.brackets[i][1]), rate(P.brackets[i + 1][1]), rate(P.brackets[5][1]), x.fmtM(P.brackets[4][0] / f, 100) + x.perUnit()] });
+    return [
+      { k: 'tryg', kind: 'trap', band: [P.tryg.lo / f, caught / f], args: [pct(P.tryg.cap, 0), rate(tr), self] },
+      { k: 'taxStart', kind: 'step', band: [taxAt, taxAt], args: [rate(north(s) ? P.generalNorth : P.general), self] },
+      step('step2', 1), step('step3', 2), step('step4', 3),
+    ];
   }
 
   return {
-    GAPS: ['noCheck', 'maxRate', 'split', 'aga5', 'zone1a', 'polYear', 'nbim', 'wages', 'notIncl'],
+    GAPS: ['noCheck', 'maxRate', 'zone1a', 'freelance', 'youth', 'next', 'polYear', 'nbim', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'NOK', nextStep: 1000,
     regions: REGIONS, sizes: [], minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 25,
@@ -182,7 +202,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.' + (p.role || 'pay')),
     polNoteLink: 'pay',
-    refKeys: ['er', 'ee', 'ir', 'trinn', 'north', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['er', 'ee', 'ir', 'trinn', 'north', 'free', 'vat', 'minister', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['enk'], src: { enk: ['self', 'tryg'] } },
   };
 };

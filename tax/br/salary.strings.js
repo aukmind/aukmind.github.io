@@ -1,6 +1,7 @@
 window.TAX_STRINGS = {
   title: { en: `Brazilian Buying Power`, nl: `Braziliaanse koopkracht`, fr: `Pouvoir d'achat au Brésil` },
   eyebrow: { en: `Brazil · income 2026 · CLT employee`, nl: `Brazilië · inkomen 2026 · CLT-werknemer`, fr: `Brésil · revenus 2026 · salarié CLT` },
+  'f.eyebrow': { en: `Brazil · income 2026 · freelancer`, nl: `Brazilië · inkomen 2026 · zelfstandige`, fr: `Brésil · revenus 2026 · indépendant` },
   eyebrowMinister: { en: `Brazil · income 2026 · minister`, nl: `Brazilië · inkomen 2026 · minister`, fr: `Brésil · revenus 2026 · ministre` },
   lead: {
     en: `Every tax on a Brazilian salary in 2026, from what your employer pays to what you can buy. Heavy employer charges, no income tax up to R$ 5,000 a month since January, and taxes on spending hidden inside every price.`,
@@ -9,11 +10,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
-  coupleHint: {
-    en: `Living together, married or not. Each partner files their own tax return. Each child is counted by one of you, whichever saves the most tax.`,
-    nl: `Samenwonend, getrouwd of niet. Elke partner doet zijn eigen aangifte. Elk kind telt bij één van jullie, bij wie het de meeste belasting bespaart.`,
-    fr: `En couple, marié ou non. Chacun fait sa propre déclaration. Chaque enfant est déclaré par l'un des deux, celui qui économise le plus d'impôt.`,
+  'coupleHint': {
+    en: `Married or living together. You can file two tax returns or one joint one: the page takes the cheaper. A partner without income counts as your dependant, which takes R$ 2,275 off taxable income if you don't use the flat 20% deduction.`,
+    nl: `Getrouwd of samenwonend. Jullie kunnen twee aangiftes doen of één gezamenlijke: de pagina neemt de goedkoopste. Een partner zonder inkomen is bij jou ten laste. Dat haalt R$ 2.275 van je belastbaar inkomen af, als je de vaste aftrek van 20% niet gebruikt.`,
+    fr: `Mariés ou en union. Vous pouvez faire deux déclarations ou une seule commune : la page prend la moins chère. Un partenaire sans revenu est à votre charge, ce qui retire 2 275 R$ du revenu imposable si vous n'utilisez pas l'abattement forfaitaire de 20%.`,
   },
   employerSize: { en: `Employer's tax regime`, nl: `Belastingregime van de werkgever`, fr: `Régime fiscal de l'employeur` },
   'size.general': { en: `Standard`, nl: `Standaard`, fr: `Normal` },
@@ -79,30 +79,319 @@ window.TAX_STRINGS = {
   'src.pol.pres': { en: `Senate: federal pay schedule`, nl: `Senaat: federaal loonschema`, fr: `Sénat : barème de rémunération fédéral` },
   'src.pol.min': { en: `Senate: federal pay schedule`, nl: `Senaat: federaal loonschema`, fr: `Sénat : barème de rémunération fédéral` },
   'src.pol.mp': { en: `Chamber of Deputies: a deputy's page`, nl: `Kamer van Afgevaardigden: pagina van een kamerlid`, fr: `Chambre des députés : page d'un député` },
-  bracketTop: { en: `end of the 2026 relief`, nl: `einde van de verlaging van 2026`, fr: `fin de la réduction de 2026` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why no income tax up to ${b}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom geen inkomstenbelasting tot ${b}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi pas d'impôt sur le revenu jusqu'à ${b} ?` : `Que se passe-t-il aux bas salaires ?`,
-  },
-  trapBody: {
-    en: (a, b, sf) => `Since 2026, a new law (Lei 15.270) removes income tax on taxable pay up to R$ 5,000 a month (R$ 60,000 a year). From the minimum wage of ${a}${b ? ` up to ${b}` : ''}, only social security (INSS, 7.5% to 14%) comes off your pay. Your employer still pays about 28% on top, plus 8% into your FGTS savings account. The holiday bonus (a third of a month's pay) pushes the year's taxable pay over R$ 60,000 a little before R$ 5,000 a month.${sf ? ` The child benefit (salário-família) stops all at once above ${sf} a month: earning one real more loses the payment for every child.` : ''}`,
-    nl: (a, b, sf) => `Sinds 2026 schrapt een nieuwe wet (Lei 15.270) de inkomstenbelasting op belastbaar loon tot R$ 5.000 per maand (R$ 60.000 per jaar). Van het minimumloon van ${a}${b ? ` tot ${b}` : ''} gaat er enkel sociale zekerheid (INSS, 7,5% tot 14%) van je loon af. Je werkgever betaalt wel ongeveer 28% bovenop, plus 8% op je FGTS-spaarrekening. Door de vakantiebonus (een derde van een maandloon) komt het belastbare jaarloon al iets onder R$ 5.000 per maand boven R$ 60.000.${sf ? ` De kinderbijslag (salário-família) valt in één keer weg boven ${sf} per maand: één real meer verdienen kost de bijslag voor elk kind.` : ''}`,
-    fr: (a, b, sf) => `Depuis 2026, une nouvelle loi (Lei 15.270) supprime l'impôt sur le revenu jusqu'à 5 000 R$ de salaire imposable par mois (60 000 R$ par an). Du salaire minimum de ${a}${b ? ` jusqu'à ${b}` : ''}, seule la sécurité sociale (INSS, 7,5% à 14%) est retirée de votre paie. L'employeur paie quand même environ 28% en plus, plus 8% sur votre compte d'épargne FGTS. La prime de vacances (un tiers d'un mois de salaire) fait passer le revenu imposable de l'année au-dessus de 60 000 R$ un peu avant 5 000 R$ par mois.${sf ? ` L'allocation pour enfant (salário-família) s'arrête d'un coup au-delà de ${sf} par mois : gagner un real de plus fait perdre l'allocation de chaque enfant.` : ''}`,
-  },
-  topTitle: {
-    en: top => `Why the steep stretch up to ${top}?`,
-    nl: top => `Waarom het steile stuk tot ${top}?`,
-    fr: top => `Pourquoi la pente raide jusqu'à ${top} ?`,
-  },
-  topBody: {
-    en: (top, ceil) => `Above R$ 60,000 a year, the 2026 tax cut shrinks by 9.56 centavos for each extra real, until it is gone at R$ 88,200 (about ${top}). In that zone each extra real pays the normal rate plus the lost tax cut, so it costs more. Above it, each extra real pays 27.5% income tax. Social security stops growing once monthly pay passes its maximum of ${ceil}.`,
-    nl: (top, ceil) => `Boven R$ 60.000 per jaar krimpt de belastingverlaging van 2026 met 9,56 centavos per extra real, tot ze weg is bij R$ 88.200 (ongeveer ${top}). In die zone betaalt elke extra real het gewone tarief plus de verloren verlaging, dus kost hij meer. Daarboven betaalt elke extra real 27,5% inkomstenbelasting. De sociale zekerheid stijgt niet meer zodra het maandloon het maximum van ${ceil} passeert.`,
-    fr: (top, ceil) => `Au-delà de 60 000 R$ par an, la baisse d'impôt de 2026 fond de 9,56 centavos par real en plus, jusqu'à disparaître à 88 200 R$ (environ ${top}). Dans cette zone, chaque real en plus paie le taux normal plus la baisse perdue : il coûte donc plus. Au-delà, chaque real en plus paie 27,5% d'impôt. La sécurité sociale cesse de monter quand le salaire mensuel dépasse son maximum de ${ceil}.`,
-  },
 
+  'zone.fam': {
+    en: `Child benefit stops`,
+    nl: `Kinderbijslag stopt`,
+    fr: `Fin de l'allocation`,
+  },
+  'zoneTitle.fam': {
+    en: z => `Why does a raise cost so much at ${z.from}?`,
+    nl: z => `Waarom kost opslag zoveel bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle si cher à ${z.from} ?`,
+  },
+  'zoneBody.fam': {
+    en: (z, lim, amt, n) => `The child benefit (salário-família) is only paid up to ${lim} a month. One real more and it is all gone: ${amt} a month for ${n === 1 ? 'your child' : `your ${n} children`}. After that, a raise is taxed as before.`,
+    nl: (z, lim, amt, n) => `De kinderbijslag (salário-família) wordt alleen betaald tot ${lim} per maand. Eén real meer en alles is weg: ${amt} per maand voor ${n === 1 ? 'je kind' : `je ${n} kinderen`}. Daarna wordt opslag weer belast zoals ervoor.`,
+    fr: (z, lim, amt, n) => `L'allocation pour enfant (salário-família) n'est versée que jusqu'à ${lim} par mois. Un real de plus et tout disparaît : ${amt} par mois pour ${n === 1 ? 'votre enfant' : `vos ${n} enfants`}. Ensuite, une hausse est taxée comme avant.`,
+  },
+  'zone.fade': {
+    en: `Tax cut fades out`,
+    nl: `Belastingverlaging dooft uit`,
+    fr: `La baisse d'impôt s'efface`,
+  },
+  'zoneTitle.fade': {
+    en: z => `Why does a raise cost more from ${z.from} to ${z.to}?`,
+    nl: z => `Waarom kost opslag meer van ${z.from} tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus de ${z.from} à ${z.to} ?`,
+  },
+  'zoneBody.fade': {
+    en: (z, full, end, fl) => `A 2026 law wipes out the income tax on up to ${full} of taxable income a year. Above that, two things happen at once: the normal tax table applies, and the tax cut shrinks with every real you earn. At ${end} a year it is gone.${fl ? '' : ' Your 13th month has its own tax cut, which ends at R$ 7,350.'} Past ${z.to}, a raise only pays the normal rate.`,
+    nl: (z, full, end, fl) => `Een wet van 2026 schrapt de inkomstenbelasting tot ${full} belastbaar inkomen per jaar. Daarboven gebeuren er twee dingen tegelijk: de gewone belastingtabel geldt, en de verlaging krimpt met elke real die je verdient. Bij ${end} per jaar is ze weg.${fl ? '' : ' Je 13e maand heeft een eigen verlaging, die stopt bij R$ 7.350.'} Boven ${z.to} betaalt opslag alleen nog het gewone tarief.`,
+    fr: (z, full, end, fl) => `Une loi de 2026 efface l'impôt sur le revenu jusqu'à ${full} de revenu imposable par an. Au-delà, deux choses arrivent en même temps : le barème normal s'applique, et la baisse d'impôt fond à chaque real gagné. À ${end} par an, il n'en reste rien.${fl ? '' : ' Votre 13e mois a sa propre baisse, qui finit à 7 350 R$.'} Au-delà de ${z.to}, une hausse ne paie plus que le taux normal.`,
+  },
+  'zone.ceil': {
+    en: `INSS ceiling`,
+    nl: `INSS-plafond`,
+    fr: `Plafond INSS`,
+  },
+  'zoneTitle.ceil': {
+    en: z => `Why does tax on a raise drop at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`,
+    fr: z => `Pourquoi la taxe sur une hausse baisse-t-elle à ${z.from} ?`,
+  },
+  'zoneBody.ceil': {
+    en: (z, c, r, fl) => `Social security (INSS) is only due on the first ${c} a month. Above it, the ${r} contribution stops and just the income tax is left.${fl ? '' : ' Your employer has no such ceiling: it keeps paying on your whole salary.'}`,
+    nl: (z, c, r, fl) => `Sociale zekerheid (INSS) betaal je alleen op de eerste ${c} per maand. Daarboven stopt de bijdrage van ${r} en blijft alleen de inkomstenbelasting over.${fl ? '' : ' Je werkgever heeft zo\'n plafond niet: die blijft op je hele loon betalen.'}`,
+    fr: (z, c, r, fl) => `La sécurité sociale (INSS) n'est due que sur les premiers ${c} par mois. Au-delà, la cotisation de ${r} s'arrête et il ne reste que l'impôt sur le revenu.${fl ? '' : ' Votre employeur n\'a pas ce plafond : il continue de payer sur tout votre salaire.'}`,
+  },
+  'zone.proMin': {
+    en: `Minimum pay reached`,
+    nl: `Minimumloon bereikt`,
+    fr: `Paie minimum atteinte`,
+  },
+  'zoneTitle.proMin': {
+    en: z => `Why does tax on extra income drop at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op extra inkomen bij ${z.from}?`,
+    fr: z => `Pourquoi la taxe sur un revenu en plus baisse-t-elle à ${z.from} ?`,
+  },
+  'zoneBody.proMin': {
+    en: (z, mw, r) => `An owner who works in the company must take a pay (pró-labore) of at least ${mw} a month. Below this point, everything left after the company tax goes to that pay, which costs ${r} of social security. Above it, the rest comes out as profit, free of social security.`,
+    nl: (z, mw, r) => `Een eigenaar die in zijn bedrijf werkt, moet zich een loon (pró-labore) van minstens ${mw} per maand geven. Onder dit punt gaat alles wat na de bedrijfsbelasting overblijft naar dat loon, en dat kost ${r} sociale zekerheid. Daarboven komt de rest eruit als winst, zonder sociale zekerheid.`,
+    fr: (z, mw, r) => `Un patron qui travaille dans sa société doit se verser une paie (pró-labore) d'au moins ${mw} par mois. En dessous de ce point, tout ce qui reste après l'impôt de la société va à cette paie, qui coûte ${r} de sécurité sociale. Au-delà, le reste sort en bénéfice, sans sécurité sociale.`,
+  },
+  'zone.proLabore': {
+    en: `28% pay rule`,
+    nl: `28%-regel`,
+    fr: `Règle des 28%`,
+  },
+  'zoneTitle.proLabore': {
+    en: z => `Why the small step at ${z.from}?`,
+    nl: z => `Waarom de kleine sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la petite marche à ${z.from} ?`,
+  },
+  'zoneBody.proLabore': {
+    en: (z, mw, f, r) => `To stay in the cheap tax table (Anexo III), your own pay must be at least ${f} of turnover. Up to here, the minimum pay of ${mw} is enough. From here on, your pay has to grow with your turnover, and it costs ${r} of social security.`,
+    nl: (z, mw, f, r) => `Om in de goedkope belastingtabel (Anexo III) te blijven, moet je eigen loon minstens ${f} van de omzet zijn. Tot hier volstaat het minimumloon van ${mw}. Vanaf hier moet je loon meegroeien met je omzet, en dat kost ${r} sociale zekerheid.`,
+    fr: (z, mw, f, r) => `Pour rester dans le barème bon marché (Anexo III), votre propre paie doit atteindre ${f} du chiffre d'affaires. Jusqu'ici, la paie minimum de ${mw} suffit. À partir d'ici, elle doit grandir avec le chiffre d'affaires, et elle coûte ${r} de sécurité sociale.`,
+  },
+  'zone.das2': {
+    en: `Simples 2nd band`,
+    nl: `Simples schijf 2`,
+    fr: `Simples tranche 2`,
+  },
+  'zone.das4': {
+    en: `Simples 4th band`,
+    nl: `Simples schijf 4`,
+    fr: `Simples tranche 4`,
+  },
+  'zone.das5': {
+    en: `Simples 5th band`,
+    nl: `Simples schijf 5`,
+    fr: `Simples tranche 5`,
+  },
+  'zoneTitle.das2': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.das2': {
+    en: (z, lim, a, b) => `Past ${lim} of turnover a year, the company moves to the next Simples band. The tax on extra turnover goes from ${a} to ${b}. Turnover below that point keeps its lower rate.`,
+    nl: (z, lim, a, b) => `Boven ${lim} omzet per jaar komt het bedrijf in de volgende Simples-schijf. De belasting op extra omzet gaat van ${a} naar ${b}. De omzet onder dat punt houdt zijn lagere tarief.`,
+    fr: (z, lim, a, b) => `Au-delà de ${lim} de chiffre d'affaires par an, la société passe à la tranche suivante du Simples. L'impôt sur le chiffre d'affaires en plus passe de ${a} à ${b}. Ce qui est en dessous garde son taux plus bas.`,
+  },
+  'zoneTitle.das4': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.das4': {
+    en: (z, lim, a, b) => `Past ${lim} of turnover a year, the company moves to the next Simples band. The tax on extra turnover goes from ${a} to ${b}. Turnover below that point keeps its lower rate.`,
+    nl: (z, lim, a, b) => `Boven ${lim} omzet per jaar komt het bedrijf in de volgende Simples-schijf. De belasting op extra omzet gaat van ${a} naar ${b}. De omzet onder dat punt houdt zijn lagere tarief.`,
+    fr: (z, lim, a, b) => `Au-delà de ${lim} de chiffre d'affaires par an, la société passe à la tranche suivante du Simples. L'impôt sur le chiffre d'affaires en plus passe de ${a} à ${b}. Ce qui est en dessous garde son taux plus bas.`,
+  },
+  'zoneTitle.das5': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.das5': {
+    en: (z, lim, a, b) => `Past ${lim} of turnover a year, the company moves to the next Simples band. The tax on extra turnover goes from ${a} to ${b}. Turnover below that point keeps its lower rate.`,
+    nl: (z, lim, a, b) => `Boven ${lim} omzet per jaar komt het bedrijf in de volgende Simples-schijf. De belasting op extra omzet gaat van ${a} naar ${b}. De omzet onder dat punt houdt zijn lagere tarief.`,
+    fr: (z, lim, a, b) => `Au-delà de ${lim} de chiffre d'affaires par an, la société passe à la tranche suivante du Simples. L'impôt sur le chiffre d'affaires en plus passe de ${a} à ${b}. Ce qui est en dessous garde son taux plus bas.`,
+  },
+  'zone.snIr': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.snIr': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.snIr': {
+    en: (z, f, full, ceil) => `Your pay is ${f} of turnover. Here it passes ${full} a year, the amount free of income tax since 2026, so income tax starts on it. Your profit stays untaxed. From about ${ceil} a month of turnover, social security stops growing and the rate eases a little.`,
+    nl: (z, f, full, ceil) => `Je loon is ${f} van de omzet. Hier komt het boven ${full} per jaar, het bedrag dat sinds 2026 vrij is van inkomstenbelasting. Vanaf dan betaal je dus belasting op dat loon. Je winst blijft onbelast. Vanaf ongeveer ${ceil} omzet per maand stijgt de sociale zekerheid niet meer en zakt het tarief een beetje.`,
+    fr: (z, f, full, ceil) => `Votre paie est de ${f} du chiffre d'affaires. Ici, elle dépasse ${full} par an, le montant sans impôt sur le revenu depuis 2026 : l'impôt commence donc. Votre bénéfice reste non imposé. À partir d'environ ${ceil} de chiffre d'affaires par mois, la sécurité sociale ne monte plus et le taux baisse un peu.`,
+  },
+  'zone.minTax': {
+    en: `Minimum tax phases in`,
+    nl: `Minimumbelasting`,
+    fr: `Impôt minimum`,
+  },
+  'zoneTitle.minTax': {
+    en: z => `Why does extra income cost more from ${z.from} to ${z.to}?`,
+    nl: z => `Waarom kost extra inkomen meer van ${z.from} tot ${z.to}?`,
+    fr: z => `Pourquoi un revenu en plus coûte-t-il plus cher de ${z.from} à ${z.to} ?`,
+  },
+  'zoneBody.minTax': {
+    en: (z, a, b, r) => `Since 2026, high incomes pay a minimum tax. It counts your profit too. The rate climbs from 0% at ${a} of income a year to ${r} at ${b}, and it applies to the whole income, so each extra real also raises the tax on all the others. Income tax already paid on your pay is taken off, which is why it only bites from ${z.from} on. Past ${z.to}, the rate stays at ${r}.`,
+    nl: (z, a, b, r) => `Sinds 2026 betalen hoge inkomens een minimumbelasting. Ook je winst telt mee. Het tarief klimt van 0% bij ${a} inkomen per jaar tot ${r} bij ${b}, en het geldt op het hele inkomen. Elke extra real verhoogt dus ook de belasting op alle andere. De belasting die je al op je loon betaalde gaat eraf, daarom voel je dit pas vanaf ${z.from}. Boven ${z.to} blijft het tarief ${r}.`,
+    fr: (z, a, b, r) => `Depuis 2026, les hauts revenus paient un impôt minimum. Votre bénéfice compte aussi. Le taux monte de 0% à ${a} de revenu par an jusqu'à ${r} à ${b}, et il s'applique à tout le revenu : chaque real en plus augmente donc aussi l'impôt sur tous les autres. L'impôt déjà payé sur votre paie est déduit, c'est pourquoi il ne se sent qu'à partir de ${z.from}. Au-delà de ${z.to}, le taux reste à ${r}.`,
+  },
+  'zone.iss': {
+    en: `City tax on top`,
+    nl: `Stadsbelasting erbij`,
+    fr: `Taxe municipale en plus`,
+  },
+  'zoneTitle.iss': {
+    en: z => `Why the sudden loss at ${z.from}?`,
+    nl: z => `Waarom het plotse verlies bij ${z.from}?`,
+    fr: z => `Pourquoi la perte soudaine à ${z.from} ?`,
+  },
+  'zoneBody.iss': {
+    en: (z, lim, r) => `Above ${lim} of turnover a year, the city tax on services (ISS) is no longer part of the single Simples tax. The company pays it on its own, up to ${r} of the whole turnover. Crossing this line costs more than it brings in.`,
+    nl: (z, lim, r) => `Boven ${lim} omzet per jaar zit de stadsbelasting op diensten (ISS) niet meer in de ene Simples-belasting. Het bedrijf betaalt ze apart, tot ${r} van de hele omzet. Deze grens overschrijden kost meer dan het opbrengt.`,
+    fr: (z, lim, r) => `Au-delà de ${lim} de chiffre d'affaires par an, la taxe municipale sur les services (ISS) sort de l'impôt unique du Simples. La société la paie à part, jusqu'à ${r} de tout le chiffre d'affaires. Franchir ce seuil coûte plus que cela ne rapporte.`,
+  },
+  'fl.simples': {
+    en: `Own company (Simples)`,
+    nl: `Eigen bedrijf (Simples)`,
+    fr: `Société (Simples)`,
+  },
+  'fl.autonomo': {
+    en: `Autônomo (no company)`,
+    nl: `Autônomo (zonder bedrijf)`,
+    fr: `Autônomo (sans société)`,
+  },
+  'fl.mei': {
+    en: `MEI (micro)`,
+    nl: `MEI (micro)`,
+    fr: `MEI (micro)`,
+  },
+  'flHint.simples': {
+    en: `One-person company in Simples Nacional, up to R$ 4.8 million a year. Usual for developers and consultants. You pay yourself 28% of turnover, the rest is profit.`,
+    nl: `Eenpersoonsbedrijf in de Simples Nacional, tot R$ 4,8 miljoen per jaar. Gebruikelijk voor ontwikkelaars en consultants. Je betaalt jezelf 28% van de omzet, de rest is winst.`,
+    fr: `Société d'une personne au Simples Nacional, jusqu'à 4,8 millions de R$ par an. Courant pour les développeurs et consultants. Vous vous versez 28% du chiffre d'affaires, le reste est du bénéfice.`,
+  },
+  'flHint.autonomo': {
+    en: `You invoice private or foreign clients in your own name. 20% INSS and income tax paid each month (carnê-leão).`,
+    nl: `Je factureert particulieren of buitenlandse klanten op eigen naam. 20% INSS en elke maand inkomstenbelasting (carnê-leão).`,
+    fr: `Vous facturez des particuliers ou des clients étrangers en votre nom. 20% d'INSS et l'impôt payé chaque mois (carnê-leão).`,
+  },
+  'flHint.mei': {
+    en: `Fixed fee of about R$ 86 a month, up to R$ 81,000 a year. Not open to developers, consultants and most other office professions.`,
+    nl: `Vast bedrag van ongeveer R$ 86 per maand, tot R$ 81.000 per jaar. Niet voor ontwikkelaars, consultants en de meeste andere kantoorberoepen.`,
+    fr: `Forfait d'environ 86 R$ par mois, jusqu'à 81 000 R$ par an. Fermé aux développeurs, consultants et à la plupart des métiers de bureau.`,
+  },
+  'flTip.simples': {
+    en: `Simples Nacional rolls the company's taxes into one monthly payment (DAS). Services like software and consulting fall under Anexo III (from 6%) if your pay is at least 28% of turnover, and under Anexo V (from 15.5%) if not. The page picks the cheaper option: 28% pay in Anexo III, or the minimum wage in Anexo V. In practice that is Anexo III, except for very large turnovers.`,
+    nl: `De Simples Nacional bundelt de belastingen van het bedrijf in één maandelijkse betaling (DAS). Diensten zoals software en advies vallen onder Anexo III (vanaf 6%) als je loon minstens 28% van de omzet is, en anders onder Anexo V (vanaf 15,5%). De pagina kiest de goedkoopste optie: 28% loon in Anexo III, of het minimumloon in Anexo V. In de praktijk is dat Anexo III, behalve bij een heel hoge omzet.`,
+    fr: `Le Simples Nacional regroupe les impôts de la société en un paiement mensuel (DAS). Les services comme le logiciel et le conseil relèvent de l'Anexo III (dès 6%) si votre paie atteint 28% du chiffre d'affaires, sinon de l'Anexo V (dès 15,5%). La page prend l'option la moins chère : 28% de paie en Anexo III, ou le salaire minimum en Anexo V. En pratique, c'est l'Anexo III, sauf pour de très gros chiffres d'affaires.`,
+  },
+  'flTip.autonomo': {
+    en: `No company: you are taxed as a person on everything you earn. It is simple, but above about R$ 5,000 a month it costs far more than a small company. With Brazilian companies as clients it works differently: they hold back 11% INSS and pay 20% on top themselves.`,
+    nl: `Geen bedrijf: je wordt als persoon belast op alles wat je verdient. Het is eenvoudig, maar boven ongeveer R$ 5.000 per maand kost het veel meer dan een klein bedrijf. Met Braziliaanse bedrijven als klant werkt het anders: die houden 11% INSS in en betalen zelf 20% bovenop.`,
+    fr: `Pas de société : vous êtes imposé comme personne sur tout ce que vous gagnez. C'est simple, mais au-delà d'environ 5 000 R$ par mois, cela coûte bien plus qu'une petite société. Avec des entreprises brésiliennes comme clients, c'est différent : elles retiennent 11% d'INSS et paient elles-mêmes 20% en plus.`,
+  },
+  'flTip.mei': {
+    en: `The microentrepreneur status, for a closed list of trades: hairdresser, electrician, cook, craftsperson and so on. Software developers, consultants, engineers and other regulated or intellectual professions are not on the list. The limit is R$ 81,000 a year in 2026.`,
+    nl: `Het statuut van micro-ondernemer, voor een vaste lijst beroepen: kapper, elektricien, kok, ambachtspersoon enzovoort. Softwareontwikkelaars, consultants, ingenieurs en andere gereglementeerde of intellectuele beroepen staan er niet op. De grens is R$ 81.000 per jaar in 2026.`,
+    fr: `Le statut de micro-entrepreneur, pour une liste fermée de métiers : coiffeur, électricien, cuisinier, artisan, etc. Les développeurs, consultants, ingénieurs et autres professions réglementées ou intellectuelles n'y figurent pas. Le plafond est de 81 000 R$ par an en 2026.`,
+  },
+  'comp.das': {
+    en: `Company tax (DAS)`,
+    nl: `Bedrijfsbelasting (DAS)`,
+    fr: `Impôt de la société (DAS)`,
+  },
+  'comp.im': {
+    en: `Minimum tax on high incomes`,
+    nl: `Minimumbelasting op hoge inkomens`,
+    fr: `Impôt minimum sur les hauts revenus`,
+  },
+  'bd.pay': {
+    en: `Your own pay (pró-labore)`,
+    nl: `Je eigen loon (pró-labore)`,
+    fr: `Votre propre paie (pró-labore)`,
+  },
+  'bd.div': {
+    en: `Profit paid out to you`,
+    nl: `Winst aan jou uitgekeerd`,
+    fr: `Bénéfice qui vous est versé`,
+  },
+  'bd.meiFree': {
+    en: `Tax-free part of turnover`,
+    nl: `Belastingvrij deel van de omzet`,
+    fr: `Part du chiffre d'affaires sans impôt`,
+  },
+  'f.bd.taxable': {
+    en: `Taxable for IRPF (year)`,
+    nl: `Belastbaar voor IRPF (jaar)`,
+    fr: `Imposable à l'IRPF (année)`,
+  },
+  'f.tip.das': {
+    en: k => k === 'mei' ? `The city tax on services (ISS), a fixed R$ 5 a month. It is paid in the same monthly bill as your social security.` : `One monthly payment that covers the company's profit tax, sales taxes, city tax and employer social security. The rate depends on the turnover of the last 12 months, and a fixed amount is taken off so that only the extra turnover pays the higher rate.`,
+    nl: k => k === 'mei' ? `De stadsbelasting op diensten (ISS), vast R$ 5 per maand. Je betaalt ze op dezelfde maandelijkse factuur als je sociale zekerheid.` : `Eén maandelijkse betaling voor de winstbelasting, omzetbelastingen, stadsbelasting en werkgeversbijdragen van het bedrijf. Het tarief hangt af van de omzet van de laatste 12 maanden, en er gaat een vast bedrag af zodat alleen de extra omzet het hogere tarief betaalt.`,
+    fr: k => k === 'mei' ? `La taxe municipale sur les services (ISS), 5 R$ fixes par mois. Elle est payée sur la même facture mensuelle que votre sécurité sociale.` : `Un seul paiement mensuel pour l'impôt sur le bénéfice, les taxes sur les ventes, la taxe municipale et la sécurité sociale patronale de la société. Le taux dépend du chiffre d'affaires des 12 derniers mois, et un montant fixe est retiré pour que seul le chiffre d'affaires en plus paie le taux supérieur.`,
+  },
+  'f.tip.dasDed': {
+    en: `fixed amount taken off`,
+    nl: `vaste aftrek`,
+    fr: `montant fixe déduit`,
+  },
+  'f.tip.dasIss': {
+    en: r => `City tax paid apart, ${r}`,
+    nl: r => `Stadsbelasting apart betaald, ${r}`,
+    fr: r => `Taxe municipale payée à part, ${r}`,
+  },
+  'f.tip.dasTot': {
+    en: a => `DAS, Anexo ${a}`,
+    nl: a => `DAS, Anexo ${a}`,
+    fr: a => `DAS, Anexo ${a}`,
+  },
+  'f.tip.ee': {
+    en: (k, c) => k === 'mei' ? `5% of the minimum wage each month, whatever you invoice. It gives basic cover: a minimum-wage pension, sick pay and maternity pay.` : k === 'autonomo' ? `You pay 20% of what you earn, up to ${c} a month. Nothing is due above that.` : `11% of your own pay (pró-labore), up to ${c} a month. Nothing is due on the profit. The company's share is already in the DAS.`,
+    nl: (k, c) => k === 'mei' ? `5% van het minimumloon per maand, wat je ook factureert. Het geeft basisdekking: een minimumpensioen, ziekte- en moederschapsuitkering.` : k === 'autonomo' ? `Je betaalt 20% op wat je verdient, tot ${c} per maand. Daarboven betaal je niets.` : `11% van je eigen loon (pró-labore), tot ${c} per maand. Op de winst betaal je niets. Het deel van het bedrijf zit al in de DAS.`,
+    fr: (k, c) => k === 'mei' ? `5% du salaire minimum par mois, quel que soit votre chiffre d'affaires. Cela donne une couverture de base : retraite au minimum, congé maladie et maternité.` : k === 'autonomo' ? `Vous payez 20% de ce que vous gagnez, jusqu'à ${c} par mois. Rien n'est dû au-delà.` : `11% de votre propre paie (pró-labore), jusqu'à ${c} par mois. Rien n'est dû sur le bénéfice. La part de la société est déjà dans le DAS.`,
+  },
+  'f.tip.pay': {
+    en: (f, mw, a) => a === 'v' ? `Here the page gives you the legal minimum of ${mw} a month and leaves the company in Anexo V, because that is cheaper at this turnover.` : `The page pays you ${f} of turnover, just enough for the cheaper Anexo III, and never less than the minimum wage of ${mw} a month.`,
+    nl: (f, mw, a) => a === 'v' ? `Hier geeft de pagina je het wettelijke minimum van ${mw} per maand en blijft het bedrijf in Anexo V, omdat dat bij deze omzet goedkoper is.` : `De pagina betaalt je ${f} van de omzet, net genoeg voor de goedkopere Anexo III, en nooit minder dan het minimumloon van ${mw} per maand.`,
+    fr: (f, mw, a) => a === 'v' ? `Ici, la page vous verse le minimum légal de ${mw} par mois et laisse la société en Anexo V, car c'est moins cher à ce chiffre d'affaires.` : `La page vous verse ${f} du chiffre d'affaires, juste assez pour l'Anexo III moins cher, et jamais moins que le salaire minimum de ${mw} par mois.`,
+  },
+  'f.tip.div': {
+    en: `What is left after the company tax and your pay. It reaches you without income tax if the company keeps proper accounts. Since 2026, a month with more than R$ 50,000 paid out has 10% held back. That is only an advance: it is settled in the yearly return, where the minimum tax on high incomes is worked out.`,
+    nl: `Wat overblijft na de bedrijfsbelasting en je loon. Je krijgt het zonder inkomstenbelasting als het bedrijf een echte boekhouding heeft. Sinds 2026 wordt er 10% ingehouden in een maand met meer dan R$ 50.000 uitkering. Dat is maar een voorschot: het wordt verrekend in de jaarlijkse aangifte, waar de minimumbelasting op hoge inkomens wordt berekend.`,
+    fr: `Ce qui reste après l'impôt de la société et votre paie. Vous le recevez sans impôt sur le revenu si la société tient une vraie comptabilité. Depuis 2026, un mois où plus de 50 000 R$ sont versés subit une retenue de 10%. Ce n'est qu'une avance : elle est réglée dans la déclaration annuelle, où l'impôt minimum sur les hauts revenus est calculé.`,
+  },
+  'f.tip.meiFree': {
+    en: r => `Without accounts, ${r} of a service provider's turnover counts as tax-free profit. The rest goes in your tax return like a salary. At the MEI limit it stays under R$ 60,000, so no income tax is due if you have no other income.`,
+    nl: r => `Zonder boekhouding telt ${r} van de omzet van een dienstverlener als belastingvrije winst. De rest gaat in je aangifte zoals een loon. Zelfs aan de MEI-grens blijft dat onder R$ 60.000, dus betaal je geen inkomstenbelasting als je geen ander inkomen hebt.`,
+    fr: r => `Sans comptabilité, ${r} du chiffre d'affaires d'un prestataire compte comme bénéfice non imposé. Le reste va dans votre déclaration comme un salaire. Même au plafond du MEI, il reste sous 60 000 R$ : pas d'impôt sur le revenu si vous n'avez pas d'autre revenu.`,
+  },
+  'f.tip.deduct': {
+    en: `In the yearly return you pick whichever is higher: a flat 20% off taxable income (at most R$ 17,640), or your social security plus R$ 2,275.08 per dependant.`,
+    nl: `In de jaarlijkse aangifte kies je het hoogste: een vaste 20% van je belastbaar inkomen (hoogstens R$ 17.640), of je sociale zekerheid plus R$ 2.275,08 per persoon ten laste.`,
+    fr: `Dans la déclaration annuelle, vous prenez le plus élevé : 20% forfaitaires du revenu imposable (au plus 17 640 R$), ou votre sécurité sociale plus 2 275,08 R$ par personne à charge.`,
+  },
+  'f.tip.taxable': {
+    en: k => k === 'simples' ? `Your own pay for the year, minus the better deduction. The profit is not in it.` : k === 'mei' ? `Your turnover without its tax-free part, minus the better deduction.` : `Your income for the year, minus the better deduction.`,
+    nl: k => k === 'simples' ? `Je eigen loon van het jaar, min de beste aftrek. De winst zit er niet in.` : k === 'mei' ? `Je omzet zonder het belastingvrije deel, min de beste aftrek.` : `Je inkomen van het jaar, min de beste aftrek.`,
+    fr: k => k === 'simples' ? `Votre propre paie de l'année, moins la meilleure déduction. Le bénéfice n'y est pas.` : k === 'mei' ? `Votre chiffre d'affaires sans sa part exonérée, moins la meilleure déduction.` : `Votre revenu de l'année, moins la meilleure déduction.`,
+  },
+  'f.tip.ir': {
+    en: k => `The same yearly table as for employees (0 to 27.5%)${k === 'simples' ? ', on your own pay only' : ''}. The 2026 tax cut wipes it out up to R$ 60,000 of taxable income a year, then fades away until R$ 88,200.${k === 'autonomo' ? ' You pay it yourself each month through the carnê-leão, and settle it in the yearly return.' : ''}`,
+    nl: k => `Dezelfde jaartabel als voor werknemers (0 tot 27,5%)${k === 'simples' ? ', alleen op je eigen loon' : ''}. De verlaging van 2026 veegt de belasting weg tot R$ 60.000 belastbaar inkomen per jaar, en dooft dan uit tot R$ 88.200.${k === 'autonomo' ? ' Je betaalt ze zelf elke maand via de carnê-leão en rekent af in de jaarlijkse aangifte.' : ''}`,
+    fr: k => `Le même barème annuel que pour les salariés (0 à 27,5%)${k === 'simples' ? ', sur votre propre paie seulement' : ''}. La baisse de 2026 l'efface jusqu'à 60 000 R$ de revenu imposable par an, puis diminue jusqu'à 88 200 R$.${k === 'autonomo' ? ' Vous le payez vous-même chaque mois par le carnê-leão, puis réglez le solde dans la déclaration annuelle.' : ''}`,
+  },
+  'f.tip.im': {
+    en: (a, b, r) => `New for 2026 income: anyone whose total income, tax-free profit included, passes ${a} a year must pay a minimum. The rate climbs to ${r} at ${b}. The income tax you already paid is taken off.`,
+    nl: (a, b, r) => `Nieuw voor inkomen van 2026: wie in totaal meer dan ${a} per jaar verdient, belastingvrije winst inbegrepen, moet een minimum betalen. Het tarief klimt tot ${r} bij ${b}. De inkomstenbelasting die je al betaalde, gaat eraf.`,
+    fr: (a, b, r) => `Nouveau pour les revenus de 2026 : qui dépasse ${a} de revenu total par an, bénéfice exonéré compris, doit payer un minimum. Le taux monte à ${r} pour ${b}. L'impôt sur le revenu déjà payé est déduit.`,
+  },
+  'f.tip.imTotal': {
+    en: `Your pay + profit`,
+    nl: `Je loon + winst`,
+    fr: `Votre paie + bénéfice`,
+  },
+  'f.tip.net': {
+    en: k => k === 'simples' ? `Your pay and your profit, once the company tax, social security and income tax are paid.` : `Your turnover once social security and taxes are paid.`,
+    nl: k => k === 'simples' ? `Je loon en je winst, als de bedrijfsbelasting, sociale zekerheid en inkomstenbelasting betaald zijn.` : `Je omzet als de sociale zekerheid en belastingen betaald zijn.`,
+    fr: k => k === 'simples' ? `Votre paie et votre bénéfice, une fois payés l'impôt de la société, la sécurité sociale et l'impôt sur le revenu.` : `Votre chiffre d'affaires une fois payés la sécurité sociale et les impôts.`,
+  },
   // Tax components
   'comp.er': { en: `Employer INSS, RAT and third parties`, nl: `Werkgevers-INSS, RAT en derden`, fr: `INSS patronale, RAT et tiers` },
   'comp.ee': { en: `Social security (INSS)`, nl: `Sociale zekerheid (INSS)`, fr: `Sécurité sociale (INSS)` },
@@ -134,9 +423,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In Brazil each person is taxed alone. Only children are shared: each one counts for one parent, and the couple picks the split that costs the least tax. Here, your tax is what the couple pays minus what your partner would pay if they counted all the children.`,
-    nl: `In Brazilië wordt elke persoon apart belast. Alleen de kinderen worden gedeeld: elk kind telt bij één ouder, en het koppel kiest de verdeling met de minste belasting. Hier is jouw belasting wat het koppel betaalt min wat je partner zou betalen met alle kinderen ten laste.`,
-    fr: `Au Brésil, chacun est imposé seul. Seuls les enfants sont partagés : chacun compte pour un parent, et le couple choisit la répartition la moins chère. Ici, votre impôt est ce que paie le couple moins ce que paierait votre partenaire avec tous les enfants à charge.`,
+    en: `Each person can file alone, or the couple files one joint return. A joint return adds both incomes in one table, so it only pays off when one of you earns very little. Children count for one parent only. The page tries every option and keeps the cheapest. Your tax here is what the couple pays minus what your partner would pay without your income.`,
+    nl: `Ieder kan apart aangifte doen, of het koppel doet één gezamenlijke aangifte. Zo'n gezamenlijke aangifte telt beide inkomens samen in één tabel, dus ze loont alleen als één van jullie heel weinig verdient. Kinderen tellen bij één ouder. De pagina probeert elke optie en houdt de goedkoopste. Jouw belasting is hier wat het koppel betaalt min wat je partner zou betalen zonder jouw inkomen.`,
+    fr: `Chacun peut déclarer seul, ou le couple fait une déclaration commune. Celle-ci additionne les deux revenus dans un seul barème : elle n'est intéressante que si l'un de vous gagne très peu. Les enfants comptent pour un seul parent. La page essaie chaque option et garde la moins chère. Votre impôt est ici ce que paie le couple moins ce que paierait votre partenaire sans votre revenu.`,
   },
   'tip.size': {
     en: `Most employers pay 20% for social security (INSS), about 2% for work accident insurance (RAT: 1 to 3%, times a factor based on the firm's record), and about 5.8% for training and support bodies (SESC/SENAC or SESI/SENAI, SEBRAE, INCRA, education). Small firms in the Simples Nacional system pay these inside one monthly tax on their sales instead (annexes I, II, III and V), so a salary only costs them the 8% FGTS.`,
@@ -186,16 +475,25 @@ window.TAX_STRINGS = {
   'tip.red': { en: `2026 tax cut (Lei 15.270)`, nl: `Belastingverlaging 2026 (Lei 15.270)`, fr: `Baisse d'impôt 2026 (Lei 15.270)` },
   'tip.irYear': { en: `IRPF on the year's pay`, nl: `IRPF op het jaarloon`, fr: `IRPF sur le salaire de l'année` },
   'tip.ir13': { en: base => `IRPF on the 13th (base ${base})`, nl: base => `IRPF op het 13e loon (basis ${base})`, fr: base => `IRPF sur le 13e (base ${base})` },
-  'tip.irJoint': { en: `Difference from splitting the children`, nl: `Verschil door het verdelen van de kinderen`, fr: `Écart dû à la répartition des enfants` },
+  'tip.irJoint': {
+    en: `Effect of living as a couple`,
+    nl: `Effect van het samenwonen`,
+    fr: `Effet de la vie en couple`,
+  },
+  'tip.irReturn': {
+    en: `Effect of the joint return`,
+    nl: `Effect van de gezamenlijke aangifte`,
+    fr: `Effet de la déclaration commune`,
+  },
   'tip.fam': {
     en: (q, lim) => `A child benefit paid with the salary to employees who earn up to ${lim} a month: ${q} a month for each child under 14. If both parents qualify, both get it. Above the limit it stops all at once.`,
     nl: (q, lim) => `Een kinderbijslag uitbetaald met het loon aan werknemers die tot ${lim} per maand verdienen: ${q} per maand voor elk kind jonger dan 14. Komen beide ouders in aanmerking, dan krijgen ze het allebei. Boven de grens valt het in één keer weg.`,
     fr: (q, lim) => `Une allocation pour enfant versée avec le salaire aux salariés qui gagnent jusqu'à ${lim} par mois : ${q} par mois pour chaque enfant de moins de 14 ans. Si les deux parents y ont droit, les deux la touchent. Au-delà du plafond, elle s'arrête d'un coup.`,
   },
   'tip.vatM': {
-    en: `Brazil has no VAT yet. Instead, several taxes are hidden in prices: ICMS (17 to 23% depending on the state), PIS/Cofins (9.25%), ISS and IPI, each charged on a price that already includes them. A 2023 reform replaces them with two new taxes, IBS and CBS, by 2033. The government expects a combined rate near 28%, used here by default. Basic food is taxed less, so this is the most it could be.`,
-    nl: `Brazilië heeft nog geen btw. In de plaats zitten er verschillende belastingen verstopt in de prijzen: ICMS (17 tot 23% naargelang de staat), PIS/Cofins (9,25%), ISS en IPI, elk berekend op een prijs die ze al bevat. Een hervorming van 2023 vervangt ze tegen 2033 door twee nieuwe belastingen, IBS en CBS. De overheid verwacht samen ongeveer 28%, hier de standaard. Basisvoeding wordt minder belast, dus dit is het maximum.`,
-    fr: `Le Brésil n'a pas encore de TVA. À la place, plusieurs taxes sont cachées dans les prix : l'ICMS (17 à 23% selon l'État), le PIS/Cofins (9,25%), l'ISS et l'IPI, chacun calculé sur un prix qui les contient déjà. Une réforme de 2023 les remplace d'ici 2033 par deux nouvelles taxes, l'IBS et la CBS. L'État prévoit un taux combiné proche de 28%, pris ici par défaut. Les produits de base sont moins taxés : c'est donc un maximum.`,
+    en: `Brazil has no VAT yet. Instead, several taxes are hidden in prices: ICMS (17 to 23% depending on the state), PIS/Cofins (9.25%), ISS and IPI, each charged on a price that already includes them. A 2023 reform replaces them with two new taxes, IBS and CBS, by 2033. The latest official estimate is a combined rate of 27.91%, rounded to 28%, used here by default. Basic food is taxed less, so this is the most it could be.`,
+    nl: `Brazilië heeft nog geen btw. In de plaats zitten er verschillende belastingen verstopt in de prijzen: ICMS (17 tot 23% naargelang de staat), PIS/Cofins (9,25%), ISS en IPI, elk berekend op een prijs die ze al bevat. Een hervorming van 2023 vervangt ze tegen 2033 door twee nieuwe belastingen, IBS en CBS. De laatste officiële raming is samen 27,91%, afgerond tot 28%, hier de standaard. Basisvoeding wordt minder belast, dus dit is het maximum.`,
+    fr: `Le Brésil n'a pas encore de TVA. À la place, plusieurs taxes sont cachées dans les prix : l'ICMS (17 à 23% selon l'État), le PIS/Cofins (9,25%), l'ISS et l'IPI, chacun calculé sur un prix qui les contient déjà. Une réforme de 2023 les remplace d'ici 2033 par deux nouvelles taxes, l'IBS et la CBS. La dernière estimation officielle est un taux combiné de 27,91%, arrondi à 28%, pris ici par défaut. Les produits de base sont moins taxés : c'est donc un maximum.`,
   },
   'tip.net': {
     en: calc => `What reaches your bank account over the year${calc}. Gross pay minus social security (INSS), minus income tax (IRPF), plus child benefit if you get it. FGTS goes to your savings account and is not included.`,
@@ -233,17 +531,17 @@ window.TAX_STRINGS = {
     en: { h: `4 · 2026 tax cut (Lei 15.270/2025)`, li: [
       `Yearly: no tax on taxable income up to <span class="num">R$ 60,000</span>. Between that and R$ 88,200 the cut is R$ 8,429.73 − 0.095575 × income.`,
       `13th month and monthly payroll: no tax up to <span class="num">R$ 5,000</span>. Then the cut is R$ 978.62 − 0.133145 × income, gone at R$ 7,350.`,
-      `From 2027, people with total income above R$ 600,000 a year must pay at least up to 10%. For someone living on wages, the income tax already paid covers it.`,
+      `Minimum tax: for total income above <span class="num">R$ 600,000</span> a year, profit included, the rate climbs to 10% at R$ 1,200,000. Income tax already paid is taken off, so someone living on wages owes nothing more. It counts for 2026 income and is settled in 2027.`,
     ] },
     nl: { h: `4 · Belastingverlaging 2026 (Lei 15.270/2025)`, li: [
       `Per jaar: geen belasting op belastbaar inkomen tot <span class="num">R$ 60.000</span>. Tussen dat bedrag en R$ 88.200 is de verlaging R$ 8.429,73 − 0,095575 × inkomen.`,
       `13e maand en maandelijkse inhouding: geen belasting tot <span class="num">R$ 5.000</span>. Daarna is de verlaging R$ 978,62 − 0,133145 × inkomen, weg bij R$ 7.350.`,
-      `Vanaf 2027 moet wie meer dan R$ 600.000 per jaar verdient minstens tot 10% betalen. Voor wie van een loon leeft, dekt de al betaalde inkomstenbelasting dat.`,
+      `Minimumbelasting: voor een totaal inkomen boven <span class="num">R$ 600.000</span> per jaar, winst inbegrepen, klimt het tarief tot 10% bij R$ 1.200.000. De al betaalde inkomstenbelasting gaat eraf, dus wie van een loon leeft betaalt niets extra. Ze geldt voor inkomen van 2026 en wordt verrekend in 2027.`,
     ] },
     fr: { h: `4 · Baisse d'impôt 2026 (Lei 15.270/2025)`, li: [
       `À l'année : pas d'impôt jusqu'à <span class="num">60 000 R$</span> de revenu imposable. Entre ce montant et 88 200 R$, la baisse vaut 8 429,73 R$ − 0,095575 × revenu.`,
       `13e mois et retenue mensuelle : pas d'impôt jusqu'à <span class="num">5 000 R$</span>. Ensuite la baisse vaut 978,62 R$ − 0,133145 × revenu, nulle à 7 350 R$.`,
-      `Dès 2027, qui gagne plus de 600 000 R$ par an au total doit payer au moins jusqu'à 10%. Pour qui vit d'un salaire, l'impôt déjà payé couvre cela.`,
+      `Impôt minimum : pour un revenu total de plus de <span class="num">600 000 R$</span> par an, bénéfice compris, le taux monte jusqu'à 10% à 1 200 000 R$. L'impôt déjà payé est déduit : qui vit d'un salaire ne doit rien de plus. Il vaut pour les revenus de 2026 et se règle en 2027.`,
     ] },
   },
   'ref.fam': {
@@ -265,16 +563,33 @@ window.TAX_STRINGS = {
       `La taxe cachée dans un prix = prix × r / (100 + r). À 28%, cela fait 28 / 128 = <span class="num">21,88%</span> de ce que vous payez.`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `7 · Freelancer`, li: [
+      `Own company in Simples Nacional: <span class="num">6%</span> of turnover up to R$ 180,000 a year, then <span class="num">11.2%</span>, <span class="num">13.5%</span>, <span class="num">16%</span> and <span class="num">21%</span> on the next bands (Anexo III). Pay of at least <span class="num">28%</span> of turnover, with <span class="num">11%</span> INSS and income tax on it. Profit is free of income tax, apart from the minimum tax on high incomes.`,
+      `Autônomo: <span class="num">20%</span> INSS up to R$ 8,475.55 a month, then the normal income tax.`,
+      `MEI: R$ 81.05 INSS + R$ 5 city tax a month, up to <span class="num">R$ 81,000</span> a year. Closed list of trades.`,
+    ] },
+    nl: { h: `7 · Zelfstandige`, li: [
+      `Eigen bedrijf in de Simples Nacional: <span class="num">6%</span> van de omzet tot R$ 180.000 per jaar, dan <span class="num">11,2%</span>, <span class="num">13,5%</span>, <span class="num">16%</span> en <span class="num">21%</span> op de volgende schijven (Anexo III). Een loon van minstens <span class="num">28%</span> van de omzet, met <span class="num">11%</span> INSS en inkomstenbelasting. Winst is vrij van inkomstenbelasting, op de minimumbelasting voor hoge inkomens na.`,
+      `Autônomo: <span class="num">20%</span> INSS tot R$ 8.475,55 per maand, dan de gewone inkomstenbelasting.`,
+      `MEI: R$ 81,05 INSS + R$ 5 stadsbelasting per maand, tot <span class="num">R$ 81.000</span> per jaar. Vaste lijst beroepen.`,
+    ] },
+    fr: { h: `7 · Indépendant`, li: [
+      `Société au Simples Nacional : <span class="num">6%</span> du chiffre d'affaires jusqu'à 180 000 R$ par an, puis <span class="num">11,2%</span>, <span class="num">13,5%</span>, <span class="num">16%</span> et <span class="num">21%</span> sur les tranches suivantes (Anexo III). Une paie d'au moins <span class="num">28%</span> du chiffre d'affaires, avec <span class="num">11%</span> d'INSS et l'impôt sur le revenu. Le bénéfice n'est pas imposé, sauf l'impôt minimum sur les hauts revenus.`,
+      `Autônomo : <span class="num">20%</span> d'INSS jusqu'à 8 475,55 R$ par mois, puis l'impôt sur le revenu normal.`,
+      `MEI : 81,05 R$ d'INSS + 5 R$ de taxe municipale par mois, jusqu'à <span class="num">81 000 R$</span> par an. Liste fermée de métiers.`,
+    ] },
+  },
   'ref.minister': {
-    en: { h: `7 · Government and Congress`, li: [
+    en: { h: `8 · Government and Congress`, li: [
       `President, Vice-President, ministers, deputies and senators: <span class="num">R$ 46,366.19</span> a month since February 2025, 13 times a year. No federal employee may earn more.`,
       `Taxed like any salary.`,
     ] },
-    nl: { h: `7 · Regering en Congres`, li: [
+    nl: { h: `8 · Regering en Congres`, li: [
       `President, vicepresident, ministers, kamerleden en senatoren: <span class="num">R$ 46.366,19</span> per maand sinds februari 2025, 13 keer per jaar. Geen enkele federale werknemer mag meer verdienen.`,
       `Belast zoals elk loon.`,
     ] },
-    fr: { h: `7 · Gouvernement et Congrès`, li: [
+    fr: { h: `8 · Gouvernement et Congrès`, li: [
       `Président, vice-président, ministres, députés et sénateurs : <span class="num">46 366,19 R$</span> par mois depuis février 2025, 13 fois par an. Aucun agent fédéral ne peut gagner plus.`,
       `Imposés comme tout salaire.`,
     ] },
@@ -313,46 +628,96 @@ window.TAX_STRINGS = {
   'src.l8212': { en: `Lei 8.212/1991: social security funding`, nl: `Lei 8.212/1991: financiering sociale zekerheid`, fr: `Lei 8.212/1991 : financement de la sécurité sociale` },
   'src.fgts': { en: `Lei 8.036/1990: FGTS`, nl: `Lei 8.036/1990: FGTS`, fr: `Lei 8.036/1990 : FGTS` },
   'src.simples': { en: `LC 123/2006: Simples Nacional`, nl: `LC 123/2006: Simples Nacional`, fr: `LC 123/2006 : Simples Nacional` },
-  'src.ibge': { en: `IBGE PNAD: average income, Q2 2026`, nl: `IBGE PNAD: gemiddeld inkomen, K2 2026`, fr: `IBGE PNAD : revenu moyen, T2 2026` },
+  'src.ibge': {
+    en: `IBGE PNAD: pay of private employees, Aug to Oct 2026`,
+    nl: `IBGE PNAD: loon van werknemers in de privésector, aug. tot okt. 2026`,
+    fr: `IBGE PNAD : salaire des salariés du privé, août à oct. 2026`,
+  },
+  'src.irCheck': {
+    en: `Contabilizei: worked IRPF examples 2026`,
+    nl: `Contabilizei: uitgewerkte IRPF-voorbeelden 2026`,
+    fr: `Contabilizei : exemples de calcul IRPF 2026`,
+  },
+  'src.snTables': {
+    en: `Simples tables, Anexo III and V, 2026`,
+    nl: `Simples-tabellen, Anexo III en V, 2026`,
+    fr: `Barèmes du Simples, Anexo III et V, 2026`,
+  },
+  'src.snDiv': {
+    en: `Portal Tributário: 10% on Simples profits`,
+    nl: `Portal Tributário: 10% op winst van de Simples`,
+    fr: `Portal Tributário : 10% sur les bénéfices du Simples`,
+  },
+  'src.mei': {
+    en: `Ministry of Entrepreneurship: MEI limit`,
+    nl: `Ministerie van Ondernemerschap: MEI-grens`,
+    fr: `Ministère de l'Entrepreneuriat : plafond du MEI`,
+  },
+  'src.meiNew': {
+    en: `CRC-MA: Lei Complementar 238/2026`,
+    nl: `CRC-MA: Lei Complementar 238/2026`,
+    fr: `CRC-MA : Lei Complementar 238/2026`,
+  },
   'src.reform': { en: `LC 214/2025: IBS and CBS`, nl: `LC 214/2025: IBS en CBS`, fr: `LC 214/2025 : IBS et CBS` },
   'src.depPay': { en: `Chamber of Deputies: a deputy's pay`, nl: `Kamer van Afgevaardigden: loon van een kamerlid`, fr: `Chambre des députés : rémunération d'un député` },
   'src.govPay': { en: `Senate: federal pay schedule`, nl: `Senaat: federaal loonschema`, fr: `Sénat : barème de rémunération fédéral` },
 
   // Known gaps and caveats
-  'gap.noCheck': {
-    en: `Researched without searching the web, and no take-home pay was checked against an official or payroll calculator.`,
-    nl: `Opgezocht zonder op het web te zoeken, en geen enkel nettoloon is nagerekend met een officiële rekentool of een loonrekentool.`,
-    fr: `Recherché sans recherche web, et aucun salaire net n'a été vérifié avec un simulateur officiel ou de paie.`,
+  'gap.flMemory': { en: `Three freelance details were not checked against a source: the 5% ISS city tax charged separately above R$ 3.6 million under Simples, and for the MEI the R$ 5 of monthly ISS and the 32% of turnover that can be paid out tax-free.`, nl: `Drie details voor zelfstandigen zijn niet aan een bron getoetst: de 5% stadsbelasting ISS die boven R$ 3,6 miljoen apart betaald wordt onder Simples, en voor de MEI de R$ 5 ISS per maand en de 32% van de omzet die belastingvrij uitgekeerd kan worden.`, fr: `Trois détails pour les indépendants n'ont pas été vérifiés dans une source : les 5% de taxe municipale ISS payés à part au-delà de 3,6 millions R$ sous Simples et, pour le MEI, les 5 R$ d'ISS par mois et les 32% du chiffre d'affaires distribuables sans impôt.` },
+  'gap.check': {
+    en: `Monthly INSS and income tax match an accountant's worked examples (R$ 5,800 and R$ 10,000). The yearly result was not checked in the Receita Federal's own calculator.`,
+    nl: `INSS en inkomstenbelasting per maand kloppen met uitgewerkte voorbeelden van een boekhouder (R$ 5.800 en R$ 10.000). Het jaarresultaat is niet nagerekend met de rekentool van de Receita Federal.`,
+    fr: `L'INSS et l'impôt mensuels correspondent aux exemples chiffrés d'un comptable (5 800 R$ et 10 000 R$). Le résultat annuel n'a pas été vérifié avec le calculateur de la Receita Federal.`,
   },
   'gap.rat': {
-    en: `Work accident insurance (RAT) is set at 2%, from memory. The real rate is 1 to 3% depending on how risky the work is, times a factor of 0.5 to 2 based on the firm's accident record.`,
-    nl: `De verzekering arbeidsongevallen (RAT) staat op 2%, uit het geheugen. Het echte tarief is 1 tot 3% naargelang hoe riskant het werk is, maal een factor van 0,5 tot 2 op basis van de ongevallen in het bedrijf.`,
-    fr: `L'assurance accidents du travail (RAT) est fixée à 2%, de mémoire. Le vrai taux va de 1 à 3% selon le risque du métier, fois un facteur de 0,5 à 2 selon les accidents dans l'entreprise.`,
+    en: `Work accident insurance (RAT) is set at 2%. The real rate is 1, 2 or 3% depending on how risky the work is, times a factor of 0.5 to 2 based on the firm's accident record.`,
+    nl: `De verzekering arbeidsongevallen (RAT) staat op 2%. Het echte tarief is 1, 2 of 3% naargelang hoe riskant het werk is, maal een factor van 0,5 tot 2 op basis van de ongevallen in het bedrijf.`,
+    fr: `L'assurance accidents du travail (RAT) est fixée à 2%. Le vrai taux est de 1, 2 ou 3% selon le risque du métier, fois un facteur de 0,5 à 2 selon les accidents dans l'entreprise.`,
   },
   'gap.third': {
-    en: `The training levies are 5.8%, the rate for a shop or trading firm, from memory. Industry, farming and other sectors pay a different mix.`,
-    nl: `De opleidingsbijdragen zijn 5,8%, het tarief voor een winkel of handelszaak, uit het geheugen. Industrie, landbouw en andere sectoren betalen een andere mix.`,
-    fr: `Les contributions formation sont de 5,8%, le taux d'un commerce, de mémoire. L'industrie, l'agriculture et d'autres secteurs paient un autre mélange.`,
+    en: `The training levies are 5.8%, the rate for shops and services. Industry, farming, banks and other sectors pay a different mix.`,
+    nl: `De opleidingsbijdragen zijn 5,8%, het tarief voor handel en diensten. Industrie, landbouw, banken en andere sectoren betalen een andere mix.`,
+    fr: `Les contributions formation sont de 5,8%, le taux du commerce et des services. L'industrie, l'agriculture, les banques et d'autres secteurs paient un autre mélange.`,
   },
   'gap.simples': {
     en: `Here a Simples Nacional employer pays no tax on salaries. Its tax on sales is not counted. Firms in annex IV, which still pay 20% social security, are not covered.`,
     nl: `Hier betaalt een werkgever in de Simples Nacional geen belasting op lonen. Zijn belasting op de omzet telt niet mee. Bedrijven in bijlage IV, die toch 20% sociale zekerheid betalen, vallen erbuiten.`,
     fr: `Ici, un employeur au Simples Nacional ne paie rien sur les salaires. Son impôt sur les ventes n'est pas compté. Les entreprises de l'annexe IV, qui paient quand même 20% de sécurité sociale, ne sont pas couvertes.`,
   },
-  'gap.simp13': {
-    en: `The monthly flat discount (R$ 607.20) is also applied to the 13th month. We have not confirmed that it applies there.`,
-    nl: `De maandelijkse vaste aftrek (R$ 607,20) wordt ook op de 13e maand toegepast. We hebben niet bevestigd dat hij daar geldt.`,
-    fr: `L'abattement forfaitaire mensuel (607,20 R$) est aussi appliqué au 13e mois. Nous n'avons pas confirmé qu'il s'y applique.`,
+  'gap.couple': {
+    en: `An unmarried partner only counts as a dependant after 5 years together or with a child in common. The page doesn't check this. Children count as dependants up to 21 (24 if studying), but the child benefit stops at 14.`,
+    nl: `Een ongehuwde partner telt pas als persoon ten laste na 5 jaar samenwonen of met een gezamenlijk kind. De pagina controleert dat niet. Kinderen zijn ten laste tot 21 jaar (24 als ze studeren), maar de kinderbijslag stopt op 14.`,
+    fr: `Un partenaire non marié ne compte à charge qu'après 5 ans de vie commune ou avec un enfant en commun. La page ne le vérifie pas. Les enfants sont à charge jusqu'à 21 ans (24 s'ils étudient), mais l'allocation s'arrête à 14 ans.`,
+  },
+  'gap.snDiv': {
+    en: `The tax office applies the 10% hold-back and the minimum tax to profits from Simples companies too. Courts are split, because an older law exempts those profits. We follow the tax office. No final Supreme Court ruling was found.`,
+    nl: `De belastingdienst past de inhouding van 10% en de minimumbelasting ook toe op winst van Simples-bedrijven. Rechters zijn verdeeld, want een oudere wet stelt die winst vrij. We volgen de belastingdienst. Een definitief arrest van het Hooggerechtshof is niet gevonden.`,
+    fr: `Le fisc applique la retenue de 10% et l'impôt minimum aussi aux bénéfices des sociétés du Simples. Les tribunaux sont partagés, car une loi plus ancienne les exonère. Nous suivons le fisc. Aucun arrêt définitif de la Cour suprême n'a été trouvé.`,
+  },
+  'gap.snOut': {
+    en: `Own company: the same turnover every month for over a year, no staff, all profit paid out. Accountant and bank fees (often a few hundred reais a month) are not counted. Exports of services pay less than shown. Above R$ 3.6 million a year, city tax is set at 5%, the highest rate allowed.`,
+    nl: `Eigen bedrijf: elke maand dezelfde omzet, al meer dan een jaar, geen personeel, alle winst uitgekeerd. Kosten voor boekhouder en bank (vaak enkele honderden reais per maand) tellen niet mee. Wie diensten exporteert, betaalt minder dan getoond. Boven R$ 3,6 miljoen per jaar rekenen we 5% stadsbelasting, het hoogste toegelaten tarief.`,
+    fr: `Société : le même chiffre d'affaires chaque mois depuis plus d'un an, pas de personnel, tout le bénéfice versé. Les frais de comptable et de banque (souvent quelques centaines de reais par mois) ne sont pas comptés. L'exportation de services paie moins que ce qui est affiché. Au-delà de 3,6 millions de R$ par an, la taxe municipale est prise à 5%, le taux maximum permis.`,
+  },
+  'gap.auto': {
+    en: `Autônomo: the city tax on services (ISS) is left out. It is zero in some cities, a fixed yearly fee or 2 to 5% in others. Expenses you can prove (livro-caixa) also lower the tax. Below the minimum wage, 20% INSS doesn't count as a full month unless you top it up. The cheaper 11% plan, on the minimum wage only, is not shown.`,
+    nl: `Autônomo: de stadsbelasting op diensten (ISS) is weggelaten. Ze is nul in sommige steden, een vast jaarbedrag of 2 tot 5% in andere. Kosten die je kunt bewijzen (livro-caixa) verlagen de belasting ook. Onder het minimumloon telt 20% INSS niet als een volledige maand, tenzij je bijbetaalt. Het goedkopere plan van 11%, enkel op het minimumloon, staat er niet bij.`,
+    fr: `Autônomo : la taxe municipale sur les services (ISS) est laissée de côté. Elle est nulle dans certaines villes, un forfait annuel ou 2 à 5% ailleurs. Les frais prouvés (livro-caixa) réduisent aussi l'impôt. Sous le salaire minimum, 20% d'INSS ne valident pas un mois complet sans complément. Le plan moins cher à 11%, sur le seul salaire minimum, n'est pas montré.`,
+  },
+  'gap.mei': {
+    en: `MEI: worked out for a service provider without accounts. Shops pay R$ 1 state tax instead of R$ 5 city tax.`,
+    nl: `MEI: berekend voor een dienstverlener zonder boekhouding. Winkels betalen R$ 1 staatsbelasting in plaats van R$ 5 stadsbelasting.`,
+    fr: `MEI : calculé pour un prestataire de services sans comptabilité. Les commerces paient 1 R$ de taxe d'État au lieu de 5 R$ de taxe municipale.`,
   },
   'gap.consumption': {
-    en: `The 28% default for taxes on spending is the expected rate of the new IBS and CBS, from memory. Today's mix of ICMS, PIS/Cofins, ISS and IPI differs by state and by product.`,
-    nl: `De standaard van 28% belasting op uitgaven is het verwachte tarief van de nieuwe IBS en CBS, uit het geheugen. De huidige mix van ICMS, PIS/Cofins, ISS en IPI verschilt per staat en per product.`,
-    fr: `Les 28% par défaut de taxes sur les dépenses sont le taux attendu des nouvelles IBS et CBS, de mémoire. Le mélange actuel d'ICMS, PIS/Cofins, ISS et IPI varie selon l'État et le produit.`,
+    en: `The 28% default for taxes on spending is an estimate of the final rate of the new IBS and CBS (27.91% in the 2026 official method), not a rate you pay today. Today's mix of ICMS, PIS/Cofins, ISS and IPI differs by state and by product.`,
+    nl: `De standaard van 28% belasting op uitgaven is een raming van het eindtarief van de nieuwe IBS en CBS (27,91% in de officiële methode van 2026), geen tarief dat je nu betaalt. De huidige mix van ICMS, PIS/Cofins, ISS en IPI verschilt per staat en per product.`,
+    fr: `Les 28% par défaut de taxes sur les dépenses sont une estimation du taux final des nouvelles IBS et CBS (27,91% dans la méthode officielle de 2026), pas un taux payé aujourd'hui. Le mélange actuel d'ICMS, PIS/Cofins, ISS et IPI varie selon l'État et le produit.`,
   },
   'gap.pol': {
-    en: `Only the deputies' pay (R$ 46,366.19 a month) was read on camara.leg.br. That the President, ministers and senators get the same is from memory of the 2022 decrees.`,
-    nl: `Alleen het loon van de kamerleden (R$ 46.366,19 per maand) is gelezen op camara.leg.br. Dat de president, ministers en senatoren hetzelfde krijgen, komt uit het geheugen van de decreten van 2022.`,
-    fr: `Seule la paie des députés (46 366,19 R$ par mois) a été lue sur camara.leg.br. Que le Président, les ministres et les sénateurs touchent autant vient de mémoire des décrets de 2022.`,
+    en: `The amount was read for deputies and Supreme Court judges, and was still in force in November 2026. That the President and ministers get the same comes from a 2022 decree we did not re-read.`,
+    nl: `Het bedrag is nagekeken voor kamerleden en rechters van het Hooggerechtshof, en gold nog in november 2026. Dat de president en ministers evenveel krijgen, komt uit een decreet van 2022 dat we niet opnieuw hebben gelezen.`,
+    fr: `Le montant a été lu pour les députés et les juges de la Cour suprême, et valait encore en novembre 2026. Que le Président et les ministres touchent autant vient d'un décret de 2022 que nous n'avons pas relu.`,
   },
   'gap.polCost': {
     en: `For politicians we assume the State pays 20% employer social security and no FGTS, on 13 payments a year. Their real system was not checked.`,
@@ -360,9 +725,14 @@ window.TAX_STRINGS = {
     fr: `Pour les politiciens, on suppose que l'État paie 20% de sécurité sociale patronale et pas de FGTS, sur 13 versements par an. Leur vrai régime n'a pas été vérifié.`,
   },
   'gap.median': {
-    en: `There is no median wage line (the pay that half of employees are above): only the IBGE average income (R$ 3,621, Q2 2026) was found.`,
-    nl: `Er is geen lijn voor het mediaanloon (het loon waar de helft van de werknemers boven zit): alleen het gemiddelde inkomen van IBGE (R$ 3.621, K2 2026) is gevonden.`,
-    fr: `Pas de ligne pour le salaire médian (celui au-dessus duquel se trouve la moitié des salariés) : seul le revenu moyen de l'IBGE (3 621 R$, T2 2026) a été trouvé.`,
+    en: `The average line (R$ 3,420) is the usual pay of private employees with a formal contract, August to October 2026. No 2026 median wage (the pay that half of employees are above) was found.`,
+    nl: `De lijn van het gemiddelde (R$ 3.420) is het gewone loon van werknemers in de privésector met een formeel contract, augustus tot oktober 2026. Een mediaanloon voor 2026 (het loon waar de helft boven zit) is niet gevonden.`,
+    fr: `La ligne de la moyenne (3 420 R$) est le salaire habituel des salariés du privé avec contrat formel, d'août à octobre 2026. Aucun salaire médian 2026 (celui que la moitié dépasse) n'a été trouvé.`,
+  },
+  'gap.next': {
+    en: `Already decided for 2027: the MEI limit goes to R$ 110,000 (R$ 140,000 in 2028), and the new CBS tax on spending starts at 10.4%. The minimum wage is announced at R$ 1,743.`,
+    nl: `Al beslist voor 2027: de MEI-grens gaat naar R$ 110.000 (R$ 140.000 in 2028), en de nieuwe CBS-belasting op uitgaven begint met 10,4%. Het minimumloon is aangekondigd op R$ 1.743.`,
+    fr: `Déjà décidé pour 2027 : le plafond du MEI passe à 110 000 R$ (140 000 R$ en 2028), et la nouvelle taxe CBS sur les dépenses démarre à 10,4%. Le salaire minimum est annoncé à 1 743 R$.`,
   },
   'gap.notIncl': {
     en: `Vouchers, health plans, profit sharing, yearly deductions and the rest of "What's not included" are left out.`,

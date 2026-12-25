@@ -6,8 +6,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   // Art. 7: spouse, children and parents, grandchildren and grandparents, siblings, guardians and wards pay nothing.
   const EXEMPT = ['partner', 'child', 'grandchild', 'sibling'];
   const SOURCES = [
+    ['law', 'https://e-seimas.lrs.lt/rs/actualedition/TAIS.197557/QIzsDdTDnu/'],
     ['vmi', 'https://www.norian.lt/wp-content/uploads/2025/05/paveldimo-turto-mokescio-istatymo-komentaras-5-str-komentaro-pakeitimai-2025-05-06.pdf'],
-    ['guide', 'https://financiallithuanians.lt/mokesciai/paveldejimo-mokestis/'],
+    ['proc', 'https://kpmg.com/lt/lt/izvalgos/mokesciu-ir-teises-naujienlaiskiai/2026-birzelis.html'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 

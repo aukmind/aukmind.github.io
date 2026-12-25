@@ -52,9 +52,9 @@ window.TAX_STRINGS = {
     fr: 'Les héritages et ce qui vous est légué par testament sont libres d\'impôt pour tout héritier, quel que soit le lien (article 4a de la loi sur l\'impôt sur le revenu). Vous ne payez que les honoraires du notaire pour régler la succession.',
   },
   'rule.family': {
-    en: 'Gifts are tax-free from: parents, grandparents, children and grandchildren; brothers, sisters, uncles, aunts, nephews and nieces; a husband or wife; in-laws (your spouse\'s children or parents, your child\'s spouse); and anyone you have lived with for at least a year.',
-    nl: 'Schenkingen zijn belastingvrij van: ouders, grootouders, kinderen en kleinkinderen; broers, zussen, ooms, tantes, neven en nichten; een echtgeno(o)t(e); aangetrouwden (de kinderen of ouders van je partner, de partner van je kind); en iedereen met wie je minstens een jaar samenwoont.',
-    fr: 'Les dons sont sans impôt s\'ils viennent : des parents, grands-parents, enfants et petits-enfants ; des frères, sœurs, oncles, tantes, neveux et nièces ; d\'un mari ou d\'une femme ; de la belle-famille (enfants ou parents du conjoint, conjoint d\'un enfant) ; et de toute personne avec qui vous vivez depuis au moins un an.',
+    en: 'Gifts are tax-free from: parents, grandparents, children and grandchildren; brothers, sisters, uncles, aunts, nephews and nieces; a husband or wife; in-laws (your spouse\'s children or parents, your child\'s spouse); and someone you lived with for at least the year before the gift, if you ran the home or depended on them.',
+    nl: 'Schenkingen zijn belastingvrij van: ouders, grootouders, kinderen en kleinkinderen; broers, zussen, ooms, tantes, neven en nichten; een echtgeno(o)t(e); aangetrouwden (de kinderen of ouders van je partner, de partner van je kind); en iemand met wie je minstens het jaar vóór de schenking samenwoonde, als je voor het huishouden zorgde of van die persoon afhing.',
+    fr: 'Les dons sont sans impôt s\'ils viennent : des parents, grands-parents, enfants et petits-enfants ; des frères, sœurs, oncles, tantes, neveux et nièces ; d\'un mari ou d\'une femme ; de la belle-famille (enfants ou parents du conjoint, conjoint d\'un enfant) ; et d\'une personne avec qui vous viviez depuis au moins un an avant le don, si vous teniez le foyer ou étiez à sa charge.',
   },
   'rule.other': {
     en: 'Other gifts count as income. They are added to your income and taxed at 15%, or 23% above Kč 1,762,812 a year (36 average monthly wages).',
@@ -67,9 +67,9 @@ window.TAX_STRINGS = {
     fr: 'Un don ponctuel est sans impôt si tout ce que donne la même personne fait 50 000 Kč ou moins dans l\'année. Au-delà, tout le montant est imposé.',
   },
   'rule.report': {
-    en: 'A tax-free gift worth more than 5 million Kč must be reported to the tax office. Otherwise you can be fined up to 15%.',
-    nl: 'Een belastingvrije schenking van meer dan Kč 5 miljoen moet je melden aan de belastingdienst. Anders kun je een boete tot 15% krijgen.',
-    fr: 'Un don sans impôt de plus de 5 millions Kč doit être déclaré au fisc. Sinon, l\'amende peut aller jusqu\'à 15%.',
+    en: 'Tax-free income of more than 5 million Kč, inherited or given, must be reported to the tax office by the tax return deadline, unless it can see it in a public register (property, for example). If you never report it, the fine is 15% of the amount: 0.1% if you do it late on your own, 10% if they have to ask.',
+    nl: 'Belastingvrij inkomen van meer dan Kč 5 miljoen, geërfd of geschonken, moet je tegen de aangiftedatum melden aan de belastingdienst, behalve als die het in een openbaar register kan zien (vastgoed bijvoorbeeld). Meld je het nooit, dan is de boete 15% van het bedrag: 0,1% als je het te laat uit jezelf doet, 10% als ze het moeten vragen.',
+    fr: 'Un revenu exonéré de plus de 5 millions Kč, hérité ou donné, doit être signalé au fisc avant la date limite de déclaration, sauf s\'il peut le voir dans un registre public (un bien immobilier, par exemple). Si vous ne le signalez jamais, l\'amende est de 15% du montant : 0,1% si vous le faites en retard de vous-même, 10% s\'il doit vous le demander.',
   },
   'rule.property': {
     en: 'The tax on buying or receiving property was scrapped in 2020, so a home that is handed on costs no tax either.',
@@ -77,9 +77,9 @@ window.TAX_STRINGS = {
     fr: 'L\'impôt sur l\'achat ou la transmission d\'un bien immobilier a été supprimé en 2020 : un logement transmis ne coûte donc pas d\'impôt non plus.',
   },
   refNote: {
-    en: 'Not calculated: gifts to or from companies, gifts received as part of your own business, social and health insurance (not due on gifts), and tax discounts other than the basic one. Not confirmed: that the Kč 50,000 limit is per giver, not for all givers together.',
-    nl: 'Niet berekend: schenkingen van of aan bedrijven, schenkingen die je als zelfstandige voor je zaak krijgt, sociale en ziekteverzekering (niet verschuldigd op schenkingen), en andere belastingkortingen dan de basiskorting. Niet bevestigd: dat de grens van Kč 50.000 per schenker geldt, niet voor alle schenkers samen.',
-    fr: 'Non calculés : les dons de ou à des sociétés, les dons reçus pour votre propre activité, les assurances sociale et maladie (non dues sur les dons), et les réductions d\'impôt autres que celle de base. Non confirmé : que la limite de 50 000 Kč vaut par donateur, et pas pour tous les donateurs ensemble.',
+    en: 'Not calculated: gifts to or from companies, gifts received as part of your own business, social and health insurance (not due on gifts), and tax discounts other than the basic one.',
+    nl: 'Niet berekend: schenkingen van of aan bedrijven, schenkingen die je als zelfstandige voor je zaak krijgt, sociale en ziekteverzekering (niet verschuldigd op schenkingen), en andere belastingkortingen dan de basiskorting.',
+    fr: 'Non calculés : les dons de ou à des sociétés, les dons reçus pour votre propre activité, les assurances sociale et maladie (non dues sur les dons), et les réductions d\'impôt autres que celle de base.',
   },
   'line.inherit': { en: 'Inheritance received', nl: 'Ontvangen erfenis', fr: 'Héritage reçu' },
   'line.gift': { en: 'Gift received', nl: 'Ontvangen schenking', fr: 'Don reçu' },
@@ -92,7 +92,7 @@ window.TAX_STRINGS = {
   'line.credit': { en: 'Basic tax discount your other income didn\'t use', nl: 'Basiskorting die je andere inkomen niet gebruikte', fr: 'Réduction de base non utilisée par vos autres revenus' },
   'src.exempt': { en: 'Pohoda: inheritance exempt', nl: 'Pohoda: erfenis vrijgesteld', fr: 'Pohoda : succession exonérée' },
   'src.since2014': { en: 'Pohoda: inheritance and gift tax since 2014', nl: 'Pohoda: erf- en schenkbelasting sinds 2014', fr: 'Pohoda : succession et donation depuis 2014' },
-  'src.giftLimit': { en: 'Rulecalc: gift exemption limits', nl: 'Rulecalc: grenzen voor vrijgestelde schenkingen', fr: 'Rulecalc : limites d\'exonération des dons' },
+  'src.law': { en: 'Income Tax Act (sections 4a, 10, 38v)', nl: 'Wet op de inkomstenbelasting (artikels 4a, 10, 38v)', fr: 'Loi sur l\'impôt sur le revenu (articles 4a, 10, 38v)' },
   'src.limits': { en: 'Forvis Mazars: limits 2026', nl: 'Forvis Mazars: grenzen 2026', fr: 'Forvis Mazars : plafonds 2026' },
   disclaimer: {
     en: 'Only an estimate. Notary fees, debts and how an estate is split between heirs aren\'t included.',
@@ -101,30 +101,15 @@ window.TAX_STRINGS = {
   },
 
   // Known gaps
-  'gap.perGiver': {
-    en: 'The Kč 50,000 limit for one-off gifts is applied per giver and per year. It isn\'t confirmed that it is not a total for all givers.',
-    nl: 'De grens van Kč 50.000 voor eenmalige schenkingen geldt hier per schenker en per jaar. Het is niet bevestigd dat het geen totaal voor alle schenkers is.',
-    fr: 'La limite de 50 000 Kč pour les dons ponctuels est appliquée par donateur et par an. Il n\'est pas confirmé qu\'il ne s\'agit pas d\'un total pour tous les donateurs.',
+  'gap.household': {
+    en: 'A gift from someone you lived with is treated as tax-free. The law also asks that you ran the home or depended on that person.',
+    nl: 'Een schenking van iemand met wie je samenwoonde, geldt hier als belastingvrij. De wet vraagt ook dat je voor het huishouden zorgde of van die persoon afhing.',
+    fr: 'Un don d\'une personne avec qui vous viviez est traité comme sans impôt. La loi demande aussi que vous ayez tenu le foyer ou été à sa charge.',
   },
-  'gap.wholeTaxed': {
-    en: 'Above Kč 50,000, the whole gift is taxed, not just the part above. This comes from a second-hand source (Rulecalc).',
-    nl: 'Boven Kč 50.000 wordt de hele schenking belast, niet alleen het deel erboven. Dat komt uit een bron uit de tweede hand (Rulecalc).',
-    fr: 'Au-delà de 50 000 Kč, tout le don est imposé, pas seulement la part au-delà. Cela vient d\'une source de seconde main (Rulecalc).',
-  },
-  'gap.report': {
-    en: 'The duty to report tax-free gifts over 5 million Kč, and the fine of up to 15%, have no official source and weren\'t checked in the law.',
-    nl: 'De plicht om belastingvrije schenkingen boven Kč 5 miljoen te melden, en de boete tot 15%, hebben geen officiële bron en zijn niet nagekeken in de wet.',
-    fr: 'L\'obligation de déclarer les dons sans impôt de plus de 5 millions Kč, et l\'amende jusqu\'à 15%, n\'ont pas de source officielle et n\'ont pas été vérifiées dans la loi.',
-  },
-  'gap.siblings': {
-    en: 'Gifts from brothers, sisters, uncles, aunts, nephews and nieces are treated as tax-free. One source says brothers and sisters must also live with you.',
-    nl: 'Schenkingen van broers, zussen, ooms, tantes, neven en nichten gelden als belastingvrij. Eén bron zegt dat broers en zussen ook bij je moeten wonen.',
-    fr: 'Les dons des frères, sœurs, oncles, tantes, neveux et nièces sont traités comme sans impôt. Une source dit que les frères et sœurs doivent aussi vivre avec vous.',
-  },
-  'gap.inheritOthers': {
-    en: 'Rulecalc says an inheritance from someone who isn\'t family is taxed as income. This page follows section 4a of the Income Tax Act, which makes every heir tax-free.',
-    nl: 'Rulecalc zegt dat een erfenis van iemand die geen familie is, als inkomen belast wordt. Deze pagina volgt artikel 4a van de wet op de inkomstenbelasting, dat elke erfgenaam vrijstelt.',
-    fr: 'Rulecalc dit qu\'un héritage d\'une personne hors famille est imposé comme un revenu. Cette page suit l\'article 4a de la loi sur l\'impôt sur le revenu, qui exonère tout héritier.',
+  'gap.costs': {
+    en: 'The notary\'s fee for an estate isn\'t calculated.',
+    nl: 'Het loon van de notaris voor een erfenis wordt niet berekend.',
+    fr: 'Les honoraires du notaire pour une succession ne sont pas calculés.',
   },
   'gap.resident': {
     en: 'We assume you live in Czechia for tax purposes and your other income is taxed like a salary. People living abroad and gifts from abroad aren\'t covered.',

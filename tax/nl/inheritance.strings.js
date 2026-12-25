@@ -23,9 +23,9 @@ window.TAX_STRINGS = {
   more: { en: 'Pension rights, life insurance, recent gifts', nl: 'Pensioenrechten, levensverzekering, recente schenkingen', fr: 'Droits à pension, assurance vie, donations récentes' },
   pension: { en: 'Value of tax-exempt pension rights you receive', nl: 'Waarde van vrijgestelde pensioenrechten die je krijgt', fr: 'Valeur des droits à pension exonérés reçus' },
   pensionHint: {
-    en: 'A pension or regular payments you get as the surviving partner are not taxed. But half their value is taken off your €828 035 tax-free amount. That amount never goes below €213 915.',
-    nl: 'Een pensioen of periodieke uitkering die je als achterblijvende partner krijgt, is niet belast. Maar de helft van de waarde gaat af van je vrijstelling van € 828.035. Die wordt nooit lager dan € 213.915.',
-    fr: 'Une pension ou des versements réguliers que vous recevez comme partenaire survivant ne sont pas taxés. Mais la moitié de leur valeur est retirée de votre montant exonéré de 828 035 €. Ce montant ne descend jamais sous 213 915 €.',
+    en: 'A pension or regular payments you get as the surviving partner are not taxed. But half their value is taken off your €828 035 tax-free amount. That amount never goes below €213 915. Type in the value after 30% off for future income tax.',
+    nl: 'Een pensioen of periodieke uitkering die je als achterblijvende partner krijgt, is niet belast. Maar de helft van de waarde gaat af van je vrijstelling van € 828.035. Die wordt nooit lager dan € 213.915. Vul de waarde in na 30% aftrek voor latere inkomstenbelasting.',
+    fr: 'Une pension ou des versements réguliers que vous recevez comme partenaire survivant ne sont pas taxés. Mais la moitié de leur valeur est retirée de votre montant exonéré de 828 035 €. Ce montant ne descend jamais sous 213 915 €. Indiquez la valeur après 30% de moins pour l\'impôt futur.',
   },
   insurance: { en: 'Life insurance paid out to you', nl: 'Uitkering levensverzekering aan jou', fr: 'Assurance vie versée à vous' },
   insuranceHint: {
@@ -73,7 +73,7 @@ window.TAX_STRINGS = {
   'line.giftCredit': { en: 'Gift tax already paid', nl: 'Al betaalde schenkbelasting', fr: 'Droits de donation déjà payés' },
   'src.rates': { en: 'Belastingdienst: rates 2026', nl: 'Belastingdienst: tarieven erfbelasting 2026', fr: 'Belastingdienst : barème 2026' },
   'src.allow': { en: 'Belastingdienst: exemptions 2026', nl: 'Belastingdienst: vrijstellingen 2026', fr: 'Belastingdienst : abattements 2026' },
-  'src.jaar': { en: 'Belastingdienst: tax data 2026 (pension rule)', nl: 'Belastingdienst: fiscale jaargegevens 2026', fr: 'Belastingdienst : données fiscales 2026 (règle des pensions)' },
+  'src.pension': { en: 'Belastingdienst: survivor pensions 2026', nl: 'Belastingdienst: nabestaandenpensioen en erfbelasting 2026', fr: 'Belastingdienst : pensions de survie 2026' },
   'src.sw': { en: 'Successiewet 1956', nl: 'Successiewet 1956', fr: 'Successiewet 1956' },
   disclaimer: {
     en: 'Only an estimate. Not included: debts, funeral costs, how the estate is really split, the partner\'s right to claim the children\'s shares later, and the tax break for handing on a business.',
@@ -82,20 +82,25 @@ window.TAX_STRINGS = {
   },
 
   // Known gaps
-  'gap.draftData': {
-    en: `The pension rule and some 2026 amounts were checked against the Belastingdienst's 2026 tax figures, which were still a draft (October 2025).`,
-    nl: `De pensioenregel en enkele bedragen voor 2026 zijn nagekeken in de fiscale jaargegevens 2026 van de Belastingdienst, die nog een conceptversie waren (oktober 2025).`,
-    fr: `La règle des pensions et certains montants 2026 ont été vérifiés dans les chiffres fiscaux 2026 de la Belastingdienst, encore en version provisoire (octobre 2025).`,
-  },
   'gap.pensionValue': {
-    en: `You type in the value of the partner's pension rights yourself. The law works it out with life-expectancy tables, which are not used here.`,
-    nl: `Je vult de waarde van de pensioenrechten zelf in. De wet berekent die met tabellen over levensverwachting, die hier niet worden gebruikt.`,
-    fr: `Vous saisissez vous-même la valeur des droits à pension du partenaire. La loi la calcule avec des tables d'espérance de vie, non utilisées ici.`,
+    en: `You type in the value of the partner's pension rights yourself. The law multiplies the yearly pension by a factor for your age, then takes off 30% for future income tax. That table is not used here.`,
+    nl: `Je vult de waarde van de pensioenrechten zelf in. De wet vermenigvuldigt het jaarlijkse pensioen met een factor voor je leeftijd en trekt daar 30% af voor latere inkomstenbelasting. Die tabel wordt hier niet gebruikt.`,
+    fr: `Vous saisissez vous-même la valeur des droits à pension du partenaire. La loi multiplie la pension annuelle par un facteur lié à votre âge, puis retire 30% pour l'impôt futur. Ce tableau n'est pas utilisé ici.`,
   },
   'gap.parentShared': {
     en: `A parent always gets the full €62 110 tax-free. When both parents inherit, they have to share it, so each pays more than shown.`,
     nl: `Een ouder krijgt altijd de volledige € 62.110 vrijgesteld. Erven beide ouders, dan moeten ze die delen en betaalt elk meer dan getoond.`,
     fr: `Un parent reçoit toujours les 62 110 € exonérés en entier. Si les deux parents héritent, ils doivent les partager et chacun paie plus qu'affiché.`,
+  },
+  'gap.asOne': {
+    en: `If you and your partner both inherit from the same person, the tax office usually counts you as one heir. You then share one tax-free amount and one lower bracket. That is not calculated.`,
+    nl: `Erven jij en je partner allebei van dezelfde persoon, dan telt de Belastingdienst jullie meestal als één erfgenaam. Je deelt dan één vrijstelling en één lage schijf. Dat is niet berekend.`,
+    fr: `Si vous et votre partenaire héritez de la même personne, le fisc vous compte en général comme un seul héritier. Vous partagez alors un seul montant exonéré et une seule tranche basse. Ce n'est pas calculé.`,
+  },
+  'gap.next2027': {
+    en: `From 2027, a new "paper gift" (a gift promised on paper and only paid at death) no longer lowers the inheritance tax.`,
+    nl: `Vanaf 2027 verlaagt een nieuwe papieren schenking (beloofd op papier, pas betaald bij overlijden) de erfbelasting niet meer.`,
+    fr: `À partir de 2027, une nouvelle « donation sur papier » (promise par écrit et payée seulement au décès) ne réduit plus les droits de succession.`,
   },
   'gap.greatGrandchild': {
     en: `Great-grandchildren have no button of their own. They pay the grandchild rates, but only €2 769 is tax-free for them, not €26 230.`,

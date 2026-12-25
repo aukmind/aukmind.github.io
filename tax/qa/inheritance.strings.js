@@ -27,7 +27,7 @@ window.TAX_STRINGS = {
 
   'line.none': { en: 'No inheritance tax in Qatar', nl: 'Geen erfbelasting in Qatar', fr: 'Pas de droits de succession au Qatar' },
   'who.sharia.partner': { en: 'Sharia (Muslims): a widow gets 1/8 if there are children, 1/4 if not. A widower gets 1/4 or 1/2.', nl: 'Sharia (moslims): een weduwe krijgt 1/8 als er kinderen zijn, 1/4 als er geen zijn. Een weduwnaar krijgt 1/4 of 1/2.', fr: 'Charia (musulmans) : une veuve reçoit 1/8 s\'il y a des enfants, 1/4 sinon. Un veuf reçoit 1/4 ou 1/2.' },
-  'who.sharia.child': { en: 'Sharia: children get what is left once the fixed shares are paid out. A son gets twice as much as a daughter.', nl: 'Sharia: kinderen krijgen wat overblijft nadat de vaste delen zijn uitgedeeld. Een zoon krijgt twee keer zoveel als een dochter.', fr: 'Charia : les enfants reçoivent ce qui reste une fois les parts fixes versées. Un fils reçoit deux fois plus qu\'une fille.' },
+  'who.sharia.child': { en: 'Sharia: children get what is left once the fixed shares are paid out. A son gets twice as much as a daughter. If there is no son, one daughter gets 1/2 and several share 2/3.', nl: 'Sharia: kinderen krijgen wat overblijft nadat de vaste delen zijn uitgedeeld. Een zoon krijgt twee keer zoveel als een dochter. Is er geen zoon, dan krijgt één dochter 1/2 en delen er meerdere 2/3.', fr: 'Charia : les enfants reçoivent ce qui reste une fois les parts fixes versées. Un fils reçoit deux fois plus qu\'une fille. Sans fils, une fille seule reçoit 1/2 et plusieurs se partagent 2/3.' },
   'who.sharia.parent': { en: 'Sharia: each parent gets 1/6 if there are children, more if there are none.', nl: 'Sharia: elke ouder krijgt 1/6 als er kinderen zijn, meer als er geen zijn.', fr: 'Charia : chaque parent reçoit 1/6 s\'il y a des enfants, plus s\'il n\'y en a pas.' },
   'who.sharia.sibling': { en: 'Sharia: brothers and sisters only inherit if there is no son and no father.', nl: 'Sharia: broers en zussen erven alleen als er geen zoon en geen vader is.', fr: 'Charia : frères et sœurs n\'héritent que s\'il n\'y a ni fils ni père.' },
   'who.sharia.other': { en: 'Sharia: only through a will, for at most one third of everything left. It can\'t go to someone who already inherits, unless the other heirs agree.', nl: 'Sharia: alleen via een testament, voor hoogstens een derde van alles wat werd nagelaten. Het mag niet naar iemand die al erft, tenzij de andere erfgenamen akkoord gaan.', fr: 'Charia : seulement par testament, pour au plus un tiers de ce qui est laissé. Cela ne peut pas aller à quelqu\'un qui hérite déjà, sauf si les autres héritiers sont d\'accord.' },
@@ -39,9 +39,9 @@ window.TAX_STRINGS = {
 
   refNoneH: { en: 'What applies instead', nl: 'Wat in de plaats geldt', fr: 'Ce qui s\'applique à la place' },
   'ref.noTax': {
-    en: 'Qatar has no tax on inheriting and no tax on gifts, for Qataris and residents alike. There is no tax on wealth or property either. Putting a house or land in the heirs\' names only costs a registration fee, not a tax.',
-    nl: 'Qatar heeft geen belasting op erven en geen belasting op schenkingen, voor Qatarezen en inwoners. Er is ook geen belasting op vermogen of vastgoed. Een huis of grond op naam van de erfgenamen zetten kost alleen een registratiekost, geen belasting.',
-    fr: 'Le Qatar n\'a ni impôt sur les héritages ni impôt sur les donations, pour les Qatariens comme pour les résidents. Pas d\'impôt sur la fortune ou l\'immobilier non plus. Mettre une maison ou un terrain au nom des héritiers coûte seulement des frais d\'enregistrement, pas un impôt.',
+    en: 'Qatar has no tax on inheriting and no tax on gifts, for Qataris and residents alike. The Income Tax Law says it doesn\'t apply to inheritances, nor to the gain when you sell something you inherited. There is no tax on wealth or property either. Putting a house or land in the heirs\' names only costs a registration fee, not a tax.',
+    nl: 'Qatar heeft geen belasting op erven en geen belasting op schenkingen, voor Qatarezen en inwoners. De wet op de inkomstenbelasting zegt dat ze niet geldt voor erfenissen, en ook niet voor de winst als je iets verkoopt dat je erfde. Er is ook geen belasting op vermogen of vastgoed. Een huis of grond op naam van de erfgenamen zetten kost alleen een registratiekost, geen belasting.',
+    fr: 'Le Qatar n\'a ni impôt sur les héritages ni impôt sur les donations, pour les Qatariens comme pour les résidents. La loi sur l\'impôt sur le revenu dit qu\'elle ne s\'applique pas aux héritages, ni au gain quand vous vendez un bien hérité. Pas d\'impôt sur la fortune ou l\'immobilier non plus. Mettre une maison ou un terrain au nom des héritiers coûte seulement des frais d\'enregistrement, pas un impôt.',
   },
   'ref.sharia': {
     en: 'Muslims inherit under the Family Law (Law No. 22 of 2006). Sharia gives fixed shares to spouses, parents and daughters. The rest goes to sons and other male relatives, and a son gets twice what a daughter gets.',
@@ -69,6 +69,7 @@ window.TAX_STRINGS = {
     fr: 'Le Qatar ne taxe pas les héritages. Les frais de tribunal et d\'enregistrement pour régler une succession ne sont pas comptés.',
   },
 
+  'src.law': { en: 'Income Tax Law No. 24 of 2018: inheritances are outside the tax', nl: 'Wet op de inkomstenbelasting nr. 24 van 2018: erfenissen vallen buiten de belasting', fr: 'Loi n° 24 de 2018 sur l\'impôt sur le revenu : les héritages sont hors impôt' },
   'src.noTax': { en: 'PwC: Qatar, other taxes', nl: 'PwC: Qatar, andere belastingen', fr: 'PwC : Qatar, autres impôts' },
   'src.pit': { en: 'PwC: Qatar, taxes on personal income', nl: 'PwC: Qatar, belasting op persoonlijk inkomen', fr: 'PwC : Qatar, impôt sur le revenu des personnes' },
   disclaimer: {
@@ -77,9 +78,9 @@ window.TAX_STRINGS = {
     fr: 'Ceci n\'est qu\'une estimation. Pour votre cas, demandez à un juriste qatarien ou aux tribunaux.',
   },
   'gap.familyLaw': {
-    en: 'The Family Law rules (Law No. 22 of 2006), including how non-Muslims are treated, are written from memory and weren\'t checked against the text.',
-    nl: 'De regels van de familiewet (wet nr. 22 van 2006), ook die voor niet-moslims, zijn uit het geheugen geschreven en niet nagekeken in de tekst.',
-    fr: 'Les règles du Code de la famille (loi n° 22 de 2006), y compris pour les non-musulmans, sont écrites de mémoire et n\'ont pas été vérifiées dans le texte.',
+    en: 'The Family Law rules (Law No. 22 of 2006), including how non-Muslims are treated, could not be checked: the official legal site was out of reach. They follow the usual Sharia rules.',
+    nl: 'De regels van de familiewet (wet nr. 22 van 2006), ook die voor niet-moslims, konden we niet nakijken: de officiële wettensite was niet bereikbaar. Ze volgen de gewone sharia-regels.',
+    fr: 'Les règles du Code de la famille (loi n° 22 de 2006), y compris pour les non-musulmans, n\'ont pas pu être vérifiées : le site officiel des lois était inaccessible. Elles suivent les règles habituelles de la charia.',
   },
   'gap.shares': {
     en: 'The page doesn\'t work out the Sharia shares for you. Type in the amount you receive.',

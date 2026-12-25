@@ -9,11 +9,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
-  coupleHint: {
-    en: `Living together. With no income tax, being a couple changes nothing for tax. For an expat, a partner who doesn't work in Saudi Arabia counts as a dependant, and that costs a monthly fee.`,
-    nl: `Samenwonend. Zonder inkomstenbelasting verandert samenwonen niets aan de belasting. Voor een expat telt een partner die niet in Saudi-Arabië werkt als persoon ten laste, en dat kost elke maand een vergoeding.`,
-    fr: `En couple. Sans impôt sur le revenu, être en couple ne change rien côté impôt. Pour un expatrié, un partenaire qui ne travaille pas en Arabie saoudite compte comme personne à charge, ce qui coûte une redevance chaque mois.`,
+  'coupleHint': {
+    en: `Living together. There is no joint tax, so nothing changes for Saudis or freelancers. For an employed expat, a partner who doesn't work in Saudi Arabia costs a monthly fee.`,
+    nl: `Samenwonend. Er is geen gezamenlijke belasting, dus voor Saudiërs en zelfstandigen verandert er niets. Voor een expat in loondienst kost een partner die niet in Saudi-Arabië werkt elke maand een vergoeding.`,
+    fr: `En couple. Il n'y a pas d'imposition commune : rien ne change pour les Saoudiens ni les indépendants. Pour un expatrié salarié, un partenaire qui ne travaille pas en Arabie saoudite coûte une redevance chaque mois.`,
   },
   region: { en: `You are`, nl: `Jij bent`, fr: `Vous êtes` },
   'region.expat': { en: `Expat`, nl: `Expat`, fr: `Expatrié` },
@@ -21,7 +20,11 @@ window.TAX_STRINGS = {
   'region.natOld': { en: `Saudi, insured before`, nl: `Saudiër, al eerder verzekerd`, fr: `Saoudien, assuré avant` },
   vatStandard: { en: `(Saudi standard rate is 15%)`, nl: `(het normale tarief in Saudi-Arabië is 15%)`, fr: `(le taux normal en Arabie saoudite est de 15%)` },
   'refWage.min': { en: `Saudi minimum`, nl: `Minimum Saudiërs`, fr: `Minimum saoudien` },
-  'refWage.avg': { en: `Average Saudi, private sector`, nl: `Gemiddelde Saudiër, privésector`, fr: `Moyenne saoudienne, privé` },
+  'refWage.avg': {
+    en: `Average Saudi`,
+    nl: `Gemiddelde Saudiër`,
+    fr: `Moyenne des Saoudiens`,
+  },
 
   // Minister mode
   ministerOn: { en: `💼 I HOLD PUBLIC OFFICE`, nl: `💼 IK BEKLEED EEN OPENBAAR AMBT`, fr: `💼 J'OCCUPE UNE FONCTION PUBLIQUE` },
@@ -83,35 +86,150 @@ window.TAX_STRINGS = {
     fr: links => `Survolez un nom pour les détails, cliquez dessus pour zoomer. La paie est annuelle, affichée par mois sur le graphique (annuel ÷ 12). Chaque personne est placée là où un salarié garderait le même montant. La paie des ministres n'est pas publiée ; voir ${links}.`,
   },
   'src.pol.min': { en: `Wikipedia, citing Al Arabiya (2016)`, nl: `Wikipedia, naar Al Arabiya (2016)`, fr: `Wikipédia, d'après Al Arabiya (2016)` },
-  bracketTop: { en: `GOSI ceiling`, nl: `GOSI-plafond`, fr: `plafond GOSI` },
+  'f.eyebrow': {
+    en: `Saudi Arabia · 2026 · freelancer`,
+    nl: `Saudi-Arabië · 2026 · zelfstandige`,
+    fr: `Arabie saoudite · 2026 · indépendant`,
+  },
+  'zone.floor': {
+    en: `GOSI starts to count`,
+    nl: `GOSI begint te tellen`,
+    fr: `La GOSI commence à compter`,
+  },
+  'zoneTitle.floor': {
+    en: (z => `Why the step at ${z.from}?`),
+    nl: (z => `Waarom de sprong bij ${z.from}?`),
+    fr: (z => `Pourquoi la marche à ${z.from} ?`),
+  },
+  'zoneBody.floor': {
+    en: ((z, min) => `GOSI works with at least ${min} a month, even if you earn less. Below that, a raise changes nothing to the contributions. Above it, every extra riyal counts, for you and for your employer.`),
+    nl: ((z, min) => `GOSI rekent met minstens ${min} per maand, ook als je minder verdient. Daaronder verandert opslag niets aan de bijdragen. Daarboven telt elke extra riyal mee, voor jou en voor je werkgever.`),
+    fr: ((z, min) => `La GOSI compte au moins ${min} par mois, même si vous gagnez moins. En dessous, une hausse ne change rien aux cotisations. Au-dessus, chaque riyal en plus compte, pour vous et pour votre employeur.`),
+  },
+  'zone.cap': {
+    en: `GOSI ceiling`,
+    nl: `GOSI-plafond`,
+    fr: `Plafond GOSI`,
+  },
+  'zoneTitle.cap': {
+    en: (z => `Why does it drop at ${z.from}?`),
+    nl: (z => `Waarom daalt het bij ${z.from}?`),
+    fr: (z => `Pourquoi la baisse à ${z.from} ?`),
+  },
+  'zoneBody.cap': {
+    en: ((z, max, kind) => `GOSI counts at most ${max} a month. ` + (kind === 'expat' ? `Above that, your employer's accident insurance stops growing. The monthly fees for expats are fixed amounts, so nothing at all is taken from a raise.` : kind === 'gosi' ? `Above that, your optional pension contribution stops growing. Only zakat still follows your turnover.` : `Above that, your contributions and your employer's stop growing. All of a raise is yours, until you spend it and pay VAT.`)),
+    nl: ((z, max, kind) => `GOSI telt hoogstens ${max} per maand. ` + (kind === 'expat' ? `Daarboven stijgt de ongevallenverzekering van je werkgever niet meer. De maandelijkse vergoedingen voor expats zijn vaste bedragen, dus van opslag gaat niets meer af.` : kind === 'gosi' ? `Daarboven stijgt je vrijwillige pensioenbijdrage niet meer. Enkel zakat volgt je omzet nog.` : `Daarboven stijgen jouw bijdragen en die van je werkgever niet meer. Opslag is helemaal voor jou, tot je hem uitgeeft en btw betaalt.`)),
+    fr: ((z, max, kind) => `La GOSI compte au plus ${max} par mois. ` + (kind === 'expat' ? `Au-delà, l'assurance accidents payée par votre employeur n'augmente plus. Les redevances mensuelles des expatriés sont des montants fixes : une hausse n'est donc plus taxée du tout.` : kind === 'gosi' ? `Au-delà, votre cotisation retraite volontaire n'augmente plus. Seule la zakat suit encore votre chiffre d'affaires.` : `Au-delà, vos cotisations et celles de votre employeur n'augmentent plus. Toute la hausse est pour vous, jusqu'à ce que vous la dépensiez et payiez la TVA.`)),
+  },
+
+  // Freelance
+  'fl.saudi': {
+    en: `Saudi`,
+    nl: `Saudiër`,
+    fr: `Saoudien`,
+  },
+  'fl.gosi': {
+    en: `Saudi + pension`,
+    nl: `Saudiër + pensioen`,
+    fr: `Saoudien + retraite`,
+  },
+  'fl.foreign': {
+    en: `Foreigner`,
+    nl: `Buitenlander`,
+    fr: `Étranger`,
+  },
+  'flHint.saudi': {
+    en: `Freelance certificate, zakat only. No income tax and no compulsory pension.`,
+    nl: `Freelancecertificaat, enkel zakat. Geen inkomstenbelasting en geen verplicht pensioen.`,
+    fr: `Certificat d'indépendant, zakat seulement. Pas d'impôt sur le revenu ni de retraite obligatoire.`,
+  },
+  'flHint.gosi': {
+    en: `Same, with the optional GOSI pension. Only for Saudis insured before 3 July 2024.`,
+    nl: `Hetzelfde, met het vrijwillige GOSI-pensioen. Enkel voor Saudiërs die voor 3 juli 2024 verzekerd waren.`,
+    fr: `Pareil, avec la retraite volontaire de la GOSI. Seulement pour les Saoudiens assurés avant le 3 juillet 2024.`,
+  },
+  'flHint.foreign': {
+    en: `Foreigner with Premium Residency: 20% income tax on profit. An ordinary work permit is not enough.`,
+    nl: `Buitenlander met Premium Residency: 20% inkomstenbelasting op de winst. Een gewone werkvergunning volstaat niet.`,
+    fr: `Étranger avec la Premium Residency : 20% d'impôt sur le bénéfice. Un permis de travail ordinaire ne suffit pas.`,
+  },
+  'flTip.saudi': {
+    en: `You work with the freelance certificate of the Ministry of Human Resources. You keep no formal accounts, so the tax office (ZATCA) estimates your zakat from your turnover. Citizens of other Gulf countries are treated like Saudis for zakat.`,
+    nl: `Je werkt met het freelancecertificaat van het ministerie van Human Resources. Je houdt geen formele boekhouding bij, dus schat de belastingdienst (ZATCA) je zakat op basis van je omzet. Burgers van andere Golfstaten worden voor zakat behandeld als Saudiërs.`,
+    fr: `Vous travaillez avec le certificat d'indépendant du ministère des Ressources humaines. Vous ne tenez pas de comptabilité formelle : le fisc (ZATCA) estime donc votre zakat d'après votre chiffre d'affaires. Pour la zakat, les citoyens des autres pays du Golfe sont traités comme des Saoudiens.`,
+  },
+  'flTip.gosi': {
+    en: `Zakat, plus a pension you choose to pay for: 18% of the income you declare to GOSI. The old law lets freelancers do this. The 2024 law only keeps it for Saudis who work abroad, at 22%, so newcomers on the labour market cannot join.`,
+    nl: `Zakat, plus een pensioen waarvoor je zelf kiest: 18% van het inkomen dat je aan GOSI opgeeft. De oude wet laat zelfstandigen dit doen. De wet van 2024 behoudt het enkel voor Saudiërs die in het buitenland werken, aan 22%. Nieuwkomers op de arbeidsmarkt kunnen dus niet instappen.`,
+    fr: `La zakat, plus une retraite que vous choisissez de payer : 18% du revenu que vous déclarez à la GOSI. L'ancienne loi le permet aux indépendants. La loi de 2024 ne le garde que pour les Saoudiens qui travaillent à l'étranger, à 22%. Les nouveaux venus sur le marché du travail ne peuvent donc pas y entrer.`,
+  },
+  'flTip.foreign': {
+    en: `With an ordinary residence permit you may only work for your sponsor. To work for yourself you need Premium Residency or an investor licence. Then you pay 20% income tax on your profit instead of zakat. The page assumes Premium Residency, with no monthly fee for you or your family. Its price is not counted.`,
+    nl: `Met een gewone verblijfsvergunning mag je enkel voor je sponsor werken. Om voor jezelf te werken heb je Premium Residency of een investeerderslicentie nodig. Dan betaal je 20% inkomstenbelasting op je winst in plaats van zakat. De pagina gaat uit van Premium Residency, zonder maandelijkse vergoeding voor jou of je gezin. De prijs ervan is niet meegeteld.`,
+    fr: `Avec un titre de séjour ordinaire, vous ne pouvez travailler que pour votre sponsor. Pour travailler à votre compte, il faut la Premium Residency ou une licence d'investisseur. Vous payez alors 20% d'impôt sur votre bénéfice au lieu de la zakat. La page suppose la Premium Residency, sans redevance mensuelle pour vous ni votre famille. Son prix n'est pas compté.`,
+  },
+  'comp.zk': {
+    en: `Zakat`,
+    nl: `Zakat`,
+    fr: `Zakat`,
+  },
+  'comp.sf': {
+    en: `Optional GOSI pension`,
+    nl: `Vrijwillig GOSI-pensioen`,
+    fr: `Retraite GOSI volontaire`,
+  },
+  'comp.ir': {
+    en: `Income tax`,
+    nl: `Inkomstenbelasting`,
+    fr: `Impôt sur le revenu`,
+  },
+  'tip.zk': {
+    en: (min => `Zakat is 2.5% of your wealth in the business, not of your income. Without formal accounts, ZATCA estimates that wealth from your sales: one eighth of them as capital, plus 15% as profit. You pay at least ${min} a year.`),
+    nl: (min => `Zakat is 2,5% van je vermogen in de zaak, niet van je inkomen. Zonder formele boekhouding schat ZATCA dat vermogen op basis van je omzet: een achtste ervan als kapitaal, plus 15% als winst. Je betaalt minstens ${min} per jaar.`),
+    fr: (min => `La zakat, c'est 2,5% de votre patrimoine dans l'activité, pas de votre revenu. Sans comptabilité formelle, ZATCA estime ce patrimoine d'après vos ventes : un huitième comme capital, plus 15% comme bénéfice. Vous payez au moins ${min} par an.`),
+  },
+  'tip.zkCap': {
+    en: (n => `Capital: turnover ÷ ${n}`),
+    nl: (n => `Kapitaal: omzet ÷ ${n}`),
+    fr: (n => `Capital : chiffre d'affaires ÷ ${n}`),
+  },
+  'tip.zkProfit': {
+    en: (p => `Profit: ${p} of turnover`),
+    nl: (p => `Winst: ${p} van de omzet`),
+    fr: (p => `Bénéfice : ${p} du chiffre d'affaires`),
+  },
+  'tip.zkBase': {
+    en: `Zakat base`,
+    nl: `Zakatbasis`,
+    fr: `Base de la zakat`,
+  },
+  'tip.sf': {
+    en: (max => `You choose to pay this. It is 18% of the income you declare to GOSI, all paid by you, and it builds up your pension. There is no unemployment insurance with it. Here everything left after zakat is declared, up to ${max} a month.`),
+    nl: (max => `Je kiest zelf om dit te betalen. Het is 18% van het inkomen dat je aan GOSI opgeeft, helemaal door jou betaald, en je bouwt er pensioen mee op. Er hoort geen werkloosheidsverzekering bij. Hier geef je alles op wat na zakat overblijft, tot ${max} per maand.`),
+    fr: (max => `C'est vous qui choisissez de payer. C'est 18% du revenu que vous déclarez à la GOSI, entièrement à votre charge, et cela construit votre retraite. Il n'y a pas d'assurance chômage avec. Ici, tout ce qui reste après la zakat est déclaré, jusqu'à ${max} par mois.`),
+  },
+  'tip.ir': {
+    en: `Foreigners who run their own business pay 20% on their profit, from the first riyal. There are no brackets and no tax-free amount. The page counts all of your turnover as profit. If you keep no proper books, ZATCA can estimate your profit: at least 20% of turnover for professions such as doctors, lawyers and engineers.`,
+    nl: `Buitenlanders met een eigen zaak betalen 20% op hun winst, vanaf de eerste riyal. Er zijn geen schijven en geen belastingvrij bedrag. De pagina telt je hele omzet als winst. Houd je geen goede boekhouding bij, dan kan ZATCA je winst schatten: minstens 20% van de omzet voor beroepen zoals artsen, advocaten en ingenieurs.`,
+    fr: `Les étrangers à leur compte paient 20% sur leur bénéfice, dès le premier riyal. Il n'y a ni tranches ni montant exonéré. La page compte tout votre chiffre d'affaires comme bénéfice. Sans vraie comptabilité, ZATCA peut estimer votre bénéfice : au moins 20% du chiffre d'affaires pour des métiers comme médecin, avocat ou ingénieur.`,
+  },
+  'tip.profit': {
+    en: `Profit (all of your turnover)`,
+    nl: `Winst (je hele omzet)`,
+    fr: `Bénéfice (tout votre chiffre d'affaires)`,
+  },
+  'f.tip.joint': {
+    en: `Being a couple changes nothing for a freelancer. Zakat and the 20% tax look only at your own business. A foreigner with Premium Residency pays no monthly fee for family members.`,
+    nl: `Een koppel zijn verandert niets voor een zelfstandige. Zakat en de belasting van 20% kijken enkel naar je eigen zaak. Een buitenlander met Premium Residency betaalt geen maandelijkse vergoeding voor gezinsleden.`,
+    fr: `Être en couple ne change rien pour un indépendant. La zakat et l'impôt de 20% ne regardent que votre propre activité. Un étranger avec la Premium Residency ne paie pas de redevance mensuelle pour sa famille.`,
+  },
+  'f.tip.net': {
+    en: (k => `What you keep over the year: your turnover minus ${k === 'foreign' ? 'the 20% income tax' : k === 'gosi' ? 'zakat and your optional pension' : 'zakat'}.`),
+    nl: (k => `Wat je over het jaar overhoudt: je omzet min ${k === 'foreign' ? 'de 20% inkomstenbelasting' : k === 'gosi' ? 'zakat en je vrijwillige pensioen' : 'zakat'}.`),
+    fr: (k => `Ce qui vous reste sur l'année : votre chiffre d'affaires moins ${k === 'foreign' ? "les 20% d'impôt sur le revenu" : k === 'gosi' ? 'la zakat et votre retraite volontaire' : 'la zakat'}.`),
+  },
   chartTitle: { en: `Charges and buying power at each salary level`, nl: `Heffingen en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Charge rate per salary chart`, nl: `Grafiek van het heffingspercentage per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: () => `What happens at low pay?`,
-    nl: () => `Wat gebeurt er bij een laag loon?`,
-    fr: () => `Que se passe-t-il aux bas salaires ?`,
-  },
-  trapBody: {
-    en: (a, levy, dep) => `There is no income tax, and no benefit for low earners that you could lose by earning more. For Saudis the share is the same at every pay level: GOSI takes the same percentage of each riyal, counted on at least SAR 1,500 a month. For expats it works the other way. The employer pays ${levy} a month for each foreign worker, and you pay ${dep} a month for each family member on your permit. These are fixed amounts, so they hurt most on low pay. There is no general minimum wage. A Saudi must earn at least ${a} a month to count fully in Nitaqat, the rule that makes firms hire a share of Saudis.`,
-    nl: (a, levy, dep) => `Er is geen inkomstenbelasting, en geen uitkering voor lage lonen die je kwijtraakt als je meer verdient. Voor Saudiërs is het deel op elk loonniveau gelijk: GOSI neemt hetzelfde percentage van elke riyal, gerekend op minstens SAR 1.500 per maand. Voor expats werkt het andersom. De werkgever betaalt ${levy} per maand per buitenlandse werknemer, en jij betaalt ${dep} per maand per gezinslid op je vergunning. Dat zijn vaste bedragen, dus ze wegen het zwaarst op een laag loon. Er is geen algemeen minimumloon. Een Saudiër moet minstens ${a} per maand verdienen om volledig mee te tellen voor Nitaqat, de regel die bedrijven verplicht een deel Saudiërs aan te nemen.`,
-    fr: (a, levy, dep) => `Il n'y a pas d'impôt sur le revenu, ni d'aide aux bas salaires que vous perdriez en gagnant plus. Pour un Saoudien, la part est la même à tous les niveaux de salaire : la GOSI prend le même pourcentage de chaque riyal, calculé sur au moins 1 500 SAR par mois. Pour un expatrié, c'est l'inverse. L'employeur paie ${levy} par mois par travailleur étranger, et vous payez ${dep} par mois par membre de la famille inscrit sur votre titre de séjour. Ce sont des montants fixes, qui pèsent donc le plus sur les bas salaires. Il n'y a pas de salaire minimum général. Un Saoudien doit gagner au moins ${a} par mois pour compter pleinement dans Nitaqat, la règle qui oblige les entreprises à embaucher une part de Saoudiens.`,
-  },
-  topTitle: {
-    en: (top, end) => `Why does it drop above ${end}?`,
-    nl: (top, end) => `Waarom daalt het boven ${end}?`,
-    fr: (top, end) => `Pourquoi la baisse au-delà de ${end} ?`,
-  },
-  topBody: {
-    en: (top, end, kind) => kind === 'expat'
-      ? `GOSI only counts pay up to ${end}. Above that, the employer's 2% for accident-at-work insurance stops growing. The fee per foreign worker and the family fees are fixed amounts, so their share keeps shrinking as pay goes up.`
-      : `GOSI only counts pay up to ${end}. Above that, every extra riyal is yours, apart from VAT when you spend it.`,
-    nl: (top, end, kind) => kind === 'expat'
-      ? `GOSI telt het loon maar tot ${end}. Daarboven stijgt de 2% van de werkgever voor de verzekering tegen arbeidsongevallen niet meer. De vergoeding per buitenlandse werknemer en die per gezinslid zijn vaste bedragen, dus hun aandeel blijft krimpen naarmate het loon stijgt.`
-      : `GOSI telt het loon maar tot ${end}. Daarboven is elke extra riyal voor jou, behalve de btw als je hem uitgeeft.`,
-    fr: (top, end, kind) => kind === 'expat'
-      ? `La GOSI ne compte le salaire que jusqu'à ${end}. Au-delà, les 2% de l'employeur pour l'assurance accidents du travail n'augmentent plus. La redevance par travailleur étranger et celles par membre de la famille sont des montants fixes : leur part continue de baisser quand le salaire monte.`
-      : `La GOSI ne compte le salaire que jusqu'à ${end}. Au-delà, chaque riyal en plus est pour vous, hors TVA quand vous le dépensez.`,
-  },
 
   // Components
   'comp.er': { en: `Employer GOSI contributions`, nl: `Werkgeversbijdragen GOSI`, fr: `Cotisations GOSI employeur` },
@@ -183,13 +301,13 @@ window.TAX_STRINGS = {
   refEyebrow: { en: `Rules used · 2026`, nl: `Gebruikte regels · 2026`, fr: `Règles utilisées · 2026` },
   'ref.noTax': {
     en: { h: `1 · No income tax`, li: [
-      `Salaries are not taxed, for Saudis or for expats. Zakat (a religious levy on wealth) is charged on businesses and their Saudi owners, not on salaries.`,
+      `Salaries are not taxed, for Saudis or for expats. Zakat (a religious levy on wealth) is charged on businesses and their Saudi owners, not on salaries. Foreigners only pay income tax if they run a business.`,
     ] },
     nl: { h: `1 · Geen inkomstenbelasting`, li: [
-      `Lonen worden niet belast, niet voor Saudiërs en niet voor expats. Zakat (een religieuze heffing op vermogen) geldt voor bedrijven en hun Saudische eigenaars, niet voor lonen.`,
+      `Lonen worden niet belast, niet voor Saudiërs en niet voor expats. Zakat (een religieuze heffing op vermogen) geldt voor bedrijven en hun Saudische eigenaars, niet voor lonen. Buitenlanders betalen enkel inkomstenbelasting als ze een eigen zaak hebben.`,
     ] },
     fr: { h: `1 · Pas d'impôt sur le revenu`, li: [
-      `Les salaires ne sont pas imposés, ni pour les Saoudiens ni pour les expatriés. La zakat (un prélèvement religieux sur la fortune) touche les entreprises et leurs propriétaires saoudiens, pas les salaires.`,
+      `Les salaires ne sont pas imposés, ni pour les Saoudiens ni pour les expatriés. La zakat (un prélèvement religieux sur la fortune) touche les entreprises et leurs propriétaires saoudiens, pas les salaires. Les étrangers ne paient l'impôt que s'ils ont leur propre activité.`,
     ] },
   },
   'ref.gosi': {
@@ -235,40 +353,48 @@ window.TAX_STRINGS = {
     en: { h: `5 · Expat levy and dependant fees`, li: [
       `Employer: <span class="num">SAR 800</span> a month for each foreign worker (SAR 700 if the firm has at least as many Saudis as expats).`,
       `Employee: <span class="num">SAR 400</span> a month for each family member on the residence permit (iqama).`,
+      `These are fixed amounts, so they weigh most on low pay.`,
     ] },
     nl: { h: `5 · Expatheffing en vergoeding personen ten laste`, li: [
       `Werkgever: <span class="num">SAR 800</span> per maand voor elke buitenlandse werknemer (SAR 700 als het bedrijf minstens evenveel Saudiërs als expats telt).`,
       `Werknemer: <span class="num">SAR 400</span> per maand voor elk gezinslid op de verblijfsvergunning (iqama).`,
+      `Dit zijn vaste bedragen, dus ze wegen het zwaarst op een laag loon.`,
     ] },
     fr: { h: `5 · Redevance expatriés et personnes à charge`, li: [
       `Employeur : <span class="num">800 SAR</span> par mois pour chaque travailleur étranger (700 SAR si l'entreprise compte au moins autant de Saoudiens que d'expatriés).`,
       `Salarié : <span class="num">400 SAR</span> par mois pour chaque membre de la famille inscrit sur le titre de séjour (iqama).`,
+      `Ce sont des montants fixes : ils pèsent le plus sur les bas salaires.`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `6 · Freelancers`, li: [`Saudis: zakat of <span class="num">2.5%</span>, on an estimated base of turnover ÷ 8 + 15% of turnover. At least <span class="num">SAR 500</span> a year.`, `Optional GOSI pension: <span class="num">18%</span> of the income you declare, only if you were insured before 3 July 2024.`, `Foreigners: <span class="num">20%</span> income tax on profit. An ordinary residence permit does not allow freelance work.`, `Clients pay you VAT on top. You pass it on to the tax office, so it is not in your turnover.`] },
+    nl: { h: `6 · Zelfstandigen`, li: [`Saudiërs: zakat van <span class="num">2,5%</span>, op een geschatte basis van omzet ÷ 8 + 15% van de omzet. Minstens <span class="num">SAR 500</span> per jaar.`, `Vrijwillig GOSI-pensioen: <span class="num">18%</span> van het inkomen dat je opgeeft, enkel als je voor 3 juli 2024 verzekerd was.`, `Buitenlanders: <span class="num">20%</span> inkomstenbelasting op de winst. Een gewone verblijfsvergunning laat geen freelancewerk toe.`, `Klanten betalen je de btw bovenop. Je stort ze door aan de belastingdienst, dus ze zit niet in je omzet.`] },
+    fr: { h: `6 · Indépendants`, li: [`Saoudiens : zakat de <span class="num">2,5%</span>, sur une base estimée de chiffre d'affaires ÷ 8 + 15% du chiffre d'affaires. Au moins <span class="num">500 SAR</span> par an.`, `Retraite GOSI volontaire : <span class="num">18%</span> du revenu que vous déclarez, seulement si vous étiez assuré avant le 3 juillet 2024.`, `Étrangers : <span class="num">20%</span> d'impôt sur le bénéfice. Un titre de séjour ordinaire ne permet pas de travailler à son compte.`, `Vos clients paient la TVA en plus. Vous la reversez au fisc : elle n'est pas dans votre chiffre d'affaires.`] },
+  },
   'ref.vat': {
-    en: { h: `6 · VAT on spending`, li: [
+    en: { h: `7 · VAT on spending`, li: [
       `<span class="num">15%</span> since 1 July 2020 (5% from 2018). The page counts it on all your net pay, as if you spent all of it. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 15% that's 15 / 115 = <span class="num">13.04%</span> of what you pay at the till.`,
     ] },
-    nl: { h: `6 · Btw op uitgaven`, li: [
+    nl: { h: `7 · Btw op uitgaven`, li: [
       `<span class="num">15%</span> sinds 1 juli 2020 (5% vanaf 2018). De pagina rekent ze op je hele nettoloon, alsof je het helemaal uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 15% is dat 15 / 115 = <span class="num">13,04%</span> van wat je aan de kassa betaalt.`,
     ] },
-    fr: { h: `6 · TVA sur les dépenses`, li: [
+    fr: { h: `7 · TVA sur les dépenses`, li: [
       `<span class="num">15%</span> depuis le 1er juillet 2020 (5% dès 2018). La page la compte sur tout votre salaire net, comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 15%, cela fait 15 / 115 = <span class="num">13,04%</span> de ce que vous payez en caisse.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Public offices`, li: [
+    en: { h: `8 · Public offices`, li: [
       `Ministers: about <span class="num">SAR 496,500</span> a year (USD 132,400), reported in 2016 after a 20% pay cut. There is no official figure.`,
       `No income tax. We assume 9% of their pay goes to the civil servants' pension.`,
     ] },
-    nl: { h: `7 · Openbare ambten`, li: [
+    nl: { h: `8 · Openbare ambten`, li: [
       `Ministers: ongeveer <span class="num">SAR 496.500</span> per jaar (USD 132.400), gemeld in 2016 na een loonsverlaging van 20%. Er is geen officieel cijfer.`,
       `Geen inkomstenbelasting. We gaan ervan uit dat 9% van hun loon naar het ambtenarenpensioen gaat.`,
     ] },
-    fr: { h: `7 · Fonctions publiques`, li: [
+    fr: { h: `8 · Fonctions publiques`, li: [
       `Ministres : environ <span class="num">496 500 SAR</span> par an (132 400 USD), rapportés en 2016 après une baisse de 20% de leur paie. Il n'y a pas de chiffre officiel.`,
       `Pas d'impôt sur le revenu. On suppose que 9% de leur paie vont à la retraite des fonctionnaires.`,
     ] },
@@ -301,22 +427,73 @@ window.TAX_STRINGS = {
 
   'src.noTax': { en: `PwC: no personal income tax`, nl: `PwC: geen personenbelasting`, fr: `PwC : pas d'impôt sur le revenu` },
   'src.gosi': { en: `PwC: GOSI contributions`, nl: `PwC: GOSI-bijdragen`, fr: `PwC : cotisations GOSI` },
-  'src.newLaw': { en: `Rivermate: GOSI rates under the 2024 law`, nl: `Rivermate: GOSI-tarieven onder de wet van 2024`, fr: `Rivermate : taux GOSI sous la loi de 2024` },
+  'src.newLaw': {
+    en: `Employsome: GOSI rates under both laws, 2026`,
+    nl: `Employsome: GOSI-tarieven onder beide wetten, 2026`,
+    fr: `Employsome : taux GOSI sous les deux lois, 2026`,
+  },
   'src.vat': { en: `PwC: VAT at 15%`, nl: `PwC: btw van 15%`, fr: `PwC : TVA à 15%` },
   'src.zatca': { en: `ZATCA: taxes`, nl: `ZATCA: belastingen`, fr: `ZATCA : impôts` },
-  'src.wages': { en: `Rivermate: average Saudi private-sector salary`, nl: `Rivermate: gemiddeld loon Saudiërs in de privésector`, fr: `Rivermate : salaire moyen des Saoudiens du privé` },
-  'src.minWage': { en: `Wikipedia: minimum wages`, nl: `Wikipedia: minimumlonen`, fr: `Wikipédia : salaires minimaux` },
-  'src.mol': { en: `Ministry of Human Resources`, nl: `Ministerie van Human Resources`, fr: `Ministère des Ressources humaines` },
+  'src.wages': {
+    en: `Okaz: average wage of Saudis (GASTAT)`,
+    nl: `Okaz: gemiddeld loon van Saudiërs (GASTAT)`,
+    fr: `Okaz : salaire moyen des Saoudiens (GASTAT)`,
+  },
+  'src.minWage': {
+    en: `Employsome: minimum wage for Saudis`,
+    nl: `Employsome: minimumloon voor Saudiërs`,
+    fr: `Employsome : salaire minimum des Saoudiens`,
+  },
+  'src.levy': {
+    en: `Sabbar: expat levy and dependant fee, 2026`,
+    nl: `Sabbar: expatheffing en vergoeding per gezinslid, 2026`,
+    fr: `Sabbar : redevance expatriés et personnes à charge, 2026`,
+  },
+  'src.levyEx': {
+    en: `Sabbar: who is exempt from the levy`,
+    nl: `Sabbar: wie vrijgesteld is van de heffing`,
+    fr: `Sabbar : qui est exempté de la redevance`,
+  },
+  'src.zakat': {
+    en: `ZATCA: guide to estimated zakat (Arabic)`,
+    nl: `ZATCA: gids over geschatte zakat (Arabisch)`,
+    fr: `ZATCA : guide de la zakat estimée (arabe)`,
+  },
+  'src.zakatReg': {
+    en: `ZATCA: zakat regulation (2024)`,
+    nl: `ZATCA: zakatreglement (2024)`,
+    fr: `ZATCA : règlement de la zakat (2024)`,
+  },
+  'src.vol': {
+    en: `Okaz: optional GOSI cover under both laws`,
+    nl: `Okaz: vrijwillige GOSI onder beide wetten`,
+    fr: `Okaz : GOSI volontaire sous les deux lois`,
+  },
+  'src.incomeTax': {
+    en: `PwC: 20% income tax and zakat`,
+    nl: `PwC: 20% inkomstenbelasting en zakat`,
+    fr: `PwC : 20% d'impôt et zakat`,
+  },
+  'src.taxReg': {
+    en: `ZATCA: income tax regulation (Arabic)`,
+    nl: `ZATCA: reglement inkomstenbelasting (Arabisch)`,
+    fr: `ZATCA : règlement de l'impôt sur le revenu (arabe)`,
+  },
+  'src.freelance': {
+    en: `Freelance certificate portal`,
+    nl: `Portaal freelancecertificaat`,
+    fr: `Portail du certificat d'indépendant`,
+  },
   'src.pol': { en: `Wikipedia: ministers' pay (Al Arabiya, 2016)`, nl: `Wikipedia: loon van ministers (Al Arabiya, 2016)`, fr: `Wikipédia : rémunération des ministres (Al Arabiya, 2016)` },
   'gap.noCheck': {
-    en: `This was researched without a web search engine. No result was compared with an official calculator (GOSI's contribution calculator).`,
-    nl: `Dit is onderzocht zonder zoekmachine. Geen enkel resultaat is vergeleken met een officiële rekenhulp (de bijdragecalculator van GOSI).`,
-    fr: `Ces recherches ont été faites sans moteur de recherche. Aucun résultat n'a été comparé à un calculateur officiel (le calculateur de cotisations de la GOSI).`,
+    en: `GOSI's own calculator could not be opened. The contributions match worked examples from a payroll guide for 2026 (SAR 15,000 a month, both laws).`,
+    nl: `De rekenhulp van GOSI zelf kon niet geopend worden. De bijdragen kloppen met voorbeelden uit een loongids voor 2026 (SAR 15.000 per maand, beide wetten).`,
+    fr: `Le calculateur de la GOSI n'a pas pu être ouvert. Les cotisations correspondent aux exemples d'un guide de paie pour 2026 (15 000 SAR par mois, les deux lois).`,
   },
   'gap.newGosi': {
-    en: `For Saudis insured since July 2024, the employee's share (10% pension, 0.75% SANED) is a guess based on a payroll firm saying the cost is "split 50/50" (medium confidence). The 10% that starts on 1 July 2026 is used for the whole year.`,
-    nl: `Voor Saudiërs die sinds juli 2024 verzekerd zijn, is het werknemersdeel (10% pensioen, 0,75% SANED) een inschatting, op basis van een loonbureau dat zegt dat de kost "50/50 verdeeld" wordt (matig betrouwbaar). De 10% die op 1 juli 2026 ingaat, geldt hier voor het hele jaar.`,
-    fr: `Pour les Saoudiens assurés depuis juillet 2024, la part du salarié (10% retraite, 0,75% SANED) est une estimation, tirée d'un gestionnaire de paie qui parle d'un coût « partagé 50/50 » (fiabilité moyenne). Les 10% qui démarrent le 1er juillet 2026 sont appliqués à toute l'année.`,
+    en: `For Saudis insured since July 2024, the 10% pension rate that started on 1 July 2026 is used for the whole year. It was 9.5% before that. It goes up to 10.5% on 1 July 2027.`,
+    nl: `Voor Saudiërs die sinds juli 2024 verzekerd zijn, geldt het pensioentarief van 10% dat op 1 juli 2026 inging hier voor het hele jaar. Daarvoor was het 9,5%. Op 1 juli 2027 stijgt het tot 10,5%.`,
+    fr: `Pour les Saoudiens assurés depuis juillet 2024, le taux de retraite de 10% en vigueur depuis le 1er juillet 2026 est appliqué à toute l'année. Il était de 9,5% avant. Il passe à 10,5% le 1er juillet 2027.`,
   },
   'gap.base': {
     en: `GOSI is worked out here on your whole gross. The law only counts basic pay plus housing allowance, so if you get other allowances the real amounts are lower. The minimum amounts counted (SAR 1,500 for Saudis, SAR 400 for expats) are from memory.`,
@@ -324,14 +501,29 @@ window.TAX_STRINGS = {
     fr: `La GOSI est calculée ici sur tout votre brut. La loi ne compte que le salaire de base et l'indemnité de logement : si vous avez d'autres primes, les vrais montants sont plus bas. Les montants minimaux pris en compte (1 500 SAR pour les Saoudiens, 400 SAR pour les expatriés) viennent de mémoire.`,
   },
   'gap.levy': {
-    en: `The fee per foreign worker (SAR 800 a month) and per family member (SAR 400 a month each) come from the 2020 rates, from memory. The lower SAR 700 fee, for firms with at least as many Saudis as expats, is not used.`,
-    nl: `De vergoeding per buitenlandse werknemer (SAR 800 per maand) en per gezinslid (SAR 400 per maand elk) komen uit de tarieven van 2020, uit het geheugen. De lagere vergoeding van SAR 700, voor bedrijven met minstens evenveel Saudiërs als expats, wordt niet gebruikt.`,
-    fr: `La redevance par travailleur étranger (800 SAR par mois) et par membre de la famille (400 SAR par mois chacun) viennent du barème de 2020, de mémoire. La redevance plus basse de 700 SAR, pour les entreprises comptant au moins autant de Saoudiens que d'expatriés, n'est pas utilisée.`,
+    en: `The fees (SAR 800 per foreign worker, SAR 400 per family member) come from 2026 guides, not from the ministry itself. Not modelled: the SAR 700 fee for firms with at least as many Saudis as expats, licensed factories (no fee since December 2025) and small firms (two to four expats free until 21 January 2027).`,
+    nl: `De vergoedingen (SAR 800 per buitenlandse werknemer, SAR 400 per gezinslid) komen uit gidsen van 2026, niet van het ministerie zelf. Niet berekend: de vergoeding van SAR 700 voor bedrijven met minstens evenveel Saudiërs als expats, erkende fabrieken (geen vergoeding sinds december 2025) en kleine bedrijven (twee tot vier expats gratis tot 21 januari 2027).`,
+    fr: `Les redevances (800 SAR par travailleur étranger, 400 SAR par membre de la famille) viennent de guides de 2026, pas du ministère lui-même. Non calculés : les 700 SAR des entreprises comptant au moins autant de Saoudiens que d'expatriés, les usines agréées (plus de redevance depuis décembre 2025) et les petites entreprises (deux à quatre expatriés gratuits jusqu'au 21 janvier 2027).`,
   },
   'gap.dependants': {
     en: `The family fee is counted for every child and for a partner without pay, all paid by the employee. The page doesn't ask whether the family really lives in Saudi Arabia, or who pays.`,
     nl: `De vergoeding per gezinslid telt voor elk kind en voor een partner zonder loon, allemaal betaald door de werknemer. De pagina vraagt niet of het gezin echt in Saudi-Arabië woont, of wie betaalt.`,
     fr: `La redevance familiale est comptée pour chaque enfant et pour un partenaire sans revenu, toutes payées par le salarié. La page ne demande pas si la famille vit vraiment en Arabie saoudite, ni qui paie.`,
+  },
+  'gap.flZakat': {
+    en: `Freelancers' zakat uses ZATCA's estimate for small businesses without accounts. With accounts, zakat is 2.5% of your real net business wealth, which can be much more or less. If your licence states a higher capital, that is the base. No source spells out how ZATCA treats holders of the freelance certificate.`,
+    nl: `De zakat van zelfstandigen volgt de schatting van ZATCA voor kleine zaken zonder boekhouding. Met een boekhouding is zakat 2,5% van je echte nettovermogen in de zaak, wat veel meer of minder kan zijn. Staat er een hoger kapitaal op je licentie, dan is dat de basis. Geen enkele bron zegt precies hoe ZATCA houders van het freelancecertificaat behandelt.`,
+    fr: `La zakat des indépendants suit l'estimation de ZATCA pour les petites activités sans comptabilité. Avec une comptabilité, la zakat est de 2,5% de votre vrai patrimoine net dans l'activité, ce qui peut donner beaucoup plus ou moins. Si votre licence indique un capital plus élevé, c'est lui la base. Aucune source ne précise comment ZATCA traite les titulaires du certificat d'indépendant.`,
+  },
+  'gap.flGosi': {
+    en: `The optional pension (18%, old law) comes from a newspaper comparing the two laws. In reality you choose the income you declare, so you can pay less. The SAR 45,000 ceiling is assumed to be the same as for employees.`,
+    nl: `Het vrijwillige pensioen (18%, oude wet) komt uit een krant die de twee wetten vergelijkt. In werkelijkheid kies je zelf het inkomen dat je opgeeft, dus je kunt minder betalen. We nemen aan dat het plafond van SAR 45.000 hetzelfde is als voor werknemers.`,
+    fr: `La retraite volontaire (18%, ancienne loi) vient d'un journal qui compare les deux lois. En réalité, vous choisissez le revenu déclaré, donc vous pouvez payer moins. On suppose que le plafond de 45 000 SAR est le même que pour les salariés.`,
+  },
+  'gap.flForeign': {
+    en: `For foreign freelancers, the 20% rate is confirmed. That an ordinary permit doesn't allow freelance work, and that Premium Residency is free of the monthly fees, is from memory. The price of Premium Residency (SAR 100,000 a year for the renewable one) is not counted, and neither are deductible expenses.`,
+    nl: `Voor buitenlandse zelfstandigen is het tarief van 20% bevestigd. Dat een gewone vergunning geen freelancewerk toelaat, en dat Premium Residency vrij is van de maandelijkse vergoedingen, komt uit het geheugen. De prijs van Premium Residency (SAR 100.000 per jaar voor de verlengbare) is niet meegeteld, en aftrekbare kosten ook niet.`,
+    fr: `Pour les indépendants étrangers, le taux de 20% est confirmé. Qu'un titre ordinaire ne permette pas de travailler à son compte, et que la Premium Residency soit libre des redevances mensuelles, vient de mémoire. Le prix de la Premium Residency (100 000 SAR par an pour la version renouvelable) n'est pas compté, ni les frais déductibles.`,
   },
   'gap.minPay': {
     en: `Ministers' pay, USD 132,400 a year (SAR 496,500), is a 2016 Al Arabiya figure after a 20% cut, found through Wikipedia (low confidence). The cut may have been undone since.`,
@@ -344,9 +536,9 @@ window.TAX_STRINGS = {
     fr: `Les ministres sont placés dans la retraite des fonctionnaires, avec 9% pour eux et 9% pour l'État, sur toute leur paie. C'est de mémoire et non confirmé.`,
   },
   'gap.wages': {
-    en: `The SAR 4,000 line is the least a Saudi must earn to count in Nitaqat (the rule that makes firms hire a share of Saudis). It is not a general minimum wage. The SAR 10,500 average is for Saudis in private companies, from a payroll firm's guide (low to medium confidence).`,
-    nl: `De lijn van SAR 4.000 is wat een Saudiër minstens moet verdienen om mee te tellen voor Nitaqat (de regel die bedrijven verplicht een deel Saudiërs aan te nemen). Het is geen algemeen minimumloon. Het gemiddelde van SAR 10.500 geldt voor Saudiërs in privébedrijven, uit de gids van een loonbureau (laag tot matig betrouwbaar).`,
-    fr: `La ligne de 4 000 SAR est le minimum qu'un Saoudien doit gagner pour compter dans Nitaqat (la règle qui oblige les entreprises à embaucher une part de Saoudiens). Ce n'est pas un salaire minimum général. La moyenne de 10 500 SAR concerne les Saoudiens des entreprises privées, tirée du guide d'un gestionnaire de paie (fiabilité faible à moyenne).`,
+    en: `The SAR 4,000 line is what a Saudi must earn to count fully in Nitaqat (the rule that makes firms hire a share of Saudis). It is not a general minimum wage, and some jobs have a higher one (SAR 8,000 for engineers). The SAR 11,103 average is for Saudis in private and public jobs, published with the figures for the end of 2025. Foreigners average SAR 4,131.`,
+    nl: `De lijn van SAR 4.000 is wat een Saudiër moet verdienen om volledig mee te tellen voor Nitaqat (de regel die bedrijven verplicht een deel Saudiërs aan te nemen). Het is geen algemeen minimumloon, en voor sommige beroepen ligt het hoger (SAR 8.000 voor ingenieurs). Het gemiddelde van SAR 11.103 geldt voor Saudiërs in de privésector en bij de overheid, gepubliceerd met de cijfers van eind 2025. Buitenlanders verdienen gemiddeld SAR 4.131.`,
+    fr: `La ligne de 4 000 SAR est ce qu'un Saoudien doit gagner pour compter pleinement dans Nitaqat (la règle qui oblige les entreprises à embaucher une part de Saoudiens). Ce n'est pas un salaire minimum général, et certains métiers ont un seuil plus haut (8 000 SAR pour les ingénieurs). La moyenne de 11 103 SAR concerne les Saoudiens du privé et du public, publiée avec les chiffres de fin 2025. Les étrangers gagnent en moyenne 4 131 SAR.`,
   },
   'gap.notIncl': {
     en: `Left out: the lump sum paid when a job ends, expats' health insurance and permit fees, the schemes for other Gulf citizens, and the rest of "What's not included".`,

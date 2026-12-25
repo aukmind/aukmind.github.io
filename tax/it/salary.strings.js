@@ -1,6 +1,7 @@
 window.TAX_STRINGS = {
   title: { en: `Italian Buying Power`, nl: `Italiaanse koopkracht`, fr: `Pouvoir d'achat en Italie` },
   eyebrow: { en: `Italy · income year 2026 · private-sector employee`, nl: `Italië · inkomstenjaar 2026 · werknemer in de privésector`, fr: `Italie · revenus 2026 · salarié du privé` },
+  'f.eyebrow': { en: `Italy · income year 2026 · freelancer`, nl: `Italië · inkomstenjaar 2026 · zelfstandige`, fr: `Italie · revenus 2026 · indépendant` },
   eyebrowMinister: { en: `Italy · income year 2026 · member of government`, nl: `Italië · inkomstenjaar 2026 · regeringslid`, fr: `Italie · revenus 2026 · membre du gouvernement` },
   lead: {
     en: `Every tax on an Italian salary in 2026, from what your employer pays to what you can buy: social security (INPS), income tax (IRPEF), the extra income tax of your region and comune, and the payslip bonuses for low pay.`,
@@ -9,11 +10,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Married or in a civil union. In Italy each person is taxed on their own pay. Being a couple only matters if one partner earns very little: then the other pays a bit less tax.`,
-    nl: `Getrouwd of geregistreerd partnerschap. In Italië betaalt ieder belasting op het eigen loon. Een koppel zijn telt alleen als een partner heel weinig verdient: dan betaalt de andere wat minder belasting.`,
-    fr: `Mariés ou unis civilement. En Italie, chacun est imposé sur son propre salaire. Être en couple ne compte que si l'un gagne très peu : l'autre paie alors un peu moins d'impôt.`,
+    en: `Married or in a civil union. In Italy each person is taxed on their own income. Being a couple only matters if one of you earns almost nothing: then the other pays up to 800 € less income tax a year.`,
+    nl: `Getrouwd of geregistreerd partnerschap. In Italië betaalt ieder belasting op het eigen inkomen. Een koppel zijn telt alleen als een van jullie bijna niets verdient: dan betaalt de andere tot 800 € per jaar minder inkomstenbelasting.`,
+    fr: `Mariés ou unis civilement. En Italie, chacun est imposé sur son propre revenu. Être en couple ne compte que si l'un de vous ne gagne presque rien : l'autre paie alors jusqu'à 800 € d'impôt en moins par an.`,
   },
   partsHint: {
     en: `Children under 21 no longer lower your income tax: a monthly child payment (assegno unico) replaced that. Some regions still take a little off their tax per child.`,
@@ -140,14 +140,14 @@ window.TAX_STRINGS = {
     fr: `Rémunération brute tout compris, fixée par le Conseil supérieur de la Banque à partir du 1er septembre 2023. Elle est revue tous les trois ans.`,
   },
   'polTipNote.enel': {
-    en: `3.66 million € for 2025 according to the company's pay report. About 7.9 million € if you add the value of shares he gets over several years (Cutillo & Partners study, via money.it). Pay at listed companies has no upper limit.`,
-    nl: `3,66 miljoen € voor 2025 volgens het loonverslag van het bedrijf. Ongeveer 7,9 miljoen € als je de waarde telt van de aandelen die hij over meerdere jaren krijgt (studie Cutillo & Partners, via money.it). Het loon bij beursgenoteerde bedrijven heeft geen bovengrens.`,
-    fr: `3,66 millions € pour 2025 selon le rapport de rémunération de la société. Environ 7,9 millions € en ajoutant la valeur des actions qu'il reçoit sur plusieurs années (étude Cutillo & Partners, via money.it). La rémunération dans les sociétés cotées n'a pas de plafond.`,
+    en: `Enel's own report for 2025: 5.99 million € in fixed pay, bonuses and benefits. 7.97 million € if you add the value of shares promised over several years. The range shows both. Pay at listed companies has no upper limit.`,
+    nl: `Het eigen verslag van Enel voor 2025: 5,99 miljoen € aan vast loon, bonussen en voordelen. 7,97 miljoen € met de waarde van aandelen die over meerdere jaren zijn beloofd. De vork toont beide. Het loon bij beursgenoteerde bedrijven heeft geen bovengrens.`,
+    fr: `Le rapport d'Enel pour 2025 : 5,99 millions € de fixe, primes et avantages. 7,97 millions € en ajoutant la valeur des actions promises sur plusieurs années. La fourchette montre les deux. La rémunération dans les sociétés cotées n'a pas de plafond.`,
   },
   'polTipNote.eni': {
-    en: `About 8.3 million € for 2025, including shares he gets over several years (Cutillo & Partners study, via money.it). Not checked against Eni's own report. Pay at listed companies has no upper limit.`,
-    nl: `Ongeveer 8,3 miljoen € voor 2025, met de aandelen die hij over meerdere jaren krijgt (studie Cutillo & Partners, via money.it). Niet nagekeken in Eni's eigen verslag. Het loon bij beursgenoteerde bedrijven heeft geen bovengrens.`,
-    fr: `Environ 8,3 millions € pour 2025, avec les actions qu'il reçoit sur plusieurs années (étude Cutillo & Partners, via money.it). Non vérifié dans le rapport d'Eni. La rémunération dans les sociétés cotées n'a pas de plafond.`,
+    en: `Eni's own report for 2025: 6.26 million € in fixed pay, bonuses and benefits. 8.40 million € if you add the value of shares promised over several years. The range shows both. Pay at listed companies has no upper limit.`,
+    nl: `Het eigen verslag van Eni voor 2025: 6,26 miljoen € aan vast loon, bonussen en voordelen. 8,40 miljoen € met de waarde van aandelen die over meerdere jaren zijn beloofd. De vork toont beide. Het loon bij beursgenoteerde bedrijven heeft geen bovengrens.`,
+    fr: `Le rapport d'Eni pour 2025 : 6,26 millions € de fixe, primes et avantages. 8,40 millions € en ajoutant la valeur des actions promises sur plusieurs années. La fourchette montre les deux. La rémunération dans les sociétés cotées n'a pas de plafond.`,
   },
   polNote: {
     en: links => `Hover a name for details, click to zoom in on it. Pay is per year, shown on the chart as the year's pay ÷ months paid. Members of government and parliament sit where an employee would take home the same net pay. The others sit at their gross pay. Public pay was limited to 240 000 € until the Constitutional Court struck down that fixed limit in 2025 (ruling 135/2025). See ${links} for MPs' pay.`,
@@ -159,26 +159,175 @@ window.TAX_STRINGS = {
   'src.pol.tech': { en: `Pagella Politica: ministers' pay`, nl: `Pagella Politica: loon van ministers`, fr: `Pagella Politica : paie des ministres` },
   'src.pol.pres': { en: `money.it: the President's allowance`, nl: `money.it: toelage van de president`, fr: `money.it : dotation du Président` },
   'src.pol.bdi': { en: `Banca d'Italia: Directorate pay (2023)`, nl: `Banca d'Italia: loon van het directorium (2023)`, fr: `Banca d'Italia : rémunération du Directoire (2023)` },
-  'src.pol.enel': { en: `money.it: best-paid CEOs 2026`, nl: `money.it: best betaalde CEO's 2026`, fr: `money.it : PDG les mieux payés 2026` },
-  'src.pol.eni': { en: `money.it: best-paid CEOs 2026`, nl: `money.it: best betaalde CEO's 2026`, fr: `money.it : PDG les mieux payés 2026` },
-  bracketTop: { en: `43% bracket`, nl: `schijf van 43%`, fr: `tranche à 43%` },
+  'src.pol.enel': { en: `Enel: pay report for 2025`, nl: `Enel: loonverslag 2025`, fr: `Enel : rapport de rémunération 2025` },
+  'src.pol.eni': { en: `Eni: pay report for 2025`, nl: `Eni: loonverslag 2025`, fr: `Eni : rapport de rémunération 2025` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: { en: (a, b) => `Why so bumpy between ${a} and ${b}?`, nl: (a, b) => `Waarom zo grillig tussen ${a} en ${b}?`, fr: (a, b) => `Pourquoi si heurté entre ${a} et ${b} ?` },
-  trapBody: {
-    en: (a, b, s15, s20, ex) => `Low pay gets three extras on the payslip, and each one ends with a jump. From ${a} you get the 1 200 € top-up (trattamento integrativo). It stops all at once at ${s15}. There, the tax-free cuneo bonus also drops from 5.3% to 4.8% of income. At ${s20} the cuneo bonus ends, and a 1 000 € tax cut takes its place. That cut fades out until ${b}: there, each extra euro you earn also costs you 12.5 cents of it.${ex ? ` Your comune charges no tax on incomes up to ${ex}. One euro more, and its tax applies to your whole income.` : ''}`,
-    nl: (a, b, s15, s20, ex) => `Lage lonen krijgen drie extra's op de loonstrook, en elk eindigt met een sprong. Vanaf ${a} krijg je de aanvulling van 1 200 € (trattamento integrativo). Die stopt in één keer bij ${s15}. Daar zakt ook de belastingvrije cuneo-premie van 5,3% naar 4,8% van het inkomen. Bij ${s20} stopt de cuneo-premie, en komt er een belastingkorting van 1 000 € in de plaats. Die korting verdwijnt geleidelijk tot ${b}: daar kost elke extra euro je ook 12,5 cent ervan.${ex ? ` Jouw comune heft niets op inkomens tot ${ex}. Eén euro meer, en haar belasting geldt op je hele inkomen.` : ''}`,
-    fr: (a, b, s15, s20, ex) => `Les bas salaires reçoivent trois coups de pouce sur la fiche de paie, et chacun finit par un saut. Dès ${a}, vous recevez le complément de 1 200 € (trattamento integrativo). Il s'arrête d'un coup à ${s15}. Là, la prime cuneo exonérée passe aussi de 5,3% à 4,8% du revenu. À ${s20}, la prime cuneo s'arrête et une baisse d'impôt de 1 000 € prend le relais. Elle s'efface jusqu'à ${b} : là, chaque euro gagné en plus vous en coûte aussi 12,5 centimes.${ex ? ` Votre comune ne prélève rien sur les revenus jusqu'à ${ex}. Un euro de plus, et son impôt porte sur tout votre revenu.` : ''}`,
+
+  // Zones
+  'zone.spouse': { en: `Spouse discount lost`, nl: `Partnerkorting weg`, fr: `Réduction conjoint perdue` },
+  'zoneTitle.spouse': { en: z => `What do you lose just before ${z.to}?`, nl: z => `Wat verlies je net voor ${z.to}?`, fr: z => `Que perdez-vous juste avant ${z.to} ?` },
+  'zoneBody.spouse': {
+    en: (z, lim, loss) => `As long as you earn ${lim} a year or less, your partner gets a tax discount because you depend on them. One euro more and the whole discount is gone: ${loss} a year. The page counts that loss as tax on your pay. Above it, nothing changes any more for your partner.`,
+    nl: (z, lim, loss) => `Zolang je ${lim} per jaar of minder verdient, krijgt je partner een belastingkorting omdat je ten laste bent. Eén euro meer en de hele korting is weg: ${loss} per jaar. De pagina telt dat verlies als belasting op jouw inkomen. Daarboven verandert er voor je partner niets meer.`,
+    fr: (z, lim, loss) => `Tant que vous gagnez ${lim} par an ou moins, votre conjoint a une réduction d'impôt parce que vous êtes à sa charge. Un euro de plus et toute la réduction disparaît : ${loss} par an. La page compte cette perte comme un impôt sur votre revenu. Au-delà, plus rien ne change pour votre conjoint.`,
   },
-  topTitle: {
-    en: (top, cap) => `Why the step at ${top}, and the drop at ${cap}?`,
-    nl: (top, cap) => `Waarom de sprong bij ${top}, en de daling bij ${cap}?`,
-    fr: (top, cap) => `Pourquoi la marche à ${top}, et la baisse à ${cap} ?`,
+  'zone.ti': { en: `Top-up starts`, nl: `Aanvulling begint`, fr: `Début du complément` },
+  'zoneTitle.ti': { en: z => `Why does the line dive just before ${z.to}?`, nl: z => `Waarom duikt de lijn net voor ${z.to}?`, fr: z => `Pourquoi la courbe plonge-t-elle juste avant ${z.to} ?` },
+  'zoneBody.ti': {
+    en: (z, amt, r1, r2, lim, loss) => `From ${z.to} on you get the whole top-up (trattamento integrativo) at once: ${amt} a year. A raise that takes you there brings in more than it costs. A bit further, above ${lim} of taxable income, the tax-free cuneo bonus drops from ${r1} to ${r2} of your income. That takes back about ${loss}.`,
+    nl: (z, amt, r1, r2, lim, loss) => `Vanaf ${z.to} krijg je de hele aanvulling (trattamento integrativo) in één keer: ${amt} per jaar. Opslag die je daar brengt, levert meer op dan hij kost. Iets verder, boven ${lim} belastbaar inkomen, zakt de belastingvrije cuneo-premie van ${r1} naar ${r2} van je inkomen. Dat neemt ongeveer ${loss} terug.`,
+    fr: (z, amt, r1, r2, lim, loss) => `À partir de ${z.to}, vous recevez tout le complément (trattamento integrativo) d'un coup : ${amt} par an. Une hausse qui vous y amène rapporte plus qu'elle ne coûte. Un peu plus loin, au-delà de ${lim} de revenu imposable, la prime cuneo exonérée passe de ${r1} à ${r2} de votre revenu. Cela reprend environ ${loss}.`,
   },
-  topBody: {
-    en: (top, cap, br) => `From ${top}, your taxed income goes above ${br}. Income tax jumps from 33% to 43%, and the employee tax discount is already gone. A bit higher, social security takes 1% more on pay above 56 224 €. From ${cap}, pension contributions stop at their ceiling (for anyone who started working after 1995). So the share taken from each extra euro falls.`,
-    nl: (top, cap, br) => `Vanaf ${top} komt je belast inkomen boven ${br}. De inkomstenbelasting springt van 33% naar 43%, en de belastingkorting voor werknemers is al weg. Iets hoger neemt de sociale zekerheid 1% extra op het loon boven 56 224 €. Vanaf ${cap} stoppen de pensioenbijdragen aan hun plafond (voor wie na 1995 begon te werken). Het deel dat van elke extra euro afgaat, daalt dus.`,
-    fr: (top, cap, br) => `À partir de ${top}, votre revenu imposé dépasse ${br}. L'impôt sur le revenu passe de 33% à 43%, et la réduction des salariés a déjà disparu. Un peu plus haut, la sécurité sociale prend 1% de plus sur le salaire au-delà de 56 224 €. À partir de ${cap}, les cotisations retraite s'arrêtent à leur plafond (pour ceux qui ont commencé à travailler après 1995). La part prise sur chaque euro en plus baisse donc.`,
+  'zone.owe': { en: `Income tax starts`, nl: `Belasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.owe': { en: z => `Why the bump just before ${z.to}?`, nl: z => `Waarom de piek net voor ${z.to}?`, fr: z => `Pourquoi la bosse juste avant ${z.to} ?` },
+  'zoneBody.owe': {
+    en: (z, r, loss, rate, ord) => `Up to ${r} of taxable income, your discounts cancel your income tax. Above it, each extra euro pays ${rate}. And once you owe any income tax, your region and your comune tax your whole income, not just the part above. Here that costs ${loss} a year at once. Some comuni wait until a higher income.${ord ? ' A bit further, an extra discount of 50 € for incomes from 11 000 to 17 000 € makes a small dip, then a small bump.' : ''}`,
+    nl: (z, r, loss, rate, ord) => `Tot ${r} belastbaar inkomen wissen je kortingen je inkomstenbelasting uit. Daarboven betaalt elke extra euro ${rate}. En zodra je inkomstenbelasting verschuldigd bent, belasten je regio en je comune je hele inkomen, niet alleen het deel erboven. Hier kost dat in één keer ${loss} per jaar. Sommige comuni wachten tot een hoger inkomen.${ord ? ' Iets verder zorgt een extra korting van 50 € voor inkomens van 11 000 tot 17 000 € voor een kleine dip en daarna een kleine piek.' : ''}`,
+    fr: (z, r, loss, rate, ord) => `Jusqu'à ${r} de revenu imposable, vos réductions annulent votre impôt sur le revenu. Au-delà, chaque euro en plus paie ${rate}. Et dès que vous devez de l'impôt sur le revenu, votre région et votre comune imposent tout votre revenu, pas seulement la part au-dessus. Ici, cela coûte ${loss} par an d'un coup. Certaines comuni attendent un revenu plus élevé.${ord ? ' Un peu plus loin, une réduction de 50 € en plus pour les revenus de 11 000 à 17 000 € crée un petit creux, puis une petite bosse.' : ''}`,
+  },
+  'zone.comEx': { en: `Comune tax starts`, nl: `Gemeentebelasting begint`, fr: `Début impôt communal` },
+  'zoneTitle.comEx': { en: z => `Why the bump just before ${z.to}?`, nl: z => `Waarom de piek net voor ${z.to}?`, fr: z => `Pourquoi la bosse juste avant ${z.to} ?` },
+  'zoneBody.comEx': {
+    en: (z, ex, loss) => `Your comune charges nothing on a taxable income up to ${ex}. One euro more and its tax applies to your whole income: ${loss} a year at once. Past that point, each extra euro only adds the normal rate.`,
+    nl: (z, ex, loss) => `Je comune heft niets op een belastbaar inkomen tot ${ex}. Eén euro meer en haar belasting geldt op je hele inkomen: ${loss} per jaar in één keer. Voorbij dat punt komt er per extra euro alleen het gewone tarief bij.`,
+    fr: (z, ex, loss) => `Votre comune ne prélève rien jusqu'à ${ex} de revenu imposable. Un euro de plus et son impôt porte sur tout votre revenu : ${loss} par an d'un coup. Passé ce point, chaque euro en plus n'ajoute que le taux normal.`,
+  },
+  'zone.s15': { en: `Top-up ends`, nl: `Aanvulling stopt`, fr: `Fin du complément` },
+  'zoneTitle.s15': { en: z => `What happens just before ${z.to}?`, nl: z => `Wat gebeurt er net voor ${z.to}?`, fr: z => `Que se passe-t-il juste avant ${z.to} ?` },
+  'zoneBody.s15': {
+    en: (z, r, amt, d1, d2, net, lost, left) => `Above ${r} of taxable income ${left ? `the top-up of ${amt} shrinks to ${left}` : `the top-up of ${amt} stops`}, and the cuneo bonus drops a little. But the employee discount jumps from ${d1} to ${d2}, which makes up for most of it.${left ? ' With the discount for your partner, your income tax falls back to zero, so the region and comune taxes stop too.' : ''} All together you ${lost ? 'lose' : 'gain'} ${net} a year at once. From here on, the employee discount shrinks with every extra euro, so a raise costs more than before.`,
+    nl: (z, r, amt, d1, d2, net, lost, left) => `Boven ${r} belastbaar inkomen ${left ? `krimpt de aanvulling van ${amt} tot ${left}` : `stopt de aanvulling van ${amt}`}, en zakt de cuneo-premie een beetje. Maar de werknemerskorting springt van ${d1} naar ${d2}, wat het meeste goedmaakt.${left ? ' Met de korting voor je partner valt je inkomstenbelasting terug op nul, dus stoppen ook de belastingen van regio en comune.' : ''} Alles samen ${lost ? 'verlies' : 'win'} je ${net} per jaar in één keer. Vanaf hier krimpt de werknemerskorting met elke extra euro, dus kost opslag meer dan ervoor.`,
+    fr: (z, r, amt, d1, d2, net, lost, left) => `Au-delà de ${r} de revenu imposable, ${left ? `le complément de ${amt} se réduit à ${left}` : `le complément de ${amt} s'arrête`} et la prime cuneo baisse un peu. Mais la réduction des salariés passe de ${d1} à ${d2}, ce qui compense presque tout.${left ? ' Avec la réduction pour votre conjoint, votre impôt retombe à zéro, donc les impôts de la région et de la comune s\'arrêtent aussi.' : ''} Au total, vous ${lost ? 'perdez' : 'gagnez'} ${net} par an d'un coup. À partir d'ici, la réduction des salariés diminue à chaque euro en plus : une hausse coûte donc plus qu'avant.`,
+  },
+  'zone.owe2': { en: `Income tax again`, nl: `Opnieuw belasting`, fr: `Impôt à nouveau` },
+  'zoneTitle.owe2': { en: z => `Why a second bump just before ${z.to}?`, nl: z => `Waarom een tweede piek net voor ${z.to}?`, fr: z => `Pourquoi une deuxième bosse juste avant ${z.to} ?` },
+  'zoneBody.owe2': {
+    en: (z, r, loss, rate) => `Your bigger employee discount and the one for your partner had brought your income tax back to zero. At ${r} of taxable income they no longer cover it, so you start paying again. The region and comune taxes come back with it, on your whole income: ${loss} a year at once. The last bit of top-up is gone too.`,
+    nl: (z, r, loss, rate) => `Je hogere werknemerskorting en die voor je partner hadden je inkomstenbelasting teruggebracht tot nul. Bij ${r} belastbaar inkomen volstaan ze niet meer, dus begin je weer te betalen. De belastingen van regio en comune komen mee terug, op je hele inkomen: ${loss} per jaar in één keer. Ook het laatste stukje aanvulling is weg.`,
+    fr: (z, r, loss, rate) => `Votre réduction de salarié plus élevée et celle pour votre conjoint avaient ramené votre impôt à zéro. À ${r} de revenu imposable, elles ne suffisent plus : vous recommencez à payer. Les impôts de la région et de la comune reviennent aussi, sur tout votre revenu : ${loss} par an d'un coup. Le dernier reste du complément disparaît également.`,
+  },
+  'zone.s20': { en: `Bonus becomes discount`, nl: `Premie wordt korting`, fr: `La prime devient réduction` },
+  'zoneTitle.s20': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.s20': {
+    en: (z, r, rate, det) => `Up to ${r} of taxable income, the cuneo bonus grows with your pay: ${rate} of each euro. Above it, a fixed tax discount of ${det} takes its place. You lose nothing at the switch, but the help no longer grows with a raise. At 25 000 €, a small extra discount of 65 € makes a short dip.`,
+    nl: (z, r, rate, det) => `Tot ${r} belastbaar inkomen groeit de cuneo-premie mee met je loon: ${rate} van elke euro. Daarboven komt er een vaste belastingkorting van ${det} in de plaats. Je verliest niets bij de overgang, maar de hulp groeit niet meer mee met opslag. Bij 25 000 € zorgt een kleine extra korting van 65 € voor een korte dip.`,
+    fr: (z, r, rate, det) => `Jusqu'à ${r} de revenu imposable, la prime cuneo augmente avec votre salaire : ${rate} de chaque euro. Au-delà, une réduction d'impôt fixe de ${det} la remplace. Vous ne perdez rien au passage, mais l'aide ne suit plus vos hausses. À 25 000 €, une petite réduction de 65 € en plus crée un court creux.`,
+  },
+  'zone.b28': { en: `Second tax rate`, nl: `Tweede tarief`, fr: `Deuxième taux` },
+  'zoneTitle.b28': { en: z => `Why the step at ${z.to}?`, nl: z => `Waarom de sprong bij ${z.to}?`, fr: z => `Pourquoi la marche à ${z.to} ?` },
+  'zoneBody.b28': {
+    en: (z, r, r1, r2, loss, reg) => `Above ${r} of taxable income, the income tax rate goes from ${r1} to ${r2}, while your tax discount keeps shrinking.${loss ? ` The regional tax (${reg}) also jumps there: people below this income pay a lower rate, and you lose that on your whole income. It costs ${loss} a year at once, which is the bump just before the step.` : ''} Past it, the rate stays at the higher level.`,
+    nl: (z, r, r1, r2, loss, reg) => `Boven ${r} belastbaar inkomen gaat het tarief van de inkomstenbelasting van ${r1} naar ${r2}, terwijl je belastingkorting blijft krimpen.${loss ? ` Ook de regionale belasting (${reg}) springt daar omhoog: wie minder verdient, betaalt een lager tarief, en dat verlies je op je hele inkomen. Dat kost in één keer ${loss} per jaar, de piek net voor de sprong.` : ''} Daarna blijft het tarief op het hogere niveau.`,
+    fr: (z, r, r1, r2, loss, reg) => `Au-delà de ${r} de revenu imposable, le taux de l'impôt passe de ${r1} à ${r2}, tandis que votre réduction continue de diminuer.${loss ? ` L'impôt régional (${reg}) saute aussi à cet endroit : en dessous, on paie un taux plus bas, et vous le perdez sur tout votre revenu. Cela coûte ${loss} par an d'un coup, d'où la bosse juste avant la marche.` : ''} Ensuite, le taux reste au niveau supérieur.`,
+  },
+  'zone.regCut': { en: `Regional tax jumps`, nl: `Regionale sprong`, fr: `Saut régional` },
+  'zoneTitle.regCut': { en: z => `Why the bump just before ${z.to}?`, nl: z => `Waarom de piek net voor ${z.to}?`, fr: z => `Pourquoi la bosse juste avant ${z.to} ?` },
+  'zoneBody.regCut': {
+    en: (z, r, loss, reg) => `The regional tax of ${reg} is lower for taxable incomes up to ${r}. One euro more and that advantage is gone in full: ${loss} a year at once. Past that point, the line goes back to its normal course.`,
+    nl: (z, r, loss, reg) => `De regionale belasting (${reg}) is lager voor belastbare inkomens tot ${r}. Eén euro meer en dat voordeel is helemaal weg: ${loss} per jaar in één keer. Voorbij dat punt loopt de lijn weer gewoon verder.`,
+    fr: (z, r, loss, reg) => `L'impôt régional (${reg}) est plus bas pour les revenus imposables jusqu'à ${r}. Un euro de plus et cet avantage disparaît en entier : ${loss} par an d'un coup. Passé ce point, la courbe reprend son cours normal.`,
+  },
+  'zone.cuneo': { en: `Cuneo discount fades`, nl: `Cuneo-korting krimpt`, fr: `La réduction cuneo fond` },
+  'zoneTitle.cuneo': { en: z => `Why does a raise cost so much between ${z.from} and ${z.to}?`, nl: z => `Waarom kost opslag zoveel tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi une hausse coûte-t-elle si cher entre ${z.from} et ${z.to} ?` },
+  'zoneBody.cuneo': {
+    en: (z, a, b, det, cents) => `The cuneo discount of ${det} fades out between ${a} and ${b} of taxable income. Each extra euro costs you ${cents} cents of it, on top of the usual taxes. On the way, at 35 000 €, the small extra discount of 65 € also ends. Past ${z.to} the discount is used up and a raise is taxed normally again.`,
+    nl: (z, a, b, det, cents) => `De cuneo-korting van ${det} verdwijnt geleidelijk tussen ${a} en ${b} belastbaar inkomen. Elke extra euro kost je er ${cents} cent van, bovenop de gewone belastingen. Onderweg, bij 35 000 €, stopt ook de kleine extra korting van 65 €. Voorbij ${z.to} is de korting op en wordt opslag weer gewoon belast.`,
+    fr: (z, a, b, det, cents) => `La réduction cuneo de ${det} s'efface entre ${a} et ${b} de revenu imposable. Chaque euro en plus vous en coûte ${cents} centimes, en plus des prélèvements habituels. En chemin, à 35 000 €, la petite réduction de 65 € s'arrête aussi. Au-delà de ${z.to}, il n'en reste rien et une hausse est à nouveau imposée normalement.`,
+  },
+  'zone.regDet': { en: `Regional discount ends`, nl: `Regiokorting stopt`, fr: `Fin réduction régionale` },
+  'zoneTitle.regDet': { en: z => `Why the bump just before ${z.to}?`, nl: z => `Waarom de piek net voor ${z.to}?`, fr: z => `Pourquoi la bosse juste avant ${z.to} ?` },
+  'zoneBody.regDet': {
+    en: (z, r, loss, reg) => `${reg} gives a discount on its regional tax up to ${r} of taxable income. One euro more and it is gone: ${loss} a year at once. The top income tax rate also starts here, but it hardly shows: the employee discount stops shrinking at the same income.`,
+    nl: (z, r, loss, reg) => `${reg} geeft een korting op de regionale belasting tot ${r} belastbaar inkomen. Eén euro meer en ze is weg: ${loss} per jaar in één keer. Ook het hoogste tarief van de inkomstenbelasting begint hier, maar dat zie je amper: de werknemerskorting stopt met krimpen bij hetzelfde inkomen.`,
+    fr: (z, r, loss, reg) => `Une réduction de l'impôt régional (${reg}) s'applique jusqu'à ${r} de revenu imposable. Un euro de plus et elle disparaît : ${loss} par an d'un coup. Le taux le plus haut de l'impôt commence aussi ici, mais cela se voit à peine : la réduction des salariés cesse de diminuer au même revenu.`,
+  },
+  'zone.b50': { en: `Top tax rate`, nl: `Hoogste tarief`, fr: `Taux le plus haut` },
+  'zoneTitle.b50': { en: z => `Why the step at ${z.to}?`, nl: z => `Waarom de sprong bij ${z.to}?`, fr: z => `Pourquoi la marche à ${z.to} ?` },
+  'zoneBody.b50': {
+    en: (z, r, r1, r2, loss, reg) => `Above ${r} of taxable income, the income tax rate goes from ${r1} to ${r2}. It is the last rate, so there is no higher step.${loss ? ` The discount on the regional tax (${reg}) also ends there: ${loss} a year at once.` : ''}`,
+    nl: (z, r, r1, r2, loss, reg) => `Boven ${r} belastbaar inkomen gaat het tarief van de inkomstenbelasting van ${r1} naar ${r2}. Dat is het laatste tarief, dus hoger komt er geen sprong meer.${loss ? ` Ook de korting op de regionale belasting (${reg}) stopt daar: ${loss} per jaar in één keer.` : ''}`,
+    fr: (z, r, r1, r2, loss, reg) => `Au-delà de ${r} de revenu imposable, le taux de l'impôt passe de ${r1} à ${r2}. C'est le dernier taux : il n'y a pas de marche plus haut.${loss ? ` La réduction de l'impôt régional (${reg}) s'arrête aussi là : ${loss} par an d'un coup.` : ''}`,
+  },
+  'zone.cap': { en: `Pension ceiling`, nl: `Pensioenplafond`, fr: `Plafond retraite` },
+  'zoneTitle.cap': { en: z => `Why does a raise cost less from ${z.from}?`, nl: z => `Waarom kost opslag minder vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle moins à partir de ${z.from} ?` },
+  'zoneBody.cap': {
+    en: (z, cap) => `Pension contributions stop at ${cap} of pay a year, yours and your employer's. This holds for anyone who started working after 1995. Above it, you pay more income tax because less is taken off first, but the total still falls. The extra pay earns no more state pension.`,
+    nl: (z, cap) => `Pensioenbijdragen stoppen bij ${cap} loon per jaar, die van jou en die van je werkgever. Dat geldt voor wie na 1995 begon te werken. Daarboven betaal je meer inkomstenbelasting omdat er vooraf minder afgaat, maar het totaal daalt toch. Het extra loon levert geen extra staatspensioen op.`,
+    fr: (z, cap) => `Les cotisations retraite s'arrêtent à ${cap} de salaire par an, les vôtres et celles de votre employeur. Cela vaut pour ceux qui ont commencé à travailler après 1995. Au-delà, vous payez plus d'impôt car moins de cotisations sont déduites, mais le total baisse quand même. Ce salaire en plus ne donne pas plus de retraite publique.`,
+  },
+  'zone.capOrd': { en: `INPS ceiling`, nl: `INPS-plafond`, fr: `Plafond INPS` },
+  'zoneTitle.capOrd': { en: z => `Why does extra turnover cost less from ${z.from}?`, nl: z => `Waarom kost extra omzet minder vanaf ${z.from}?`, fr: z => `Pourquoi le chiffre d'affaires en plus coûte-t-il moins à partir de ${z.from} ?` },
+  'zoneBody.capOrd': {
+    en: (z, cap, rate) => `Your INPS contribution of ${rate} stops at ${cap} of income a year. Above it you pay more income tax, because there is no contribution to take off first. But the total still falls. The extra income earns no more state pension.`,
+    nl: (z, cap, rate) => `Je INPS-bijdrage van ${rate} stopt bij ${cap} inkomen per jaar. Daarboven betaal je meer inkomstenbelasting, omdat er geen bijdrage meer vooraf afgaat. Maar het totaal daalt toch. Het extra inkomen levert geen extra staatspensioen op.`,
+    fr: (z, cap, rate) => `Votre cotisation INPS de ${rate} s'arrête à ${cap} de revenu par an. Au-delà, vous payez plus d'impôt, car il n'y a plus de cotisation à déduire. Mais le total baisse quand même. Ce revenu en plus ne donne pas plus de retraite publique.`,
+  },
+
+  // Freelance
+  'fl.forf': { en: `Flat tax (forfettario)`, nl: `Vlaktaks (forfettario)`, fr: `Impôt fixe (forfettario)` },
+  'fl.ord': { en: `Ordinary regime`, nl: `Gewoon stelsel`, fr: `Régime ordinaire` },
+  'flHint.forf': {
+    en: `One flat tax instead of income tax, up to 85 000 € of turnover a year. Consultant or developer paying into the INPS Gestione Separata.`,
+    nl: `Eén vast tarief in plaats van inkomstenbelasting, tot 85 000 € omzet per jaar. Consultant of ontwikkelaar die bijdraagt aan de Gestione Separata van INPS.`,
+    fr: `Un impôt à taux fixe au lieu de l'impôt sur le revenu, jusqu'à 85 000 € de chiffre d'affaires par an. Consultant ou développeur affilié à la Gestione Separata de l'INPS.`,
+  },
+  'flHint.ord': {
+    en: `Normal income tax plus the region and comune taxes. Used above 85 000 € of turnover, or with high expenses.`,
+    nl: `Gewone inkomstenbelasting plus de belastingen van regio en comune. Voor een omzet boven 85 000 €, of met hoge kosten.`,
+    fr: `Impôt sur le revenu normal, plus les impôts de la région et de la comune. Au-delà de 85 000 € de chiffre d'affaires, ou avec beaucoup de frais.`,
+  },
+  'flTip.forf': {
+    en: `The tax office counts 78% of your turnover as income, whatever you really spend. INPS takes 26.07% of that. What is left pays 15% tax, or 5% in the first five years of a new business (not counted here). There is no income tax, no region or comune tax and no VAT on your invoices. But you get no tax discounts either, not even for a partner who depends on you. Between 85 000 and 100 000 € you leave the scheme the next year. Above 100 000 € you leave at once. You can't use it if you also earned more than 35 000 € as an employee the year before.`,
+    nl: `De fiscus telt 78% van je omzet als inkomen, wat je ook echt uitgeeft. INPS neemt daar 26,07% van. Wat overblijft, betaalt 15% belasting, of 5% in de eerste vijf jaar van een nieuwe zaak (hier niet meegeteld). Je betaalt geen inkomstenbelasting, geen belasting aan regio of comune en rekent geen btw aan. Maar je krijgt ook geen belastingkortingen, zelfs niet voor een partner ten laste. Tussen 85 000 en 100 000 € verlaat je het stelsel het jaar erna. Boven 100 000 € meteen. Het mag niet als je het jaar ervoor ook meer dan 35 000 € als werknemer verdiende.`,
+    fr: `Le fisc compte 78% de votre chiffre d'affaires comme revenu, quels que soient vos vrais frais. L'INPS en prend 26,07%. Le reste paie 15% d'impôt, ou 5% les cinq premières années d'une nouvelle activité (non compté ici). Pas d'impôt sur le revenu, pas d'impôt de la région ni de la comune, pas de TVA sur vos factures. Mais aucune réduction d'impôt non plus, même pour un conjoint à charge. Entre 85 000 et 100 000 €, vous quittez le régime l'année suivante. Au-delà de 100 000 €, tout de suite. Il est fermé si vous avez aussi gagné plus de 35 000 € comme salarié l'année d'avant.`,
+  },
+  'flTip.ord': {
+    en: `You pay INPS 26.07% of your income, then normal income tax on the rest, plus the region and comune taxes. The discount for the self-employed is smaller than the one for employees, and there is no payslip bonus. Real business expenses come off your income, but this page assumes you have none.`,
+    nl: `Je betaalt INPS 26,07% van je inkomen, daarna gewone inkomstenbelasting op de rest, plus de belastingen van regio en comune. De korting voor zelfstandigen is kleiner dan die voor werknemers, en er is geen premie op de loonstrook. Echte beroepskosten gaan van je inkomen af, maar deze pagina gaat ervan uit dat je er geen hebt.`,
+    fr: `Vous payez à l'INPS 26,07% de votre revenu, puis l'impôt normal sur le reste, plus les impôts de la région et de la comune. La réduction des indépendants est plus petite que celle des salariés, et il n'y a pas de prime sur fiche de paie. Les vrais frais professionnels se déduisent, mais cette page suppose que vous n'en avez pas.`,
+  },
+  'comp.sf': { en: `INPS contribution (Gestione Separata)`, nl: `INPS-bijdrage (Gestione Separata)`, fr: `Cotisation INPS (Gestione Separata)` },
+  'comp.sost': { en: `Flat tax (imposta sostitutiva)`, nl: `Vlaktaks (imposta sostitutiva)`, fr: `Impôt fixe (imposta sostitutiva)` },
+  'bd.forfInc': { en: `Income counted by the tax office (78%)`, nl: `Inkomen volgens de fiscus (78%)`, fr: `Revenu retenu par le fisc (78%)` },
+  'bd.detAut': { en: `Self-employed discount`, nl: `Korting voor zelfstandigen`, fr: `Réduction des indépendants` },
+  'tip.sf': {
+    en: (rate, cap) => `${rate} of your income: 25% for your pension, 0.72% for maternity and sick pay, 0.35% for a benefit when your income collapses (ISCRO). It stops at ${cap} of income a year. There is no minimum to pay, but on a low income you don't build up a full year of pension. This is the fund for professions without their own one. Lawyers, engineers, architects and others pay their own fund.`,
+    nl: (rate, cap) => `${rate} van je inkomen: 25% voor je pensioen, 0,72% voor moederschap en ziekte, 0,35% voor een uitkering als je inkomen instort (ISCRO). Ze stopt bij ${cap} inkomen per jaar. Er is geen minimum, maar met een laag inkomen bouw je geen volledig pensioenjaar op. Dit is het fonds voor beroepen zonder eigen kas. Advocaten, ingenieurs, architecten en anderen betalen aan hun eigen kas.`,
+    fr: (rate, cap) => `${rate} de votre revenu : 25% pour la retraite, 0,72% pour la maternité et la maladie, 0,35% pour une aide si votre revenu s'effondre (ISCRO). Elle s'arrête à ${cap} de revenu par an. Il n'y a pas de minimum à payer, mais avec un petit revenu vous ne validez pas une année entière de retraite. C'est la caisse des métiers qui n'ont pas la leur. Avocats, ingénieurs, architectes et d'autres cotisent à leur propre caisse.`,
+  },
+  'tip.gsBase': { en: `Income that pays INPS`, nl: `Inkomen waarop INPS telt`, fr: `Revenu soumis à l'INPS` },
+  'tip.forfInc': {
+    en: (c, rest) => `The scheme doesn't look at your real expenses. It counts ${c} of your turnover as income and lets ${rest} go as costs. That is the share for professional services. Shops and trades have other shares.`,
+    nl: (c, rest) => `Het stelsel kijkt niet naar je echte kosten. Het telt ${c} van je omzet als inkomen en laat ${rest} vallen als kosten. Dat is het aandeel voor vrije beroepen en diensten. Winkels en ambachten hebben andere percentages.`,
+    fr: (c, rest) => `Le régime ne regarde pas vos vrais frais. Il compte ${c} de votre chiffre d'affaires comme revenu et laisse ${rest} pour les frais. C'est la part des services professionnels. Commerces et artisans ont d'autres parts.`,
+  },
+  'tip.taxForf': { en: `What is left of the 78% after your INPS contribution. The flat tax is worked out on this.`, nl: `Wat van de 78% overblijft na je INPS-bijdrage. Hierop wordt de vlaktaks berekend.`, fr: `Ce qui reste des 78% après votre cotisation INPS. L'impôt fixe est calculé dessus.` },
+  'tip.taxOrd': {
+    en: `Turnover − your INPS contribution. Income tax and the region and comune taxes are worked out on this.`,
+    nl: `Omzet − je INPS-bijdrage. Hierop worden de inkomstenbelasting en de belastingen van regio en comune berekend.`,
+    fr: `Chiffre d'affaires − votre cotisation INPS. L'impôt sur le revenu et les impôts de la région et de la comune sont calculés dessus.`,
+  },
+  'tip.sost': {
+    en: (rate, start) => `${rate} on your taxable income. It replaces the income tax and the region and comune taxes. A new business pays ${start} for its first five years, if it isn't just your old job carried on. This page uses ${rate}.`,
+    nl: (rate, start) => `${rate} op je belastbaar inkomen. Ze vervangt de inkomstenbelasting en de belastingen van regio en comune. Een nieuwe zaak betaalt ${start} in de eerste vijf jaar, als ze niet gewoon je oude job voortzet. Deze pagina rekent met ${rate}.`,
+    fr: (rate, start) => `${rate} de votre revenu imposable. Il remplace l'impôt sur le revenu et les impôts de la région et de la comune. Une nouvelle activité paie ${start} pendant cinq ans, si elle ne prolonge pas simplement votre ancien emploi. Cette page utilise ${rate}.`,
+  },
+  'tip.irOrd': {
+    en: `Three rates for 2026 (23%, 33%, 43%), each on a slice of your income. Then the discount for the self-employed comes off, and the one for a partner who depends on you. It can't go below zero.`,
+    nl: `Drie tarieven voor 2026 (23%, 33%, 43%), elk op een schijf van je inkomen. Daarna gaan de korting voor zelfstandigen en die voor een partner ten laste eraf. Ze kan niet onder nul.`,
+    fr: `Trois taux pour 2026 (23%, 33%, 43%), chacun sur une tranche de votre revenu. Puis on retire la réduction des indépendants et celle pour un conjoint à charge. L'impôt ne descend pas sous zéro.`,
+  },
+  'tip.detAut': {
+    en: `1 265 € up to 5 500 € of income. It then falls to 500 € at 28 000 € and to zero at 50 000 €, with 50 € extra between 11 000 and 17 000 €. The income that counts here is the one before your INPS contribution.`,
+    nl: `1 265 € tot 5 500 € inkomen. Daarna daalt ze tot 500 € bij 28 000 € en tot nul bij 50 000 €, met 50 € extra tussen 11 000 en 17 000 €. Hier telt het inkomen vóór je INPS-bijdrage.`,
+    fr: `1 265 € jusqu'à 5 500 € de revenu. Elle baisse ensuite à 500 € à 28 000 € et à zéro à 50 000 €, avec 50 € de plus entre 11 000 et 17 000 €. Le revenu pris en compte est celui d'avant votre cotisation INPS.`,
+  },
+  'tip.netForf': { en: `What stays with you over the year: turnover − INPS contribution − flat tax.`, nl: `Wat je over het jaar overhoudt: omzet − INPS-bijdrage − vlaktaks.`, fr: `Ce qui vous reste sur l'année : chiffre d'affaires − cotisation INPS − impôt fixe.` },
+  'tip.netOrd': {
+    en: `What stays with you over the year: turnover − INPS contribution − income tax − region and comune taxes.`,
+    nl: `Wat je over het jaar overhoudt: omzet − INPS-bijdrage − inkomstenbelasting − belastingen van regio en comune.`,
+    fr: `Ce qui vous reste sur l'année : chiffre d'affaires − cotisation INPS − impôt sur le revenu − impôts de la région et de la comune.`,
   },
 
   // Tax components
@@ -228,9 +377,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Married or civil union`, nl: `Gehuwd of geregistreerd partnerschap`, fr: `Mariés ou unis civilement` },
   'tip.joint': {
-    en: lim => `Each partner files their own tax return. If one earns ${lim} a year or less, the other gets a tax discount for a dependent partner (up to 800 €). Here, your tax is the couple's tax minus what the couple would pay if you earned nothing. So earning more than that limit can make your partner lose their discount.`,
-    nl: lim => `Elke partner doet een eigen aangifte. Verdient er een ${lim} per jaar of minder, dan krijgt de andere een belastingkorting voor een partner ten laste (tot 800 €). Hier is jouw belasting die van het koppel min wat het koppel zou betalen als jij niets verdiende. Meer verdienen dan die grens kan je partner dus die korting kosten.`,
-    fr: lim => `Chaque partenaire fait sa propre déclaration. Si l'un gagne ${lim} par an ou moins, l'autre a une réduction d'impôt pour conjoint à charge (jusqu'à 800 €). Ici, votre impôt est celui du couple moins ce que paierait le couple si vous ne gagniez rien. Gagner plus que ce seuil peut donc faire perdre sa réduction à votre conjoint.`,
+    en: lim => `Each partner files their own tax return. If one earns ${lim} a year or less, the other gets a tax discount for a dependent partner (up to 800 €). Here, your tax is the couple's tax minus what the couple would pay if you earned nothing. So earning more than that limit can make your partner lose their discount. A freelancer on the flat tax gets no discount for a partner.`,
+    nl: lim => `Elke partner doet een eigen aangifte. Verdient er een ${lim} per jaar of minder, dan krijgt de andere een belastingkorting voor een partner ten laste (tot 800 €). Hier is jouw belasting die van het koppel min wat het koppel zou betalen als jij niets verdiende. Meer verdienen dan die grens kan je partner dus die korting kosten. Een zelfstandige met de vlaktaks krijgt geen korting voor een partner.`,
+    fr: lim => `Chaque partenaire fait sa propre déclaration. Si l'un gagne ${lim} par an ou moins, l'autre a une réduction d'impôt pour conjoint à charge (jusqu'à 800 €). Ici, votre impôt est celui du couple moins ce que paierait le couple si vous ne gagniez rien. Gagner plus que ce seuil peut donc faire perdre sa réduction à votre conjoint. Un indépendant à l'impôt fixe n'a pas de réduction pour conjoint.`,
   },
   'tip.size': {
     en: `Rates for an office worker in industry. Up to 15 staff: 1.70% for the fund that pays wages when work is cut back for a while (CIGO). From 16 staff: a second such fund (CIGS) adds 0.60% for the employer and 0.30% for you. Above 50 staff: CIGO is 2.00%. From 50 staff, the money set aside for your leaving bonus (TFR) goes to an INPS fund instead of staying in the company. That doesn't change the cost.`,
@@ -265,9 +414,9 @@ window.TAX_STRINGS = {
     fr: `Trois taux pour 2026 (23%, 33%, 43%), chacun sur une tranche de votre revenu. Puis on retire la réduction des salariés, la réduction cuneo et, pour un couple, celle du conjoint à charge. L'impôt ne descend pas sous zéro.`,
   },
   'tip.detLav': {
-    en: `A tax discount for employees: 1 955 € up to 15 000 € of income. It then falls to 1 910 € at 28 000 € and to zero at 50 000 €, with 65 € extra between 25 000 and 35 000 €. Thanks to it, roughly the first 8 500 € you earn are tax-free.`,
-    nl: `Een belastingkorting voor werknemers: 1 955 € tot 15 000 € inkomen. Daarna daalt ze tot 1 910 € bij 28 000 € en tot nul bij 50 000 €, met 65 € extra tussen 25 000 en 35 000 €. Daardoor zijn ongeveer de eerste 8 500 € die je verdient belastingvrij.`,
-    fr: `Une réduction d'impôt pour les salariés : 1 955 € jusqu'à 15 000 € de revenu. Elle baisse ensuite à 1 910 € à 28 000 € et à zéro à 50 000 €, avec 65 € de plus entre 25 000 et 35 000 €. Grâce à elle, les 8 500 premiers euros environ ne sont pas imposés.`,
+    en: `A tax discount for employees: 1 955 € up to 15 000 € of income. Just above, it jumps to 3 100 €, then falls to 1 910 € at 28 000 € and to zero at 50 000 €. Between 25 000 and 35 000 € you get 65 € extra. Thanks to it, the first 8 500 € you earn are free of income tax.`,
+    nl: `Een belastingkorting voor werknemers: 1 955 € tot 15 000 € inkomen. Net daarboven springt ze naar 3 100 €, en daalt dan tot 1 910 € bij 28 000 € en tot nul bij 50 000 €. Tussen 25 000 en 35 000 € krijg je 65 € extra. Daardoor betaal je geen inkomstenbelasting op de eerste 8 500 € die je verdient.`,
+    fr: `Une réduction d'impôt pour les salariés : 1 955 € jusqu'à 15 000 € de revenu. Juste au-dessus, elle passe à 3 100 €, puis baisse à 1 910 € à 28 000 € et à zéro à 50 000 €. Entre 25 000 et 35 000 €, vous avez 65 € de plus. Grâce à elle, les 8 500 premiers euros gagnés sont sans impôt sur le revenu.`,
   },
   'tip.detCon': {
     en: lim => `For a partner who earns ${lim} a year or less: 800 €, falling to 690 € when your income reaches 15 000 €. It stays 690 € up to 40 000 €, then falls to zero at 80 000 €.`,
@@ -294,9 +443,9 @@ window.TAX_STRINGS = {
   'tip.comNone': { en: `No comune chosen, so nothing is counted.`, nl: `Geen comune gekozen, dus niets meegeteld.`, fr: `Aucune comune choisie, donc rien n'est compté.` },
   'tip.comExempt': { en: `Nothing to pay at this income.`, nl: `Niets te betalen bij dit inkomen.`, fr: `Rien à payer à ce revenu.` },
   'tip.comM': {
-    en: `Rates the comune decided for 2026, or for 2025 if it hasn't published 2026 yet (the old rates then still apply). Exemptions for only some kinds of income are ignored.`,
-    nl: `Tarieven die de comune voor 2026 vastlegde, of voor 2025 als ze 2026 nog niet publiceerde (de oude tarieven gelden dan nog). Vrijstellingen voor maar sommige soorten inkomen worden genegeerd.`,
-    fr: `Taux décidés par la comune pour 2026, ou pour 2025 si elle n'a pas encore publié 2026 (les anciens taux s'appliquent alors encore). Les exonérations limitées à certains revenus sont ignorées.`,
+    en: `Rates for 2026, from the Ministry of Finance list of December 2026. Exemptions for only some kinds of income are ignored.`,
+    nl: `Tarieven voor 2026, uit de lijst van het ministerie van Financiën van december 2026. Vrijstellingen voor maar sommige soorten inkomen worden genegeerd.`,
+    fr: `Taux 2026, tirés de la liste du ministère des Finances de décembre 2026. Les exonérations limitées à certains revenus sont ignorées.`,
   },
   'tip.bonus': {
     en: `Two extras on the payslip for low pay. The cuneo bonus, tax-free: 7.1% of income up to 8 500 €, 5.3% up to 15 000 €, 4.8% up to 20 000 €. The 1 200 € top-up (trattamento integrativo): 1 200 € a year up to 15 000 € of income, if your income tax is more than the employee discount minus 75 €. Between 15 000 and 28 000 €, only if your discounts are bigger than your income tax.`,
@@ -385,19 +534,19 @@ window.TAX_STRINGS = {
   'ref.irpef': {
     en: br => ({ h: `3 · IRPEF (income tax)`, li: [
       `Rates for 2026, each on a slice of income (budget law 199/2025 cut the middle one from 35% to 33%):${br}`,
-      `Employee discount <span class="num">1 955 €</span> up to 15 000 €, falling to 1 910 € at 28 000 € and zero at 50 000 €. Plus 65 € between 25 000 and 35 000 €.`,
+      `Employee discount <span class="num">1 955 €</span> up to 15 000 €, then 3 100 € falling to 1 910 € at 28 000 € and zero at 50 000 €. Plus 65 € between 25 000 and 35 000 €.`,
       `Dependent partner (who earns up to 2 840.51 €): from 800 € down to 690 €, zero at 80 000 €. Children under 21: no discount.`,
       `Above 200 000 €, the 440 € saved by the new rate is taken back by limiting tax-deductible expenses, which aren't calculated here.`,
     ] }),
     nl: br => ({ h: `3 · IRPEF (inkomstenbelasting)`, li: [
       `Tarieven voor 2026, elk op een schijf van het inkomen (begrotingswet 199/2025 verlaagde de middelste van 35% naar 33%):${br}`,
-      `Werknemerskorting <span class="num">1 955 €</span> tot 15 000 €, dalend tot 1 910 € bij 28 000 € en nul bij 50 000 €. Plus 65 € tussen 25 000 en 35 000 €.`,
+      `Werknemerskorting <span class="num">1 955 €</span> tot 15 000 €, daarna 3 100 € dalend tot 1 910 € bij 28 000 € en nul bij 50 000 €. Plus 65 € tussen 25 000 en 35 000 €.`,
       `Partner ten laste (die tot 2 840,51 € verdient): van 800 € naar 690 €, nul bij 80 000 €. Kinderen onder 21: geen korting.`,
       `Boven 200 000 € wordt de 440 € winst van het nieuwe tarief teruggenomen door aftrekbare uitgaven te beperken, die hier niet berekend zijn.`,
     ] }),
     fr: br => ({ h: `3 · IRPEF (impôt sur le revenu)`, li: [
       `Taux 2026, chacun sur une tranche du revenu (la loi de finances 199/2025 a baissé celui du milieu de 35% à 33%) :${br}`,
-      `Réduction des salariés <span class="num">1 955 €</span> jusqu'à 15 000 €, puis 1 910 € à 28 000 € et zéro à 50 000 €. Plus 65 € entre 25 000 et 35 000 €.`,
+      `Réduction des salariés <span class="num">1 955 €</span> jusqu'à 15 000 €, puis 3 100 € qui baissent à 1 910 € à 28 000 € et zéro à 50 000 €. Plus 65 € entre 25 000 et 35 000 €.`,
       `Conjoint à charge (qui gagne jusqu'à 2 840,51 €) : de 800 € à 690 €, zéro à 80 000 €. Enfants de moins de 21 ans : pas de réduction.`,
       `Au-delà de 200 000 €, les 440 € gagnés avec le nouveau taux sont repris en limitant les dépenses déductibles, non calculées ici.`,
     ] }),
@@ -435,42 +584,59 @@ window.TAX_STRINGS = {
   },
   'ref.com': {
     en: { h: `6 · Comune income tax`, li: [
-      `All 7 897 comuni in the Ministry of Finance list of October 2026, with their rate or rates and the income below which nothing is due. Where 2026 isn't published yet, the 2025 rates, which still apply.`,
-      `Usually <span class="num">0.8%</span>. Rome 0.9% above 14 000 €, Milan 0.8% above 23 000 €, Naples 1%, Turin up to 1.2%. 885 comuni charge nothing.`,
+      `All 7 897 comuni in the Ministry of Finance list of December 2026, with their rate or rates and the income below which nothing is due.`,
+      `Usually <span class="num">0.8%</span>. Rome 0.9% above 14 000 €, Milan 0.8% above 23 000 €, Naples 1%, Turin up to 1.2%. About 960 comuni charge nothing.`,
     ] },
     nl: { h: `6 · Gemeentelijke inkomstenbelasting`, li: [
-      `Alle 7 897 comuni uit de lijst van het ministerie van Financiën van oktober 2026, met hun tarief of tarieven en het inkomen waaronder niets verschuldigd is. Waar 2026 nog niet gepubliceerd is, de tarieven van 2025, die nog gelden.`,
-      `Meestal <span class="num">0,8%</span>. Rome 0,9% boven 14 000 €, Milaan 0,8% boven 23 000 €, Napels 1%, Turijn tot 1,2%. 885 comuni heffen niets.`,
+      `Alle 7 897 comuni uit de lijst van het ministerie van Financiën van december 2026, met hun tarief of tarieven en het inkomen waaronder niets verschuldigd is.`,
+      `Meestal <span class="num">0,8%</span>. Rome 0,9% boven 14 000 €, Milaan 0,8% boven 23 000 €, Napels 1%, Turijn tot 1,2%. Ongeveer 960 comuni heffen niets.`,
     ] },
     fr: { h: `6 · Impôt communal sur le revenu`, li: [
-      `Les 7 897 comuni de la liste du ministère des Finances d'octobre 2026, avec leur taux ou leurs taux et le revenu sous lequel rien n'est dû. Si 2026 n'est pas encore publié, les taux 2025, qui s'appliquent encore.`,
-      `Souvent <span class="num">0,8%</span>. Rome 0,9% au-delà de 14 000 €, Milan 0,8% au-delà de 23 000 €, Naples 1%, Turin jusqu'à 1,2%. 885 comuni ne prélèvent rien.`,
+      `Les 7 897 comuni de la liste du ministère des Finances de décembre 2026, avec leur taux ou leurs taux et le revenu sous lequel rien n'est dû.`,
+      `Souvent <span class="num">0,8%</span>. Rome 0,9% au-delà de 14 000 €, Milan 0,8% au-delà de 23 000 €, Naples 1%, Turin jusqu'à 1,2%. Environ 960 comuni ne prélèvent rien.`,
+    ] },
+  },
+  'ref.freelance': {
+    en: { h: `7 · Freelancers`, li: [
+      `Flat-tax scheme (regime forfettario), up to <span class="num">85 000 €</span> of turnover: 78% of it counts as income. After INPS, the tax is <span class="num">15%</span> (5% in the first five years of a new business).`,
+      `INPS Gestione Separata: <span class="num">26.07%</span> of income up to 122 295 €, for professions without their own pension fund (INPS circular 8/2026).`,
+      `Ordinary regime: normal income tax, region and comune taxes. Discount of <span class="num">1 265 €</span> up to 5 500 € of income, 500 € at 28 000 €, zero at 50 000 €.`,
+    ] },
+    nl: { h: `7 · Zelfstandigen`, li: [
+      `Vlaktaks (regime forfettario), tot <span class="num">85 000 €</span> omzet: 78% ervan telt als inkomen. Na INPS is de belasting <span class="num">15%</span> (5% in de eerste vijf jaar van een nieuwe zaak).`,
+      `INPS Gestione Separata: <span class="num">26,07%</span> van het inkomen tot 122 295 €, voor beroepen zonder eigen pensioenkas (INPS-omzendbrief 8/2026).`,
+      `Gewoon stelsel: gewone inkomstenbelasting, belastingen van regio en comune. Korting van <span class="num">1 265 €</span> tot 5 500 € inkomen, 500 € bij 28 000 €, nul bij 50 000 €.`,
+    ] },
+    fr: { h: `7 · Indépendants`, li: [
+      `Régime à impôt fixe (regime forfettario), jusqu'à <span class="num">85 000 €</span> de chiffre d'affaires : 78% comptent comme revenu. Après l'INPS, l'impôt est de <span class="num">15%</span> (5% les cinq premières années d'une nouvelle activité).`,
+      `Gestione Separata de l'INPS : <span class="num">26,07%</span> du revenu jusqu'à 122 295 €, pour les métiers sans caisse de retraite propre (circulaire INPS 8/2026).`,
+      `Régime ordinaire : impôt sur le revenu normal, impôts de la région et de la comune. Réduction de <span class="num">1 265 €</span> jusqu'à 5 500 € de revenu, 500 € à 28 000 €, zéro à 50 000 €.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `Standard rate <span class="num">22%</span>, applied to all your net pay as if you spent all of it. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 22% that's 22 / 122 = <span class="num">18.03%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">22%</span>, toegepast op je hele nettoloon alsof je alles uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw in een prijs = prijs × r / (100 + r). Bij 22% is dat 22 / 122 = <span class="num">18,03%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">22%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 22%, cela fait 22 / 122 = <span class="num">18,03%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Government and parliament`, li: [
+    en: { h: `9 · Government and parliament`, li: [
       `MP <span class="num">10 435 €</span>/month gross, 12 months, about 5 000 € net after all taxes (the Chamber's own figure). Ministers who are also MPs get nothing more.`,
       `Minister from outside parliament <span class="num">9 203.54 €</span>/month. Tax-free on top: a daily allowance (diaria) of 3 503.11 €/month, and 3 690 €/month for MPs' work expenses.`,
     ] },
-    nl: { h: `8 · Regering en parlement`, li: [
+    nl: { h: `9 · Regering en parlement`, li: [
       `Parlementslid <span class="num">10 435 €</span>/maand bruto, 12 maanden, ongeveer 5 000 € netto na alle belastingen (cijfer van de Kamer). Ministers die ook parlementslid zijn, krijgen niets extra.`,
       `Minister van buiten het parlement <span class="num">9 203,54 €</span>/maand. Belastingvrij erbovenop: een dagvergoeding (diaria) van 3 503,11 €/maand, en 3 690 €/maand voor de werkkosten van parlementsleden.`,
     ] },
-    fr: { h: `8 · Gouvernement et Parlement`, li: [
+    fr: { h: `9 · Gouvernement et Parlement`, li: [
       `Député <span class="num">10 435 €</span>/mois brut, 12 mois, environ 5 000 € net après tous les impôts (chiffre de la Chambre). Les ministres qui sont aussi députés ne touchent rien de plus.`,
       `Ministre extérieur au Parlement <span class="num">9 203,54 €</span>/mois. En plus, exonérés : une indemnité de séjour (diaria) de 3 503,11 €/mois, et 3 690 €/mois pour les frais de travail des députés.`,
     ] },
@@ -503,6 +669,10 @@ window.TAX_STRINGS = {
 
   'src.lb2026': { en: `Edotto: IRPEF in the 2026 budget law`, nl: `Edotto: IRPEF in de begrotingswet 2026`, fr: `Edotto : l'IRPEF dans la loi de finances 2026` },
   'src.detLav': { en: `CAF Informa: employee deductions and cuneo 2026`, nl: `CAF Informa: werknemersaftrek en cuneo 2026`, fr: `CAF Informa : déductions des salariés et cuneo 2026` },
+  'src.ti': { en: `Agenzia delle Entrate: circular 4/E of 2025`, nl: `Agenzia delle Entrate: omzendbrief 4/E van 2025`, fr: `Agenzia delle Entrate : circulaire 4/E de 2025` },
+  'src.gs': { en: `InformazioneFiscale: Gestione Separata 2026`, nl: `InformazioneFiscale: Gestione Separata 2026`, fr: `InformazioneFiscale : Gestione Separata 2026` },
+  'src.forf': { en: `Fisco e Tasse: regime forfettario 2026`, nl: `Fisco e Tasse: regime forfettario 2026`, fr: `Fisco e Tasse : regime forfettario 2026` },
+  'src.detAut': { en: `money.it: self-employed discount 2026`, nl: `money.it: korting voor zelfstandigen 2026`, fr: `money.it : réduction des indépendants 2026` },
   'src.inps': { en: `InformazioneFiscale: INPS contributions 2026`, nl: `InformazioneFiscale: INPS-bijdragen 2026`, fr: `InformazioneFiscale : cotisations INPS 2026` },
   'src.inpsCirc': { en: `INPS circular 6/2026 (thresholds)`, nl: `INPS-omzendbrief 6/2026 (drempels)`, fr: `Circulaire INPS 6/2026 (seuils)` },
   'src.erRates': { en: `money.it: employer INPS rates`, nl: `money.it: INPS-werkgeverstarieven`, fr: `money.it : taux INPS employeur` },
@@ -511,10 +681,36 @@ window.TAX_STRINGS = {
   'src.addCom': { en: `MEF: municipal surcharge lists`, nl: `MEF: lijsten gemeentelijke opcentiemen`, fr: `MEF : listes de l'additionnelle communale` },
   'src.istat': { en: `ISTAT: comune codes`, nl: `ISTAT: gemeentecodes`, fr: `ISTAT : codes des communes` },
   'src.ses': { en: `Eurostat: Structure of Earnings Survey 2022`, nl: `Eurostat: loonstructuurenquête 2022`, fr: `Eurostat : enquête sur la structure des salaires 2022` },
+  'src.fte': { en: `Eurostat: average full-time salary`, nl: `Eurostat: gemiddeld voltijds loon`, fr: `Eurostat : salaire moyen à temps plein` },
   'src.iva': { en: `Agenzia delle Entrate: VAT rates`, nl: `Agenzia delle Entrate: btw-tarieven`, fr: `Agenzia delle Entrate : taux de TVA` },
   'src.mpPay': { en: `the Chamber of Deputies' pay page`, nl: `de looninfo van de Kamer van Afgevaardigden`, fr: `la page de la Chambre sur le traitement des députés` },
   'src.techPay': { en: `Pagella Politica: ministers' pay`, nl: `Pagella Politica: loon van ministers`, fr: `Pagella Politica : paie des ministres` },
   // Known gaps
+  'gap.next': {
+    en: `The 2027 budget was still in the Senate on 25 December 2026, so none of it is counted. The text passed by the Chamber would, for 2027, stretch the 33% rate to 55 000 € and raise the flat-tax limit to 100 000 € of turnover.`,
+    nl: `De begroting 2027 lag op 25 december 2026 nog in de Senaat, dus daar telt niets van mee. De tekst die de Kamer goedkeurde, zou voor 2027 het tarief van 33% doortrekken tot 55 000 € en de grens van de vlaktaks optrekken tot 100 000 € omzet.`,
+    fr: `Le budget 2027 était encore au Sénat le 25 décembre 2026 : rien n'en est compté. Le texte voté par la Chambre étendrait, pour 2027, le taux de 33% jusqu'à 55 000 € et porterait le plafond de l'impôt fixe à 100 000 € de chiffre d'affaires.`,
+  },
+  'gap.fl': {
+    en: `Freelancers: a professional without their own pension fund, with no other job or pension. The INPS contribution and the tax of one year are set against that same year's income. In reality they are paid with advances and a balance the next year. Left out: the 5% start-up tax, the 4% you may add to invoices for INPS, accountant fees and real expenses.`,
+    nl: `Zelfstandigen: een beroep zonder eigen pensioenkas, zonder andere job of pensioen. De INPS-bijdrage en de belasting van een jaar staan hier tegenover het inkomen van datzelfde jaar. In het echt betaal je voorschotten en een saldo het jaar erna. Niet meegeteld: het starterstarief van 5%, de 4% die je voor INPS op facturen mag zetten, de boekhouder en echte kosten.`,
+    fr: `Indépendants : un métier sans caisse de retraite propre, sans autre emploi ni pension. La cotisation INPS et l'impôt d'une année sont rapportés au revenu de cette même année. En réalité, on paie des acomptes puis un solde l'année suivante. Non comptés : l'impôt de 5% au démarrage, les 4% que l'on peut ajouter aux factures pour l'INPS, le comptable et les vrais frais.`,
+  },
+  'gap.forfOut': {
+    en: `Above 85 000 € the flat-tax figures no longer hold from the next year on, and above 100 000 € they stop at once. Use the ordinary regime there.`,
+    nl: `Boven 85 000 € gelden de cijfers van de vlaktaks vanaf het volgende jaar niet meer, en boven 100 000 € meteen niet meer. Gebruik daar het gewone stelsel.`,
+    fr: `Au-delà de 85 000 €, les chiffres de l'impôt fixe ne valent plus dès l'année suivante, et au-delà de 100 000 € ils cessent tout de suite. Utilisez alors le régime ordinaire.`,
+  },
+  'gap.dependent': {
+    en: `To see if a freelancer depends on their partner (2 840.51 € limit), the page uses income before the INPS contribution. For the flat tax, experts disagree on whether it should be before or after.`,
+    nl: `Om te zien of een zelfstandige ten laste is van de partner (grens van 2 840,51 €), gebruikt de pagina het inkomen vóór de INPS-bijdrage. Voor de vlaktaks zijn experts het niet eens of het ervoor of erna moet zijn.`,
+    fr: `Pour savoir si un indépendant est à la charge de son conjoint (seuil de 2 840,51 €), la page prend le revenu avant la cotisation INPS. Pour l'impôt fixe, les experts ne s'accordent pas : avant ou après.`,
+  },
+  'gap.auu': {
+    en: `The monthly child payment (assegno unico) isn't in the figures. In 2026 it goes from about 58 to 204 € a month per child under 18. The amount depends on the ISEE, which uses income from two years before, savings and property. Earning more can lower it later.`,
+    nl: `De maandelijkse kinderbijslag (assegno unico) zit niet in de cijfers. In 2026 gaat ze van ongeveer 58 tot 204 € per maand per kind onder 18. Het bedrag hangt af van de ISEE, die kijkt naar het inkomen van twee jaar eerder, spaargeld en vastgoed. Meer verdienen kan ze later verlagen.`,
+    fr: `L'allocation mensuelle pour enfants (assegno unico) n'est pas dans les chiffres. En 2026, elle va d'environ 58 à 204 € par mois et par enfant de moins de 18 ans. Le montant dépend de l'ISEE, basé sur les revenus d'il y a deux ans, l'épargne et les biens. Gagner plus peut la réduire plus tard.`,
+  },
   'gap.mat': {
     en: `The employer's 0.46% for maternity was worked out from published totals. We didn't find it in an INPS circular.`,
     nl: `De 0,46% van de werkgever voor moederschap is afgeleid uit gepubliceerde totalen. We vonden het niet in een INPS-omzendbrief.`,
@@ -530,45 +726,30 @@ window.TAX_STRINGS = {
     nl: `De werkgeverstarieven zijn die van een bediende in de industrie. Handel, ambacht, landbouw, banken en handarbeid hebben andere tarieven.`,
     fr: `Les taux patronaux sont ceux d'un employé de bureau dans l'industrie. Le commerce, l'artisanat, l'agriculture, les banques et les emplois manuels ont d'autres taux.`,
   },
-  'gap.cap': {
-    en: `The 2026 pension ceiling of 122 295 € comes from a summary of INPS circular 27/2026, not from the circular itself.`,
-    nl: `Het pensioenplafond van 122 295 € voor 2026 komt uit een samenvatting van INPS-omzendbrief 27/2026, niet uit de omzendbrief zelf.`,
-    fr: `Le plafond retraite 2026 de 122 295 € vient d'un résumé de la circulaire INPS 27/2026, pas de la circulaire elle-même.`,
-  },
-  'gap.ti': {
-    en: `The 1 200 € top-up (trattamento integrativo): the rule that, below 15 000 €, income tax must be more than the employee discount minus 75 € has no official source and wasn't checked in the current law.`,
-    nl: `De aanvulling van 1 200 € (trattamento integrativo): de regel dat de inkomstenbelasting onder 15 000 € hoger moet zijn dan de werknemerskorting min 75 € heeft geen officiële bron en is niet nagekeken in de huidige wet.`,
-    fr: `Le complément de 1 200 € (trattamento integrativo) : la règle selon laquelle, sous 15 000 €, l'impôt doit dépasser la réduction des salariés moins 75 € n'a pas de source officielle et n'a pas été vérifiée dans la loi actuelle.`,
-  },
   'gap.kids': {
     en: `Children only change the regional tax, split half and half between the parents of a couple. Not counted: the 950 € income tax discount for dependent children aged 21 or more, and for other relatives you support.`,
     nl: `Kinderen veranderen alleen de regionale belasting, bij een koppel half om half tussen de ouders. Niet meegeteld: de korting van 950 € op de inkomstenbelasting voor kinderen ten laste van 21 jaar of ouder, en voor andere verwanten die je onderhoudt.`,
     fr: `Les enfants ne changent que l'impôt régional, partagé moitié-moitié entre les parents d'un couple. Non comptée : la réduction de 950 € d'impôt pour enfant à charge de 21 ans ou plus, et pour les autres proches que vous aidez.`,
   },
   'gap.comuni': {
-    en: `In October 2026, about 3 237 comuni had no 2026 decision in the Ministry's list, so their 2025 rates are used. A late 2026 decision could still change them.`,
-    nl: `In oktober 2026 hadden ongeveer 3 237 comuni nog geen beslissing voor 2026 in de lijst van het ministerie, dus worden hun tarieven van 2025 gebruikt. Een late beslissing voor 2026 kan die nog wijzigen.`,
-    fr: `En octobre 2026, environ 3 237 comuni n'avaient pas de décision 2026 dans la liste du ministère : leurs taux 2025 sont utilisés. Une décision 2026 tardive peut encore les changer.`,
+    en: `Rates of the comuni come from the Ministry's list of December 2026. Castegnero Nanto, just merged, has two rates (0.65% and 0.75%): the higher one is used. Exemptions for only some kinds of income are ignored.`,
+    nl: `De tarieven van de comuni komen uit de lijst van het ministerie van december 2026. Castegnero Nanto, net gefuseerd, heeft twee tarieven (0,65% en 0,75%): hier geldt het hoogste. Vrijstellingen voor maar sommige soorten inkomen worden genegeerd.`,
+    fr: `Les taux des comuni viennent de la liste du ministère de décembre 2026. Castegnero Nanto, issue d'une fusion récente, a deux taux (0,65% et 0,75%) : le plus élevé est utilisé. Les exonérations limitées à certains revenus sont ignorées.`,
   },
   'gap.tech': {
     en: `Minister from outside parliament: the 9 203.54 € a month comes from second-hand sources (the press, a 2018 Treasury note). Nothing is taken off for a pension or anything else, because we found no such rule.`,
     nl: `Minister van buiten het parlement: de 9 203,54 € per maand komt uit bronnen uit de tweede hand (de pers, een nota van Financiën uit 2018). Er gaat niets af voor pensioen of iets anders, want we vonden zo'n regel niet.`,
     fr: `Ministre extérieur au Parlement : les 9 203,54 € par mois viennent de sources de seconde main (la presse, une note du Trésor de 2018). Rien n'est retenu pour la retraite ou autre, faute d'avoir trouvé une telle règle.`,
   },
-  'gap.ceo': {
-    en: `Pay of the Enel and Eni bosses (3.66 to 7.9 million € and 8.3 million € for 2025) comes from a consulting firm's study reported in the press, not from the companies' own reports.`,
-    nl: `Het loon van de topmensen van Enel en Eni (3,66 tot 7,9 miljoen € en 8,3 miljoen € voor 2025) komt uit een studie van een adviesbureau via de pers, niet uit de eigen verslagen van de bedrijven.`,
-    fr: `La rémunération des patrons d'Enel et d'Eni (3,66 à 7,9 millions € et 8,3 millions € pour 2025) vient de l'étude d'un cabinet relayée par la presse, pas des rapports des sociétés.`,
-  },
   'gap.wages': {
-    en: `Median and average wages are 2022 figures (Eurostat, firms with 10 or more staff). The median of 29 908 € (half of workers earn more, half less) was worked out from the average, using the hourly gap between the two.`,
-    nl: `Mediaan- en gemiddeld loon zijn cijfers van 2022 (Eurostat, bedrijven met 10 of meer werknemers). De mediaan van 29 908 € (de helft van de werknemers verdient meer, de helft minder) is afgeleid uit het gemiddelde, met de verhouding tussen beide per uur.`,
-    fr: `Les salaires médian et moyen sont des chiffres de 2022 (Eurostat, entreprises de 10 salariés ou plus). Le médian de 29 908 € (la moitié des salariés gagne plus, l'autre moitié moins) est déduit du moyen, avec l'écart horaire entre les deux.`,
+    en: `The average wage is Eurostat's for 2025, all sectors, counted as full-time. The median (half of workers earn more, half less) is older: 2022, firms with 10 or more staff. It was worked out from the 2022 average, using the hourly gap between the two. So the two can't be compared exactly.`,
+    nl: `Het gemiddelde loon is dat van Eurostat voor 2025, alle sectoren, omgerekend naar voltijds. De mediaan (de helft van de werknemers verdient meer, de helft minder) is ouder: 2022, bedrijven met 10 of meer werknemers. Ze is afgeleid uit het gemiddelde van 2022, met de verhouding tussen beide per uur. De twee zijn dus niet precies te vergelijken.`,
+    fr: `Le salaire moyen est celui d'Eurostat pour 2025, tous secteurs, ramené au temps plein. Le médian (la moitié des salariés gagne plus, l'autre moins) est plus ancien : 2022, entreprises de 10 salariés ou plus. Il est déduit de la moyenne de 2022, avec l'écart horaire entre les deux. Les deux ne se comparent donc pas exactement.`,
   },
   'gap.sim': {
-    en: `No net pay was checked against an official calculator. The MP's net matches the pay sheet the Chamber publishes.`,
-    nl: `Geen enkel nettoloon werd vergeleken met een officiële rekenmodule. Het netto van een parlementslid klopt met de loonfiche die de Kamer publiceert.`,
-    fr: `Aucun net n'a été vérifié avec un simulateur officiel. Le net d'un député correspond à la fiche de paie publiée par la Chambre.`,
+    en: `No net pay was checked against an official calculator. Employee and flat-tax results were compared with worked examples from payroll and tax sites. The MP's net matches the pay sheet the Chamber publishes.`,
+    nl: `Geen enkel netto werd vergeleken met een officiële rekenmodule. De resultaten voor werknemers en de vlaktaks werden vergeleken met uitgewerkte voorbeelden van loon- en belastingsites. Het netto van een parlementslid klopt met de loonfiche die de Kamer publiceert.`,
+    fr: `Aucun net n'a été vérifié avec un simulateur officiel. Les résultats des salariés et de l'impôt fixe ont été comparés à des exemples chiffrés de sites de paie et de fiscalité. Le net d'un député correspond à la fiche de paie publiée par la Chambre.`,
   },
   'gap.notIncl': {
     en: `The monthly child payment (assegno unico), bonuses taxed at a fixed rate, tax-deductible expenses and more are left out: see "What's not included" above.`,

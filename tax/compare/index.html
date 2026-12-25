@@ -196,20 +196,23 @@ button[title],a[title]{cursor:pointer}
       <div class="ctl"><span class="lbl lbl-row">{{ t('per') }}<tip-i :tip="t('info.per')"></tip-i></span>
         <div class="seg"><button v-for="p in ['month', 'year']" :key="p" :class="{on: s.per === p}" @click="setPer(p)">{{ t('unit.' + p) }}</button></div>
       </div>
-      <div class="ctl"><span class="lbl lbl-row">{{ t('basisPick') }}<tip-i :tip="t('info.basis')"></tip-i></span>
+      <div class="ctl"><span class="lbl lbl-row">{{ t('status') }}<tip-i :tip="t('info.status')"></tip-i></span>
+        <div class="seg"><button v-for="r in ['employee', 'freelance']" :key="r" :class="{on: s.status === r}" @click="s.status = r">{{ t('status.' + r) }}</button></div>
+      </div>
+      <div class="ctl" v-if="!fl"><span class="lbl lbl-row">{{ t('basisPick') }}<tip-i :tip="t('info.basis')"></tip-i></span>
         <div class="seg"><button v-for="b in ['gross', 'cost']" :key="b" :class="{on: s.basis === b}" @click="s.basis = b" :data-tip="t('basisTip.' + b)">{{ t('basis.' + b) }}</button></div>
       </div>
       <div class="ctl"><span class="lbl lbl-row"><label for="amt">{{ t(s.basis === 'cost' ? 'amountCost' : 'amount') }} ({{ sym() }} / {{ t('unit.' + s.per) }})</label><tip-i :tip="t('info.amount')"></tip-i></span>
         <input id="amt" class="num" type="number" min="0" v-model.number="s.amount">
       </div>
       <div class="ctl"><span class="lbl lbl-row">{{ t('household') }}<tip-i :tip="t('info.household')"></tip-i></span>
-        <div class="seg"><button :class="{on: s.household === 'single'}" @click="s.household = 'single'">{{ t('single') }}</button><button :class="{on: s.household === 'joint'}" @click="s.household = 'joint'">{{ t('couple') }}</button></div>
+        <div class="seg"><button v-for="h in ['single', 'one', 'two']" :key="h" :class="{on: s.household === h}" @click="s.household = h">{{ t('home.' + h) }}</button></div>
       </div>
       <div class="ctl"><span class="lbl lbl-row"><label for="kids">{{ t('kids') }}</label><tip-i :tip="t('info.kids')"></tip-i></span>
         <input id="kids" class="num" style="width:5em" type="number" min="0" max="6" v-model.number="s.kids">
       </div>
     </div>
-    <div class="row" style="margin-top:12px">
+    <div class="row" style="margin-top:12px" v-if="!fl">
       <span class="lbl hint lbl-row">{{ t('markers') }}<tip-i :tip="t('markerNote')"></tip-i></span>
       <label class="mk" v-for="m in MARKERS" :key="m.k"><input type="checkbox" :checked="s.marks.includes(m.k)" @change="toggleMark(m.k)"> <span :class="{gov: m.style === 'gov'}">{{ m.sym }}</span> {{ t('marker.' + m.k) }}<tip-i :tip="t(m.tip)"></tip-i></label>
     </div>
@@ -223,17 +226,17 @@ button[title],a[title]{cursor:pointer}
         <div class="seg"><button v-for="m in ['power', 'avg', 'next']" :key="m" :class="{on: s.metric === m}" @click="s.metric = m" :data-tip="t('metricTip.' + m)">{{ metricLabel(m) }}</button></div>
       </div>
       <div class="ctl" v-if="s.metric !== 'power'"><span class="lbl lbl-row">{{ t('scope') }}<tip-i :tip="t('info.scope')"></tip-i></span>
-        <div class="seg"><button v-for="k in ['full', 'work', 'employee']" :key="k" :class="{on: s.scope === k}" @click="s.scope = k" :data-tip="t('scopeTip.' + k)">{{ t('scope.' + k) }}</button></div>
+        <div class="seg"><button v-for="k in ['full', 'work', 'employee']" v-show="!(fl && k === 'employee')" :key="k" :class="{on: s.scope === k}" @click="s.scope = k" :data-tip="t('scopeTip.' + k)">{{ t('scope.' + k) }}</button></div>
       </div>
     </div>
-    <p class="hint" style="margin:6px 0 4px" v-if="s.marks.length">{{ t('markerNote') }} <span v-if="offChart.length">{{ t('offChart', offChart.join(', ')) }}</span></p>
+    <p class="hint" style="margin:6px 0 4px" v-if="s.marks.length && !fl">{{ t('markerNote') }} <span v-if="offChart.length">{{ t('offChart', offChart.join(', ')) }}</span></p>
     <div class="chart-row">
       <div class="chart-box" @mousemove="lineHover(1, $event)" @mouseleave="lineLeave(1)"><canvas ref="c1"></canvas>
         <div class="ttip" v-if="tip.ch === 1" :style="tip.style"><div class="tt">{{ tip.title }}</div><div class="rows" :class="{'has-net': tip.rows.some(r => r.net)}"><div class="r" v-for="r in tip.rows" :key="r.key" :class="{hl: r.hl}"><i :style="{background: r.color}"></i><span>{{ r.name }}</span><em class="tnet" v-if="tip.rows.some(r => r.net)">{{ r.net ? t('netShort', r.net) : '' }}</em><b>{{ r.v }}</b></div></div><div class="more" v-if="tip.more">{{ t('andMore', tip.more) }}</div></div>
       </div>
       <div class="legend-side">
         <div class="lg-head" v-if="legendList.length">{{ t('legend') }}<tip-i :tip="t('info.legend')"></tip-i></div>
-        <div class="lg-marks" v-if="s.marks.length"><span v-for="m in MARKERS.filter(m => s.marks.includes(m.k))" :key="m.k" class="mk"><span :class="{gov: m.style === 'gov'}">{{ m.sym }}</span>{{ t('marker.' + m.k) }}</span></div>
+        <div class="lg-marks" v-if="s.marks.length && !fl"><span v-for="m in MARKERS.filter(m => s.marks.includes(m.k))" :key="m.k" class="mk"><span :class="{gov: m.style === 'gov'}">{{ m.sym }}</span>{{ t('marker.' + m.k) }}</span></div>
         <button v-for="cc in legendList" :key="cc" type="button" class="lg" :class="{off: hidden.includes(cc), hl: hl === cc}" @mouseenter="hl = cc" @mouseleave="hl = null" @click="toggleHidden(cc)"><i :style="{background: color(cc)}"></i>{{ FLAGS[cc] }} {{ nameOf(cc) }}</button>
       </div>
     </div>
@@ -244,7 +247,7 @@ button[title],a[title]{cursor:pointer}
   <section class="panel">
     <h2>{{ t('netGrossTitle', t('unit.' + s.per)) }}<tip-i :tip="t('info.chart2')"></tip-i></h2>
     <p class="lead2">{{ t('netGrossLead') }}</p>
-    <div class="ctl"><span class="lbl lbl-row">{{ t('yAxis') }}<tip-i :tip="t('info.y2')"></tip-i></span>
+    <div class="ctl" v-if="!fl"><span class="lbl lbl-row">{{ t('yAxis') }}<tip-i :tip="t('info.y2')"></tip-i></span>
       <div class="seg"><button :class="{on: s.y2 === 'cost'}" @click="s.y2 = 'cost'" :data-tip="t('basisTip.cost')">{{ t('axisCost') }}</button><button :class="{on: s.y2 === 'G'}" @click="s.y2 = 'G'" :data-tip="t('basisTip.gross')">{{ t('axisGross') }}</button></div>
     </div>
     <div class="chart-row">
@@ -253,7 +256,7 @@ button[title],a[title]{cursor:pointer}
       </div>
       <div class="legend-side">
         <div class="lg-head" v-if="legendList.length">{{ t('legend') }}<tip-i :tip="t('info.legend')"></tip-i></div>
-        <div class="lg-marks" v-if="s.marks.length"><span v-for="m in MARKERS.filter(m => s.marks.includes(m.k))" :key="m.k" class="mk"><span :class="{gov: m.style === 'gov'}">{{ m.sym }}</span>{{ t('marker.' + m.k) }}</span></div>
+        <div class="lg-marks" v-if="s.marks.length && !fl"><span v-for="m in MARKERS.filter(m => s.marks.includes(m.k))" :key="m.k" class="mk"><span :class="{gov: m.style === 'gov'}">{{ m.sym }}</span>{{ t('marker.' + m.k) }}</span></div>
         <button v-for="cc in legendList" :key="cc" type="button" class="lg" :class="{off: hidden.includes(cc), hl: hl === cc}" @mouseenter="hl = cc" @mouseleave="hl = null" @click="toggleHidden(cc)"><i :style="{background: color(cc)}"></i>{{ FLAGS[cc] }} {{ nameOf(cc) }}</button>
       </div>
     </div>
@@ -264,12 +267,12 @@ button[title],a[title]{cursor:pointer}
     <p class="lead2">{{ t('tableLead') }}</p>
     <div class="tbl-wrap"><table class="cmp">
       <thead><tr>
-        <th v-for="col in COLS" :key="col.k" :class="{sorted: s.sort === col.k}" tabindex="0" @click="sortBy(col.k)" @keydown.enter="sortBy(col.k)" :data-tip="col.tip ? t(col.tip) : null"><span>{{ t(col.label) }}</span>{{ s.sort === col.k ? (s.desc ? ' ↓' : ' ↑') : '' }}</th>
+        <th v-for="col in COLS" v-show="!(fl && col.k === 'cost')" :key="col.k" :class="{sorted: s.sort === col.k}" tabindex="0" @click="sortBy(col.k)" @keydown.enter="sortBy(col.k)" :data-tip="col.tip ? t(col.tip) : null"><span>{{ t(col.label) }}</span>{{ s.sort === col.k ? (s.desc ? ' ↓' : ' ↑') : '' }}</th>
       </tr></thead>
       <tbody>
         <tr v-for="r in table" :key="r.cc" :class="{hl: hl === r.cc}" @mouseenter="hl = r.cc" @mouseleave="hl = null">
           <td><a :href="countryHref(r.cc)" :title="t('openCountry', r.name)"><span :style="{color: color(r.cc)}">●</span> {{ FLAGS[r.cc] }} {{ r.name }}</a></td>
-          <td>{{ eur(r.cost) }}</td>
+          <td v-if="!fl">{{ eur(r.cost) }}</td>
           <td>{{ eur(r.G) }}<small v-if="r.cur !== money.cur()">{{ fmtLocal(r.Gl, r.cur) }}</small></td>
           <td>{{ eur(r.net) }}</td>
           <td>{{ pct(r.avg) }}</td>
@@ -307,7 +310,7 @@ button[title],a[title]{cursor:pointer}
   <section class="panel" v-if="split.length">
     <h2>{{ t('splitTitle', eur(money.fromShown(s.amount)), t('basis.' + s.basis).toLowerCase() + ' / ' + t('unit.' + s.per)) }}<tip-i :tip="t('info.split')"></tip-i></h2>
     <p class="lead2">{{ t('splitLead') }}</p>
-    <div class="legend"><span v-for="b in BUCKETS" :key="b.k"><i :style="{background: cssVar(b.color)}"></i>{{ bucketLabel(b.k) }}<tip-i :tip="t(b.tip)"></tip-i></span></div>
+    <div class="legend"><span v-for="b in BUCKETS" v-show="!(fl && b.k === 'er')" :key="b.k"><i :style="{background: cssVar(b.color)}"></i>{{ bucketLabel(b.k) }}<tip-i :tip="t(b.tip)"></tip-i></span></div>
     <div class="chart-box tall" :style="{height: (split.length * 22 + 70) + 'px'}" @mouseleave="hl = null"><canvas ref="c3"></canvas></div>
     <p class="hint" v-if="split.some(r => Math.abs(r.b.sav) > r.cost * 0.005)">{{ t('savNote') }}</p>
   </section>
@@ -318,7 +321,10 @@ button[title],a[title]{cursor:pointer}
 </div>
 
 <script>
-const { lang, LANGS, t, eur, eurK, sym, setCurrency, money, num, pct, setLang, ready } = TaxI18n.create(TAX_STRINGS);
+const { lang, LANGS, t: tBase, has, eur, eurK, sym, setCurrency, money, num, pct, setLang, ready } = TaxI18n.create(TAX_STRINGS);
+// A freelancer has no employer: 'f.<key>' replaces '<key>' in that status, where it exists.
+const status = Vue.ref('employee');
+const t = (k, ...a) => tBase(status.value === 'freelance' && has('f.' + k) ? 'f.' + k : k, ...a);
 // Amounts on this page are kept in euros and converted only for display.
 setCurrency('EUR');
 const ALL = TaxI18n.COUNTRIES, FLAGS = TaxI18n.FLAGS;
@@ -340,7 +346,7 @@ const BUCKETS = [{ k: 'net', color: '--k-net', tip: 'bucketTip.net' }, { k: 'sav
   { k: 'ir', color: '--k-ir', tip: 'bucketTip.ir' }, { k: 'ee', color: '--k-ee', tip: 'bucketTip.ee' }, { k: 'er', color: '--k-er', tip: 'bucketTip.er' }];
 const bucketLabel = k => ({ net: t('bucket.net'), sav: t('bucket.sav'), vat: t('bucket.vat'), ir: t('bucket.ir'), ee: t('bucket.ee'), er: t('bucket.er') })[k];
 // Employee-side lines that are social contributions; the rest of the employee side is income tax or a benefit.
-const CONTRIB = new Set(['ee', 'csg', 'bbsz', 'dep', 'pen', 'am', 'bvg', 'bpvg', 'vv', 'pf', 'nfz', 'mio1', 'mio2', 'cas', 'cass', 'ii', 'p2', 'sp', 'hlt', 'ei', 'iloe', 'acc', 'hc', 'ml']);
+const CONTRIB = new Set(['ee', 'sf', 'csg', 'bbsz', 'dep', 'pen', 'am', 'bvg', 'bpvg', 'vv', 'pf', 'nfz', 'mio1', 'mio2', 'cas', 'cass', 'ii', 'p2', 'sp', 'hlt', 'ei', 'iloe', 'acc', 'hc', 'ml']);
 const NOT_CONTRIB = { ca: ['sp'], sa: ['dep'] };
 const fold = x => x.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -381,7 +387,11 @@ function stateFor(L, o) {
   const C = L.C;
   const s = { period: 'year', basis: 'gross', regime: 'employee', household: o.household, partnerGross: 0, children: o.kids, vat: true,
     show: { full: true, work: true, employee: true, power: true }, lines: 'both', ...C.state };
-  s.household = o.household; s.children = o.kids;
+  s.household = o.household === 'single' ? 'single' : 'joint'; s.children = o.kids;
+  // The second income is the country's own middle salary.
+  const ref = k => (C.REF_WAGES || []).find(w => w.key === k), mid = ref('med') || ref('avg') || ref('min');
+  s.partnerGross = o.household === 'two' && mid ? mid.m * s.factor : 0;
+  if (o.status === 'freelance') { s.regime = 'freelance'; s.fl = C.freelance.kinds[0]; s.factor = 12; }
   if (C.features && C.features.under3 && s.under3 > s.children) s.under3 = s.children;
   const c = L.communes && L.communes.find(x => x.id === s.commune);
   if (c) { s.local = c.rate; s.region = c.region; }
@@ -404,7 +414,7 @@ function measure(L, s, env, G, scope) {
   };
 }
 // Where the employer cost goes, from the country's own lines; what no row counts is compulsory savings.
-function bucketsOf(L, r) {
+function bucketsOf(L, r, freelance) {
   const rows = Object.fromEntries(L.C.ROW_DEFS.map(d => [d.key, new Set(d.set)]));
   const emp = rows.employee || new Set(), taxed = new Set([...(rows.full || []), ...(rows.work || [])]);
   const vat = r.parts.vat || 0;
@@ -413,10 +423,13 @@ function bucketsOf(L, r) {
     if (k === 'vat') continue;
     const v = r.parts[k] || 0;
     if (emp.has(k)) b[CONTRIB.has(k) && !(NOT_CONTRIB[L.cc] || []).includes(k) ? 'ee' : 'ir'] += v;
-    else if (taxed.has(k)) b.er += v;
+    // A freelancer pays everything: what isn't an employee line is their own contribution, or a tax the country names.
+    else if (taxed.has(k)) b[!freelance ? 'er' : (L.C.freelance.taxKeys || []).includes(k) ? 'ir' : 'ee'] += v;
     else b.sav += v;
   }
   b.sav += r.cost - Object.values(b).reduce((a, v) => a + v, 0);
+  // Rounding noise would open an axis below zero.
+  if (Math.abs(b.sav) < .01) b.sav = 0;
   return b;
 }
 // Gross that gives `amount` net or cost, by bisection around a guessed gross/amount ratio.
@@ -444,7 +457,8 @@ const app = Vue.createApp({
       scope: pick('scope', ['full', 'work', 'employee'], 'full'),
       per: per0,
       basis: pick('basis', ['gross', 'cost'], 'gross'),
-      household: pick('household', ['single', 'joint'], 'single'),
+      household: q.get('household') === 'joint' ? 'one' : pick('household', ['single', 'one', 'two'], 'single'),
+      status: pick('status', ['employee', 'freelance'], 'employee'),
       kids: Math.min(6, Math.max(0, numQ('kids', 0))),
       marks: q.has('marks') ? q.get('marks').split(',').filter(k => MARKERS.some(m => m.k === k)) : DEF_MARKS,
       y2: pick('y2', ['G', 'cost'], 'cost'),
@@ -454,6 +468,8 @@ const app = Vue.createApp({
       msort: pick('msort', MCOLS.map(c => c.k), 'spendX'),
       mdesc: q.get('masc') !== '1',
     });
+    watch(() => s.status, v => { status.value = v; if (v === 'freelance' && s.scope === 'employee') s.scope = 'work'; }, { immediate: true });
+    const fl = computed(() => s.status === 'freelance');
     const sel = ref(!q.has('c') ? [...DEFAULT_SEL] : q.get('c') === 'all' ? [...ALL] : q.get('c').split(',').filter(c => ALL.includes(c)));
     const filter = ref('');
     const hl = ref(null);
@@ -483,7 +499,7 @@ const app = Vue.createApp({
 
     // URL: only what differs from the defaults, so a shared link stays short.
     watchEffect(() => {
-      const DEF = { metric: 'power', scope: 'full', per: 'month', basis: 'gross', household: 'single', kids: 0, y2: 'cost', amount: defAmount(s.per), sort: 'power', msort: 'spendX' };
+      const DEF = { metric: 'power', scope: 'full', per: 'month', basis: 'gross', household: 'single', status: 'employee', kids: 0, y2: 'cost', amount: defAmount(s.per), sort: 'power', msort: 'spendX' };
       const out = new URLSearchParams();
       const cur = new URLSearchParams(location.search);
       for (const k of ['lang', 'currency']) if (cur.get(k)) out.set(k, cur.get(k));
@@ -506,7 +522,7 @@ const app = Vue.createApp({
       for (const cc of list) if (!ready[cc]) queue = queue.then(() => loadCountry(cc).then(L => { ready[cc] = Vue.markRaw(L); }, () => { if (!failed.value.includes(cc)) failed.value = [...failed.value, cc]; }));
     }, { immediate: true });
 
-    const active = computed(() => sel.value.filter(cc => ready[cc]).map(cc => {
+    const active = computed(() => sel.value.filter(cc => ready[cc] && (s.status === 'employee' || ready[cc].C.freelance)).map(cc => {
       const L = ready[cc], st = stateFor(L, s);
       return { L, s: st, env: L.C.env(st) };
     }));
@@ -535,6 +551,8 @@ const app = Vue.createApp({
     }));
     const markerPts = computed(() => {
       const out = [];
+      // Wages and ministers' pay are employee figures.
+      if (s.status === 'freelance') return out;
       for (const { L, s: st, env } of active.value) {
         for (const mk of MARKERS.filter(m => s.marks.includes(m.k))) {
           let G = null;
@@ -586,11 +604,12 @@ const app = Vue.createApp({
       return rows.sort((a, b) => (k === 'name' ? a.name.localeCompare(b.name, lang.value) : a[k] - b[k]) * dir);
     });
     const split = computed(() => rowsAt.value.filter(x => x.m.r.cost > 0).map(({ L, m }) => {
-      const b = bucketsOf(L, m.r);
+      const b = bucketsOf(L, m.r, fl.value);
       return { cc: L.cc, cur: L.cur, cost: m.r.cost, b };
     }).sort((a, b) => b.b.net / b.cost - a.b.net / a.cost));
     // Minister against the median worker, both under their own rules: the gap before tax and what's left of it after.
     const ministers = computed(() => {
+      if (s.status === 'freelance') return [];
       const spend = r => r.net - (r.parts.vat || 0);
       const rows = active.value.map(({ L, s: st, env }) => {
         const C = L.C, role = ministerRole(C);
@@ -634,7 +653,7 @@ const app = Vue.createApp({
     // Charts
     const c1 = ref(null), c2 = ref(null), c3 = ref(null);
     let ch1 = null, ch2 = null, ch3 = null;
-    const axisFmt = v => eurK(money.fromShown(v));
+    const axisFmt = v => eurK(money.fromShown(v), v % 1000 ? 1 : 0);
     const label = cc => `${FLAGS[cc]} ${nameOf(cc)}`;
     const dim = cc => hl.value && hl.value !== cc;
     // Hovering a line, bar or dot brings that country forward.
@@ -900,7 +919,7 @@ const app = Vue.createApp({
     watch([series1, markerPts, series2, split, hidden, lang, money.shown], schedule);
     watch(hl, () => { restyle(ch1); restyle(ch2); for (const ch of [ch1, ch2, ch3]) if (ch) ch.update('none'); });
 
-    return { tip, lineHover, lineLeave, hidden, toggleHidden, legendList, s, sel, filter, hl, shownCountries, toggle, selectAll, clearAll, toggleMark, setPer, ready, failed, loadingN, table, split, ministers, msortBy, times, signed, num, MCOLS, offChart, pop, sortBy, countryHref,
+    return { fl, tip, lineHover, lineLeave, hidden, toggleHidden, legendList, s, sel, filter, hl, shownCountries, toggle, selectAll, clearAll, toggleMark, setPer, ready, failed, loadingN, table, split, ministers, msortBy, times, signed, num, MCOLS, offChart, pop, sortBy, countryHref,
       metricLabel, fmtLocal, c1, c2, c3, shareCopied, shareLink, color, cssVar, nameOf, bucketLabel, money, eur, sym, pct, t, lang, LANGS, setLang, ALL, FLAGS, MARKERS, COLS, BUCKETS };
   },
 });

@@ -40,7 +40,7 @@ function load(files, global) {
 
 // Literal keys only: t('key'), t("key") or t(`key`) without interpolation.
 // A key followed by + is a prefix ('region.' + k): those are checked from the data below.
-const literalKeys = src => [...src.matchAll(/\bt\(\s*(['"`])([A-Za-z][\w.\-]*)\1(?!\s*\+)/g)].map(m => m[2]).filter(k => !k.endsWith('.'));
+const literalKeys = src => [...src.matchAll(/\btf?\(\s*(['"`])([A-Za-z][\w.\-]*)\1(?!\s*\+)/g)].map(m => m[2]).filter(k => !k.endsWith('.'));
 
 const id = x => x;
 const stubs = { t: id, eur: String, eur2: String, num: String, pct: String, int: String, vr: String, esc: String, link: id, sources: () => '' };
@@ -72,6 +72,9 @@ function check(cc) {
       for (const r of C.REF_WAGES || []) need('refWage.' + r.key, 'REF_WAGES');
       for (const d of C.ROW_DEFS || []) { need('row.' + d.key, 'ROW_DEFS'); need('rowDesc.' + d.key, 'ROW_DEFS'); need('base.' + d.base, 'ROW_DEFS'); }
       for (const k of Object.keys(C.SRC || {})) need('src.' + k, 'SRC');
+      for (const k of (C.freelance || {}).kinds || []) for (const p of ['fl.', 'flHint.', 'flTip.']) need(p + k, 'freelance.kinds');
+      if (C.freelance) need('f.eyebrow', 'freelance');
+      for (const ks of Object.values((C.freelance || {}).src || {})) for (const k of ks) need('src.' + k, 'freelance.src');
       for (const k of C.refKeys || []) need('ref.' + k, 'refKeys');
       for (const p of C.POLITICIANS || []) {
         need('polTitle.' + p.kind, 'POLITICIANS');

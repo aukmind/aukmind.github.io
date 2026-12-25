@@ -91,9 +91,9 @@ window.TAX_STRINGS = {
 
   // Known gaps
   'gap.scale': {
-    en: `The tax-free amounts and rate bands are the ones the Finance Minister set in June 2023. They are updated when prices rise by more than 10%, and we found no newer decision.`,
-    nl: `De belastingvrije bedragen en tariefschijven zijn die van de minister van Financiën van juni 2023. Ze worden aangepast als de prijzen meer dan 10% stijgen, en we vonden geen recenter besluit.`,
-    fr: `Les montants non imposés et les tranches sont ceux fixés par le ministre des Finances en juin 2023. Ils sont revus quand les prix montent de plus de 10%, et nous n'avons trouvé aucune décision plus récente.`,
+    en: `The tax-free amounts are those in the act (2026 text). The rate bands are the ones the Finance Minister set in June 2023. They are updated when prices rise by more than 10%, and there was no newer decision by December 2026.`,
+    nl: `De belastingvrije bedragen staan in de wet (tekst 2026). De tariefschijven zijn die van de minister van Financiën van juni 2023. Ze worden aangepast als de prijzen meer dan 10% stijgen, en er was in december 2026 geen recenter besluit.`,
+    fr: `Les montants non imposés sont ceux de la loi (texte 2026). Les tranches sont celles fixées par le ministre des Finances en juin 2023. Elles sont revues quand les prix montent de plus de 10%, et il n'y avait pas de décision plus récente en décembre 2026.`,
   },
   'gap.gifts': {
     en: `We assume earlier gifts were taxed in the same group and with today's rates. So we skip the rate bands they used, instead of taking off the tax that was really paid on them.`,

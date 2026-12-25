@@ -51,9 +51,9 @@ window.TAX_STRINGS = {
     fr: 'Dès que ces 70% dépassent 150 000 € (214 285,71 € hérités), tout le montant est taxé à 10%, pas seulement la part au-dessus. Hériter d\'un euro de plus peut donc doubler l\'impôt.',
   },
   'allow.gifts': {
-    en: 'Gifts made while alive don\'t fall under this tax. Gifts from people outside close family count as income, and income tax (GPM) is due above a yearly tax-free amount.',
-    nl: 'Schenkingen tijdens het leven vallen niet onder deze belasting. Schenkingen van mensen buiten de naaste familie tellen als inkomen, en boven een jaarlijks belastingvrij bedrag is inkomstenbelasting (GPM) verschuldigd.',
-    fr: 'Les dons faits de son vivant ne relèvent pas de cet impôt. Les dons de personnes hors de la famille proche comptent comme revenu, et l\'impôt sur le revenu (GPM) est dû au-delà d\'un montant annuel libre d\'impôt.',
+    en: 'Gifts made while alive don\'t fall under this tax. Gifts from people outside close family count as income, and income tax (GPM) is due above a tax-free 2 500 € a year.',
+    nl: 'Schenkingen tijdens het leven vallen niet onder deze belasting. Schenkingen van mensen buiten de naaste familie tellen als inkomen, en boven € 2.500 per jaar is inkomstenbelasting (GPM) verschuldigd.',
+    fr: 'Les dons faits de son vivant ne relèvent pas de cet impôt. Les dons de personnes hors de la famille proche comptent comme revenu, et l\'impôt sur le revenu (GPM) est dû au-delà de 2 500 € par an.',
   },
   'allow.council': {
     en: 'The town council can lower or cancel the tax, or let you pay it up to a year later.',
@@ -61,9 +61,9 @@ window.TAX_STRINGS = {
     fr: 'Le conseil municipal peut baisser ou annuler l\'impôt, ou vous laisser le payer jusqu\'à un an plus tard.',
   },
   refNote: {
-    en: 'You pay the tax before the notary gives you the paper that names you as heir. Property in another country must be declared by 1 March of the next year. Not calculated: town council reductions, and tax paid in another country (which is taken off).',
-    nl: 'Je betaalt de belasting voordat de notaris je het document geeft dat je als erfgenaam aanwijst. Bezit in een ander land moet je aangeven tegen 1 maart van het volgende jaar. Niet berekend: verlagingen door de gemeenteraad, en belasting betaald in een ander land (die eraf gaat).',
-    fr: 'Vous payez l\'impôt avant que le notaire vous remette l\'acte qui vous désigne comme héritier. Les biens dans un autre pays doivent être déclarés avant le 1er mars de l\'année suivante. Non calculés : les baisses accordées par la commune, et l\'impôt payé dans un autre pays (qui est déduit).',
+    en: 'Since October 2026 the notary asks the tax office for the taxable value directly. You pay the tax before the notary gives you the paper that names you as heir. Property in another country must be declared by 1 March of the next year. Not calculated: town council reductions, and tax paid in another country (which is taken off).',
+    nl: 'Sinds oktober 2026 vraagt de notaris de belastbare waarde rechtstreeks op bij de belastingdienst. Je betaalt de belasting voordat de notaris je het document geeft dat je als erfgenaam aanwijst. Bezit in een ander land moet je aangeven tegen 1 maart van het volgende jaar. Niet berekend: verlagingen door de gemeenteraad, en belasting betaald in een ander land (die eraf gaat).',
+    fr: 'Depuis octobre 2026, le notaire demande la valeur imposable directement au fisc. Vous payez l\'impôt avant que le notaire vous remette l\'acte qui vous désigne comme héritier. Les biens dans un autre pays doivent être déclarés avant le 1er mars de l\'année suivante. Non calculés : les baisses accordées par la commune, et l\'impôt payé dans un autre pays (qui est déduit).',
   },
   'line.exempt': { en: 'Exempt: close family', nl: 'Vrijgesteld: naaste familie', fr: 'Exonéré : famille proche' },
   'line.base': { en: 'Taxable value, 70%', nl: 'Belastbare waarde, 70%', fr: 'Valeur imposable, 70%' },
@@ -71,7 +71,8 @@ window.TAX_STRINGS = {
   'line.low': { en: 'Taxed at 5% (taxable value up to 150 000 €)', nl: 'Belast aan 5% (belastbare waarde tot € 150.000)', fr: 'Taxé à 5% (valeur imposable jusqu\'à 150 000 €)' },
   'line.high': { en: 'Taxed at 10% (taxable value above 150 000 €)', nl: 'Belast aan 10% (belastbare waarde boven € 150.000)', fr: 'Taxé à 10% (valeur imposable au-delà de 150 000 €)' },
   'src.vmi': { en: 'VMI commentary on the inheritance tax law', nl: 'VMI-commentaar op de wet op de erfbelasting', fr: 'Commentaire de la VMI sur la loi sur les successions' },
-  'src.guide': { en: 'Financial Lithuanians: inheritance tax 2026', nl: 'Financial Lithuanians: erfbelasting 2026', fr: 'Financial Lithuanians : droits de succession 2026' },
+  'src.law': { en: 'Inheritance tax law, text in force', nl: 'Wet op de erfbelasting, geldende tekst', fr: 'Loi sur les droits de succession, texte en vigueur' },
+  'src.proc': { en: 'KPMG: new valuation procedure from October 2026', nl: 'KPMG: nieuwe waarderingsprocedure vanaf oktober 2026', fr: 'KPMG : nouvelle procédure d\'évaluation dès octobre 2026' },
   disclaimer: {
     en: 'Estimate only. The tax office (VMI) decides what your inheritance is worth for tax; notary fees are not included.',
     nl: 'Enkel een schatting. De belastingdienst (VMI) beslist wat je erfenis waard is voor de belasting; notariskosten zijn niet meegerekend.',
@@ -79,9 +80,9 @@ window.TAX_STRINGS = {
   },
 
   'gap.source': {
-    en: 'The rules come from a copy of the tax office\'s explanation dated May 2025. One source found no change in rates for 2026. We don\'t cover the changes in procedure from 1 October 2026.',
-    nl: 'De regels komen uit een kopie van de uitleg van de belastingdienst van mei 2025. Eén bron vond geen tariefwijziging voor 2026. De procedurewijzigingen vanaf 1 oktober 2026 zitten er niet in.',
-    fr: 'Les règles viennent d\'une copie de l\'explication du fisc datée de mai 2025. Une source n\'a trouvé aucun changement de taux pour 2026. Les changements de procédure du 1er octobre 2026 ne sont pas couverts.',
+    en: 'The rates and exemptions come from the law itself. The 70% rule comes from the tax office\'s explanation of May 2025. The government rewrote the valuation rules from 1 October 2026: the draft keeps the 70%, but we could not read the final text.',
+    nl: 'De tarieven en vrijstellingen komen uit de wet zelf. De 70%-regel komt uit de uitleg van de belastingdienst van mei 2025. De regering herschreef de waarderingsregels vanaf 1 oktober 2026: het ontwerp houdt de 70%, maar de definitieve tekst konden we niet lezen.',
+    fr: 'Les taux et exonérations viennent de la loi elle-même. La règle des 70% vient de l\'explication du fisc de mai 2025. Le gouvernement a réécrit les règles d\'évaluation au 1er octobre 2026 : le projet garde les 70%, mais nous n\'avons pas pu lire le texte final.',
   },
   'gap.value': {
     en: 'We use the value you type in. The tax office sets it using the official register or an expert.',

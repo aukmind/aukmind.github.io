@@ -2,9 +2,9 @@ window.TAX_STRINGS = {
   title: { en: 'Canada: Tax at Death', nl: 'Canada: belasting bij overlijden', fr: 'Canada : l\'impôt au décès' },
   eyebrow: { en: 'Canada · deaths in 2026 · no inheritance tax', nl: 'Canada · overlijdens in 2026 · geen erfbelasting', fr: 'Canada · décès en 2026 · pas de droits de succession' },
   lead: {
-    en: 'Canada has no tax on inheritances or gifts. Instead, the person who dies is taxed as if they had sold everything the day before. Half of the profit on their investments and all of their retirement savings (RRSP or RRIF) are added to their last tax return, unless they go to a husband, wife or partner. Then the province charges a fee to approve the will (probate), from nothing in Quebec and Manitoba up to 1.5% in Ontario.',
-    nl: 'Canada heeft geen belasting op erfenissen of schenkingen. In de plaats wordt wie overlijdt belast alsof hij de dag ervoor alles verkocht heeft. De helft van de winst op zijn beleggingen en al zijn pensioensparen (RRSP of RRIF) komen op zijn laatste belastingaangifte, tenzij ze naar een man, vrouw of partner gaan. Daarna rekent de provincie een vergoeding om het testament goed te keuren (probate), van niets in Quebec en Manitoba tot 1,5% in Ontario.',
-    fr: 'Le Canada n\'a pas d\'impôt sur les héritages ni sur les donations. À la place, la personne décédée est imposée comme si elle avait tout vendu la veille. La moitié du profit sur ses placements et toute son épargne-retraite (REER ou FERR) s\'ajoutent à sa dernière déclaration, sauf si elles vont au mari, à la femme ou au conjoint. Ensuite, la province facture des frais pour valider le testament (homologation), de rien au Québec et au Manitoba jusqu\'à 1,5% en Ontario.',
+    en: 'Canada has no tax on inheritances or gifts. Instead, the person who dies is taxed as if they had sold everything the day before. Half of the profit on their investments and all of their retirement savings (RRSP or RRIF) are added to their last tax return, unless they go to a husband, wife or partner. Then the province charges a fee to approve the will (probate), from nothing in Quebec and Manitoba up to about 1.7% in Nova Scotia.',
+    nl: 'Canada heeft geen belasting op erfenissen of schenkingen. In de plaats wordt wie overlijdt belast alsof hij de dag ervoor alles verkocht heeft. De helft van de winst op zijn beleggingen en al zijn pensioensparen (RRSP of RRIF) komen op zijn laatste belastingaangifte, tenzij ze naar een man, vrouw of partner gaan. Daarna rekent de provincie een vergoeding om het testament goed te keuren (probate), van niets in Quebec en Manitoba tot zowat 1,7% in Nova Scotia.',
+    fr: 'Le Canada n\'a pas d\'impôt sur les héritages ni sur les donations. À la place, la personne décédée est imposée comme si elle avait tout vendu la veille. La moitié du profit sur ses placements et toute son épargne-retraite (REER ou FERR) s\'ajoutent à sa dernière déclaration, sauf si elles vont au mari, à la femme ou au conjoint. Ensuite, la province facture des frais pour valider le testament (homologation), de rien au Québec et au Manitoba jusqu\'à environ 1,7% en Nouvelle-Écosse.',
   },
   estate: { en: 'Value of the estate', nl: 'Waarde van de nalatenschap', fr: 'Valeur de la succession' },
   estateHint: {
@@ -104,20 +104,20 @@ window.TAX_STRINGS = {
   'fee.AB': { en: 'flat, CA$35 to CA$525 above CA$250,000', nl: 'vast, CA$ 35 tot CA$ 525 boven CA$ 250.000', fr: 'forfait, 35 CA$ à 525 CA$ au-delà de 250 000 CA$' },
   'fee.BC': { en: '0.6% from CA$25,000 to CA$50,000, 1.4% above, plus CA$200', nl: '0,6% van CA$ 25.000 tot CA$ 50.000, 1,4% daarboven, plus CA$ 200', fr: '0,6% de 25 000 CA$ à 50 000 CA$, 1,4% au-delà, plus 200 CA$' },
   'fee.MB': { en: 'none since November 2020', nl: 'geen sinds november 2020', fr: 'aucun depuis novembre 2020' },
-  'fee.NB': { en: 'CA$25 to CA$100 up to CA$20,000, then 0.5% of the estate', nl: 'CA$ 25 tot CA$ 100 tot CA$ 20.000, daarna 0,5% van de nalatenschap', fr: '25 CA$ à 100 CA$ jusqu\'à 20 000 CA$, puis 0,5% de la succession' },
+  'fee.NB': { en: 'CA$200, plus 0.5% from CA$20,000 to CA$100,000 and 1.5% above (since 12 June 2026)', nl: 'CA$ 200, plus 0,5% van CA$ 20.000 tot CA$ 100.000 en 1,5% daarboven (sinds 12 juni 2026)', fr: '200 CA$, plus 0,5% de 20 000 CA$ à 100 000 CA$ et 1,5% au-delà (depuis le 12 juin 2026)' },
   'fee.NL': { en: 'CA$60 plus 0.6% above CA$1,000', nl: 'CA$ 60 plus 0,6% boven CA$ 1.000', fr: '60 CA$ plus 0,6% au-delà de 1 000 CA$' },
   'fee.NS': { en: 'CA$85.60 to CA$1,002.65 up to CA$100,000, then 1.695% above', nl: 'CA$ 85,60 tot CA$ 1.002,65 tot CA$ 100.000, daarna 1,695% erboven', fr: '85,60 CA$ à 1 002,65 CA$ jusqu\'à 100 000 CA$, puis 1,695% au-delà' },
-  'fee.NT': { en: 'flat, CA$30 to CA$440 above CA$250,000', nl: 'vast, CA$ 30 tot CA$ 440 boven CA$ 250.000', fr: 'forfait, 30 CA$ à 440 CA$ au-delà de 250 000 CA$' },
-  'fee.NU': { en: 'flat, as in the Northwest Territories (not confirmed)', nl: 'vast, zoals in de Northwest Territories (niet bevestigd)', fr: 'forfait, comme aux Territoires du Nord-Ouest (non confirmé)' },
+  'fee.NT': { en: 'flat, CA$30 to CA$435 above CA$250,000', nl: 'vast, CA$ 30 tot CA$ 435 boven CA$ 250.000', fr: 'forfait, 30 CA$ à 435 CA$ au-delà de 250 000 CA$' },
+  'fee.NU': { en: 'flat, CA$30 to CA$425 above CA$250,000', nl: 'vast, CA$ 30 tot CA$ 425 boven CA$ 250.000', fr: 'forfait, 30 CA$ à 425 CA$ au-delà de 250 000 CA$' },
   'fee.ON': { en: 'Estate Administration Tax 1.5% above CA$50,000', nl: 'Estate Administration Tax 1,5% boven CA$ 50.000', fr: 'Impôt sur l\'administration des successions 1,5% au-delà de 50 000 CA$' },
   'fee.PE': { en: 'CA$50 to CA$400 up to CA$100,000, then 0.4% above', nl: 'CA$ 50 tot CA$ 400 tot CA$ 100.000, daarna 0,4% erboven', fr: '50 CA$ à 400 CA$ jusqu\'à 100 000 CA$, puis 0,4% au-delà' },
   'fee.QC': { en: 'none for a notarial will; a small court fee otherwise', nl: 'geen bij een notarieel testament; anders een kleine gerechtskost', fr: 'aucun pour un testament notarié ; sinon de petits frais de vérification' },
-  'fee.SK': { en: '0.7% of the estate', nl: '0,7% van de nalatenschap', fr: '0,7% de la succession' },
+  'fee.SK': { en: 'CA$200 plus 0.7% of the estate', nl: 'CA$ 200 plus 0,7% van de nalatenschap', fr: '200 CA$ plus 0,7% de la succession' },
   'fee.YT': { en: 'CA$140 above CA$25,000', nl: 'CA$ 140 boven CA$ 25.000', fr: '140 CA$ au-delà de 25 000 CA$' },
   refNote: {
-    en: 'Ontario\'s rate comes from the province. The other fees are the latest tables we know of, not checked again for 2026. Not counted: fees for lawyers and for the person who settles the estate (executor), the US estate tax on things owned in the US, and tax on what the estate earns after the death.',
-    nl: 'Het tarief van Ontario komt van de provincie. De andere vergoedingen zijn de laatste tabellen die we kennen, niet opnieuw nagekeken voor 2026. Niet meegeteld: erelonen van advocaten en van wie de nalatenschap afhandelt (executeur), de Amerikaanse estate tax op bezit in de VS, en belasting op wat de nalatenschap na het overlijden opbrengt.',
-    fr: 'Le taux de l\'Ontario vient de la province. Les autres frais sont les derniers barèmes connus, non revérifiés pour 2026. Non comptés : les honoraires d\'avocats et de la personne qui règle la succession (liquidateur), l\'estate tax américaine sur les biens aux États-Unis, et l\'impôt sur ce que la succession rapporte après le décès.',
+    en: 'Not counted: fees for lawyers and for the person who settles the estate (executor), the US estate tax on things owned in the US, and tax on what the estate earns after the death.',
+    nl: 'Niet meegeteld: erelonen van advocaten en van wie de nalatenschap afhandelt (executeur), de Amerikaanse estate tax op bezit in de VS, en belasting op wat de nalatenschap na het overlijden opbrengt.',
+    fr: 'Non comptés : les honoraires d\'avocats et de la personne qui règle la succession (liquidateur), l\'estate tax américaine sur les biens aux États-Unis, et l\'impôt sur ce que la succession rapporte après le décès.',
   },
   'line.noInh': { en: 'Inheritance tax: none in Canada', nl: 'Erfbelasting: geen in Canada', fr: 'Droits de succession : aucun au Canada' },
   'line.probate': {
@@ -137,6 +137,8 @@ window.TAX_STRINGS = {
   'src.pwc': { en: 'PwC: Canada, other taxes (no inheritance tax)', nl: 'PwC: Canada, andere belastingen (geen erfbelasting)', fr: 'PwC : Canada, autres impôts (pas de droits de succession)' },
   'src.incl': { en: 'PwC: capital gains inclusion', nl: 'PwC: belastbaarheid van meerwaarden', fr: 'PwC : imposition des gains en capital' },
   'src.eat': { en: 'Ontario: Estate Administration Tax', nl: 'Ontario: Estate Administration Tax', fr: 'Ontario : impôt sur l\'administration des successions' },
+  'src.probate': { en: 'TaxTips: probate fees by province', nl: 'TaxTips: probate-vergoedingen per provincie', fr: 'TaxTips : frais d\'homologation par province' },
+  'src.nb': { en: 'New Brunswick: Probate Court', nl: 'New Brunswick: Probate Court', fr: 'Nouveau-Brunswick : Cour des successions' },
   'src.t4127': { en: 'CRA: 2026 federal and provincial rates', nl: 'CRA: federale en provinciale tarieven 2026', fr: 'ARC : taux fédéraux et provinciaux 2026' },
   disclaimer: {
     en: 'This is an estimate for orientation only. The final return, the estate\'s executor and the CRA decide.',
@@ -146,14 +148,9 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.probateFees': {
-    en: `Probate fees outside Ontario come from the latest tables we know of. We didn't check them again for 2026.`,
-    nl: `De probate-vergoedingen buiten Ontario komen uit de laatste tabellen die we kennen. We hebben ze niet opnieuw nagekeken voor 2026.`,
-    fr: `Les frais d'homologation hors Ontario viennent des derniers barèmes connus. Nous ne les avons pas revérifiés pour 2026.`,
-  },
-  'gap.nunavut': {
-    en: `We copied Nunavut's probate fees from the Northwest Territories, because we found no table for Nunavut.`,
-    nl: `We namen de probate-vergoedingen van Nunavut over van de Northwest Territories, omdat we geen tabel voor Nunavut vonden.`,
-    fr: `Nous avons repris les frais d'homologation du Nunavut des Territoires du Nord-Ouest, faute de barème propre au Nunavut.`,
+    en: `Probate fees outside Ontario and New Brunswick come from a tax site's tables, checked in January 2026. In Quebec, a will not made with a notary costs a CA$243 court fee that we don't count.`,
+    nl: `De probate-vergoedingen buiten Ontario en New Brunswick komen uit de tabellen van een belastingsite, nagekeken in januari 2026. In Quebec kost een testament dat niet bij een notaris is gemaakt CA$ 243 aan gerechtskosten; die tellen we niet mee.`,
+    fr: `Les frais d'homologation hors Ontario et Nouveau-Brunswick viennent des tableaux d'un site fiscal, vérifiés en janvier 2026. Au Québec, un testament non notarié coûte 243 CA$ de frais de justice, que nous ne comptons pas.`,
   },
   'gap.finalReturn': {
     en: `For the last tax return, we assume the investment profit and RRSP are the person's only income that year. Any salary or pension earned before death would push them into higher tax slices.`,
@@ -166,8 +163,8 @@ window.TAX_STRINGS = {
     fr: `On suppose que tout va à une seule personne. Si un mari ou une femme et des enfants se partagent la succession, seule la part du conjoint passe sans impôt pour l'instant.`,
   },
   'gap.notCounted': {
-    en: `Not counted: fees for lawyers and the executor, US estate tax, and tax on what the estate earns later. See the note under the probate table.`,
-    nl: `Niet meegeteld: erelonen van advocaten en de executeur, Amerikaanse estate tax, en belasting op wat de nalatenschap later opbrengt. Zie de opmerking onder de tabel met probate-vergoedingen.`,
-    fr: `Non comptés : les honoraires d'avocat et du liquidateur, l'impôt successoral américain, et l'impôt sur ce que la succession rapporte plus tard. Voir la note sous le tableau des frais d'homologation.`,
+    en: `Not counted: Ontario's Health Premium (up to CA$900), fees for lawyers and the executor, US estate tax, and tax on what the estate earns later. See the note under the probate table.`,
+    nl: `Niet meegeteld: de Ontario Health Premium (tot CA$ 900), erelonen van advocaten en de executeur, Amerikaanse estate tax, en belasting op wat de nalatenschap later opbrengt. Zie de opmerking onder de tabel met probate-vergoedingen.`,
+    fr: `Non comptés : la contribution-santé de l'Ontario (jusqu'à 900 CA$), les honoraires d'avocat et du liquidateur, l'impôt successoral américain, et l'impôt sur ce que la succession rapporte plus tard. Voir la note sous le tableau des frais d'homologation.`,
   },
 };

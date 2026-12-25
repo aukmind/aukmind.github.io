@@ -21,21 +21,25 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     c80: 150000,
     // Reference table only: new regime on taxable income.
     brackets: [[400000, 0], [800000, .05], [1200000, .10], [1600000, .15], [2000000, .20], [2400000, .25], [INF, .30]],
-    pf: { ee: .12, er: .12, eps: .0833, edli: .005, admin: .005, ceiling: 15000, basic: .5 },
+    pf: { ee: .12, er: .12, eps: .0833, edli: .005, admin: .005, ceiling: 25000, basic: .5 },
     esi: { ee: .0075, er: .0325, upTo: 21000 },
+    // Presumptive scheme for professionals: share of receipts taxed, and the receipts limit when cash stays under 5%.
+    pres: { share: .5, max: 7500000 },
     pt: { lo: 7500, hi: 10000, mid: 175 * 12, top: 2500 },
     mp: 124000,
     sumptuary: { pm: 3000, cabinet: 2000, mos: 1000 },
-    da: .58,
+    da: .63,
   };
 
   const REF_WAGES = [
     { key: 'min', m: 18456, year: 2025, color: '--w-min' },
+    { key: 'avg', m: 22699, year: 2025, color: '--w-avg' },
   ];
 
   const PAY = Object.fromEntries(MIN_ROLES.map(k => [k, (P.mp + P.sumptuary[k]) * 12]));
   PAY.mp = P.mp * 12;
-  const DOC_MP = 'https://en.wikipedia.org/wiki/Member_of_Parliament,_Lok_Sabha';
+  const DOC_MP = 'https://www.mpa.gov.in/static/uploads/2026/09/bc676c73d2eb46d2802297624d13c541.pdf';
+  const DOC_FAQ = 'https://www.labour.gov.in/static/uploads/2026/11/da640b1558a315e81e22ce5ac12f463f.pdf';
   const POLITICIANS = [
     { kind: 'stat', key: 'pm', icon: '⭐', regime: 'pm', lo: PAY.pm, hi: PAY.pm, url: DOC_MP },
     { kind: 'stat', key: 'cabinet', icon: '💼', regime: 'cabinet', lo: PAY.cabinet, hi: PAY.cabinet, url: DOC_MP },
@@ -46,17 +50,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   ];
 
   const SRC = {
-    rates: 'https://taxsummaries.pwc.com/india/individual/taxes-on-personal-income',
-    slabs: 'https://cleartax.in/s/income-tax-slabs',
-    other: 'https://taxsummaries.pwc.com/india/individual/other-taxes',
-    pf: 'https://en.wikipedia.org/wiki/Employees%27_Provident_Fund_Organisation',
-    ceiling: 'https://www.scconline.com/blog/post/2026/06/01/15000-wage-ceiling-epf-coverage-membership-contributions/',
-    codes: 'https://en.wikipedia.org/wiki/Code_on_Social_Security,_2020',
-    esi: 'https://en.wikipedia.org/wiki/Employees%27_State_Insurance',
-    pt: 'https://en.wikipedia.org/wiki/Professional_tax',
+    act: 'https://egazette.gov.in/WriteReadData/2025/265620.pdf',
+    rates: 'https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1',
+    fa: 'https://crosscheckai.in/finance-acts/2026/income-tax-rates-tax-year-2026-27',
+    codes: DOC_FAQ,
+    ceiling: 'https://pib.gov.in/PressReleasePage.aspx?PRID=2310973&lang=1&reg=3',
+    pf: 'https://www.corplawupdates.in/updates/epfo-wage-ceiling-rs-25000-cabinet-approval-2026',
+    esi: 'https://esic.gov.in/attachments/circularfile/New_wage_definition_u_s_2_88_of_The_Code_on_Social_Security_2020_1765902209.pdf',
+    pt: 'https://calcguru.in/professional-tax-maharashtra/',
     minWage: 'https://www.simpliance.in/uploads/notifdocs/2626/the-delhi-minimum-wages-notification-apr-2025.pdf',
+    wages: 'https://mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf',
     mp: DOC_MP,
-    vat: 'https://taxsummaries.pwc.com/india/individual/other-taxes',
+    minister: 'https://www.paygradecareers.com/pay-scales/mp-salary-india/',
+    pres: 'https://taxguru.in/income-tax/section-44ada-section-58-presumptive-taxation-professionals-income-tax-act-2025.html',
+    flCheck: 'https://www.indianbusinesstools.com/tools/presumptive-tax-calculator',
+    vat: 'https://www.cleartax.com/in/gst-rates',
   };
 
   const slices = (x, br) => {
@@ -102,7 +110,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return m > P.pt.hi ? P.pt.top : m > P.pt.lo ? P.pt.mid : 0;
   };
 
-  // Labour Codes: wages for the provident fund are at least half of pay, so basic is taken as 50% of gross.
+  // Labour Codes: provident fund and ESI both count on wages, at least half of pay, so basic is taken as 50% of gross.
   function employeeSide(G, s) {
     const basic = P.pf.basic * G / 12;
     const w = s.size === 'none' ? 0 : s.size === 'full' ? basic : Math.min(basic, P.pf.ceiling);
@@ -110,10 +118,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const eePf = P.pf.ee * w * 12;
     const eps = P.pf.eps * wc * 12, epf = P.pf.er * w * 12 - eps;
     const edli = P.pf.edli * wc * 12, admin = P.pf.admin * w * 12;
-    const esiOn = G > 0 && G / 12 <= P.esi.upTo;
-    const esiEe = esiOn ? P.esi.ee * G : 0, esiEr = esiOn ? P.esi.er * G : 0;
+    const esiOn = G > 0 && basic <= P.esi.upTo, esiW = esiOn ? basic * 12 : 0;
+    const esiEe = P.esi.ee * esiW, esiEr = P.esi.er * esiW;
     const pt = profTax(G, s.cadre);
-    return { G, m: G / s.factor, w, eePf, eps, epf, edli, admin, esiEe, esiEr, pt,
+    return { G, m: G / s.factor, w, eePf, eps, epf, edli, admin, esiW, esiEe, esiEr, pt,
       er: eps + epf + edli + admin + esiEr, ee: eePf + esiEe };
   }
 
@@ -126,15 +134,25 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const vatOf = (s, net) => s.vat ? Math.max(0, net) * s.vatRate / (100 + s.vatRate) : 0;
 
-  // MPs' and ministers' pay is taxed as income from other sources: no standard deduction, no provident fund.
+  // Other sources: no standard deduction. Old regime, because the new one taxes the constituency and daily allowances.
   function computeMinister(G, s, env, role = s.minRole) {
-    const it = incomeTax(G, 'new');
+    const it = incomeTax(G, 'old');
     const net = G - it.total;
     return { G, cost: G, net, u: { G, role }, tx: { std: 0, ptDed: 0, c80: 0, ti: G }, it, regime: 'minister',
       parts: { er: 0, ee: 0, ir: it.total, pt: 0, vat: vatOf(s, net) } };
   }
 
+  function computeFreelance(G, s) {
+    const pt = s.cadre ? Math.min(P.pt.top, G) : 0;
+    const profit = s.fl === 'pres' ? P.pres.share * G : G - pt;
+    const it = incomeTax(profit, s.region === 'old' ? 'old' : 'new');
+    const net = G - pt - it.total;
+    return { G, cost: G, net, u: { G, kind: s.fl, profit }, tx: { std: 0, ptDed: 0, c80: 0, ti: profit }, it, regime: 'freelance',
+      parts: { er: 0, ee: 0, ir: it.total, pt, vat: vatOf(s, net) } };
+  }
+
   function compute(G, s, env) {
+    if (s.regime === 'freelance') return computeFreelance(G, s);
     if (s.regime === 'minister') return computeMinister(G, s, env);
     const reg = s.region === 'old' ? 'old' : 'new';
     const u = employeeSide(G, s);
@@ -168,7 +186,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         ${tot(t('comp.ir'), it.total)}`;
     };
     const ministerTips = {
-      gross: () => `<h4>${t('bd.minGross')}</h4><p>${t('tip.minGross')}</p>${sources('mp')}`,
+      gross: () => `<h4>${t('bd.minGross')}</h4><p>${t('tip.minGross')}</p>${sources('mp', 'minister')}`,
       cost: () => `<h4>${t('bd.stateCost')}</h4><p>${t('tip.stateCost')}</p>`,
       er: () => `<h4>${t('comp.er')}</h4><p>${t('tip.minEr')}</p>`,
       ee: () => `<h4>${t('comp.ee')}</h4><p>${t('tip.minEe')}</p>`,
@@ -176,12 +194,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       std: () => `<h4>${t('bd.std')}</h4><p>${t('tip.minStd')}</p>`,
     };
     const tipBuilders = {
-      ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('mp')}`,
+      ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('mp', 'minister', 'act')}`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
-      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('rates')}`,
+      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('act')}`,
       cadre: () => `<h4>${t('comp.pt')}</h4><p>${t('tip.pt')}</p>${sources('pt')}`,
-      reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p>${sources('slabs', 'rates')}`,
-      size: () => `<h4>${t('employerSize')}</h4><p>${t('tip.size')}</p>${sources('pf', 'ceiling', 'codes', 'other')}`,
+      reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p>${sources('act', 'rates')}`,
+      size: () => `<h4>${t('employerSize')}</h4><p>${t('tip.size')}</p>${sources('ceiling', 'codes', 'pf')}`,
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r && r.u.m != null ? t('tip.grossCalc', eur2(r.u.m), s.factor, eur(r.G)) : ''} ${t('tip.gross')}</p>`,
       cost: r => {
         if (!r) return `<h4>${t('tip.costH')}</h4><p>${t('tip.costShort')}</p>`;
@@ -195,25 +213,27 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           ${u.epf ? row(`${t('bd.epf')} 3.67%`, u.epf) : ''}
           ${u.edli ? row(`${t('bd.edli')} 0.5%`, u.edli) : ''}
           ${u.admin ? row(`${t('bd.admin')} 0.5%`, u.admin) : ''}
+          ${u.esiW ? row(t('tip.esiWage'), u.esiW) : ''}
           ${u.esiEr ? row(`${t('bd.esi')} 3.25%`, u.esiEr) : ''}
-          ${tot(t('total'), r.parts.er)}</table>` : ''}${sources('pf', 'ceiling', 'esi')}`;
+          ${tot(t('total'), r.parts.er)}</table>` : ''}${sources('ceiling', 'pf', 'esi')}`;
       },
       ee: r => {
         const u = r && r.u;
         return `<h4>${t('comp.ee')}</h4><p>${t('tip.ee')}</p>${u && u.eePf != null ? `<table>
           ${u.w ? row(t('tip.pfWage'), u.w * 12) : ''}
           ${u.eePf ? row(`${t('bd.epf')} 12%`, u.eePf) : ''}
+          ${u.esiW ? row(t('tip.esiWage'), u.esiW) : ''}
           ${u.esiEe ? row(`${t('bd.esi')} 0.75%`, u.esiEe) : ''}
-          ${tot(t('youPay'), r.parts.ee)}</table>` : ''}${sources('pf', 'esi')}`;
+          ${tot(t('youPay'), r.parts.ee)}</table>` : ''}${sources('ceiling', 'codes', 'esi')}`;
       },
       pt: r => `<h4>${t('comp.pt')}</h4><p>${t('tip.pt')}</p>${r && r.parts.pt ? `<table>${tot(t('youPay'), r.parts.pt)}</table>` : ''}${sources('pt')}`,
-      std: r => `<h4>${t('bd.std')}</h4><p>${t('tip.std')}</p>${r ? `<p>${eur(r.tx.std)}</p>` : ''}${sources('slabs')}`,
-      c80: r => `<h4>${t('bd.c80')}</h4><p>${t('tip.c80')}</p>${r ? `<p>${eur(r.tx.c80)}</p>` : ''}${sources('slabs')}`,
-      ptDed: () => `<h4>${t('bd.ptDed')}</h4><p>${t('tip.ptDed')}</p>${sources('pt')}`,
+      std: r => `<h4>${t('bd.std')}</h4><p>${t('tip.std')}</p>${r ? `<p>${eur(r.tx.std)}</p>` : ''}${sources('act')}`,
+      c80: r => `<h4>${t('bd.c80')}</h4><p>${t('tip.c80')}</p>${r ? `<p>${eur(r.tx.c80)}</p>` : ''}${sources('act')}`,
+      ptDed: () => `<h4>${t('bd.ptDed')}</h4><p>${t('tip.ptDed')}</p>${sources('act')}`,
       taxable: r => `<h4>${t('bd.taxable')}</h4><p>${t('tip.taxable', r ? ` = <b>${eur(r.tx.ti)}</b>` : '')}</p>`,
       ir: r => {
-        if (!r) return `<h4>${t('comp.ir')}</h4><p>${t('tip.irShort')}</p>${sources('rates', 'slabs')}`;
-        return `<h4>${t('comp.ir')}</h4><p class="m">${t('tip.irM', t('region.' + r.it.reg))}</p><table>${irTable(r.it)}</table>${sources('rates', 'slabs')}`;
+        if (!r) return `<h4>${t('comp.ir')}</h4><p>${t('tip.irShort')}</p>${sources('act', 'rates', 'fa')}`;
+        return `<h4>${t('comp.ir')}</h4><p class="m">${t('tip.irM', t('region.' + r.it.reg))}</p><table>${irTable(r.it)}</table>${sources('act', 'rates', 'fa')}`;
       },
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
@@ -223,10 +243,30 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const src = s.fl === 'pres' ? ['act', 'pres'] : ['act'];
+    const freelanceTips = {
+      cost: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      gross: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      reg: () => `<h4>${t('region')}</h4><p>${t('f.tip.reg')}</p>${sources('act', 'rates')}`,
+      cadre: () => `<h4>${t('comp.pt')}</h4><p>${t('f.tip.pt', s.fl)}</p>${sources('pt')}`,
+      pt: r => `<h4>${t('comp.pt')}</h4><p>${t('f.tip.pt', s.fl)}</p>${r ? `<table>${tot(t('youPay'), r.parts.pt)}</table>` : ''}${sources('pt')}`,
+      taxable: r => `<h4>${t('f.bd.taxable')}</h4><p>${t('f.tip.taxable', s.fl, pct(P.pres.share, 0))}${r ? ` <b>${eur(r.tx.ti)}</b>` : ''}</p>${sources(...src)}`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('f.tip.net')}${r ? ` <b>${eur(r.net)}</b>` : ''}</p>`,
+      yours: r => `<h4>${t('tip.yoursH')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
   }
 
   function breakdown(r) {
+    if (r.regime === 'freelance') {
+      return [
+        { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+        r.parts.pt > .5 && { op: '−', k: 'pt', label: t('comp.pt'), v: r.parts.pt, tax: r.parts.pt },
+        { op: '', k: 'taxable', label: t('f.bd.taxable'), v: r.tx.ti, cls: 'sub' },
+        { op: '−', k: 'ir', label: t('comp.ir'), v: r.parts.ir, tax: r.parts.ir },
+        { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
+      ].filter(Boolean);
+    }
     const p = r.parts, min = r.regime === 'minister', u = r.u;
     const L = [{ op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G }];
     if (!min) {
@@ -253,29 +293,36 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return L;
   }
 
-  const regOf = s => s.regime === 'minister' ? 'new' : s.region === 'old' ? 'old' : 'new';
-
-  // The rebate cliff: new regime, every rupee above 12 lakh of taxable income is taxed until normal tax takes over.
-  function trap(x) {
-    const s = x.s, reg = regOf(s), env = x.env();
-    const start = x.firstMonthly(m => compute(m * s.factor, s, env).it.base > 0 && compute(m * s.factor, s, env).it.total > 0, 1000, 2e6);
-    if (!start) return { band: [0, 0], text: [x.fmtM(REF_WAGES[0].m, 100), null, reg] };
-    if (reg === 'old') return { band: [start, start], text: [x.fmtM(start, 100), null, reg] };
-    const end = x.firstMonthly(m => m > start && compute(m * s.factor, s, env).it.rebate <= 0, start, 2e6);
-    return { band: [start, end || start], text: [x.fmtM(start, 100), x.fmtM(end || start, 100) + x.perUnit(), reg] };
-  }
-
-  // The 10% surcharge from 50 lakh of taxable income, phased in through marginal relief.
-  function top(x) {
-    const s = x.s, env = x.env();
-    const at = x.firstMonthly(m => compute(m * s.factor, s, env).it.sc > 0, 1e5, 2e7);
-    if (!at) return null;
-    const end = x.firstMonthly(m => m > at && compute(m * s.factor, s, env).it.relief <= .5, at, 2e7);
-    return { at, text: [x.fmtM(at, 1000) + x.perUnit(), x.fmtM(end || at, 1000) + x.perUnit(), regOf(s)] };
+  function zones(x) {
+    const s = x.s, env = x.env(), mo = x.months(), k = 12 / mo;
+    const reg = s.region === 'old' ? 'old' : 'new', fl = s.regime === 'freelance' ? s.fl : '';
+    const at = m => compute(m * mo, s, env);
+    const above = ti => x.firstMonthly(m => at(m).tx.ti > ti);
+    const out = [], L = P.rebate[reg].upTo, start = above(L);
+    if (reg === 'old') out.push({ k: 'rebateOld', kind: 'cliff', band: [start, start], args: [eur(L), eur(incomeTax(L + 1, 'old').total)] });
+    else out.push({ k: 'rebate', kind: 'trap', band: [start, x.firstMonthly(m => m > start && at(m).it.rebate <= 0, start)], args: [eur(L), eur(start * mo), fl] });
+    // In the old system both dips drown in the tax jump next to them.
+    if (!fl && reg === 'new' && s.size === 'cap') {
+      const m = P.pf.ceiling / P.pf.basic * k;
+      out.push({ k: 'pf', kind: 'relief', band: [m, m], args: [eur(P.pf.ceiling), eur(P.pf.ceiling * P.pf.ee)] });
+    }
+    if (!fl && reg === 'new') {
+      const m = P.esi.upTo / P.pf.basic * k;
+      out.push({ k: 'esi', kind: 'relief', band: [m, m], args: [eur(P.esi.upTo), eur(P.esi.upTo * (P.esi.ee + P.esi.er))] });
+    }
+    const slabs = P.slabs[reg], last = slabs[slabs.length - 2], top = above(last[0]);
+    out.push({ k: 'top', kind: 'step', band: [top, top], args: [eur(last[0]), pct(last[1], 0), pct(slabs[slabs.length - 1][1], 0), fl] });
+    const steps = P.surcharge[reg].filter(([, r], i, all) => !i || r > all[i - 1][1]);
+    steps.forEach(([T, rate], i) => {
+      const from = above(T), next = steps[i + 1];
+      const to = x.firstMonthly(m => m > from && at(m).it.relief <= .5, from, next ? above(next[0]) - 1 : undefined);
+      out.push({ k: 'sur' + Math.round(rate * 100), kind: 'trap', band: [from, to || from], args: [eur(T), pct(rate, 0), i ? pct(steps[i - 1][1], 0) : ''] });
+    });
+    return out.filter(z => fl !== 'pres' || z.band[0] * mo < P.pres.max);
   }
 
   return {
-    GAPS: ['noCheck', 'act2025', 'pt', 'basic', 'esi', 'sumptuary', 'mp', 'da', 'wages', 'oldRegime'],
+    GAPS: ['check', 'act2025', 'pfYear', 'pt', 'basic', 'esi', 'mp', 'da', 'wages', 'oldRegime', 'flExp', 'flSocial'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'INR', nextStep: 10000,
     regions: REGIONS, sizes: SIZES, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 18,
@@ -295,7 +342,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: p => p.role ? 'polTipNote.' + p.role : 'polNote.minister',
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'mp',
-    refKeys: ['er', 'ee', 'ir', 'old', 'pt', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['er', 'ee', 'ir', 'old', 'pt', 'fl', 'vat', 'minister', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['pres', 'books'], max: { pres: P.pres.max }, src: { pres: ['act', 'pres', 'flCheck'], books: ['act'] } },
   };
 };

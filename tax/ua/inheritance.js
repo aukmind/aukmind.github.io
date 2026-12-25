@@ -9,6 +9,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['zero', 'https://yankiv.com/opodatkuvannya-podarunka-ta-spadschyny/'],
     ['vz', 'https://sud.ua/uk/news/ukraine/362568-voennyy-sbor-na-nasledstvo-i-darovanie-komu-pridetsya-platit-5'],
     ['abroad', 'https://news.dtkt.ua/taxation/pdfo/109050-spadshhina-vid-nerezidenta-iaki-pravila-deklaruvannia-i-opodatkuvannia-u-2026-roci'],
+    ['kin', 'https://news.dtkt.ua/taxation/pdfo/116103-fizosoba-rezident-ukrayini-otrimuje-vid-rodica-podarunok-ci-spadok-z-za-kordonu-iak-platiti-pdfo-ta-vz-u-2026-r'],
+    ['vuln', 'https://news.dtkt.ua/taxation/pdfo/16457-korporativni-prava-uspadkovuiutsia-invalidom-na-zagalnix-pidstavax'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 

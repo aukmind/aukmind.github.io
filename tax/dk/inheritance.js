@@ -5,14 +5,16 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const RELS = ['partner', 'cohab', 'child', 'parent', 'sibling', 'nephew', 'other'];
   const COLORS = { partner: 'partner', cohab: 'relative', child: 'child', parent: 'grandchild', sibling: 'sibling', nephew: 'nephew', other: 'other' };
   const SOURCES = [
+    ['borger', 'https://www.borger.dk/politi-retsvaesen-forsvar/Retsvaesen/Arveregler-og-afgifter'],
     ['rsm', 'https://www.rsm.global/denmark/sites/default/files/media/ePublikationer/Satser%20og%20bel%C3%B8bsgr%C3%A6nser%2020252026%20-%20RSM%20-%20NET_0.pdf'],
-    ['aeldre', 'https://www.aeldresagen.dk/viden-og-raadgivning/vaerd-at-vide/a/arv-testamente-doedsbo-gaver/boafgift/boafgift-og-bundfradrag'],
-    ['skm', 'https://skm.dk/media/apqahpml/faktaark-9-boafgift.pdf'],
+    ['aeldre', 'https://www.aeldresagen.dk/viden-og-raadgivning/penge-og-pension/arv-og-testamente/gaver-og-overdragelser/afgift-paa-arv-til-soeskende-og-soeskendes-boern-saettes-ned'],
+    ['skm', 'https://svmn.dk/media/apqahpml/faktaark-9-boafgift.pdf'],
     ['d24', 'https://dokument24.dk/testamente/boafgift'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
-  // Siblings who lived with the deceased for two years count as cohabitants.
-  const close = (inp, rel) => rel === 'cohab' || rel === 'child' || rel === 'parent' || (rel === 'sibling' && inp.lived);
+  const CAN_LIVE = ['sibling', 'nephew', 'other'];
+  // Anyone who shared the home for the last two years pays like close family.
+  const close = (inp, rel) => rel === 'cohab' || rel === 'child' || rel === 'parent' || (CAN_LIVE.includes(rel) && inp.lived);
 
   // The allowance belongs to the estate, so heirs sharing it equally each use their part.
   function inheritanceTax(inp, rel) {
@@ -39,7 +41,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
 
   return {
     SOURCES, currency: 'DKK', nextStep: 1000,
-    GAPS: ['bund', 'nephew', 'sibling2027', 'closeList', 'heirsEqual', 'insurance', 'business'],
+    GAPS: ['sibling2027', 'foster', 'heirsEqual', 'insurance', 'business'],
     state: { share: 1000000, rel: 'child', heirs: 1, uskiftet: false, lived: false },
     urlFields: {
       share: ['share', 'num'], rel: ['rel', 'str', RELS], heirs: ['heirs', 'num'],
@@ -49,7 +51,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     fields: [
       { key: 'share', type: 'money', label: 'inh.shareOf', step: 50000 },
       { key: 'rel', type: 'segCol', label: 'inh.youAre', options: RELS, optLabel: 'rel.' },
-      { key: 'lived', type: 'check', label: 'lived', hint: 'livedHint', show: s => s.rel === 'sibling' },
+      { key: 'lived', type: 'check', label: 'lived', hint: 'livedHint', show: s => CAN_LIVE.includes(s.rel) },
       { key: 'heirs', type: 'stepper', min: 1, label: 'heirs', hint: 'heirsHint', show: s => s.rel !== 'partner' },
       { key: 'uskiftet', type: 'check', label: 'uskiftet', hint: 'uskiftetHint', more: true },
     ],
@@ -63,13 +65,13 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     },
     compare: {
       title: 'otherRels', head: 'relation',
-      rows: s => RELS.map(k => ({ k, label: t('rel.' + k), color: `var(--r-${COLORS[k]})`, me: k === s.rel, ...inheritanceTax(s, k) })),
+      rows: s => RELS.map(k => ({ k, label: t('rel.' + k), color: `var(--r-${COLORS[k]})`, me: k === s.rel, ...inheritanceTax({ ...s, lived: s.lived && k === s.rel }, k) })),
     },
     chart: {
       xMax: 5000000, step: 25000, yMax: 40,
       title: () => t('chartTitle'),
       deps: s => [s.rel, s.heirs, s.uskiftet, s.lived],
-      lines: s => RELS.map(k => ({ label: t('rel.' + k), color: '--r-' + COLORS[k], me: k === s.rel, f: x => inheritanceTax({ ...plain, heirs: s.heirs, uskiftet: s.uskiftet, lived: s.lived, share: x }, k).avg })),
+      lines: s => RELS.map(k => ({ label: t('rel.' + k), color: '--r-' + COLORS[k], me: k === s.rel, f: x => inheritanceTax({ ...plain, heirs: s.heirs, uskiftet: s.uskiftet, lived: s.lived && k === s.rel, share: x }, k).avg })),
     },
     ref: () => [
       { table: { head: [t('inh.upTo'), t('relShort.close'), t('relShort.other')], rows: [

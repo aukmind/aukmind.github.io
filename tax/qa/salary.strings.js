@@ -9,11 +9,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Living together. Being a couple changes nothing here: there is no income tax, so no joint tax return either.`,
-    nl: `Samenwonend. Een koppel zijn verandert hier niets: er is geen inkomstenbelasting, dus ook geen gezamenlijke aangifte.`,
-    fr: `En couple. Être en couple ne change rien ici : il n'y a pas d'impôt sur le revenu, donc pas de déclaration commune non plus.`,
+    en: `Living together. Being a couple changes nothing here: salaries are not taxed, so there is no joint tax return either.`,
+    nl: `Samenwonend. Een koppel zijn verandert hier niets: lonen worden niet belast, dus er is ook geen gezamenlijke aangifte.`,
+    fr: `En couple. Être en couple ne change rien ici : les salaires ne sont pas imposés, donc il n'y a pas de déclaration commune non plus.`,
   },
   region: { en: `You are`, nl: `Jij bent`, fr: `Vous êtes` },
   'region.expat': { en: `Expat`, nl: `Expat`, fr: `Expatrié` },
@@ -75,34 +74,33 @@ window.TAX_STRINGS = {
     nl: links => `Qatar maakt het loon van de emir, ministers, leden van de Shura-raad of bazen van staatsbedrijven niet bekend, dus er staat niemand op de grafiek. De modus "openbaar ambt" gebruikt de regels voor Qatarezen die bij de overheid werken. Zie ${links}.`,
     fr: links => `Le Qatar ne publie pas la paie de l'émir, des ministres, des membres du Conseil de la Choura ni des patrons d'entreprises publiques : personne n'apparaît sur le graphique. Le mode « fonction publique » utilise les règles des Qatariens qui travaillent pour l'État. Voir ${links}.`,
   },
-  bracketTop: { en: `contribution ceiling`, nl: `bijdrageplafond`, fr: `plafond de cotisation` },
   chartTitle: { en: `Charges and buying power at each salary level`, nl: `Heffingen en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Charge rate per salary chart`, nl: `Grafiek van het heffingspercentage per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: () => `What happens at low pay?`,
-    nl: () => `Wat gebeurt er bij een laag loon?`,
-    fr: () => `Que se passe-t-il aux bas salaires ?`,
-  },
-  trapBody: {
-    en: a => `Nothing special. There is no income tax, and no benefit that shrinks as you earn more, so the rate stays flat. Expats pay nothing at all. Qataris pay 7% from the very first riyal. Since March 2021 the minimum wage is ${a} a month: QAR 1,000 base pay, plus QAR 300 for food and QAR 500 for housing, unless the employer gives you the food or the home directly.`,
-    nl: a => `Niets bijzonders. Er is geen inkomstenbelasting en geen uitkering die kleiner wordt als je meer verdient, dus het percentage blijft gelijk. Expats betalen helemaal niets. Qatarezen betalen 7% vanaf de allereerste riyal. Sinds maart 2021 is het minimumloon ${a} per maand: QAR 1.000 basisloon, plus QAR 300 voor eten en QAR 500 voor wonen, tenzij de werkgever het eten of de woning zelf geeft.`,
-    fr: a => `Rien de particulier. Il n'y a pas d'impôt sur le revenu, ni d'aide qui baisse quand on gagne plus : le taux reste donc le même. Les expatriés ne paient rien du tout. Les Qatariens paient 7% dès le premier riyal. Depuis mars 2021, le salaire minimum est de ${a} par mois : 1 000 QAR de base, plus 300 QAR pour la nourriture et 500 QAR pour le logement, sauf si l'employeur fournit lui-même les repas ou le logement.`,
-  },
-  topTitle: {
-    en: top => `Why does it drop above ${top}?`,
-    nl: top => `Waarom daalt het boven ${top}?`,
-    fr: top => `Pourquoi la baisse au-delà de ${top} ?`,
-  },
-  topBody: {
-    en: top => `Social insurance only counts pay up to QAR 100,000 a month (${top}). Above that, you keep every extra riyal: nothing more is taken.`,
-    nl: top => `De sociale verzekering telt alleen loon tot QAR 100.000 per maand (${top}). Daarboven hou je elke extra riyal: er gaat niets meer af.`,
-    fr: top => `L'assurance sociale ne compte la paie que jusqu'à 100 000 QAR par mois (${top}). Au-delà, vous gardez chaque riyal en plus : plus rien n'est prélevé.`,
-  },
 
+  'zone.cap': {
+    en: `Contribution ceiling`,
+    nl: `Bijdrageplafond`,
+    fr: `Plafond de cotisation`,
+  },
+  'zoneTitle.cap': {
+    en: z => `Why is nothing more taken above ${z.from}?`,
+    nl: z => `Waarom gaat er niets meer af boven ${z.from}?`,
+    fr: z => `Pourquoi plus rien n'est prélevé au-delà de ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, max, ee, er) => `Social insurance only counts pay up to ${max} a month. At that point you pay ${ee} a month and your employer ${er}. Both amounts stay the same however much more you earn, so you keep all of any further raise.`,
+    nl: (z, max, ee, er) => `De sociale verzekering telt alleen loon tot ${max} per maand. Op dat punt betaal jij ${ee} per maand en je werkgever ${er}. Die bedragen blijven gelijk, hoeveel je ook meer verdient. Elke verdere opslag hou je dus helemaal.`,
+    fr: (z, max, ee, er) => `L'assurance sociale ne compte la paie que jusqu'à ${max} par mois. À ce niveau, vous payez ${ee} par mois et votre employeur ${er}. Ces montants ne bougent plus, même si vous gagnez davantage : vous gardez donc toute augmentation en plus.`,
+  },
   // Components
   'comp.er': { en: `Employer social insurance`, nl: `Werkgeversbijdrage sociale verzekering`, fr: `Cotisation sociale employeur` },
   'comp.ee': { en: `Your social insurance`, nl: `Jouw bijdrage sociale verzekering`, fr: `Votre cotisation sociale` },
 
+  'comp.ir': {
+    en: `Income tax on profit`,
+    nl: `Inkomstenbelasting op winst`,
+    fr: `Impôt sur le bénéfice`,
+  },
   // Tooltips
   'tip.f12': {
     en: `12 monthly salaries. Bonuses are not taxed, like the rest of your pay. For Qataris, social insurance is taken from a bonus only if it counts as part of the pay used for the pension.`,
@@ -111,9 +109,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `There is no income tax, so there is nothing to share between partners. What each partner pays depends only on their own pay and nationality.`,
-    nl: `Er is geen inkomstenbelasting, dus er valt niets te verdelen tussen partners. Wat elke partner betaalt, hangt alleen af van het eigen loon en de nationaliteit.`,
-    fr: `Il n'y a pas d'impôt sur le revenu, donc rien à partager entre partenaires. Ce que paie chacun dépend seulement de sa propre paie et de sa nationalité.`,
+    en: `Salaries are not taxed, so there is nothing to share between partners. What each partner pays depends only on their own pay and nationality.`,
+    nl: `Lonen worden niet belast, dus er valt niets te verdelen tussen partners. Wat elke partner betaalt, hangt alleen af van het eigen loon en de nationaliteit.`,
+    fr: `Les salaires ne sont pas imposés, donc rien à partager entre partenaires. Ce que paie chacun dépend seulement de sa propre paie et de sa nationalité.`,
   },
   'tip.reg': {
     en: `Only Qataris pay into the state pension and social insurance fund (GRSIA). This comes from the Social Insurance Law (Law No. 1 of 2022) and applies in government and private jobs alike. For other nationalities the employer pays nothing to the fund. Instead, expats get a lump sum when their job ends (end-of-service gratuity). Citizens of other Gulf countries pay into their own country's scheme through GRSIA, at their own country's rates. That case is not worked out here.`,
@@ -148,9 +146,9 @@ window.TAX_STRINGS = {
     fr: `Le Qatar n'a pas encore de TVA. Le gouvernement a approuvé un projet de loi qui suit les règles communes du Golfe (5% attendus), mais il n'est pas publié. Déplacez le curseur pour voir ce qu'une TVA vous prendrait.`,
   },
   'tip.vatM': {
-    en: `Some goods do carry a special tax built into the price: 100% on tobacco, energy drinks and some special-purpose goods, 50% on sugary drinks. Not counted here.`,
-    nl: `Op sommige producten zit wel een extra belasting in de prijs: 100% op tabak, energiedrank en sommige goederen voor bijzonder gebruik, 50% op suikerhoudende dranken. Hier niet meegeteld.`,
-    fr: `Certains produits ont bien une taxe spéciale comprise dans le prix : 100% sur le tabac, les boissons énergisantes et certains produits à usage spécial, 50% sur les boissons sucrées. Non comptée ici.`,
+    en: `Some goods do carry a special tax built into the price: 100% on tobacco, energy drinks and some special-purpose goods, 50% on fizzy drinks. Not counted here.`,
+    nl: `Op sommige producten zit wel een extra belasting in de prijs: 100% op tabak, energiedrank en sommige goederen voor bijzonder gebruik, 50% op frisdrank met bubbels. Hier niet meegeteld.`,
+    fr: `Certains produits ont bien une taxe spéciale comprise dans le prix : 100% sur le tabac, les boissons énergisantes et certains produits à usage spécial, 50% sur les boissons gazeuses. Non comptée ici.`,
   },
   'tip.net': {
     en: calc => `What lands in your bank account over the year${calc}. Gross pay minus social insurance.`,
@@ -158,17 +156,107 @@ window.TAX_STRINGS = {
     fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins l'assurance sociale.`,
   },
 
+  'f.eyebrow': {
+    en: `Qatar · income 2026 · freelancer`,
+    nl: `Qatar · inkomen 2026 · zelfstandige`,
+    fr: `Qatar · revenus 2026 · indépendant`,
+  },
+  'f.lead': {
+    en: `What a freelancer in Qatar pays in 2026, from what your clients pay to what you can buy. Salaries are not taxed, but business profit is: 10%, unless you are Qatari. There is no VAT yet.`,
+    nl: `Wat een zelfstandige in Qatar in 2026 betaalt, van wat je klanten betalen tot wat je kunt kopen. Lonen worden niet belast, winst uit een eigen zaak wel: 10%, behalve als je Qatarees bent. Er is nog geen btw.`,
+    fr: `Ce que paie un indépendant au Qatar en 2026, de ce que vos clients versent à ce que vous pouvez acheter. Les salaires ne sont pas imposés, mais le bénéfice d'une activité l'est : 10%, sauf si vous êtes qatarien. Il n'y a pas encore de TVA.`,
+  },
+  'f.coupleHint': {
+    en: `Living together. It changes nothing: each person's profit is taxed on its own.`,
+    nl: `Samenwonend. Het verandert niets: ieders winst wordt apart belast.`,
+    fr: `En couple. Cela ne change rien : le bénéfice de chacun est imposé à part.`,
+  },
+  'f.rowDesc.full': {
+    en: `income tax + VAT`,
+    nl: `inkomstenbelasting + btw`,
+    fr: `impôt sur le revenu + TVA`,
+  },
+  'f.rowDesc.work': {
+    en: `income tax`,
+    nl: `inkomstenbelasting`,
+    fr: `impôt sur le revenu`,
+  },
+  'f.rowTipM.full': {
+    en: `Your income tax and any VAT you pay when you spend the rest, as a share of your turnover.`,
+    nl: `Je inkomstenbelasting en eventuele btw als je de rest uitgeeft, als deel van je omzet.`,
+    fr: `Votre impôt et l'éventuelle TVA payée quand vous dépensez le reste, en part de votre chiffre d'affaires.`,
+  },
+  'f.rowTipM.work': {
+    en: `Your income tax, as a share of your turnover. There is no compulsory social contribution.`,
+    nl: `Je inkomstenbelasting, als deel van je omzet. Er is geen verplichte sociale bijdrage.`,
+    fr: `Votre impôt, en part de votre chiffre d'affaires. Il n'y a pas de cotisation sociale obligatoire.`,
+  },
+  'f.chip.work': {
+    en: `<b>Work tax</b>: of all the money your clients pay you, the share taken by income tax.`,
+    nl: `<b>Belasting op arbeid</b>: van al het geld dat je klanten je betalen, het deel dat naar inkomstenbelasting gaat.`,
+    fr: `<b>Taxation du travail</b> : sur tout l'argent que vos clients vous versent, la part prise par l'impôt.`,
+  },
+  'fl.pro': {
+    en: `Self-employed`,
+    nl: `Zelfstandige`,
+    fr: `Indépendant`,
+  },
+  'flHint.pro': {
+    en: `You work under your own name with a licence. Profit is taxed at 10%, or 0% for Qataris.`,
+    nl: `Je werkt onder je eigen naam met een vergunning. Winst wordt belast aan 10%, of 0% voor Qatarezen.`,
+    fr: `Vous travaillez sous votre nom avec une licence. Le bénéfice est imposé à 10%, ou 0% pour les Qatariens.`,
+  },
+  'flTip.pro': {
+    en: `Most expats live in Qatar on a permit tied to one employer. That permit doesn't let you invoice clients. To work for yourself, you need a business licence and a residence permit that allows it. This page assumes you have both. Their cost is not counted.`,
+    nl: `De meeste expats wonen in Qatar met een vergunning die aan één werkgever vasthangt. Daarmee mag je geen klanten factureren. Om voor jezelf te werken, heb je een bedrijfsvergunning nodig en een verblijfsvergunning die dat toelaat. Deze pagina gaat ervan uit dat je beide hebt. De kosten ervan zijn niet meegeteld.`,
+    fr: `La plupart des expatriés vivent au Qatar avec un permis lié à un seul employeur. Il ne permet pas de facturer des clients. Pour travailler à votre compte, il faut une licence d'activité et un permis de séjour qui l'autorise. Cette page suppose que vous avez les deux. Leur coût n'est pas compté.`,
+  },
+  'f.tip.joint': {
+    en: `There is no joint tax return and no allowance for a spouse. The 10% is worked out on your own profit only, and your partner's salary is not taxed.`,
+    nl: `Er is geen gezamenlijke aangifte en geen vrijstelling voor een partner. De 10% wordt alleen op je eigen winst berekend, en het loon van je partner wordt niet belast.`,
+    fr: `Il n'y a ni déclaration commune ni abattement pour conjoint. Les 10% portent seulement sur votre propre bénéfice, et le salaire de votre partenaire n'est pas imposé.`,
+  },
+  'f.tip.reg': {
+    en: `Qataris who live in Qatar pay no income tax on their business. Everyone else pays 10% of the profit. The tax office's calculator also shows citizens of other Gulf countries who live in Qatar as exempt: pick "Qatari" if that is you. Social insurance is optional for self-employed Qataris and closed to expats, so it is not counted.`,
+    nl: `Qatarezen die in Qatar wonen, betalen geen inkomstenbelasting op hun zaak. Alle anderen betalen 10% van de winst. Volgens de rekenmodule van de belastingdienst zijn burgers van andere Golfstaten die in Qatar wonen ook vrijgesteld: kies "Qatarees" als dat voor jou geldt. Sociale verzekering is vrijwillig voor Qatarese zelfstandigen en niet open voor expats, dus ze telt hier niet mee.`,
+    fr: `Les Qatariens qui vivent au Qatar ne paient pas d'impôt sur leur activité. Tous les autres paient 10% du bénéfice. Le simulateur du fisc indique que les citoyens des autres pays du Golfe qui vivent au Qatar sont aussi exonérés : choisissez « Qatarien » si c'est votre cas. L'assurance sociale est facultative pour les indépendants qatariens et fermée aux expatriés : elle n'est donc pas comptée.`,
+  },
+  'f.tip.ir': {
+    en: `A flat 10% of your yearly profit, from the first riyal. There is no tax-free amount. You can take off real business costs, but not a salary you pay to yourself, your spouse or your children. You file the return within four months after the end of the year.`,
+    nl: `Een vast tarief van 10% op je jaarwinst, vanaf de eerste riyal. Er is geen belastingvrij bedrag. Echte beroepskosten mag je aftrekken, maar geen loon dat je aan jezelf, je partner of je kinderen betaalt. Je dient de aangifte in binnen vier maanden na het einde van het jaar.`,
+    fr: `Un taux fixe de 10% sur votre bénéfice de l'année, dès le premier riyal. Il n'y a pas de tranche exonérée. Vous pouvez déduire vos vrais frais professionnels, mais pas un salaire versé à vous-même, à votre conjoint ou à vos enfants. La déclaration se fait dans les quatre mois après la fin de l'année.`,
+  },
+  'f.tip.irNat': {
+    en: `Zero. The Income Tax Law exempts the income of Qataris who live in Qatar.`,
+    nl: `Nul. De wet op de inkomstenbelasting stelt het inkomen vrij van Qatarezen die in Qatar wonen.`,
+    fr: `Zéro. La loi sur l'impôt sur le revenu exonère les revenus des Qatariens qui vivent au Qatar.`,
+  },
+  'f.tip.profit': {
+    en: `Profit (turnover, no costs)`,
+    nl: `Winst (omzet, zonder kosten)`,
+    fr: `Bénéfice (chiffre d'affaires, sans frais)`,
+  },
+  'f.tip.net': {
+    en: `Your turnover minus the 10% income tax. You have no pension, no end-of-job lump sum and no paid leave: you have to save for those yourself.`,
+    nl: `Je omzet min de 10% inkomstenbelasting. Je hebt geen pensioen, geen bedrag bij het einde van je job en geen betaald verlof: daar moet je zelf voor sparen.`,
+    fr: `Votre chiffre d'affaires moins l'impôt de 10%. Vous n'avez ni retraite, ni indemnité de fin de contrat, ni congés payés : c'est à vous d'épargner pour cela.`,
+  },
+  'f.tip.netNat': {
+    en: `All of your turnover: nothing is taken. You only build up a state pension if you join the optional scheme.`,
+    nl: `Je hele omzet: er gaat niets af. Je bouwt alleen een staatspensioen op als je in het vrijwillige stelsel stapt.`,
+    fr: `Tout votre chiffre d'affaires : rien n'est prélevé. Vous ne cotisez pour une retraite publique que si vous entrez dans le régime facultatif.`,
+  },
   // Rules used
   refEyebrow: { en: `Rules used · 2026`, nl: `Gebruikte regels · 2026`, fr: `Règles utilisées · 2026` },
   'ref.noTax': {
     en: { h: `1 · No income tax`, li: [
-      `Salaries and allowances are not taxed, for Qataris and expats alike. A 10% income tax exists, but only on some business and investment income of non-Qataris.`,
+      `Salaries and allowances are not taxed, for Qataris and expats alike. A 10% income tax exists, but only on business profit and some investment income of non-Qataris.`,
     ] },
     nl: { h: `1 · Geen inkomstenbelasting`, li: [
-      `Lonen en toelagen worden niet belast, voor Qatarezen en expats. Er bestaat een inkomstenbelasting van 10%, maar alleen op sommige bedrijfs- en beleggingsinkomsten van niet-Qatarezen.`,
+      `Lonen en toelagen worden niet belast, voor Qatarezen en expats. Er bestaat een inkomstenbelasting van 10%, maar alleen op winst en sommige beleggingsinkomsten van niet-Qatarezen.`,
     ] },
     fr: { h: `1 · Pas d'impôt sur le revenu`, li: [
-      `Les salaires et les allocations ne sont pas imposés, pour les Qatariens comme pour les expatriés. Un impôt de 10% existe, mais seulement sur certains revenus d'entreprise et de placements des non-Qatariens.`,
+      `Les salaires et les allocations ne sont pas imposés, pour les Qatariens comme pour les expatriés. Un impôt de 10% existe, mais seulement sur les bénéfices et certains revenus de placements des non-Qatariens.`,
     ] },
   },
   'ref.si': {
@@ -199,45 +287,62 @@ window.TAX_STRINGS = {
       `Ni assurance sociale ni impôt. Après un an de travail, l'employeur doit une somme en une fois à la fin du contrat : au moins trois semaines de salaire de base par année travaillée (Code du travail, loi n° 14 de 2004). Elle n'est pas comptée comme prélèvement.`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `4 · Freelancers`, li: [
+      `Non-Qataris pay <span class="num">10%</span> of the profit made in Qatar (Law No. 24 of 2018). There is no tax-free amount. Qataris who live in Qatar are exempt (article 4).`,
+      `No compulsory social insurance. Self-employed Qataris can join by choice, at <span class="num">21%</span> of the income band they pick (Law No. 1 of 2022, article 4).`,
+      `You need a licence and a residence permit that allows self-employment. An ordinary work permit is tied to your employer.`,
+    ] },
+    nl: { h: `4 · Zelfstandigen`, li: [
+      `Niet-Qatarezen betalen <span class="num">10%</span> op de winst die ze in Qatar maken (wet nr. 24 van 2018). Er is geen belastingvrij bedrag. Qatarezen die in Qatar wonen, zijn vrijgesteld (artikel 4).`,
+      `Geen verplichte sociale verzekering. Qatarese zelfstandigen kunnen vrijwillig instappen, aan <span class="num">21%</span> van de inkomensschijf die ze kiezen (wet nr. 1 van 2022, artikel 4).`,
+      `Je hebt een vergunning nodig en een verblijfstitel die zelfstandig werk toelaat. Een gewone werkvergunning hangt vast aan je werkgever.`,
+    ] },
+    fr: { h: `4 · Indépendants`, li: [
+      `Les non-Qatariens paient <span class="num">10%</span> du bénéfice réalisé au Qatar (loi n° 24 de 2018). Il n'y a pas de tranche exonérée. Les Qatariens qui vivent au Qatar sont exonérés (article 4).`,
+      `Pas d'assurance sociale obligatoire. Les indépendants qatariens peuvent y entrer par choix, à <span class="num">21%</span> de la tranche de revenu choisie (loi n° 1 de 2022, article 4).`,
+      `Il faut une licence et un permis de séjour qui autorise le travail indépendant. Un permis de travail ordinaire est lié à l'employeur.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `4 · No VAT yet`, li: [
+    en: { h: `5 · No VAT yet`, li: [
       `The government has approved a draft VAT law, but it isn't published yet. The shared Gulf rules set <span class="num">5%</span>. The slider starts at 0%.`,
       `The VAT hidden in a price = price × r / (100 + r). At 5%, that would be 5 / 105 = <span class="num">4.76%</span> of what you pay.`,
     ] },
-    nl: { h: `4 · Nog geen btw`, li: [
+    nl: { h: `5 · Nog geen btw`, li: [
       `De regering keurde een ontwerp van btw-wet goed, maar die is nog niet gepubliceerd. De gezamenlijke Golfregels voorzien <span class="num">5%</span>. De schuifregelaar begint op 0%.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 5% zou dat 5 / 105 = <span class="num">4,76%</span> zijn van wat je betaalt.`,
     ] },
-    fr: { h: `4 · Pas encore de TVA`, li: [
+    fr: { h: `5 · Pas encore de TVA`, li: [
       `Le gouvernement a approuvé un projet de loi sur la TVA, mais il n'est pas encore publié. Les règles communes du Golfe prévoient <span class="num">5%</span>. Le curseur part de 0%.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 5%, ce serait 5 / 105 = <span class="num">4,76%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `5 · Public offices`, li: [
+    en: { h: `6 · Public offices`, li: [
       `Pay of the Emir, ministers and Shura Council members: not published.`,
       `No income tax. Qataris in government pay 7% to GRSIA and the State adds 14%. The lowest government pension is <span class="num">QAR 15,000</span> a month.`,
     ] },
-    nl: { h: `5 · Openbare ambten`, li: [
+    nl: { h: `6 · Openbare ambten`, li: [
       `Loon van de emir, ministers en leden van de Shura-raad: niet gepubliceerd.`,
       `Geen inkomstenbelasting. Qatarezen bij de overheid betalen 7% aan GRSIA en de staat legt 14% bij. Het laagste overheidspensioen is <span class="num">QAR 15.000</span> per maand.`,
     ] },
-    fr: { h: `5 · Fonctions publiques`, li: [
+    fr: { h: `6 · Fonctions publiques`, li: [
       `Rémunération de l'émir, des ministres et des membres du Conseil de la Choura : non publiée.`,
       `Pas d'impôt sur le revenu. Les Qatariens du secteur public versent 7% à la GRSIA et l'État ajoute 14%. La plus petite pension publique est de <span class="num">15 000 QAR</span> par mois.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `The lump sum expats get when their job ends (pay the employer owes later), the health insurance expats must have (Law No. 22 of 2021), and visa, residence permit and hiring fees.`,
+      `The lump sum expats get when their job ends (pay the employer owes later), health insurance for expats (Law No. 22 of 2021, not fully in force yet), and visa, residence permit and hiring fees.`,
       `What citizens of other Gulf countries pay into their own country's scheme, the optional scheme for self-employed Qataris, and any part of a private employer's share paid by the State.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Het bedrag ineens dat expats krijgen als hun job stopt (loon dat de werkgever later verschuldigd is), de ziekteverzekering die expats moeten hebben (wet nr. 22 van 2021), en kosten voor visum, verblijfsvergunning en aanwerving.`,
+      `Het bedrag ineens dat expats krijgen als hun job stopt (loon dat de werkgever later verschuldigd is), de ziekteverzekering voor expats (wet nr. 22 van 2021, nog niet volledig van kracht), en kosten voor visum, verblijfsvergunning en aanwerving.`,
       `Wat burgers van andere Golfstaten betalen aan het stelsel van hun eigen land, het vrijwillige stelsel voor Qatarese zelfstandigen, en een eventueel deel van het aandeel van een private werkgever dat de staat betaalt.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `La somme versée aux expatriés à la fin du contrat (paie que l'employeur doit plus tard), l'assurance santé obligatoire des expatriés (loi n° 22 de 2021), et les frais de visa, de permis de séjour et de recrutement.`,
+      `La somme versée aux expatriés à la fin du contrat (paie que l'employeur doit plus tard), l'assurance santé des expatriés (loi n° 22 de 2021, pas encore pleinement en vigueur), et les frais de visa, de permis de séjour et de recrutement.`,
       `Ce que les citoyens des autres pays du Golfe versent au régime de leur pays, le régime facultatif des indépendants qatariens, et une éventuelle partie de la part d'un employeur privé payée par l'État.`,
     ] },
   },
@@ -253,16 +358,73 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation. Votre fiche de paie et la GRSIA ont le dernier mot.`,
   },
 
+  'src.law': {
+    en: `GRSIA: Social Insurance Law No. 1 of 2022 (in Arabic)`,
+    nl: `GRSIA: wet op de sociale verzekering nr. 1 van 2022 (in het Arabisch)`,
+    fr: `GRSIA : loi sur l'assurance sociale n° 1 de 2022 (en arabe)`,
+  },
+  'src.itl': {
+    en: `Tax authority (GTA): Income Tax Law and its regulations`,
+    nl: `Belastingdienst (GTA): wet op de inkomstenbelasting en uitvoeringsregels`,
+    fr: `Fisc (GTA) : loi sur l'impôt sur le revenu et son règlement`,
+  },
+  'src.calc': {
+    en: `Dhareeba: official income tax calculator`,
+    nl: `Dhareeba: officiële rekenmodule inkomstenbelasting`,
+    fr: `Dhareeba : simulateur officiel de l'impôt sur le revenu`,
+  },
+  'src.gta': {
+    en: `Tax authority (GTA): taxes in Qatar`,
+    nl: `Belastingdienst (GTA): belastingen in Qatar`,
+    fr: `Fisc (GTA) : les impôts au Qatar`,
+  },
+  'src.self': {
+    en: `GRSIA: who is covered, optional scheme for the self-employed (in Arabic)`,
+    nl: `GRSIA: wie is verzekerd, vrijwillig stelsel voor zelfstandigen (in het Arabisch)`,
+    fr: `GRSIA : qui est couvert, régime facultatif des indépendants (en arabe)`,
+  },
+  'src.rivermate': {
+    en: `Rivermate: pay, contributions and end-of-service sum in Qatar`,
+    nl: `Rivermate: loon, bijdragen en eindeloonvergoeding in Qatar`,
+    fr: `Rivermate : paie, cotisations et indemnité de fin de service au Qatar`,
+  },
+  'src.labour': {
+    en: `Remote People: Qatar labour law and 2026 changes`,
+    nl: `Remote People: arbeidsrecht in Qatar en wijzigingen in 2026`,
+    fr: `Remote People : droit du travail au Qatar et changements de 2026`,
+  },
+  'src.minWage': {
+    en: `ILO: Qatar minimum wage`,
+    nl: `IAO: minimumloon in Qatar`,
+    fr: `OIT : salaire minimum au Qatar`,
+  },
   'src.pit': { en: `PwC: Qatar, taxes on personal income`, nl: `PwC: Qatar, belasting op persoonlijk inkomen`, fr: `PwC : Qatar, impôt sur le revenu des personnes` },
   'src.other': { en: `PwC: Qatar, other taxes (individuals)`, nl: `PwC: Qatar, andere belastingen (particulieren)`, fr: `PwC : Qatar, autres impôts (particuliers)` },
   'src.corp': { en: `PwC: Qatar, other taxes (employers)`, nl: `PwC: Qatar, andere belastingen (werkgevers)`, fr: `PwC : Qatar, autres impôts (employeurs)` },
-  'src.law': { en: `GRSIA: Social Insurance Law No. 1 of 2022`, nl: `GRSIA: wet op de sociale verzekering nr. 1 van 2022`, fr: `GRSIA : loi sur l'assurance sociale n° 1 de 2022` },
-  'src.rivermate': { en: `Rivermate: Qatar payroll contributions`, nl: `Rivermate: loonbijdragen in Qatar`, fr: `Rivermate : cotisations sur salaire au Qatar` },
-  'src.minWage': { en: `Globalization Partners: Qatar minimum wage`, nl: `Globalization Partners: minimumloon in Qatar`, fr: `Globalization Partners : salaire minimum au Qatar` },
   'gap.noCheck': {
-    en: `This was researched without a web search engine. No result was compared with an official calculator (GRSIA). The 7% and 14% rates were checked against only one payroll company.`,
-    nl: `Dit is opgezocht zonder zoekmachine. Geen enkel resultaat is vergeleken met een officiële rekenmodule (GRSIA). De tarieven van 7% en 14% zijn bij maar één loonbedrijf nagekeken.`,
-    fr: `Ceci a été recherché sans moteur de recherche. Aucun résultat n'a été comparé à un simulateur officiel (GRSIA). Les taux de 7% et 14% n'ont été vérifiés qu'auprès d'une seule société de paie.`,
+    en: `The 7%, 14%, QAR 100,000 and QAR 6,000 figures come from the text of the law. No result was compared with a real payslip or an official GRSIA calculator.`,
+    nl: `De cijfers 7%, 14%, QAR 100.000 en QAR 6.000 komen uit de wettekst. Geen enkel resultaat is vergeleken met een echte loonstrook of een officiële rekenmodule van GRSIA.`,
+    fr: `Les chiffres de 7%, 14%, 100 000 QAR et 6 000 QAR viennent du texte de la loi. Aucun résultat n'a été comparé à une vraie fiche de paie ou à un simulateur officiel de la GRSIA.`,
+  },
+  'gap.flPermit': {
+    en: `Freelancers: we could not open the official pages on freelance work and residence permits. The page assumes you hold a valid licence and permit, and leaves out what they cost. A 2026 change (Law No. 9 of 2026) takes freelance work out of the Labour Law, according to a payroll firm.`,
+    nl: `Zelfstandigen: we konden de officiële pagina's over werk- en verblijfsvergunningen voor zelfstandigen niet openen. De pagina gaat ervan uit dat je een geldige vergunning en verblijfstitel hebt, en telt de kosten niet mee. Volgens een loonbedrijf haalt een wijziging uit 2026 (wet nr. 9 van 2026) freelancewerk uit de arbeidswet.`,
+    fr: `Indépendants : nous n'avons pas pu ouvrir les pages officielles sur les permis de travail et de séjour en indépendant. La page suppose que vous avez une licence et un permis valables, et ne compte pas leur coût. Selon une société de paie, un changement de 2026 (loi n° 9 de 2026) sort le travail indépendant du Code du travail.`,
+  },
+  'gap.flBasis': {
+    en: `Freelancers: your whole turnover is treated as profit. Real costs would lower the tax. Craftspeople who use no machines, earn at most QAR 200,000 a year and have at most three workers pay no tax. That case is not worked out here, nor is a firm set up in the Qatar Financial Centre or a free zone.`,
+    nl: `Zelfstandigen: je hele omzet telt als winst. Echte kosten zouden de belasting verlagen. Ambachtslui die geen machines gebruiken, hoogstens QAR 200.000 per jaar omzetten en hoogstens drie werknemers hebben, betalen geen belasting. Dat geval wordt hier niet berekend, net als een zaak in het Qatar Financial Centre of een vrije zone.`,
+    fr: `Indépendants : tout votre chiffre d'affaires est vu comme du bénéfice. De vrais frais feraient baisser l'impôt. Les artisans qui n'utilisent pas de machines, encaissent au plus 200 000 QAR par an et ont au plus trois salariés ne paient pas d'impôt. Ce cas n'est pas calculé ici, ni celui d'une société au Qatar Financial Centre ou en zone franche.`,
+  },
+  'gap.flNat': {
+    en: `Self-employed Qataris can choose to join the state pension. It costs 21% of an income band they pick. We didn't find the list of bands, and the scheme is optional, so it is not counted.`,
+    nl: `Qatarese zelfstandigen kunnen vrijwillig in het staatspensioen stappen. Dat kost 21% van een inkomensschijf die ze zelf kiezen. We vonden de lijst van schijven niet, en het stelsel is vrijwillig, dus het telt niet mee.`,
+    fr: `Les indépendants qatariens peuvent choisir d'entrer dans la retraite publique. Cela coûte 21% d'une tranche de revenu qu'ils choisissent. Nous n'avons pas trouvé la liste des tranches, et le régime est facultatif : il n'est donc pas compté.`,
+  },
+  'gap.gcc': {
+    en: `Citizens of other Gulf countries: the tax office's calculator shows them as exempt if they live in Qatar, but the English text of the law only names Qataris.`,
+    nl: `Burgers van andere Golfstaten: volgens de rekenmodule van de belastingdienst zijn ze vrijgesteld als ze in Qatar wonen, maar de Engelse wettekst noemt alleen Qatarezen.`,
+    fr: `Citoyens des autres pays du Golfe : le simulateur du fisc les indique comme exonérés s'ils vivent au Qatar, mais le texte anglais de la loi ne cite que les Qatariens.`,
   },
   'gap.noPolPay': {
     en: `We found no public pay figures for the Emir, ministers or Shura Council, so nobody is on the chart. The "public office" mode starts at QAR 180,000 a year. That is just a stand-in: 12 times the lowest government pension.`,
@@ -284,10 +446,10 @@ window.TAX_STRINGS = {
     nl: `Loon boven QAR 100.000 per maand telt hier nooit mee, voor niemand. Wie al meer verdiende vóór de wet van 2022, houdt zijn hogere grens. Dat geval wordt hier niet berekend.`,
     fr: `La paie au-delà de 100 000 QAR par mois n'est jamais comptée, pour personne. Ceux qui gagnaient déjà plus avant la loi de 2022 gardent leur limite plus haute. Ce cas n'est pas calculé ici.`,
   },
-  'gap.minWage': {
-    en: `The minimum wage line is QAR 1,800, in force since March 2021 (Law No. 17 of 2020). How it splits into base pay, food and housing comes from second-hand sources. We found no figure for the typical (median) or average wage.`,
-    nl: `De lijn van het minimumloon is QAR 1.800, van kracht sinds maart 2021 (wet nr. 17 van 2020). Hoe het verdeeld is over basisloon, eten en wonen, komt uit tweedehandse bronnen. We vonden geen cijfer voor het gewone (mediane) of gemiddelde loon.`,
-    fr: `La ligne du salaire minimum est de 1 800 QAR, en vigueur depuis mars 2021 (loi n° 17 de 2020). Sa répartition entre base, nourriture et logement vient de sources indirectes. Aucun chiffre n'a été trouvé pour le salaire typique (médian) ou moyen.`,
+  'gap.wages': {
+    en: `The minimum wage line is QAR 1,800, in force since 20 March 2021 (Law No. 17 of 2020). It drops to QAR 1,000 if the employer provides the food and the home. The average wage (QAR 12,860, 2025) comes from a payroll firm that cites official figures. We found no typical (median) wage.`,
+    nl: `De lijn van het minimumloon is QAR 1.800, van kracht sinds 20 maart 2021 (wet nr. 17 van 2020). Het is QAR 1.000 als de werkgever eten en woning geeft. Het gemiddelde loon (QAR 12.860, 2025) komt van een loonbedrijf dat officiële cijfers citeert. We vonden geen mediaan loon.`,
+    fr: `La ligne du salaire minimum est de 1 800 QAR, en vigueur depuis le 20 mars 2021 (loi n° 17 de 2020). Elle tombe à 1 000 QAR si l'employeur fournit les repas et le logement. Le salaire moyen (12 860 QAR, 2025) vient d'une société de paie qui cite des chiffres officiels. Aucun salaire médian n'a été trouvé.`,
   },
   'gap.vat': {
     en: `VAT starts at 0. The government has approved a draft 5% VAT that follows the shared Gulf rules, but it isn't published and no start date is known.`,
@@ -295,8 +457,8 @@ window.TAX_STRINGS = {
     fr: `La TVA part de 0. Le gouvernement a approuvé un projet de TVA à 5% qui suit les règles communes du Golfe, mais il n'est pas publié et aucune date de début n'est connue.`,
   },
   'gap.notIncl': {
-    en: `Left out: the lump sum expats get when their job ends (at least three weeks of base pay per year, from memory), the schemes of other Gulf citizens, and the other items under "What's not included".`,
-    nl: `Niet meegeteld: het bedrag ineens dat expats krijgen als hun job stopt (minstens drie weken basisloon per jaar, uit het geheugen), de stelsels van andere Golfburgers, en de andere punten onder "Wat niet is meegerekend".`,
-    fr: `Laissés de côté : la somme versée aux expatriés à la fin du contrat (au moins trois semaines de salaire de base par an, de mémoire), les régimes des citoyens des autres pays du Golfe, et les autres points de « Ce qui n'est pas inclus ».`,
+    en: `Left out: the lump sum expats get when their job ends (at least three weeks of base pay per year worked, so about 5.8% of base pay), the schemes of other Gulf citizens, and the other items under "What's not included".`,
+    nl: `Niet meegeteld: het bedrag ineens dat expats krijgen als hun job stopt (minstens drie weken basisloon per gewerkt jaar, dus zo'n 5,8% van het basisloon), de stelsels van andere Golfburgers, en de andere punten onder "Wat niet is meegerekend".`,
+    fr: `Laissés de côté : la somme versée aux expatriés à la fin du contrat (au moins trois semaines de salaire de base par année travaillée, soit environ 5,8% du salaire de base), les régimes des citoyens des autres pays du Golfe, et les autres points de « Ce qui n'est pas inclus ».`,
   },
 };

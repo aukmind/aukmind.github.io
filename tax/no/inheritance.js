@@ -4,7 +4,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const COLORS = { partner: 'partner', cohab: 'relative', child: 'child', grandchild: 'grandchild', parent: 'nephew', sibling: 'sibling', other: 'other' };
   const SOURCES = [
     ['removed', 'https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/gave-og-arv/arveavgift-er-fjernet/'],
-    ['doc', 'https://www.skatteetaten.no/person/avgifter/dokumentavgift/'],
+    ['doc', 'https://www.skatteetaten.no/globalassets/rettskilder/avgiftsrundskriv/dokumentavgift-2026.pdf'],
     ['sktl', 'https://lovdata.no/lov/1999-03-26-14/§9-7'],
     ['exit', 'https://www.skatteetaten.no/person/skatt/hjelp-til-riktig-skatt/gave-og-arv/'],
   ];
@@ -23,7 +23,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   }
 
   return {
-    GAPS: ['noWeb', 'cgt', 'wealth', 'exit', 'fees'],
+    GAPS: ['cgt', 'wealth', 'exit', 'fees'],
     SOURCES, currency: 'NOK', nextStep: 1000,
     state: { share: 1000000, rel: 'child' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS] },

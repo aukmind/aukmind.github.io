@@ -5,8 +5,10 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const SOURCES = [
     ['abolished', 'https://www.zenolegal.com/resources/cyprus-estate-planning-no-inheritance-tax-2026'],
     ['wise', 'https://wise.com/gb/blog/cyprus-inheritance-tax'],
-    ['pwc', 'https://taxsummaries.pwc.com/cyprus/individual/other-taxes'],
-    ['agp', 'https://www.agplaw.com/transactions-advisory/real-estate-property-law-construction/cyprus-real-estate-transfer-fees-taxes/'],
+    ['feesLaw', 'https://faolex.fao.org/docs/pdf/cyp211930.pdf'],
+    ['dls', 'https://portal.dls.moi.gov.cy/wp-content/uploads/2022/07/Rights-and-Fees_EN.pdf'],
+    ['cgt', 'https://cyprus-mail.com/2026/01/14/tax-exemptions-extended-to-property-consideration'],
+    ['heirs', 'https://e-justice.europa.eu/pdf-export/1869_en'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -16,12 +18,12 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
       { label: t('inh.line.share'), amt: share },
       { label: t('line.none'), amt: share, rate: 0, tax: 0 },
     ];
-    lines.push({ label: t('line.fees'), cls: 'sub' }, { label: t('line.cgt'), cls: 'sub' });
+    lines.push({ label: t(rel === 'other' ? 'line.feesOther' : 'line.fees'), cls: 'sub' }, { label: t('line.cgt'), cls: 'sub' });
     return { tax: 0, lines, total: share, avg: 0 };
   }
 
   return {
-    GAPS: ['regFee', 'lawNumber', 'giftTax', 'giftFees', 'heirCost', 'heirship'],
+    GAPS: ['regFee', 'lawNumber', 'giftTax', 'heirCost'],
     SOURCES, currency: 'EUR', nextStep: 100,
     state: { share: 200000, rel: 'child' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS] },

@@ -3,6 +3,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const RELS = ['partner', 'child', 'grandchild', 'parent', 'sibling', 'other'];
   const COLORS = { partner: 'partner', child: 'child', grandchild: 'grandchild', parent: 'nephew', sibling: 'sibling', other: 'other' };
   const SOURCES = [
+    ['iras', 'https://www.iras.gov.sg/taxes/other-taxes/estate-duty/estate-duty'],
+    ['bsd', "https://www.iras.gov.sg/taxes/stamp-duty/for-property/buying-or-acquiring-property/buyer's-stamp-duty-(bsd)"],
+    ['ssd', "https://www.iras.gov.sg/taxes/stamp-duty/for-property/selling-or-disposing-property/seller's-stamp-duty-(ssd)-for-residential-property"],
     ['pwc', 'https://taxsummaries.pwc.com/singapore/individual/other-taxes'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
@@ -19,7 +22,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   }
 
   return {
-    GAPS: ['noWeb', 'stamp', 'ssd', 'fees', 'abroad'],
+    GAPS: ['stamp', 'fees', 'abroad'],
     SOURCES, currency: 'SGD', nextStep: 150,
     state: { share: 500000, rel: 'child' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS] },
@@ -41,7 +44,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
       lines: s => RELS.map(k => ({ label: t('rel.' + k), color: '--r-' + COLORS[k], me: k === s.rel, f: x => inheritanceTax({ share: x }, k).avg })),
     },
     ref: () => [
-      { h: t('refNoneH'), list: ['abolished', 'gifts', 'cgt', 'stamp', 'cpf', 'estate', 'abroad'].map(k => t('who.' + k)), note: t('refNote') },
+      { h: t('refNoneH'), list: ['abolished', 'gifts', 'cgt', 'inherited', 'stamp', 'cpf', 'estate', 'abroad'].map(k => t('who.' + k)), note: t('refNote') },
     ],
   };
 };

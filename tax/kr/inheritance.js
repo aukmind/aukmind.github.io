@@ -13,6 +13,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const SOURCES = [
     ['law', LAW],
     ['pwc', 'https://taxsummaries.pwc.com/republic-of-korea/individual/other-taxes'],
+    ['reform', 'https://www.nabo.go.kr/board/file/down.do?fid=33319816'],
     ['nts', 'https://www.nts.go.kr/'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);

@@ -11,7 +11,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const RELS = ['partner', 'child', 'grandchild', 'parent', 'sibling', 'cohabit', 'other'];
   const CLASS = { partner: 'I', child: 'I', grandchild: 'I', parent: 'I', sibling: 'II', cohabit: 'III', other: 'III' };
   const ALLOW = { partner: 500000, child: 400000, grandchild: 200000, grandchildRep: 400000, parent: 100000, sibling: 20000, cohabit: 20000, other: 20000 };
-  const VERS_CHILD = [[5, 52000], [10, 41000], [15, 30700], [20, 20500], [27, 10300]];
+  const VERS_CHILD = [[5, 52000], [10, 41000], [15, 30700], [20, 20500], [26, 10300]];
   const COLORS = { partner: 'partner', child: 'child', grandchild: 'grandchild', parent: 'relative', sibling: 'sibling', cohabit: 'nephew', other: 'other' };
   const SOURCES = [
     ['allow', 'https://www.gesetze-im-internet.de/erbstg_1974/__16.html'],
@@ -43,13 +43,15 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     return Math.max(0, v - pos(inp.pensionCap));
   }
 
+  const homeHeir = (inp, rel) => rel === 'partner' || rel === 'child' || (rel === 'grandchild' && inp.rep);
+
   function inheritanceTax(inp, rel) {
     const share = pos(inp.share), cls = CLASS[rel];
     const lines = [{ label: t('inh.line.share'), amt: share }];
     let base = share;
     // Family home: a spouse's share is fully exempt, a child's up to 200 m², if they move in for 10 years.
     const home = Math.min(pos(inp.home), share);
-    if (home > 0 && inp.homeLive && (rel === 'partner' || rel === 'child')) {
+    if (home > 0 && inp.homeLive && homeHeir(inp, rel)) {
       const area = pos(inp.area) || 200;
       const off = rel === 'partner' ? home : home * Math.min(1, 200 / area);
       lines.push({ label: t(rel === 'partner' ? 'line.homeSpouse' : 'line.homeChild'), amt: -off, cls: 'sub' });
@@ -94,9 +96,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
       { key: 'age', type: 'int', label: 'age', hint: 'ageHint', min: 0, max: 120, show: s => s.rel === 'child' },
       { key: 'rep', type: 'check', label: 'rep', hint: 'repHint', show: s => s.rel === 'grandchild' },
       { key: 'pensionCap', type: 'money', label: 'pensionCap', hint: 'pensionCapHint', show: s => s.rel === 'partner' || s.rel === 'child', more: true },
-      { key: 'home', type: 'money', label: 'home', hint: 'homeHint', show: s => s.rel === 'partner' || s.rel === 'child', more: true },
-      { key: 'homeLive', type: 'check', label: 'homeLive', show: s => s.rel === 'partner' || s.rel === 'child', more: true },
-      { key: 'area', type: 'int', label: 'area', hint: 'areaHint', min: 1, max: 2000, show: s => s.rel === 'child' && s.homeLive, more: true },
+      { key: 'home', type: 'money', label: 'home', hint: 'homeHint', show: s => homeHeir(s, s.rel), more: true },
+      { key: 'homeLive', type: 'check', label: 'homeLive', show: s => homeHeir(s, s.rel), more: true },
+      { key: 'area', type: 'int', label: 'area', hint: 'areaHint', min: 1, max: 2000, show: s => s.rel !== 'partner' && homeHeir(s, s.rel) && s.homeLive, more: true },
       { key: 'costs', type: 'check', label: 'costs', hint: 'costsHint', more: true },
       { key: 'gifts', type: 'money', label: 'gifts', hint: 'giftsHint', more: true },
     ],
@@ -104,13 +106,13 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     compute: s => inheritanceTax(s, s.rel),
     compare: {
       title: 'otherRels', head: 'relation',
-      rows: s => RELS.map(k => ({ k, label: t('rel.' + k), color: `var(--r-${COLORS[k]})`, me: k === s.rel, ...inheritanceTax({ ...s, rep: false }, k) })),
+      rows: s => RELS.map(k => ({ k, label: t('rel.' + k), color: `var(--r-${COLORS[k]})`, me: k === s.rel, ...inheritanceTax({ ...s, rep: s.rep && k === s.rel }, k) })),
     },
     chart: {
       xMax: 3000000, step: 10000, yMax: 50,
       title: () => t('chartTitle'),
-      deps: s => [s.rel],
-      lines: s => RELS.map(k => ({ label: t('rel.' + k), color: '--r-' + COLORS[k], me: k === s.rel, f: x => inheritanceTax({ ...plain, share: x }, k).avg })),
+      deps: s => [s.rel, s.rep],
+      lines: s => RELS.map(k => ({ label: t('rel.' + k), color: '--r-' + COLORS[k], me: k === s.rel, f: x => inheritanceTax({ ...plain, share: x, rep: s.rep && k === s.rel }, k).avg })),
     },
     ref: () => [
       { table: { head: [t('inh.upTo'), t('cls.I'), t('cls.II'), t('cls.III')], rows: BANDS.map((b, i) => ({

@@ -1,10 +1,175 @@
 window.TAX_STRINGS = {
   title: { en: 'Brazilian Inheritance Tax', nl: 'Braziliaanse erfbelasting', fr: 'Droits de succession au Brésil' },
   eyebrow: { en: 'Brazil · deaths in 2026 · ITCMD', nl: 'Brazilië · overlijdens in 2026 · ITCMD', fr: 'Brésil · décès en 2026 · ITCMD' },
-  lead: {
-    en: 'What an heir pays on what they inherit in Brazil. The tax is called ITCMD and is run by each state. Each state sets its own rates, never above 8%, and it doesn\'t matter how you were related to the person who died.',
-    nl: 'Wat een erfgenaam betaalt op wat hij in Brazilië erft. De belasting heet ITCMD en wordt door elke staat geregeld. Elke staat legt zijn eigen tarieven vast, nooit boven 8%, en je band met de overledene speelt geen rol.',
-    fr: 'Ce que paie un héritier sur ce dont il hérite au Brésil. L\'impôt s\'appelle ITCMD et chaque État le gère. Chaque État fixe ses propres taux, jamais au-delà de 8%, et le lien avec le défunt ne compte pas.',
+  'lead': {
+    en: `What an heir pays on what they inherit in Brazil. The tax is called ITCMD and each state runs its own, with rates that never go above 8%. In almost every state, it doesn't matter how you were related to the person who died.`,
+    nl: `Wat een erfgenaam betaalt op wat hij in Brazilië erft. De belasting heet ITCMD en elke staat heeft zijn eigen versie, met tarieven die nooit boven 8% gaan. In bijna elke staat speelt je band met de overledene geen rol.`,
+    fr: `Ce que paie un héritier sur ce dont il hérite au Brésil. L'impôt s'appelle ITCMD et chaque État a le sien, avec des taux qui ne dépassent jamais 8%. Dans presque tous les États, le lien avec le défunt ne compte pas.`,
+  },
+  'methodLabel': {
+    en: `How the rate is applied`,
+    nl: `Hoe het tarief wordt toegepast`,
+    fr: `Comment le taux s'applique`,
+  },
+  'methodHint': {
+    en: `This state's own law is older than the 2026 national law (LC 227), which says: rates by band, on each heir's share. The state's way is what it still bills. The national rule is often cheaper, and heirs can dispute the bill.`,
+    nl: `De wet van deze staat is ouder dan de nationale wet van 2026 (LC 227), die zegt: tarieven per schijf, op het deel van elke erfgenaam. De manier van de staat is wat hij nog altijd aanrekent. De nationale regel is vaak goedkoper, en erfgenamen kunnen de aanslag betwisten.`,
+    fr: `La loi de cet État est plus ancienne que la loi nationale de 2026 (LC 227), qui dit : des taux par tranche, sur la part de chaque héritier. La méthode de l'État est celle qu'il facture encore. La règle nationale est souvent moins chère, et les héritiers peuvent contester.`,
+  },
+  'method.state': {
+    en: `State's way`,
+    nl: `Zoals de staat`,
+    fr: `Méthode de l'État`,
+  },
+  'method.lc227': {
+    en: `2026 national law`,
+    nl: `Nationale wet 2026`,
+    fr: `Loi nationale 2026`,
+  },
+  'heirsLabel': {
+    en: `Heirs with an equal share`,
+    nl: `Erfgenamen met een gelijk deel`,
+    fr: `Héritiers à parts égales`,
+  },
+  'heirsHint': {
+    en: `In this state the size of the whole estate matters too. The page takes your share times the number of heirs.`,
+    nl: `In deze staat telt ook de grootte van de hele nalatenschap. De pagina neemt jouw deel maal het aantal erfgenamen.`,
+    fr: `Dans cet État, la taille de toute la succession compte aussi. La page prend votre part multipliée par le nombre d'héritiers.`,
+  },
+  'sideLabel': {
+    en: `You are a brother, sister, nephew, niece, uncle, aunt or cousin`,
+    nl: `Je bent broer, zus, neef, nicht, oom of tante`,
+    fr: `Vous êtes frère, sœur, neveu, nièce, oncle, tante ou cousin(e)`,
+  },
+  'sideHint': {
+    en: `Acre charges these relatives a flat 8%.`,
+    nl: `Acre rekent deze familieleden een vast tarief van 8% aan.`,
+    fr: `L'Acre applique à ces proches un taux fixe de 8%.`,
+  },
+  'line.free': {
+    en: `Tax-free`,
+    nl: `Belastingvrij`,
+    fr: `Exonéré`,
+  },
+  'line.band': {
+    en: r => `Part taxed at ${r}`,
+    nl: r => `Deel belast aan ${r}`,
+    fr: r => `Part taxée à ${r}`,
+  },
+  'line.whole': {
+    en: st => `ITCMD ${st}, one rate on the whole share`,
+    nl: st => `ITCMD ${st}, één tarief op het hele deel`,
+    fr: st => `ITCMD ${st}, un seul taux sur toute la part`,
+  },
+  'line.side': {
+    en: `ITCMD Acre, flat rate for side relatives`,
+    nl: `ITCMD Acre, vast tarief voor zijverwanten`,
+    fr: `ITCMD Acre, taux fixe pour les collatéraux`,
+  },
+  'chartTitle': {
+    en: `Average rate by amount inherited`,
+    nl: `Gemiddeld tarief volgens het geërfde bedrag`,
+    fr: `Taux moyen selon le montant hérité`,
+  },
+  'refHow': {
+    en: `How`,
+    nl: `Hoe`,
+    fr: `Comment`,
+  },
+  'how.flat': {
+    en: `one rate`,
+    nl: `één tarief`,
+    fr: `taux unique`,
+  },
+  'how.bands': {
+    en: `by band`,
+    nl: `per schijf`,
+    fr: `par tranche`,
+  },
+  'how.whole': {
+    en: `on the whole share`,
+    nl: `op het hele deel`,
+    fr: `sur toute la part`,
+  },
+  'rule.who': {
+    en: `Every heir pays the same rates: children, a spouse, brothers and sisters or friends alike. Acre is the exception: 8% for brothers, sisters, nephews, uncles and cousins.`,
+    nl: `Elke erfgenaam betaalt dezelfde tarieven: kinderen, een partner, broers en zussen of vrienden. Acre is de uitzondering: 8% voor broers, zussen, neven, nichten, ooms en tantes.`,
+    fr: `Chaque héritier paie les mêmes taux : enfants, conjoint, frères et sœurs ou amis. L'Acre fait exception : 8% pour les frères, sœurs, neveux, oncles et cousins.`,
+  },
+  'rule.prog': {
+    en: `Since January 2026, a national law (LC 227) says rates must rise with the amount, band by band, on each heir's share. States with one single rate (São Paulo 4%, Minas Gerais 5%…) keep it until they vote a new law, and a higher rate can only start the year after the vote.`,
+    nl: `Sinds januari 2026 zegt een nationale wet (LC 227) dat tarieven moeten stijgen met het bedrag, schijf per schijf, op het deel van elke erfgenaam. Staten met één tarief (São Paulo 4%, Minas Gerais 5%…) houden dat tot ze een nieuwe wet stemmen, en een hoger tarief kan pas het jaar na de stemming ingaan.`,
+    fr: `Depuis janvier 2026, une loi nationale (LC 227) dit que les taux doivent monter avec le montant, tranche par tranche, sur la part de chaque héritier. Les États à taux unique (São Paulo 4%, Minas Gerais 5%…) le gardent jusqu'au vote d'une nouvelle loi, et un taux plus élevé ne peut commencer que l'année après le vote.`,
+  },
+  'rule.base': {
+    en: `Things are valued at their market price. Most states also exempt a modest family home or small bank savings, each with its own limit.`,
+    nl: `Bezittingen worden gewaardeerd aan de marktprijs. De meeste staten stellen ook een bescheiden gezinswoning of klein spaargeld vrij, elk met een eigen grens.`,
+    fr: `Les biens sont estimés au prix du marché. La plupart des États exonèrent aussi un logement familial modeste ou une petite épargne, chacun avec son propre plafond.`,
+  },
+  'rule.gifts': {
+    en: `Gifts made while alive also pay ITCMD, sometimes at lower rates (Mato Grosso do Sul 3%, Alagoas 1 to 2%).`,
+    nl: `Schenkingen bij leven betalen ook ITCMD, soms aan lagere tarieven (Mato Grosso do Sul 3%, Alagoas 1 tot 2%).`,
+    fr: `Les donations faites de son vivant paient aussi l'ITCMD, parfois à des taux plus bas (Mato Grosso do Sul 3%, Alagoas 1 à 2%).`,
+  },
+  'rule.insurance': {
+    en: `Money paid out by life insurance or a private pension plan is free of ITCMD (LC 227).`,
+    nl: `Geld uit een levensverzekering of een privépensioenplan is vrij van ITCMD (LC 227).`,
+    fr: `L'argent versé par une assurance vie ou un plan de retraite privé est exonéré d'ITCMD (LC 227).`,
+  },
+  'refNote': {
+    en: `Lowest and highest inheritance rates in each state's law in 2026. 0% means a tax-free first band. Check with the state's tax office before paying.`,
+    nl: `Laagste en hoogste erftarieven in de wet van elke staat in 2026. 0% betekent een belastingvrije eerste schijf. Vraag het na bij de belastingdienst van de staat voor je betaalt.`,
+    fr: `Taux de succession le plus bas et le plus haut de la loi de chaque État en 2026. 0% veut dire une première tranche exonérée. Vérifiez auprès du fisc de l'État avant de payer.`,
+  },
+  'src.table': {
+    en: `itcmd.com.br: rates and laws by state, 2026`,
+    nl: `itcmd.com.br: tarieven en wetten per staat, 2026`,
+    fr: `itcmd.com.br : taux et lois par État, 2026`,
+  },
+  'src.lc227': {
+    en: `LC 227/2026: national rules for the ITCMD`,
+    nl: `LC 227/2026: nationale regels voor de ITCMD`,
+    fr: `LC 227/2026 : règles nationales de l'ITCMD`,
+  },
+  'src.pwc': {
+    en: `PwC Brazil: ITCMD after LC 227`,
+    nl: `PwC Brazilië: ITCMD na LC 227`,
+    fr: `PwC Brésil : l'ITCMD après la LC 227`,
+  },
+  'gap.source': {
+    en: `The bands of the 27 states come from itcmd.com.br, which cites each state law (last checked by them in September 2026). We did not read each law ourselves. Some general websites still show older rates.`,
+    nl: `De schijven van de 27 staten komen van itcmd.com.br, dat telkens de wet van de staat vermeldt (door hen laatst nagekeken in september 2026). We hebben niet elke wet zelf gelezen. Sommige algemene websites tonen nog oudere tarieven.`,
+    fr: `Les tranches des 27 États viennent d'itcmd.com.br, qui cite chaque loi (dernière vérification de leur part en septembre 2026). Nous n'avons pas lu chaque loi nous-mêmes. Certains sites généraux affichent encore d'anciens taux.`,
+  },
+  'gap.method': {
+    en: `Eleven states still have a law that doesn't fit LC 227 (one rate on the whole share, or bands on the whole estate). The page starts with the state's way, because that is what is billed. How courts will settle it is unknown.`,
+    nl: `Elf staten hebben nog een wet die niet past bij LC 227 (één tarief op het hele deel, of schijven op de hele nalatenschap). De pagina begint met de manier van de staat, want die wordt aangerekend. Hoe rechters dit beslechten, is niet bekend.`,
+    fr: `Onze États ont encore une loi qui ne colle pas avec la LC 227 (un seul taux sur toute la part, ou des tranches sur toute la succession). La page part de la méthode de l'État, car c'est ce qui est facturé. On ne sait pas comment les tribunaux trancheront.`,
+  },
+  'gap.units': {
+    en: `Many bands are set in a state money unit. Mato Grosso, Amapá and Sergipe change it every month: we use the late 2026 value (November for Sergipe, December for the others).`,
+    nl: `Veel schijven staan in een rekeneenheid van de staat. Mato Grosso, Amapá en Sergipe passen die elke maand aan: we gebruiken de waarde van eind 2026 (november voor Sergipe, december voor de andere).`,
+    fr: `Beaucoup de tranches sont fixées dans une unité de compte de l'État. Le Mato Grosso, l'Amapá et le Sergipe la changent chaque mois : nous prenons la valeur de fin 2026 (novembre pour le Sergipe, décembre pour les autres).`,
+  },
+  'gap.reform': {
+    en: `Bills for rising rates are pending in São Paulo and Minas Gerais. We found no vote for 2027.`,
+    nl: `In São Paulo en Minas Gerais liggen wetsvoorstellen voor stijgende tarieven klaar. We vonden geen stemming voor 2027.`,
+    fr: `Des projets de taux progressifs sont en attente à São Paulo et au Minas Gerais. Nous n'avons trouvé aucun vote pour 2027.`,
+  },
+  'gap.homes': {
+    en: `Exemptions for a family home, small savings or farmland are left out, and so are discounts for paying early (15% in Minas Gerais, 5% in São Paulo, 7% in Pernambuco). Small inheritances may pay less than shown.`,
+    nl: `Vrijstellingen voor een gezinswoning, klein spaargeld of landbouwgrond zijn weggelaten, net als kortingen voor wie snel betaalt (15% in Minas Gerais, 5% in São Paulo, 7% in Pernambuco). Kleine erfenissen betalen misschien minder dan getoond.`,
+    fr: `Les exonérations pour un logement familial, une petite épargne ou des terres agricoles sont laissées de côté, tout comme les remises pour paiement rapide (15% au Minas Gerais, 5% à São Paulo, 7% au Pernambuco). Les petites successions paient peut-être moins qu'affiché.`,
+  },
+  'gap.rel': {
+    en: `Sergipe taxes company shares at 2% only. This is not calculated.`,
+    nl: `Sergipe belast aandelen in een bedrijf maar aan 2%. Dat is niet berekend.`,
+    fr: `Le Sergipe ne taxe les parts de société qu'à 2%. Ce n'est pas calculé.`,
+  },
+  'gap.gifts': {
+    en: `Gifts made during life are not added to the inheritance.`,
+    nl: `Schenkingen tijdens het leven worden niet bij de erfenis opgeteld.`,
+    fr: `Les donations faites du vivant ne sont pas ajoutées à la succession.`,
   },
   shareHint: {
     en: 'What you get once the estate is shared out. A married partner already owns half of what the couple built together (meação). That half is not an inheritance and pays nothing.',
@@ -17,38 +182,10 @@ window.TAX_STRINGS = {
     nl: 'Voor een huis of grond: de staat waar het ligt. Voor al de rest: de staat waar de overledene woonde.',
     fr: 'Pour une maison ou un terrain : l\'État où il se trouve. Pour tout le reste : l\'État où vivait le défunt.',
   },
-  boundLabel: { en: 'This state\'s rates rise with the amount', nl: 'De tarieven van deze staat stijgen met het bedrag', fr: 'Les taux de cet État augmentent avec le montant' },
-  boundHint: {
-    en: 'We don\'t have this state\'s exact steps, so pick the top rate (for large amounts) or the lowest one (for small amounts) to see the range.',
-    nl: 'We hebben de precieze trappen van deze staat niet, dus kies het hoogste tarief (voor grote bedragen) of het laagste (voor kleine bedragen) om de marge te zien.',
-    fr: 'On n\'a pas les paliers exacts de cet État : choisissez le taux le plus haut (gros montants) ou le plus bas (petits montants) pour voir la fourchette.',
-  },
-  'bound.max': { en: 'Top rate', nl: 'Hoogste tarief', fr: 'Taux le plus haut' },
-  'bound.min': { en: 'Lowest rate', nl: 'Laagste tarief', fr: 'Taux le plus bas' },
   more: { en: 'More', nl: 'Meer', fr: 'Plus' },
-  'line.flat': {
-    en: st => `ITCMD ${st}, single rate`,
-    nl: st => `ITCMD ${st}, enkel tarief`,
-    fr: st => `ITCMD ${st}, taux unique`,
-  },
-  'line.max': {
-    en: (st, lo, hi) => `ITCMD ${st} at its top rate (${lo} to ${hi})`,
-    nl: (st, lo, hi) => `ITCMD ${st} aan het hoogste tarief (${lo} tot ${hi})`,
-    fr: (st, lo, hi) => `ITCMD ${st} au taux le plus haut (${lo} à ${hi})`,
-  },
-  'line.min': {
-    en: (st, lo, hi) => `ITCMD ${st} at its lowest rate (${lo} to ${hi})`,
-    nl: (st, lo, hi) => `ITCMD ${st} aan het laagste tarief (${lo} tot ${hi})`,
-    fr: (st, lo, hi) => `ITCMD ${st} au taux le plus bas (${lo} à ${hi})`,
-  },
   totalTax: { en: 'Total ITCMD', nl: 'Totale ITCMD', fr: 'ITCMD total' },
   otherStates: { en: 'Same share, other states', nl: 'Zelfde deel, andere staten', fr: 'Même part, autres États' },
   stateCol: { en: 'State', nl: 'Staat', fr: 'État' },
-  chartTitle: {
-    en: b => `Average rate by amount inherited (${b.toLowerCase()} where rates rise)`,
-    nl: b => `Gemiddeld tarief volgens het geërfde bedrag (${b.toLowerCase()} waar tarieven stijgen)`,
-    fr: b => `Taux moyen selon le montant hérité (${b.toLowerCase()} là où les taux augmentent)`,
-  },
   refEyebrow: {
     en: 'Rates for deaths in 2026, on each heir\'s own share',
     nl: 'Tarieven voor overlijdens in 2026, op het deel van elke erfgenaam',
@@ -58,56 +195,29 @@ window.TAX_STRINGS = {
   refLow: { en: 'Lowest', nl: 'Laagste', fr: 'Le plus bas' },
   refHigh: { en: 'Highest', nl: 'Hoogste', fr: 'Le plus haut' },
   refRulesH: { en: 'Rules', nl: 'Regels', fr: 'Règles' },
-  'rule.who': {
-    en: 'In almost every state, every heir pays the same rate: children, a spouse, brothers and sisters or friends alike.',
-    nl: 'In bijna elke staat betaalt elke erfgenaam hetzelfde tarief: kinderen, een partner, broers en zussen of vrienden.',
-    fr: 'Dans presque tous les États, chaque héritier paie le même taux : enfants, conjoint, frères et sœurs ou amis.',
-  },
   'rule.cap': {
     en: 'The Senate does not allow a rate above 8% (Resolution 9 of 1992).',
     nl: 'De Senaat staat geen tarief boven 8% toe (Resolutie 9 van 1992).',
     fr: 'Le Sénat n\'autorise pas de taux au-delà de 8% (Résolution 9 de 1992).',
-  },
-  'rule.prog': {
-    en: 'Since the 2023 tax reform (EC 132), the rate must go up as the amount goes up. States with one single rate (São Paulo 4%, Minas Gerais 5%…) keep using it until they change their own law.',
-    nl: 'Sinds de belastinghervorming van 2023 (EC 132) moet het tarief stijgen naarmate het bedrag stijgt. Staten met één enkel tarief (São Paulo 4%, Minas Gerais 5%…) blijven het gebruiken tot ze hun eigen wet aanpassen.',
-    fr: 'Depuis la réforme fiscale de 2023 (EC 132), le taux doit monter quand le montant monte. Les États à taux unique (São Paulo 4%, Minas Gerais 5%…) le gardent tant qu\'ils n\'ont pas changé leur propre loi.',
   },
   'rule.spouse': {
     en: 'A married partner already owns half of what the couple built together (meação). That half is not inherited, so it is not taxed.',
     nl: 'Een echtgenoot bezit al de helft van wat het koppel samen opbouwde (meação). Die helft wordt niet geërfd, dus ook niet belast.',
     fr: 'Un conjoint possède déjà la moitié de ce que le couple a bâti ensemble (meação). Cette moitié n\'est pas héritée, donc pas taxée.',
   },
-  'rule.base': {
-    en: 'Things are valued at what they would sell for, as the state estimates it. Money left in FGTS and PIS-PASEP savings accounts and unpaid wages are usually tax-free.',
-    nl: 'Bezittingen worden gewaardeerd aan wat ze zouden opbrengen, zoals de staat dat schat. Geld op de FGTS- en PIS-PASEP-spaarrekeningen en onbetaald loon zijn meestal belastingvrij.',
-    fr: 'Les biens sont estimés à leur prix de vente, selon l\'estimation de l\'État. L\'argent resté sur les comptes d\'épargne FGTS et PIS-PASEP et les salaires impayés sont en général exonérés.',
-  },
-  'rule.gifts': {
-    en: 'Gifts given while alive also pay ITCMD, often at a lower rate (Acre and Amapá 2%, Mato Grosso do Sul 3%).',
-    nl: 'Schenkingen bij leven betalen ook ITCMD, vaak aan een lager tarief (Acre en Amapá 2%, Mato Grosso do Sul 3%).',
-    fr: 'Les donations faites de son vivant paient aussi l\'ITCMD, souvent à un taux plus bas (Acre et Amapá 2%, Mato Grosso do Sul 3%).',
-  },
   'rule.income': {
     en: 'Heirs pay no national income tax on what they inherit. The estate only pays income tax on a gain, if things are handed on at more than the value the person declared.',
     nl: 'Erfgenamen betalen geen nationale inkomstenbelasting op wat ze erven. De nalatenschap betaalt enkel inkomstenbelasting op winst, als bezittingen worden doorgegeven aan meer dan de waarde die de overledene aangaf.',
     fr: 'Les héritiers ne paient pas d\'impôt national sur le revenu sur ce dont ils héritent. La succession ne paie l\'impôt que sur un gain, si des biens sont transmis à plus que la valeur déclarée par le défunt.',
-  },
-  refNote: {
-    en: 'Lowest and highest inheritance rates in each state\'s law, July 2026. Not calculated: the steps between them, tax-free small estates (São Paulo: a modest home, bank savings up to 1,000 UFESP, the state\'s own money unit) and other state units. Check with the state\'s tax office before paying.',
-    nl: 'Laagste en hoogste erftarieven in de wet van elke staat, juli 2026. Niet berekend: de trappen ertussen, belastingvrije kleine nalatenschappen (São Paulo: een bescheiden woning, spaargeld tot 1.000 UFESP, de eigen rekeneenheid van de staat) en andere eenheden van de staten. Vraag het na bij de belastingdienst van de staat voor je betaalt.',
-    fr: 'Taux de succession le plus bas et le plus haut de la loi de chaque État, juillet 2026. Non calculés : les paliers entre les deux, les petites successions exonérées (São Paulo : un logement modeste, une épargne jusqu\'à 1 000 UFESP, l\'unité de compte de l\'État) et les autres unités des États. Vérifiez auprès du fisc de l\'État avant de payer.',
   },
   disclaimer: {
     en: 'This is an estimate for orientation only. The state finance office (SEFAZ) decides.',
     nl: 'Dit is enkel een schatting ter oriëntatie. De belastingdienst van de staat (SEFAZ) is bepalend.',
     fr: 'Ceci n\'est qu\'une estimation indicative. Seul le fisc de l\'État (SEFAZ) fait foi.',
   },
-  'src.wiki': { en: 'Wikipedia (pt): ITCMD by state', nl: 'Wikipedia (pt): ITCMD per staat', fr: 'Wikipédia (pt) : ITCMD par État' },
   'src.sp': { en: 'São Paulo: Lei 10.705/2000', nl: 'São Paulo: Lei 10.705/2000', fr: 'São Paulo : Lei 10.705/2000' },
   'src.res9': { en: 'Senate Resolution 9/1992: 8% cap', nl: 'Senaatsresolutie 9/1992: plafond 8%', fr: 'Résolution du Sénat 9/1992 : plafond 8%' },
   'src.ec132': { en: 'EC 132/2023: tax reform', nl: 'EC 132/2023: belastinghervorming', fr: 'EC 132/2023 : réforme fiscale' },
-  'src.pwc': { en: 'PwC: Brazil, other taxes', nl: 'PwC: Brazilië, andere belastingen', fr: 'PwC : Brésil, autres impôts' },
   'st.SP': { en: `São Paulo`, nl: `São Paulo`, fr: `São Paulo` },
   'st.RJ': { en: `Rio de Janeiro`, nl: `Rio de Janeiro`, fr: `Rio de Janeiro` },
   'st.MG': { en: `Minas Gerais`, nl: `Minas Gerais`, fr: `Minas Gerais` },
@@ -164,36 +274,6 @@ window.TAX_STRINGS = {
   'stShort.RR': { en: `RR`, nl: `RR`, fr: `RR` },
 
   // Known gaps and caveats
-  'gap.noWeb': {
-    en: 'Researched without searching the web. Only São Paulo\'s law (4% for everyone) was read. All other states\' rates come from Portuguese Wikipedia, July 2026.',
-    nl: 'Opgezocht zonder op het web te zoeken. Alleen de wet van São Paulo (4% voor iedereen) is gelezen. De tarieven van alle andere staten komen van de Portugese Wikipedia, juli 2026.',
-    fr: 'Recherché sans recherche web. Seule la loi de São Paulo (4% pour tous) a été lue. Les taux des autres États viennent de Wikipédia en portugais, juillet 2026.',
-  },
-  'gap.brackets': {
-    en: 'Where the rate goes up with the amount, the exact steps could not be found. The page shows the state\'s lowest or top rate, and the real tax is somewhere in between.',
-    nl: 'Waar het tarief stijgt met het bedrag, zijn de precieze trappen niet gevonden. De pagina toont het laagste of hoogste tarief van de staat, en de echte belasting ligt ergens tussenin.',
-    fr: 'Là où le taux monte avec le montant, les paliers exacts n\'ont pas été trouvés. La page montre le taux le plus bas ou le plus haut de l\'État, et l\'impôt réel est quelque part entre les deux.',
-  },
-  'gap.reform': {
-    en: 'States with a single rate are assumed not to have changed it in 2026. The 2023 reform requires rates that go up with the amount, so some states may have passed new laws since.',
-    nl: 'We nemen aan dat staten met één tarief het in 2026 niet hebben veranderd. De hervorming van 2023 vereist tarieven die stijgen met het bedrag, dus sommige staten hebben sindsdien misschien nieuwe wetten.',
-    fr: 'On suppose que les États à taux unique ne l\'ont pas changé en 2026. La réforme de 2023 exige des taux qui montent avec le montant : certains États ont peut-être voté de nouvelles lois depuis.',
-  },
-  'gap.exempt': {
-    en: 'Tax-free small estates and state money units are left out (see the note under the table), so small amounts may show too much tax here.',
-    nl: 'Belastingvrije kleine nalatenschappen en rekeneenheden van de staten zijn weggelaten (zie de opmerking onder de tabel), dus kleine bedragen kunnen hier te veel belasting tonen.',
-    fr: 'Les petites successions exonérées et les unités de compte des États sont laissées de côté (voir la note sous le tableau) : les petits montants peuvent afficher trop d\'impôt ici.',
-  },
-  'gap.rel': {
-    en: 'Every heir pays the same rate. The few states that set the rate by family tie are not calculated.',
-    nl: 'Elke erfgenaam betaalt hetzelfde tarief. De paar staten die het tarief volgens de familieband bepalen, zijn niet berekend.',
-    fr: 'Chaque héritier paie le même taux. Les quelques États qui fixent le taux selon le lien familial ne sont pas calculés.',
-  },
-  'gap.gifts': {
-    en: `Gifts made during life are not added to the inheritance.`,
-    nl: `Schenkingen tijdens het leven worden niet bij de erfenis opgeteld.`,
-    fr: `Les donations faites du vivant ne sont pas ajoutées à la succession.`,
-  },
   'gap.abroad': {
     en: 'Things owned abroad, or a person who lived abroad, are not covered: which state can tax them depends on rules not calculated here.',
     nl: 'Bezittingen in het buitenland, of een overledene die in het buitenland woonde, vallen erbuiten: welke staat dan mag belasten, hangt af van regels die hier niet berekend zijn.',

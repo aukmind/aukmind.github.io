@@ -5,7 +5,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const RELS = ['partner', 'child', 'other'];
   const SOURCES = [
     ['pwc', 'https://taxsummaries.pwc.com/thailand/individual/other-taxes'],
-    ['rd', 'https://www.rd.go.th/english/'],
+    ['booklet', 'https://www.pwc.com/th/en/tax/assets/thai-tax/2026-2027/thai-tax-booklet-2026-27.pdf'],
+    ['rd', 'https://rd.go.th/61303.html'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -26,7 +27,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   }
 
   return {
-    GAPS: ['prior', 'gifts', 'foreigners', 'valuation'],
+    GAPS: ['sources', 'prior', 'valuation'],
     SOURCES, currency: 'THB', nextStep: 1000000,
     state: { share: 150000000, rel: 'child' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS] },

@@ -27,9 +27,9 @@ window.TAX_STRINGS = {
     fr: 'Un partenaire non marié (samboer) qui a eu un enfant avec le défunt reçoit une petite part prévue par la loi ; sinon, il n\'a quelque chose que par testament. Aucun impôt dans les deux cas.',
   },
   'line.will': {
-    en: 'Someone outside the family only inherits through a will. Still no tax.',
-    nl: 'Iemand buiten de familie erft enkel via een testament. Nog steeds geen belasting.',
-    fr: 'Quelqu\'un hors de la famille n\'hérite que par testament. Toujours aucun impôt.',
+    en: 'Someone outside the family only inherits through a will. Still no inheritance tax, but a home comes with a 2.5% tax on the deed (dokumentavgift), not counted here.',
+    nl: 'Iemand buiten de familie erft enkel via een testament. Nog steeds geen erfbelasting, maar bij een woning hoort 2,5% belasting op de akte (dokumentavgift), die hier niet meetelt.',
+    fr: 'Quelqu\'un hors de la famille n\'hérite que par testament. Toujours aucun droit de succession, mais un logement paie une taxe de 2,5% sur l\'acte (dokumentavgift), pas comptée ici.',
   },
   'line.cost': {
     en: 'If you later sell what you inherited, your gain is counted from what the person who died paid for it.',
@@ -39,9 +39,9 @@ window.TAX_STRINGS = {
 
   refNoneH: { en: 'What still applies', nl: 'Wat nog wel geldt', fr: 'Ce qui s\'applique encore' },
   'who.abolished': {
-    en: 'Parliament (the Storting) scrapped inheritance tax (arveavgift) for deaths after 31 December 2013, and for gifts after that date. No inheritance or gift tax return is filed. Before that, children paid 6%, then 10% above kr 470,000.',
-    nl: 'Het parlement (het Storting) schrapte de erfbelasting (arveavgift) voor overlijdens na 31 december 2013, en voor schenkingen na die datum. Er wordt geen aangifte voor erfenis of schenking ingediend. Daarvoor betaalden kinderen 6%, en 10% boven kr 470.000.',
-    fr: 'Le parlement (le Storting) a supprimé les droits de succession (arveavgift) pour les décès après le 31 décembre 2013, et pour les donations après cette date. Aucune déclaration de succession ou de donation n\'est déposée. Avant, les enfants payaient 6%, puis 10% au-delà de 470 000 kr.',
+    en: 'Parliament (the Storting) scrapped inheritance tax (arveavgift) for deaths after 31 December 2013, and for gifts after that date. No inheritance or gift tax return is filed. Before that, a child paid nothing up to kr 470,000, then 6%, and 10% above kr 800,000.',
+    nl: 'Het parlement (het Storting) schrapte de erfbelasting (arveavgift) voor overlijdens na 31 december 2013, en voor schenkingen na die datum. Er wordt geen aangifte voor erfenis of schenking ingediend. Daarvoor betaalde een kind niets tot kr 470.000, dan 6%, en 10% boven kr 800.000.',
+    fr: 'Le parlement (le Storting) a supprimé les droits de succession (arveavgift) pour les décès après le 31 décembre 2013, et pour les donations après cette date. Aucune déclaration de succession ou de donation n\'est déposée. Avant, un enfant ne payait rien jusqu\'à 470 000 kr, puis 6%, et 10% au-delà de 800 000 kr.',
   },
   'who.gifts': {
     en: 'Gifts are tax-free for the person who gets them, whatever the amount. The one exception is a gift from an employer: that is taxed as pay.',
@@ -59,9 +59,9 @@ window.TAX_STRINGS = {
     fr: 'L\'héritier reprend le prix payé par le défunt (loi fiscale § 9-7). Si vous revendez plus tard avec un gain, il est imposé à 22%, soit en pratique 37,84% pour les actions. Un logement vendu selon les règles habituelles de la résidence principale est exonéré.',
   },
   'who.home': {
-    en: 'Inherited property does not pay the 2.5% tax on property deeds (dokumentavgift) that other transfers pay; only the land registry fee is due.',
-    nl: 'Geërfd vastgoed betaalt niet de belasting van 2,5% op eigendomsakten (dokumentavgift) die andere overdrachten wel betalen; enkel de kosten van het kadaster zijn verschuldigd.',
-    fr: 'Un bien immobilier hérité ne paie pas la taxe de 2,5% sur les actes de propriété (dokumentavgift) que paient les autres transferts ; seuls les frais du registre foncier sont dus.',
+    en: 'Property you inherit by law, or from your spouse, does not pay the 2.5% tax on property deeds (dokumentavgift); only the land registry fee is due. If you get it through a will and would not inherit it by law, you do pay the 2.5%. An unmarried partner is exempt for the home you shared.',
+    nl: 'Op vastgoed dat je volgens de wet erft, of van je echtgenoot, betaal je de belasting van 2,5% op eigendomsakten (dokumentavgift) niet; enkel de kosten van het kadaster zijn verschuldigd. Krijg je het via een testament en zou je het volgens de wet niet erven, dan betaal je die 2,5% wel. Een ongehuwde partner is vrijgesteld voor de woning die jullie deelden.',
+    fr: 'Un bien immobilier reçu selon la loi, ou de votre conjoint, ne paie pas la taxe de 2,5% sur les actes de propriété (dokumentavgift) ; seuls les frais du registre foncier sont dus. Si vous le recevez par testament sans en être héritier selon la loi, vous payez les 2,5%. Un partenaire non marié en est exempté pour le logement que vous partagiez.',
   },
   'who.insurance': {
     en: 'What you inherit counts toward your own wealth tax from the next 1 January. A pension paid to a surviving partner is taxed as income.',
@@ -90,11 +90,6 @@ window.TAX_STRINGS = {
   },
 
   // Known gaps and caveats
-  'gap.noWeb': {
-    en: 'Researched without searching the web; the rules come from the tax office (Skatteetaten) pages and the Tax Act.',
-    nl: 'Opgezocht zonder op het web te zoeken; de regels komen van de pagina\'s van de belastingdienst (Skatteetaten) en de belastingwet.',
-    fr: 'Recherché sans recherche web ; les règles viennent des pages du fisc (Skatteetaten) et de la loi fiscale.',
-  },
   'gap.cgt': {
     en: 'The tax on your gain when you later sell what you inherited (22%, or 37.84% on shares) is not calculated.',
     nl: 'De belasting op je winst als je later verkoopt wat je erfde (22%, of 37,84% op aandelen), is niet berekend.',
@@ -111,8 +106,8 @@ window.TAX_STRINGS = {
     fr: 'La taxe de départ sur les actions léguées à un héritier vivant à l\'étranger, et les droits de succession d\'autres pays, ne sont pas calculés.',
   },
   'gap.fees': {
-    en: 'The land registry fee on inherited property is not counted.',
-    nl: 'De kosten van het kadaster op geërfd vastgoed tellen niet mee.',
-    fr: 'Les frais du registre foncier sur l\'immobilier hérité ne sont pas comptés.',
+    en: 'The land registry fee on inherited property, and the 2.5% tax on the deed (dokumentavgift) for some heirs, are not counted.',
+    nl: 'De kosten van het kadaster op geërfd vastgoed, en de 2,5% belasting op de akte (dokumentavgift) voor sommige erfgenamen, tellen niet mee.',
+    fr: 'Les frais du registre foncier sur l\'immobilier hérité, et la taxe de 2,5% sur l\'acte (dokumentavgift) pour certains héritiers, ne sont pas comptés.',
   },
 };

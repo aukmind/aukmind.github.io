@@ -2,6 +2,7 @@ window.TAX_STRINGS = {
   title: { en: `Estonian Buying Power`, nl: `Estse koopkracht`, fr: `Pouvoir d'achat en Estonie` },
   eyebrow: { en: `Estonia · income 2026 · employee`, nl: `Estland · inkomen 2026 · werknemer`, fr: `Estonie · revenus 2026 · salarié` },
   eyebrowMinister: { en: `Estonia · income 2026 · minister`, nl: `Estland · inkomen 2026 · minister`, fr: `Estonie · revenus 2026 · ministre` },
+  'f.eyebrow': { en: `Estonia · income 2026 · freelancer`, nl: `Estland · inkomen 2026 · zelfstandige`, fr: `Estonie · revenus 2026 · indépendant` },
   lead: {
     en: `Every tax on an Estonian salary in 2026, from what your employer pays to what you can buy. One flat 22% income tax, and since January the same 700 € tax-free amount for everyone: the old "tax hump" is gone.`,
     nl: `Alle belastingen op een Ests loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen. Eén vlakke inkomstenbelasting van 22% en sinds januari dezelfde belastingvrije som van € 700 voor iedereen: de oude "belastingbult" is weg.`,
@@ -9,11 +10,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Estonia taxes each person on their own. Since 2025, you can no longer pass your unused tax-free amount to your partner. So a partner or children don't change your taxes here.`,
-    nl: `Estland belast elke persoon apart. Sinds 2025 kun je je ongebruikte belastingvrije bedrag niet meer doorgeven aan je partner. Een partner of kinderen veranderen hier dus niets aan je belastingen.`,
-    fr: `L'Estonie impose chaque personne séparément. Depuis 2025, on ne peut plus passer son montant libre d'impôt non utilisé à son conjoint. Un conjoint ou des enfants ne changent donc rien à vos impôts ici.`,
+    en: `Estonia taxes each person on their own. Since 2024, you can no longer pass your unused tax-free amount to your partner. So a partner or children don't change your taxes here.`,
+    nl: `Estland belast elke persoon apart. Sinds 2024 kun je je ongebruikte belastingvrije bedrag niet meer doorgeven aan je partner. Een partner of kinderen veranderen hier dus niets aan je belastingen.`,
+    fr: `L'Estonie impose chaque personne séparément. Depuis 2024, on ne peut plus passer son montant libre d'impôt non utilisé à son conjoint. Un conjoint ou des enfants ne changent donc rien à vos impôts ici.`,
   },
   region: { en: `Private pension fund (II pillar)`, nl: `Privé-pensioenfonds (II pijler)`, fr: `Fonds de pension privé (IIe pilier)` },
   'region.p2': { en: `2%`, nl: `2%`, fr: `2%` },
@@ -94,21 +94,171 @@ window.TAX_STRINGS = {
     nl: links => `Wijs een naam aan voor details, klik om in te zoomen. Het loon is voor het jaar vóór belasting; de grafiek toont het per maand (÷ 12). Zonder werkloosheidsverzekering houden ze iets meer over dan een werknemer met hetzelfde loon. Elk gezichtje staat dus op het loon dat een werknemer nodig heeft om hetzelfde netto over te houden. Bronnen: ${links}.`,
     fr: links => `Pointez un nom pour voir les détails, cliquez pour zoomer. La paie est celle de l'année avant impôts ; le graphique la montre par mois (÷ 12). Sans assurance chômage, ils gardent un peu plus qu'un salarié au même salaire. Chaque visage est donc placé au salaire qu'un salarié devrait toucher pour garder le même net. Sources : ${links}.`,
   },
-  bracketTop: { en: `flat rate`, nl: `vlak tarief`, fr: `taux unique` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: free => `Why no income tax up to ${free}?`,
-    nl: free => `Waarom geen inkomstenbelasting tot ${free}?`,
-    fr: free => `Pourquoi aucun impôt sur le revenu jusqu'à ${free} ?`,
+
+  // Zones
+  'zone.floor': { en: `Minimum social tax`, nl: `Minimale sociale belasting`, fr: `Taxe sociale minimum` },
+  'zoneTitle.floor': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.floor': {
+    en: (z, min, amt, fl) => `Social tax is never less than ${amt} a month, the 33% due on ${min}. Below that, earning more doesn't raise it, so ${fl ? 'your turnover' : 'your pay'} can grow without extra social tax. From ${z.from} on, each extra euro pays the 33%.${fl ? '' : ' The minimum does not apply to pensioners, students and a few other groups.'}`,
+    nl: (z, min, amt, fl) => `De sociale belasting is nooit lager dan ${amt} per maand, de 33% op ${min}. Daaronder stijgt ze niet mee, dus kan ${fl ? 'je omzet' : 'je loon'} groeien zonder extra sociale belasting. Vanaf ${z.from} betaalt elke extra euro de 33%.${fl ? '' : ' Het minimum geldt niet voor gepensioneerden, studenten en enkele andere groepen.'}`,
+    fr: (z, min, amt, fl) => `La taxe sociale n'est jamais inférieure à ${amt} par mois, soit 33% de ${min}. En dessous, elle n'augmente pas : ${fl ? 'votre chiffre d\'affaires' : 'votre salaire'} peut monter sans taxe sociale en plus. À partir de ${z.from}, chaque euro en plus paie les 33%.${fl ? '' : ' Ce minimum ne vaut pas pour les retraités, les étudiants et quelques autres groupes.'}`,
   },
-  trapBody: {
-    en: (free, min, pension, wage) => `Everyone has the same tax-free amount, so up to ${free} before tax, only the contributions are taken. ${pension ? `At pension age it is 776 € a month, no unemployment insurance is taken from your pay, and the employer only pays social tax on what you really earn.` : `Below ${min}, the employer must still pay social tax as if you earned ${min} (292.38 € a month). This doesn't apply if you are a pensioner, a student, work somewhere else or are in another group the law lists. That's why the employer's rate shoots up at low pay. The full-time minimum wage is ${wage}.`} Above that, each extra euro is taxed at the same rate whatever you earn.`,
-    nl: (free, min, pension, wage) => `Iedereen heeft hetzelfde belastingvrije bedrag, dus tot ${free} vóór belasting worden alleen de bijdragen afgehouden. ${pension ? `Op pensioenleeftijd is het € 776 per maand, wordt er geen werkloosheidsverzekering van je loon afgehouden, en betaalt de werkgever sociale belasting alleen op wat je echt verdient.` : `Onder ${min} moet de werkgever toch sociale belasting betalen alsof je ${min} verdiende (€ 292,38 per maand). Dat geldt niet als je gepensioneerd of student bent, ergens anders werkt of tot een andere groep hoort die de wet noemt. Daarom schiet het tarief van de werkgever omhoog bij een laag loon. Het voltijdse minimumloon is ${wage}.`} Daarboven wordt elke extra euro aan hetzelfde tarief belast, wat je ook verdient.`,
-    fr: (free, min, pension, wage) => `Tout le monde a le même montant libre d'impôt : jusqu'à ${free} avant impôts, seules les cotisations sont prélevées. ${pension ? `À l'âge de la retraite, il vaut 776 € par mois, aucune assurance chômage n'est prise sur votre paie, et l'employeur ne paie la taxe sociale que sur ce que vous gagnez vraiment.` : `Sous ${min}, l'employeur doit quand même payer la taxe sociale comme si vous gagniez ${min} (292,38 € par mois). Cela ne vaut pas si vous êtes retraité, étudiant, travaillez ailleurs ou faites partie d'un autre groupe prévu par la loi. C'est pourquoi le taux employeur s'envole aux bas salaires. Le salaire minimum à temps plein est de ${wage}.`} Au-delà, chaque euro en plus est taxé au même taux, quel que soit votre salaire.`,
+  'zone.taxStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.taxStart': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
+  'zoneBody.taxStart': {
+    en: (z, ex) => `Everyone has ${ex} a month free of income tax. Once your contributions are paid and that amount is used up, the 22% income tax starts. The rate is the same whatever you earn.`,
+    nl: (z, ex) => `Iedereen heeft ${ex} per maand vrij van inkomstenbelasting. Zijn je bijdragen betaald en is dat bedrag op, dan begint de inkomstenbelasting van 22%. Het tarief blijft gelijk, hoeveel je ook verdient.`,
+    fr: (z, ex) => `Chacun a ${ex} par mois sans impôt sur le revenu. Une fois vos cotisations payées et ce montant utilisé, l'impôt de 22% commence. Le taux reste le même, quel que soit votre revenu.`,
   },
-  topTitle: { en: top => `Why the jump at ${top}?`, nl: top => `Waarom de sprong bij ${top}?`, fr: top => `Pourquoi le saut à ${top} ?` },
-  topBody: { en: top => `${top}`, nl: top => `${top}`, fr: top => `${top}` },
+
+  'zone.div': { en: `Dividends take over`, nl: `Dividend neemt over`, fr: `Place aux dividendes` },
+  'zoneTitle.div': { en: z => `Why does tax on extra income drop at ${z.from}?`, nl: z => `Waarom daalt de belasting op extra inkomen bij ${z.from}?`, fr: z => `Pourquoi l'impôt sur un revenu en plus baisse-t-il à ${z.from} ?` },
+  'zoneBody.div': {
+    en: (z, pay) => `Up to here, everything goes to your salary, with social tax and income tax. From ${z.from} on, you have the ${pay} a month this page assumes, and the rest is paid out as dividends. Those only pay the 22% company tax. With a higher salary, the drop comes later.`,
+    nl: (z, pay) => `Tot hier gaat alles naar je loon, met sociale belasting en inkomstenbelasting. Vanaf ${z.from} heb je de ${pay} per maand waar deze pagina van uitgaat, en wordt de rest uitgekeerd als dividend. Daarop betaal je alleen de 22% vennootschapsbelasting. Met een hoger loon komt de daling later.`,
+    fr: (z, pay) => `Jusqu'ici, tout va à votre salaire, avec taxe sociale et impôt. À partir de ${z.from}, vous avez les ${pay} par mois que cette page suppose, et le reste est versé en dividendes. Ceux-ci ne paient que les 22% d'impôt de la société. Avec un salaire plus élevé, la baisse vient plus tard.`,
+  },
+  'zone.cap': { en: `Social tax ceiling`, nl: `Plafond sociale belasting`, fr: `Plafond de la taxe sociale` },
+  'zoneTitle.cap': { en: z => `Why does tax on extra income drop at ${z.from}?`, nl: z => `Waarom daalt de belasting op extra inkomen bij ${z.from}?`, fr: z => `Pourquoi l'impôt sur un revenu en plus baisse-t-il à ${z.from} ?` },
+  'zoneBody.cap': {
+    en: (z, max, ii) => `A sole trader pays social tax on at most ten minimum wages. In 2026 that makes ${max} a year.${ii ? ' The pension fund stops at the same point.' : ''} Past ${z.from} a month, only income tax is left. Employees have no such ceiling.`,
+    nl: (z, max, ii) => `Een eenmanszaak betaalt sociale belasting op hoogstens tien minimumlonen. In 2026 is dat ${max} per jaar.${ii ? ' Het pensioenfonds stopt op hetzelfde punt.' : ''} Boven ${z.from} per maand blijft alleen de inkomstenbelasting over. Werknemers hebben zo'n plafond niet.`,
+    fr: (z, max, ii) => `Un entrepreneur individuel paie la taxe sociale sur dix salaires minimums au plus. En 2026, cela fait ${max} par an.${ii ? " Le fonds de pension s'arrête au même point." : ''} Au-delà de ${z.from} par mois, il ne reste que l'impôt sur le revenu. Les salariés n'ont pas ce plafond.`,
+  },
+
+  // Freelance
+  'fl.ou': {
+    en: `Own company (OÜ)`,
+    nl: `Eigen vennootschap (OÜ)`,
+    fr: `Société (OÜ)`,
+  },
+  'fl.fie': {
+    en: `Sole trader (FIE)`,
+    nl: `Eenmanszaak (FIE)`,
+    fr: `Entreprise individuelle (FIE)`,
+  },
+  'fl.ek': {
+    en: `Entrepreneur account`,
+    nl: `Ondernemersrekening`,
+    fr: `Compte entrepreneur`,
+  },
+  'flHint.ou': {
+    en: `One-person company: an average salary first, the rest as dividends. The usual choice for consultants.`,
+    nl: `Eenpersoonsvennootschap: eerst een gemiddeld loon, de rest als dividend. De gewone keuze voor consultants.`,
+    fr: `Société d'une personne : d'abord un salaire moyen, le reste en dividendes. Le choix habituel des consultants.`,
+  },
+  'flHint.fie': {
+    en: `Registered sole trader, no business expenses.`,
+    nl: `Geregistreerde eenmanszaak, zonder beroepskosten.`,
+    fr: `Entrepreneur individuel inscrit, sans frais professionnels.`,
+  },
+  'flHint.ek': {
+    en: `Ettevõtluskonto: for services to private people, up to 40 000 € a year.`,
+    nl: `Ettevõtluskonto: voor diensten aan particulieren, tot € 40.000 per jaar.`,
+    fr: `Ettevõtluskonto : pour des services à des particuliers, jusqu'à 40 000 € par an.`,
+  },
+  'flTip.ou': {
+    en: `Your company invoices the clients and pays you as its board member. That pay carries the 33% social tax, the pension fund and income tax, but no unemployment insurance. What is left is profit: 22% tax when the company pays it out, then nothing more for you. Profit you leave in the company is not taxed yet. Dividends may not replace a normal salary, so the page first gives you the average Estonian wage.`,
+    nl: `Je vennootschap factureert aan de klanten en betaalt je als bestuurder. Op dat loon gaan de 33% sociale belasting, het pensioenfonds en inkomstenbelasting, maar geen werkloosheidsverzekering. Wat overblijft is winst: 22% belasting als de vennootschap ze uitkeert, daarna betaal je niets meer. Winst die in de vennootschap blijft, wordt nog niet belast. Dividend mag geen normaal loon vervangen, dus de pagina geeft je eerst het gemiddelde Estse loon.`,
+    fr: `Votre société facture les clients et vous paie comme dirigeant. Cette paie supporte les 33% de taxe sociale, le fonds de pension et l'impôt, mais pas l'assurance chômage. Le reste est du bénéfice : 22% d'impôt quand la société le distribue, puis plus rien pour vous. Le bénéfice laissé dans la société n'est pas encore imposé. Les dividendes ne peuvent pas remplacer un salaire normal : la page vous verse donc d'abord le salaire moyen estonien.`,
+  },
+  'flTip.fie': {
+    en: `You pay the 33% social tax yourself. It is taken off your income before income tax. You have no unemployment insurance, and you answer for debts with everything you own.`,
+    nl: `Je betaalt de 33% sociale belasting zelf. Ze gaat van je inkomen af vóór de inkomstenbelasting. Je hebt geen werkloosheidsverzekering en staat met al je bezit in voor schulden.`,
+    fr: `Vous payez vous-même les 33% de taxe sociale. Elle est déduite de votre revenu avant l'impôt. Vous n'avez pas d'assurance chômage et répondez des dettes avec tous vos biens.`,
+  },
+  'flTip.ek': {
+    en: `A special LHV bank account. The bank takes 20% of every payment you receive, plus your pension fund rate, and you file nothing. You can't deduct costs or use the 700 € tax-free amount. It suits babysitting, cleaning, gardening or selling what you make. An Estonian company that buys a service from you owes 22/78 tax on top, so it rarely works for a consultant. Above 40 000 € a year you must switch to an FIE or OÜ and register for VAT. You are only covered for health care in months with at least 2 436.50 € coming in (without pension fund).`,
+    nl: `Een speciale bankrekening bij LHV. De bank houdt 20% in op elke betaling die je krijgt, plus je pensioenfondstarief, en je geeft niets aan. Je kunt geen kosten aftrekken en de belastingvrije € 700 niet gebruiken. Ze past bij kinderoppas, schoonmaak, tuinwerk of verkoop van wat je zelf maakt. Een Estse vennootschap die een dienst bij je koopt, betaalt daar 22/78 belasting bovenop, dus voor een consultant werkt ze zelden. Boven € 40.000 per jaar moet je overstappen naar een FIE of OÜ en je registreren voor de btw. Je bent enkel verzekerd voor gezondheidszorg in maanden waarin minstens € 2.436,50 binnenkomt (zonder pensioenfonds).`,
+    fr: `Un compte bancaire spécial chez LHV. La banque prélève 20% sur chaque paiement reçu, plus votre taux de fonds de pension, et vous ne déclarez rien. Vous ne pouvez ni déduire de frais ni utiliser les 700 € sans impôt. Il convient à la garde d'enfants, au ménage, au jardinage ou à la vente de ce que vous fabriquez. Une société estonienne qui vous achète un service doit payer 22/78 d'impôt en plus : cela convient donc rarement à un consultant. Au-delà de 40 000 € par an, vous devez passer en FIE ou OÜ et vous inscrire à la TVA. Vous n'êtes couvert pour la santé que les mois où au moins 2 436,50 € arrivent (sans fonds de pension).`,
+  },
+  'comp.sf': {
+    en: `Social tax you pay yourself`,
+    nl: `Sociale belasting die je zelf betaalt`,
+    fr: `Taxe sociale que vous payez vous-même`,
+  },
+  'comp.dt': {
+    en: `Tax on dividends (22/78)`,
+    nl: `Belasting op dividend (22/78)`,
+    fr: `Impôt sur les dividendes (22/78)`,
+  },
+  'bd.ouPay': {
+    en: `Salary you pay yourself`,
+    nl: `Loon dat je jezelf betaalt`,
+    fr: `Salaire que vous vous versez`,
+  },
+  'bd.profit': {
+    en: `Profit left to pay out`,
+    nl: `Winst om uit te keren`,
+    fr: `Bénéfice à distribuer`,
+  },
+  'f.bd.taxable': {
+    en: `Taxable income`,
+    nl: `Belastbaar inkomen`,
+    fr: `Revenu imposable`,
+  },
+  'tip.sfBase': {
+    en: `Income the 33% is charged on`,
+    nl: `Inkomen waarop de 33% wordt geheven`,
+    fr: `Revenu soumis aux 33%`,
+  },
+  'f.tip.sf': {
+    en: (k, min, max) => k === 'ou' ? `33% on top of the salary you pay yourself, for pensions (20%) and health care (13%). Dividends don't pay it.` : k === 'ek' ? `Of the flat 20%, 33/55 counts as social tax: 12% of what comes in.` : `33% of your income after this same tax: the law divides your income by 1.33. You pay at least ${min} a year, even without profit, unless you are at pension age. The most you can pay in 2026 is ${max}.`,
+    nl: (k, min, max) => k === 'ou' ? `33% bovenop het loon dat je jezelf betaalt, voor pensioenen (20%) en gezondheidszorg (13%). Op dividend betaal je ze niet.` : k === 'ek' ? `Van de vaste 20% telt 33/55 als sociale belasting: 12% van wat binnenkomt.` : `33% van je inkomen na deze belasting: de wet deelt je inkomen door 1,33. Je betaalt minstens ${min} per jaar, ook zonder winst, tenzij je op pensioenleeftijd bent. In 2026 betaal je hoogstens ${max}.`,
+    fr: (k, min, max) => k === 'ou' ? `33% en plus du salaire que vous vous versez, pour les retraites (20%) et la santé (13%). Les dividendes n'y sont pas soumis.` : k === 'ek' ? `Sur les 20% fixes, 33/55 comptent comme taxe sociale : 12% de ce qui arrive.` : `33% de votre revenu après cette même taxe : la loi divise votre revenu par 1,33. Vous payez au moins ${min} par an, même sans bénéfice, sauf à l'âge de la retraite. Le maximum en 2026 est de ${max}.`,
+  },
+  'f.tip.ii': {
+    en: k => (k === 'ek' ? `If you are in the fund, the bank takes your 2%, 4% or 6% on top of the 20%.` : k === 'ou' ? `2%, 4% or 6% of the salary you pay yourself. Dividends don't pay it.` : `2%, 4% or 6% of your income after social tax, paid once a year, with the same yearly ceiling as the social tax.`) + ` It is your own savings, but you must pay it once you've joined.`,
+    nl: k => (k === 'ek' ? `Zit je in het fonds, dan houdt de bank je 2%, 4% of 6% in bovenop de 20%.` : k === 'ou' ? `2%, 4% of 6% van het loon dat je jezelf betaalt. Op dividend betaal je dit niet.` : `2%, 4% of 6% van je inkomen na sociale belasting, één keer per jaar te betalen, met hetzelfde jaarplafond als de sociale belasting.`) + ` Het is je eigen spaargeld, maar verplicht zodra je bent ingestapt.`,
+    fr: k => (k === 'ek' ? `Si vous êtes dans le fonds, la banque prélève vos 2%, 4% ou 6% en plus des 20%.` : k === 'ou' ? `2%, 4% ou 6% du salaire que vous vous versez. Les dividendes n'y sont pas soumis.` : `2%, 4% ou 6% de votre revenu après taxe sociale, à payer une fois par an, avec le même plafond annuel que la taxe sociale.`) + ` C'est votre épargne, mais elle est obligatoire une fois inscrit.`,
+  },
+  'f.tip.reg': {
+    en: k => `If you are in the private pension fund (II pillar), 2% goes into your own pension account, or 4% or 6% if you asked for that. If you left the fund, you pay nothing. ${k === 'ek' ? 'It is counted on everything that comes in.' : k === 'ou' ? 'It is counted on your salary, not on dividends.' : 'It is counted on your income after social tax.'}`,
+    nl: k => `Zit je in het privé-pensioenfonds (II pijler), dan gaat 2% naar je eigen pensioenrekening, of 4% of 6% als je daarom vroeg. Ben je uitgestapt, dan betaal je niets. ${k === 'ek' ? 'Het wordt berekend op alles wat binnenkomt.' : k === 'ou' ? 'Het wordt berekend op je loon, niet op dividend.' : 'Het wordt berekend op je inkomen na sociale belasting.'}`,
+    fr: k => `Si vous êtes dans le fonds de pension privé (IIe pilier), 2% vont sur votre propre compte retraite, ou 4% ou 6% si vous l'avez demandé. Si vous en êtes sorti, vous ne payez rien. ${k === 'ek' ? 'Le calcul porte sur tout ce qui arrive.' : k === 'ou' ? 'Le calcul porte sur votre salaire, pas sur les dividendes.' : 'Le calcul porte sur votre revenu après taxe sociale.'}`,
+  },
+  'f.tip.size': {
+    en: k => k === 'ek' ? `Your age changes nothing here: the entrepreneur account has one flat rate and no tax-free amount.` : `At state pension age, the tax-free amount is 776 € a month instead of 700 €.${k === 'fie' ? ' And you pay social tax only on what you really earn, with no minimum.' : ''}`,
+    nl: k => k === 'ek' ? `Je leeftijd verandert hier niets: de ondernemersrekening heeft één vast tarief en geen belastingvrij bedrag.` : `Op pensioenleeftijd is het belastingvrije bedrag € 776 per maand in plaats van € 700.${k === 'fie' ? ' En je betaalt sociale belasting alleen op wat je echt verdient, zonder minimum.' : ''}`,
+    fr: k => k === 'ek' ? `Votre âge ne change rien ici : le compte entrepreneur a un taux fixe et aucun montant sans impôt.` : `À l'âge de la retraite, le montant libre d'impôt est de 776 € par mois au lieu de 700 €.${k === 'fie' ? ' Et vous ne payez la taxe sociale que sur ce que vous gagnez vraiment, sans minimum.' : ''}`,
+  },
+  'f.tip.taxable': {
+    en: k => `${k === 'ou' ? 'The salary you pay yourself' : 'Your income after social tax'}, minus the private pension fund and the tax-free amount.`,
+    nl: k => `${k === 'ou' ? 'Het loon dat je jezelf betaalt' : 'Je inkomen na sociale belasting'}, min het privé-pensioenfonds en het belastingvrije bedrag.`,
+    fr: k => `${k === 'ou' ? 'Le salaire que vous vous versez' : 'Votre revenu après taxe sociale'}, moins le fonds de pension privé et le montant libre d'impôt.`,
+  },
+  'f.tip.ir': {
+    en: k => k === 'ek' ? `Of the flat 20%, 22/55 counts as income tax: 8% of what comes in. There is no tax-free amount.` : `A single rate of 22% on your taxable income, whatever you earn.${k === 'ou' ? ' Dividends are taxed in the company instead.' : ''}`,
+    nl: k => k === 'ek' ? `Van de vaste 20% telt 22/55 als inkomstenbelasting: 8% van wat binnenkomt. Er is geen belastingvrij bedrag.` : `Eén tarief van 22% op je belastbaar inkomen, hoeveel je ook verdient.${k === 'ou' ? ' Dividend wordt in de vennootschap belast.' : ''}`,
+    fr: k => k === 'ek' ? `Sur les 20% fixes, 22/55 comptent comme impôt sur le revenu : 8% de ce qui arrive. Il n'y a pas de montant sans impôt.` : `Un taux unique de 22% sur votre revenu imposable, quel que soit votre revenu.${k === 'ou' ? ' Les dividendes sont imposés dans la société.' : ''}`,
+  },
+  'f.tip.exempt': {
+    en: `You pay no income tax on the first 700 € a month (8 400 € a year), whatever you earn; 776 € at pension age. You get it once, over all your income together.`,
+    nl: `Je betaalt geen inkomstenbelasting op de eerste € 700 per maand (€ 8.400 per jaar), wat je ook verdient; € 776 op pensioenleeftijd. Je krijgt het één keer, over al je inkomsten samen.`,
+    fr: `Vous ne payez pas d'impôt sur les 700 premiers euros par mois (8 400 € par an), quel que soit votre revenu ; 776 € à l'âge de la retraite. Vous y avez droit une fois, pour tous vos revenus ensemble.`,
+  },
+  'f.tip.ouPay': {
+    en: pay => `The page pays you up to ${pay} a month before tax, the average Estonian wage. The tax office wants your pay to be close to what others get for the same work. If it is far lower, it can treat your dividends as salary and claim social tax. In a well-paid field, expect to pay yourself more.`,
+    nl: pay => `De pagina betaalt je tot ${pay} per maand vóór belasting, het gemiddelde Estse loon. De belastingdienst wil dat je loon dicht ligt bij wat anderen voor hetzelfde werk krijgen. Ligt het veel lager, dan kan ze je dividend als loon behandelen en sociale belasting vragen. In een goedbetaalde sector betaal je jezelf beter meer.`,
+    fr: pay => `La page vous verse jusqu'à ${pay} par mois avant impôt, le salaire moyen estonien. Le fisc veut que votre paie soit proche de ce que d'autres touchent pour le même travail. Si elle est bien plus basse, il peut traiter vos dividendes comme du salaire et réclamer la taxe sociale. Dans un secteur bien payé, prévoyez un salaire plus élevé.`,
+  },
+  'f.tip.profit': {
+    en: `What is left in the company after your salary and its social tax. The page pays it all out as dividends. If you leave it in the company, there is no tax until the day you take it out.`,
+    nl: `Wat in de vennootschap overblijft na je loon en de sociale belasting. De pagina keert alles uit als dividend. Laat je het in de vennootschap, dan betaal je pas belasting op de dag dat je het eruit haalt.`,
+    fr: `Ce qui reste dans la société après votre salaire et sa taxe sociale. La page distribue tout en dividendes. Si vous le laissez dans la société, il n'y a pas d'impôt jusqu'au jour où vous le sortez.`,
+  },
+  'f.tip.dt': {
+    en: `The company pays 22/78 of the dividend you receive, which is 22% of the profit it uses. You pay nothing more on it yourself. The lower 14/86 rate ended in 2025.`,
+    nl: `De vennootschap betaalt 22/78 van het dividend dat je krijgt, dus 22% van de gebruikte winst. Zelf betaal je er niets meer op. Het lagere tarief van 14/86 verdween in 2025.`,
+    fr: `La société paie 22/78 du dividende que vous recevez, soit 22% du bénéfice utilisé. Vous ne payez rien de plus dessus. Le taux réduit de 14/86 a disparu en 2025.`,
+  },
+  'f.tip.net': {
+    en: k => k === 'ou' ? `Your salary after tax plus the dividends, over the year:` : `Your turnover minus social tax, the private pension fund and income tax, over the year:`,
+    nl: k => k === 'ou' ? `Je loon na belasting plus het dividend, over het jaar:` : `Je omzet min sociale belasting, privé-pensioenfonds en inkomstenbelasting, over het jaar:`,
+    fr: k => k === 'ou' ? `Votre salaire après impôt plus les dividendes, sur l'année :` : `Votre chiffre d'affaires moins la taxe sociale, le fonds de pension privé et l'impôt, sur l'année :`,
+  },
 
   // Tax components
   'comp.er': { en: `Social tax (sotsiaalmaks)`, nl: `Sociale belasting (sotsiaalmaks)`, fr: `Taxe sociale (sotsiaalmaks)` },
@@ -126,9 +276,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Estonia taxes each person on their own. Until 2024, a husband or wife could pass up to 2 160 € of unused tax-free amount to the other; that's gone, and so is the extra tax-free amount for a second child. Family benefits are paid whatever you earn, so they don't change your tax rate and are not counted.`,
-    nl: `Estland belast elke persoon apart. Tot 2024 kon een man of vrouw tot € 2.160 ongebruikt belastingvrij bedrag doorgeven aan de ander; dat is afgeschaft, net als het extra belastingvrije bedrag voor een tweede kind. Gezinsbijslagen krijg je ongeacht je loon, dus ze veranderen je belastingtarief niet en tellen niet mee.`,
-    fr: `L'Estonie impose chaque personne séparément. Jusqu'en 2024, un époux pouvait passer jusqu'à 2 160 € de montant libre d'impôt non utilisé à l'autre ; c'est supprimé, comme le montant libre d'impôt en plus pour un deuxième enfant. Les allocations familiales sont versées quel que soit le salaire : elles ne changent pas votre taux et ne sont pas comptées.`,
+    en: `Estonia taxes each person on their own. Until 2023, a husband or wife could pass up to 2 160 € of unused tax-free amount to the other; that's gone, and so is the extra tax-free amount for a second child. Only unused training costs can still move to your partner. Family benefits are paid whatever you earn, so they don't change your tax rate and are not counted.`,
+    nl: `Estland belast elke persoon apart. Tot 2023 kon een man of vrouw tot € 2.160 ongebruikt belastingvrij bedrag doorgeven aan de ander; dat is afgeschaft, net als het extra belastingvrije bedrag voor een tweede kind. Alleen ongebruikte opleidingskosten kunnen nog naar je partner. Gezinsbijslagen krijg je ongeacht je loon, dus ze veranderen je belastingtarief niet en tellen niet mee.`,
+    fr: `L'Estonie impose chaque personne séparément. Jusqu'en 2023, un époux pouvait passer jusqu'à 2 160 € de montant libre d'impôt non utilisé à l'autre ; c'est supprimé, comme le montant libre d'impôt en plus pour un deuxième enfant. Seuls les frais de formation non utilisés peuvent encore passer au conjoint. Les allocations familiales sont versées quel que soit le salaire : elles ne changent pas votre taux et ne sont pas comptées.`,
   },
   'tip.reg': {
     en: `If you are in the private pension fund (II pillar), 2% of your gross pay goes into your own pension account, or 4% or 6% if you asked for that. You can change the rate on 1 January, 1 May and 1 September. If you left the fund (or never joined, if born before 1983), you pay nothing. You pay no income tax on this money. The State also adds 4 points out of the 33% social tax to your account, which doesn't change the cost.`,
@@ -212,30 +362,47 @@ window.TAX_STRINGS = {
     nl: { h: `4 · Pensioenleeftijd`, li: [`Groter belastingvrij bedrag, geen werkloosheidsverzekering van je loon afgehouden, en de werkgever betaalt sociale belasting alleen op je echte loon. De 0,8% van de werkgever blijft.`] },
     fr: { h: `4 · Âge de la retraite`, li: [`Montant libre d'impôt plus grand, pas d'assurance chômage prise sur la paie, et l'employeur ne paie la taxe sociale que sur votre vraie paie. Les 0,8% de l'employeur restent.`] },
   },
+  'ref.fl': {
+    en: { h: `5 · Freelancers`, li: [
+      `Own company (OÜ): salary with <span class="num">33%</span> social tax and <span class="num">22%</span> income tax, then <span class="num">22%</span> on the profit paid out (22/78 of the dividend). No unemployment insurance for a board member.`,
+      `Sole trader (FIE): social tax <span class="num">33%</span> of income ÷ 1.33, at least <span class="num">3 508.56 €</span> and at most <span class="num">36 867.60 €</span> a year. Then the pension fund and 22% income tax, with the same tax-free amount.`,
+      `Entrepreneur account: <span class="num">20%</span> of everything received, plus the pension fund rate, up to <span class="num">40 000 €</span> a year.`,
+    ] },
+    nl: { h: `5 · Zelfstandigen`, li: [
+      `Eigen vennootschap (OÜ): loon met <span class="num">33%</span> sociale belasting en <span class="num">22%</span> inkomstenbelasting, daarna <span class="num">22%</span> op de uitgekeerde winst (22/78 van het dividend). Geen werkloosheidsverzekering voor een bestuurder.`,
+      `Eenmanszaak (FIE): sociale belasting <span class="num">33%</span> van inkomen ÷ 1,33, minstens <span class="num">€ 3.508,56</span> en hoogstens <span class="num">€ 36.867,60</span> per jaar. Daarna het pensioenfonds en 22% inkomstenbelasting, met hetzelfde belastingvrije bedrag.`,
+      `Ondernemersrekening: <span class="num">20%</span> van alles wat binnenkomt, plus het pensioenfondstarief, tot <span class="num">€ 40.000</span> per jaar.`,
+    ] },
+    fr: { h: `5 · Indépendants`, li: [
+      `Société (OÜ) : salaire avec <span class="num">33%</span> de taxe sociale et <span class="num">22%</span> d'impôt, puis <span class="num">22%</span> sur le bénéfice distribué (22/78 du dividende). Pas d'assurance chômage pour un dirigeant.`,
+      `Entreprise individuelle (FIE) : taxe sociale de <span class="num">33%</span> du revenu ÷ 1,33, au moins <span class="num">3 508,56 €</span> et au plus <span class="num">36 867,60 €</span> par an. Puis le fonds de pension et 22% d'impôt, avec le même montant sans impôt.`,
+      `Compte entrepreneur : <span class="num">20%</span> de tout ce qui arrive, plus le taux du fonds de pension, jusqu'à <span class="num">40 000 €</span> par an.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `5 · VAT on spending`, li: [
+    en: { h: `6 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">24%</span> since July 2025, counted here as if you spent all your net pay.`,
       `The VAT part of a price = price × r / (100 + r). At 24%, that's 24 / 124 = <span class="num">19.35%</span> of what you pay.`,
     ] },
-    nl: { h: `5 · Btw op uitgaven`, li: [
+    nl: { h: `6 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">24%</span> sinds juli 2025, hier gerekend alsof je je hele nettoloon uitgeeft.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 24% is dat 24 / 124 = <span class="num">19,35%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `5 · TVA sur les dépenses`, li: [
+    fr: { h: `6 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">24%</span> depuis juillet 2025, compté ici comme si vous dépensiez tout votre salaire net.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 24%, cela fait 24 / 124 = <span class="num">19,35%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `6 · State and Parliament`, li: [
+    en: { h: `7 · State and Parliament`, li: [
       `Per month before tax, from April 2026: President <span class="num">10,239.71 €</span>, Prime Minister <span class="num">9,256.41 €</span>, ministers <span class="num">7,867.95 €</span>, Riigikogu members <span class="num">6,655.81 €</span>.`,
       `Taxed like a salary, without unemployment insurance.`,
     ] },
-    nl: { h: `6 · Staat en parlement`, li: [
+    nl: { h: `7 · Staat en parlement`, li: [
       `Per maand vóór belasting, vanaf april 2026: president <span class="num">€ 10.239,71</span>, premier <span class="num">€ 9.256,41</span>, ministers <span class="num">€ 7.867,95</span>, leden van de Riigikogu <span class="num">€ 6.655,81</span>.`,
       `Belast zoals een loon, zonder werkloosheidsverzekering.`,
     ] },
-    fr: { h: `6 · État et Parlement`, li: [
+    fr: { h: `7 · État et Parlement`, li: [
       `Par mois avant impôts, depuis avril 2026 : Président <span class="num">10 239,71 €</span>, Premier ministre <span class="num">9 256,41 €</span>, ministres <span class="num">7 867,95 €</span>, députés <span class="num">6 655,81 €</span>.`,
       `Imposés comme un salaire, sans assurance chômage.`,
     ] },
@@ -274,9 +441,44 @@ window.TAX_STRINGS = {
   'src.soc': { en: `EMTA: social tax minimum`, nl: `EMTA: minimum sociale belasting`, fr: `EMTA : minimum de taxe sociale` },
   'src.transfer': { en: `EMTA: transfers between spouses ended`, nl: `EMTA: einde overdracht tussen echtgenoten`, fr: `EMTA : fin des transferts entre époux` },
   'src.minWage': { en: `ERR: minimum wage 2026`, nl: `ERR: minimumloon 2026`, fr: `ERR : salaire minimum 2026` },
-  'src.wages': { en: `ERR: Statistics Estonia wages, Q2 2026`, nl: `ERR: lonen Statistics Estonia, Q2 2026`, fr: `ERR : salaires de Statistics Estonia, T2 2026` },
+  'src.wages': { en: `ERR: Statistics Estonia wages, Q3 2026`, nl: `ERR: lonen Statistics Estonia, Q3 2026`, fr: `ERR : salaires de Statistics Estonia, T3 2026` },
   'src.govPay': { en: `Ministry of Finance: higher state servants' pay 2026`, nl: `Ministerie van Financiën: lonen hoge staatsambtenaren 2026`, fr: `Ministère des Finances : traitements des hauts serviteurs de l'État 2026` },
 
+  'src.fie': { en: `EMTA: social tax for sole traders`, nl: `EMTA: sociale belasting voor eenmanszaken`, fr: `EMTA : taxe sociale des entrepreneurs individuels` },
+  'src.fieBase': { en: `EMTA: business income ÷ 1.33`, nl: `EMTA: ondernemingsinkomen ÷ 1,33`, fr: `EMTA : revenu d'activité ÷ 1,33` },
+  'src.fiePens': { en: `EMTA: pension fund for sole traders`, nl: `EMTA: pensioenfonds voor eenmanszaken`, fr: `EMTA : fonds de pension des entrepreneurs individuels` },
+  'src.ek': { en: `EMTA: entrepreneur account`, nl: `EMTA: ondernemersrekening`, fr: `EMTA : compte entrepreneur` },
+  'src.div': { en: `EMTA: tax on dividends`, nl: `EMTA: belasting op dividend`, fr: `EMTA : impôt sur les dividendes` },
+  'src.ouPay': { en: `EMTA: salary or dividends for an owner`, nl: `EMTA: loon of dividend voor een eigenaar`, fr: `EMTA : salaire ou dividendes pour un propriétaire` },
+  'src.flCheck': { en: `Pilvebüroo: FIE or OÜ, worked example`, nl: `Pilvebüroo: FIE of OÜ, rekenvoorbeeld`, fr: `Pilvebüroo : FIE ou OÜ, exemple chiffré` },
+  'src.next': { en: `EMTA: tax changes in 2027`, nl: `EMTA: belastingwijzigingen 2027`, fr: `EMTA : changements fiscaux 2027` },
+
+  'gap.fieMax': { en: `Sole trader above the yearly social tax ceiling: we found no official text on how the ceiling changes the income tax base, only a summary.`, nl: `Eenmanszaak boven het jaarplafond van de sociale belasting: we vonden geen officiële tekst over hoe dat plafond de basis voor de inkomstenbelasting verandert, alleen een samenvatting.`, fr: `Entreprise individuelle au-delà du plafond annuel de la taxe sociale : nous n'avons pas trouvé de texte officiel sur l'effet de ce plafond sur la base de l'impôt, seulement un résumé.` },
+  'gap.ouPay': {
+    en: `OÜ: we assume a salary of 2 196 € a month (the average wage), then dividends. The law sets no amount: your pay must be close to what is usual for your work. For many consultants that is higher, which means more tax than shown.`,
+    nl: `OÜ: we rekenen met een loon van € 2.196 per maand (het gemiddelde), daarna dividend. De wet legt geen bedrag vast: je loon moet dicht liggen bij wat gebruikelijk is voor je werk. Voor veel consultants is dat hoger, en dus is er meer belasting dan hier staat.`,
+    fr: `OÜ : nous supposons un salaire de 2 196 € par mois (le salaire moyen), puis des dividendes. La loi ne fixe pas de montant : votre paie doit être proche de l'usage pour votre travail. Pour beaucoup de consultants, c'est plus, donc plus d'impôt qu'affiché.`,
+  },
+  'gap.ouOut': {
+    en: `OÜ: accounting costs and work perks are left out, and all pay counts as board member pay. Work under an employment contract would add 1.6% and 0.8% unemployment insurance.`,
+    nl: `OÜ: boekhoudkosten en extraatjes tellen niet mee, en al het loon telt als bestuurdersloon. Werk met een arbeidsovereenkomst zou 1,6% en 0,8% werkloosheidsverzekering toevoegen.`,
+    fr: `OÜ : les frais comptables et les avantages ne sont pas comptés, et toute la paie est celle d'un dirigeant. Un contrat de travail ajouterait 1,6% et 0,8% d'assurance chômage.`,
+  },
+  'gap.ek': {
+    en: `Entrepreneur account: we count private clients only. An Estonian company that buys your service pays 22/78 tax on top, which is not in the figures.`,
+    nl: `Ondernemersrekening: we rekenen enkel met particuliere klanten. Een Estse vennootschap die je dienst koopt, betaalt er 22/78 belasting bovenop. Dat zit niet in de cijfers.`,
+    fr: `Compte entrepreneur : nous comptons seulement des clients particuliers. Une société estonienne qui achète votre service paie 22/78 d'impôt en plus, ce qui n'est pas dans les chiffres.`,
+  },
+  'gap.fie': {
+    en: `Sole trader: we assume a full year with no other job. If an employer already pays social tax for you, the yearly minimum can fall away. Below 293 € of turnover a month, we stop the minimum at your turnover, though you owe all of it.`,
+    nl: `Eenmanszaak: we gaan uit van een volledig jaar zonder andere baan. Betaalt een werkgever al sociale belasting voor jou, dan kan het jaarminimum wegvallen. Onder € 293 omzet per maand beperken we het minimum tot je omzet, al ben je het volledig verschuldigd.`,
+    fr: `Entreprise individuelle : nous supposons une année complète sans autre emploi. Si un employeur paie déjà la taxe sociale pour vous, le minimum annuel peut disparaître. Sous 293 € de chiffre d'affaires par mois, nous limitons le minimum à ce chiffre, même si vous le devez en entier.`,
+  },
+  'gap.next': {
+    en: `Already decided for 2027: the minimum wage goes to 997 €, and the minimum base for social tax from 886 € to 946 €. The tax rates and the 700 € stay the same.`,
+    nl: `Al beslist voor 2027: het minimumloon gaat naar € 997, en de minimumbasis voor de sociale belasting van € 886 naar € 946. De tarieven en de € 700 blijven gelijk.`,
+    fr: `Déjà décidé pour 2027 : le salaire minimum passe à 997 €, et la base minimale de la taxe sociale de 886 € à 946 €. Les taux et les 700 € ne changent pas.`,
+  },
   'gap.polApr': {
     en: `For officials, we use the pay from 1 April 2026 for all 12 months. January to March it was lower (9 013.06 € for the Prime Minister).`,
     nl: `Voor ambtsdragers gebruiken we het loon vanaf 1 april 2026 voor alle 12 maanden. Van januari tot maart lag het lager (€ 9.013,06 voor de premier).`,
@@ -288,14 +490,14 @@ window.TAX_STRINGS = {
     fr: `L'âge de la retraite compte ici pour toute l'année ou pas du tout. En réalité, le montant libre d'impôt plus grand et la fin de l'assurance chômage commencent le mois suivant.`,
   },
   'gap.wages': {
-    en: `The median (1 840 €: half of workers earn more, half less) and the average (2 243 €) are figures for April to June 2026, not for the whole year.`,
-    nl: `De mediaan (€ 1.840: de helft van de werknemers verdient meer, de helft minder) en het gemiddelde (€ 2.243) zijn cijfers voor april tot juni 2026, niet voor het hele jaar.`,
-    fr: `La médiane (1 840 € : la moitié des salariés gagne plus, l'autre moitié moins) et la moyenne (2 243 €) sont des chiffres d'avril à juin 2026, pas de toute l'année.`,
+    en: `The median (1 821 €: half of workers earn more, half less) and the average (2 196 €) are figures for July to September 2026, not for the whole year.`,
+    nl: `De mediaan (€ 1.821: de helft van de werknemers verdient meer, de helft minder) en het gemiddelde (€ 2.196) zijn cijfers voor juli tot september 2026, niet voor het hele jaar.`,
+    fr: `La médiane (1 821 € : la moitié des salariés gagne plus, l'autre moitié moins) et la moyenne (2 196 €) sont des chiffres de juillet à septembre 2026, pas de toute l'année.`,
   },
   'gap.check': {
-    en: `The order in which things are taken off follows EMTA's worked example (2 100 € before tax). We did not check any take-home amount against a payroll calculator.`,
-    nl: `De volgorde waarin dingen eraf gaan, volgt het rekenvoorbeeld van EMTA (€ 2.100 vóór belasting). We hebben geen enkel nettobedrag nagekeken met een loonrekenmodule.`,
-    fr: `L'ordre dans lequel les montants sont retirés suit l'exemple chiffré de l'EMTA (2 100 € avant impôts). Nous n'avons comparé aucun net à un simulateur de paie.`,
+    en: `We checked the employee, sole trader and company salary results against an accounting firm's worked example (20 000 € a year, no pension fund). Your own payslip can differ by a few cents.`,
+    nl: `We hebben de resultaten voor werknemer, eenmanszaak en vennootschapsloon vergeleken met een uitgewerkt voorbeeld van een boekhoudkantoor (€ 20.000 per jaar, zonder pensioenfonds). Je eigen loonstrook kan enkele centen afwijken.`,
+    fr: `Nous avons comparé les résultats du salarié, de l'entreprise individuelle et du salaire de société à un exemple chiffré d'un cabinet comptable (20 000 € par an, sans fonds de pension). Votre fiche de paie peut différer de quelques centimes.`,
   },
   'gap.notIncl': {
     en: `Family benefits, voluntary pension savings and training deductions, disability tax breaks and other social tax exceptions are left out. See "What's not included" below.`,

@@ -4,6 +4,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const COLORS = { partner: 'partner', child: 'child', parent: 'parent', sibling: 'sibling', other: 'other' };
   const SOURCES = [
     ['ird', 'https://www.ird.gov.hk/eng/tax/edu.htm'],
+    ['stamp', 'https://www.ey.com/en_cn/technical/hong-kong-tax-alerts/hktci-2021-02'],
     ['other', 'https://taxsummaries.pwc.com/hong-kong-sar/individual/other-taxes'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);

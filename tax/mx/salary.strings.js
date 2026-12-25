@@ -1,6 +1,11 @@
 window.TAX_STRINGS = {
   title: { en: `Mexican Buying Power`, nl: `Mexicaanse koopkracht`, fr: `Pouvoir d'achat au Mexique` },
   eyebrow: { en: `Mexico · income 2026 · employee`, nl: `Mexico · inkomen 2026 · werknemer`, fr: `Mexique · revenus 2026 · salarié` },
+  'f.eyebrow': {
+    en: `Mexico · income 2026 · freelancer`,
+    nl: `Mexico · inkomen 2026 · zelfstandige`,
+    fr: `Mexique · revenus 2026 · indépendant`,
+  },
   eyebrowMinister: { en: `Mexico · income 2026 · federal official`, nl: `Mexico · inkomen 2026 · federaal ambtsdrager`, fr: `Mexique · revenus 2026 · élu fédéral` },
   lead: {
     en: `Every tax on a Mexican salary in 2026, from what your employer pays to what you can buy. IMSS social security on both sides, retirement and housing funds paid by the employer, a state payroll tax, and income tax (ISR) on a tariff raised by 13% for 2026, with the employment subsidy at low pay.`,
@@ -9,11 +14,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `In Mexico each person is taxed on their own pay. Couples never file together and there is no tax break for children. Your partner's pay changes nothing here.`,
-    nl: `In Mexico wordt iedereen op zijn eigen loon belast. Koppels doen nooit samen aangifte en er is geen belastingvoordeel voor kinderen. Het loon van je partner verandert hier niets.`,
-    fr: `Au Mexique, chacun est imposé sur son propre salaire. Les couples ne déclarent jamais ensemble et il n'y a pas d'avantage fiscal pour les enfants. Le salaire de votre partenaire ne change rien ici.`,
+    en: `In Mexico each person is taxed on their own income. Couples never file together, and neither a partner nor children lower your tax.`,
+    nl: `In Mexico wordt iedereen op het eigen inkomen belast. Koppels doen nooit samen aangifte, en een partner of kinderen verlagen je belasting niet.`,
+    fr: `Au Mexique, chacun est imposé sur son propre revenu. Les couples ne déclarent jamais ensemble, et ni un partenaire ni des enfants ne réduisent votre impôt.`,
   },
   commune: { en: `State`, nl: `Deelstaat`, fr: `État` },
   searchCommune: { en: `Search a state`, nl: `Zoek een deelstaat`, fr: `Rechercher un État` },
@@ -40,26 +44,30 @@ window.TAX_STRINGS = {
   'minRole.sen': { en: `Senator`, nl: `Senator`, fr: `Sénateur` },
   'minRole.dip': { en: `Federal deputy`, nl: `Federaal afgevaardigde`, fr: `Député fédéral` },
   ministerHint: {
-    en: `Pay set in the 2026 federal budget (PEF), which only gives the amount after tax. The gross here is the pay that would leave that amount after social security (ISSSTE) and income tax (ISR). Paid 12 times a year; the year-end bonus is left out.`,
-    nl: `Loon vastgelegd in de federale begroting 2026 (PEF), die enkel het bedrag na belasting geeft. Het bruto hier is het loon dat dat bedrag overlaat na sociale zekerheid (ISSSTE) en inkomstenbelasting (ISR). 12 keer per jaar betaald; de eindejaarspremie is weggelaten.`,
-    fr: `Paie fixée par le budget fédéral 2026 (PEF), qui ne donne que le montant après impôt. Le brut ici est la paie qui laisse ce montant après la sécurité sociale (ISSSTE) et l'impôt sur le revenu (ISR). Versée 12 fois par an ; la prime de fin d'année est laissée de côté.`,
+    en: `Pay set in the 2026 federal budget (PEF). For the President and senators it gives the amount after tax: the gross here is the pay that would leave that amount after social security (ISSSTE) and income tax (ISR). For deputies it is the gross pay itself. Paid 12 times a year; the year-end bonus is left out.`,
+    nl: `Loon vastgelegd in de federale begroting 2026 (PEF). Voor de president en senatoren geeft die het bedrag na belasting: het bruto hier is het loon dat dat bedrag overlaat na sociale zekerheid (ISSSTE) en inkomstenbelasting (ISR). Voor afgevaardigden is het het brutoloon zelf. 12 keer per jaar betaald; de eindejaarspremie is weggelaten.`,
+    fr: `Paie fixée par le budget fédéral 2026 (PEF). Pour la présidente et les sénateurs, il donne le montant après impôt : le brut ici est la paie qui laisse ce montant après la sécurité sociale (ISSSTE) et l'impôt sur le revenu (ISR). Pour les députés, c'est la paie brute elle-même. Versée 12 fois par an ; la prime de fin d'année est laissée de côté.`,
   },
   minSalaryHint: {
-    en: `Yearly gross: the monthly amount × 12. By default, worked back from the take-home amount in the budget.`,
-    nl: `Jaarlijks bruto: het maandbedrag × 12. Standaard teruggerekend vanaf het nettobedrag in de begroting.`,
-    fr: `Brut annuel : le montant mensuel × 12. Par défaut, recalculé à partir du net donné par le budget.`,
+    en: `Yearly gross: the monthly amount × 12. For the President and senators, worked back from the take-home amount in the budget.`,
+    nl: `Jaarlijks bruto: het maandbedrag × 12. Voor de president en senatoren teruggerekend vanaf het nettobedrag in de begroting.`,
+    fr: `Brut annuel : le montant mensuel × 12. Pour la présidente et les sénateurs, recalculé à partir du net donné par le budget.`,
   },
   'tip.ministerRules': {
-    en: `Federal officials get social security from ISSSTE, the public servants' fund, not from IMSS like private employees. They pay income tax (ISR) like anyone. No state payroll tax is counted. The 2026 budget (PEF) gives the President MX$134,290 a month after tax, senators MX$131,874 and deputies MX$108,935 (listed as their total pay, read here as after tax). The Constitution (art. 127) says no public servant may earn more than the President.`,
-    nl: `Federale ambtsdragers krijgen sociale zekerheid via het ISSSTE, het fonds voor ambtenaren, niet via het IMSS zoals werknemers in de privésector. Ze betalen inkomstenbelasting (ISR) zoals iedereen. Er wordt geen loonbelasting van de deelstaat meegeteld. De begroting 2026 (PEF) geeft de presidente MX$ 134.290 per maand na belasting, senatoren MX$ 131.874 en afgevaardigden MX$ 108.935 (vermeld als hun totale loon, hier gelezen als na belasting). Volgens de grondwet (art. 127) mag geen ambtenaar meer verdienen dan de president.`,
-    fr: `Les élus fédéraux ont leur sécurité sociale à l'ISSSTE, la caisse des agents publics, pas à l'IMSS comme les salariés du privé. Ils paient l'impôt sur le revenu (ISR) comme tout le monde. Aucun impôt sur les salaires des États n'est compté. Le budget 2026 (PEF) donne à la présidente 134 290 MX$ par mois après impôt, aux sénateurs 131 874 MX$ et aux députés 108 935 MX$ (indiqué comme leur paie totale, lu ici comme après impôt). Selon la Constitution (art. 127), aucun agent public ne peut gagner plus que le président.`,
+    en: `Federal officials get social security from ISSSTE, the public servants' fund, not from IMSS like private employees. They pay income tax (ISR) like anyone. No state payroll tax is counted. The 2026 budget (PEF) gives the President MX$134,290 a month after tax, and senators MX$131,874. Deputies get MX$110,579 a month before tax. The Constitution (art. 127) says no public servant may earn more than the President.`,
+    nl: `Federale ambtsdragers krijgen sociale zekerheid via het ISSSTE, het fonds voor ambtenaren, niet via het IMSS zoals werknemers in de privésector. Ze betalen inkomstenbelasting (ISR) zoals iedereen. Er wordt geen loonbelasting van de deelstaat meegeteld. De begroting 2026 (PEF) geeft de presidente MX$ 134.290 per maand na belasting, en senatoren MX$ 131.874. Afgevaardigden krijgen MX$ 110.579 per maand vóór belasting. Volgens de grondwet (art. 127) mag geen ambtenaar meer verdienen dan de president.`,
+    fr: `Les élus fédéraux ont leur sécurité sociale à l'ISSSTE, la caisse des agents publics, pas à l'IMSS comme les salariés du privé. Ils paient l'impôt sur le revenu (ISR) comme tout le monde. Aucun impôt sur les salaires des États n'est compté. Le budget 2026 (PEF) donne à la présidente 134 290 MX$ par mois après impôt, et aux sénateurs 131 874 MX$. Les députés touchent 110 579 MX$ par mois avant impôt. Selon la Constitution (art. 127), aucun agent public ne peut gagner plus que le président.`,
   },
-  'bd.minGross': { en: `Gross pay (worked back)`, nl: `Brutoloon (teruggerekend)`, fr: `Paie brute (recalculée)` },
+  'bd.minGross': {
+    en: `Gross pay`,
+    nl: `Brutoloon`,
+    fr: `Paie brute`,
+  },
   'bd.stateCost': { en: `Cost to the state`, nl: `Kost voor de staat`, fr: `Coût pour l'État` },
   'tip.minGross': {
-    en: `The budget only gives the pay after tax. This is the gross pay that leaves the same amount once social security (ISSSTE) and income tax (ISR) are taken.`,
-    nl: `De begroting geeft enkel het loon na belasting. Dit is het brutoloon dat hetzelfde bedrag overlaat na sociale zekerheid (ISSSTE) en inkomstenbelasting (ISR).`,
-    fr: `Le budget ne donne que la paie après impôt. Voici la paie brute qui laisse le même montant une fois la sécurité sociale (ISSSTE) et l'impôt (ISR) retirés.`,
+    en: `For the President and senators, the budget gives the pay after tax: this is the gross pay that leaves the same amount once social security (ISSSTE) and income tax (ISR) are taken. For deputies it is the gross pay in the budget.`,
+    nl: `Voor de president en senatoren geeft de begroting het loon na belasting: dit is het brutoloon dat hetzelfde bedrag overlaat na sociale zekerheid (ISSSTE) en inkomstenbelasting (ISR). Voor afgevaardigden is het het brutoloon uit de begroting.`,
+    fr: `Pour la présidente et les sénateurs, le budget donne la paie après impôt : voici la paie brute qui laisse le même montant une fois la sécurité sociale (ISSSTE) et l'impôt (ISR) retirés. Pour les députés, c'est la paie brute du budget.`,
   },
   'tip.stateCost': { en: `Gross pay plus what the government pays to ISSSTE and to the FOVISSSTE housing fund.`, nl: `Brutoloon plus wat de overheid aan het ISSSTE en aan het woonfonds FOVISSSTE betaalt.`, fr: `Paie brute plus ce que l'État verse à l'ISSSTE et au fonds de logement FOVISSSTE.` },
   'comp.erMin': { en: `Government ISSSTE contributions`, nl: `ISSSTE-bijdragen overheid`, fr: `Cotisations ISSSTE de l'État` },
@@ -86,7 +94,11 @@ window.TAX_STRINGS = {
   'stat.dip': { en: `Federal deputy`, nl: `Federaal afgevaardigde`, fr: `Député fédéral` },
   'pol.stat.pres': { en: `MX$134,290 a month after tax (PEF 2026)`, nl: `MX$ 134.290 per maand na belasting (PEF 2026)`, fr: `134 290 MX$ par mois après impôt (PEF 2026)` },
   'pol.stat.sen': { en: `MX$131,874 a month after tax (PEF 2026)`, nl: `MX$ 131.874 per maand na belasting (PEF 2026)`, fr: `131 874 MX$ par mois après impôt (PEF 2026)` },
-  'pol.stat.dip': { en: `MX$108,935 a month (PEF 2026)`, nl: `MX$ 108.935 per maand (PEF 2026)`, fr: `108 935 MX$ par mois (PEF 2026)` },
+  'pol.stat.dip': {
+    en: `MX$110,579 a month before tax (PEF 2026)`,
+    nl: `MX$ 110.579 per maand vóór belasting (PEF 2026)`,
+    fr: `110 579 MX$ par mois avant impôt (PEF 2026)`,
+  },
   'polNote.stat': {
     en: `Public servants' social security (ISSSTE) plus income tax. The face sits where a private-sector employee would take home the same.`,
     nl: `Sociale zekerheid voor ambtenaren (ISSSTE) plus inkomstenbelasting. Het hoofdje staat waar een werknemer in de privésector hetzelfde netto zou overhouden.`,
@@ -103,46 +115,183 @@ window.TAX_STRINGS = {
     fr: `La paie normale après impôt d'un sénateur en 2026. L'argent pour le bureau et le personnel s'ajoute et n'est pas compté.`,
   },
   'polTipNote.dip': {
-    en: `A federal deputy's total pay in 2026 as listed in the budget, read as after tax (not confirmed). Extra money for law-making work is not counted.`,
-    nl: `Het totale loon van een federaal afgevaardigde in 2026 volgens de begroting, gelezen als na belasting (niet bevestigd). Extra geld voor wetgevend werk telt niet mee.`,
-    fr: `La paie totale d'un député fédéral en 2026 selon le budget, lue comme après impôt (non confirmé). L'argent en plus pour le travail législatif n'est pas compté.`,
+    en: `A federal deputy's normal pay before tax in 2026. The year-end bonus and the extra money for law-making work are not counted.`,
+    nl: `Het gewone loon vóór belasting van een federaal afgevaardigde in 2026. De eindejaarspremie en het extra geld voor wetgevend werk tellen niet mee.`,
+    fr: `La paie normale avant impôt d'un député fédéral en 2026. La prime de fin d'année et l'argent en plus pour le travail législatif ne sont pas comptés.`,
   },
   polNote: {
-    en: links => `Hover a name for details, click to zoom in on it. The budget only gives pay after tax. Each face sits where a private-sector employee paid 12.6 months a year would take home the same. Year-end bonuses are left out. Sources: ${links}.`,
-    nl: links => `Beweeg over een naam voor details, klik om in te zoomen. De begroting geeft enkel het loon na belasting. Elk hoofdje staat waar een werknemer in de privésector met 12,6 maanden per jaar hetzelfde netto zou overhouden. Eindejaarspremies zijn weggelaten. Bronnen: ${links}.`,
-    fr: links => `Survolez un nom pour les détails, cliquez pour zoomer. Le budget ne donne que la paie après impôt. Chaque tête est placée là où un salarié du privé payé 12,6 mois par an toucherait le même net. Les primes de fin d'année sont laissées de côté. Sources : ${links}.`,
+    en: links => `Hover a name for details, click to zoom in on it. Year-end bonuses are left out. Each face sits where a private-sector employee paid 12.6 months a year would take home the same. Sources: ${links}.`,
+    nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Eindejaarspremies zijn weggelaten. Elk hoofdje staat waar een werknemer in de privésector met 12,6 maanden per jaar hetzelfde netto zou overhouden. Bronnen: ${links}.`,
+    fr: links => `Survolez un nom pour les détails, cliquez pour zoomer. Les primes de fin d'année sont laissées de côté. Chaque tête est placée là où un salarié du privé payé 12,6 mois par an toucherait le même net. Sources : ${links}.`,
   },
   'src.pol.pres': { en: `Wikipedia (es), citing PEF 2026 annex 23.1.2`, nl: `Wikipedia (es), naar PEF 2026 bijlage 23.1.2`, fr: `Wikipédia (es), d'après le PEF 2026 annexe 23.1.2` },
   'src.pol.sen': { en: `Wikipedia (es), citing PEF 2026 annex 23.2.3`, nl: `Wikipedia (es), naar PEF 2026 bijlage 23.2.3`, fr: `Wikipédia (es), d'après le PEF 2026 annexe 23.2.3` },
-  'src.pol.dip': { en: `Wikipedia (es), citing PEF 2026 annex 23.3.4`, nl: `Wikipedia (es), naar PEF 2026 bijlage 23.3.4`, fr: `Wikipédia (es), d'après le PEF 2026 annexe 23.3.4` },
-  bracketTop: { en: `35% bracket`, nl: `schijf van 35%`, fr: `tranche à 35%` },
+  'src.pol.dip': {
+    en: `Publimetro: deputies' pay in the 2026 and 2027 budgets`,
+    nl: `Publimetro: loon van afgevaardigden in de begrotingen 2026 en 2027`,
+    fr: `Publimetro : paie des députés aux budgets 2026 et 2027`,
+  },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why the jump just above ${a}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom de sprong net boven ${a}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi le saut juste au-dessus de ${a} ?` : `Que se passe-t-il aux bas salaires ?`,
+  'zone.min': {
+    en: `Minimum wage ends`,
+    nl: `Einde minimumloon`,
+    fr: `Fin du salaire minimum`,
   },
-  trapBody: {
-    en: (a, b, sub) => b
-      ? `On the minimum wage of ${a}, no income tax (ISR) is taken and your employer even pays your social security (IMSS) share. Earn one peso more and both come back at once: about 2.4% for IMSS, and income tax on your whole pay. A work subsidy of ${sub} a month softens the tax up to ${b}, then also stops all at once: a second drop.`
-      : `On the minimum wage of ${a}, no income tax (ISR) is taken and your employer pays your social security (IMSS) share. Federal officials don't get the work subsidy.`,
-    nl: (a, b, sub) => b
-      ? `Op het minimumloon van ${a} wordt geen inkomstenbelasting (ISR) ingehouden en betaalt je werkgever zelfs jouw deel van de sociale zekerheid (IMSS). Verdien één peso meer en beide komen in één keer terug: ongeveer 2,4% IMSS, en inkomstenbelasting op je hele loon. Een werksubsidie van ${sub} per maand verzacht de belasting tot ${b}, en valt dan ook in één keer weg: een tweede val.`
-      : `Op het minimumloon van ${a} wordt geen inkomstenbelasting (ISR) ingehouden en betaalt je werkgever jouw deel van de sociale zekerheid (IMSS). Federale ambtsdragers krijgen de werksubsidie niet.`,
-    fr: (a, b, sub) => b
-      ? `Au salaire minimum de ${a}, aucun impôt (ISR) n'est retenu et l'employeur paie même votre part de sécurité sociale (IMSS). Gagnez un peso de plus et les deux reviennent d'un coup : environ 2,4% d'IMSS, et l'impôt sur toute votre paie. Une aide à l'emploi de ${sub} par mois adoucit l'impôt jusqu'à ${b}, puis s'arrête aussi d'un coup : une deuxième chute.`
-      : `Au salaire minimum de ${a}, aucun impôt (ISR) n'est retenu et l'employeur paie votre part de sécurité sociale (IMSS). Les élus fédéraux n'ont pas l'aide à l'emploi.`,
+  'zoneTitle.min': {
+    en: z => `Why does a raise lose money at ${z.from}?`,
+    nl: z => `Waarom verlies je geld met opslag bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse fait-elle perdre de l'argent à ${z.from} ?`,
   },
-  topTitle: {
-    en: top => `What happens at ${top}?`,
-    nl: top => `Wat gebeurt er bij ${top}?`,
-    fr: top => `Que se passe-t-il à ${top} ?`,
+  'zoneBody.min': {
+    en: (z, imss, isr) => `On the minimum wage you pay no income tax (ISR), and your employer pays your share of social security (IMSS). Earn one peso more and both start at once, on your whole pay: about ${imss} a month for IMSS and ${isr} a month of income tax. That tax is already lowered by the work subsidy.`,
+    nl: (z, imss, isr) => `Op het minimumloon betaal je geen inkomstenbelasting (ISR), en je werkgever betaalt jouw deel van de sociale zekerheid (IMSS). Verdien één peso meer en beide beginnen tegelijk, op je hele loon: ongeveer ${imss} per maand IMSS en ${isr} per maand inkomstenbelasting. De werksubsidie is daar al af.`,
+    fr: (z, imss, isr) => `Au salaire minimum, vous ne payez pas d'impôt sur le revenu (ISR), et l'employeur paie votre part de sécurité sociale (IMSS). Un peso de plus et les deux démarrent d'un coup, sur toute votre paie : environ ${imss} par mois d'IMSS et ${isr} par mois d'impôt. L'aide à l'emploi en est déjà déduite.`,
   },
-  topBody: {
-    en: top => `From ${top}, taxable income passes MX$5,107,704 a year and each extra peso is taxed at 35%, the top rate. Much lower down, at 25 UMA (MX$2,933 a day, about MX$85,000 a month over 12.6 payments), social security, retirement and housing payments hit their maximum, so the rate drops back a little. The UMA is a government reference amount used to set limits.`,
-    nl: top => `Vanaf ${top} komt het belastbare inkomen boven MX$ 5.107.704 per jaar en wordt elke extra peso belast aan 35%, het toptarief. Veel lager, bij 25 UMA (MX$ 2.933 per dag, ongeveer MX$ 85.000 per maand over 12,6 betalingen), bereiken sociale zekerheid, pensioen- en woonbijdragen hun maximum, dus daalt het tarief wat. De UMA is een referentiebedrag van de overheid om grenzen vast te leggen.`,
-    fr: top => `À partir de ${top}, le revenu imposable dépasse 5 107 704 MX$ par an et chaque peso en plus est imposé à 35%, le taux maximal. Bien plus bas, à 25 UMA (2 933 MX$ par jour, environ 85 000 MX$ par mois sur 12,6 versements), la sécurité sociale, la retraite et le logement atteignent leur maximum : le taux redescend un peu. L'UMA est un montant de référence de l'État qui sert à fixer des limites.`,
+  'zone.sub': {
+    en: `Work subsidy ends`,
+    nl: `Werksubsidie stopt`,
+    fr: `Fin de l'aide à l'emploi`,
+  },
+  'zoneTitle.sub': {
+    en: z => `Why does a raise lose money at ${z.from}?`,
+    nl: z => `Waarom verlies je geld met opslag bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse fait-elle perdre de l'argent à ${z.from} ?`,
+  },
+  'zoneBody.sub': {
+    en: (z, sub) => `Up to this pay, a work subsidy takes ${sub} a month off your income tax. It does not shrink bit by bit: one peso above the limit, all of it is gone. You need a raise of more than that amount to be better off again.`,
+    nl: (z, sub) => `Tot dit loon haalt een werksubsidie ${sub} per maand van je inkomstenbelasting af. Ze daalt niet stap voor stap: één peso boven de grens is ze helemaal weg. Je hebt meer opslag dan dat bedrag nodig om er weer op vooruit te gaan.`,
+    fr: (z, sub) => `Jusqu'à cette paie, une aide à l'emploi retire ${sub} par mois de votre impôt. Elle ne baisse pas petit à petit : un peso au-dessus du plafond, elle disparaît en entier. Il faut une hausse supérieure à ce montant pour y gagner à nouveau.`,
+  },
+  'zone.cv': {
+    en: `Higher pension rate`,
+    nl: `Hoger pensioentarief`,
+    fr: `Taux retraite plus élevé`,
+  },
+  'zoneTitle.cv': {
+    en: z => `Why the bump at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi la bosse à ${z.from} ?`,
+  },
+  'zoneBody.cv': {
+    en: (z, lo, hi, loss) => `Your base wage passes 4 UMA here. What your employer pays into your pension account for old age goes from ${lo} to ${hi}, on your whole base wage and not only on the part above: about ${loss} a month more at once. Your own pay does not drop. The higher rate just before this point still comes from the end of the work subsidy.`,
+    nl: (z, lo, hi, loss) => `Je basisloon komt hier boven 4 UMA. Wat je werkgever voor ouderdom op je pensioenrekening stort, gaat van ${lo} naar ${hi}, op je hele basisloon en niet enkel op het deel erboven: in één keer ongeveer ${loss} per maand meer. Je eigen loon daalt niet. Het hogere tarief net voor dit punt komt nog van het einde van de werksubsidie.`,
+    fr: (z, lo, hi, loss) => `Votre salaire de base dépasse ici 4 UMA. Ce que l'employeur verse pour la vieillesse sur votre compte retraite passe de ${lo} à ${hi}, sur tout le salaire de base et pas seulement sur la part au-delà : environ ${loss} par mois de plus d'un coup. Votre propre paie ne baisse pas. Le taux plus élevé juste avant ce point vient encore de la fin de l'aide à l'emploi.`,
+  },
+  'zone.steep': {
+    en: `Tax rates climb fast`,
+    nl: `Tarieven stijgen snel`,
+    fr: `Les taux montent vite`,
+  },
+  'zoneTitle.steep': {
+    en: z => `Why does the tax climb up to ${z.to}?`,
+    nl: z => `Waarom stijgt de belasting tot ${z.to}?`,
+    fr: z => `Pourquoi l'impôt grimpe-t-il jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.steep': {
+    en: (z, from, lo, hi) => `Three income tax (ISR) bands start one after the other between ${from} and ${z.to}. Together they lift the rate on extra income from ${lo} to ${hi}. After that, the next band is a long way off.`,
+    nl: (z, from, lo, hi) => `Tussen ${from} en ${z.to} beginnen drie schijven van de inkomstenbelasting (ISR) vlak na elkaar. Samen brengen ze het tarief op extra inkomen van ${lo} naar ${hi}. Daarna ligt de volgende schijf een heel eind verder.`,
+    fr: (z, from, lo, hi) => `Trois tranches de l'impôt sur le revenu (ISR) démarrent l'une après l'autre entre ${from} et ${z.to}. Ensemble, elles portent le taux sur le revenu en plus de ${lo} à ${hi}. Ensuite, la tranche suivante est bien plus loin.`,
+  },
+  'zone.br30': {
+    en: `30% tax band`,
+    nl: `Belastingschijf van 30%`,
+    fr: `Tranche à 30%`,
+  },
+  'zoneTitle.br30': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.br30': {
+    en: (z, T, lo, hi) => `Your taxable income passes ${T} a year. Each extra peso is now taxed at ${hi} instead of ${lo}. Only the part above that line pays the higher rate. Higher up, the rate still goes to 32%, 34% and 35%, in small steps.`,
+    nl: (z, T, lo, hi) => `Je belastbaar inkomen komt boven ${T} per jaar. Elke extra peso wordt nu belast aan ${hi} in plaats van ${lo}. Enkel het deel boven die grens betaalt het hogere tarief. Verderop gaat het tarief nog naar 32%, 34% en 35%, in kleine stappen.`,
+    fr: (z, T, lo, hi) => `Votre revenu imposable dépasse ${T} par an. Chaque peso en plus est maintenant imposé à ${hi} au lieu de ${lo}. Seule la part au-delà paie le taux plus élevé. Plus haut, le taux passe encore à 32%, 34% et 35%, par petites marches.`,
+  },
+  'zone.cap': {
+    en: `Contribution ceiling`,
+    nl: `Plafond bijdragen`,
+    fr: `Plafond des cotisations`,
+  },
+  'zoneTitle.cap': {
+    en: z => `Why does the tax on a raise drop at ${z.from}?`,
+    nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`,
+    fr: z => `Pourquoi le prélèvement sur une hausse baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, cap) => `Your base wage reaches the maximum of 25 UMA (${cap} a day). Above it, neither you nor your employer pays social security, pension or housing contributions on the extra. Only income tax and the state payroll tax still apply.`,
+    nl: (z, cap) => `Je basisloon bereikt het maximum van 25 UMA (${cap} per dag). Daarboven betalen jij en je werkgever op het extra deel geen sociale zekerheid, pensioen of woonbijdrage meer. Enkel de inkomstenbelasting en de loonbelasting van de deelstaat blijven.`,
+    fr: (z, cap) => `Votre salaire de base atteint le maximum de 25 UMA (${cap} par jour). Au-delà, ni vous ni l'employeur ne payez de sécurité sociale, de retraite ou de logement sur la part en plus. Il reste l'impôt sur le revenu et l'impôt sur les salaires de l'État.`,
+  },
+  'zone.resico': {
+    en: `RESICO rate step`,
+    nl: `Hoger RESICO-tarief`,
+    fr: `Palier RESICO`,
+  },
+  'zoneTitle.resico': {
+    en: z => `Why the jump at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi le saut à ${z.from} ?`,
+  },
+  'zoneBody.resico': {
+    en: (z, lo, hi, loss) => `RESICO puts one rate on everything you invoice, not band by band. Above this turnover the rate goes from ${lo} to ${hi} on all of it: about ${loss} more tax a month at once.`,
+    nl: (z, lo, hi, loss) => `RESICO legt één tarief op alles wat je factureert, niet schijf per schijf. Boven deze omzet gaat het tarief van ${lo} naar ${hi} op het hele bedrag: in één keer ongeveer ${loss} meer belasting per maand.`,
+    fr: (z, lo, hi, loss) => `Le RESICO applique un seul taux à tout ce que vous facturez, pas tranche par tranche. Au-delà de ce chiffre d'affaires, le taux passe de ${lo} à ${hi} sur le tout : environ ${loss} d'impôt en plus par mois d'un coup.`,
+  },
+  'fl.resico': {
+    en: `RESICO`,
+    nl: `RESICO`,
+    fr: `RESICO`,
+  },
+  'fl.honorarios': {
+    en: `Professional fees`,
+    nl: `Honoraria`,
+    fr: `Honoraires`,
+  },
+  'flHint.resico': {
+    en: `Simplified scheme: 1% to 2.5% of everything you invoice, up to MX$3.5 million a year. No compulsory social security.`,
+    nl: `Vereenvoudigd stelsel: 1% tot 2,5% van alles wat je factureert, tot MX$ 3,5 miljoen per jaar. Geen verplichte sociale zekerheid.`,
+    fr: `Régime simplifié : 1% à 2,5% de tout ce que vous facturez, jusqu'à 3,5 millions MX$ par an. Pas de sécurité sociale obligatoire.`,
+  },
+  'flHint.honorarios': {
+    en: `General scheme (actividad profesional): income tax of 1.92% to 35% on your profit. No compulsory social security.`,
+    nl: `Algemeen stelsel (actividad profesional): inkomstenbelasting van 1,92% tot 35% op je winst. Geen verplichte sociale zekerheid.`,
+    fr: `Régime général (actividad profesional) : impôt de 1,92% à 35% sur votre bénéfice. Pas de sécurité sociale obligatoire.`,
+  },
+  'flTip.resico': {
+    en: `The simplified trust scheme (Régimen Simplificado de Confianza). You pay one low rate each month on what clients paid you, VAT not included. You can't deduct expenses. Company clients hold back 1.25% as an advance on that tax. It is closed to shareholders of most companies and to people above MX$3.5 million a year.<br><br>Nothing goes to IMSS: no public health care, sick pay or pension builds up unless you join by choice, and that cost is not counted here.`,
+    nl: `Het vereenvoudigde vertrouwensstelsel (Régimen Simplificado de Confianza). Je betaalt elke maand één laag tarief op wat klanten je betaalden, zonder btw. Kosten kun je niet aftrekken. Klanten die een bedrijf zijn, houden 1,25% in als voorschot op die belasting. Het is niet open voor aandeelhouders van de meeste bedrijven of boven MX$ 3,5 miljoen per jaar.<br><br>Er gaat niets naar het IMSS: je bouwt geen openbare zorg, ziekte-uitkering of pensioen op, tenzij je zelf aansluit, en die kost telt hier niet mee.`,
+    fr: `Le régime simplifié de confiance (Régimen Simplificado de Confianza). Vous payez chaque mois un seul taux bas sur ce que vos clients vous ont versé, hors TVA. Les frais ne sont pas déductibles. Les entreprises clientes retiennent 1,25% comme avance sur cet impôt. Il est fermé aux actionnaires de la plupart des sociétés et au-delà de 3,5 millions MX$ par an.<br><br>Rien ne va à l'IMSS : ni soins publics, ni indemnités maladie, ni retraite, sauf adhésion volontaire, dont le coût n'est pas compté ici.`,
+  },
+  'flTip.honorarios': {
+    en: `The general scheme for independent professionals. You pay the same yearly income tax table as employees, on what you invoice minus your proven expenses. There is no flat-rate deduction, so with no expenses all your turnover is taxed. Company clients hold back 10% as an advance.<br><br>Nothing goes to IMSS: no public health care, sick pay or pension builds up unless you join by choice, and that cost is not counted here.`,
+    nl: `Het algemene stelsel voor zelfstandige professionals. Je betaalt volgens dezelfde jaartabel als werknemers, op wat je factureert min je bewezen kosten. Er is geen forfaitaire aftrek, dus zonder kosten wordt je hele omzet belast. Klanten die een bedrijf zijn, houden 10% in als voorschot.<br><br>Er gaat niets naar het IMSS: je bouwt geen openbare zorg, ziekte-uitkering of pensioen op, tenzij je zelf aansluit, en die kost telt hier niet mee.`,
+    fr: `Le régime général des professionnels indépendants. Vous suivez le même barème annuel que les salariés, sur ce que vous facturez moins vos frais prouvés. Il n'y a pas de déduction forfaitaire : sans frais, tout votre chiffre d'affaires est imposé. Les entreprises clientes retiennent 10% comme avance.<br><br>Rien ne va à l'IMSS : ni soins publics, ni indemnités maladie, ni retraite, sauf adhésion volontaire, dont le coût n'est pas compté ici.`,
+  },
+  'f.rowDesc.full': {
+    en: `income tax + VAT`,
+    nl: `inkomstenbelasting + btw`,
+    fr: `impôt sur le revenu + TVA`,
+  },
+  'f.rowDesc.work': {
+    en: `income tax`,
+    nl: `inkomstenbelasting`,
+    fr: `impôt sur le revenu`,
+  },
+  'f.tip.taxable': {
+    en: `Your turnover minus your proven expenses. The page assumes you have none. There is no flat-rate deduction for professional fees.`,
+    nl: `Je omzet min je bewezen kosten. De pagina gaat ervan uit dat je er geen hebt. Voor honoraria bestaat geen forfaitaire aftrek.`,
+    fr: `Votre chiffre d'affaires moins vos frais prouvés. La page suppose que vous n'en avez pas. Il n'existe pas de déduction forfaitaire pour les honoraires.`,
+  },
+  'f.tip.isr': {
+    en: fl => fl === 'resico' ? `One rate on all your turnover: 1% up to MX$25,000 a month, 1.1% up to MX$50,000, 1.5% up to MX$83,333, 2% up to MX$208,333 and 2.5% above. No expenses, no personal deductions and no work subsidy. The monthly payment is final: no yearly return for this income.` : `The same yearly table as for employees, from 1.92% to 35%, on your profit. The work subsidy is only for employees. You pay an advance each month and settle in April.`,
+    nl: fl => fl === 'resico' ? `Eén tarief op je hele omzet: 1% tot MX$ 25.000 per maand, 1,1% tot MX$ 50.000, 1,5% tot MX$ 83.333, 2% tot MX$ 208.333 en 2,5% daarboven. Geen kosten, geen persoonlijke aftrek en geen werksubsidie. De maandelijkse betaling is definitief: geen jaaraangifte voor dit inkomen.` : `Dezelfde jaartabel als voor werknemers, van 1,92% tot 35%, op je winst. De werksubsidie is er enkel voor werknemers. Je betaalt elke maand een voorschot en rekent af in april.`,
+    fr: fl => fl === 'resico' ? `Un seul taux sur tout votre chiffre d'affaires : 1% jusqu'à 25 000 MX$ par mois, 1,1% jusqu'à 50 000 MX$, 1,5% jusqu'à 83 333 MX$, 2% jusqu'à 208 333 MX$ et 2,5% au-delà. Ni frais, ni déductions personnelles, ni aide à l'emploi. Le paiement mensuel est définitif : pas de déclaration annuelle pour ce revenu.` : `Le même barème annuel que les salariés, de 1,92% à 35%, sur votre bénéfice. L'aide à l'emploi est réservée aux salariés. Vous payez une avance chaque mois et réglez le solde en avril.`,
+  },
+  'f.tip.net': {
+    en: `What you keep once income tax is paid. Health cover, sick leave and a pension are up to you: nothing is set aside here.`,
+    nl: `Wat je overhoudt als de inkomstenbelasting betaald is. Zorg, ziekteverlof en pensioen regel je zelf: hier is niets opzijgezet.`,
+    fr: `Ce que vous gardez une fois l'impôt payé. Santé, arrêts maladie et retraite sont à votre charge : rien n'est mis de côté ici.`,
   },
 
   // Tax components
@@ -175,14 +324,14 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Couples never file together, and there is no tax break for a spouse or children. Each person files on their own income, so your partner's pay doesn't change your tax.`,
-    nl: `Koppels doen nooit samen aangifte, en er is geen belastingvoordeel voor een partner of kinderen. Ieder doet aangifte over het eigen inkomen, dus het loon van je partner verandert jouw belasting niet.`,
-    fr: `Les couples ne déclarent jamais ensemble, et il n'y a pas d'avantage fiscal pour un conjoint ou des enfants. Chacun déclare son propre revenu : la paie de votre partenaire ne change pas votre impôt.`,
+    en: `Couples never file together, and there is no tax break for a spouse or children. Each person is taxed on their own income, so your partner's pay doesn't change your tax, whether you are an employee or a freelancer.`,
+    nl: `Koppels doen nooit samen aangifte, en er is geen belastingvoordeel voor een partner of kinderen. Iedereen wordt op het eigen inkomen belast, dus het loon van je partner verandert jouw belasting niet, of je nu werknemer of zelfstandige bent.`,
+    fr: `Les couples ne déclarent jamais ensemble, et il n'y a pas d'avantage fiscal pour un conjoint ou des enfants. Chacun est imposé sur son propre revenu : la paie de votre partenaire ne change pas votre impôt, que vous soyez salarié ou indépendant.`,
   },
   'tip.isnRule': {
-    en: `Each state sets its own payroll tax, paid by the employer on all pay, bonuses included. Mexico City charges 4% since 2025. Most states charge 2 to 3%, some with extra charges or discounts for small firms. Pick your state above, or set the rate here.`,
-    nl: `Elke deelstaat bepaalt zijn eigen loonbelasting, betaald door de werkgever op al het loon, premies inbegrepen. Mexico-Stad rekent 4% sinds 2025. De meeste deelstaten rekenen 2 tot 3%, sommige met extra heffingen of kortingen voor kleine bedrijven. Kies je deelstaat hierboven, of stel het tarief hier in.`,
-    fr: `Chaque État fixe son impôt sur les salaires, payé par l'employeur sur toute la paie, primes comprises. Mexico applique 4% depuis 2025. La plupart des États demandent 2 à 3%, certains avec des suppléments ou des remises pour les petites entreprises. Choisissez votre État ci-dessus, ou réglez le taux ici.`,
+    en: `Each state sets its own payroll tax, paid by the employer on all pay, bonuses included. Most states charge 3% in 2026, from 2.5% in Aguascalientes to 4.25% in Baja California. Mexico City charges 4%. Some add extra charges or give discounts to small firms. Pick your state above, or set the rate here.`,
+    nl: `Elke deelstaat bepaalt zijn eigen loonbelasting, betaald door de werkgever op al het loon, premies inbegrepen. De meeste deelstaten rekenen 3% in 2026, van 2,5% in Aguascalientes tot 4,25% in Baja California. Mexico-Stad rekent 4%. Sommige hebben extra heffingen of kortingen voor kleine bedrijven. Kies je deelstaat hierboven, of stel het tarief hier in.`,
+    fr: `Chaque État fixe son impôt sur les salaires, payé par l'employeur sur toute la paie, primes comprises. La plupart des États demandent 3% en 2026, de 2,5% à Aguascalientes à 4,25% en Basse-Californie. Mexico applique 4%. Certains ajoutent des suppléments ou accordent des remises aux petites entreprises. Choisissez votre État ci-dessus, ou réglez le taux ici.`,
   },
   'tip.costShort': {
     en: `Gross salary plus the employer's social security (IMSS), retirement account, housing fund (INFONAVIT) and state payroll tax.`,
@@ -195,9 +344,9 @@ window.TAX_STRINGS = {
     fr: uma => `L'employeur paie ceci pour votre santé, la maternité, l'assurance invalidité et vie, la garde d'enfants et les accidents du travail. L'essentiel est une part de votre salaire de base (votre salaire journalier, primes réparties sur l'année). Mais une part est un montant fixe, 20,40% de l'UMA (${uma} par jour), quel que soit votre salaire : elle pèse donc surtout sur les bas salaires. L'assurance accidents du travail est fixée à 0,54355%, le taux des emplois les plus sûrs.`,
   },
   'tip.sar': {
-    en: `Your employer pays into your own AFORE retirement account: 2% for retirement plus an old-age part that a 2020 reform raises every year until 2030. In 2026 that part goes from 3.15% on the minimum wage to 7.513% above 4 UMA. It is compulsory, so it counts as a tax here, but the money is yours.`,
-    nl: `Je werkgever stort op je eigen AFORE-pensioenrekening: 2% voor pensioen plus een ouderdomsdeel dat een hervorming van 2020 elk jaar optrekt tot 2030. In 2026 gaat dat deel van 3,15% op het minimumloon tot 7,513% boven 4 UMA. Het is verplicht, dus telt het hier als belasting, maar het geld is van jou.`,
-    fr: `L'employeur verse sur votre propre compte retraite AFORE : 2% pour la retraite plus une part vieillesse qu'une réforme de 2020 augmente chaque année jusqu'en 2030. En 2026, cette part va de 3,15% au salaire minimum à 7,513% au-delà de 4 UMA. Elle est obligatoire, donc comptée ici comme un prélèvement, mais l'argent est à vous.`,
+    en: `Your employer pays into your own AFORE retirement account: 2% for retirement plus an old-age part that a 2020 reform raises every year until 2030. In 2026 that part is 6.026% on the lowest full-time pay and 7.513% above 4 UMA. Only a base wage of exactly the minimum wage, without any bonus, pays 3.15%. It is compulsory, so it counts as a tax here, but the money is yours.`,
+    nl: `Je werkgever stort op je eigen AFORE-pensioenrekening: 2% voor pensioen plus een ouderdomsdeel dat een hervorming van 2020 elk jaar optrekt tot 2030. In 2026 is dat deel 6,026% op het laagste voltijdse loon en 7,513% boven 4 UMA. Enkel een basisloon van precies het minimumloon, zonder premies, betaalt 3,15%. Het is verplicht, dus telt het hier als belasting, maar het geld is van jou.`,
+    fr: `L'employeur verse sur votre propre compte retraite AFORE : 2% pour la retraite plus une part vieillesse qu'une réforme de 2020 augmente chaque année jusqu'en 2030. En 2026, cette part est de 6,026% sur la plus basse paie à temps plein et de 7,513% au-delà de 4 UMA. Seul un salaire de base égal au salaire minimum, sans aucune prime, paie 3,15%. Elle est obligatoire, donc comptée ici comme un prélèvement, mais l'argent est à vous.`,
   },
   'tip.inf': {
     en: `5% of your base wage, paid by your employer into your INFONAVIT housing account. You can use it for a home loan. If you never use it, you get it back with your pension.`,
@@ -210,9 +359,9 @@ window.TAX_STRINGS = {
     fr: `Un impôt de l'État sur les salaires, payé par l'employeur sur tout ce qu'il vous verse, primes comprises, sans plafond.`,
   },
   'tip.isnM': {
-    en: `State rates are estimates: only Mexico City (4%) was confirmed with a recent source. Some states add extra charges for education or security.`,
-    nl: `De tarieven per deelstaat zijn schattingen: alleen Mexico-Stad (4%) is met een recente bron bevestigd. Sommige deelstaten rekenen extra voor onderwijs of veiligheid.`,
-    fr: `Les taux des États sont des estimations : seule Mexico (4%) a été confirmée par une source récente. Certains États ajoutent des suppléments pour l'éducation ou la sécurité.`,
+    en: `The rate is the general one of 2026. Some states add extra charges for education or security, or use lower rates for small payrolls.`,
+    nl: `Dit is het algemene tarief van 2026. Sommige deelstaten rekenen extra voor onderwijs of veiligheid, of gebruiken lagere tarieven voor kleine loonlijsten.`,
+    fr: `C'est le taux général de 2026. Certains États ajoutent des suppléments pour l'éducation ou la sécurité, ou ont des taux plus bas pour les petites masses salariales.`,
   },
   'tip.ee': {
     en: `Taken from your pay for social security (IMSS): 0.25% for sick pay, 0.375% for retirees' health care, 0.625% for disability and life insurance, 1.125% for old age into your AFORE, plus 0.40% on the part of your base wage above 3 UMA. It does not lower your income tax.`,
@@ -263,17 +412,17 @@ window.TAX_STRINGS = {
   'ref.er': {
     en: { h: `1 · Employer`, li: [
       `Social security (IMSS): <span class="num">20.40%</span> of the UMA per day, <span class="num">1.10%</span> of the base wage above 3 UMA, then <span class="num">0.70%</span> + <span class="num">1.05%</span> + <span class="num">1.75%</span> + <span class="num">1%</span> + work accidents <span class="num">0.54355%</span> of the base wage.`,
-      `Retirement <span class="num">2%</span> and old age <span class="num">3.15%</span> (minimum wage) to <span class="num">7.513%</span> (above 4 UMA) into your AFORE; housing fund (INFONAVIT) <span class="num">5%</span>.`,
+      `Retirement <span class="num">2%</span> and old age <span class="num">6.026%</span> (up to 3 UMA) to <span class="num">7.513%</span> (above 4 UMA) into your AFORE; housing fund (INFONAVIT) <span class="num">5%</span>.`,
       `Base wage = yearly pay ÷ 365, up to 25 UMA (<span class="num">MX$2,932.75</span> a day). The UMA, a government reference amount, is <span class="num">MX$117.31</span> from February 2026.`,
     ] },
     nl: { h: `1 · Werkgever`, li: [
       `Sociale zekerheid (IMSS): <span class="num">20,40%</span> van de UMA per dag, <span class="num">1,10%</span> van het basisloon boven 3 UMA, dan <span class="num">0,70%</span> + <span class="num">1,05%</span> + <span class="num">1,75%</span> + <span class="num">1%</span> + arbeidsongevallen <span class="num">0,54355%</span> van het basisloon.`,
-      `Pensioen <span class="num">2%</span> en ouderdom <span class="num">3,15%</span> (minimumloon) tot <span class="num">7,513%</span> (boven 4 UMA) naar je AFORE; woonfonds (INFONAVIT) <span class="num">5%</span>.`,
+      `Pensioen <span class="num">2%</span> en ouderdom <span class="num">6,026%</span> (tot 3 UMA) tot <span class="num">7,513%</span> (boven 4 UMA) naar je AFORE; woonfonds (INFONAVIT) <span class="num">5%</span>.`,
       `Basisloon = jaarloon ÷ 365, tot 25 UMA (<span class="num">MX$ 2.932,75</span> per dag). De UMA, een referentiebedrag van de overheid, is <span class="num">MX$ 117,31</span> vanaf februari 2026.`,
     ] },
     fr: { h: `1 · Employeur`, li: [
       `Sécurité sociale (IMSS) : <span class="num">20,40%</span> de l'UMA par jour, <span class="num">1,10%</span> du salaire de base au-delà de 3 UMA, puis <span class="num">0,70%</span> + <span class="num">1,05%</span> + <span class="num">1,75%</span> + <span class="num">1%</span> + accidents du travail <span class="num">0,54355%</span> du salaire de base.`,
-      `Retraite <span class="num">2%</span> et vieillesse de <span class="num">3,15%</span> (salaire minimum) à <span class="num">7,513%</span> (au-delà de 4 UMA) sur votre AFORE ; fonds de logement (INFONAVIT) <span class="num">5%</span>.`,
+      `Retraite <span class="num">2%</span> et vieillesse de <span class="num">6,026%</span> (jusqu'à 3 UMA) à <span class="num">7,513%</span> (au-delà de 4 UMA) sur votre AFORE ; fonds de logement (INFONAVIT) <span class="num">5%</span>.`,
       `Salaire de base = paie annuelle ÷ 365, jusqu'à 25 UMA (<span class="num">2 932,75 MX$</span> par jour). L'UMA, un montant de référence de l'État, vaut <span class="num">117,31 MX$</span> depuis février 2026.`,
     ] },
   },
@@ -283,9 +432,9 @@ window.TAX_STRINGS = {
     fr: { h: `2 · Cotisations salariales`, li: [`Sécurité sociale (IMSS) <span class="num">2,375%</span> du salaire de base, plus <span class="num">0,40%</span> au-delà de 3 UMA, même maximum. Au salaire minimum, l'employeur la paie à la place (art. 36 de la loi sur la sécurité sociale).`] },
   },
   'ref.isn': {
-    en: { h: `3 · State payroll tax`, li: [`Paid by the employer on all pay: Mexico City <span class="num">4%</span>, other states <span class="num">2%</span> to <span class="num">4%</span>. Rates outside Mexico City are estimates.`] },
-    nl: { h: `3 · Loonbelasting deelstaat`, li: [`Betaald door de werkgever op al het loon: Mexico-Stad <span class="num">4%</span>, andere deelstaten <span class="num">2%</span> tot <span class="num">4%</span>. Tarieven buiten Mexico-Stad zijn schattingen.`] },
-    fr: { h: `3 · Impôt sur les salaires des États`, li: [`Payé par l'employeur sur toute la paie : Mexico <span class="num">4%</span>, autres États de <span class="num">2%</span> à <span class="num">4%</span>. Taux hors Mexico estimés.`] },
+    en: { h: `3 · State payroll tax`, li: [`Paid by the employer on all pay: Mexico City <span class="num">4%</span>, most states <span class="num">3%</span>, with a range of <span class="num">2.5%</span> to <span class="num">4.25%</span>.`] },
+    nl: { h: `3 · Loonbelasting deelstaat`, li: [`Betaald door de werkgever op al het loon: Mexico-Stad <span class="num">4%</span>, de meeste deelstaten <span class="num">3%</span>, met een spreiding van <span class="num">2,5%</span> tot <span class="num">4,25%</span>.`] },
+    fr: { h: `3 · Impôt sur les salaires des États`, li: [`Payé par l'employeur sur toute la paie : Mexico <span class="num">4%</span>, la plupart des États <span class="num">3%</span>, avec un écart de <span class="num">2,5%</span> à <span class="num">4,25%</span>.`] },
   },
   'ref.ir': {
     en: br => ({ h: `4 · Income tax (ISR)`, li: [`Yearly table on taxable income. Each slice has its own rate (the law writes it as a fixed amount per band, which gives the same result):${br}`] }),
@@ -293,40 +442,57 @@ window.TAX_STRINGS = {
     fr: br => ({ h: `4 · Impôt sur le revenu (ISR)`, li: [`Barème annuel sur le revenu imposable. Chaque tranche a son propre taux (la loi l'écrit comme un montant fixe par tranche, même résultat) :${br}`] }),
   },
   'ref.exempt': {
-    en: { h: `5 · Bonuses`, li: [`Year-end bonus (aguinaldo) of at least 15 days' pay, tax-free up to 30 UMA (<span class="num">MX$3,519</span>). Holiday bonus of 25% of 12 days, tax-free up to 15 UMA (<span class="num">MX$1,760</span>). No income tax on the minimum wage (<span class="num">MX$315.04</span> a day).`] },
-    nl: { h: `5 · Premies`, li: [`Eindejaarspremie (aguinaldo) van minstens 15 dagen loon, belastingvrij tot 30 UMA (<span class="num">MX$ 3.519</span>). Vakantiepremie van 25% van 12 dagen, belastingvrij tot 15 UMA (<span class="num">MX$ 1.760</span>). Geen inkomstenbelasting op het minimumloon (<span class="num">MX$ 315,04</span> per dag).`] },
-    fr: { h: `5 · Primes`, li: [`Prime de fin d'année (aguinaldo) d'au moins 15 jours de salaire, non imposée jusqu'à 30 UMA (<span class="num">3 519 MX$</span>). Prime de vacances de 25% sur 12 jours, non imposée jusqu'à 15 UMA (<span class="num">1 760 MX$</span>). Pas d'impôt au salaire minimum (<span class="num">315,04 MX$</span> par jour).`] },
+    en: { h: `5 · Bonuses`, li: [`Year-end bonus (aguinaldo) of at least 15 days' pay, tax-free up to 30 UMA (<span class="num">MX$3,519</span>). Holiday bonus of 25% of 12 days, tax-free up to 15 UMA (<span class="num">MX$1,760</span>). No income tax on the general minimum wage (<span class="num">MX$315.04</span> a day; <span class="num">MX$440.87</span> in the northern border area).`] },
+    nl: { h: `5 · Premies`, li: [`Eindejaarspremie (aguinaldo) van minstens 15 dagen loon, belastingvrij tot 30 UMA (<span class="num">MX$ 3.519</span>). Vakantiepremie van 25% van 12 dagen, belastingvrij tot 15 UMA (<span class="num">MX$ 1.760</span>). Geen inkomstenbelasting op het algemene minimumloon (<span class="num">MX$ 315,04</span> per dag; <span class="num">MX$ 440,87</span> in de noordelijke grensstreek).`] },
+    fr: { h: `5 · Primes`, li: [`Prime de fin d'année (aguinaldo) d'au moins 15 jours de salaire, non imposée jusqu'à 30 UMA (<span class="num">3 519 MX$</span>). Prime de vacances de 25% sur 12 jours, non imposée jusqu'à 15 UMA (<span class="num">1 760 MX$</span>). Pas d'impôt au salaire minimum général (<span class="num">315,04 MX$</span> par jour ; <span class="num">440,87 MX$</span> dans la zone frontalière nord).`] },
   },
   'ref.sub': {
-    en: { h: `6 · Work subsidy`, li: [`<span class="num">15.02%</span> of the monthly UMA (<span class="num">MX$535.65</span>) off the monthly income tax, for monthly pay up to <span class="num">MX$11,492.66</span>. Never paid out as cash. The 2026 percentage and limit were not checked against the official decree.`] },
-    nl: { h: `6 · Werksubsidie`, li: [`<span class="num">15,02%</span> van de maandelijkse UMA (<span class="num">MX$ 535,65</span>) af van de maandelijkse inkomstenbelasting, voor een maandloon tot <span class="num">MX$ 11.492,66</span>. Nooit in geld uitbetaald. Percentage en grens voor 2026 zijn niet nagekeken in het officiële decreet.`] },
-    fr: { h: `6 · Aide à l'emploi`, li: [`<span class="num">15,02%</span> de l'UMA mensuelle (<span class="num">535,65 MX$</span>) retirés de l'impôt mensuel, pour une paie jusqu'à <span class="num">11 492,66 MX$</span> par mois. Jamais versée en argent. Pourcentage et plafond 2026 non vérifiés dans le décret officiel.`] },
+    en: { h: `6 · Work subsidy`, li: [`<span class="num">15.02%</span> of the monthly UMA (<span class="num">MX$535.65</span>) off the monthly income tax, for monthly pay up to <span class="num">MX$11,492.66</span>. Never paid out as cash. For employees only.`] },
+    nl: { h: `6 · Werksubsidie`, li: [`<span class="num">15,02%</span> van de maandelijkse UMA (<span class="num">MX$ 535,65</span>) af van de maandelijkse inkomstenbelasting, voor een maandloon tot <span class="num">MX$ 11.492,66</span>. Nooit in geld uitbetaald. Enkel voor werknemers.`] },
+    fr: { h: `6 · Aide à l'emploi`, li: [`<span class="num">15,02%</span> de l'UMA mensuelle (<span class="num">535,65 MX$</span>) retirés de l'impôt mensuel, pour une paie jusqu'à <span class="num">11 492,66 MX$</span> par mois. Jamais versée en argent. Réservée aux salariés.`] },
+  },
+  'ref.fl': {
+    en: { h: `7 · Freelancers`, li: [
+      `RESICO: one rate on all turnover, by yearly amount: <span class="num">1%</span> up to MX$300,000, <span class="num">1.1%</span> up to MX$600,000, <span class="num">1.5%</span> up to MX$1,000,000, <span class="num">2%</span> up to MX$2,500,000, <span class="num">2.5%</span> up to the limit of MX$3,500,000.`,
+      `Professional fees: the yearly income tax table of section 4 on turnover minus proven expenses.`,
+      `Social security (IMSS) is not compulsory for freelancers. Joining by choice is possible and not counted.`,
+    ] },
+    nl: { h: `7 · Zelfstandigen`, li: [
+      `RESICO: één tarief op de hele omzet, volgens het jaarbedrag: <span class="num">1%</span> tot MX$ 300.000, <span class="num">1,1%</span> tot MX$ 600.000, <span class="num">1,5%</span> tot MX$ 1.000.000, <span class="num">2%</span> tot MX$ 2.500.000, <span class="num">2,5%</span> tot de grens van MX$ 3.500.000.`,
+      `Honoraria: de jaartabel van deel 4 op de omzet min bewezen kosten.`,
+      `Sociale zekerheid (IMSS) is niet verplicht voor zelfstandigen. Vrijwillig aansluiten kan en telt hier niet mee.`,
+    ] },
+    fr: { h: `7 · Indépendants`, li: [
+      `RESICO : un seul taux sur tout le chiffre d'affaires, selon le montant annuel : <span class="num">1%</span> jusqu'à 300 000 MX$, <span class="num">1,1%</span> jusqu'à 600 000 MX$, <span class="num">1,5%</span> jusqu'à 1 000 000 MX$, <span class="num">2%</span> jusqu'à 2 500 000 MX$, <span class="num">2,5%</span> jusqu'à la limite de 3 500 000 MX$.`,
+      `Honoraires : le barème annuel de la section 4 sur le chiffre d'affaires moins les frais prouvés.`,
+      `La sécurité sociale (IMSS) n'est pas obligatoire pour les indépendants. L'adhésion volontaire est possible et n'est pas comptée.`,
+    ] },
   },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `Standard rate <span class="num">16%</span>, applied to all of your net pay as if you spent all of it.`,
       `The VAT hidden in a price = price × r / (100 + r). At 16% that is 16 / 116 = <span class="num">13.79%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">16%</span>, toegepast op je hele nettoloon alsof je het helemaal uitgeeft.`,
       `De btw verstopt in een prijs = prijs × r / (100 + r). Bij 16% is dat 16 / 116 = <span class="num">13,79%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">16%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 16%, cela fait 16 / 116 = <span class="num">13,79%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Federal officials`, li: [
-      `Pay after tax per month in the 2026 budget: President <span class="num">MX$134,290</span>, senators <span class="num">MX$131,874</span>, deputies <span class="num">MX$108,935</span>.`,
+    en: { h: `9 · Federal officials`, li: [
+      `Pay after tax per month in the 2026 budget: President <span class="num">MX$134,290</span>, senators <span class="num">MX$131,874</span>. Deputies before tax: <span class="num">MX$110,579</span>.`,
       `Public servants' social security (ISSSTE): <span class="num">10.625%</span> paid by the official and about <span class="num">20.1%</span> by the government, on base pay up to 10 UMA. Income tax as on any salary.`,
     ] },
-    nl: { h: `8 · Federale ambtsdragers`, li: [
-      `Loon na belasting per maand in de begroting 2026: president <span class="num">MX$ 134.290</span>, senatoren <span class="num">MX$ 131.874</span>, afgevaardigden <span class="num">MX$ 108.935</span>.`,
+    nl: { h: `9 · Federale ambtsdragers`, li: [
+      `Loon na belasting per maand in de begroting 2026: president <span class="num">MX$ 134.290</span>, senatoren <span class="num">MX$ 131.874</span>. Afgevaardigden vóór belasting: <span class="num">MX$ 110.579</span>.`,
       `Sociale zekerheid voor ambtenaren (ISSSTE): <span class="num">10,625%</span> betaald door de ambtsdrager en ongeveer <span class="num">20,1%</span> door de overheid, op het basisloon tot 10 UMA. Inkomstenbelasting zoals op elk loon.`,
     ] },
-    fr: { h: `8 · Élus fédéraux`, li: [
-      `Paie après impôt par mois au budget 2026 : présidente <span class="num">134 290 MX$</span>, sénateurs <span class="num">131 874 MX$</span>, députés <span class="num">108 935 MX$</span>.`,
+    fr: { h: `9 · Élus fédéraux`, li: [
+      `Paie après impôt par mois au budget 2026 : présidente <span class="num">134 290 MX$</span>, sénateurs <span class="num">131 874 MX$</span>. Députés avant impôt : <span class="num">110 579 MX$</span>.`,
       `Sécurité sociale des agents publics (ISSSTE) : <span class="num">10,625%</span> payés par l'élu et environ <span class="num">20,1%</span> par l'État, sur la paie de base jusqu'à 10 UMA. Impôt comme sur tout salaire.`,
     ] },
   },
@@ -358,52 +524,89 @@ window.TAX_STRINGS = {
 
   'src.isr': { en: `PwC: ISR tariff 2026`, nl: `PwC: ISR-tabel 2026`, fr: `PwC : barème ISR 2026` },
   'src.exempt': { en: `PwC: exempt employment income`, nl: `PwC: vrijgesteld arbeidsinkomen`, fr: `PwC : revenus salariaux exonérés` },
+  'src.imss': {
+    en: `IDC: social security rates 2026`,
+    nl: `IDC: socialezekerheidstarieven 2026`,
+    fr: `IDC : taux de sécurité sociale 2026`,
+  },
+  'src.sbc': {
+    en: `Excélsior: IMSS figures for November 2026`,
+    nl: `Excélsior: IMSS-cijfers van november 2026`,
+    fr: `Excélsior : chiffres IMSS de novembre 2026`,
+  },
+  'src.resico': {
+    en: `Income Tax Law: RESICO rates (art. 113-F)`,
+    nl: `Wet inkomstenbelasting: RESICO-tarieven (art. 113-F)`,
+    fr: `Loi de l'impôt sur le revenu : taux RESICO (art. 113-F)`,
+  },
+  'src.prof': {
+    en: `Income Tax Law: deductible expenses (art. 103)`,
+    nl: `Wet inkomstenbelasting: aftrekbare kosten (art. 103)`,
+    fr: `Loi de l'impôt sur le revenu : frais déductibles (art. 103)`,
+  },
+  'src.flCheck': {
+    en: `COFIDE: RESICO and professional fees 2026, worked examples`,
+    nl: `COFIDE: RESICO en honoraria 2026, uitgewerkte voorbeelden`,
+    fr: `COFIDE : RESICO et honoraires 2026, exemples chiffrés`,
+  },
   'src.other': { en: `PwC: social security, payroll tax, VAT`, nl: `PwC: sociale zekerheid, loonbelasting, btw`, fr: `PwC : sécurité sociale, impôt sur les salaires, TVA` },
-  'src.oecd': { en: `OECD Taxing Wages 2025: Mexico`, nl: `OESO Taxing Wages 2025: Mexico`, fr: `OCDE Les impôts sur les salaires 2025 : Mexique` },
   'src.lss': { en: `Social Security Law (LSS)`, nl: `Socialezekerheidswet (LSS)`, fr: `Loi sur la sécurité sociale (LSS)` },
   'src.lisr': { en: `Income Tax Law (LISR)`, nl: `Wet inkomstenbelasting (LISR)`, fr: `Loi de l'impôt sur le revenu (LISR)` },
   'src.sub': { en: `Official Gazette (DOF): employment subsidy decree`, nl: `Staatsblad (DOF): decreet werkgelegenheidssubsidie`, fr: `Journal officiel (DOF) : décret de subvention à l'emploi` },
-  'src.isn': { en: `Runa: payroll tax by state 2026`, nl: `Runa: loonbelasting per deelstaat 2026`, fr: `Runa : impôt sur les salaires par État 2026` },
-  'src.minWage': { en: `CONASAMI: minimum wage 2026`, nl: `CONASAMI: minimumloon 2026`, fr: `CONASAMI : salaire minimum 2026` },
+  'src.isn': {
+    en: `El Contribuyente: payroll tax by state 2026`,
+    nl: `El Contribuyente: loonbelasting per deelstaat 2026`,
+    fr: `El Contribuyente : impôt sur les salaires par État 2026`,
+  },
+  'src.minWage': {
+    en: `EY: minimum wages 2026`,
+    nl: `EY: minimumlonen 2026`,
+    fr: `EY : salaires minimums 2026`,
+  },
   'src.lft': { en: `Federal Labour Law (LFT)`, nl: `Federale arbeidswet (LFT)`, fr: `Loi fédérale du travail (LFT)` },
   'src.issste': { en: `ISSSTE Law`, nl: `ISSSTE-wet`, fr: `Loi de l'ISSSTE` },
   'src.pef': { en: `Federal budget 2026 (PEF), annex 23`, nl: `Federale begroting 2026 (PEF), bijlage 23`, fr: `Budget fédéral 2026 (PEF), annexe 23` },
 
   // Known gaps and caveats
-  'gap.noCheck': {
-    en: `Researched without searching the web, and the websites of the tax office (SAT), social security (IMSS) and official gazette (DOF) refused or did not respond. No take-home pay was checked against an official calculator.`,
-    nl: `Opgezocht zonder op het web te zoeken, en de websites van de belastingdienst (SAT), de sociale zekerheid (IMSS) en het staatsblad (DOF) weigerden of antwoordden niet. Geen enkel nettoloon is nagerekend met een officiële rekentool.`,
-    fr: `Recherché sans recherche web, et les sites du fisc (SAT), de la sécurité sociale (IMSS) et du journal officiel (DOF) ont refusé ou n'ont pas répondu. Aucun salaire net n'a été vérifié avec un simulateur officiel.`,
+  'gap.check': {
+    en: `The official gazette, the tax office (SAT) and Congress sites did not answer. The tax table, the work subsidy and the IMSS rates were read at PwC, IDC and other tax publishers, which agree with each other. The income tax was checked against worked examples from COFIDE; take-home pay after IMSS was not checked against a calculator.`,
+    nl: `Het staatsblad, de belastingdienst (SAT) en de site van het Congres antwoordden niet. De belastingtabel, de werksubsidie en de IMSS-tarieven zijn gelezen bij PwC, IDC en andere fiscale uitgevers, die onderling overeenkomen. De inkomstenbelasting is nagerekend met voorbeelden van COFIDE; het nettoloon na IMSS is niet met een rekentool nagekeken.`,
+    fr: `Le journal officiel, le fisc (SAT) et le site du Congrès n'ont pas répondu. Le barème, l'aide à l'emploi et les taux IMSS ont été lus chez PwC, IDC et d'autres éditeurs fiscaux, qui concordent. L'impôt a été vérifié avec des exemples chiffrés de COFIDE ; le net après IMSS n'a pas été vérifié avec un simulateur.`,
   },
-  'gap.sub': {
-    en: `Work subsidy: 15.02% of the monthly UMA, for monthly pay up to MX$11,492.66, is from memory and was not read in the 2026 decree. It is taken off the yearly income tax as 12 monthly amounts.`,
-    nl: `Werksubsidie: 15,02% van de maandelijkse UMA, voor een maandloon tot MX$ 11.492,66, komt uit het geheugen en is niet gelezen in het decreet van 2026. Ze gaat af van de jaarlijkse inkomstenbelasting als 12 maandbedragen.`,
-    fr: `Aide à l'emploi : 15,02% de l'UMA mensuelle, pour une paie jusqu'à 11 492,66 MX$ par mois, vient de mémoire et n'a pas été lue dans le décret 2026. Elle est retirée de l'impôt annuel comme 12 montants mensuels.`,
+  'gap.jan': {
+    en: `The 2026 UMA (MX$117.31) is used for the whole year. In January the 2025 value still applied (MX$113.14), which changes yearly contributions by a few pesos, and by about 0.3% at the maximum.`,
+    nl: `De UMA van 2026 (MX$ 117,31) geldt hier het hele jaar. In januari gold nog die van 2025 (MX$ 113,14), wat de jaarbijdragen enkele pesos verandert, en ongeveer 0,3% bij het maximum.`,
+    fr: `L'UMA 2026 (117,31 MX$) est utilisée toute l'année. En janvier, celle de 2025 s'appliquait encore (113,14 MX$), ce qui change les cotisations annuelles de quelques pesos, et d'environ 0,3% au maximum.`,
+  },
+  'gap.fl': {
+    en: `Freelancers: no expenses, the same turnover every month, and no voluntary social security (IMSS). The tax and VAT that company clients hold back are only advances and change nothing over the year. In the general scheme, personal deductions (medical, school fees, pension savings) are left out.`,
+    nl: `Zelfstandigen: geen kosten, elke maand dezelfde omzet, en geen vrijwillige sociale zekerheid (IMSS). De belasting en btw die bedrijven als klant inhouden, zijn enkel voorschotten en veranderen niets over het jaar. In het algemene stelsel zijn persoonlijke aftrekken (medisch, schoolgeld, pensioensparen) weggelaten.`,
+    fr: `Indépendants : pas de frais, le même chiffre d'affaires chaque mois, et pas de sécurité sociale (IMSS) volontaire. L'impôt et la TVA retenus par les entreprises clientes ne sont que des avances et ne changent rien sur l'année. Au régime général, les déductions personnelles (médical, scolarité, épargne retraite) sont laissées de côté.`,
+  },
+  'gap.next': {
+    en: `Already decided for 2027: the minimum wage goes to MX$348.12 a day (MX$462.91 at the northern border), the RESICO limit to MX$5 million, and employer old-age contributions rise again.`,
+    nl: `Al beslist voor 2027: het minimumloon gaat naar MX$ 348,12 per dag (MX$ 462,91 aan de noordgrens), de RESICO-grens naar MX$ 5 miljoen, en de ouderdomsbijdragen van de werkgever stijgen opnieuw.`,
+    fr: `Déjà décidé pour 2027 : le salaire minimum passe à 348,12 MX$ par jour (462,91 MX$ à la frontière nord), la limite du RESICO à 5 millions MX$, et les cotisations vieillesse patronales augmentent encore.`,
   },
   'gap.isn': {
-    en: `State payroll tax: only Mexico City (4%) is confirmed. Eight states come from a payroll company's web page (not very reliable), and the other 23 are 2 to 3% from memory. Extra charges for education and security are left out.`,
-    nl: `Loonbelasting van de deelstaten: alleen Mexico-Stad (4%) is bevestigd. Acht deelstaten komen van de webpagina van een loonbedrijf (weinig betrouwbaar), en de andere 23 zijn 2 tot 3% uit het geheugen. Extra heffingen voor onderwijs en veiligheid zijn weggelaten.`,
-    fr: `Impôt sur les salaires des États : seule Mexico (4%) est confirmée. Huit États viennent de la page web d'une société de paie (peu fiable), et les 23 autres sont de 2 à 3% de mémoire. Les suppléments pour l'éducation et la sécurité sont laissés de côté.`,
+    en: `State payroll tax: general rates from one 2026 table. Other lists disagree for Nuevo León (3% used, 4% elsewhere), Coahuila, Tabasco, Tamaulipas and Quintana Roo. Sinaloa has a scale of 2.4% to 3%: 3% is used. Extra charges and discounts are left out.`,
+    nl: `Loonbelasting van de deelstaten: algemene tarieven uit één tabel van 2026. Andere lijsten wijken af voor Nuevo León (hier 3%, elders 4%), Coahuila, Tabasco, Tamaulipas en Quintana Roo. Sinaloa heeft een schaal van 2,4% tot 3%: hier 3%. Extra heffingen en kortingen zijn weggelaten.`,
+    fr: `Impôt sur les salaires des États : taux généraux tirés d'un seul tableau 2026. D'autres listes diffèrent pour le Nuevo León (3% ici, 4% ailleurs), Coahuila, Tabasco, Tamaulipas et Quintana Roo. Le Sinaloa a un barème de 2,4% à 3% : 3% ici. Suppléments et remises sont laissés de côté.`,
   },
   'gap.rt': {
-    en: `Work accident insurance uses the rate for the safest jobs, 0.54355%, from memory. The real rate goes from about 0.5% to 15% depending on how risky the firm's work is.`,
-    nl: `De verzekering arbeidsongevallen gebruikt het tarief voor de veiligste banen, 0,54355%, uit het geheugen. Het echte tarief gaat van ongeveer 0,5% tot 15% naargelang hoe riskant het werk in het bedrijf is.`,
-    fr: `L'assurance accidents du travail utilise le taux des emplois les plus sûrs, 0,54355%, de mémoire. Le vrai taux va d'environ 0,5% à 15% selon le risque du travail dans l'entreprise.`,
-  },
-  'gap.minWage': {
-    en: `On the minimum wage, no income tax and the employer paying the worker's social security share both come from memory of the laws (LISR art. 96, LSS art. 36), not from reading them.`,
-    nl: `Op het minimumloon komen geen inkomstenbelasting en de werkgever die het deel sociale zekerheid van de werknemer betaalt allebei uit het geheugen van de wetten (LISR art. 96, LSS art. 36), niet uit de tekst zelf.`,
-    fr: `Au salaire minimum, l'absence d'impôt et la part de sécurité sociale du salarié payée par l'employeur viennent toutes deux de mémoire des lois (LISR art. 96, LSS art. 36), pas de leur lecture.`,
+    en: `Work accident insurance uses the average rate of the safest class, 0.54355%. The real rate depends on the risk of the work and the accidents in the firm: 7.59% on average in the riskiest class.`,
+    nl: `De verzekering arbeidsongevallen gebruikt het gemiddelde tarief van de veiligste klasse, 0,54355%. Het echte tarief hangt af van het risico van het werk en de ongevallen in het bedrijf: gemiddeld 7,59% in de gevaarlijkste klasse.`,
+    fr: `L'assurance accidents du travail utilise le taux moyen de la classe la plus sûre, 0,54355%. Le vrai taux dépend du risque du travail et des accidents dans l'entreprise : 7,59% en moyenne dans la classe la plus dangereuse.`,
   },
   'gap.issste': {
-    en: `Officials' social security (10.625% paid by them, 20.145% by the government with the FOVISSSTE housing fund, on base pay up to 10 UMA) is from memory and not very reliable.`,
-    nl: `De sociale zekerheid van ambtsdragers (10,625% door henzelf, 20,145% door de overheid met het woonfonds FOVISSSTE, op het basisloon tot 10 UMA) komt uit het geheugen en is weinig betrouwbaar.`,
-    fr: `La sécurité sociale des élus (10,625% à leur charge, 20,145% à celle de l'État avec le fonds de logement FOVISSSTE, sur la paie de base jusqu'à 10 UMA) vient de mémoire et est peu fiable.`,
+    en: `Officials' social security (10.625% paid by them, 20.145% by the government with the FOVISSSTE housing fund, on pay up to 10 UMA) could not be read again in the law. In reality it is due on a base salary that is lower than total pay.`,
+    nl: `De sociale zekerheid van ambtsdragers (10,625% door henzelf, 20,145% door de overheid met het woonfonds FOVISSSTE, op het loon tot 10 UMA) kon niet opnieuw in de wet worden nagelezen. In werkelijkheid wordt ze berekend op een basisloon dat lager is dan het totale loon.`,
+    fr: `La sécurité sociale des élus (10,625% à leur charge, 20,145% à celle de l'État avec le fonds de logement FOVISSSTE, sur la paie jusqu'à 10 UMA) n'a pas pu être relue dans la loi. En réalité, elle porte sur un salaire de base inférieur à la paie totale.`,
   },
   'gap.pef': {
-    en: `Politicians' pay comes from Spanish Wikipedia, quoting the 2026 budget. The deputies' MX$108,935 a month is listed as "total pay" and read here as after tax; it may be before tax.`,
-    nl: `Het loon van politici komt van de Spaanse Wikipedia, die de begroting 2026 aanhaalt. De MX$ 108.935 per maand van de afgevaardigden staat er als "totaal loon" en wordt hier gelezen als na belasting; het kan vóór belasting zijn.`,
-    fr: `La paie des politiciens vient de Wikipédia en espagnol, qui cite le budget 2026. Les 108 935 MX$ par mois des députés sont indiqués comme « paie totale » et lus ici comme après impôt ; ce pourrait être avant impôt.`,
+    en: `Politicians' pay comes from press articles and Wikipedia quoting the 2026 budget: the budget itself could not be opened. The deputies' gross pay comes from the 2027 draft budget, which reports it as unchanged from 2026.`,
+    nl: `Het loon van politici komt uit persartikels en Wikipedia, die de begroting 2026 aanhalen: de begroting zelf kon niet worden geopend. Het brutoloon van de afgevaardigden komt uit het begrotingsontwerp 2027, waar het gelijk blijft aan 2026.`,
+    fr: `La paie des politiciens vient d'articles de presse et de Wikipédia qui citent le budget 2026 : le budget lui-même n'a pas pu être ouvert. La paie brute des députés vient du projet de budget 2027, où elle est inchangée par rapport à 2026.`,
   },
   'gap.polBonus': {
     en: `Politicians are paid 12 times a year here; their year-end bonus is left out.`,
@@ -411,9 +614,9 @@ window.TAX_STRINGS = {
     fr: `Les responsables sont payés 12 fois par an ici ; leur prime de fin d'année est laissée de côté.`,
   },
   'gap.avg': {
-    en: `The average wage (about MX$640 a day, IMSS 2025) is from memory and not very reliable. There is no median wage line (the pay that half of employees are above).`,
-    nl: `Het gemiddelde loon (ongeveer MX$ 640 per dag, IMSS 2025) komt uit het geheugen en is weinig betrouwbaar. Er is geen lijn voor het mediaanloon (het loon waar de helft van de werknemers boven zit).`,
-    fr: `Le salaire moyen (environ 640 MX$ par jour, IMSS 2025) vient de mémoire et est peu fiable. Pas de ligne pour le salaire médian (celui au-dessus duquel se trouve la moitié des salariés).`,
+    en: `The average wage is the IMSS average for November 2026, MX$666.80 a day with bonuses spread in, turned into 12.6 monthly payments. It only covers jobs registered with IMSS. There is no median wage line (the pay that half of employees are above).`,
+    nl: `Het gemiddelde loon is het IMSS-gemiddelde van november 2026, MX$ 666,80 per dag met de premies erin gespreid, omgerekend naar 12,6 maandlonen. Het dekt enkel jobs die bij het IMSS zijn aangegeven. Er is geen lijn voor het mediaanloon (het loon waar de helft van de werknemers boven zit).`,
+    fr: `Le salaire moyen est la moyenne IMSS de novembre 2026, 666,80 MX$ par jour primes comprises, convertie en 12,6 versements. Elle ne couvre que les emplois déclarés à l'IMSS. Pas de ligne pour le salaire médian (celui au-dessus duquel se trouve la moitié des salariés).`,
   },
   'gap.notIncl': {
     en: `The northern border area, profit sharing, vouchers, yearly deductions and the rest of "What's not included" are left out.`,

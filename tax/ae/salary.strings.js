@@ -9,7 +9,6 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
     en: `Living together. Nothing on this page depends on the household: there is no income tax and no joint return.`,
     nl: `Samenwonend. Niets op deze pagina hangt af van het gezin: er is geen inkomstenbelasting en geen gezamenlijke aangifte.`,
@@ -109,34 +108,87 @@ window.TAX_STRINGS = {
   'src.pol.fnc': { en: `Khaleej Times: FNC members' pay (2015)`, nl: `Khaleej Times: loon FNC-leden (2015)`, fr: `Khaleej Times : rémunération du CNF (2015)` },
   'src.pol.asec': { en: `FAHR: federal salary scale 2012`, nl: `FAHR: federale loonschaal 2012`, fr: `FAHR : grille salariale fédérale 2012` },
   'src.pol.usec': { en: `FAHR: federal salary scale 2012`, nl: `FAHR: federale loonschaal 2012`, fr: `FAHR : grille salariale fédérale 2012` },
-  bracketTop: { en: `pension threshold`, nl: `pensioendrempel`, fr: `seuil de retraite` },
   chartTitle: { en: `Charges and buying power at each salary level`, nl: `Heffingen en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Charge rate per salary chart`, nl: `Grafiek van het heffingspercentage per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: () => `What happens at low pay?`,
-    nl: () => `Wat gebeurt er bij een laag loon?`,
-    fr: () => `Que se passe-t-il aux bas salaires ?`,
+  'zone.floor': { en: `Pension minimum`, nl: `Minimum voor het pensioen`, fr: `Minimum retraite` },
+  'zoneTitle.floor': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
+  'zoneBody.floor': {
+    en: (z, min) => `Your pension contribution is counted on at least ${min} a month. Below that, you and your employer pay a fixed amount, so a raise costs nothing more. From ${z.from}, every extra dirham adds to the contributions.`,
+    nl: (z, min) => `Je pensioenbijdrage wordt berekend op minstens ${min} per maand. Daaronder betalen jij en je werkgever een vast bedrag, dus opslag kost niets extra. Vanaf ${z.from} verhoogt elke extra dirham de bijdragen.`,
+    fr: (z, min) => `Votre cotisation retraite est calculée sur au moins ${min} par mois. En dessous, vous et votre employeur payez un montant fixe : une hausse ne coûte donc rien de plus. À partir de ${z.from}, chaque dirham en plus augmente les cotisations.`,
   },
-  trapBody: {
-    en: a => `Nothing special. There is no income tax, and no low-income benefit that you lose when you earn more, so the rate stays flat. Expats only pay the unemployment insurance (AED 5 a month). Emiratis pay into their pension from the first dirham, counted on at least AED 3,000 a month under the 2023 law. There is no minimum wage for everyone. A company that hires an Emirati must pay at least ${a} a month for that job to count towards its quota of Emirati staff.`,
-    nl: a => `Niets bijzonders. Er is geen inkomstenbelasting en geen uitkering voor lage inkomens die je verliest als je meer verdient, dus het tarief blijft vlak. Expats betalen enkel de werkloosheidsverzekering (AED 5 per maand). Emirati's betalen pensioenbijdrage vanaf de eerste dirham, berekend op minstens AED 3.000 per maand onder de wet van 2023. Er is geen minimumloon voor iedereen. Een bedrijf dat een Emirati aanneemt, moet minstens ${a} per maand betalen om die job te laten meetellen voor zijn quotum aan Emirati-personeel.`,
-    fr: a => `Rien de particulier. Il n'y a pas d'impôt sur le revenu, ni d'aide aux bas revenus qu'on perdrait en gagnant plus : le taux reste donc plat. Les expatriés ne paient que l'assurance chômage (5 AED par mois). Les Émiriens cotisent à la retraite dès le premier dirham, calculée sur au moins 3 000 AED par mois sous la loi de 2023. Il n'y a pas de salaire minimum pour tous. Une entreprise qui embauche un Émirien doit le payer au moins ${a} par mois pour que ce poste compte dans son quota de salariés émiriens.`,
+  'zone.govShare': { en: `State help stops`, nl: `Overheidshulp stopt`, fr: `Fin de l'aide de l'État` },
+  'zoneTitle.govShare': { en: z => `Why the jump at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi le saut à ${z.from} ?` },
+  'zoneBody.govShare': {
+    en: (z, rate, year) => `Below ${z.from}, the government pays ${rate} of your salary into your pension instead of your employer. At ${z.from} that help stops for the whole salary. One extra dirham then costs your employer ${year} more a year. Your net pay doesn't drop.`,
+    nl: (z, rate, year) => `Onder ${z.from} stort de overheid ${rate} van je loon in je pensioen, in plaats van je werkgever. Bij ${z.from} stopt die hulp voor het hele loon. Eén extra dirham kost je werkgever dan ${year} per jaar meer. Je nettoloon daalt niet.`,
+    fr: (z, rate, year) => `Sous ${z.from}, l'État verse ${rate} de votre salaire à votre retraite, à la place de votre employeur. À ${z.from}, cette aide s'arrête pour tout le salaire. Un dirham de plus coûte alors ${year} de plus par an à votre employeur. Votre net ne baisse pas.`,
   },
-  topTitle: {
-    en: (top, end, kind) => kind === 'cliff' ? `Why the jump at ${top}?` : `Why does it drop above ${end}?`,
-    nl: (top, end, kind) => kind === 'cliff' ? `Waarom de sprong bij ${top}?` : `Waarom daalt het boven ${end}?`,
-    fr: (top, end, kind) => kind === 'cliff' ? `Pourquoi le saut à ${top} ?` : `Pourquoi la baisse au-delà de ${end} ?`,
+  'zone.cap': { en: `Pension ceiling`, nl: `Pensioenplafond`, fr: `Plafond retraite` },
+  'zoneTitle.cap': { en: z => `Why does it drop above ${z.from}?`, nl: z => `Waarom daalt het boven ${z.from}?`, fr: z => `Pourquoi la baisse au-delà de ${z.from} ?` },
+  'zoneBody.cap': {
+    en: (z, max) => `Pension contributions are counted on at most ${max} a month. Above that, neither you nor your employer pays more, and there is no income tax. Each extra dirham is yours, except for VAT when you spend it.`,
+    nl: (z, max) => `De pensioenbijdragen worden berekend op hoogstens ${max} per maand. Daarboven betalen jij en je werkgever niets extra, en er is geen inkomstenbelasting. Elke extra dirham is voor jou, behalve de btw als je hem uitgeeft.`,
+    fr: (z, max) => `Les cotisations retraite sont calculées sur ${max} par mois au plus. Au-delà, ni vous ni votre employeur ne payez davantage, et il n'y a pas d'impôt sur le revenu. Chaque dirham en plus est pour vous, sauf la TVA quand vous le dépensez.`,
   },
-  topBody: {
-    en: (top, end, kind, gov) => (kind === 'cliff'
-      ? `For Emiratis in the private sector earning under AED 20,000 a month, the government pays 2.5 of the 15 points your employer owes for your pension. At ${top} that help stops for the whole salary. So one extra dirham makes your job cost your employer about ${gov} more a year. `
-      : '') + `Pension contributions stop at ${end}. Above that, each extra dirham is yours, except for VAT when you spend it.`,
-    nl: (top, end, kind, gov) => (kind === 'cliff'
-      ? `Voor Emirati's in de privésector die minder dan AED 20.000 per maand verdienen, betaalt de overheid 2,5 van de 15 punten die je werkgever voor je pensioen verschuldigd is. Bij ${top} stopt die hulp voor het hele loon. Eén extra dirham maakt je job dan ongeveer ${gov} per jaar duurder voor je werkgever. `
-      : '') + `De pensioenbijdragen stoppen bij ${end}. Daarboven is elke extra dirham voor jou, behalve de btw als je hem uitgeeft.`,
-    fr: (top, end, kind, gov) => (kind === 'cliff'
-      ? `Pour les Émiriens du privé qui gagnent moins de 20 000 AED par mois, l'État paie 2,5 des 15 points que votre employeur doit pour votre retraite. À ${top}, cette aide s'arrête sur tout le salaire. Un dirham de plus fait donc coûter votre emploi environ ${gov} de plus par an à votre employeur. `
-      : '') + `Les cotisations retraite s'arrêtent à ${end}. Au-delà, chaque dirham en plus est pour vous, sauf la TVA quand vous le dépensez.`,
+  'zone.ct': { en: `Corporate tax starts`, nl: `Winstbelasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.ct': { en: z => `Why the jump at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi le saut à ${z.from} ?` },
+  'zoneBody.ct': {
+    en: (z, fl, limit, bill, free, rate) => `${fl === 'relief' ? `Small business relief stops once your turnover passes ${limit} a year` : `You owe nothing until your turnover passes ${limit} a year`}. Then ${rate} is due on all your profit above ${free}, not only on the part above the limit. One extra dirham brings a bill of ${bill}. Past it, you pay ${rate} on each extra dirham.`,
+    nl: (z, fl, limit, bill, free, rate) => `${fl === 'relief' ? `De vrijstelling voor kleine ondernemingen stopt zodra je omzet boven ${limit} per jaar komt` : `Je betaalt niets tot je omzet boven ${limit} per jaar komt`}. Dan betaal je ${rate} op al je winst boven ${free}, niet enkel op het deel boven de grens. Eén extra dirham levert je een rekening van ${bill} op. Daarna betaal je ${rate} op elke extra dirham.`,
+    fr: (z, fl, limit, bill, free, rate) => `${fl === 'relief' ? `L'allègement pour petites entreprises s'arrête dès que votre chiffre d'affaires dépasse ${limit} par an` : `Vous ne devez rien tant que votre chiffre d'affaires ne dépasse pas ${limit} par an`}. Ensuite, vous payez ${rate} sur tout votre bénéfice au-delà de ${free}, pas seulement sur la part au-dessus du seuil. Un dirham de plus vous vaut une facture de ${bill}. Après, vous payez ${rate} sur chaque dirham en plus.`,
+  },
+
+  // Freelance
+  'f.eyebrow': { en: `United Arab Emirates (Dubai) · 2026 · freelancer`, nl: `Verenigde Arabische Emiraten (Dubai) · 2026 · zelfstandige`, fr: `Émirats arabes unis (Dubaï) · 2026 · indépendant` },
+  'f.rowDesc.full': { en: `corporate tax + VAT`, nl: `winstbelasting + btw`, fr: `impôt sur les bénéfices + TVA` },
+  'f.rowDesc.work': { en: `corporate tax`, nl: `winstbelasting`, fr: `impôt sur les bénéfices` },
+  'f.rowTipM.full': { en: `Your corporate tax and the VAT you pay when you spend the rest, as a share of your turnover.`, nl: `Je winstbelasting en de btw die je betaalt als je de rest uitgeeft, als deel van je omzet.`, fr: `Votre impôt sur les bénéfices et la TVA payée quand vous dépensez le reste, en part de votre chiffre d'affaires.` },
+  'f.rowTipM.work': { en: `Your corporate tax, as a share of your turnover. No VAT.`, nl: `Je winstbelasting, als deel van je omzet. Zonder btw.`, fr: `Votre impôt sur les bénéfices, en part de votre chiffre d'affaires. Sans TVA.` },
+  'f.chip.work': { en: `<b>Work tax</b>: of all the money your clients pay you, the share taken by corporate tax. There is no income tax and no compulsory contribution.`, nl: `<b>Belasting op arbeid</b>: van al het geld dat je klanten je betalen, het deel dat naar winstbelasting gaat. Er is geen inkomstenbelasting en geen verplichte bijdrage.`, fr: `<b>Taxation du travail</b> : sur tout l'argent que vos clients vous paient, la part prise par l'impôt sur les bénéfices. Il n'y a ni impôt sur le revenu ni cotisation obligatoire.` },
+  'fl.relief': { en: `Small business relief`, nl: `Kleine onderneming`, fr: `Petite entreprise` },
+  'fl.normal': { en: `Without the relief`, nl: `Zonder vrijstelling`, fr: `Sans allègement` },
+  'flHint.relief': { en: `No tax up to AED 3 million of turnover a year, if you ask for it. Permit not included: about AED 7,500 a year.`, nl: `Geen belasting tot AED 3 miljoen omzet per jaar, als je het aanvraagt. Vergunning niet inbegrepen: ongeveer AED 7.500 per jaar.`, fr: `Pas d'impôt jusqu'à 3 millions d'AED de chiffre d'affaires par an, si vous le demandez. Permis non compris : environ 7 500 AED par an.` },
+  'flHint.normal': { en: `No tax up to AED 1 million of turnover, then 9% on profit above AED 375,000. Permit not included.`, nl: `Geen belasting tot AED 1 miljoen omzet, daarna 9% op de winst boven AED 375.000. Vergunning niet inbegrepen.`, fr: `Pas d'impôt jusqu'à 1 million d'AED de chiffre d'affaires, puis 9% sur le bénéfice au-delà de 375 000 AED. Permis non compris.` },
+  'flTip.relief': {
+    en: `You work in your own name, with a freelance permit or a sole establishment. Up to AED 1 million of turnover a year you are outside corporate tax. Between 1 and 3 million you must register and file, but you can tick small business relief on your return: your taxable profit is then zero. The relief was due to end in 2026. It now runs for tax years ending by 31 December 2029. Go over 3 million once and you lose it for good.`,
+    nl: `Je werkt op eigen naam, met een freelancevergunning of een eenmanszaak. Tot AED 1 miljoen omzet per jaar val je buiten de winstbelasting. Tussen 1 en 3 miljoen moet je je registreren en aangifte doen, maar je kunt op je aangifte de vrijstelling voor kleine ondernemingen kiezen: je belastbare winst is dan nul. Die regel zou in 2026 stoppen. Hij loopt nu voor belastingjaren die eindigen tot en met 31 december 2029. Kom je één keer boven 3 miljoen, dan ben je hem voorgoed kwijt.`,
+    fr: `Vous travaillez en votre nom, avec un permis de freelance ou une entreprise individuelle. Jusqu'à 1 million d'AED de chiffre d'affaires par an, vous êtes hors de l'impôt sur les bénéfices. Entre 1 et 3 millions, vous devez vous inscrire et déclarer, mais vous pouvez cocher l'allègement pour petites entreprises : votre bénéfice imposable est alors de zéro. Il devait finir en 2026. Il vaut maintenant pour les exercices clos jusqu'au 31 décembre 2029. Dépassez 3 millions une seule fois et vous le perdez pour de bon.`,
+  },
+  'flTip.normal': {
+    en: `The same activity in your own name, but without small business relief: you didn't ask for it, or you went over the limit in an earlier year. Once your turnover passes AED 1 million in a calendar year, 9% is due on profit above AED 375,000. Paying yourself a salary doesn't lower that profit. A salary from an employer doesn't count towards the million.`,
+    nl: `Dezelfde activiteit op eigen naam, maar zonder de vrijstelling: je vroeg ze niet aan, of je zat in een vorig jaar boven de grens. Zodra je omzet in een kalenderjaar boven AED 1 miljoen komt, betaal je 9% op de winst boven AED 375.000. Jezelf een loon betalen verlaagt die winst niet. Loon van een werkgever telt niet mee voor het miljoen.`,
+    fr: `La même activité en votre nom, mais sans l'allègement : vous ne l'avez pas demandé, ou vous avez dépassé la limite une année précédente. Dès que votre chiffre d'affaires passe 1 million d'AED sur une année civile, vous payez 9% sur le bénéfice au-delà de 375 000 AED. Vous verser un salaire ne réduit pas ce bénéfice. Le salaire d'un employeur ne compte pas dans le million.`,
+  },
+  'comp.ct': { en: `Corporate tax`, nl: `Winstbelasting`, fr: `Impôt sur les bénéfices` },
+  'bd.ctBase': { en: `Profit that is taxed`, nl: `Winst die belast wordt`, fr: `Bénéfice imposé` },
+  'tip.ctFree': { en: `Tax-free part`, nl: `Belastingvrij deel`, fr: `Part sans impôt` },
+  'tip.ctNone': { en: m => `Turnover up to ${m}: no tax`, nl: m => `Omzet tot ${m}: geen belasting`, fr: m => `Chiffre d'affaires jusqu'à ${m} : pas d'impôt` },
+  'f.tip.permit': {
+    en: `You need a permit to invoice. In Dubai it costs about AED 7,500 a year, or AED 14,000 to 20,000 in the first year with a visa and health insurance. We don't take it off here.`,
+    nl: `Je hebt een vergunning nodig om te factureren. In Dubai kost die ongeveer AED 7.500 per jaar, of AED 14.000 tot 20.000 in het eerste jaar met visum en ziekteverzekering. We trekken dat hier niet af.`,
+    fr: `Il faut un permis pour facturer. À Dubaï, il coûte environ 7 500 AED par an, ou 14 000 à 20 000 AED la première année avec un visa et une assurance santé. Nous ne le déduisons pas ici.`,
+  },
+  'f.tip.taxable': {
+    en: free => `Your turnover, as the page assumes no expenses, minus the first ${free} of profit, which is taxed at 0%. It stays at zero as long as you don't owe corporate tax.`,
+    nl: free => `Je omzet, want de pagina rekent geen kosten, min de eerste ${free} winst, waarop 0% geldt. Dit blijft nul zolang je geen winstbelasting verschuldigd bent.`,
+    fr: free => `Votre chiffre d'affaires, car la page ne compte aucun frais, moins les premiers ${free} de bénéfice, taxés à 0%. Cela reste à zéro tant que vous ne devez pas d'impôt sur les bénéfices.`,
+  },
+  'f.tip.ct': {
+    en: (fl, start, max, free, rate) => fl === 'relief'
+      ? `Nothing up to ${start} of turnover a year. Up to ${max}, small business relief brings your taxable profit to zero. Above that, you pay ${rate} on all profit above ${free}.`
+      : `Nothing up to ${start} of turnover a year. Above that, you pay ${rate} on all profit above ${free}.`,
+    nl: (fl, start, max, free, rate) => fl === 'relief'
+      ? `Niets tot ${start} omzet per jaar. Tot ${max} brengt de vrijstelling voor kleine ondernemingen je belastbare winst op nul. Daarboven betaal je ${rate} op alle winst boven ${free}.`
+      : `Niets tot ${start} omzet per jaar. Daarboven betaal je ${rate} op alle winst boven ${free}.`,
+    fr: (fl, start, max, free, rate) => fl === 'relief'
+      ? `Rien jusqu'à ${start} de chiffre d'affaires par an. Jusqu'à ${max}, l'allègement pour petites entreprises ramène votre bénéfice imposable à zéro. Au-delà, vous payez ${rate} sur tout le bénéfice au-dessus de ${free}.`
+      : `Rien jusqu'à ${start} de chiffre d'affaires par an. Au-delà, vous payez ${rate} sur tout le bénéfice au-dessus de ${free}.`,
+  },
+  'f.tip.net': {
+    en: `Your turnover minus corporate tax. Nothing goes to a pension or unemployment insurance: an expat freelancer has neither, and gets no end-of-service lump sum. Emiratis can join the federal pension if they want to; we don't count it.`,
+    nl: `Je omzet min de winstbelasting. Er gaat niets naar een pensioen of werkloosheidsverzekering: een zelfstandige expat heeft geen van beide, en krijgt ook geen eindeloonvergoeding. Emirati's mogen vrijwillig aansluiten bij het federale pensioen; dat tellen we niet mee.`,
+    fr: `Votre chiffre d'affaires moins l'impôt sur les bénéfices. Rien ne part pour une retraite ou une assurance chômage : un expatrié indépendant n'a ni l'une ni l'autre, et ne touche pas d'indemnité de fin de service. Les Émiriens peuvent adhérer à la retraite fédérale s'ils le veulent ; nous ne la comptons pas.`,
   },
 
   // Components
@@ -274,16 +326,33 @@ window.TAX_STRINGS = {
       `La part de TVA dans un prix : prix × r / (100 + r). À 5%, cela fait 5 / 105 = <span class="num">4,76%</span> de ce que vous payez.`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `6 · Freelancers`, li: [
+      `Turnover up to <span class="num">AED 1 million</span> a year: no tax. Above: <span class="num">9%</span> on profit over <span class="num">AED 375,000</span>.`,
+      `Small business relief: no tax up to <span class="num">AED 3 million</span> of turnover, for tax years ending by 31 December 2029. You ask for it on your return.`,
+      `No compulsory pension or unemployment insurance. You charge VAT once your turnover passes AED 375,000 a year. Your clients pay it on top.`,
+    ] },
+    nl: { h: `6 · Zelfstandigen`, li: [
+      `Omzet tot <span class="num">AED 1 miljoen</span> per jaar: geen belasting. Daarboven: <span class="num">9%</span> op de winst boven <span class="num">AED 375.000</span>.`,
+      `Vrijstelling voor kleine ondernemingen: geen belasting tot <span class="num">AED 3 miljoen</span> omzet, voor belastingjaren die eindigen tot en met 31 december 2029. Je vraagt ze aan op je aangifte.`,
+      `Geen verplicht pensioen of werkloosheidsverzekering. Je rekent btw aan zodra je omzet boven AED 375.000 per jaar komt. Je klanten betalen die bovenop.`,
+    ] },
+    fr: { h: `6 · Indépendants`, li: [
+      `Chiffre d'affaires jusqu'à <span class="num">1 million d'AED</span> par an : pas d'impôt. Au-delà : <span class="num">9%</span> sur le bénéfice au-dessus de <span class="num">375 000 AED</span>.`,
+      `Allègement pour petites entreprises : pas d'impôt jusqu'à <span class="num">3 millions d'AED</span> de chiffre d'affaires, pour les exercices clos jusqu'au 31 décembre 2029. Vous le demandez dans votre déclaration.`,
+      `Pas de retraite ni d'assurance chômage obligatoires. Vous facturez la TVA dès que votre chiffre d'affaires dépasse 375 000 AED par an. Vos clients la paient en plus.`,
+    ] },
+  },
   'ref.minister': {
-    en: { h: `6 · Public offices`, li: [
+    en: { h: `7 · Public offices`, li: [
       `Federal undersecretary <span class="num">AED 131,250</span> a month, assistant undersecretary <span class="num">AED 107,000</span>, extras included (2012 pay table). FNC member <span class="num">AED 50,000</span> (press report, 2015). Ministers: not published.`,
       `No income tax. Civil servants pay 11% into their pension, FNC members AED 2,000 a month.`,
     ] },
-    nl: { h: `6 · Openbare ambten`, li: [
+    nl: { h: `7 · Openbare ambten`, li: [
       `Federale ondersecretaris <span class="num">AED 131.250</span> per maand, adjunct-ondersecretaris <span class="num">AED 107.000</span>, extra's inbegrepen (loontabel van 2012). Lid FNC <span class="num">AED 50.000</span> (persbericht, 2015). Ministers: niet bekendgemaakt.`,
       `Geen inkomstenbelasting. Ambtenaren betalen 11% aan hun pensioen, FNC-leden AED 2.000 per maand.`,
     ] },
-    fr: { h: `6 · Fonctions publiques`, li: [
+    fr: { h: `7 · Fonctions publiques`, li: [
       `Sous-secrétaire fédéral <span class="num">131 250 AED</span> par mois, sous-secrétaire adjoint <span class="num">107 000 AED</span>, primes comprises (grille de 2012). Membre du CNF <span class="num">50 000 AED</span> (presse, 2015). Ministres : non publié.`,
       `Pas d'impôt sur le revenu. Les fonctionnaires versent 11% à leur retraite, les membres du CNF 2 000 AED par mois.`,
     ] },
@@ -291,15 +360,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `The lump sum expats get from their employer when they leave (end-of-service gratuity), the health insurance Dubai employers must pay, and visa and work permit fees.`,
-      `Nafis, the government's extra pay for Emiratis in the private sector (AED 4,000 to 6,000 a month depending on your diploma, plus money for children and a wife): its rules change in September 2026 and depend on your diploma and years worked. The pension rules of Abu Dhabi (ADPF) and of Sharjah's private sector. Dubai's 5% fee on expat rent.`,
+      `Nafis, the government's extra pay for Emiratis in the private sector who earn AED 6,000 to 20,000 a month. Since September 2026 new members get AED 4,000 to 6,000 a month depending on their diploma, plus AED 600 per child. Below secondary school it can be AED 3,000. The pension rules of Abu Dhabi (ADPF) and of Sharjah's private sector. Dubai's 5% fee on expat rent.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Het eenmalige bedrag dat expats van hun werkgever krijgen als ze vertrekken (eindeloonvergoeding), de ziekteverzekering die werkgevers in Dubai moeten betalen, en kosten voor visum en werkvergunning.`,
-      `Nafis, het extra loon van de overheid voor Emirati's in de privésector (AED 4.000 tot 6.000 per maand volgens je diploma, plus geld voor kinderen en een echtgenote): de regels veranderen in september 2026 en hangen af van je diploma en hoe lang je al werkt. De pensioenregels van Abu Dhabi (ADPF) en van de privésector in Sharjah. De heffing van 5% op expat-huur in Dubai.`,
+      `Nafis, het extra loon van de overheid voor Emirati's in de privésector die AED 6.000 tot 20.000 per maand verdienen. Sinds september 2026 krijgen nieuwe leden AED 4.000 tot 6.000 per maand volgens hun diploma, plus AED 600 per kind. Zonder diploma secundair kan het AED 3.000 zijn. De pensioenregels van Abu Dhabi (ADPF) en van de privésector in Sharjah. De heffing van 5% op expat-huur in Dubai.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `La somme que les expatriés reçoivent de leur employeur en partant (indemnité de fin de service), l'assurance santé que les employeurs de Dubaï doivent payer, et les frais de visa et de permis de travail.`,
-      `Nafis, le complément de salaire versé par l'État aux Émiriens du privé (4 000 à 6 000 AED par mois selon le diplôme, plus des aides pour les enfants et l'épouse) : ses règles changent en septembre 2026 et dépendent du diplôme et des années travaillées. Les règles de retraite d'Abou Dhabi (ADPF) et du privé à Charjah. La taxe de 5% sur le loyer des expatriés à Dubaï.`,
+      `Nafis, le complément versé par l'État aux Émiriens du privé qui gagnent 6 000 à 20 000 AED par mois. Depuis septembre 2026, les nouveaux inscrits reçoivent 4 000 à 6 000 AED par mois selon leur diplôme, plus 600 AED par enfant. Sans diplôme du secondaire, cela peut être 3 000 AED. Les règles de retraite d'Abou Dhabi (ADPF) et du privé à Charjah. La taxe de 5% sur le loyer des expatriés à Dubaï.`,
     ] },
   },
 
@@ -321,19 +390,26 @@ window.TAX_STRINGS = {
   'src.iloe': { en: `ILOE: unemployment insurance`, nl: `ILOE: werkloosheidsverzekering`, fr: `ILOE : assurance chômage` },
   'src.vat': { en: `Federal Tax Authority: VAT`, nl: `Federale belastingdienst: btw`, fr: `Autorité fédérale des impôts : TVA` },
   'src.minWage': { en: `EY: Emirati minimum salary 2026`, nl: `EY: minimumloon Emirati's 2026`, fr: `EY : salaire minimum des Émiriens 2026` },
+  'src.nafis': { en: `Khaleej Times: Nafis rules from September 2026`, nl: `Khaleej Times: Nafis-regels vanaf september 2026`, fr: `Khaleej Times : règles Nafis depuis septembre 2026` },
+  'src.natural': { en: `Cabinet Decision 49 of 2023: tax on natural persons`, nl: `Kabinetsbesluit 49 van 2023: belasting voor natuurlijke personen`, fr: `Décision du Cabinet 49 de 2023 : impôt des personnes physiques` },
+  'src.ctRates': { en: `u.ae: corporate tax`, nl: `u.ae: winstbelasting`, fr: `u.ae : impôt sur les bénéfices` },
+  'src.relief': { en: `Ministry of Finance: relief extended to 2029`, nl: `Ministerie van Financiën: vrijstelling verlengd tot 2029`, fr: `Ministère des Finances : allègement prolongé jusqu'en 2029` },
+  'src.selfPension': { en: `Khaleej Times: pension for self-employed Emiratis`, nl: `Khaleej Times: pensioen voor zelfstandige Emirati's`, fr: `Khaleej Times : retraite des Émiriens indépendants` },
+  'src.permit': { en: `Middle East Briefing: freelance permit costs 2026`, nl: `Middle East Briefing: kosten freelancevergunning 2026`, fr: `Middle East Briefing : coût du permis de freelance 2026` },
+  'src.flCheck': { en: `Mazeed: worked examples`, nl: `Mazeed: rekenvoorbeelden`, fr: `Mazeed : exemples chiffrés` },
   'src.fahr': { en: `the 2012 federal salary scale`, nl: `de federale loonschaal van 2012`, fr: `la grille salariale fédérale de 2012` },
   'src.fnc': { en: `Khaleej Times: FNC members' pay`, nl: `Khaleej Times: loon FNC-leden`, fr: `Khaleej Times : rémunération du CNF` },
 
   // Known gaps and caveats
   'gap.law1999': {
-    en: `For Emiratis under the 1999 pension law, the lowest (AED 1,000) and highest (AED 50,000 a month) pay that counts come from second-hand sources. We couldn't confirm them in the law.`,
-    nl: `Voor Emirati's onder de pensioenwet van 1999 komen het laagste (AED 1.000) en hoogste (AED 50.000 per maand) loon dat meetelt uit tweedehandse bronnen. We konden ze niet bevestigen in de wet.`,
-    fr: `Pour les Émiriens sous la loi de 1999 sur les retraites, le salaire minimum (1 000 AED) et maximum (50 000 AED par mois) pris en compte viennent de sources indirectes. Nous n'avons pas pu les confirmer dans la loi.`,
+    en: `For Emiratis under the 1999 pension law, the lowest (AED 1,000) and highest (AED 50,000 a month) pay that counts come from second-hand sources. We couldn't confirm them in the law. In government the ceiling may be higher.`,
+    nl: `Voor Emirati's onder de pensioenwet van 1999 komen het laagste (AED 1.000) en hoogste (AED 50.000 per maand) loon dat meetelt uit tweedehandse bronnen. We konden ze niet bevestigen in de wet. Bij de overheid ligt het plafond misschien hoger.`,
+    fr: `Pour les Émiriens sous la loi de 1999 sur les retraites, le salaire minimum (1 000 AED) et maximum (50 000 AED par mois) pris en compte viennent de sources indirectes. Nous n'avons pas pu les confirmer dans la loi. Dans le public, le plafond est peut-être plus haut.`,
   },
   'gap.cas': {
-    en: `We work out pension contributions on your whole gross. In real life they use base pay plus some extras written in your contract, which is often less than the gross.`,
-    nl: `We berekenen de pensioenbijdragen op je hele brutoloon. In het echt gebruiken ze het basisloon plus sommige extra's uit je contract, wat vaak minder is dan het brutoloon.`,
-    fr: `On calcule les cotisations retraite sur tout votre brut. En réalité, on prend le salaire de base plus certaines primes prévues au contrat, souvent moins que le brut.`,
+    en: `We work out pension contributions on your whole gross. In real life they use base pay plus some extras written in your contract, which is often less than the gross. In the private sector they use your January salary all year, so a raise during the year only counts from the next January.`,
+    nl: `We berekenen de pensioenbijdragen op je hele brutoloon. In het echt gebruiken ze het basisloon plus sommige extra's uit je contract, wat vaak minder is dan het brutoloon. In de privésector telt je loon van januari het hele jaar, dus opslag tijdens het jaar telt pas vanaf januari erna.`,
+    fr: `On calcule les cotisations retraite sur tout votre brut. En réalité, on prend le salaire de base plus certaines primes prévues au contrat, souvent moins que le brut. Dans le privé, c'est le salaire de janvier qui compte toute l'année : une hausse en cours d'année ne compte qu'à partir de janvier suivant.`,
   },
   'gap.iloe': {
     en: `Whether you pay AED 5 or 10 a month for unemployment insurance depends on your base pay being under or over AED 16,000. Here we treat your whole gross as base pay.`,
@@ -344,6 +420,21 @@ window.TAX_STRINGS = {
     en: `The AED 6,000 line is the lowest pay allowed for Emiratis in the private sector. Expats have no minimum wage. We found no official figure for the typical (median) or average wage.`,
     nl: `De lijn van AED 6.000 is het laagste loon dat mag voor Emirati's in de privésector. Expats hebben geen minimumloon. We vonden geen officieel cijfer voor het gewone (mediaan) of gemiddelde loon.`,
     fr: `La ligne de 6 000 AED est le salaire le plus bas autorisé pour les Émiriens du privé. Les expatriés n'ont pas de salaire minimum. Nous n'avons trouvé aucun chiffre officiel pour le salaire médian ou moyen.`,
+  },
+  'gap.relief': {
+    en: `Small business relief: we assume you ask for it and stayed under AED 3 million in earlier years too. Going over once ends it, even if your turnover drops again.`,
+    nl: `Vrijstelling voor kleine ondernemingen: we gaan ervan uit dat je ze aanvraagt en ook in vorige jaren onder AED 3 miljoen bleef. Eén keer erboven en ze stopt, ook als je omzet weer daalt.`,
+    fr: `Allègement pour petites entreprises : on suppose que vous le demandez et que vous êtes resté sous 3 millions d'AED les années précédentes. Un seul dépassement y met fin, même si votre chiffre d'affaires redescend.`,
+  },
+  'gap.permit': {
+    en: `The freelance permit isn't taken off your income: about AED 7,500 a year in Dubai, AED 14,000 to 20,000 in the first year with a visa and health insurance. These are press estimates, and other emirates are often cheaper.`,
+    nl: `De freelancevergunning gaat niet van je inkomen af: ongeveer AED 7.500 per jaar in Dubai, AED 14.000 tot 20.000 in het eerste jaar met visum en ziekteverzekering. Dat zijn schattingen uit de pers, en andere emiraten zijn vaak goedkoper.`,
+    fr: `Le permis de freelance n'est pas déduit de votre revenu : environ 7 500 AED par an à Dubaï, 14 000 à 20 000 AED la première année avec un visa et une assurance santé. Ce sont des estimations de presse, et d'autres émirats sont souvent moins chers.`,
+  },
+  'gap.flPension': {
+    en: `Self-employed Emiratis can choose to join the federal pension since July 2026, on an income level they pick. It's optional and we found no published rate, so we don't count it.`,
+    nl: `Zelfstandige Emirati's kunnen sinds juli 2026 vrijwillig aansluiten bij het federale pensioen, op een inkomensniveau dat ze zelf kiezen. We vonden geen gepubliceerd tarief, dus we tellen het niet mee.`,
+    fr: `Les Émiriens indépendants peuvent choisir d'adhérer à la retraite fédérale depuis juillet 2026, sur un niveau de revenu de leur choix. Nous n'avons trouvé aucun taux publié : nous ne la comptons donc pas.`,
   },
   'gap.scale2012': {
     en: `The pay of an undersecretary (AED 131,250) and assistant undersecretary (AED 107,000) comes from the 2012 federal pay table. We couldn't check that it is still the one used today.`,

@@ -93,9 +93,9 @@ window.TAX_STRINGS = {
   'src.law': { en: 'ZDDD: the law', nl: 'ZDDD: de wet', fr: 'ZDDD : la loi' },
 
   'gap.furs': {
-    en: 'Rates and slices come from FURS guides dated December 2023 and December 2024. They have not changed since 2006, and we assume they are the same for 2026.',
-    nl: 'Tarieven en stukken komen uit FURS-gidsen van december 2023 en december 2024. Ze zijn niet veranderd sinds 2006, en we gaan ervan uit dat ze voor 2026 gelijk zijn.',
-    fr: 'Les taux et tranches viennent des guides FURS de décembre 2023 et décembre 2024. Ils n\'ont pas changé depuis 2006, et nous supposons qu\'ils sont les mêmes en 2026.',
+    en: 'Rates and slices come from FURS guides dated December 2023 and December 2024. They match the text of the law, and we found no change up to December 2026.',
+    nl: 'Tarieven en stukken komen uit FURS-gidsen van december 2023 en december 2024. Ze kloppen met de wettekst, en we vonden geen wijziging tot december 2026.',
+    fr: 'Les taux et tranches viennent des guides FURS de décembre 2023 et décembre 2024. Ils correspondent au texte de la loi, et nous n\'avons trouvé aucun changement jusqu\'en décembre 2026.',
   },
   'gap.farm': {
     en: 'We apply the farm exemption in full. We don\'t calculate the tax due later if the farm is sold or no longer farmed within 5 years. Protected monuments are not an option here.',

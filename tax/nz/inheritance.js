@@ -7,6 +7,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['ris', 'https://www.taxpolicy.ird.govt.nz/publications/2010/2010-ris-gift-duty'],
     ['died', 'https://www.ird.govt.nz/situations/im-looking-after-the-affairs-of-someone-who-has-died'],
     ['estates', 'https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/trusts-and-estates'],
+    ['trustRates', 'https://www.ird.govt.nz/income-tax/income-tax-for-businesses-and-organisations/trusts-and-estates/income/trustee-income-tax-rates'],
+    ['brightLine', 'https://www.ird.govt.nz/property/buying-and-selling/when-you-need-to-pay/the-brightline-property-rule/ownership-transfers-and-rollover-relief/transfers-of-deceased-estate-and-inherited-property'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -22,7 +24,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   }
 
   return {
-    GAPS: ['brightLine', 'trading', 'estateIncome', 'abroad'],
+    GAPS: ['trading', 'estateIncome', 'abroad'],
     SOURCES, currency: 'NZD', nextStep: 200,
     state: { share: 200000, rel: 'child' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS] },

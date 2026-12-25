@@ -166,6 +166,14 @@ td:first-child{font-family:var(--sans)}
 .chart-box{position:relative;height:420px}
 .trap-note{margin-top:14px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--c-full) 9%,transparent);font-size:13.5px;line-height:1.55;max-width:95ch}
 .trap-note summary{cursor:pointer;font-weight:700}
+.trap-note .znum{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--surface);font:600 11px var(--mono)}
+.trap-note .zfacts{margin:0 0 6px;font:500 12.5px var(--mono);color:var(--muted)}
+.trap-note.zone-step,.trap-note.zone-relief{background:color-mix(in srgb,var(--c-work) 8%,transparent)}
+.sit{margin-top:18px}.sit h3{margin:0 0 6px;font-size:14.5px}
+.bd tr.here td{background:var(--accent-soft);font-weight:600}
+.linkish{border:0;background:none;padding:0;color:var(--accent);font:inherit;cursor:pointer;text-align:left}
+.net-panel .hint{margin:4px 0 0}
+@media (min-width:601px){.rates th,.rates .keep{white-space:normal}.rates th:not(:first-child),.rates td:not(:first-child){padding-left:8px;padding-right:8px}.rates th{min-width:78px}}
 .trap-note[open] summary{margin-bottom:4px}
 .top-note{background:color-mix(in srgb,var(--c-work) 8%,transparent);margin-top:10px}
 .chart-tip{position:absolute;z-index:5;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:10px 12px;box-shadow:0 10px 28px rgba(10,20,40,.18);font-size:13px}
@@ -224,6 +232,8 @@ td:first-child{font-family:var(--sans)}
   .chart-panel .chart-head > .row{order:0;margin-bottom:8px;gap:6px}
   .chart-panel .chart-head > div:first-child h2{margin-bottom:0}
   .chart-panel .trap-note{order:5}
+  .net-panel .tbl-wrap{order:3}
+  .sit .c-rate{display:none}
   .chart-panel .seg{display:flex;flex:1;flex-wrap:nowrap;min-width:0}
   .chart-panel .seg button{flex:1 1 auto;min-width:0;padding:7px 3px;font-size:12.5px;white-space:nowrap}
   .chart-panel .seg .ls{width:12px;margin-right:4px}
@@ -292,9 +302,9 @@ header{position:relative}
 <div id="app" v-cloak>
 <div class="wrap">
   <header>
-    <div class="eyebrow">{{ t(minister ? 'eyebrowMinister' : 'eyebrow') }}</div>
+    <div class="eyebrow">{{ minister ? t('eyebrowMinister') : tf('eyebrow') }}</div>
     <flag-title :text="t('h1')" :country="country" page="index" :lang="lang" :t="t" :money="money"></flag-title>
-    <p>{{ t('lead') }}</p>
+    <p>{{ tf('lead') }}</p>
     <div class="share-box">
       <button class="share" type="button" @click="shareLink">{{ t('share') }}</button>
       <a class="share" :href="compareHref" target="_top">⚖ {{ t('compareLink') }}</a>
@@ -306,6 +316,17 @@ header{position:relative}
 
   <div class="grid">
     <aside class="panel inputs">
+      <div class="field" v-if="hasFreelance && !minister">
+        <div class="lbl">{{ t('status') }}</div>
+        <div class="seg full status">
+          <button v-for="r in ['employee', 'freelance']" :key="r" :class="{on: s.regime === r}" @click="setStatus(r)" v-tip.panel="'status-' + r">{{ t('status.' + r) }}</button>
+        </div>
+        <template v-if="freelance && C.freelance.kinds.length > 1">
+          <div class="seg full"><button v-for="k in C.freelance.kinds" :key="k" :class="{on: s.fl === k}" @click="s.fl = k" v-tip.panel="'fl-' + k">{{ t('fl.' + k) }}</button></div>
+        </template>
+        <div class="hint" v-if="freelance">{{ t('flHint.' + s.fl) }}</div>
+        <div class="hint" v-if="flOver" style="color:var(--c-full)">{{ t('flOver', eur(flOver)) }}</div>
+      </div>
       <div class="field">
         <button type="button" class="minister-btn" :class="{on: minister}" @click="toggleMinister">{{ t(minister ? 'ministerOff' : 'ministerOn') }}</button>
         <template v-if="minister">
@@ -317,9 +338,9 @@ header{position:relative}
       </div>
       <div class="field">
         <div class="seg full basis" v-if="!minister">
-          <button v-for="b in ['cost', 'gross', 'net']" :key="b" :class="{on: s.basis === b}" @click="setBasis(b)" v-tip.panel="'basis-' + b">{{ t('basis.' + b) }}</button>
+          <button v-for="b in (freelance ? ['gross', 'net'] : ['cost', 'gross', 'net'])" :key="b" :class="{on: basis === b}" @click="setBasis(b)" v-tip.panel="'basis-' + b">{{ tf('basis.' + b) }}</button>
         </div>
-        <label for="salary">{{ t(basis === 'gross' ? 'grossSalary' : 'basisLabel.' + basis) }}</label>
+        <label for="salary">{{ tf(basis === 'gross' ? 'grossSalary' : 'basisLabel.' + basis) }}</label>
         <div class="row">
           <div class="money"><input id="salary" type="number" min="0" :step="money.shown.value ? 'any' : NEXT_STEP" :value="moneyIn(s.salary)" @input="s.salary = moneyOut($event.target.value)" :placeholder="t('salaryPh')"><span>{{ sym() }}</span></div>
           <div class="seg" v-if="!minister">
@@ -327,14 +348,14 @@ header{position:relative}
             <button :class="{on:s.period==='year'}" @click="setPeriod('year')">{{ t('perYear') }}</button>
           </div>
         </div>
-        <div class="lbl" style="margin-top:4px" v-if="!minister">{{ t('monthsPaid') }}</div>
-        <div class="seg full" v-if="!minister">
+        <div class="lbl" style="margin-top:4px" v-if="employee">{{ t('monthsPaid') }}</div>
+        <div class="seg full" v-if="employee">
           <button v-for="f in C.factors" :key="f" :class="{on:s.factor===f}" @click="s.factor=f" v-tip.panel="'factor'+f">{{ num(f, C.factorDigits) }}</button>
         </div>
         <div class="hint" v-if="minister">{{ t('minSalaryHint') }}</div>
-        <div class="hint" v-else-if="s.salary && basis !== 'gross'">{{ t('basisGross', eur(s.period === 'month' ? annualGross / s.factor : annualGross), t(s.period === 'month' ? 'unit.month' : 'unit.year')) }}</div>
-        <div class="hint" v-else-if="s.salary">{{ s.period==='month' ? t('yearlyGross', eur(annualGross)) : t('monthlyGross', eur(annualGross / s.factor)) }}</div>
-        <label class="switch" v-if="C.features.cadre && !minister"><input type="checkbox" v-model="s.cadre"> <span v-tip.panel="'cadre'">{{ t('cadre') }}</span></label>
+        <div class="hint" v-else-if="s.salary && basis !== 'gross'">{{ tf('basisGross', eur(s.period === 'month' ? annualGross / months : annualGross), t(s.period === 'month' ? 'unit.month' : 'unit.year')) }}</div>
+        <div class="hint" v-else-if="s.salary">{{ s.period==='month' ? tf('yearlyGross', eur(annualGross)) : tf('monthlyGross', eur(annualGross / months)) }}</div>
+        <label class="switch" v-if="C.features.cadre && !minister && !(freelance && C.freelance.hideCadre)"><input type="checkbox" v-model="s.cadre"> <span v-tip.panel="'cadre'">{{ t('cadre') }}</span></label>
       </div>
 
       <div class="divider"></div>
@@ -342,15 +363,15 @@ header{position:relative}
       <div class="field">
         <div class="lbl">{{ t('household') }}</div>
         <div class="seg full">
-          <button :class="{on:s.household==='single'}" @click="s.household='single'">{{ t('single') }}</button>
-          <button :class="{on:s.household==='joint'}" @click="s.household='joint'" v-tip.panel="'joint'">{{ t('couple') }}</button>
+          <button v-for="h in homes" :key="h" :class="{on: home === h}" @click="setHome(h)" v-tip.panel="h === 'single' ? 'home-single' : 'joint'">{{ t('home.' + h) }}</button>
         </div>
         <div class="hint" v-if="s.household==='joint'">{{ t('coupleHint') }}</div>
+        <div class="hint" v-if="homeNote">{{ t(homeNote) }}</div>
       </div>
 
-      <div class="field" v-if="s.household==='joint'">
+      <div class="field" v-if="home === 'two'">
         <label for="partner">{{ t('partnerGross') }}</label>
-        <div class="money"><input id="partner" type="number" min="0" :step="money.shown.value ? 'any' : NEXT_STEP * 10" :value="moneyIn(s.partnerGross)" @input="s.partnerGross = moneyOut($event.target.value)"><span>{{ sym() }}</span></div>
+        <div class="money"><input id="partner" type="number" min="0" :step="money.shown.value ? 'any' : NEXT_STEP * 10" :value="moneyIn(s.partnerGross)" @change="s.partnerGross = moneyOut($event.target.value)"><span>{{ sym() }}</span></div>
       </div>
 
       <div :class="C.features.under3 ? 'pair' : ''">
@@ -369,9 +390,9 @@ header{position:relative}
         <label class="switch"><input type="checkbox" v-model="s.pa"> <span v-tip.panel="'paToggle'">{{ t('includePa') }}</span></label>
       </div>
 
-      <div class="divider" v-if="hasCommunes || hasRegions || C.local"></div>
+      <div class="divider" v-if="(hasCommunes || hasRegions || C.local) && !(freelance && (C.freelance.noCommune || []).includes(s.fl))"></div>
 
-      <div class="field" v-if="hasCommunes">
+      <div class="field" v-if="hasCommunes && !(freelance && (C.freelance.noCommune || []).includes(s.fl))">
         <label for="commune">{{ t('commune') }}</label>
         <div class="combo">
           <input id="commune" class="text" type="text" role="combobox" autocomplete="off" spellcheck="false"
@@ -393,13 +414,13 @@ header{position:relative}
         <div class="hint" v-if="commune">{{ C.communeHint(commune) }}</div>
         <div class="hint" v-else-if="communesError">{{ t('communesError') }}</div>
       </div>
-      <div class="field" v-if="hasRegions">
-        <div class="lbl">{{ t('region') }} <span class="hint" v-if="commune">{{ t('setByCommune') }}</span></div>
+      <div class="field" v-if="hasRegions && !(freelance && (C.freelance.noCommune || []).includes(s.fl))">
+        <div class="lbl">{{ tf('region') }} <span class="hint" v-if="commune">{{ t('setByCommune') }}</span></div>
         <div class="seg full">
-          <button v-for="k in C.regions" :key="k" :class="{on:s.region===k}" @click="s.region=k" v-tip.panel="'reg'">{{ t('region.' + k) }}</button>
+          <button v-for="k in C.regions" :key="k" :class="{on:s.region===k}" @click="s.region=k" v-tip.panel="'reg'">{{ tf('region.' + k) }}</button>
         </div>
       </div>
-      <div class="field" v-if="C.local && !(minister && C.local.hideInMinister)">
+      <div class="field" v-if="C.local && !(minister && C.local.hideInMinister) && !(freelance && (C.local.hideInFreelance || (C.freelance.noCommune || []).includes(s.fl)))">
         <label for="local"><span v-if="C.local.tip" v-tip.panel="C.local.tip">{{ t(C.local.label) }}</span><template v-else>{{ t(C.local.label) }}</template> <span style="font-family:var(--mono)">{{ num(s.local, C.local.digits) }}%</span> <span class="hint" v-if="C.local.notDue(s)">{{ t('vmNotDue') }}</span></label>
         <input id="local" type="range" :min="localRange[0]" :max="localRange[1]" :step="C.local.step" v-model.number="s.local">
         <div class="row hint" style="justify-content:space-between"><span>{{ t('lowest', num(localRange[0], C.local.digits) + '%') }}</span><span>{{ t('highest', num(localRange[1], C.local.digits) + '%') }}</span></div>
@@ -415,12 +436,12 @@ header{position:relative}
         </template>
       </div>
 
-      <div class="divider" v-if="C.sizes && C.sizes.length"></div>
+      <div class="divider" v-if="(employee || (freelance && C.freelance.keepSizes)) && C.sizes && C.sizes.length"></div>
 
-      <div class="field" v-if="!minister && C.sizes && C.sizes.length">
-        <div class="lbl">{{ t('employerSize') }}</div>
+      <div class="field" v-if="(employee || (freelance && C.freelance.keepSizes)) && C.sizes && C.sizes.length">
+        <div class="lbl">{{ tf('employerSize') }}</div>
         <div class="seg full">
-          <button v-for="k in C.sizes" :key="k" :class="{on:s.size===k}" @click="s.size=k" v-tip.panel="'size'">{{ t('size.' + k) }}</button>
+          <button v-for="k in C.sizes" :key="k" :class="{on:s.size===k}" @click="s.size=k" v-tip.panel="'size'">{{ tf('size.' + k) }}</button>
         </div>
       </div>
     </aside>
@@ -432,17 +453,17 @@ header{position:relative}
         </div>
         <div class="tbl-wrap">
           <table class="rates">
-            <thead><tr><th>{{ t('thScope') }}</th><th>{{ t('thAvg') }}</th><th>{{ t('thNext', eur(NEXT_STEP)) }}</th><th>{{ t('thTaxYear') }}</th><th>{{ t('thBaseYear') }}</th></tr></thead>
+            <thead><tr><th>{{ t('thScope') }}</th><th>{{ t('thAvg') }}</th><th>{{ tf('thNext', eur(NEXT_STEP)) }}</th><th>{{ t('thTaxYear') }}</th><th>{{ t('thBaseYear') }}</th></tr></thead>
             <tbody>
               <tr v-for="r in rows" :key="r.key">
-                <td><div class="name" :style="{'--dot':r.color}" v-tip.left="'row-'+r.key"><span class="sw"></span><div><b>{{ t('row.' + r.key) }}</b><small>{{ t('rowDesc.' + r.key) }}</small></div></div></td>
+                <td><div class="name" :style="{'--dot':r.color}" v-tip.left="'row-'+r.key"><span class="sw"></span><div><b>{{ tf('row.' + r.key) }}</b><small>{{ tf('rowDesc.' + r.key) }}</small></div></div></td>
                 <template v-if="cur">
                   <td :data-label="t('thAvg')"><span class="rate">{{ pct(r.avg) }}</span><div class="keep">{{ t(r.set.includes('vat') ? 'afterTaxVat' : 'afterTax', eur(r.base - r.tax)) }}</div></td>
-                  <td :data-label="t('thNext', eur(NEXT_STEP))"><span class="rate">{{ pct(r.marg) }}</span><div class="keep">{{ t('youKeepNext', eur(Math.max(0, NEXT_STEP * (1 - r.marg)))) }}</div></td>
+                  <td :data-label="tf('thNext', eur(NEXT_STEP))"><span class="rate">{{ pct(r.marg) }}</span><div class="keep">{{ t('youKeepNext', eur(Math.max(0, NEXT_STEP * (1 - r.marg)))) }}</div></td>
                   <td v-tip="'row-'+r.key" :data-label="t('thTaxYear')">{{ eur(r.tax) }}</td>
                   <td v-tip="r.baseKey" :data-label="t('thBaseYear')">{{ eur(r.base) }}<div class="keep">{{ r.baseName }}</div></td>
                 </template>
-                <template v-else><td colspan="4" class="wide" style="text-align:center;color:var(--muted);font-family:var(--sans)">{{ t('enterSalary') }}</td></template>
+                <template v-else><td colspan="4" class="wide" style="text-align:center;color:var(--muted);font-family:var(--sans)">{{ tf('enterSalary') }}</td></template>
               </tr>
             </tbody>
           </table>
@@ -451,14 +472,14 @@ header{position:relative}
 
       <div class="panel" v-if="cur">
         <div class="row" style="justify-content:space-between;margin-bottom:12px">
-          <h2>{{ t('whereGoes', eur(cur.cost)) }}</h2>
+          <h2>{{ tf('whereGoes', eur(cur.cost)) }}</h2>
         </div>
         <div class="bar">
           <div v-for="seg in barSegs" :key="seg.k" :style="{width:seg.w+'%',background:seg.color}" v-tip="seg.k"></div>
         </div>
         <div class="tbl-wrap" style="margin-top:12px">
           <table class="bd split">
-            <thead><tr><th style="text-align:left">{{ t('thGoesTo') }}</th><th>{{ t('thPerYear') }}</th><th class="c-share">{{ t('thShare') }}</th><th class="c-cum">{{ t('thCum') }}</th></tr></thead>
+            <thead><tr><th style="text-align:left">{{ t('thGoesTo') }}</th><th>{{ t('thPerYear') }}</th><th class="c-share">{{ tf('thShare') }}</th><th class="c-cum">{{ t('thCum') }}</th></tr></thead>
             <tbody>
               <tr v-for="seg in splitRows" :key="seg.k" :class="seg.cls">
                 <td class="lab" v-tip="seg.k"><span v-if="seg.child" class="indent">↳</span><i class="dot" :style="{background:seg.color}"></i>{{ seg.label }}</td>
@@ -472,11 +493,20 @@ header{position:relative}
 
         <div class="callout" style="margin-top:16px" v-if="!minister" v-html="raiseHtml"></div>
 
+        <div class="tbl-wrap sit" v-if="!minister && situations.length > 1">
+          <h3>{{ t('sitTitle', eur(cur.cost)) }}</h3>
+          <table class="bd">
+            <thead><tr><th style="text-align:left">{{ t('sitWho') }}</th><th>{{ t('sitNet') }}</th><th class="c-rate">{{ t('sitRate') }}</th><th>{{ t('sitDiff') }}</th></tr></thead>
+            <tbody><tr v-for="q in situations" :key="q.id" :class="{here: q.here}"><td class="lab"><button type="button" class="linkish" @click="q.go()">{{ q.label }}</button></td><td>{{ eur(q.net / 12) }}</td><td class="c-rate">{{ pct(q.rate) }}</td><td>{{ q.here ? t('sitYou') : signedEur(q.diff / 12) }}</td></tr></tbody>
+          </table>
+          <p class="hint">{{ t('sitHint') }}</p>
+        </div>
+
         <details class="more" style="margin-top:14px">
           <summary>{{ t('fullBreakdown') }}</summary>
           <div class="tbl-wrap">
           <table class="bd">
-            <thead><tr><th></th><th style="text-align:left">{{ t('thItem') }}</th><th>{{ t('thPerYear') }}</th><th>{{ t('thPerMonth') }}</th><th class="c-share">{{ t('thShare') }}</th><th class="c-cum">{{ t('thCum') }}</th></tr></thead>
+            <thead><tr><th></th><th style="text-align:left">{{ t('thItem') }}</th><th>{{ t('thPerYear') }}</th><th>{{ t('thPerMonth') }}</th><th class="c-share">{{ tf('thShare') }}</th><th class="c-cum">{{ t('thCum') }}</th></tr></thead>
             <tbody>
               <tr v-for="(l, i) in breakdown" :key="i" :class="l.cls"><td class="op">{{ l.op }}</td><td class="lab" v-tip.left="l.k">{{ l.label }}</td><td v-tip.left="l.k">{{ eur(l.v) }}</td><td>{{ eur(l.v/12) }}</td><td class="c-share">{{ pct(l.share) }}</td><td class="cum c-cum">{{ l.cum != null ? pct(l.cum) : '' }}</td></tr>
             </tbody>
@@ -484,19 +514,19 @@ header{position:relative}
           </div>
         </details>
       </div>
-      <div class="panel empty" v-else>{{ t('emptyPanel') }}</div>
+      <div class="panel empty" v-else>{{ tf('emptyPanel') }}</div>
     </main>
   </div>
 
   <div class="panel chart-panel">
     <div class="chart-head">
       <div>
-        <h2>{{ t('chartTitle') }}</h2>
+        <h2>{{ tf('chartTitle') }}</h2>
 
       </div>
       <div class="row">
         <div class="chips">
-          <button v-for="r in rowDefs" :key="r.key" class="chip" :class="{on:s.show[r.key]}" :style="{'--dot':r.color}" @click="s.show[r.key]=!s.show[r.key]" v-tip.above.hover="'chip-'+r.key"><i></i>{{ t('row.' + r.key) }}</button>
+          <button v-for="r in rowDefs" :key="r.key" class="chip" :class="{on:s.show[r.key]}" :style="{'--dot':r.color}" @click="s.show[r.key]=!s.show[r.key]" v-tip.above.hover="'chip-'+r.key"><i></i>{{ tf('row.' + r.key) }}</button>
           <button class="chip" :class="{on:s.show.power}" style="--dot:var(--c-power)" @click="s.show.power=!s.show.power" v-tip.above.hover="'chip-power'"><i></i>{{ t('buyingPower') }}</button>
         </div>
         <div class="zoom" role="group" :aria-label="t('zoom')">
@@ -514,8 +544,8 @@ header{position:relative}
     <div class="chart-box"><canvas id="chart" :aria-label="t('chartAria')"></canvas>
       <button v-for="h in heads" :key="h.i" type="button" :class="['head', POLITICIANS[h.i].kind]" :style="{left: h.x + 'px', top: h.top + 'px'}" v-tip="'pol-' + h.i" :aria-label="polName(POLITICIANS[h.i])">{{ h.initials }}</button><div id="chartTip" class="chart-tip" hidden></div></div>
     <div class="hint zoom-hint">{{ t('zoomHint') }}</div>
-    <div class="ref-legend"><span v-for="r in refLegend" :key="r.label"><i :style="{background: r.color}"></i>{{ r.label }}</span></div>
-    <details class="more pol-acc">
+    <div class="ref-legend" v-if="!freelance"><span v-for="r in refLegend" :key="r.label"><i :style="{background: r.color}"></i>{{ r.label }}</span></div>
+    <details class="more pol-acc" v-if="!freelance">
       <summary>{{ t('salaryPoints') }}</summary>
       <div class="pol-legend">
       <template v-for="g in polLegend" :key="g.kind">
@@ -526,14 +556,27 @@ header{position:relative}
       </div>
     </details>
     <div id="chartReadout" class="chart-tip chart-readout" hidden></div>
-    <details class="trap-note" v-if="!minister">
-      <summary>{{ t('trapTitle', trapText[0], trapText[1]) }}</summary>
-      <span v-html="t('trapBody', ...trapText)"></span>
+    <details v-for="z in zoneNotes" :key="z.k" class="trap-note" :class="'zone-' + z.kind">
+      <summary><span class="znum">{{ z.n }}</span> {{ z.title }}</summary>
+      <p class="zfacts">{{ z.facts }}</p>
+      <span v-html="z.body"></span>
     </details>
-    <details class="trap-note top-note" v-if="topText && !minister">
-      <summary>{{ t('topTitle', topText[0], topText[1]) }}</summary>
-      <span v-html="t('topBody', ...topText)"></span>
-    </details>
+  </div>
+
+  <div class="panel chart-panel net-panel" v-if="!minister">
+    <div class="chart-head">
+      <div><h2>{{ t('ngTitle') }}</h2><p class="hint">{{ t(hasFreelance ? 'ngLeadFl' : 'ngLead') }}</p></div>
+      <div class="row">
+        <div class="chips">
+          <button v-for="l in ngLines" :key="l.k" type="button" class="chip" :class="{on: !ngHidden[l.k]}" :style="{'--dot': l.color}" @click="ngHidden[l.k] = !ngHidden[l.k]"><i></i>{{ l.label }}</button>
+        </div>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="chartNet" :aria-label="t('ngTitle')"></canvas><div id="netTip" class="chart-tip" hidden></div></div>
+    <div class="tbl-wrap" style="margin-top:12px"><table class="bd ng-table">
+      <thead><tr><th style="text-align:left">{{ t('ngWant') }}</th><th v-for="l in ngLines" :key="l.k">{{ l.label }}</th></tr></thead>
+      <tbody><tr v-for="r in ngRows" :key="r.net" :class="{here: r.here}"><td class="lab">{{ eur(r.net) }}</td><td v-for="l in ngLines" :key="l.k">{{ r[l.k] == null ? '–' : eur(r[l.k]) }}</td></tr></tbody>
+    </table></div>
   </div>
 
   <a class="inherit" :href="TaxI18n.pageLink(country, 'inheritance', lang, money.shown.value).href" target="_top">
@@ -562,7 +605,7 @@ header{position:relative}
 
   <footer>
     {{ t('sources') }}: <span v-html="allSources"></span>.
-    {{ t('disclaimer') }}
+    {{ tf('disclaimer') }}
   </footer>
 </div>
 
@@ -573,7 +616,7 @@ header{position:relative}
 <script>
 // The country module (<country>/salary.js) holds the rules; this page holds everything that looks the same everywhere.
 TaxI18n.loadCountry('salary').then(country => {
-const { lang, LANGS, t, eur, eurK, sym, setCurrency, money, num, int, pct, setLang, ready } = TaxI18n.create(TAX_STRINGS);
+const { lang, LANGS, t, has, eur, eurK, sym, setCurrency, money, num, int, pct, setLang, ready } = TaxI18n.create(TAX_STRINGS);
 // Money inputs show the display currency; the state keeps the country's own.
 const moneyIn = v => v === '' || v == null || !money.shown.value ? v : Math.round(money.toShown(v));
 const moneyOut = v => v === '' ? '' : money.shown.value ? Math.round(money.fromShown(+v) * 1e4) / 1e4 : +v;
@@ -586,7 +629,12 @@ const link = k => `<a href="${C.SRC[k]}" target="_blank" rel="noopener">${esc(t(
 const sources = (...ks) => `<div class="src">${t('sources')}: ${ks.map(link).join(' · ')}</div>`;
 const C = TAX_COUNTRY({ t, eur, eur2, num, pct, int, vr, esc, link, sources });
 setCurrency(C.currency);
-const { compute, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP, POLITICIANS, REF_WAGES } = C;
+const { compute, COMP_KEYS, COMP_COLORS, BASE_TIP, POLITICIANS, REF_WAGES } = C;
+// A freelancer has no employer share: "employee" would repeat "work", so only two rows are left.
+const ROW_DEFS = C.ROW_DEFS;
+const hasFreelance = !!(C.freelance && C.freelance.kinds.length);
+// Freelance turnover is always twelve invoices a year.
+const monthsOf = s => s.regime === 'freelance' ? 12 : s.factor;
 
 const sumSet = (r, set) => set.reduce((tot, k) => tot + r.parts[k], 0);
 // "Next" rate = tax on the next 100 (local currency) of monthly gross, so thresholds don't show as one-unit spikes.
@@ -595,7 +643,7 @@ const NEXT_STEP = C.nextStep || 100;
 const SCALE = NEXT_STEP / 100;
 function rates(G, def, s, env) {
   const r = compute(G, s, env);
-  const b = compute(G + NEXT_STEP * s.factor, s, env);
+  const b = compute(G + NEXT_STEP * monthsOf(s), s, env);
   const base = r[def.base];
   const dBase = b[def.base] - base;
   return {
@@ -688,12 +736,14 @@ const app = Vue.createApp({
     const s = reactive({
       period: 'month', basis: 'gross', regime: 'employee', household: 'single', partnerGross: 0, children: 0, vat: true,
       show: { full: true, work: true, employee: true, power: true }, lines: 'both',
+      fl: hasFreelance ? C.freelance.kinds[0] : '',
       ...C.state,
     });
     bindUrlState(s, {
       salary: ['salary', 'num'], per: ['period', 'str', ['month', 'year']], basis: ['basis', 'str', ['gross', 'net', 'cost']],
       household: ['household', 'str', ['single', 'joint']], partner: ['partnerGross', 'num'], kids: ['children', 'num'],
-      vat: ['vat', 'bool'], vatrate: ['vatRate', 'num'], regime: ['regime', 'str', ['employee', 'minister']],
+      vat: ['vat', 'bool'], vatrate: ['vatRate', 'num'], regime: ['regime', 'str', hasFreelance ? ['employee', 'minister', 'freelance'] : ['employee', 'minister']],
+      ...(hasFreelance ? { fl: ['fl', 'str', C.freelance.kinds] } : {}),
       ...C.urlFields,
     }, watch);
 
@@ -706,13 +756,30 @@ const app = Vue.createApp({
     }
 
     const minister = computed(() => s.regime === 'minister');
+    const freelance = computed(() => s.regime === 'freelance');
+    const employee = computed(() => s.regime === 'employee');
+    const months = computed(() => monthsOf(s));
+    // Shared labels have a freelance twin ("turnover" for "gross salary"); a key without one reads the same.
+    const tf = (k, ...a) => t(freelance.value && has('f.' + k) ? 'f.' + k : k, ...a);
+    // The same cost to whoever pays: an employer's budget becomes the freelancer's turnover, and back.
+    function setStatus(r) {
+      if (r === s.regime) return;
+      const G = annualGross.value, was = cur.value;
+      if (!was) { s.regime = r; return; }
+      const next = { ...s, regime: r }, e2 = C.env(next);
+      const G2 = invert(was.cost, 'cost', next, e2);
+      const A = s.basis === 'net' ? compute(G2, next, e2).net : s.basis === 'cost' && r === 'employee' ? was.cost : G2;
+      s.regime = r;
+      s.salary = Math.round((s.period === 'month' ? A / monthsOf(next) : A) * 100) / 100;
+      if (!(G > 0)) s.salary = '';
+    }
     let employeeSalary = null;
     function toggleMinister() {
       if (s.regime === 'minister') {
-        s.regime = 'employee';
+        s.regime = (employeeSalary && employeeSalary.regime) || 'employee';
         Object.assign(s, employeeSalary || { salary: C.state.salary, period: 'month' });
       } else {
-        employeeSalary = { salary: s.salary, period: s.period };
+        employeeSalary = { salary: s.salary, period: s.period, regime: s.regime };
         // A minister's pay isn't a monthly salary times months paid, so this mode works in yearly totals.
         Object.assign(s, { regime: 'minister', period: 'year', salary: C.minSalary(s.minRole) });
       }
@@ -721,7 +788,7 @@ const app = Vue.createApp({
     function setPeriod(p) {
       if (p === s.period) return;
       const v = Number(s.salary);
-      if (v) s.salary = Math.round((p === 'year' ? v * s.factor : v / s.factor) * 100) / 100;
+      if (v) s.salary = Math.round((p === 'year' ? v * months.value : v / months.value) * 100) / 100;
       s.period = p;
     }
 
@@ -792,19 +859,20 @@ const app = Vue.createApp({
 
     const env = computed(() => C.env(s));
     // The typed amount can be gross, net or the employer's cost; the model always works from gross.
-    const grossFor = (amount, basis) => {
+    const invert = (amount, basis, st, e) => {
       if (basis === 'gross' || amount <= 0) return amount;
-      const f = G => compute(G, s, env.value)[basis];
+      const f = G => compute(G, st, e)[basis];
       let hi = amount * 2;
       for (let i = 0; i < 40 && f(hi) < amount; i++) hi *= 2;
       let lo = 0;
       for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (f(mid) < amount) lo = mid; else hi = mid; }
       return hi;
     };
-    const basis = computed(() => s.regime === 'minister' ? 'gross' : s.basis);
+    const grossFor = (amount, basis) => invert(amount, basis, s, env.value);
+    const basis = computed(() => s.regime === 'minister' || (s.regime === 'freelance' && s.basis === 'cost') ? 'gross' : s.basis);
     const annualGross = computed(() => {
       const v = Number(s.salary) || 0;
-      return grossFor(s.period === 'month' ? v * s.factor : v, basis.value);
+      return grossFor(s.period === 'month' ? v * months.value : v, basis.value);
     });
     // This country next to the compare page's defaults, at this page's salary.
     const compareHref = computed(() => {
@@ -818,19 +886,36 @@ const app = Vue.createApp({
       return `compare/?${q}`;
     });
     function setBasis(b) {
-      if (b === s.basis) return;
+      if (b === basis.value) return;
       const G = annualGross.value;
       if (G > 0) {
         const A = b === 'gross' ? G : compute(G, s, env.value)[b];
-        s.salary = Math.round((s.period === 'month' ? A / s.factor : A) * 100) / 100;
+        s.salary = Math.round((s.period === 'month' ? A / months.value : A) * 100) / 100;
       }
       s.basis = b;
     }
     const vatShare = computed(() => s.vatRate / (100 + s.vatRate));
-    const rowDefs = computed(() => ROW_DEFS.filter(d => s.vat || !d.set.includes('vat')));
+    const rowDefs = computed(() => ROW_DEFS.filter(d => (s.vat || !d.set.includes('vat')) && !(freelance.value && d.key === 'employee')));
+
+    // Household: single, a couple living on this income, or a couple with two. What makes no difference isn't offered.
+    const med = (REF_WAGES.find(r => r.key === 'med') || REF_WAGES.find(r => r.key === 'avg') || REF_WAGES[0] || { m: 30 * NEXT_STEP }).m;
+    const partnerPay = () => Math.round(med * s.factor / (10 * NEXT_STEP)) * 10 * NEXT_STEP;
+    const home = computed(() => s.household === 'single' ? 'single' : Number(s.partnerGross) > 0 ? 'two' : 'one');
+    const withHome = (st, h) => ({ ...st, household: h === 'single' ? 'single' : 'joint', partnerGross: h === 'two' ? Number(s.partnerGross) || partnerPay() : 0 });
+    const homeEffect = computed(() => {
+      const nets = h => [...new Set([Number(s.children) || 0, 0, 2])].flatMap(children => {
+        const st = { ...withHome(s, h), children }, e = C.env(st);
+        return [.3, .45, .6, .8, 1, 1.3, 1.6, 2, 2.5, 3, 4, 6].map(k => compute(med * 12 * k, st, e).net);
+      });
+      const [a, b, c] = ['single', 'one', 'two'].map(nets), differ = (p, q) => p.some((v, i) => Math.abs(v - q[i]) > NEXT_STEP / 50);
+      return { couple: differ(a, b) || differ(a, c), partner: differ(b, c) };
+    });
+    const homes = computed(() => ['single', 'one', 'two'].filter(h => h === home.value || h === 'single' || (homeEffect.value.couple && (h === 'one' || homeEffect.value.partner))));
+    const homeNote = computed(() => !homeEffect.value.couple ? 'homeSame' : !homeEffect.value.partner ? 'homePartnerSame' : null);
+    function setHome(h) { const { household, partnerGross } = withHome(s, h); Object.assign(s, { household, partnerGross }); }
     const cur = computed(() => annualGross.value > 0 ? compute(annualGross.value, s, env.value) : null);
     const rows = computed(() => rowDefs.value.map(d => {
-      const out = { ...d, baseName: t('base.' + d.base), baseKey: BASE_TIP[d.base] };
+      const out = { ...d, baseName: tf('base.' + d.base), baseKey: BASE_TIP[d.base] };
       return annualGross.value > 0 ? { ...out, ...rates(annualGross.value, d, s, env.value) } : out;
     }));
 
@@ -841,27 +926,67 @@ const app = Vue.createApp({
       return hi;
     };
     const perUnit = () => t(s.period === 'month' ? 'aMonth' : 'aYear');
-    const fmtM = (v, step) => eur(Math.round(v * (s.period === 'month' ? 1 : s.factor) / step) * step);
+    const fmtM = (v, step) => eur(Math.round(v * (s.period === 'month' ? 1 : months.value) / step) * step);
     // What the country hooks see of the page.
     const x = {
-      s, firstMonthly, perUnit, fmtM,
+      s, firstMonthly, perUnit, fmtM, months: () => months.value,
       cur: () => cur.value, env: () => env.value, commune: () => commune.value, vatShare: () => vatShare.value,
       localRange: () => localRange.value, localMax: () => localRange.value[1],
     };
-    const trapInfo = computed(() => C.trap(x));
-    const topInfo = computed(() => C.top(x));
-    const trapText = computed(() => trapInfo.value ? trapInfo.value.text : []);
-    const topText = computed(() => topInfo.value && topInfo.value.text);
+    // Zones: stretches of the curve that need a word. The country says where and why; every rate shown
+    // in the text is read off the model here, so the words can't drift from the line.
+    const workDef = ROW_DEFS.find(d => d.key === 'work') || ROW_DEFS[0];
+    const nextAt = m => rates(Math.max(1, m) * months.value, workDef, s, env.value).marg;
+    const KEEP = NEXT_STEP * 1.5;
+    const zoneList = computed(() => {
+      if (minister.value || !C.zones) return [];
+      return C.zones(x).filter(z => z && z.band[1] >= z.band[0]).sort((a, b) => a.band[0] - b.band[0]).map((z, i) => {
+        const [m0, m1] = z.band, inside = [];
+        // The raise that jumps over a cliff starts just before it.
+        if (z.kind === 'cliff') for (let k = 1; k <= 8; k++) inside.push(nextAt(m0 - NEXT_STEP * k / 8));
+        for (let k = 0; k <= 40; k++) inside.push(nextAt(m0 + (m1 - m0) * k / 40));
+        const f = { from: fmtM(m0, Math.max(1, NEXT_STEP / 1000)), to: fmtM(m1, Math.max(1, NEXT_STEP / 1000)), per: perUnit(), point: m1 - m0 < NEXT_STEP / 10,
+          peak: pct(Math.max(...inside), 0), low: pct(Math.min(...inside), 0), before: pct(nextAt(m0 - KEEP), 0), after: pct(nextAt(m1 + KEEP / 10), 0) };
+        return { ...z, n: i + 1, f };
+      });
+    });
+    const zoneNotes = computed(() => zoneList.value.map(z => {
+      const a = [z.f, ...(z.args || [])];
+      return { k: z.k, kind: z.kind, n: z.n, title: t('zoneTitle.' + z.k, ...a), body: t('zoneBody.' + z.k, ...a), facts: t(z.kind === 'relief' && !z.f.point ? 'zoneFactsRelief' : !z.f.point ? (z.band[0] < NEXT_STEP ? 'zoneFactsLow' : 'zoneFacts') : z.kind === 'cliff' ? 'zoneFactsCliff' : 'zoneFactsAt', z.f) };
+    }));
+
+    // The same money from whoever pays, in the other situations this country knows.
+    const situations = computed(() => {
+      const r = cur.value; if (!r || minister.value) return [];
+      const list = [];
+      for (const regime of hasFreelance ? ['employee', 'freelance'] : ['employee']) {
+        for (const fl of regime === 'freelance' ? C.freelance.kinds : ['']) {
+          for (const h of homes.value) {
+            const st = { ...withHome(s, h), regime, fl: fl || s.fl }, e = C.env(st), G = invert(r.cost, 'cost', st, e), q = compute(G, st, e);
+            if (regime === 'freelance' && C.freelance.max?.[fl] < G) continue;
+            const here = regime === s.regime && h === home.value && (regime !== 'freelance' || fl === s.fl);
+            const who = regime === 'employee' ? t('status.employee') : C.freelance.kinds.length > 1 ? t('fl.' + fl) : t('status.freelance');
+            list.push({ id: regime + fl + h, here, label: homes.value.length > 1 ? who + ' · ' + t('home.' + h).toLowerCase() : who, net: q.net, rate: sumSet(q, workDef.set) / q.cost, diff: q.net - r.net,
+              go: () => { setHome(h); if (regime === 'freelance') s.fl = fl; setStatus(regime); } });
+          }
+        }
+      }
+      return list;
+    });
+    const flOver = computed(() => { const m = freelance.value && C.freelance.max?.[s.fl]; return m && annualGross.value > m ? m : null; });
+    const signedEur = v => (v > 0 ? '+' : v < 0 ? '−' : '') + eur(Math.abs(v));
     const partsHint = computed(() => C.partsHint ? C.partsHint(x) : '');
 
+    // Compulsory savings in your own name (housing fund, pension account) are in no tax row: they never count as tax.
+    const isTax = k => ROW_DEFS[0].set.includes(k) || !COMP_KEYS.includes(k);
     // A benefit the household receives is paid on top, so the bar spans employer cost + benefits.
     const received = r => COMP_KEYS.filter(k => r.parts[k] < -.5).map(k => ({ k, v: -r.parts[k] }));
     const barSegs = computed(() => {
       const r = cur.value; if (!r) return [];
       const total = r.cost + received(r).reduce((tot, x) => tot + x.v, 0);
-      const segs = COMP_KEYS.map(k => ({ k, v: r.parts[k], tax: true, label: t(C.segLabels?.[k] || 'comp.' + k), color: COMP_COLORS[k] }));
+      const segs = COMP_KEYS.map(k => ({ k, v: r.parts[k], tax: isTax(k), label: tf(C.segLabels?.[k] || 'comp.' + k), color: COMP_COLORS[k] }));
       const used = segs.reduce((tot, x) => tot + Math.max(0, x.v), 0);
-      segs.push({ k: 'yours', v: Math.max(0, total - used), label: t(s.vat ? 'goodsYouGet' : 'yourNetPay'), color: 'var(--k-net)' });
+      segs.push({ k: 'yours', v: Math.max(0, total - used), label: tf(s.vat ? 'goodsYouGet' : 'yourNetPay'), color: 'var(--k-net)' });
       let cum = 0;
       return segs.filter(x => x.v > 0.5).map(x => {
         if (x.tax) cum += x.v;
@@ -873,11 +998,11 @@ const app = Vue.createApp({
     const splitRows = computed(() => {
       const r = cur.value; if (!r) return [];
       const rows = barSegs.value.filter(x => x.k !== 'vat' && x.k !== 'yours');
-      for (const { k, v } of received(r)) rows.push({ k, label: t(C.recvLabels?.[k] || 'comp.' + k), v, share: v / r.cost, cum: null, color: COMP_COLORS[k], cls: 'sub' });
-      if (!s.vat) return rows.concat(barSegs.value.filter(x => x.k === 'yours').map(x => ({ ...x, label: t('yourNetSalary') })));
+      for (const { k, v } of received(r)) rows.push({ k, label: tf(C.recvLabels?.[k] || 'comp.' + k), v, share: v / r.cost, cum: null, color: COMP_COLORS[k], cls: 'sub' });
+      if (!s.vat) return rows.concat(barSegs.value.filter(x => x.k === 'yours').map(x => ({ ...x, label: tf('yourNetSalary') })));
       const vat = barSegs.value.find(x => x.k === 'vat');
       const goods = barSegs.value.find(x => x.k === 'yours');
-      rows.push({ k: 'net', label: t('yourNetSalary'), v: r.net, share: r.net / r.cost, cum: null, color: 'transparent', cls: 'group' });
+      rows.push({ k: 'net', label: tf('yourNetSalary'), v: r.net, share: r.net / r.cost, cum: null, color: 'transparent', cls: 'group' });
       if (vat) rows.push({ ...vat, label: t('vatWhenSpent'), child: true });
       if (goods) rows.push({ ...goods, label: t('goodsActually'), child: true });
       return rows;
@@ -885,18 +1010,19 @@ const app = Vue.createApp({
 
     const raise = computed(() => {
       const G = annualGross.value; if (G <= 0) return {};
-      const add = NEXT_STEP * s.factor;
+      const add = NEXT_STEP * months.value;
       const a = compute(G, s, env.value), b = compute(G + add, s, env.value);
       return {
-        cost: (b.cost - a.cost) / s.factor,
-        net: (b.net - a.net) / s.factor,
-        afterVat: ((b.net - b.parts.vat) - (a.net - a.parts.vat)) / s.factor,
-        taxShare: 1 - ((b.net - b.parts.vat) - (a.net - a.parts.vat)) / (b.cost - a.cost),
+        cost: (b.cost - a.cost) / months.value,
+        net: (b.net - a.net) / months.value,
+        afterVat: ((b.net - b.parts.vat) - (a.net - a.parts.vat)) / months.value,
+        taxShare: (sumSet(b, rowDefs.value[0].set) - sumSet(a, rowDefs.value[0].set)) / (b.cost - a.cost),
+        saved: COMP_KEYS.filter(k => !isTax(k)).reduce((x, k) => x + b.parts[k] - a.parts[k], 0) / (b.cost - a.cost),
       };
     });
     const raiseHtml = computed(() => {
       const r = raise.value; if (r.cost == null) return '';
-      return t('raise', { h: eur(NEXT_STEP), cost: eur(r.cost), net: eur(r.net), afterVat: s.vat ? eur(r.afterVat) : null, taxShare: pct(r.taxShare) });
+      return tf('raise', { h: eur(NEXT_STEP), cost: eur(r.cost), net: eur(r.net), afterVat: s.vat ? eur(r.afterVat) : null, taxShare: pct(r.taxShare), saved: r.saved > .005 ? pct(r.saved) : null });
     });
 
     const breakdown = computed(() => {
@@ -908,26 +1034,31 @@ const app = Vue.createApp({
       );
       let cum = 0;
       return L.map(l => {
-        if (l.tax != null) cum += l.tax;
-        return { ...l, share: l.v / r.cost, cum: l.tax != null ? cum / r.cost : null };
+        const counts = l.tax != null && isTax(l.k);
+        if (counts) cum += l.tax;
+        return { ...l, share: l.v / r.cost, cum: counts ? cum / r.cost : null };
       });
     });
 
     // Tooltip content: what it is, how it's computed with your numbers, and sources.
-    const { tipBuilders: countryTips, ministerTips } = C.tips(x);
+    const { tipBuilders: countryTips, ministerTips, freelanceTips = {} } = C.tips(x);
     const tipBuilders = {
       ...countryTips,
       ...Object.fromEntries(POLITICIANS.map((p, i) => [`pol-${i}`, () => polTip(p)])),
       ...Object.fromEntries(['gross', 'net', 'cost'].map(b => [`basis-${b}`, () => {
-        const r = cur.value, per = v => eur(s.period === 'month' ? v / s.factor : v);
-        return `<h4>${t('basis.' + b)}</h4><p>${t('basisTip.' + b)}</p>${r ? `<table><tr><td>${t('basis.cost')}</td><td>${per(r.cost)}</td></tr><tr class="t"><td>${t('basis.gross')}</td><td>${per(r.G)}</td></tr><tr><td>${t('basis.net')}</td><td>${per(r.net)}</td></tr></table>` : ''}`;
+        const r = cur.value, per = v => eur(s.period === 'month' ? v / months.value : v);
+        return `<h4>${tf('basis.' + b)}</h4><p>${tf('basisTip.' + b)}</p>${r ? `<table>${freelance.value ? '' : `<tr><td>${t('basis.cost')}</td><td>${per(r.cost)}</td></tr>`}<tr class="t"><td>${tf('basis.gross')}</td><td>${per(r.G)}</td></tr><tr><td>${t('basis.net')}</td><td>${per(r.net)}</td></tr></table>` : ''}`;
       }])),
-      'chip-full': () => t('chip.full'),
-      'chip-work': () => t('chip.work'),
-      'chip-power': () => t('chip.power', s.vat),
+      'status-employee': () => `<h4>${t('status.employee')}</h4><p>${t('statusTip.employee')}</p>`,
+      'status-freelance': () => `<h4>${t('status.freelance')}</h4><p>${t('statusTip.freelance')}</p>${hasFreelance ? `<p class="m">${t('flHint.' + s.fl)}</p>` : ''}`,
+      ...Object.fromEntries((hasFreelance ? C.freelance.kinds : []).map(k => ['fl-' + k, () => `<h4>${t('fl.' + k)}</h4><p>${t('flTip.' + k)}</p>${sources(...(C.freelance.src?.[k] || []))}`])),
+      'home-single': () => `<h4>${t('home.single')}</h4><p>${t('homeTip.single')}</p>`,
+      'chip-full': () => tf('chip.full'),
+      'chip-work': () => tf('chip.work'),
+      'chip-power': () => tf('chip.power', s.vat),
       'chip-employee': () => t('chip.employee'),
-      'row-full': () => `<h4>${t('row.full')}</h4><p><em>${t('rowTip.full')}</em></p><p class="m">${t('rowTipM.full')}</p>`,
-      'row-work': () => `<h4>${t('row.work')}</h4><p><em>${t('rowTip.work')}</em></p><p class="m">${t('rowTipM.work')}</p>`,
+      'row-full': () => `<h4>${tf('row.full')}</h4><p><em>${tf('rowTip.full')}</em></p><p class="m">${tf('rowTipM.full')}</p>`,
+      'row-work': () => `<h4>${tf('row.work')}</h4><p><em>${tf('rowTip.work')}</em></p><p class="m">${tf('rowTipM.work')}</p>`,
       'row-employee': () => `<h4>${t('row.employee')}</h4><p><em>${t('rowTip.employee')}</em></p><p class="m">${t('rowTipM.employee')}</p>`,
     };
     function polTip(p) {
@@ -949,7 +1080,7 @@ const app = Vue.createApp({
         <p class="m">${t(C.polTipNote(p))}</p>${src}`;
     }
     const tipHtml = computed(() => {
-      const f = tip.key && ((minister.value && ministerTips[tip.key]) || tipBuilders[tip.key]);
+      const f = tip.key && ((minister.value && ministerTips[tip.key]) || (freelance.value && freelanceTips[tip.key]) || tipBuilders[tip.key]);
       return f ? f(cur.value) : '';
     });
     const tipPos = computed(() => {
@@ -1008,7 +1139,7 @@ const app = Vue.createApp({
     // Up to the best-paid public office in the list, in monthly gross.
     const xLimit = () => Math.ceil((POLITICIANS.length ? Math.max(...POLITICIANS.map(p => p.hi)) : 180000 * SCALE) / s.factor * 1.04 / (1000 * SCALE)) * 1000 * SCALE;
     const view = { min: 0, max: 0, custom: false };
-    const defaultView = () => ({ min: 0, max: Math.max(5000 * SCALE, annualGross.value / s.factor + 1000 * SCALE) });
+    const defaultView = () => ({ min: 0, max: Math.max(5000 * SCALE, annualGross.value / months.value + 1000 * SCALE) });
     function setView(min, max) {
       const lim = xLimit(), span = Math.min(lim, Math.max(MIN_SPAN, max - min));
       min = Math.min(Math.max(0, min), lim - span);
@@ -1016,8 +1147,8 @@ const app = Vue.createApp({
     }
     function series() {
       const monthly = s.period === 'month';
-      const userX = monthly ? annualGross.value / s.factor : annualGross.value;
-      const unit = monthly ? 1 : s.factor;
+      const userX = monthly ? annualGross.value / months.value : annualGross.value;
+      const unit = monthly ? 1 : months.value;
       if (!view.custom) Object.assign(view, defaultView());
       const xMin = view.min * unit, xMax = view.max * unit;
       const N = 260, out = [], pts = [];
@@ -1026,11 +1157,11 @@ const app = Vue.createApp({
         if (!s.show[d.key]) continue;
         const avg = [], marg = [];
         for (const x of pts) {
-          const r = rates(monthly ? x * s.factor : x, d, s, env.value);
+          const r = rates(monthly ? x * months.value : x, d, s, env.value);
           avg.push({ x, y: r.avg * 100 });
           marg.push({ x, y: r.marg * 100 });
         }
-        const color = cssVar(d.color.slice(4, -1)), label = t('row.' + d.key);
+        const color = cssVar(d.color.slice(4, -1)), label = tf('row.' + d.key);
         if (s.lines !== 'avg') out.push({ series: label, kind: 'marg', label: label + ' · ' + t('nextEur', eur(NEXT_STEP)), data: marg, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, tension: 0 });
         if (s.lines !== 'marg') out.push({ series: label, kind: 'avg', label: label + ' · ' + t('average'), data: avg, borderColor: color, backgroundColor: color, borderWidth: 1.6, borderDash: [6, 4], pointRadius: 0, tension: .2 });
       }
@@ -1039,7 +1170,7 @@ const app = Vue.createApp({
         const def = rowDefs.value[0];
         const avg = [], marg = [];
         for (const x of pts) {
-          const r = rates(monthly ? x * s.factor : x, def, s, env.value);
+          const r = rates(monthly ? x * months.value : x, def, s, env.value);
           avg.push({ x, y: (1 - r.avg) * 100 });
           marg.push({ x, y: (1 - r.marg) * 100 });
         }
@@ -1053,27 +1184,27 @@ const app = Vue.createApp({
     const markerPlugin = {
       id: 'marker',
       beforeDatasetsDraw(c) {
-        const b = c.$trap; if (!b) return;
         const { ctx, chartArea: a, scales } = c;
-        const x0 = Math.max(a.left, scales.x.getPixelForValue(b[0])), x1 = Math.min(a.right, scales.x.getPixelForValue(b[1]));
-        if (x1 <= x0) return;
-        ctx.save();
-        ctx.fillStyle = cssVar('--c-full'); ctx.globalAlpha = .07;
-        ctx.fillRect(x0, a.top, x1 - x0, a.bottom - a.top);
-        ctx.globalAlpha = .8; ctx.font = '600 11px ' + cssVar('--sans'); ctx.textAlign = 'center';
-        ctx.fillText(t('lowWageTrap'), (x0 + x1) / 2, c.$narrow ? a.top + 14 : a.bottom - 24);
-        ctx.restore();
-        const top = c.$top;
-        if (top) {
-          const px = scales.x.getPixelForValue(top);
-          if (px > a.left && px < a.right) {
-            ctx.save();
-            ctx.fillStyle = cssVar('--c-work'); ctx.globalAlpha = .85; ctx.font = '600 11px ' + cssVar('--sans');
-            const flip = px > a.right - 90;
-            ctx.textAlign = flip ? 'right' : 'left';
-            ctx.fillText(flip ? t('bracketTop') + ' →' : '← ' + t('bracketTop'), flip ? px - 4 : px + 4, c.$narrow ? a.top + 30 : a.bottom - 40);
-            ctx.restore();
-          }
+        let lastX = -1e9, row = 0;
+        for (const z of c.$zones || []) {
+          const p0 = scales.x.getPixelForValue(z.band[0]), p1 = scales.x.getPixelForValue(z.band[1]);
+          const x0 = Math.max(a.left, p0), x1 = Math.min(a.right, p1);
+          if (x1 < a.left || x0 > a.right) continue;
+          const col = cssVar(z.kind === 'trap' || z.kind === 'cliff' ? '--c-full' : '--c-work');
+          ctx.save();
+          ctx.fillStyle = ctx.strokeStyle = col;
+          ctx.globalAlpha = .08; ctx.fillRect(x0, a.top, Math.max(1, x1 - x0), a.bottom - a.top);
+          ctx.globalAlpha = .45; ctx.setLineDash([3, 4]); ctx.lineWidth = 1;
+          for (const p of p1 - p0 < 2 ? [p0] : [p0, p1]) if (p >= a.left && p <= a.right) { ctx.beginPath(); ctx.moveTo(p, a.top); ctx.lineTo(p, a.bottom); ctx.stroke(); }
+          ctx.setLineDash([]); ctx.globalAlpha = .9; ctx.font = '600 11px ' + cssVar('--sans');
+          const txt = c.$narrow ? String(z.n) : `${z.n} ${z.label}`, w = ctx.measureText(txt).width;
+          let tx = x1 - x0 > w ? (x0 + x1 - w) / 2 : x0 + 4;
+          tx = Math.max(a.left + 2, Math.min(tx, a.right - w - 2));
+          // Labels that would touch the previous one move up a line.
+          row = tx < lastX + 8 ? (row + 1) % 4 : 0;
+          lastX = Math.max(row ? lastX : -1e9, tx + w);
+          ctx.fillText(txt, tx, a.bottom - 24 - row * 14);
+          ctx.restore();
         }
       },
       afterDraw(c) {
@@ -1182,10 +1313,10 @@ const app = Vue.createApp({
       const cell = (v, color, dashed) => v == null ? '<td></td>' : `<td>${lineSample(color, dashed)}<b>${num(v, 1)}%</b></td>`;
       const x = tt.dataPoints[0].parsed.x;
       const monthly = s.period === 'month', per = t(monthly ? 'unit.month' : 'unit.year');
-      const r = compute(monthly ? x * s.factor : x, s, env.value);
-      const unit = v => eur(monthly ? v / s.factor : v);
-      el.innerHTML = `<div class="ct-title">${t('ctGross', eur(x), per)}</div>
-        <div class="ct-sub"><span>${t('ctCost')}</span><b>${unit(r.cost)}</b></div>
+      const r = compute(monthly ? x * months.value : x, s, env.value);
+      const unit = v => eur(monthly ? v / months.value : v);
+      el.innerHTML = `<div class="ct-title">${tf('ctGross', eur(x), per)}</div>
+        ${freelance.value ? '' : `<div class="ct-sub"><span>${t('ctCost')}</span><b>${unit(r.cost)}</b></div>`}
         <div class="ct-sub"><span>${t('ctNet')}</span><b>${unit(r.net)}</b></div>
         <table><thead><tr><th></th>${hasM ? `<th>${t('nextEur', eur(NEXT_STEP))}</th>` : ''}${hasA ? `<th>${t('average')}</th>` : ''}</tr></thead><tbody>
         ${[...rowsBy].map(([name, r]) => `<tr><td class="ct-name">${esc(name)}</td>${hasM ? cell(r.marg, r.color, false) : ''}${hasA ? cell(r.avg, r.color, true) : ''}</tr>`).join('')}
@@ -1205,10 +1336,11 @@ const app = Vue.createApp({
       const muted = cssVar('--muted'), line = cssVar('--line');
       const monthly = s.period === 'month';
       const tickFmt = v => eurK(v, v % 100 ? 2 : v % 1000 ? 1 : 0);
-      const xTitle = monthly ? t('xMonth', s.factor) : t('xYear');
+      const xTitle = monthly ? tf('xMonth', s.factor) : tf('xYear');
       const yTitle = t('yTitle', sym());
       const narrow = phone();
-      const refs = REF_WAGES.map(r => ({ x: monthly ? r.m : r.m * s.factor, label: narrow ? t('refWage.' + r.key) : `${t('refWage.' + r.key)} ${eur(Math.round(r.m))}/${t('unit.mo')} (${r.year})`, color: r.color }));
+      // Wages and public pay are employee figures: they have no place on a turnover axis.
+      const refs = (freelance.value ? [] : REF_WAGES).map(r => ({ x: monthly ? r.m : r.m * s.factor, label: narrow ? t('refWage.' + r.key) : `${t('refWage.' + r.key)} ${eur(Math.round(r.m))}/${t('unit.mo')} (${r.year})`, color: r.color }));
       if (!chart) {
         chart = new Chart(document.getElementById('chart'), {
           type: 'line',
@@ -1253,23 +1385,106 @@ const app = Vue.createApp({
       chart.$narrow = narrow;
       chart.$refs = refs;
       const unitOf = v => monthly ? v / s.factor : v;
-      chart.$pols = POLITICIANS.map(p => {
+      chart.$pols = freelance.value ? [] : POLITICIANS.map(p => {
         const pl = polPlacement(p);
         return pl ? { x: unitOf(pl.eq), from: unitOf(p.lo) } : { x: unitOf((p.lo + p.hi) / 2), from: null };
       });
-      chart.$trap = s.regime === 'minister' || !trapInfo.value ? null : trapInfo.value.band.map(v => monthly ? v : v * s.factor);
-      chart.$top = topInfo.value && (monthly ? topInfo.value.at : topInfo.value.at * s.factor);
+      chart.$zones = zoneList.value.map(z => ({ n: z.n, kind: z.kind, label: t('zone.' + z.k), band: z.band.map(v => monthly ? v : v * months.value) }));
       // Benefits like the French prime d'activité can push rates below 0% and buying power above 100%.
-      const ys = out.flatMap(d => d.data.map(p => p.y));
+      // Averages explode near zero pay, where benefits dwarf the salary: those points don't set the scale.
+      // A cliff is a few points wide: it runs off the chart instead of squashing the rest.
+      const ys = out.flatMap(d => { const low = med * .3 * (monthly ? 1 : months.value), seen = d.data.filter(p => p.x >= low), v = (seen.length > 20 ? seen : d.data).map(p => p.y).sort((a, b) => a - b), cut = Math.floor(v.length * .03); return v.slice(cut, v.length - cut); });
       chart.options.scales.y.min = Math.max(-100, Math.min(0, Math.floor(Math.min(...ys) / 10) * 10));
       chart.options.scales.y.max = Math.min(150, Math.max(100, Math.ceil(Math.max(...ys) / 5) * 5));
       chart.update('none');
       if (docked() && !panning) pinReadout(userX);
     }
 
+    // Net to gross: what it takes to put a given net pay in someone's account.
+    const ngHidden = reactive({});
+    const ngLines = computed(() => [
+      { k: 'gross', label: t('basis.gross'), color: 'var(--c-emp)' }, { k: 'cost', label: t('basis.cost'), color: 'var(--c-work)' },
+      ...(hasFreelance ? C.freelance.kinds.map((fl, i) => ({ k: 'f_' + fl, fl, label: C.freelance.kinds.length > 1 ? t('fl.' + fl) : t('ngFl'), color: ['var(--c-power)', 'var(--w-min)', 'var(--w-med)', 'var(--c-full)'][i % 4] })) : []),
+    ]);
+    const ngEnv = computed(() => {
+      const st = { ...s, regime: 'employee' };
+      const fl = Object.fromEntries((hasFreelance ? C.freelance.kinds : []).map(k => { const q = { ...s, regime: 'freelance', fl: k }; return [k, { st: q, e: C.env(q) }]; }));
+      return { emp: { st, e: C.env(st) }, fl };
+    });
+    // Everything here is an even twelfth of the year, whatever the months paid, so the three can be compared.
+    const ngUnit = computed(() => s.period === 'month' ? 12 : 1);
+    function ngAt(net) {
+      const u = ngUnit.value, { emp, fl } = ngEnv.value, G = invert(net * u, 'net', emp.st, emp.e);
+      const out = { net, gross: G / u, cost: compute(G, emp.st, emp.e).cost / u };
+      for (const [k, q] of Object.entries(fl)) {
+        const R = invert(net * u, 'net', q.st, q.e);
+        // A scheme with a turnover limit can't reach every net.
+        const lim = C.freelance.max?.[k];
+        out['f_' + k] = lim && R > lim ? null : R / u;
+      }
+      return out;
+    }
+    const ngMine = computed(() => cur.value ? cur.value.net / ngUnit.value : 0);
+    const ngMax = computed(() => {
+      const st = ngEnv.value.emp, top2 = compute(med * 12 * 2.5, st.st, st.e).net / ngUnit.value;
+      return Math.max(top2, ngMine.value * 1.3);
+    });
+    const ngRows = computed(() => {
+      const u = 12 / ngUnit.value, step = NEXT_STEP * u;
+      const list = [10, 15, 20, 25, 30, 40, 50, 75, 100].map(k => ({ net: k * step }));
+      if (ngMine.value) list.push({ net: ngMine.value, here: true });
+      return list.sort((a, b) => a.net - b.net).map(r => ({ ...ngAt(r.net), here: !!r.here }));
+    });
+    let netChart = null;
+    function drawNet() {
+      const el = document.getElementById('chartNet');
+      if (!el) { netChart?.destroy(); netChart = null; return; }
+      if (netChart && netChart.canvas !== el) { netChart.destroy(); netChart = null; }
+      // Sampled along gross (net follows from it directly), which spares a search per point.
+      const N = 120, u = ngUnit.value, { emp, fl } = ngEnv.value;
+      const walk = (st, e, limit, ys) => {
+        const top = Math.min(invert(ngMax.value * u, 'net', st, e), limit || Infinity), out = ys.map(() => []);
+        let best = -Infinity;
+        // Past a cliff net falls: the cheapest way to a given net is the one already drawn.
+        for (let i = 0; i <= N; i++) { const r = compute(Math.max(1, top * i / N), st, e); if (r.net <= best) continue; best = r.net; ys.forEach((y, j) => out[j].push({ x: r.net / u, y: r[y] / u })); }
+        return out;
+      };
+      const [gross, cost] = walk(emp.st, emp.e, 0, ['G', 'cost']);
+      const curves = { gross, cost, ...Object.fromEntries(Object.entries(fl).map(([k, q]) => ['f_' + k, walk(q.st, q.e, C.freelance.max?.[k], ['G'])[0]])) };
+      const muted = cssVar('--muted'), line = cssVar('--line'), per = t(s.period === 'month' ? 'unit.month' : 'unit.year');
+      const tick = v => eurK(v, v % 100 ? 2 : v % 1000 ? 1 : 0);
+      const datasets = ngLines.value.filter(l => !ngHidden[l.k]).map(l => ({ k: l.k, label: l.label, data: curves[l.k], borderColor: cssVar(l.color.slice(4, -1)), backgroundColor: cssVar(l.color.slice(4, -1)), borderDash: l.dash, borderWidth: 2.2, pointRadius: 0 }));
+      datasets.push({ k: 'net', label: t('ngSame'), data: [{ x: 0, y: 0 }, { x: ngMax.value, y: ngMax.value }], borderColor: muted, borderDash: [2, 4], borderWidth: 1.2, pointRadius: 0 });
+      const axis = text => ({ type: 'linear', min: 0, ticks: { color: muted, callback: tick, maxTicksLimit: phone() ? 5 : 9 }, grid: { color: line }, title: { display: true, text, color: muted, font: { family: cssVar('--sans'), size: 12.5, weight: '600' } } });
+      const scales = { x: { ...axis(t('ngX', per)), max: ngMax.value }, y: axis(t('ngY', per)) };
+      if (!netChart) netChart = new Chart(el, {
+        type: 'line', data: { datasets },
+        plugins: [{ id: 'mine', afterDatasetsDraw(c) {
+          const { ctx, chartArea: a } = c, px = c.scales.x.getPixelForValue(ngMine.value);
+          if (!ngMine.value || px > a.right) return;
+          ctx.save(); ctx.strokeStyle = ctx.fillStyle = cssVar('--ink'); ctx.globalAlpha = .6; ctx.setLineDash([2, 3]);
+          ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
+          ctx.globalAlpha = 1; ctx.font = '600 12px ' + cssVar('--sans'); ctx.fillText(t('you'), px + 6, a.bottom - 8); ctx.restore();
+        } }],
+        options: { animation: false, responsive: true, maintainAspectRatio: false, parsing: false, onHover: (e, _, c) => { c.$mx = e.x; }, interaction: { mode: 'nearest', axis: 'x', intersect: false }, scales, plugins: { legend: { display: false }, tooltip: { enabled: false, external: netTooltip } } },
+      });
+      else { netChart.data.datasets = datasets; netChart.options.scales = scales; netChart.update('none'); }
+    }
+    function netTooltip({ chart: c, tooltip: tt }) {
+      const el = document.getElementById('netTip'); if (!el) return;
+      const p = tt.dataPoints?.[0];
+      if (!tt.opacity || !p) { el.hidden = true; return; }
+      const r = ngAt(Math.max(1, c.scales.x.getValueForPixel(c.$mx ?? tt.caretX))), per = t(s.period === 'month' ? 'unit.month' : 'unit.year');
+      el.innerHTML = `<div class="ct-title">${t('ngWantAt', eur(r.net), per)}</div>` + ngLines.value.filter(l => !ngHidden[l.k]).map(l => `<div class="ct-sub"><span>${esc(l.label)}</span><b>${r[l.k] == null ? '–' : eur(r[l.k])}</b></div>`).join('');
+      el.hidden = false;
+      const box = c.canvas.parentNode, w = el.offsetWidth;
+      let left = tt.caretX + 16; if (left + w > box.clientWidth) left = tt.caretX - w - 16;
+      el.style.left = Math.max(0, left) + 'px'; el.style.top = '12px';
+    }
+
     let panFrame = 0;
     const redrawSoon = () => { if (!panFrame) panFrame = requestAnimationFrame(() => { panFrame = 0; draw(true); }); };
-    const toMonthly = v => s.period === 'month' ? v : v / s.factor;
+    const toMonthly = v => s.period === 'month' ? v : v / months.value;
     function zoomBy(k, centerM = (view.min + view.max) / 2) {
       setView(centerM - (centerM - view.min) * k, centerM + (view.max - centerM) * k);
       redrawSoon();
@@ -1303,7 +1518,7 @@ const app = Vue.createApp({
         const perPx = (start.view.max - start.view.min) / (a.right - a.left);
         if (xs.length === 1 && e.pointerType === 'touch') {
           const v = valAt(xs[0]);
-          pinReadout(s.period === 'month' ? v : v * s.factor);
+          pinReadout(s.period === 'month' ? v : v * months.value);
           return;
         }
         if (xs.length === 1) {
@@ -1350,12 +1565,13 @@ const app = Vue.createApp({
     }
 
     let drawTimer = null;
-    const schedule = () => { clearTimeout(drawTimer); drawTimer = setTimeout(draw, 60); };
+    const schedule = () => { clearTimeout(drawTimer); drawTimer = setTimeout(() => { draw(); drawNet(); }, 60); };
+    watch(ngHidden, schedule);
     watch(() => JSON.stringify(s), schedule);
     watch([lang, money.shown], schedule);
     watch(() => s.children, n => { if (s.under3 > n) s.under3 = n; });
     onMounted(() => {
-      draw();
+      draw(); drawNet();
       bindPanZoom(document.getElementById('chart'));
       matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', schedule);
       // Phones fire resize when the URL bar hides on scroll; only a width change needs a redraw.
@@ -1373,8 +1589,9 @@ const app = Vue.createApp({
     return { shareState, shareLink, C, country, TaxI18n,
       money, moneyIn, moneyOut, basis, setBasis, compareHref, s, setPeriod, communes, commune, communeLabel, communesError, localRange, hasCommunes, hasRegions, vatStd, partsHint,
       combo, comboList, filtered, shown, openCombo, moveHi, pickCommune,
-      annualGross, vatShare, trapText, topText, rowDefs, rows, cur, barSegs, splitRows, raiseHtml, breakdown,
+      annualGross, vatShare, zoneNotes, rowDefs, rows, cur, barSegs, splitRows, raiseHtml, breakdown,
       heads, POLITICIANS, polName, minister, toggleMinister, setMinRole, tipHtml, tipPos, tipEl, keepTip, hideTipSoon, allSources, refSections, refLegend, polLegend, showPolitician, link,
+      freelance, employee, hasFreelance, flOver, months, tf, setStatus, home, homes, homeNote, setHome, situations, signedEur, ngLines, ngHidden, ngRows,
       eur, sym, num, int, pct, vr, NEXT_STEP, t, lang, LANGS, setLang, zoomBy, resetZoom,
     };
   },

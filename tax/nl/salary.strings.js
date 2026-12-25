@@ -2,6 +2,7 @@ window.TAX_STRINGS = {
   title: { en: `Dutch Buying Power`, nl: `Nederlandse koopkracht`, fr: `Pouvoir d'achat aux Pays-Bas` },
   eyebrow: { en: `Netherlands · 2026 · employee below AOW age`, nl: `Nederland · 2026 · werknemer onder de AOW-leeftijd`, fr: `Pays-Bas · 2026 · salarié sous l'âge de la retraite` },
   eyebrowMinister: { en: `Netherlands · 2026 · minister`, nl: `Nederland · 2026 · minister`, fr: `Pays-Bas · 2026 · ministre` },
+  'f.eyebrow': { en: `Netherlands · 2026 · freelancer below AOW age`, nl: `Nederland · 2026 · zzp'er onder de AOW-leeftijd`, fr: `Pays-Bas · 2026 · indépendant sous l'âge de la retraite` },
   lead: {
     en: `Every tax on a Dutch salary in 2026, from what your employer pays to what you can buy, with the tax credits and allowances that come and go with your pay.`,
     nl: `Alle belastingen en premies op een Nederlands loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen, met de heffingskortingen en toeslagen die meebewegen met je loon.`,
@@ -9,11 +10,10 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `You live together and are partners for tax and allowances. Each of you is taxed on your own pay. With children, the parent who earns less gets an extra credit. The allowances look at what you earn together.`,
-    nl: `Jullie wonen samen en zijn partners voor de belasting en de toeslagen. Ieder betaalt belasting op het eigen loon. Met kinderen krijgt de ouder die minder verdient een extra korting. De toeslagen kijken naar wat jullie samen verdienen.`,
-    fr: `Vous vivez ensemble et êtes partenaires pour l'impôt et les allocations. Chacun est imposé sur son propre salaire. Avec des enfants, le parent qui gagne le moins reçoit un crédit en plus. Les allocations regardent ce que vous gagnez à deux.`,
+    en: `You live together and are partners for tax and allowances. Each of you is taxed on your own income. With children, the parent who earns less gets an extra credit. The allowances look at what you earn together.`,
+    nl: `Jullie wonen samen en zijn partners voor de belasting en de toeslagen. Ieder betaalt belasting op het eigen inkomen. Met kinderen krijgt de ouder die minder verdient een extra korting. De toeslagen kijken naar wat jullie samen verdienen.`,
+    fr: `Vous vivez ensemble et êtes partenaires pour l'impôt et les allocations. Chacun est imposé sur son propre revenu. Avec des enfants, le parent qui gagne le moins reçoit un crédit en plus. Les allocations regardent ce que vous gagnez à deux.`,
   },
   includePa: { en: `Count health-care allowance and child budget`, nl: `Zorgtoeslag en kindgebonden budget meetellen`, fr: `Compter l'allocation santé et le budget enfant` },
   vatStandard: { en: `(Dutch standard rate is 21%)`, nl: `(het Nederlandse normale tarief is 21%)`, fr: `(le taux normal néerlandais est de 21%)` },
@@ -38,9 +38,9 @@ window.TAX_STRINGS = {
     fr: `Traitement de toute l'année, pécule de vacances et prime de fin d'année compris. Par défaut, le montant fixé par la loi.`,
   },
   'tip.ministerRules': {
-    en: `The Prime Minister and every minister earn €211 552 a year. A State Secretary earns €197 608. Both amounts include 8% holiday pay and the 8.3% year-end bonus. A member of the House earns €145 248 from July 2026, plus €3 533 a year for expenses, with no tax on it. They pay income tax on all their pay, with the usual tax credits. They are not employees, so they pay no WW, WIA or sickness premiums (insurance for job loss, disability and illness). The State pays the health levy (Zvw) for them. Not confirmed: whether the Zvw is paid by the State, as shown here, or taken from their pay. Their pension (Appa) and the ministers' fixed expense allowance are left out.`,
-    nl: `De minister-president en elke minister verdienen € 211.552 per jaar. Een staatssecretaris verdient € 197.608. Beide bedragen zijn inclusief 8% vakantie-uitkering en 8,3% eindejaarsuitkering. Een Tweede Kamerlid verdient € 145.248 vanaf juli 2026, plus € 3.533 per jaar voor onkosten, zonder belasting. Ze betalen loonheffing op hun hele loon, met de gewone heffingskortingen. Ze zijn geen werknemer, dus geen WW-, WIA- of Ziektewetpremie (verzekering bij werkloosheid, arbeidsongeschiktheid en ziekte). De Staat betaalt de Zvw-heffing voor hen. Niet bevestigd: of de Staat de Zvw betaalt, zoals hier, of dat die van hun loon gaat. Hun pensioen (Appa) en de vaste onkostenvergoeding van ministers zijn niet meegerekend.`,
-    fr: `Le Premier ministre et chaque ministre touchent 211 552 € par an. Un secrétaire d'État touche 197 608 €. Ces deux montants comprennent 8% de pécule de vacances et 8,3% de prime de fin d'année. Un député touche 145 248 € depuis juillet 2026, plus 3 533 € par an pour ses frais, sans impôt. Ils paient l'impôt sur tout leur traitement, avec les crédits d'impôt habituels. Ils ne sont pas salariés : pas de cotisations WW, WIA ou maladie (assurances chômage, invalidité et maladie). L'État paie pour eux la cotisation santé (Zvw). Non confirmé : si c'est l'État qui paie la Zvw, comme ici, ou si elle est retenue sur leur traitement. Leur pension (Appa) et l'indemnité de frais fixe des ministres ne sont pas comptées.`,
+    en: `The Prime Minister and every minister earn €211 552 a year. A State Secretary earns €197 608. Both amounts include 8% holiday pay and the 8.3% year-end bonus. A member of the House earns €145 248 from July 2026, plus €3 533 a year for expenses, with no tax on it. They pay income tax on all their pay, with the usual tax credits. They are not employees, so they pay no WW, WIA or sickness premiums (insurance for job loss, disability and illness). The State pays the health levy (Zvw) for them. Their pension (Appa) and the ministers' fixed expense allowance are left out.`,
+    nl: `De minister-president en elke minister verdienen € 211.552 per jaar. Een staatssecretaris verdient € 197.608. Beide bedragen zijn inclusief 8% vakantie-uitkering en 8,3% eindejaarsuitkering. Een Tweede Kamerlid verdient € 145.248 vanaf juli 2026, plus € 3.533 per jaar voor onkosten, zonder belasting. Ze betalen loonheffing op hun hele loon, met de gewone heffingskortingen. Ze zijn geen werknemer, dus geen WW-, WIA- of Ziektewetpremie (verzekering bij werkloosheid, arbeidsongeschiktheid en ziekte). De Staat betaalt de Zvw-heffing voor hen. Hun pensioen (Appa) en de vaste onkostenvergoeding van ministers zijn niet meegerekend.`,
+    fr: `Le Premier ministre et chaque ministre touchent 211 552 € par an. Un secrétaire d'État touche 197 608 €. Ces deux montants comprennent 8% de pécule de vacances et 8,3% de prime de fin d'année. Un député touche 145 248 € depuis juillet 2026, plus 3 533 € par an pour ses frais, sans impôt. Ils paient l'impôt sur tout leur traitement, avec les crédits d'impôt habituels. Ils ne sont pas salariés : pas de cotisations WW, WIA ou maladie (assurances chômage, invalidité et maladie). L'État paie pour eux la cotisation santé (Zvw). Leur pension (Appa) et l'indemnité de frais fixe des ministres ne sont pas comptées.`,
   },
   'bd.minGross': { en: `Statutory pay`, nl: `Bezoldiging`, fr: `Traitement` },
   'bd.stateCost': { en: `Total paid by the State`, nl: `Totaal betaald door de Staat`, fr: `Total payé par l'État` },
@@ -101,9 +101,9 @@ window.TAX_STRINGS = {
     fr: `14 159,37 € par mois, + 8% de pécule de vacances et 8,3% de prime de fin d'année : 197 608 € par an.`,
   },
   'polTipNote.mp': {
-    en: `€10 407.54 a month from 1 July 2026, + 8% holiday pay and an 8.3% year-end bonus: €145 248 a year. Not confirmed: this comes from salaristabel.nl, while parlement.com still shows €10 133.92 (July 2024).`,
-    nl: `€ 10.407,54 per maand vanaf 1 juli 2026, + 8% vakantie-uitkering en 8,3% eindejaarsuitkering: € 145.248 per jaar. Niet bevestigd: dit komt van salaristabel.nl, terwijl parlement.com nog € 10.133,92 toont (juli 2024).`,
-    fr: `10 407,54 € par mois depuis le 1er juillet 2026, + 8% de pécule de vacances et 8,3% de prime de fin d'année : 145 248 € par an. Non confirmé : ce chiffre vient de salaristabel.nl, alors que parlement.com affiche encore 10 133,92 € (juillet 2024).`,
+    en: `€10 407.54 a month from 1 July 2026, + 8% holiday pay and an 8.3% year-end bonus: €145 248 a year.`,
+    nl: `€ 10.407,54 per maand vanaf 1 juli 2026, + 8% vakantie-uitkering en 8,3% eindejaarsuitkering: € 145.248 per jaar.`,
+    fr: `10 407,54 € par mois depuis le 1er juillet 2026, + 8% de pécule de vacances et 8,3% de prime de fin d'année : 145 248 € par an.`,
   },
   'polTipNote.wnt': {
     en: `The Top Incomes Act (WNT) limits pay at most public bodies to €262 000 in 2026, holiday pay and pension contributions included. It was first based on what a minister earns.`,
@@ -111,9 +111,9 @@ window.TAX_STRINGS = {
     fr: `La loi sur les hauts revenus (WNT) limite la rémunération dans la plupart des organismes publics à 262 000 € en 2026, pécule de vacances et cotisations retraite compris. Elle partait à l'origine du traitement d'un ministre.`,
   },
   'polTipNote.dnb': {
-    en: `Olaf Sleijpen, president since 1 July 2025. The government allowed him up to €450 000 a year, raised with inflation. That is above the WNT cap, as an exception. What he is actually paid is not in this model.`,
-    nl: `Olaf Sleijpen, president sinds 1 juli 2025. Het kabinet gaf hem maximaal € 450.000 per jaar, meestijgend met de inflatie. Dat is boven de WNT-grens, als uitzondering. Wat hij echt krijgt, zit niet in dit model.`,
-    fr: `Olaf Sleijpen, président depuis le 1er juillet 2025. Le gouvernement lui a accordé jusqu'à 450 000 € par an, indexés sur l'inflation. C'est au-dessus du plafond WNT, par exception. Ce qu'il touche vraiment n'est pas dans ce modèle.`,
+    en: `Olaf Sleijpen, president since 1 July 2025. Paid €211 632 for the second half of 2025, or €226 849 with pension costs. The chart shows twice that, for a full year. It is above the WNT cap, as an exception.`,
+    nl: `Olaf Sleijpen, president sinds 1 juli 2025. Kreeg € 211.632 voor de tweede helft van 2025, of € 226.849 met pensioenkosten. De grafiek toont het dubbele, voor een heel jaar. Dat is boven de WNT-grens, als uitzondering.`,
+    fr: `Olaf Sleijpen, président depuis le 1er juillet 2025. Payé 211 632 € pour le second semestre 2025, ou 226 849 € avec les coûts de pension. Le graphique montre le double, pour une année entière. C'est au-dessus du plafond WNT, par exception.`,
   },
   'polTipNote.ns': {
     en: `Fixed pay of €479 730 in 2025. The top of the range adds his pension allowance, benefits and pension costs: €562 838 in total. NS is fully owned by the State.`,
@@ -129,36 +129,234 @@ window.TAX_STRINGS = {
   'src.pol.stas': { en: `Rijksoverheid: ministers' pay`, nl: `Rijksoverheid: salaris staatssecretaris`, fr: `Rijksoverheid : traitement des ministres` },
   'src.pol.mp': { en: `Salaristabel: MPs' pay 2026`, nl: `Salaristabel: salaris Tweede Kamerlid 2026`, fr: `Salaristabel : indemnité des députés 2026` },
   'src.pol.wnt': { en: `Rijksoverheid: WNT maximum 2026`, nl: `Rijksoverheid: WNT-maximum 2026`, fr: `Rijksoverheid : plafond WNT 2026` },
-  'src.pol.dnb': { en: `Rijksoverheid: DNB president appointed`, nl: `Rijksoverheid: benoeming president DNB`, fr: `Rijksoverheid : nomination du président de DNB` },
+  'src.pol.dnb': { en: `DNB annual report 2025: board pay`, nl: `DNB jaarverslag 2025: bezoldiging directie`, fr: `DNB rapport annuel 2025 : rémunération de la direction` },
   'src.pol.ns': { en: `NS annual report 2025: personnel costs`, nl: `NS jaarverslag 2025: personeelskosten`, fr: `NS rapport annuel 2025 : frais de personnel` },
-  bracketTop: { en: `top bracket`, nl: `toptarief`, fr: `tranche supérieure` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why so high between ${a} and ${b}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom zo hoog tussen ${a} en ${b}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi si élevé entre ${a} et ${b} ?` : `Que se passe-t-il aux bas salaires ?`,
+
+  // Zones on the chart
+  'zone.taxStart': { en: `Income tax starts`, nl: `Belasting begint`, fr: `Début de l'impôt` },
+  'zoneTitle.taxStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
   },
-  trapBody: {
-    en: (a, b, kgb) => b
-      ? `Once the household earns more than €29 736, the health-care allowance drops by 13.73 cents for each extra euro${kgb ? `, and the child budget (up to ${kgb} a year) by 7.6 cents` : ''}. You also pay 35.75% or 37.56% tax, and your general tax credit shrinks by 6.4 cents per euro. So of each extra euro you earn, you keep far less than half. The allowances stop at ${b}.`
-      : `From the minimum wage of ${a}, the labour credit (a tax discount for working) grows with your pay up to €45 592. That keeps your tax low. At the same time, the general tax credit starts to shrink from €29 736. Switch on the allowances to see what they add.`,
-    nl: (a, b, kgb) => b
-      ? `Zodra het gezin meer dan € 29.736 verdient, daalt de zorgtoeslag met 13,73 cent per extra euro${kgb ? `, en het kindgebonden budget (tot ${kgb} per jaar) met 7,6 cent` : ''}. Je betaalt ook 35,75% of 37,56% belasting, en je algemene heffingskorting daalt met 6,4 cent per euro. Van elke extra euro hou je dus veel minder dan de helft over. De toeslagen stoppen bij ${b}.`
-      : `Vanaf het minimumloon van ${a} groeit de arbeidskorting (een belastingkorting omdat je werkt) mee met je loon tot € 45.592. Zo blijft je belasting laag. Tegelijk begint de algemene heffingskorting te dalen vanaf € 29.736. Zet de toeslagen aan om te zien wat ze toevoegen.`,
-    fr: (a, b, kgb) => b
-      ? `Dès que le foyer gagne plus de 29 736 €, l'allocation santé baisse de 13,73 centimes par euro gagné en plus${kgb ? `, et le budget enfant (jusqu'à ${kgb} par an) de 7,6 centimes` : ''}. Vous payez aussi 35,75% ou 37,56% d'impôt, et votre crédit d'impôt général baisse de 6,4 centimes par euro. Sur chaque euro gagné en plus, vous gardez donc bien moins de la moitié. Les allocations s'arrêtent à ${b}.`
-      : `Dès le salaire minimum de ${a}, le crédit pour revenus du travail (une réduction d'impôt parce que vous travaillez) augmente avec votre salaire jusqu'à 45 592 €. Cela garde votre impôt bas. En même temps, le crédit d'impôt général commence à baisser à partir de 29 736 €. Activez les allocations pour voir ce qu'elles ajoutent.`,
+  'zoneBody.taxStart': {
+    en: (z, fl, ahk, iack) => `Below this, your tax credits cancel all your income tax: the general credit of ${ahk}${iack ? ', the labour credit and the working parents\' credit' : ' and the labour credit'}. Past ${z.from}${z.per} they no longer cover it, and you start to pay.${fl ? ' Your deductions push this point higher than for an employee. The health contribution (Zvw) is due from the first profit.' : ''}`,
+    nl: (z, fl, ahk, iack) => `Daaronder schrappen je heffingskortingen al je inkomstenbelasting: de algemene korting van ${ahk}${iack ? ', de arbeidskorting en de combinatiekorting' : ' en de arbeidskorting'}. Voorbij ${z.from}${z.per} volstaan ze niet meer en begin je te betalen.${fl ? ' Door je aftrekposten ligt dat punt hoger dan voor een werknemer. De bijdrage Zvw betaal je vanaf de eerste winst.' : ''}`,
+    fr: (z, fl, ahk, iack) => `En dessous, vos crédits d'impôt effacent tout votre impôt : le crédit général de ${ahk}${iack ? ', le crédit pour revenus du travail et le crédit pour parents qui travaillent' : ' et le crédit pour revenus du travail'}. Au-delà de ${z.from}${z.per}, ils ne suffisent plus et vous commencez à payer.${fl ? ' Vos déductions placent ce point plus haut que pour un salarié. La cotisation santé (Zvw) est due dès le premier bénéfice.' : ''}`,
   },
-  topTitle: {
-    en: (top, end) => `Why the jump between ${top} and ${end}?`,
-    nl: (top, end) => `Waarom de sprong tussen ${top} en ${end}?`,
-    fr: (top, end) => `Pourquoi la hausse entre ${top} et ${end} ?`,
+  'zone.akSlow': { en: `Labour credit stalls`, nl: `Arbeidskorting stokt`, fr: `Le crédit travail plafonne` },
+  'zoneTitle.akSlow': {
+    en: z => `Why the jump at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi le saut à ${z.from} ?`,
   },
-  topBody: {
-    en: (top, end, rate, topRate) => `Above €78 426 you pay 49.5% tax. At the same time the labour credit keeps shrinking by 6.51 cents per euro, until it's gone at €132 920. Together that takes ${rate} of each extra euro. Above that, only the ${topRate} rate is left. Your employer stops paying premiums above €79 409, so a raise costs them less from there.`,
-    nl: (top, end, rate, topRate) => `Boven € 78.426 betaal je 49,5% belasting. Tegelijk daalt de arbeidskorting nog met 6,51 cent per euro, tot ze weg is bij € 132.920. Samen gaat er ${rate} van elke extra euro af. Daarboven blijft alleen het tarief van ${topRate}. Je werkgever betaalt geen premies meer boven € 79.409, dus vanaf daar kost een loonsverhoging hem minder.`,
-    fr: (top, end, rate, topRate) => `Au-delà de 78 426 €, vous payez 49,5% d'impôt. En même temps, le crédit pour revenus du travail baisse encore de 6,51 centimes par euro, jusqu'à disparaître à 132 920 €. Ensemble, cela prend ${rate} de chaque euro en plus. Au-delà, il ne reste que le taux de ${topRate}. Votre employeur ne paie plus de cotisations au-delà de 79 409 €, donc une augmentation lui coûte moins cher à partir de là.`,
+  'zoneBody.akSlow': {
+    en: (z, at) => `Up to ${at} a year, the labour credit grows by 31 cents for each extra euro you earn, which cancels most of the tax on it. From there it grows by only 2 cents, so the tax shows in full.`,
+    nl: (z, at) => `Tot ${at} per jaar groeit de arbeidskorting met 31 cent per extra euro die je verdient. Dat heft het grootste deel van de belasting erop op. Daarna groeit ze nog maar met 2 cent, dus voel je de volle belasting.`,
+    fr: (z, at) => `Jusqu'à ${at} par an, le crédit pour revenus du travail augmente de 31 centimes par euro gagné en plus, ce qui efface presque tout l'impôt dessus. Ensuite, il n'augmente plus que de 2 centimes : l'impôt se voit en entier.`,
+  },
+  'zone.care': { en: `Health allowance shrinks`, nl: `Zorgtoeslag daalt`, fr: `L'allocation santé baisse` },
+  'zoneTitle.care': {
+    en: (z, thr, rate, couple, two) => two ? `Why do your first euros cost more?` : `Why so high between ${z.from} and ${z.to}?`,
+    nl: (z, thr, rate, couple, two) => two ? `Waarom kosten je eerste euro's meer?` : `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: (z, thr, rate, couple, two) => two ? `Pourquoi vos premiers euros coûtent-ils plus ?` : `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.care': {
+    en: (z, thr, rate, couple, two, ahk) => `The health-care allowance drops by ${rate} of every euro of ${couple ? 'joint ' : ''}taxable income above ${thr} a year.${two ? ' Your partner\'s pay counts too, so your own pay takes away what was left of it sooner.' : ''}${ahk ? ` The general tax credit starts to shrink at the same income, by ${ahk}.` : ''} At ${z.to}${z.per} the allowance is gone.`,
+    nl: (z, thr, rate, couple, two, ahk) => `De zorgtoeslag daalt met ${rate} van elke euro ${couple ? 'gezamenlijk ' : ''}belastbaar inkomen boven ${thr} per jaar.${two ? ' Het loon van je partner telt mee, dus jouw loon neemt sneller weg wat er nog van over was.' : ''}${ahk ? ` De algemene heffingskorting begint bij hetzelfde inkomen te dalen, met ${ahk}.` : ''} Bij ${z.to}${z.per} is de toeslag weg.`,
+    fr: (z, thr, rate, couple, two, ahk) => `L'allocation santé baisse de ${rate} de chaque euro de revenu imposable ${couple ? 'du couple ' : ''}au-delà de ${thr} par an.${two ? ' Le salaire de votre partenaire compte aussi : vos revenus enlèvent plus vite ce qu\'il en restait.' : ''}${ahk ? ` Le crédit d'impôt général commence à baisser au même revenu, de ${ahk}.` : ''} À ${z.to}${z.per}, l'allocation a disparu.`,
+  },
+  'zone.ahk': { en: `General credit shrinks`, nl: `Algemene korting daalt`, fr: `Le crédit général baisse` },
+  'zoneTitle.ahk': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.ahk': {
+    en: (z, at, rate, end) => `Above ${at} of taxable income a year, the general tax credit shrinks by ${rate} of each extra euro. It works like extra tax, until the credit is gone at ${end}.`,
+    nl: (z, at, rate, end) => `Boven ${at} belastbaar inkomen per jaar daalt de algemene heffingskorting met ${rate} van elke extra euro. Dat werkt als extra belasting, tot de korting weg is bij ${end}.`,
+    fr: (z, at, rate, end) => `Au-delà de ${at} de revenu imposable par an, le crédit d'impôt général baisse de ${rate} de chaque euro en plus. C'est comme un impôt en plus, jusqu'à ce que le crédit disparaisse à ${end}.`,
+  },
+  'zone.iack': { en: `Parents' credit is full`, nl: `Combinatiekorting vol`, fr: `Crédit parents au maximum` },
+  'zoneTitle.iack': {
+    en: z => `Why the jump at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi le saut à ${z.from} ?`,
+  },
+  'zoneBody.iack': {
+    en: (z, rate, max, cross) => cross ? `The working parents' credit goes to the parent who earns less. Up to here that is you, and it grows by ${rate} of each extra euro. Past ${z.from}${z.per} it goes to your partner and your raises no longer add to it.` : `The working parents' credit grows by ${rate} of each extra euro you earn. Here it reaches its maximum of ${max} a year, so a raise no longer adds to it.`,
+    nl: (z, rate, max, cross) => cross ? `De combinatiekorting gaat naar de ouder die het minst verdient. Tot hier ben jij dat, en ze groeit met ${rate} van elke extra euro. Voorbij ${z.from}${z.per} gaat ze naar je partner en brengt meer verdienen er niets meer bij.` : `De combinatiekorting groeit met ${rate} van elke extra euro die je verdient. Hier bereikt ze haar maximum van ${max} per jaar, dus meer verdienen brengt er niets meer bij.`,
+    fr: (z, rate, max, cross) => cross ? `Le crédit pour parents qui travaillent va au parent qui gagne le moins. Jusqu'ici, c'est vous, et il augmente de ${rate} de chaque euro en plus. Au-delà de ${z.from}${z.per}, il passe à votre partenaire et gagner plus n'y ajoute plus rien.` : `Le crédit pour parents qui travaillent augmente de ${rate} de chaque euro gagné en plus. Ici, il atteint son maximum de ${max} par an : gagner plus n'y ajoute plus rien.`,
+  },
+  'zone.child': { en: `Child budget shrinks`, nl: `Kindgebonden budget daalt`, fr: `Le budget enfant baisse` },
+  'zoneTitle.child': {
+    en: z => `What makes a raise costly up to ${z.to}?`,
+    nl: z => `Waarom kost meer verdienen zoveel tot ${z.to}?`,
+    fr: z => `Pourquoi gagner plus coûte-t-il cher jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.child': {
+    en: (z, max, thr, rate, couple, two) => `You get up to ${max} of child budget a year. It drops by ${rate} of every euro of ${couple ? 'joint ' : ''}taxable income above ${thr} a year${two ? ', your partner\'s pay included' : ''}. That comes on top of income tax, until nothing is left at ${z.to}${z.per}.`,
+    nl: (z, max, thr, rate, couple, two) => `Je krijgt tot ${max} kindgebonden budget per jaar. Het daalt met ${rate} van elke euro ${couple ? 'gezamenlijk ' : ''}belastbaar inkomen boven ${thr} per jaar${two ? ', het loon van je partner meegeteld' : ''}. Dat komt bovenop de inkomstenbelasting, tot er bij ${z.to}${z.per} niets meer over is.`,
+    fr: (z, max, thr, rate, couple, two) => `Vous recevez jusqu'à ${max} de budget enfant par an. Il baisse de ${rate} de chaque euro de revenu imposable ${couple ? 'du couple ' : ''}au-delà de ${thr} par an${two ? ', salaire de votre partenaire compris' : ''}. Cela s'ajoute à l'impôt, jusqu'à ce qu'il ne reste rien à ${z.to}${z.per}.`,
+  },
+  'zone.akTaper': { en: `Labour credit shrinks`, nl: `Arbeidskorting daalt`, fr: `Le crédit travail baisse` },
+  'zoneTitle.akTaper': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.akTaper': {
+    en: (z, max, rate, end, fl) => `The labour credit is at its highest here: ${max} a year. Past this ${fl ? 'profit' : 'salary'} it shrinks by ${rate} of each extra euro, until it is gone at ${end} a year.`,
+    nl: (z, max, rate, end, fl) => `De arbeidskorting staat hier op haar hoogste punt: ${max} per jaar. Voorbij ${fl ? 'deze winst' : 'dit loon'} daalt ze met ${rate} van elke extra euro, tot ze weg is bij ${end} per jaar.`,
+    fr: (z, max, rate, end, fl) => `Le crédit pour revenus du travail est ici à son maximum : ${max} par an. Au-delà de ce ${fl ? 'bénéfice' : 'salaire'}, il baisse de ${rate} de chaque euro en plus, jusqu'à disparaître à ${end} par an.`,
+  },
+  'zone.top': { en: `Top rate, then ceiling`, nl: `Toptarief, dan plafond`, fr: `Taux maximal, puis plafond` },
+  'zoneTitle.top': {
+    en: z => `Why the spike between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom de piek tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi le pic entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.top': {
+    en: (z, rate, cap) => `Two limits almost touch. At ${z.from} the top rate of ${rate} starts, while the general credit, now gone, stops shrinking. At ${z.to}, which is ${cap} a year, your employer reaches the ceiling and pays no premiums or health levy on the rest. So a raise costs them less from there.`,
+    nl: (z, rate, cap) => `Twee grenzen liggen vlak naast elkaar. Bij ${z.from} begint het toptarief van ${rate}, terwijl de algemene korting op is en dus niet meer daalt. Bij ${z.to}, dat is ${cap} per jaar, bereikt je werkgever het plafond en betaalt hij geen premies of Zvw-heffing op de rest. Vanaf daar kost opslag hem dus minder.`,
+    fr: (z, rate, cap) => `Deux limites se touchent presque. À ${z.from}, le taux maximal de ${rate} commence, alors que le crédit général, épuisé, cesse de baisser. À ${z.to}, soit ${cap} par an, votre employeur atteint le plafond et ne paie plus de cotisations sur le reste. À partir de là, une augmentation lui coûte donc moins.`,
+  },
+  'zone.topFl': { en: `Deductions save less`, nl: `Aftrek levert minder op`, fr: `Déductions moins utiles` },
+  'zoneTitle.topFl': {
+    en: z => `Why the jump at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi le saut à ${z.from} ?`,
+  },
+  'zoneBody.topFl': {
+    en: (z, top, cap) => `From this profit on, you would reach the top rate of ${top} without your business deductions. The law lets those deductions save only ${cap}, and claws back the difference. So the top rate is felt here, before your taxable income itself gets that high.`,
+    nl: (z, top, cap) => `Vanaf deze winst zou je zonder je ondernemersaftrek en vrijstelling in het toptarief van ${top} vallen. Die aftrekposten mogen je maar ${cap} opleveren, en de wet haalt het verschil terug. Je voelt het toptarief dus al hier, voor je belastbaar inkomen zelf zo hoog is.`,
+    fr: (z, top, cap) => `À partir de ce bénéfice, vous atteindriez le taux maximal de ${top} sans vos déductions professionnelles. La loi limite leur avantage à ${cap} et reprend la différence. Le taux maximal se fait donc sentir ici, avant que votre revenu imposable soit lui-même aussi élevé.`,
+  },
+  'zone.capFl': { en: `Two charges stop`, nl: `Twee heffingen stoppen`, fr: `Deux prélèvements s'arrêtent` },
+  'zoneTitle.capFl': {
+    en: z => `Why does it drop between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom daalt het tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi la baisse entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.capFl': {
+    en: (z, a, b) => `At ${a} of taxable income a year the general tax credit is gone, so it can't shrink any further. A little higher, at ${b}, the health contribution (Zvw) reaches its ceiling and nothing more is due.`,
+    nl: (z, a, b) => `Bij ${a} belastbaar inkomen per jaar is de algemene heffingskorting op, dus die kan niet verder dalen. Iets hoger, bij ${b}, bereikt de bijdrage Zvw haar plafond en komt er niets meer bij.`,
+    fr: (z, a, b) => `À ${a} de revenu imposable par an, le crédit d'impôt général est épuisé et ne peut plus baisser. Un peu plus haut, à ${b}, la cotisation santé (Zvw) atteint son plafond et n'augmente plus.`,
+  },
+  'zone.akEnd': { en: `Labour credit is gone`, nl: `Arbeidskorting is op`, fr: `Plus de crédit travail` },
+  'zoneTitle.akEnd': {
+    en: z => `Why does it drop at ${z.from}?`,
+    nl: z => `Waarom daalt het bij ${z.from}?`,
+    fr: z => `Pourquoi la baisse à ${z.from} ?`,
+  },
+  'zoneBody.akEnd': {
+    en: (z, end, rate, fl) => `At ${end} a year the labour credit is used up, so it stops shrinking. ${fl ? 'Only income tax is left on extra profit, and part of that profit stays exempt' : `Only the top rate of ${rate} is left`}. Nothing changes above this.`,
+    nl: (z, end, rate, fl) => `Bij ${end} per jaar is de arbeidskorting op, dus ze daalt niet verder. ${fl ? 'Op extra winst betaal je alleen nog inkomstenbelasting, en een deel van die winst blijft vrijgesteld' : `Alleen het toptarief van ${rate} blijft over`}. Daarboven verandert er niets meer.`,
+    fr: (z, end, rate, fl) => `À ${end} par an, le crédit pour revenus du travail est épuisé et cesse de baisser. ${fl ? 'Il ne reste que l\'impôt sur le bénéfice en plus, dont une partie reste exonérée' : `Il ne reste que le taux maximal de ${rate}`}. Rien ne change au-dessus.`,
+  },
+
+  // Freelance
+  'fl.zzp': {
+    en: `Sole trader (zzp)`,
+    nl: `Zzp'er`,
+    fr: `Indépendant (zzp)`,
+  },
+  'fl.starter': {
+    en: `Zzp, first years`,
+    nl: `Zzp-starter`,
+    fr: `Zzp, débuts`,
+  },
+  'flHint.zzp': {
+    en: `Eenmanszaak that meets the hours criterion: at least 1 225 hours a year in your business. No business expenses.`,
+    nl: `Eenmanszaak die voldoet aan het urencriterium: minstens 1.225 uur per jaar in je onderneming. Zonder beroepskosten.`,
+    fr: `Eenmanszaak qui remplit le critère d'heures : au moins 1 225 heures par an dans votre entreprise. Sans frais professionnels.`,
+  },
+  'flHint.starter': {
+    en: `Same, plus the starter's deduction: at most 3 times in your first 5 years. You also need the 1 225 hours.`,
+    nl: `Hetzelfde, plus de startersaftrek: hoogstens 3 keer in je eerste 5 jaar. Ook hier heb je 1.225 uur nodig.`,
+    fr: `Pareil, plus la déduction pour débutants : 3 fois au maximum dans vos 5 premières années. Il faut aussi les 1 225 heures.`,
+  },
+  'flTip.zzp': {
+    en: `You pay income tax on your profit, after a €1 200 self-employed deduction and a 12.7% profit exemption. Without the 1 225 hours you lose the €1 200 but keep the 12.7%.`,
+    nl: `Je betaalt inkomstenbelasting op je winst, na € 1.200 zelfstandigenaftrek en 12,7% mkb-winstvrijstelling. Zonder de 1.225 uur verlies je de € 1.200, maar hou je de 12,7%.`,
+    fr: `Vous payez l'impôt sur votre bénéfice, après une déduction de 1 200 € et une exonération de 12,7%. Sans les 1 225 heures, vous perdez les 1 200 € mais gardez les 12,7%.`,
+  },
+  'flTip.starter': {
+    en: `A starter deducts €2 123 more. You qualify if you were not self-employed in at least one of the past 5 years, and used the self-employed deduction at most twice in that time.`,
+    nl: `Een starter trekt € 2.123 extra af. Dat kan als je in minstens een van de voorbije 5 jaar geen ondernemer was en in die tijd hoogstens 2 keer zelfstandigenaftrek kreeg.`,
+    fr: `Un débutant déduit 2 123 € de plus. Il faut ne pas avoir été entrepreneur pendant au moins une des 5 dernières années, et avoir utilisé la déduction au plus 2 fois sur cette période.`,
+  },
+  'comp.zf': {
+    en: `Health contribution you pay yourself (Zvw)`,
+    nl: `Bijdrage Zvw die je zelf betaalt`,
+    fr: `Cotisation santé que vous payez vous-même (Zvw)`,
+  },
+  'bd.ent': {
+    en: `Self-employed deduction`,
+    nl: `Ondernemersaftrek`,
+    fr: `Déduction pour indépendants`,
+  },
+  'bd.mkb': {
+    en: `Profit exemption (mkb)`,
+    nl: `Mkb-winstvrijstelling`,
+    fr: `Exonération de bénéfice (mkb)`,
+  },
+  'bd.inc': {
+    en: `Taxable profit`,
+    nl: `Belastbare winst`,
+    fr: `Bénéfice imposable`,
+  },
+  'tip.ent': {
+    en: (a, b) => `${a} off your profit if you work at least 1 225 hours a year in your business (the hours criterion). It can't be more than your profit. Starters deduct ${b} on top.`,
+    nl: (a, b) => `${a} van je winst af als je minstens 1.225 uur per jaar in je onderneming werkt (het urencriterium). Het kan niet meer zijn dan je winst. Starters trekken nog ${b} extra af.`,
+    fr: (a, b) => `${a} de moins sur votre bénéfice si vous travaillez au moins 1 225 heures par an dans votre entreprise (le critère d'heures). Elle ne peut pas dépasser le bénéfice. Les débutants déduisent ${b} en plus.`,
+  },
+  'tip.mkb': {
+    en: r => `${r} of what is left after the self-employed deduction is not taxed. Every sole trader gets it, whatever hours they work.`,
+    nl: r => `${r} van wat overblijft na de ondernemersaftrek wordt niet belast. Elke ondernemer met een eenmanszaak krijgt dit, hoeveel uren die ook werkt.`,
+    fr: r => `${r} de ce qui reste après la déduction pour indépendants n'est pas imposé. Tout entrepreneur individuel y a droit, quel que soit son nombre d'heures.`,
+  },
+  'tip.inc': {
+    en: `What income tax, the health contribution and the allowances look at.`,
+    nl: `Hier kijken de inkomstenbelasting, de bijdrage Zvw en de toeslagen naar.`,
+    fr: `C'est ce que regardent l'impôt, la cotisation santé et les allocations.`,
+  },
+  'tip.zf': {
+    en: (r, cap) => `${r} of your taxable profit, up to ${cap} a year. You get a separate tax bill for it, and you can't deduct it. The premium you pay your health insurer comes on top and is not counted here.`,
+    nl: (r, cap) => `${r} van je belastbare winst, tot ${cap} per jaar. Je krijgt er een aparte aanslag voor en kunt ze niet aftrekken. De premie voor je zorgverzekeraar komt daar nog bij en is hier niet meegerekend.`,
+    fr: (r, cap) => `${r} de votre bénéfice imposable, jusqu'à ${cap} par an. Vous recevez un avis séparé, et elle n'est pas déductible. La prime de votre assureur santé s'y ajoute et n'est pas comptée ici.`,
+  },
+  'tip.adj': {
+    en: r => `Business deductions limited to ${r}`,
+    nl: r => `Aftrekposten beperkt tot ${r}`,
+    fr: r => `Déductions limitées à ${r}`,
+  },
+  'tip.irGrossFl': {
+    en: (r, at) => `Tax on your taxable profit (box 1), shown without the premium part. Above ${at}, your business deductions may save you no more than ${r}, so part of their benefit is added back.`,
+    nl: (r, at) => `Belasting op je belastbare winst (box 1), zonder het premiedeel. Boven ${at} mogen je aftrekposten je niet meer dan ${r} opleveren, dus een deel van het voordeel komt er weer bij.`,
+    fr: (r, at) => `Impôt sur votre bénéfice imposable (box 1), sans la part cotisations. Au-delà de ${at}, vos déductions ne peuvent pas rapporter plus de ${r} : une partie de l'avantage est donc reprise.`,
+  },
+  'tip.akFl': {
+    en: `For you it is based on your profit before the deductions.`,
+    nl: `Voor jou telt je winst vóór de aftrekposten.`,
+    fr: `Pour vous, c'est le bénéfice avant déductions qui compte.`,
+  },
+  'tip.netFl': {
+    en: calc => `What is left for you over the year${calc}. Turnover − health contribution − national insurance premiums − income tax after credits, + allowances if you count them.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − bijdrage Zvw − premies volksverzekeringen − inkomstenbelasting na heffingskortingen, + toeslagen als je die meetelt.`,
+    fr: calc => `Ce qu'il vous reste sur l'année${calc}. Chiffre d'affaires − cotisation santé − cotisations nationales − impôt après crédits, + allocations si vous les comptez.`,
+  },
+  'bd.wko': {
+    en: `Childcare surcharge (Wko)`,
+    nl: `Opslag kinderopvang (Wko)`,
+    fr: `Supplément garde d'enfants (Wko)`,
+  },
+  'tip.wko': {
+    en: `An extra 0.50% on top of the disability premium. It helps pay for the childcare allowance.`,
+    nl: `Een opslag van 0,50% bovenop de Aof-premie. Die betaalt mee aan de kinderopvangtoeslag.`,
+    fr: `Un supplément de 0,50% en plus de la cotisation invalidité. Il aide à payer l'allocation de garde d'enfants.`,
   },
 
   // Tax components
@@ -197,9 +395,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In the Netherlands each person is taxed on their own pay. With children, the partner who earns less gets the working parents' credit. The health-care allowance and child budget look at what the couple earns together. Here, your tax is the household's tax minus what it would pay if you earned nothing. The allowances are worked out the same way.`,
-    nl: `In Nederland betaalt ieder belasting op het eigen loon. Met kinderen krijgt de partner die minder verdient de combinatiekorting. Zorgtoeslag en kindgebonden budget kijken naar wat jullie samen verdienen. Hier is jouw belasting die van het gezin min wat het zou betalen als jij niets verdiende. De toeslagen worden op dezelfde manier berekend.`,
-    fr: `Aux Pays-Bas, chacun est imposé sur son propre salaire. Avec des enfants, le partenaire qui gagne le moins reçoit le crédit pour parents qui travaillent. L'allocation santé et le budget enfant regardent ce que le couple gagne à deux. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien. Les allocations sont calculées de la même façon.`,
+    en: `In the Netherlands each person is taxed on their own income. There is no joint return that lowers the rate, and unused credits are lost (only partners born before 1963 can still be paid the general credit). With children, the partner who earns less gets the working parents' credit. The health-care allowance and child budget look at what the couple earns together. Here, your tax is the household's tax minus what it would pay if you earned nothing. The allowances are worked out the same way.`,
+    nl: `In Nederland betaalt ieder belasting op het eigen inkomen. Samen aangifte doen verlaagt het tarief niet, en kortingen die je niet kunt gebruiken gaan verloren (alleen partners geboren vóór 1963 kunnen de algemene korting nog uitbetaald krijgen). Met kinderen krijgt de partner die minder verdient de combinatiekorting. Zorgtoeslag en kindgebonden budget kijken naar wat jullie samen verdienen. Hier is jouw belasting die van het gezin min wat het zou betalen als jij niets verdiende. De toeslagen worden op dezelfde manier berekend.`,
+    fr: `Aux Pays-Bas, chacun est imposé sur son propre revenu. Déclarer à deux ne baisse pas le taux, et les crédits inutilisés sont perdus (seuls les partenaires nés avant 1963 peuvent encore se faire verser le crédit général). Avec des enfants, le partenaire qui gagne le moins reçoit le crédit pour parents qui travaillent. L'allocation santé et le budget enfant regardent ce que le couple gagne à deux. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien. Les allocations sont calculées de la même façon.`,
   },
   'tip.paToggle': {
     en: `Two payments that depend on your income. The health-care allowance (zorgtoeslag) helps pay for the health insurance everyone must have. The child budget (kindgebonden budget) comes on top of child benefit. They are not taxes, but they act like taxes in reverse: the more you earn, the less you get. Worked out with no savings and all children under 12.`,
@@ -207,15 +405,15 @@ window.TAX_STRINGS = {
     fr: `Deux aides qui dépendent de votre revenu. L'allocation santé (zorgtoeslag) aide à payer l'assurance maladie obligatoire. Le budget enfant (kindgebonden budget) s'ajoute aux allocations familiales. Ce ne sont pas des impôts, mais elles agissent comme un impôt à l'envers : plus vous gagnez, moins vous recevez. Calculé sans épargne et avec tous les enfants de moins de 12 ans.`,
   },
   'tip.size': {
-    en: `Small: an employer whose total wages in 2024 were up to €1 082 500 pays the low disability premium, 6.27%. Mid-size and large employers pay 7.63%. The return-to-work premium (Whk) also depends on the sector and on how many of the firm's staff claimed benefits. The average, 1.52%, is used here.`,
-    nl: `Klein: een werkgever met een totale loonsom over 2024 tot € 1.082.500 betaalt de lage Aof-premie, 6,27%. Middelgrote en grote werkgevers betalen 7,63%. De Whk-premie hangt ook af van de sector en van hoeveel werknemers van het bedrijf een uitkering kregen. Hier wordt het gemiddelde gebruikt, 1,52%.`,
-    fr: `Petite : un employeur dont la masse salariale 2024 ne dépasse pas 1 082 500 € paie la cotisation invalidité basse, 6,27%. Les moyennes et grandes entreprises paient 7,63%. La cotisation Whk dépend aussi du secteur et du nombre de salariés de l'entreprise qui ont touché des indemnités. On utilise ici la moyenne, 1,52%.`,
+    en: `Small: an employer whose total wages in 2024 were up to €1 082 500 pays the low disability premium, 6.27%. Mid-size and large employers pay 7.63%. Both pay 0.50% for childcare on top. The return-to-work premium (Whk) also depends on the sector and on how many of the firm's staff claimed benefits. The average, 1.52%, is used here.`,
+    nl: `Klein: een werkgever met een totale loonsom over 2024 tot € 1.082.500 betaalt de lage Aof-premie, 6,27%. Middelgrote en grote werkgevers betalen 7,63%. Beide betalen daarbovenop 0,50% voor kinderopvang. De Whk-premie hangt ook af van de sector en van hoeveel werknemers van het bedrijf een uitkering kregen. Hier wordt het gemiddelde gebruikt, 1,52%.`,
+    fr: `Petite : un employeur dont la masse salariale 2024 ne dépasse pas 1 082 500 € paie la cotisation invalidité basse, 6,27%. Les moyennes et grandes entreprises paient 7,63%. Toutes paient en plus 0,50% pour la garde d'enfants. La cotisation Whk dépend aussi du secteur et du nombre de salariés de l'entreprise qui ont touché des indemnités. On utilise ici la moyenne, 1,52%.`,
   },
   'tip.costShort': { en: `Gross salary + what the employer pays on top for insurance and health care.`, nl: `Brutoloon + wat de werkgever er bovenop betaalt voor verzekeringen en zorg.`, fr: `Salaire brut + ce que l'employeur paie en plus pour les assurances et la santé.` },
   'tip.er': {
-    en: `Your employer pays these on top of your gross salary, on pay up to €79 409 a year. Unemployment fund 2.74% (permanent contract). Disability fund 6.27% or 7.63%. Return-to-work fund about 1.52%. Since 2013 employees pay none of these themselves.`,
-    nl: `Je werkgever betaalt deze bovenop je brutoloon, op het loon tot € 79.409 per jaar. AWf 2,74% (vast contract). Aof 6,27% of 7,63%. Whk ongeveer 1,52%. Sinds 2013 betalen werknemers hier zelf niets van.`,
-    fr: `Votre employeur les paie en plus de votre salaire brut, sur le salaire jusqu'à 79 409 € par an. Fonds chômage 2,74% (contrat à durée indéterminée). Fonds invalidité 6,27% ou 7,63%. Reprise du travail environ 1,52%. Depuis 2013, le salarié n'en paie rien lui-même.`,
+    en: `Your employer pays these on top of your gross salary, on pay up to €79 409 a year. Unemployment fund 2.74% (permanent contract). Disability fund 6.27% or 7.63%, plus 0.50% for childcare. Return-to-work fund about 1.52%. Since 2013 employees pay none of these themselves.`,
+    nl: `Je werkgever betaalt deze bovenop je brutoloon, op het loon tot € 79.409 per jaar. AWf 2,74% (vast contract). Aof 6,27% of 7,63%, plus 0,50% voor kinderopvang. Whk ongeveer 1,52%. Sinds 2013 betalen werknemers hier zelf niets van.`,
+    fr: `Votre employeur les paie en plus de votre salaire brut, sur le salaire jusqu'à 79 409 € par an. Fonds chômage 2,74% (contrat à durée indéterminée). Fonds invalidité 6,27% ou 7,63%, plus 0,50% pour la garde d'enfants. Reprise du travail environ 1,52%. Depuis 2013, le salarié n'en paie rien lui-même.`,
   },
   'tip.awf': {
     en: `Pays for unemployment benefit (WW). 2.74% for a permanent contract with fixed hours. 7.74% for flexible and temporary contracts.`,
@@ -223,9 +421,9 @@ window.TAX_STRINGS = {
     fr: `Paie les allocations de chômage (WW). 2,74% pour un contrat à durée indéterminée à horaire fixe. 7,74% pour les contrats flexibles et temporaires.`,
   },
   'tip.aof': {
-    en: `Pays for benefits when people can no longer work because of illness or disability (WIA, WAO). A 0.5% extra also pays for childcare allowance. 6.27% for small employers, 7.63% for others.`,
-    nl: `Betaalt de uitkering als mensen door ziekte of handicap niet meer kunnen werken (WIA, WAO). Een extra 0,5% betaalt ook de kinderopvangtoeslag. 6,27% voor kleine werkgevers, 7,63% voor andere.`,
-    fr: `Paie les indemnités quand on ne peut plus travailler à cause d'une maladie ou d'un handicap (WIA, WAO). Un supplément de 0,5% paie aussi l'allocation de garde d'enfants. 6,27% pour les petits employeurs, 7,63% pour les autres.`,
+    en: `Pays for benefits when people can no longer work because of illness or disability (WIA, WAO). 6.27% for small employers, 7.63% for others.`,
+    nl: `Betaalt de uitkering als mensen door ziekte of handicap niet meer kunnen werken (WIA, WAO). 6,27% voor kleine werkgevers, 7,63% voor andere.`,
+    fr: `Paie les indemnités quand on ne peut plus travailler à cause d'une maladie ou d'un handicap (WIA, WAO). 6,27% pour les petits employeurs, 7,63% pour les autres.`,
   },
   'tip.whk': {
     en: `Pays for benefits when people can only partly work (WGA), and for sick pay of temporary staff. The rate depends on the sector or the firm. 1.52% is the 2026 average.`,
@@ -324,15 +522,15 @@ window.TAX_STRINGS = {
   },
   'ref.er': {
     en: { h: `1 · Employer`, li: [
-      `On pay up to <span class="num">€79 409</span>, the employer pays: unemployment fund <span class="num">2.74%</span> (permanent contract) or 7.74% (flexible), disability fund <span class="num">6.27%</span> (small firm) or <span class="num">7.63%</span>, return-to-work fund about <span class="num">1.52%</span>.`,
+      `On pay up to <span class="num">€79 409</span>, the employer pays: unemployment fund <span class="num">2.74%</span> (permanent contract) or 7.74% (flexible), disability fund <span class="num">6.27%</span> (small firm) or <span class="num">7.63%</span>, childcare surcharge <span class="num">0.50%</span>, return-to-work fund about <span class="num">1.52%</span>.`,
       `Plus <span class="num">6.10%</span> on the same pay for health insurance (Zvw).`,
     ] },
     nl: { h: `1 · Werkgever`, li: [
-      `Op het loon tot <span class="num">€ 79.409</span> betaalt de werkgever: AWf <span class="num">2,74%</span> (vast contract) of 7,74% (flex), Aof <span class="num">6,27%</span> (klein bedrijf) of <span class="num">7,63%</span>, Whk ongeveer <span class="num">1,52%</span>.`,
+      `Op het loon tot <span class="num">€ 79.409</span> betaalt de werkgever: AWf <span class="num">2,74%</span> (vast contract) of 7,74% (flex), Aof <span class="num">6,27%</span> (klein bedrijf) of <span class="num">7,63%</span>, opslag kinderopvang <span class="num">0,50%</span>, Whk ongeveer <span class="num">1,52%</span>.`,
       `Plus <span class="num">6,10%</span> op hetzelfde loon voor de zorgverzekering (Zvw).`,
     ] },
     fr: { h: `1 · Employeur`, li: [
-      `Sur le salaire jusqu'à <span class="num">79 409 €</span>, l'employeur paie : fonds chômage <span class="num">2,74%</span> (CDI) ou 7,74% (contrat flexible), fonds invalidité <span class="num">6,27%</span> (petite entreprise) ou <span class="num">7,63%</span>, reprise du travail environ <span class="num">1,52%</span>.`,
+      `Sur le salaire jusqu'à <span class="num">79 409 €</span>, l'employeur paie : fonds chômage <span class="num">2,74%</span> (CDI) ou 7,74% (contrat flexible), fonds invalidité <span class="num">6,27%</span> (petite entreprise) ou <span class="num">7,63%</span>, garde d'enfants <span class="num">0,50%</span>, reprise du travail environ <span class="num">1,52%</span>.`,
       `Plus <span class="num">6,10%</span> sur le même salaire pour l'assurance santé (Zvw).`,
     ] },
   },
@@ -387,30 +585,47 @@ window.TAX_STRINGS = {
       `Budget enfant : <span class="num">2 580 €</span> par an et par enfant, + <span class="num">3 416 €</span> pour un parent seul, moins 7,6 centimes par euro au-delà de 29 736 € (seul) ou 39 141 € (couple).`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `5 · Freelance (zzp, eenmanszaak)`, li: [
+      `Turnover, minus <span class="num">€1 200</span> self-employed deduction (starters <span class="num">€2 123</span> more), minus <span class="num">12.7%</span> profit exemption = taxable profit. The deductions need at least 1 225 hours a year in your business. The exemption does not.`,
+      `Health contribution (Zvw): <span class="num">4.85%</span> of taxable profit, up to €79 409. Then the same income tax, premiums and credits as an employee. The labour credit looks at profit before deductions.`,
+      `Above €78 426, business deductions save at most <span class="num">37.56%</span>.`,
+    ] },
+    nl: { h: `5 · Zelfstandig (zzp, eenmanszaak)`, li: [
+      `Omzet, min <span class="num">€ 1.200</span> zelfstandigenaftrek (starters <span class="num">€ 2.123</span> extra), min <span class="num">12,7%</span> mkb-winstvrijstelling = belastbare winst. Voor de aftrek moet je minstens 1.225 uur per jaar in je onderneming werken. Voor de vrijstelling niet.`,
+      `Bijdrage Zvw: <span class="num">4,85%</span> van de belastbare winst, tot € 79.409. Daarna dezelfde belasting, premies en kortingen als een werknemer. De arbeidskorting kijkt naar de winst vóór aftrek.`,
+      `Boven € 78.426 leveren de aftrekposten hoogstens <span class="num">37,56%</span> op.`,
+    ] },
+    fr: { h: `5 · Indépendant (zzp, eenmanszaak)`, li: [
+      `Chiffre d'affaires, moins <span class="num">1 200 €</span> de déduction pour indépendants (débutants : <span class="num">2 123 €</span> de plus), moins <span class="num">12,7%</span> d'exonération = bénéfice imposable. La déduction demande au moins 1 225 heures par an dans votre entreprise. L'exonération, non.`,
+      `Cotisation santé (Zvw) : <span class="num">4,85%</span> du bénéfice imposable, jusqu'à 79 409 €. Ensuite, le même impôt, les mêmes cotisations et crédits qu'un salarié. Le crédit travail regarde le bénéfice avant déductions.`,
+      `Au-delà de 78 426 €, les déductions rapportent au plus <span class="num">37,56%</span>.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `5 · VAT on spending`, li: [
+    en: { h: `6 · VAT on spending`, li: [
       `Standard rate <span class="num">21%</span>, applied to all your net pay as if you spent all of it. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 21% that's 21 / 121 = <span class="num">17.36%</span> of what you pay.`,
     ] },
-    nl: { h: `5 · Btw op uitgaven`, li: [
+    nl: { h: `6 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">21%</span>, toegepast op je hele nettoloon alsof je alles uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw in een prijs = prijs × r / (100 + r). Bij 21% is dat 21 / 121 = <span class="num">17,36%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `5 · TVA sur les dépenses`, li: [
+    fr: { h: `6 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">21%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 21%, cela fait 21 / 121 = <span class="num">17,36%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `6 · Government and Parliament`, li: [
+    en: { h: `7 · Government and Parliament`, li: [
       `Prime Minister and ministers <span class="num">€211 552</span>, State Secretaries <span class="num">€197 608</span>, members of the House <span class="num">€145 248</span> a year, all with holiday pay and year-end bonus.`,
       `They pay income tax and national insurance premiums with the usual credits, but nothing for job-loss or disability insurance.`,
     ] },
-    nl: { h: `6 · Regering en parlement`, li: [
+    nl: { h: `7 · Regering en parlement`, li: [
       `Minister-president en ministers <span class="num">€ 211.552</span>, staatssecretarissen <span class="num">€ 197.608</span>, Tweede Kamerleden <span class="num">€ 145.248</span> per jaar, telkens met vakantie- en eindejaarsuitkering.`,
       `Ze betalen loonheffing en premies volksverzekeringen met de gewone kortingen, maar niets voor WW of arbeidsongeschiktheid.`,
     ] },
-    fr: { h: `6 · Gouvernement et Parlement`, li: [
+    fr: { h: `7 · Gouvernement et Parlement`, li: [
       `Premier ministre et ministres <span class="num">211 552 €</span>, secrétaires d'État <span class="num">197 608 €</span>, députés <span class="num">145 248 €</span> par an, pécule de vacances et prime de fin d'année compris.`,
       `Ils paient l'impôt et les cotisations nationales avec les crédits habituels, mais rien pour le chômage ni l'invalidité.`,
     ] },
@@ -441,23 +656,42 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation pour vous donner une idée. Seuls votre fiche de paie et la Belastingdienst font foi.`,
   },
 
-  'src.rates': { en: `Belastingdienst: 2026 rates and tax credits`, nl: `Belastingdienst: tarieven en heffingskortingen 2026`, fr: `Belastingdienst : barème et crédits d'impôt 2026` },
+  'src.rates': { en: `Belastingdienst: 2026 rates`, nl: `Belastingdienst: tarieven 2026`, fr: `Belastingdienst : barème 2026` },
+  'src.credits': { en: `Belastingdienst: tax credits 2026`, nl: `Belastingdienst: heffingskortingen 2026`, fr: `Belastingdienst : crédits d'impôt 2026` },
+  'src.whk': { en: `UWV: Whk premiums 2026`, nl: `UWV: gedifferentieerde premies Whk 2026`, fr: `UWV : cotisations Whk 2026` },
+  'src.ent': { en: `Belastingdienst: business deductions 2026`, nl: `Belastingdienst: ondernemersaftrek en mkb-winstvrijstelling 2026`, fr: `Belastingdienst : déductions des entrepreneurs 2026` },
+  'src.zvw': { en: `Belastingdienst: Zvw contribution 2026`, nl: `Belastingdienst: bijdrage Zvw 2026`, fr: `Belastingdienst : cotisation Zvw 2026` },
   'src.bp2026': { en: `Eerste Kamer: Belastingplan 2026`, nl: `Eerste Kamer: Belastingplan 2026`, fr: `Eerste Kamer : Belastingplan 2026` },
-  'src.premies': { en: `Randstad: national insurance premiums 2026`, nl: `Randstad: premies volksverzekeringen 2026`, fr: `Randstad : cotisations nationales 2026` },
-  'src.lonen': { en: `Van Oers: Special Lonen 2026 (employer rates)`, nl: `Van Oers: Special Lonen 2026`, fr: `Van Oers : Special Lonen 2026 (taux patronaux)` },
+  'src.premies': { en: `Belastingdienst: national insurance premiums 2026`, nl: `Belastingdienst: premies volksverzekeringen 2026`, fr: `Belastingdienst : cotisations nationales 2026` },
+  'src.lonen': { en: `Belastingdienst: payroll rates 2026`, nl: `Belastingdienst: tarieven loonheffingen 2026`, fr: `Belastingdienst : taux sur les salaires 2026` },
   'src.zt': { en: `Belastingdienst: health-care allowance 2026`, nl: `Belastingdienst: hoeveel zorgtoeslag`, fr: `Belastingdienst : allocation santé 2026` },
-  'src.kgb': { en: `AFAS: child budget 2026 parameters`, nl: `AFAS: kengetallen kindgebonden budget 2026`, fr: `AFAS : paramètres du budget enfant 2026` },
+  'src.kgb': { en: `Staatscourant 2025, 43553: child budget 2026`, nl: `Staatscourant 2025, 43553: kindgebonden budget 2026`, fr: `Staatscourant 2025, 43553 : budget enfant 2026` },
   'src.wml': { en: `Rijksoverheid: minimum wage`, nl: `Rijksoverheid: bedragen minimumloon`, fr: `Rijksoverheid : salaire minimum` },
-  'src.modaal': { en: `CPB: MEV 2026 (modal wage)`, nl: `CPB: MEV 2026 (modaal inkomen)`, fr: `CPB : MEV 2026 (salaire modal)` },
+  'src.modaal': { en: `Salaristabel: modal wage 2026 (CPB forecast)`, nl: `Salaristabel: modaal inkomen 2026 (raming CPB)`, fr: `Salaristabel : salaire modal 2026 (prévision CPB)` },
   'src.vat': { en: `Belastingdienst: VAT rates`, nl: `Belastingdienst: btw-tarieven`, fr: `Belastingdienst : taux de TVA` },
   'src.minSal': { en: `Rijksoverheid on ministers' pay`, nl: `Rijksoverheid over het salaris van ministers`, fr: `Rijksoverheid sur le traitement des ministres` },
   'src.mpPay': { en: `Salaristabel: MPs' pay 2026`, nl: `Salaristabel: salaris Tweede Kamerlid 2026`, fr: `Salaristabel : indemnité des députés 2026` },
 
   // Known gaps
-  'gap.kgbSource': {
-    en: `The child budget amounts (€2 580 per child, €3 416 extra for a single parent, 7.60 cents lost per euro) come from a payroll software company (AFAS), not from the official allowance office (Dienst Toeslagen).`,
-    nl: `De bedragen van het kindgebonden budget (€ 2.580 per kind, € 3.416 extra voor een alleenstaande ouder, 7,60 cent minder per euro) komen van een maker van salarissoftware (AFAS), niet van de Dienst Toeslagen.`,
-    fr: `Les montants du budget enfant (2 580 € par enfant, 3 416 € en plus pour un parent seul, 7,60 centimes perdus par euro) viennent d'un éditeur de logiciel de paie (AFAS), pas de l'office officiel des allocations (Dienst Toeslagen).`,
+  'gap.freelance': {
+    en: `Freelance: we assume the tax office accepts you as an entrepreneur and that you meet the hours criterion (1 225 hours a year). If not, the self-employed deduction falls away. Unused deductions from earlier years, investment deductions and working through your own company (bv) are not calculated.`,
+    nl: `Zelfstandigen: we gaan ervan uit dat de Belastingdienst je als ondernemer ziet en dat je aan het urencriterium voldoet (1.225 uur per jaar). Anders vervalt de zelfstandigenaftrek. Niet berekend: niet-gebruikte aftrek uit eerdere jaren, investeringsaftrek en werken via een eigen bv.`,
+    fr: `Indépendants : on suppose que le fisc vous reconnaît comme entrepreneur et que vous remplissez le critère d'heures (1 225 heures par an). Sinon, la déduction pour indépendants disparaît. Pas calculés : les déductions non utilisées des années passées, les déductions pour investissement et le travail via votre propre société (bv).`,
+  },
+  'gap.flInsurance': {
+    en: `A freelancer has no unemployment or disability cover and builds up no work pension. Private disability insurance and pension savings are not counted, though they are often tax-deductible.`,
+    nl: `Een zelfstandige is niet verzekerd tegen werkloosheid of arbeidsongeschiktheid en bouwt geen werkpensioen op. Een eigen arbeidsongeschiktheidsverzekering en pensioensparen zijn niet meegerekend, al zijn ze vaak aftrekbaar.`,
+    fr: `Un indépendant n'est pas couvert contre le chômage ou l'invalidité et n'a pas de retraite d'entreprise. L'assurance invalidité privée et l'épargne retraite ne sont pas comptées, même si elles sont souvent déductibles.`,
+  },
+  'gap.payout': {
+    en: `A partner without income who was born before 1963 can still be paid the general credit (up to €3 115). That is not calculated.`,
+    nl: `Een partner zonder inkomen die geboren is vóór 1963 kan de algemene heffingskorting nog uitbetaald krijgen (tot € 3.115). Dat is niet berekend.`,
+    fr: `Un partenaire sans revenu né avant 1963 peut encore se faire verser le crédit général (jusqu'à 3 115 €). Ce n'est pas calculé.`,
+  },
+  'gap.next2027': {
+    en: `Decided for 2027, not used here: income tax of 35.84% up to €39 337 and 38.02% up to €80 819, a self-employed deduction of €900, and a minimum wage of €15.29 an hour.`,
+    nl: `Beslist voor 2027, hier niet gebruikt: inkomstenbelasting van 35,84% tot € 39.337 en 38,02% tot € 80.819, een zelfstandigenaftrek van € 900 en een minimumloon van € 15,29 per uur.`,
+    fr: `Décidé pour 2027, pas utilisé ici : un impôt de 35,84% jusqu'à 39 337 € et de 38,02% jusqu'à 80 819 €, une déduction pour indépendants de 900 € et un salaire minimum de 15,29 € de l'heure.`,
   },
   'gap.kidsUnder12': {
     en: `Every child counts as under 12. So the extra child budget from age 12 (€724) and 16 (€964) is not added. And the working parents' credit is always given, though in reality it needs a child under 12.`,
@@ -465,14 +699,9 @@ window.TAX_STRINGS = {
     fr: `Chaque enfant compte comme ayant moins de 12 ans. Le budget enfant en plus à partir de 12 ans (724 €) et 16 ans (964 €) n'est donc pas ajouté. Et le crédit pour parents qui travaillent est toujours accordé, alors qu'en réalité il faut un enfant de moins de 12 ans.`,
   },
   'gap.toeslagenTest': {
-    en: `The health-care allowance and child budget are worked out on gross pay for a full year. Not taken into account: the limit on savings, pension contributions that lower the income they look at, and getting them for only part of the year.`,
-    nl: `Zorgtoeslag en kindgebonden budget worden berekend op het brutoloon voor een volledig jaar. Niet meegenomen: de grens voor spaargeld, pensioenpremies die het inkomen verlagen waar ze naar kijken, en recht voor maar een deel van het jaar.`,
-    fr: `L'allocation santé et le budget enfant sont calculés sur le salaire brut d'une année entière. Pas pris en compte : la limite d'épargne, les cotisations de pension qui réduisent le revenu regardé, et le droit sur une partie de l'année seulement.`,
-  },
-  'gap.aofWko': {
-    en: `We assume the disability premium (Aof) of 6.27% or 7.63% already includes the 0.50% extra for childcare (Wko).`,
-    nl: `We nemen aan dat de Aof-premie van 6,27% of 7,63% de extra 0,50% voor de kinderopvang (Wko) al bevat.`,
-    fr: `On suppose que la cotisation invalidité (Aof) de 6,27% ou 7,63% comprend déjà le supplément de 0,50% pour la garde d'enfants (Wko).`,
+    en: `The health-care allowance and child budget are worked out on gross pay (or taxable profit) for a full year. Not taken into account: the limit on savings, pension contributions that lower the income they look at, and getting them for only part of the year.`,
+    nl: `Zorgtoeslag en kindgebonden budget worden berekend op het brutoloon (of de belastbare winst) voor een volledig jaar. Niet meegenomen: de grens voor spaargeld, pensioenpremies die het inkomen verlagen waar ze naar kijken, en recht voor maar een deel van het jaar.`,
+    fr: `L'allocation santé et le budget enfant sont calculés sur le salaire brut (ou le bénéfice imposable) d'une année entière. Pas pris en compte : la limite d'épargne, les cotisations de pension qui réduisent le revenu regardé, et le droit sur une partie de l'année seulement.`,
   },
   'gap.whkAverage': {
     en: `The return-to-work premium (Whk) uses one average rate, 1.52% (0.96% for partial disability WGA plus 0.56% for sickness). In reality each employer gets its own rate, based on its sector or on how many of its staff claimed benefits.`,
@@ -485,24 +714,19 @@ window.TAX_STRINGS = {
     fr: `La cotisation chômage (AWf) utilise le taux bas de 2,74%, qui vaut pour un contrat écrit à durée indéterminée. Les contrats flexibles paient 7,74%.`,
   },
   'gap.minWageYear': {
-    en: `The minimum wage line uses the January rate, €14.71 an hour at 40 hours a week, for the whole year. It goes up to €14.99 on 1 July 2026.`,
-    nl: `De lijn van het minimumloon gebruikt het januaribedrag, € 14,71 per uur bij 40 uur per week, voor het hele jaar. Het stijgt naar € 14,99 op 1 juli 2026.`,
-    fr: `La ligne du salaire minimum utilise le taux de janvier, 14,71 € de l'heure à 40 heures par semaine, pour toute l'année. Il passe à 14,99 € le 1er juillet 2026.`,
+    en: `The minimum wage line uses the rate since 1 July 2026, €14.99 an hour, at 40 hours a week for a whole year. It was €14.71 until June.`,
+    nl: `De lijn van het minimumloon gebruikt het bedrag sinds 1 juli 2026, € 14,99 per uur, bij 40 uur per week voor een heel jaar. Tot juni was het € 14,71.`,
+    fr: `La ligne du salaire minimum utilise le taux depuis le 1er juillet 2026, 14,99 € de l'heure, à 40 heures par semaine sur une année entière. Il était de 14,71 € jusqu'en juin.`,
   },
   'gap.meanWage': {
     en: `The modal wage (the most common one) of €48 000 is the CPB forecast for 2026, taken from other websites. The mean wage is a rough guess: modal divided by 0.79, about €60 750.`,
     nl: `Het modale loon (het meest voorkomende) van € 48.000 is de CPB-raming voor 2026, overgenomen van andere websites. Het gemiddelde loon is een ruwe schatting: modaal gedeeld door 0,79, zo'n € 60.750.`,
     fr: `Le salaire modal (le plus courant) de 48 000 € est la prévision 2026 du CPB, reprise d'autres sites. Le salaire moyen est une estimation grossière : le modal divisé par 0,79, environ 60 750 €.`,
   },
-  'gap.politicianZvw': {
-    en: `For ministers and MPs, the 6.10% health levy (Zvw) is counted as paid by the State. It might instead be taken from their own pay, which would lower their net.`,
-    nl: `Voor ministers en Kamerleden telt de Zvw van 6,10% als betaald door de Staat. Misschien gaat die in werkelijkheid van hun eigen loon af, wat hun netto verlaagt.`,
-    fr: `Pour les ministres et les députés, la cotisation santé Zvw de 6,10% est comptée comme payée par l'État. Elle pourrait au contraire être retenue sur leur traitement, ce qui réduirait leur net.`,
-  },
   'gap.mpPay': {
-    en: `MPs' pay of €145 248 a year (€10 407.54 a month from July 2026) comes from salaristabel.nl. The parliament's own site still shows €10 133.92 since July 2024.`,
-    nl: `Het Kamerlidsalaris van € 145.248 per jaar (€ 10.407,54 per maand vanaf juli 2026) komt van salaristabel.nl. parlement.com toont nog € 10.133,92 sinds juli 2024.`,
-    fr: `L'indemnité des députés de 145 248 € par an (10 407,54 € par mois depuis juillet 2026) vient de salaristabel.nl. Le site du parlement affiche encore 10 133,92 € depuis juillet 2024.`,
+    en: `MPs' pay of €10 407.54 a month (July 2026) and the €3 533 for expenses come from salaristabel.nl, not from an official page. The raise matches the one ministers and senators got.`,
+    nl: `Het Kamerlidsalaris van € 10.407,54 per maand (juli 2026) en de € 3.533 voor onkosten komen van salaristabel.nl, niet van een officiële pagina. De verhoging klopt met die van ministers en Eerste Kamerleden.`,
+    fr: `L'indemnité des députés de 10 407,54 € par mois (juillet 2026) et les 3 533 € de frais viennent de salaristabel.nl, pas d'une page officielle. La hausse correspond à celle des ministres et des sénateurs.`,
   },
   'gap.politicianExtras': {
     en: `Not counted: politicians' pension (Appa), the ministers' fixed expense allowance and other perks.`,
@@ -510,9 +734,9 @@ window.TAX_STRINGS = {
     fr: `Non comptés : la pension des élus (Appa), l'indemnité de frais fixe des ministres et les autres avantages.`,
   },
   'gap.dnbPay': {
-    en: `The central bank president's €450 000 is the most he may earn, announced when he was appointed in 2025. It is not what he is actually paid.`,
-    nl: `De € 450.000 van de DNB-president is het maximum dat hij mag verdienen, gemeld bij zijn benoeming in 2025. Het is niet wat hij echt krijgt.`,
-    fr: `Les 450 000 € du président de la banque centrale sont le maximum qu'il peut gagner, annoncé à sa nomination en 2025. Ce n'est pas ce qu'il touche vraiment.`,
+    en: `The central bank president's pay is the second half of 2025, doubled. The 2026 amount is not published yet.`,
+    nl: `Het loon van de DNB-president is dat van de tweede helft van 2025, maal twee. Het bedrag voor 2026 is nog niet gepubliceerd.`,
+    fr: `La rémunération du président de la banque centrale est celle du second semestre 2025, doublée. Le montant 2026 n'est pas encore publié.`,
   },
   'gap.notIncl': {
     en: `Not counted: pension contributions, your own health insurance, the 30% tax break for people hired from abroad, rent and childcare allowances and child benefit (see "What's not included").`,

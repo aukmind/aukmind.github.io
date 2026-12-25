@@ -1,19 +1,19 @@
 window.TAX_STRINGS = {
   title: { en: `British Buying Power`, nl: `Britse koopkracht`, fr: `Pouvoir d'achat au Royaume-Uni` },
   eyebrow: { en: `United Kingdom · tax year 2026/27 · employee`, nl: `Verenigd Koninkrijk · belastingjaar 2026/27 · werknemer`, fr: `Royaume-Uni · année fiscale 2026/27 · salarié` },
+  'f.eyebrow': { en: `United Kingdom · tax year 2026/27 · freelancer`, nl: `Verenigd Koninkrijk · belastingjaar 2026/27 · zelfstandige`, fr: `Royaume-Uni · année fiscale 2026/27 · indépendant` },
   eyebrowMinister: { en: `United Kingdom · tax year 2026/27 · minister`, nl: `Verenigd Koninkrijk · belastingjaar 2026/27 · minister`, fr: `Royaume-Uni · année fiscale 2026/27 · ministre` },
   lead: {
-    en: `Every tax on a UK salary from 6 April 2026 to 5 April 2027, from what your employer pays to what you can buy. England, Wales, Northern Ireland and Scotland.`,
-    nl: `Alle belastingen op een Brits loon van 6 april 2026 tot 5 april 2027, van wat je werkgever betaalt tot wat jij ermee kunt kopen. Engeland, Wales, Noord-Ierland en Schotland.`,
-    fr: `Tous les prélèvements sur un salaire britannique du 6 avril 2026 au 5 avril 2027, de ce que paie votre employeur à ce que vous pouvez acheter. Angleterre, pays de Galles, Irlande du Nord et Écosse.`,
+    en: `Every tax on a UK salary or freelance income from 6 April 2026 to 5 April 2027, from what your employer or client pays to what you can buy. England, Wales, Northern Ireland and Scotland.`,
+    nl: `Alle belastingen op een Brits loon of zelfstandig inkomen van 6 april 2026 tot 5 april 2027, van wat je werkgever of klant betaalt tot wat jij ermee kunt kopen. Engeland, Wales, Noord-Ierland en Schotland.`,
+    fr: `Tous les prélèvements sur un salaire ou un revenu d'indépendant britannique du 6 avril 2026 au 5 avril 2027, de ce que paie votre employeur ou client à ce que vous pouvez acheter. Angleterre, pays de Galles, Irlande du Nord et Écosse.`,
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
   coupleHint: {
-    en: `Living together. Each partner pays their own income tax, but Universal Credit and the Child Benefit charge look at the couple's income. The Marriage Allowance option assumes you are married or civil partners.`,
-    nl: `Samenwonend. Elke partner betaalt zijn eigen inkomstenbelasting, maar Universal Credit en de heffing op kinderbijslag kijken naar het inkomen van het koppel. De optie Marriage Allowance gaat uit van een huwelijk of geregistreerd partnerschap.`,
-    fr: `En couple. Chacun paie son propre impôt, mais l'Universal Credit et la taxe sur les allocations familiales regardent le revenu du couple. L'option Marriage Allowance suppose un mariage ou un partenariat civil.`,
+    en: `Married or civil partners. Each of you pays your own income tax, but part of an unused tax-free amount can move to the other (Marriage Allowance). Universal Credit and the Child Benefit charge look at the couple.`,
+    nl: `Gehuwd of geregistreerd partner. Elk betaalt zijn eigen inkomstenbelasting, maar een deel van een ongebruikte belastingvrije som kan naar de ander (Marriage Allowance). Universal Credit en de heffing op kinderbijslag kijken naar het koppel.`,
+    fr: `Mariés ou partenaires civils. Chacun paie son propre impôt, mais une partie d'une part sans impôt inutilisée peut passer à l'autre (Marriage Allowance). L'Universal Credit et la taxe sur les allocations familiales regardent le couple.`,
   },
   includePa: { en: `Count Universal Credit`, nl: `Universal Credit meetellen`, fr: `Compter l'Universal Credit` },
   region: { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
@@ -41,9 +41,9 @@ window.TAX_STRINGS = {
     fr: `Salaire annuel de député + salaire de ministre pris. Par défaut, le montant fixé par la loi.`,
   },
   'tip.ministerRules': {
-    en: `Ministers in the House of Commons are MPs first: £98,599 a year, paid by IPSA (the body that sets MPs' pay), plus a minister's salary. Since 2008 every Prime Minister has kept ministers on frozen amounts below what the law allows (Prime Minister £75,440 of £83,837, Cabinet £67,505 of £75,170, Minister of State £31,680 of £36,045, Under-Secretary £22,375 of £25,882). All of it is taxed like a salary: income tax through the payroll (PAYE) and normal National Insurance (Class 1). Their pension contributions to the Parliamentary Contributory Pension Fund are taken before tax. Not confirmed: the 11.09% members pay and the 12.9% the Treasury pays (last published figures).`,
-    nl: `Ministers in het Lagerhuis zijn eerst parlementslid: £ 98.599 per jaar, betaald door IPSA (de instantie die het loon van parlementsleden vastlegt), plus een ministersloon. Sinds 2008 houdt elke premier de ministers op bevroren bedragen onder wat de wet toelaat (premier £ 75.440 van £ 83.837, kabinet £ 67.505 van £ 75.170, Minister of State £ 31.680 van £ 36.045, onderstaatssecretaris £ 22.375 van £ 25.882). Alles wordt belast als loon: inkomstenbelasting via de loonlijst (PAYE) en gewone National Insurance (Class 1). Hun pensioenbijdragen aan het Parliamentary Contributory Pension Fund gaan eraf voor de belasting. Niet bevestigd: de 11,09% die leden betalen en de 12,9% die de schatkist betaalt (laatst gepubliceerde cijfers).`,
-    fr: `Les ministres de la Chambre des communes sont d'abord députés : 98 599 £ par an, versés par l'IPSA (l'organisme qui fixe le salaire des députés), plus un salaire de ministre. Depuis 2008, chaque Premier ministre garde les ministres sur des montants gelés, sous ce que permet la loi (Premier ministre 75 440 £ sur 83 837 £, Cabinet 67 505 £ sur 75 170 £, Minister of State 31 680 £ sur 36 045 £, sous-secrétaire 22 375 £ sur 25 882 £). Tout est imposé comme un salaire : impôt via la paie (PAYE) et National Insurance normale (classe 1). Leurs cotisations au Parliamentary Contributory Pension Fund sont retenues avant impôt. Non confirmé : les 11,09% payés par les membres et les 12,9% payés par le Trésor (derniers chiffres publiés).`,
+    en: `Ministers in the House of Commons are MPs first: £98,599 a year, paid by IPSA (the body that sets MPs' pay), plus a minister's salary. Since 2008 every Prime Minister has kept ministers on frozen amounts below what the law allows (Prime Minister £75,440 of £83,837, Cabinet £67,505 of £75,170, Minister of State £31,680 of £36,045, Under-Secretary £22,375 of £25,882). All of it is taxed like a salary: income tax through the payroll (PAYE) and normal National Insurance (Class 1). Their pension contributions to the Parliamentary Contributory Pension Fund are taken before tax. MPs pay 11.09%. The 12.9% the Treasury pays is the last published figure.`,
+    nl: `Ministers in het Lagerhuis zijn eerst parlementslid: £ 98.599 per jaar, betaald door IPSA (de instantie die het loon van parlementsleden vastlegt), plus een ministersloon. Sinds 2008 houdt elke premier de ministers op bevroren bedragen onder wat de wet toelaat (premier £ 75.440 van £ 83.837, kabinet £ 67.505 van £ 75.170, Minister of State £ 31.680 van £ 36.045, onderstaatssecretaris £ 22.375 van £ 25.882). Alles wordt belast als loon: inkomstenbelasting via de loonlijst (PAYE) en gewone National Insurance (Class 1). Hun pensioenbijdragen aan het Parliamentary Contributory Pension Fund gaan eraf voor de belasting. Parlementsleden betalen 11,09%. De 12,9% die de schatkist betaalt, is het laatst gepubliceerde cijfer.`,
+    fr: `Les ministres de la Chambre des communes sont d'abord députés : 98 599 £ par an, versés par l'IPSA (l'organisme qui fixe le salaire des députés), plus un salaire de ministre. Depuis 2008, chaque Premier ministre garde les ministres sur des montants gelés, sous ce que permet la loi (Premier ministre 75 440 £ sur 83 837 £, Cabinet 67 505 £ sur 75 170 £, Minister of State 31 680 £ sur 36 045 £, sous-secrétaire 22 375 £ sur 25 882 £). Tout est imposé comme un salaire : impôt via la paie (PAYE) et National Insurance normale (classe 1). Leurs cotisations au Parliamentary Contributory Pension Fund sont retenues avant impôt. Les députés paient 11,09%. Les 12,9% payés par le Trésor sont le dernier chiffre publié.`,
   },
   'bd.minGross': { en: `Taxable pay (MP + ministerial salary)`, nl: `Belastbaar loon (parlementslid + minister)`, fr: `Rémunération (député + ministre)` },
   'bd.minEr': { en: `State NI and pension contributions`, nl: `NI- en pensioenbijdragen van de staat`, fr: `NI et retraite payées par l'État` },
@@ -92,7 +92,11 @@ window.TAX_STRINGS = {
   'polTitle.corp': { en: `Heads of state-owned companies, gross pay`, nl: `Topmensen van staatsbedrijven, brutoloon`, fr: `Dirigeants d'entreprises publiques, rémunération brute` },
   'pol.boe': { en: `Governor, Bank of England`, nl: `Gouverneur, Bank of England`, fr: `Gouverneur de la Banque d'Angleterre` },
   'pol.hs2': { en: `CEO, HS2 Ltd`, nl: `CEO, HS2 Ltd`, fr: `Directeur général de HS2 Ltd` },
-  'pol.nr': { en: `CEO, Network Rail (until October 2025)`, nl: `CEO, Network Rail (tot oktober 2025)`, fr: `Directeur général de Network Rail (jusqu'en octobre 2025)` },
+  'pol.nr': {
+    en: `CEO, Network Rail`,
+    nl: `CEO, Network Rail`,
+    fr: `Directeur général de Network Rail`,
+  },
   'polNote.minister': {
     en: `MP salary + minister's salary taken, normal National Insurance, 11.09% to the pension before tax, taxed like a salary. Official homes are not counted. The head shows which employee salary would leave the same net pay, with your household; the dot shows what they really earn before tax.`,
     nl: `Loon parlementslid + opgenomen ministersloon, gewone National Insurance, 11,09% naar het pensioen voor de belasting, belast als loon. Ambtswoningen tellen niet mee. Het hoofdje toont welk werknemersloon hetzelfde netto zou opleveren, met jouw gezin; het bolletje toont wat ze echt verdienen voor belastingen.`,
@@ -114,9 +118,9 @@ window.TAX_STRINGS = {
     fr: `Salaire 600 000 £ en 2025/26. Le haut de la fourchette ajoute 60 000 £ de retraite et des avantages imposés : 660 081 £ au total. Pas de bonus.`,
   },
   'polTipNote.nr': {
-    en: `Salary £590,000 in 2024/25, £593,000 with perks. He turned down every bonus and raise. Jeremy Westlake took over in October 2025; his pay as boss isn't published yet.`,
-    nl: `Loon £ 590.000 in 2024/25, £ 593.000 met extraatjes. Hij weigerde elke bonus en opslag. Jeremy Westlake nam in oktober 2025 over; zijn loon als topman is nog niet gepubliceerd.`,
-    fr: `Salaire 590 000 £ en 2024/25, 593 000 £ avec les avantages. Il a refusé toute prime et hausse. Jeremy Westlake lui a succédé en octobre 2025 ; sa rémunération de patron n'est pas encore publiée.`,
+    en: `Salary £478,000 in 2025/26, partly as finance director. Chief executive since 18 October 2025. The top of the range adds £47,000 of bonus, £43,000 of pension and £13,000 of perks: £581,000 in total.`,
+    nl: `Loon £ 478.000 in 2025/26, deels als financieel directeur. CEO sinds 18 oktober 2025. De bovenkant van de vork telt £ 47.000 bonus, £ 43.000 pensioen en £ 13.000 extraatjes mee: samen £ 581.000.`,
+    fr: `Salaire 478 000 £ en 2025/26, en partie comme directeur financier. Directeur général depuis le 18 octobre 2025. Le haut de la fourchette ajoute 47 000 £ de prime, 43 000 £ de retraite et 13 000 £ d'avantages : 581 000 £ au total.`,
   },
   polNote: {
     en: links => `Point at a name to see details, click it to zoom in. Yearly pay before tax, placed on the chart as yearly ÷ 12. Ministers and MPs are placed where an employee would take home the same net pay; the others are placed at their pay before tax. Ministers take less than the law allows, see ${links}.`,
@@ -130,35 +134,162 @@ window.TAX_STRINGS = {
   'src.pol.mp': { en: `IPSA: MPs' pay 2026-27`, nl: `IPSA: loon parlementsleden 2026-27`, fr: `IPSA : salaire des députés 2026-27` },
   'src.pol.boe': { en: `Bank of England: annual report 2026`, nl: `Bank of England: jaarverslag 2026`, fr: `Banque d'Angleterre : rapport annuel 2026` },
   'src.pol.hs2': { en: `HS2 Ltd: annual report 2025-26`, nl: `HS2 Ltd: jaarverslag 2025-26`, fr: `HS2 Ltd : rapport annuel 2025-26` },
-  'src.pol.nr': { en: `Network Rail: remuneration report 2025`, nl: `Network Rail: remuneratieverslag 2025`, fr: `Network Rail : rapport sur les rémunérations 2025` },
-  bracketTop: { en: `tax-free amount lost`, nl: `belastingvrije som verloren`, fr: `perte de la part sans impôt` },
+  'src.pol.nr': {
+    en: `Companies House: Network Rail Ltd accounts to March 2026`,
+    nl: `Companies House: rekeningen Network Rail Ltd tot maart 2026`,
+    fr: `Companies House : comptes de Network Rail Ltd à mars 2026`,
+  },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: {
-    en: (a, b) => b ? `Why so high between ${a} and ${b}?` : `What happens at low pay?`,
-    nl: (a, b) => b ? `Waarom zo hoog tussen ${a} en ${b}?` : `Wat gebeurt er bij een laag loon?`,
-    fr: (a, b) => b ? `Pourquoi si élevé entre ${a} et ${b} ?` : `Que se passe-t-il aux bas salaires ?`,
+  'zone.uc': {
+    en: `Universal Credit shrinks`,
+    nl: `Universal Credit krimpt`,
+    fr: `Universal Credit en baisse`,
   },
-  trapBody: {
-    en: (a, b, scp) => b
-      ? `Universal Credit adds money to low pay. For each extra pound you take home, you lose 55p of it. Above £12,570 you also pay 20% income tax and 8% National Insurance, so each extra pound you earn leaves you about 32p: like a tax of nearly 68%. It ends at ${b}.${scp ? ` In Scotland, the Scottish Child Payment (${scp} a year for your children) stops all at once when Universal Credit reaches zero.` : ''}`
-      : `Without Universal Credit (switched off, or nothing for your household from the minimum wage of ${a}), on low pay only your employer pays National Insurance until £12,570. Above that, you pay 8% National Insurance and 20% income tax.`,
-    nl: (a, b, scp) => b
-      ? `Universal Credit vult lage lonen aan. Per extra pond dat je netto overhoudt, verlies je er 55 pence van. Boven £ 12.570 betaal je ook 20% inkomstenbelasting en 8% National Insurance, dus van elk extra pond dat je verdient hou je ongeveer 32 pence over: alsof je bijna 68% belasting betaalt. Het stopt bij ${b}.${scp ? ` In Schotland valt de Scottish Child Payment (${scp} per jaar voor je kinderen) in één keer weg wanneer Universal Credit nul wordt.` : ''}`
-      : `Zonder Universal Credit (uitgeschakeld, of niets voor jouw gezin vanaf het minimumloon van ${a}) betaalt bij een laag loon alleen je werkgever National Insurance tot £ 12.570. Daarboven betaal jij 8% National Insurance en 20% inkomstenbelasting.`,
-    fr: (a, b, scp) => b
-      ? `L'Universal Credit complète les bas salaires. Pour chaque livre nette en plus, vous en perdez 55 pence. Au-delà de 12 570 £, vous payez aussi 20% d'impôt et 8% de National Insurance : chaque livre gagnée en plus ne vous laisse qu'environ 32 pence, comme un impôt de près de 68%. Cela s'arrête à ${b}.${scp ? ` En Écosse, le Scottish Child Payment (${scp} par an pour vos enfants) disparaît d'un coup quand l'Universal Credit tombe à zéro.` : ''}`
-      : `Sans Universal Credit (désactivé, ou rien pour votre foyer dès le salaire minimum de ${a}), sur un bas salaire seul votre employeur paie la National Insurance jusqu'à 12 570 £. Au-delà, vous payez 8% de National Insurance et 20% d'impôt.`,
+  'zoneTitle.uc': {
+    en: z => `Why so high up to ${z.to}?`,
+    nl: z => `Waarom zo hoog tot ${z.to}?`,
+    fr: z => `Pourquoi si élevé jusqu'à ${z.to} ?`,
   },
-  topTitle: {
-    en: (top, end) => `Why the jump between ${top} and ${end}?`,
-    nl: (top, end) => `Waarom de sprong tussen ${top} en ${end}?`,
-    fr: (top, end) => `Pourquoi la hausse entre ${top} et ${end} ?`,
+  'zoneBody.uc': {
+    en: (z, kids, floor, scp) => `Universal Credit adds money to a low income. For each extra pound you take home, you lose 55p of it. Once you also pay income tax and National Insurance, the two add up.${floor ? ` Below ${z.from}, Universal Credit counts you as earning at least ${floor} a month before tax (35 hours at the minimum wage), so there a better month doesn't cost you any of it.` : kids > 0 ? ` With children, a first £710 a month of take-home pay costs you nothing.` : ''} At ${z.to} nothing is left of it, and the rate falls back.${scp ? ` The Scottish Child Payment, ${scp} a year for your children, stops all at once at that same point. A small raise there leaves you with less money, which is why the rate shoots past 100%.` : ''}`,
+    nl: (z, kids, floor, scp) => `Universal Credit vult een laag inkomen aan. Per extra pond dat je netto overhoudt, verlies je er 55 pence van. Betaal je ook inkomstenbelasting en National Insurance, dan komt dat er nog bij.${floor ? ` Onder ${z.from} rekent Universal Credit alsof je minstens ${floor} per maand voor belastingen verdient (35 uur aan het minimumloon). Een betere maand kost je daar dus niets.` : kids > 0 ? ` Met kinderen kost de eerste £ 710 netto per maand je niets.` : ''} Bij ${z.to} blijft er niets van over en zakt het tarief weer.${scp ? ` De Scottish Child Payment, ${scp} per jaar voor je kinderen, valt op dat punt in één keer weg. Een kleine opslag laat je daar met minder geld achter, en daarom schiet het tarief boven 100%.` : ''}`,
+    fr: (z, kids, floor, scp) => `L'Universal Credit complète un faible revenu. Pour chaque livre nette en plus, vous en perdez 55 pence. Quand vous payez aussi l'impôt et la National Insurance, tout s'additionne.${floor ? ` Sous ${z.from}, l'Universal Credit fait comme si vous gagniez au moins ${floor} par mois avant impôts (35 heures au salaire minimum) : un meilleur mois ne vous y coûte donc rien.` : kids > 0 ? ` Avec des enfants, les 710 premières livres nettes par mois ne vous coûtent rien.` : ''} À ${z.to}, il n'en reste rien et le taux redescend.${scp ? ` Le Scottish Child Payment, ${scp} par an pour vos enfants, s'arrête d'un coup à ce même point. Une petite hausse vous y laisse avec moins d'argent, d'où un taux au-delà de 100%.` : ''}`,
   },
-  topBody: {
-    en: (top, end, rate, cbFrom, cbTo) => `Above £100,000 you lose £1 of your tax-free amount for every £2 you earn. So each extra pound is taxed once, and half a pound that used to be tax-free is now taxed too: ${rate} with National Insurance, until the tax-free amount is gone at £125,140. Above that, the rate drops back.${cbFrom ? ` Earlier, between ${cbFrom} and ${cbTo}, the Child Benefit charge takes back your household's Child Benefit.` : ''}`,
-    nl: (top, end, rate, cbFrom, cbTo) => `Boven £ 100.000 verlies je £ 1 van je belastingvrije som per £ 2 die je verdient. Elk extra pond wordt dus belast, en een half pond dat eerst belastingvrij was ook: ${rate} met National Insurance, tot de belastingvrije som op is bij £ 125.140. Daarboven daalt het tarief weer.${cbFrom ? ` Eerder, tussen ${cbFrom} en ${cbTo}, neemt de heffing op kinderbijslag de kinderbijslag van je gezin terug.` : ''}`,
-    fr: (top, end, rate, cbFrom, cbTo) => `Au-delà de 100 000 £, vous perdez 1 £ de votre part sans impôt pour chaque 2 £ gagnées. Chaque livre en plus est donc taxée, et une demi-livre qui était sans impôt l'est aussi : ${rate} avec la National Insurance, jusqu'à ce que la part sans impôt disparaisse à 125 140 £. Au-delà, le taux redescend.${cbFrom ? ` Plus bas, entre ${cbFrom} et ${cbTo}, la taxe sur les allocations familiales reprend celles de votre foyer.` : ''}`,
+  'zone.start': {
+    en: `Tax starts`,
+    nl: `Belasting begint`,
+    fr: `Début de l'impôt`,
+  },
+  'zoneTitle.start': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.start': {
+    en: (z, kind, ma) => (kind === 'ltd' ? `A salary of £12,570 is tax-free for you, and your company pays 15% National Insurance on the part above £5,000. Past ${z.from} the rest is profit: the company pays corporation tax on it, then you pay dividend tax on what it pays out, after a first £500.` : `The first £12,570 a year is free of income tax and of your own National Insurance${kind === 'emp' ? `. Only your employer pays below it, from £5,000 a year` : ''}. Above it you pay both.`) + (ma === 'gives' ? ` You give £1,260 of your tax-free amount to your partner, so your income tax starts a bit earlier.` : ma === 'gets' ? ` Your partner gives you part of their tax-free amount (Marriage Allowance), so your income tax starts a bit later.` : ''),
+    nl: (z, kind, ma) => (kind === 'ltd' ? `Een loon van £ 12.570 is voor jou belastingvrij, en je vennootschap betaalt 15% National Insurance op het deel boven £ 5.000. Vanaf ${z.from} is de rest winst: de vennootschap betaalt er vennootschapsbelasting op, daarna betaal jij dividendbelasting op wat ze uitkeert, na een eerste £ 500.` : `Op de eerste £ 12.570 per jaar betaal je geen inkomstenbelasting en geen eigen National Insurance${kind === 'emp' ? `. Daaronder betaalt alleen je werkgever, vanaf £ 5.000 per jaar` : ''}. Daarboven betaal je beide.`) + (ma === 'gives' ? ` Je geeft £ 1.260 van je belastingvrije som aan je partner, dus je inkomstenbelasting begint iets vroeger.` : ma === 'gets' ? ` Je partner geeft je een deel van zijn of haar belastingvrije som (Marriage Allowance), dus je inkomstenbelasting begint iets later.` : ''),
+    fr: (z, kind, ma) => (kind === 'ltd' ? `Un salaire de 12 570 £ est sans impôt pour vous, et votre société paie 15% de National Insurance sur la part au-delà de 5 000 £. À partir de ${z.from}, le reste est du bénéfice : la société paie l'impôt sur les sociétés, puis vous payez l'impôt sur les dividendes versés, après une première part de 500 £.` : `Les premiers 12 570 £ par an sont sans impôt et sans National Insurance de votre côté${kind === 'emp' ? `. En dessous, seul votre employeur paie, à partir de 5 000 £ par an` : ''}. Au-delà, vous payez les deux.`) + (ma === 'gives' ? ` Vous donnez 1 260 £ de votre part sans impôt à votre conjoint : votre impôt commence donc un peu plus tôt.` : ma === 'gets' ? ` Votre conjoint vous donne une partie de sa part sans impôt (Marriage Allowance) : votre impôt commence donc un peu plus tard.` : ''),
+  },
+  'zone.higher': {
+    en: `40% income tax`,
+    nl: `40% inkomstenbelasting`,
+    fr: `Impôt à 40%`,
+  },
+  'zoneTitle.higher': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.higher': {
+    en: (z, kind, maLost) => `From £50,270 a year, income tax goes from 20% to 40%. Your National Insurance drops at the same point, from ${kind === 'sole' ? '6%' : '8%'} to 2%, which softens the step.${maLost ? ` You also lose the Marriage Allowance here, ${maLost} a year at once: it isn't for people who pay the higher rate.` : ''}`,
+    nl: (z, kind, maLost) => `Vanaf £ 50.270 per jaar gaat de inkomstenbelasting van 20% naar 40%. Je National Insurance daalt op hetzelfde punt, van ${kind === 'sole' ? '6%' : '8%'} naar 2%, en dat verzacht de sprong.${maLost ? ` Je verliest hier ook de Marriage Allowance, ${maLost} per jaar in één keer: die is er niet voor wie het hogere tarief betaalt.` : ''}`,
+    fr: (z, kind, maLost) => `À partir de 50 270 £ par an, l'impôt passe de 20% à 40%. Votre National Insurance baisse au même endroit, de ${kind === 'sole' ? '6%' : '8%'} à 2%, ce qui adoucit la marche.${maLost ? ` Vous perdez aussi ici la Marriage Allowance, ${maLost} par an d'un coup : elle n'est pas pour ceux qui paient le taux supérieur.` : ''}`,
+  },
+  'zone.scotGap': {
+    en: `Scottish 42% + full NI`,
+    nl: `Schotse 42% + volle NI`,
+    fr: `42% écossais + NI pleine`,
+  },
+  'zoneTitle.scotGap': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.scotGap': {
+    en: (z, kind, maLost, uc) => `Scotland's 42% rate starts at £43,662 a year. National Insurance only drops from ${kind === 'sole' ? '6%' : '8%'} to 2% at £50,270, the UK threshold. In between you pay both in full. After that, the rate goes down a little.${uc ? ` The end of your Universal Credit falls in this stretch too and adds to it.` : ''}${maLost ? ` You also lose the Marriage Allowance here, ${maLost} a year at once: it isn't for people who pay the higher rate.` : ''}`,
+    nl: (z, kind, maLost, uc) => `Het Schotse tarief van 42% begint bij £ 43.662 per jaar. National Insurance daalt pas bij £ 50.270, de Britse drempel, van ${kind === 'sole' ? '6%' : '8%'} naar 2%. Daartussen betaal je beide volledig. Daarna zakt het tarief een beetje.${uc ? ` Het einde van je Universal Credit valt ook in dit stuk en komt erbij.` : ''}${maLost ? ` Je verliest hier ook de Marriage Allowance, ${maLost} per jaar in één keer: die is er niet voor wie het hogere tarief betaalt.` : ''}`,
+    fr: (z, kind, maLost, uc) => `Le taux écossais de 42% commence à 43 662 £ par an. La National Insurance ne baisse de ${kind === 'sole' ? '6%' : '8%'} à 2% qu'à 50 270 £, le seuil britannique. Entre les deux, vous payez les deux en entier. Ensuite, le taux redescend un peu.${uc ? ` La fin de votre Universal Credit tombe aussi dans cette zone et s'y ajoute.` : ''}${maLost ? ` Vous perdez aussi ici la Marriage Allowance, ${maLost} par an d'un coup : elle n'est pas pour ceux qui paient le taux supérieur.` : ''}`,
+  },
+  'zone.divHigher': {
+    en: `Higher dividend tax`,
+    nl: `Hogere dividendbelasting`,
+    fr: `Dividendes plus taxés`,
+  },
+  'zoneTitle.divHigher': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.divHigher': {
+    en: (z, maLost) => `At this turnover, your salary and dividends together reach £50,270 a year. Dividends above that are taxed at 35.75% instead of 10.75%, and the company has already paid corporation tax on the same money. This is the UK limit, in Scotland too.${maLost ? ` You also lose the Marriage Allowance here, ${maLost} a year at once: it isn't for people who pay the higher rate.` : ''}`,
+    nl: (z, maLost) => `Bij deze omzet komen je loon en dividenden samen aan £ 50.270 per jaar. Dividenden daarboven worden belast aan 35,75% in plaats van 10,75%, en de vennootschap betaalde al vennootschapsbelasting op hetzelfde geld. Dit is de Britse grens, ook in Schotland.${maLost ? ` Je verliest hier ook de Marriage Allowance, ${maLost} per jaar in één keer: die is er niet voor wie het hogere tarief betaalt.` : ''}`,
+    fr: (z, maLost) => `À ce chiffre d'affaires, votre salaire et vos dividendes atteignent ensemble 50 270 £ par an. Les dividendes au-delà sont taxés à 35,75% au lieu de 10,75%, et la société a déjà payé l'impôt sur les sociétés sur le même argent. C'est la limite britannique, en Écosse aussi.${maLost ? ` Vous perdez aussi ici la Marriage Allowance, ${maLost} par an d'un coup : elle n'est pas pour ceux qui paient le taux supérieur.` : ''}`,
+  },
+  'zone.ctMain': {
+    en: `Corporation tax rises`,
+    nl: `Vennootschapsbelasting stijgt`,
+    fr: `Impôt société en hausse`,
+  },
+  'zoneTitle.ctMain': {
+    en: z => `Why another step at ${z.from}?`,
+    nl: z => `Waarom nog een sprong bij ${z.from}?`,
+    fr: z => `Pourquoi une autre marche à ${z.from} ?`,
+  },
+  'zoneBody.ctMain': {
+    en: (z, lo, hi) => `Here your company's profit passes ${lo}. Below that, corporation tax is 19%. Above ${hi}, it is 25% on the whole profit. In between, it climbs from one to the other, so each extra pound of profit pays 26.5%.`,
+    nl: (z, lo, hi) => `Hier gaat de winst van je vennootschap boven ${lo}. Daaronder is de vennootschapsbelasting 19%. Boven ${hi} is ze 25% op de hele winst. Daartussen klimt ze van het ene naar het andere, dus elk extra pond winst betaalt 26,5%.`,
+    fr: (z, lo, hi) => `Ici, le bénéfice de votre société dépasse ${lo}. En dessous, l'impôt sur les sociétés est de 19%. Au-delà de ${hi}, il est de 25% sur tout le bénéfice. Entre les deux, il monte de l'un à l'autre : chaque livre de bénéfice en plus paie 26,5%.`,
+  },
+  'zone.ea': {
+    en: `Employer discount used up`,
+    nl: `Werkgeverskorting op`,
+    fr: `Remise employeur épuisée`,
+  },
+  'zoneTitle.ea': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.ea': {
+    en: (z, ea) => `A small employer gets up to ${ea} a year off its National Insurance. Your pay alone uses all of it here. Above this point, your employer pays 15% on each extra pound.`,
+    nl: (z, ea) => `Een kleine werkgever krijgt tot ${ea} per jaar korting op zijn National Insurance. Hier gebruikt jouw loon die helemaal op. Daarboven betaalt je werkgever 15% op elk extra pond.`,
+    fr: (z, ea) => `Un petit employeur a jusqu'à ${ea} par an de remise sur sa National Insurance. Ici, votre salaire à lui seul l'utilise en entier. Au-delà, votre employeur paie 15% sur chaque livre en plus.`,
+  },
+  'zone.cb': {
+    en: `Child Benefit paid back`,
+    nl: `Kinderbijslag terugbetaald`,
+    fr: `Allocations remboursées`,
+  },
+  'zoneTitle.cb': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.cb': {
+    en: (z, cb, kids, kind, late) => `Your household gets ${cb} a year of Child Benefit. The higher earner pays it back bit by bit once their income${kind === 'ltd' ? ' (salary + dividends)' : ''} passes £60,000, and all of it from £80,000. That comes on top of the normal tax. The more children, the higher the rate here.${late ? ` Your partner earns more than £60,000, so for you it only starts once you earn more than they do.` : ''}`,
+    nl: (z, cb, kids, kind, late) => `Je gezin krijgt ${cb} kinderbijslag per jaar. Wie het meest verdient, betaalt die stukje bij beetje terug zodra het inkomen${kind === 'ltd' ? ' (loon + dividenden)' : ''} boven £ 60.000 komt, en helemaal vanaf £ 80.000. Dat komt boven op de gewone belasting. Hoe meer kinderen, hoe hoger het tarief hier.${late ? ` Je partner verdient meer dan £ 60.000, dus voor jou begint het pas als je meer verdient dan je partner.` : ''}`,
+    fr: (z, cb, kids, kind, late) => `Votre foyer reçoit ${cb} d'allocations familiales par an. Le plus gros revenu les rembourse peu à peu dès que ce revenu${kind === 'ltd' ? ' (salaire + dividendes)' : ''} dépasse 60 000 £, et en entier à partir de 80 000 £. Cela s'ajoute à l'impôt normal. Plus il y a d'enfants, plus le taux est élevé ici.${late ? ` Votre conjoint gagne plus de 60 000 £ : pour vous, cela ne commence donc que quand vous gagnez plus que lui ou elle.` : ''}`,
+  },
+  'zone.adv': {
+    en: `Scottish 45%`,
+    nl: `Schotse 45%`,
+    fr: `45% écossais`,
+  },
+  'zoneTitle.adv': {
+    en: z => `Why the small step at ${z.from}?`,
+    nl: z => `Waarom de kleine sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la petite marche à ${z.from} ?`,
+  },
+  'zoneBody.adv': {
+    en: z => `Scotland has one more rate than the rest of the UK here: from £75,000 a year, income tax goes from 42% to 45%.`,
+    nl: z => `Schotland heeft hier een tarief meer dan de rest van het Verenigd Koninkrijk: vanaf £ 75.000 per jaar gaat de inkomstenbelasting van 42% naar 45%.`,
+    fr: z => `L'Écosse a ici un taux de plus que le reste du Royaume-Uni : à partir de 75 000 £ par an, l'impôt passe de 42% à 45%.`,
+  },
+  'zone.pa': {
+    en: `Tax-free amount lost`,
+    nl: `Belastingvrije som weg`,
+    fr: `Part sans impôt perdue`,
+  },
+  'zoneTitle.pa': {
+    en: z => `Why the bump between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom de bult tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi la bosse entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.pa': {
+    en: (z, kind, kids) => `Once your ${kind === 'ltd' ? 'salary and dividends pass' : kind === 'sole' ? 'profit passes' : 'pay passes'} £100,000 a year, you lose £1 of your tax-free amount for every £2 you earn. So each extra pound is taxed, and 50p that used to be tax-free is taxed too. At £125,140 the tax-free amount is gone. From there you pay the top rate, but the rate on a raise still falls.${kids > 0 ? ` Not in the graph: with young children, passing £100,000 also ends Tax-Free Childcare and most of the free childcare hours in England.` : ''}`,
+    nl: (z, kind, kids) => `Zodra je ${kind === 'ltd' ? 'loon en dividenden' : kind === 'sole' ? 'winst' : 'loon'} boven £ 100.000 per jaar komt, verlies je £ 1 van je belastingvrije som per £ 2 die je verdient. Elk extra pond wordt dus belast, en 50 pence die eerst belastingvrij was ook. Bij £ 125.140 is de belastingvrije som op. Vanaf daar betaal je het toptarief, maar de belasting op opslag daalt toch.${kids > 0 ? ` Niet in de grafiek: met jonge kinderen verlies je boven £ 100.000 ook Tax-Free Childcare en de meeste gratis opvanguren in Engeland.` : ''}`,
+    fr: (z, kind, kids) => `Dès que ${kind === 'ltd' ? 'votre salaire et vos dividendes dépassent' : kind === 'sole' ? 'votre bénéfice dépasse' : 'votre salaire dépasse'} 100 000 £ par an, vous perdez 1 £ de part sans impôt pour chaque 2 £ gagnées. Chaque livre en plus est donc taxée, et 50 pence qui étaient sans impôt le sont aussi. À 125 140 £, il ne reste rien de cette part. Vous payez ensuite le taux maximal, mais le taux sur une hausse redescend quand même.${kids > 0 ? ` Pas dans le graphique : avec de jeunes enfants, dépasser 100 000 £ fait aussi perdre le Tax-Free Childcare et la plupart des heures de garde gratuites en Angleterre.` : ''}`,
   },
 
   // Tax components
@@ -174,6 +305,143 @@ window.TAX_STRINGS = {
   'bd.persAllow': { en: `Tax-free amount (personal allowance)`, nl: `Belastingvrije som (personal allowance)`, fr: `Part sans impôt (personal allowance)` },
   'bd.taxableGb': { en: `Taxable income`, nl: `Belastbaar inkomen`, fr: `Revenu imposable` },
 
+  // Freelance
+  'fl.sole': {
+    en: `Sole trader`,
+    nl: `Eenmanszaak`,
+    fr: `Entreprise individuelle`,
+  },
+  'flHint.sole': {
+    en: `Self-employed in your own name (sole trader), no business expenses.`,
+    nl: `Zelfstandige in eigen naam (sole trader), zonder beroepskosten.`,
+    fr: `Indépendant en nom propre (sole trader), sans frais professionnels.`,
+  },
+  'flTip.sole': {
+    en: `The simplest and most common way to work for yourself. Your profit is taxed like a salary, and you pay National Insurance at a lower rate than an employee (Class 4). Nobody pays the employer part. You have no paid leave and no sick pay.`,
+    nl: `De eenvoudigste en meest gekozen manier om voor jezelf te werken. Je winst wordt belast zoals een loon, en je betaalt minder National Insurance dan een werknemer (Class 4). Niemand betaalt het werkgeversdeel. Je hebt geen betaald verlof en geen ziektegeld.`,
+    fr: `La façon la plus simple et la plus courante de travailler à son compte. Votre bénéfice est imposé comme un salaire, et vous payez moins de National Insurance qu'un salarié (classe 4). Personne ne paie la part employeur. Vous n'avez ni congés payés ni indemnités maladie.`,
+  },
+  'fl.ltd': {
+    en: `Own company (Ltd)`,
+    nl: `Eigen vennootschap (Ltd)`,
+    fr: `Votre société (Ltd)`,
+  },
+  'flHint.ltd': {
+    en: `One-person limited company, outside IR35: salary of £12,570, all the rest paid out as dividends.`,
+    nl: `Eenpersoonsvennootschap, buiten IR35: loon van £ 12.570, al de rest uitgekeerd als dividend.`,
+    fr: `Société d'une seule personne, hors IR35 : salaire de 12 570 £, tout le reste versé en dividendes.`,
+  },
+  'flTip.ltd': {
+    en: `You own the company and are its only director. It pays you £12,570, the usual choice of accountants: tax-free for you, and cheaper than profit for the company. It pays corporation tax on what is left and gives you the rest as dividends the same year. Only for real freelance work: if a client treats you like staff, the IR35 rules tax you like an employee.`,
+    nl: `Je bezit de vennootschap en bent de enige bestuurder. Ze betaalt je £ 12.570, de gewone keuze van boekhouders: belastingvrij voor jou, en voor de vennootschap goedkoper dan winst. Ze betaalt vennootschapsbelasting op wat overblijft en keert de rest hetzelfde jaar uit als dividend. Alleen voor echt zelfstandig werk: behandelt een klant je als personeel, dan word je door de IR35-regels belast als werknemer.`,
+    fr: `Vous possédez la société et en êtes le seul dirigeant. Elle vous verse 12 570 £, le choix habituel des comptables : sans impôt pour vous, et moins cher que du bénéfice pour la société. Elle paie l'impôt sur les sociétés sur ce qui reste et vous verse le reste en dividendes la même année. Seulement pour un vrai travail indépendant : si un client vous traite comme un salarié, les règles IR35 vous imposent comme un salarié.`,
+  },
+  'comp.c4': {
+    en: `Your National Insurance (Class 4)`,
+    nl: `Je National Insurance (Class 4)`,
+    fr: `Votre National Insurance (classe 4)`,
+  },
+  'comp.cni': {
+    en: `Company National Insurance`,
+    nl: `National Insurance van je vennootschap`,
+    fr: `National Insurance de votre société`,
+  },
+  'comp.ct': {
+    en: `Corporation tax`,
+    nl: `Vennootschapsbelasting`,
+    fr: `Impôt sur les sociétés`,
+  },
+  'comp.dt': {
+    en: `Dividend tax`,
+    nl: `Dividendbelasting`,
+    fr: `Impôt sur les dividendes`,
+  },
+  'bd.salary': {
+    en: `Salary you pay yourself`,
+    nl: `Loon dat je jezelf betaalt`,
+    fr: `Salaire que vous vous versez`,
+  },
+  'bd.dividends': {
+    en: `Dividends paid to you`,
+    nl: `Dividenden die je krijgt`,
+    fr: `Dividendes qui vous sont versés`,
+  },
+  'bd.profit': {
+    en: `Company profit before tax`,
+    nl: `Winst van de vennootschap voor belasting`,
+    fr: `Bénéfice de la société avant impôt`,
+  },
+  'tip.salary': {
+    en: `Salary`,
+    nl: `Loon`,
+    fr: `Salaire`,
+  },
+  'tip.c4': {
+    en: `What sole traders pay: 6% of your profit between £12,570 and £50,270 a year, 2% above. The old weekly Class 2 payment is gone. From £7,105 of profit it counts as paid, so you still build up your State Pension.`,
+    nl: `Wat zelfstandigen in eigen naam betalen: 6% van je winst tussen £ 12.570 en £ 50.270 per jaar, 2% daarboven. De oude wekelijkse Class 2-bijdrage is weg. Vanaf £ 7.105 winst telt ze als betaald, dus je bouwt nog altijd staatspensioen op.`,
+    fr: `Ce que paient les indépendants en nom propre : 6% de votre bénéfice entre 12 570 £ et 50 270 £ par an, 2% au-delà. L'ancienne cotisation hebdomadaire de classe 2 a disparu. À partir de 7 105 £ de bénéfice, elle est considérée comme payée : vous continuez donc à acquérir des droits à la pension d'État.`,
+  },
+  'tip.cni': {
+    en: `Your company pays 15% on the part of your salary above £5,000. A company whose only employee is its one director can't use the £10,500 Employment Allowance. You pay no National Insurance yourself on £12,570.`,
+    nl: `Je vennootschap betaalt 15% op het deel van je loon boven £ 5.000. Een vennootschap met als enige werknemer haar enige bestuurder heeft geen recht op de Employment Allowance van £ 10.500. Zelf betaal je geen National Insurance op £ 12.570.`,
+    fr: `Votre société paie 15% sur la part de votre salaire au-delà de 5 000 £. Une société dont le seul salarié est son unique dirigeant n'a pas droit à l'Employment Allowance de 10 500 £. Vous-même ne payez pas de National Insurance sur 12 570 £.`,
+  },
+  'tip.ct': {
+    en: `Tax on the company's profit, after your salary and its National Insurance. 19% up to £50,000 of profit, 25% on the whole profit above £250,000, and a discount in between (marginal relief).`,
+    nl: `Belasting op de winst van de vennootschap, na je loon en de National Insurance erop. 19% tot £ 50.000 winst, 25% op de hele winst boven £ 250.000, en daartussen een korting (marginal relief).`,
+    fr: `Impôt sur le bénéfice de la société, après votre salaire et sa National Insurance. 19% jusqu'à 50 000 £ de bénéfice, 25% sur tout le bénéfice au-delà de 250 000 £, et une remise entre les deux (marginal relief).`,
+  },
+  'tip.ctRelief': {
+    en: `discount`,
+    nl: `korting`,
+    fr: `remise`,
+  },
+  'tip.dirSalary': {
+    en: `£12,570 a year, the tax-free amount. You pay no income tax and no National Insurance on it, and the company takes it off its profit. That saves more corporation tax than the 15% National Insurance costs. With a small turnover, the salary is what the company can afford.`,
+    nl: `£ 12.570 per jaar, de belastingvrije som. Je betaalt er geen inkomstenbelasting en geen National Insurance op, en de vennootschap trekt het af van haar winst. Dat bespaart meer vennootschapsbelasting dan de 15% National Insurance kost. Bij een kleine omzet is het loon wat de vennootschap kan betalen.`,
+    fr: `12 570 £ par an, la part sans impôt. Vous n'y payez ni impôt ni National Insurance, et la société le déduit de son bénéfice. L'économie d'impôt dépasse ce que coûtent les 15% de National Insurance. Avec un petit chiffre d'affaires, le salaire est ce que la société peut payer.`,
+  },
+  'tip.dividends': {
+    en: `All the profit left after corporation tax, paid out to you in the same year. Leaving money in the company puts off the dividend tax. We don't count that.`,
+    nl: `Alle winst die na de vennootschapsbelasting overblijft, hetzelfde jaar aan jou uitgekeerd. Geld in de vennootschap laten stelt de dividendbelasting uit. Dat rekenen we niet mee.`,
+    fr: `Tout le bénéfice qui reste après l'impôt sur les sociétés, versé la même année. Laisser l'argent dans la société repousse l'impôt sur les dividendes. Nous n'en tenons pas compte.`,
+  },
+  'tip.dt': {
+    en: `Dividends count on top of your salary. The first £500 is free, then 10.75% until your income reaches £50,270, 35.75% up to £125,140 and 39.35% above. The same everywhere in the UK, Scotland included.`,
+    nl: `Dividenden tellen boven op je loon. De eerste £ 500 is vrij, daarna 10,75% tot je inkomen £ 50.270 bereikt, 35,75% tot £ 125.140 en 39,35% daarboven. Overal in het Verenigd Koninkrijk gelijk, ook in Schotland.`,
+    fr: `Les dividendes s'ajoutent à votre salaire. Les 500 premières livres sont libres, puis 10,75% jusqu'à ce que votre revenu atteigne 50 270 £, 35,75% jusqu'à 125 140 £ et 39,35% au-delà. Pareil partout au Royaume-Uni, Écosse comprise.`,
+  },
+  'tip.netSole': {
+    en: calc => `What you keep over the year${calc}. Turnover − National Insurance − income tax − Child Benefit charge, + Universal Credit if you count it.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − National Insurance − inkomstenbelasting − heffing op kinderbijslag, + Universal Credit als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − National Insurance − impôt − taxe sur les allocations familiales, + Universal Credit si vous le comptez.`,
+  },
+  'tip.netLtd': {
+    en: calc => `What you keep over the year${calc}: your salary + dividends, minus income tax, dividend tax and the Child Benefit charge, + Universal Credit if you count it.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}: je loon + dividenden, min inkomstenbelasting, dividendbelasting en de heffing op kinderbijslag, + Universal Credit als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc} : votre salaire + vos dividendes, moins l'impôt sur le revenu, l'impôt sur les dividendes et la taxe sur les allocations familiales, + Universal Credit si vous le comptez.`,
+  },
+  'tip.flYours': {
+    en: `What you keep of your turnover.`,
+    nl: `Wat je van je omzet overhoudt.`,
+    fr: `Ce que vous gardez de votre chiffre d'affaires.`,
+  },
+  'tip.flYoursVat': {
+    en: `What you can buy with what you keep, once the VAT on your shopping is paid.`,
+    nl: `Wat je kunt kopen met wat je overhoudt, als de btw op je aankopen betaald is.`,
+    fr: `Ce que vous pouvez acheter avec ce que vous gardez, une fois la TVA de vos achats payée.`,
+  },
+  'tip.ucFloor': {
+    en: `Take-home pay Universal Credit counts`,
+    nl: `Netto-inkomen dat Universal Credit telt`,
+    fr: `Revenu net compté par l'Universal Credit`,
+  },
+  'tip.ucFloorM': {
+    en: v => `If you work for yourself, Universal Credit counts at least ${v} a month before tax: 35 hours a week at the minimum wage (the minimum income floor). This doesn't apply in your first 12 months.`,
+    nl: v => `Werk je voor jezelf, dan telt Universal Credit minstens ${v} per maand voor belastingen: 35 uur per week aan het minimumloon (de minimum income floor). In je eerste 12 maanden geldt dat niet.`,
+    fr: v => `Si vous travaillez à votre compte, l'Universal Credit compte au moins ${v} par mois avant impôts : 35 heures par semaine au salaire minimum (le minimum income floor). Cela ne s'applique pas les 12 premiers mois.`,
+  },
+
   // Tooltips
   'tip.f12': {
     en: `12 monthly salaries, the normal case in the UK. Bonuses are taxed like any other pay.`,
@@ -182,9 +450,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In the UK each person is taxed on their own. A married couple can move £1,260 of tax-free amount from a partner who pays no income tax to one who pays the basic 20% (up to £252 less tax). Universal Credit and the Child Benefit charge look at the household. Here, your tax = the household's taxes − what it would pay if you earned nothing.`,
-    nl: `In het Verenigd Koninkrijk wordt elke persoon apart belast. Een gehuwd koppel kan £ 1.260 belastingvrije som verschuiven van een partner die geen inkomstenbelasting betaalt naar een partner die het basistarief van 20% betaalt (tot £ 252 minder belasting). Universal Credit en de heffing op kinderbijslag kijken naar het gezin. Hier is jouw belasting = de belastingen van het gezin − wat het zou betalen als jij niets verdiende.`,
-    fr: `Au Royaume-Uni, chacun est imposé séparément. Un couple marié peut transférer 1 260 £ de part sans impôt d'un conjoint qui ne paie pas d'impôt vers un conjoint au taux de base de 20% (jusqu'à 252 £ d'impôt en moins). L'Universal Credit et la taxe sur les allocations familiales regardent le foyer. Ici, votre impôt = les impôts du foyer − ce qu'il paierait si vous ne gagniez rien.`,
+    en: `In the UK each person is taxed on their own. A married couple can move £1,260 of tax-free amount from a partner who pays no income tax to one who earns up to £50,270, or £43,662 in Scotland (up to £252 less tax). Universal Credit and the Child Benefit charge look at the household. Here, your tax = the household's taxes − what it would pay if you earned nothing.`,
+    nl: `In het Verenigd Koninkrijk wordt elke persoon apart belast. Een gehuwd koppel kan £ 1.260 belastingvrije som verschuiven van een partner die geen inkomstenbelasting betaalt naar een partner die tot £ 50.270 verdient, of £ 43.662 in Schotland (tot £ 252 minder belasting). Universal Credit en de heffing op kinderbijslag kijken naar het gezin. Hier is jouw belasting = de belastingen van het gezin − wat het zou betalen als jij niets verdiende.`,
+    fr: `Au Royaume-Uni, chacun est imposé séparément. Un couple marié peut transférer 1 260 £ de part sans impôt d'un conjoint qui ne paie pas d'impôt vers un conjoint qui gagne jusqu'à 50 270 £, ou 43 662 £ en Écosse (jusqu'à 252 £ d'impôt en moins). L'Universal Credit et la taxe sur les allocations familiales regardent le foyer. Ici, votre impôt = les impôts du foyer − ce qu'il paierait si vous ne gagniez rien.`,
   },
   'tip.paToggle': {
     en: `A monthly payment for households with low income, working or not. It isn't a tax, but it works like a tax in reverse: you lose 55p of it for each extra pound you take home. Calculated for adults aged 25+, no housing costs, no savings, children born after April 2017.`,
@@ -192,9 +460,9 @@ window.TAX_STRINGS = {
     fr: `Une aide mensuelle pour les foyers à faible revenu, avec ou sans emploi. Ce n'est pas un impôt, mais ça agit comme un impôt à l'envers : vous en perdez 55 pence pour chaque livre nette en plus. Calculé pour des adultes de 25 ans ou plus, sans frais de logement ni épargne, enfants nés après avril 2017.`,
   },
   'tip.reg': {
-    en: `Scotland sets its own income tax rates on pay: six rates from 19% to 48%. England, Wales and Northern Ireland use 20%, 40% and 45%. National Insurance is the same everywhere.`,
-    nl: `Schotland bepaalt zelf de tarieven van de inkomstenbelasting op lonen: zes tarieven van 19% tot 48%. Engeland, Wales en Noord-Ierland gebruiken 20%, 40% en 45%. National Insurance is overal gelijk.`,
-    fr: `L'Écosse fixe ses propres taux d'impôt sur les salaires : six taux de 19% à 48%. L'Angleterre, le pays de Galles et l'Irlande du Nord appliquent 20%, 40% et 45%. La National Insurance est la même partout.`,
+    en: `Scotland sets its own income tax rates on pay: six rates from 19% to 48%. England, Wales and Northern Ireland use 20%, 40% and 45%. National Insurance and the tax on dividends are the same everywhere.`,
+    nl: `Schotland bepaalt zelf de tarieven van de inkomstenbelasting op lonen: zes tarieven van 19% tot 48%. Engeland, Wales en Noord-Ierland gebruiken 20%, 40% en 45%. National Insurance en de belasting op dividenden zijn overal gelijk.`,
+    fr: `L'Écosse fixe ses propres taux d'impôt sur les salaires : six taux de 19% à 48%. L'Angleterre, le pays de Galles et l'Irlande du Nord appliquent 20%, 40% et 45%. La National Insurance et l'impôt sur les dividendes sont les mêmes partout.`,
   },
   'tip.size': {
     en: ea => `Small: your employer gets up to ${ea} a year off its National Insurance (Employment Allowance), enough to cover what it owes on your pay. Medium: that discount is already used for other staff, or not available. Large: total pay over £3 million, so it also pays a 0.5% training levy (Apprenticeship Levy).`,
@@ -279,9 +547,9 @@ window.TAX_STRINGS = {
     fr: `Montants depuis avril 2026 : 424,90 £ seul, 666,97 £ en couple, 303,94 £ par enfant (la limite à deux enfants a disparu). En Écosse, un foyer à l'Universal Credit reçoit aussi 28,20 £ par semaine et par enfant de moins de 16 ans. Logement, épargne et plafond total des aides ne sont pas pris en compte.`,
   },
   'tip.vatM': {
-    en: `Food, children's clothes and books have no VAT, energy has 5%, and rent has none. We ignore that here, so the real VAT you pay is probably lower.`,
-    nl: `Op voeding, kinderkleding en boeken zit geen btw, op energie 5%, en op huur niets. Dat negeren we hier, dus de echte btw die je betaalt ligt waarschijnlijk lager.`,
-    fr: `L'alimentation, les vêtements pour enfants et les livres n'ont pas de TVA, l'énergie 5%, et le loyer aucune. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
+    en: `Most food, children's clothes and books have no VAT, and rent has none. Gas has 5%, and so did electricity: since October 2026 it is 0% in Great Britain for a while. We ignore that here, so the real VAT you pay is probably lower.`,
+    nl: `Op de meeste voeding, kinderkleding, boeken en huur zit geen btw. Op gas 5%, en op elektriciteit vroeger ook: sinds oktober 2026 is dat in Groot-Brittannië tijdelijk 0%. Dat negeren we hier, dus de echte btw die je betaalt ligt waarschijnlijk lager.`,
+    fr: `La plupart des aliments, les vêtements pour enfants, les livres et le loyer n'ont pas de TVA. Le gaz a 5%, comme l'électricité avant : depuis octobre 2026, elle est à 0% en Grande-Bretagne pour un temps. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
     en: calc => `What reaches your bank account over the year${calc}. Gross − National Insurance − income tax − Child Benefit charge, + Universal Credit if you count it.`,
@@ -410,6 +678,26 @@ window.TAX_STRINGS = {
       `Imposé comme un salaire avec la National Insurance normale ; 11,09% vont à la retraite avant impôt.`,
     ] },
   },
+  'ref.fl': {
+    en: { h: `9 · Working for yourself`, li: [
+      `Sole trader: income tax as above on the whole profit. National Insurance (Class 4) <span class="num">6%</span> from £12,570 to £50,270, <span class="num">2%</span> above. No Class 2 to pay.`,
+      `Own company: salary of <span class="num">£12,570</span>, <span class="num">15%</span> company National Insurance above £5,000, no Employment Allowance. Corporation tax <span class="num">19%</span> up to £50,000 of profit, <span class="num">25%</span> above £250,000, marginal relief in between.`,
+      `Dividends: <span class="num">£500</span> free, then <span class="num">10.75%</span>, <span class="num">35.75%</span> above £50,270 of income and <span class="num">39.35%</span> above £125,140.`,
+      `Universal Credit counts at least 35 hours a week at the minimum wage, except in the first 12 months.`,
+    ] },
+    nl: { h: `9 · Werken voor jezelf`, li: [
+      `Eenmanszaak: inkomstenbelasting zoals hierboven op de hele winst. National Insurance (Class 4) <span class="num">6%</span> van £ 12.570 tot £ 50.270, <span class="num">2%</span> daarboven. Geen Class 2 te betalen.`,
+      `Eigen vennootschap: loon van <span class="num">£ 12.570</span>, <span class="num">15%</span> National Insurance van de vennootschap boven £ 5.000, geen Employment Allowance. Vennootschapsbelasting <span class="num">19%</span> tot £ 50.000 winst, <span class="num">25%</span> boven £ 250.000, daartussen marginal relief.`,
+      `Dividenden: <span class="num">£ 500</span> vrij, daarna <span class="num">10,75%</span>, <span class="num">35,75%</span> boven £ 50.270 inkomen en <span class="num">39,35%</span> boven £ 125.140.`,
+      `Universal Credit telt minstens 35 uur per week aan het minimumloon, behalve in de eerste 12 maanden.`,
+    ] },
+    fr: { h: `9 · Travailler à son compte`, li: [
+      `Entreprise individuelle : impôt comme ci-dessus sur tout le bénéfice. National Insurance (classe 4) <span class="num">6%</span> de 12 570 £ à 50 270 £, <span class="num">2%</span> au-delà. Pas de classe 2 à payer.`,
+      `Votre société : salaire de <span class="num">12 570 £</span>, <span class="num">15%</span> de National Insurance de la société au-delà de 5 000 £, pas d'Employment Allowance. Impôt sur les sociétés <span class="num">19%</span> jusqu'à 50 000 £ de bénéfice, <span class="num">25%</span> au-delà de 250 000 £, marginal relief entre les deux.`,
+      `Dividendes : <span class="num">500 £</span> libres, puis <span class="num">10,75%</span>, <span class="num">35,75%</span> au-delà de 50 270 £ de revenu et <span class="num">39,35%</span> au-delà de 125 140 £.`,
+      `L'Universal Credit compte au moins 35 heures par semaine au salaire minimum, sauf les 12 premiers mois.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Work pension payments (automatic pension savings are savings, not tax), giving up salary for perks (salary sacrifice), student loan repayments, perks from your employer, and tax codes other than the usual 1257L.`,
@@ -449,22 +737,74 @@ window.TAX_STRINGS = {
   'src.ucWages': { en: `GOV.UK: how wages affect Universal Credit`, nl: `GOV.UK: invloed van loon op Universal Credit`, fr: `GOV.UK : effet du salaire sur l'Universal Credit` },
   'src.scp': { en: `Social Security Scotland: Scottish Child Payment`, nl: `Social Security Scotland: Scottish Child Payment`, fr: `Social Security Scotland : Scottish Child Payment` },
   'src.nlw': { en: `GOV.UK: minimum wage rates`, nl: `GOV.UK: minimumlonen`, fr: `GOV.UK : salaires minimums` },
-  'src.ashe': { en: `ONS: earnings 2025 (ASHE)`, nl: `ONS: lonen 2025 (ASHE)`, fr: `ONS : salaires 2025 (ASHE)` },
+  'src.ashe': { en: `ONS: earnings 2026 (ASHE)`, nl: `ONS: lonen 2026 (ASHE)`, fr: `ONS : salaires 2026 (ASHE)` },
   'src.vat': { en: `GOV.UK: VAT rates`, nl: `GOV.UK: btw-tarieven`, fr: `GOV.UK : taux de TVA` },
   'src.minSal': { en: `the ministerial salary data`, nl: `de gegevens over ministerslonen`, fr: `les données sur les salaires ministériels` },
   'src.mpPay': { en: `IPSA: MPs' pay 2026-27`, nl: `IPSA: loon parlementsleden 2026-27`, fr: `IPSA : salaire des députés 2026-27` },
+  'src.mpPen': { en: `IPSA: MPs' pension scheme rules`, nl: `IPSA: pensioenreglement parlementsleden`, fr: `IPSA : règlement de retraite des députés` },
+  'src.c4': { en: `GOV.UK: National Insurance for the self-employed`, nl: `GOV.UK: National Insurance voor zelfstandigen`, fr: `GOV.UK : National Insurance des indépendants` },
+  'src.div': { en: `GOV.UK: tax on dividends`, nl: `GOV.UK: belasting op dividenden`, fr: `GOV.UK : impôt sur les dividendes` },
+  'src.ct': { en: `HMRC: corporation tax rates`, nl: `HMRC: tarieven vennootschapsbelasting`, fr: `HMRC : taux de l'impôt sur les sociétés` },
+  'src.dirPay': { en: `ContractorUK: director salary 2026/27`, nl: `ContractorUK: loon van bestuurders 2026/27`, fr: `ContractorUK : salaire du dirigeant 2026/27` },
+  'src.ucSelf': { en: `DWP: Universal Credit and self-employment`, nl: `DWP: Universal Credit en zelfstandig werk`, fr: `DWP : Universal Credit et travail indépendant` },
+  'src.elec': { en: `HMRC: 0% VAT on home electricity`, nl: `HMRC: 0% btw op elektriciteit thuis`, fr: `HMRC : TVA à 0% sur l'électricité des ménages` },
   'src.pcpf': { en: `GAD: MPs' pension fund valuation`, nl: `GAD: waardering pensioenfonds parlementsleden`, fr: `GAD : évaluation du fonds de retraite des députés` },
 
-  'gap.mpPension': { en: `MPs' and ministers' pension payment: 11.09% of all pay, before tax. Not confirmed for 2026; an answer in the House of Lords gives 11.2% for the ministers' scheme.`, nl: `Pensioenbijdrage van parlementsleden en ministers: 11,09% van het hele loon, voor belasting. Niet bevestigd voor 2026; een antwoord in het Hogerhuis noemt 11,2% voor de regeling van ministers.`, fr: `Cotisation retraite des députés et ministres : 11,09% de toute la rémunération, avant impôt. Non confirmée pour 2026 ; une réponse à la Chambre des lords cite 11,2% pour le régime des ministres.` },
+  'gap.sole': {
+    en: `Sole trader: no expenses, no other income. The £1,000 trading allowance (tax-free turnover instead of expenses) is left out: it would save you up to a few hundred pounds.`,
+    nl: `Eenmanszaak: geen kosten, geen ander inkomen. De trading allowance van £ 1.000 (belastingvrije omzet in plaats van kosten) is weggelaten: die zou je tot een paar honderd pond besparen.`,
+    fr: `Entreprise individuelle : pas de frais, pas d'autre revenu. La trading allowance de 1 000 £ (chiffre d'affaires sans impôt à la place des frais) est laissée de côté : elle vous ferait gagner jusqu'à quelques centaines de livres.`,
+  },
+  'gap.ltd': {
+    en: `Own company: salary of £12,570, all profit paid out the same year, no expenses, no accountant's fees (often £1,000 to £2,000 a year), no pension paid by the company, one company only and one shareholder.`,
+    nl: `Eigen vennootschap: loon van £ 12.570, alle winst hetzelfde jaar uitgekeerd, geen kosten, geen boekhouder (vaak £ 1.000 tot £ 2.000 per jaar), geen pensioen betaald door de vennootschap, één vennootschap en één aandeelhouder.`,
+    fr: `Votre société : salaire de 12 570 £, tout le bénéfice versé la même année, pas de frais, pas de comptable (souvent 1 000 à 2 000 £ par an), pas de retraite payée par la société, une seule société et un seul actionnaire.`,
+  },
+  'gap.ltdOut': {
+    en: `IR35: if you work for a client like an employee, these company figures don't apply. Sharing shares with a partner to save tax is not counted either.`,
+    nl: `IR35: werk je voor een klant zoals een werknemer, dan gelden deze cijfers voor de vennootschap niet. Aandelen delen met je partner om belasting te besparen is ook niet meegerekend.`,
+    fr: `IR35 : si vous travaillez pour un client comme un salarié, ces chiffres de société ne valent pas. Partager les parts avec votre conjoint pour payer moins d'impôt n'est pas compté non plus.`,
+  },
+  'gap.ucFloor': {
+    en: `Universal Credit for the self-employed: we use the minimum income floor of 35 hours at £12.71. It doesn't apply in the first 12 months, and it can be lower if you care for a young child. A company owner is treated the same way.`,
+    nl: `Universal Credit voor zelfstandigen: we gebruiken de minimum income floor van 35 uur aan £ 12,71. Die geldt niet in de eerste 12 maanden en kan lager zijn als je voor een jong kind zorgt. Een vennootschapseigenaar wordt gelijk behandeld.`,
+    fr: `Universal Credit des indépendants : nous utilisons le minimum income floor de 35 heures à 12,71 £. Il ne s'applique pas les 12 premiers mois et peut être plus bas si vous gardez un jeune enfant. Le propriétaire d'une société est traité de la même façon.`,
+  },
+  'gap.childcare': {
+    en: `Tax-Free Childcare and free childcare hours are left out. A parent who earns over £100,000 loses them, a real loss that the graph doesn't show.`,
+    nl: `Tax-Free Childcare en gratis opvanguren zijn weggelaten. Een ouder die meer dan £ 100.000 verdient, verliest ze: een echt verlies dat de grafiek niet toont.`,
+    fr: `Le Tax-Free Childcare et les heures de garde gratuites sont laissés de côté. Un parent qui gagne plus de 100 000 £ les perd : une vraie perte que le graphique ne montre pas.`,
+  },
+  'gap.ma': {
+    en: `Couples: we assume you are married or civil partners and claim the Marriage Allowance when it helps. Without it, you pay up to £252 a year more. The Married Couple's Allowance for people born before April 1935 is left out.`,
+    nl: `Koppels: we gaan ervan uit dat jullie gehuwd of geregistreerd partner zijn en de Marriage Allowance aanvragen als die helpt. Zonder betaal je tot £ 252 per jaar meer. De Married Couple's Allowance voor wie voor april 1935 geboren is, is weggelaten.`,
+    fr: `Couples : nous supposons que vous êtes mariés ou partenaires civils et que vous demandez la Marriage Allowance quand elle aide. Sans elle, vous payez jusqu'à 252 £ de plus par an. La Married Couple's Allowance des personnes nées avant avril 1935 est laissée de côté.`,
+  },
+  'gap.next': {
+    en: `From April 2027, not counted: minimum wage £13.21 an hour, trading allowance £3,000, and wider 19% and 20% bands in Scotland (Scottish budget of December 2026, still a proposal when we checked). The UK tax-free amount and bands stay frozen.`,
+    nl: `Vanaf april 2027, niet meegerekend: minimumloon £ 13,21 per uur, trading allowance £ 3.000, en bredere schijven van 19% en 20% in Schotland (Schotse begroting van december 2026, nog een voorstel toen we het nakeken). De Britse belastingvrije som en schijven blijven bevroren.`,
+    fr: `À partir d'avril 2027, non compté : salaire minimum de 13,21 £ de l'heure, trading allowance de 3 000 £, et tranches de 19% et 20% plus larges en Écosse (budget écossais de décembre 2026, encore un projet lors de notre vérification). La part sans impôt et les tranches britanniques restent gelées.`,
+  },
+  'gap.mpPension': {
+    en: `MPs' and ministers' pension payment: 11.09% of all pay, before tax. That is the rate in IPSA's scheme rules for MPs. Ministers' extra pay falls under another scheme, for which an answer in the House of Lords gives 11.2%.`,
+    nl: `Pensioenbijdrage van parlementsleden en ministers: 11,09% van het hele loon, voor belasting. Dat is het tarief in het reglement van IPSA voor parlementsleden. Het extra ministersloon valt onder een andere regeling, waarvoor een antwoord in het Hogerhuis 11,2% noemt.`,
+    fr: `Cotisation retraite des députés et ministres : 11,09% de toute la rémunération, avant impôt. C'est le taux du règlement de l'IPSA pour les députés. Le salaire de ministre relève d'un autre régime, pour lequel une réponse à la Chambre des lords cite 11,2%.`,
+  },
   'gap.exchequerPension': { en: `What the State pays for MPs' and ministers' pensions: 12.9%, from the 2014 review. What the Treasury paid in 2023/24 suggests about 12.6%; the 2026 rate isn't published.`, nl: `Wat de staat betaalt voor de pensioenen van parlementsleden en ministers: 12,9%, uit de doorlichting van 2014. Wat de schatkist in 2023/24 betaalde, wijst eerder op 12,6%; het tarief voor 2026 is niet gepubliceerd.`, fr: `Ce que l'État paie pour la retraite des députés et ministres : 12,9%, d'après l'évaluation de 2014. Les versements du Trésor en 2023/24 suggèrent plutôt 12,6% ; le taux 2026 n'est pas publié.` },
   'gap.ministerClaimed': { en: `Ministers are shown with the salary they really take (frozen since 2008), not the higher amount they have a right to. Someone who takes it all pays more tax.`, nl: `Ministers staan erin met het loon dat ze echt opnemen (bevroren sinds 2008), niet het hogere bedrag waar ze recht op hebben. Wie alles opneemt, betaalt meer belasting.`, fr: `Les ministres sont comptés avec le salaire qu'ils prennent vraiment (gelé depuis 2008), pas le montant plus élevé auquel ils ont droit. Qui le prend en entier paie plus d'impôt.` },
-  'gap.scotMa': { en: `Marriage Allowance in Scotland: we count the tax saved at 19% (£239.40 a year). We couldn't confirm the amount HMRC uses for Scottish taxpayers.`, nl: `Marriage Allowance in Schotland: we rekenen de besparing aan 19% (£ 239,40 per jaar). We konden het bedrag dat HMRC voor Schotse belastingplichtigen gebruikt niet bevestigen.`, fr: `Marriage Allowance en Écosse : nous comptons l'économie à 19% (239,40 £ par an). Nous n'avons pas pu confirmer le montant que le HMRC applique aux contribuables écossais.` },
   'gap.ucOutOfWork': { en: `Universal Credit that a single person or a couple with no other income would get without your job is not counted as taken away by your pay. Only the difference between two working situations is.`, nl: `De Universal Credit die een alleenstaande of een koppel zonder ander inkomen zou krijgen zonder jouw job, telt niet als iets wat je loon afneemt. Alleen het verschil tussen twee werksituaties telt.`, fr: `L'Universal Credit qu'une personne seule ou un couple sans autre revenu toucherait sans votre emploi n'est pas compté comme repris par votre salaire. Seul l'écart entre deux situations de travail l'est.` },
   'gap.ucSimple': { en: `Universal Credit assumes adults aged 25 or over, no housing costs, no savings and no extra for health. The extra £47.94 a month for a first child born before 6 April 2017 is ignored.`, nl: `Universal Credit gaat uit van volwassenen van 25 of ouder, zonder woonkosten, spaargeld of extra voor gezondheid. De extra £ 47,94 per maand voor een eerste kind geboren voor 6 april 2017 is genegeerd.`, fr: `L'Universal Credit suppose des adultes de 25 ans ou plus, sans frais de logement, sans épargne ni supplément santé. Les 47,94 £ de plus par mois pour un premier enfant né avant le 6 avril 2017 sont ignorés.` },
   'gap.employer': { en: `Employer size has three choices: its National Insurance discount (Employment Allowance) all used on your pay, already used up, or a large employer paying the 0.5% training levy on all of your pay (its first £15,000 without levy is ignored).`, nl: `De grootte van de werkgever heeft drie keuzes: zijn korting op National Insurance (Employment Allowance) helemaal gebruikt op jouw loon, al opgebruikt, of een grote werkgever die de opleidingsheffing van 0,5% op je hele loon betaalt (de eerste £ 15.000 zonder heffing is genegeerd).`, fr: `La taille de l'employeur a trois choix : sa remise de National Insurance (Employment Allowance) utilisée entièrement sur votre salaire, déjà épuisée, ou grande entreprise payant la taxe formation de 0,5% sur tout votre salaire (ses premiers 15 000 £ sans taxe sont ignorés).` },
   'gap.nlwHours': { en: `Minimum wage line: £12.71 an hour for 37.5 hours a week. The law doesn't set weekly hours.`, nl: `Lijn van het minimumloon: £ 12,71 per uur voor 37,5 uur per week. De wet legt geen uren per week vast.`, fr: `Ligne du salaire minimum : 12,71 £ de l'heure pour 37,5 heures par semaine. La loi ne fixe pas d'heures par semaine.` },
-  'gap.ashe': { en: `Typical pay: from the ASHE survey of April 2025, early figures, full-time only. Half of full-time employees earn more than the median; the mean is the average. Pay in 2026 is probably higher.`, nl: `Gangbare lonen: uit de ASHE-enquête van april 2025, voorlopige cijfers, alleen voltijds. De helft van de voltijdse werknemers verdient meer dan de mediaan; het gemiddelde is het gemiddelde. Lonen in 2026 liggen waarschijnlijk hoger.`, fr: `Salaires courants : enquête ASHE d'avril 2025, chiffres provisoires, temps plein seulement. La moitié des salariés à temps plein gagnent plus que le médian ; le moyen est la moyenne. Les salaires 2026 sont sans doute plus élevés.` },
-  'gap.networkRail': { en: `Network Rail: Andrew Haines' pay for 2024/25. He left in October 2025 and the pay of the person after him isn't published yet.`, nl: `Network Rail: het loon van Andrew Haines in 2024/25. Hij vertrok in oktober 2025 en het loon van zijn opvolger is nog niet gepubliceerd.`, fr: `Network Rail : la rémunération 2024/25 d'Andrew Haines. Il est parti en octobre 2025 et celle de son successeur n'est pas encore publiée.` },
-  'gap.noCheck': { en: `No result was checked against HMRC's or a payroll firm's calculator.`, nl: `Geen enkel resultaat is nagekeken met de rekentool van HMRC of van een loonbureau.`, fr: `Aucun résultat n'a été vérifié avec le simulateur du HMRC ou d'un cabinet de paie.` },
+  'gap.ashe': {
+    en: `Typical pay: from the ASHE survey of April 2026, early figures, full-time only. The median is the middle: half of full-time employees earn more.`,
+    nl: `Gangbare lonen: uit de ASHE-enquête van april 2026, voorlopige cijfers, alleen voltijds. De mediaan is het midden: de helft van de voltijdse werknemers verdient meer.`,
+    fr: `Salaires courants : enquête ASHE d'avril 2026, chiffres provisoires, temps plein seulement. Le médian est le milieu : la moitié des salariés à temps plein gagnent plus.`,
+  },
+  'gap.networkRail': {
+    en: `Network Rail: Jeremy Westlake's pay for 2025/26 covers both his months as finance director and, since 18 October 2025, as chief executive. A full year as chief executive isn't published yet.`,
+    nl: `Network Rail: het loon van Jeremy Westlake in 2025/26 dekt zijn maanden als financieel directeur en, sinds 18 oktober 2025, als CEO. Een volledig jaar als CEO is nog niet gepubliceerd.`,
+    fr: `Network Rail : la rémunération 2025/26 de Jeremy Westlake couvre ses mois comme directeur financier puis, depuis le 18 octobre 2025, comme directeur général. Une année complète à ce poste n'est pas encore publiée.`,
+  },
   'gap.notIncl': { en: `Work pensions, salary sacrifice, student loans, employer perks and other tax codes are left out. See "What's not included".`, nl: `Bedrijfspensioen, salary sacrifice, studieleningen, extraatjes van de werkgever en andere belastingcodes zijn weggelaten. Zie "Wat niet is meegerekend".`, fr: `Retraite d'entreprise, salary sacrifice, prêts étudiants, avantages de l'employeur et autres codes fiscaux sont laissés de côté. Voir « Ce qui n'est pas inclus ».` },
 };

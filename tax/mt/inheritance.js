@@ -7,7 +7,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const SOURCES = [
     ['act', 'https://legislation.mt/eli/cap/364/eng/pdf'],
     ['pwc', 'https://taxsummaries.pwc.com/malta/individual/other-taxes'],
-    ['kpmg', 'https://kpmg.com/mt/en/home/insights/2025/11/malta-budget-2026.html'],
+    ['ln306', 'https://legislation.mt/eli/ln/2025/306/eng'],
+    ['relief', 'https://www.deloitte.com/mt/en/services/tax/perspectives/tax-alerts/2026/malta-extends-1-5-precent-duty-relief-to-certain-business-inheritances.html'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -39,7 +40,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const plain = { share: 0, kind: 'other', heirs: 1, propco: false };
 
   return {
-    GAPS: ['heirsSplit', 'homeConditions', 'value', 'usufruct'],
+    GAPS: ['heirsSplit', 'homeConditions', 'value', 'rebate', 'usufruct'],
     SOURCES, currency: 'EUR',
     state: { ...plain, share: 300000, rel: 'child', kind: 'other' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS], kind: ['kind', 'str', KINDS], heirs: ['heirs', 'num'], propco: ['propco', 'bool'] },

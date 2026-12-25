@@ -21,22 +21,35 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
       other: [[12500, .30], [25000, .35], [75000, .60], [INF, .80]],
     },
   };
+  // The deceased's home, for children and other direct-line heirs. Brussels goes back to the normal rates above 250,000.
+  const HOME_RATES = {
+    wal: [[25000, .01], [50000, .02], [175000, .05], [250000, .12], [500000, .24], [INF, .30]],
+    bru: [[50000, .02], [100000, .053], [175000, .06], [250000, .12], [500000, .24], [INF, .30]],
+  };
   const REGIONS = ['vl', 'wal', 'bru'];
   const RELS = ['partner', 'child', 'sibling', 'uncle', 'other'];
   const GROUPS = ['direct', 'sibling', 'uncle', 'other'];
   const SOURCES = [
     ['wikifin', 'https://www.wikifin.be/fr/heriter/heritage-et-droits-de-succession/les-droits-de-succession/detail-des-tarifs-des-droits-de'],
-    ['pia', 'https://www.pia.be/en/news/inheritance-tax-in-2026-how-much-do-you-pay-on-an-inheritance'],
-    ['mercier', 'https://www.merciervanlanschot.be/nl-be/insights/nieuws-en-updates/wat-wijzigt-er-in-vlaanderen-en-brussel-vanaf-1-januari-2026'],
+    ['vlTar', 'https://www.vlaanderen.be/belastingen-en-begroting/vlaamse-belastingen/erfbelasting/tarieven-in-de-erfbelasting/algemeen-tarief-in-de-erfbelasting'],
+    ['vlSingle', 'https://www.vlaanderen.be/belastingen-en-begroting/vlaamse-belastingen/erfbelasting/verminderingen-en-vrijstellingen-in-de-erfbelasting/singlevermindering-in-de-erfbelasting'],
+    ['vlPartner', 'https://www.test-achats.be/famille-prive/heritage/news/droits-de-succession-nouveautes-2026'],
+    ['homeWal', 'https://fin.belgium.be/fr/particuliers/deces/droits-succession'],
+    ['homeLaw', 'https://lisloi.be/laws/FISCONET_4?language_id=2'],
     ['notaireBru', 'https://www.notaire.be/heritage-et-donations/heritage/impot-sur-lheritage-tarifs-des-droits-de-succession/calcul-et-tarifs-des-droits-de-succession-bruxelles'],
-    ['mesfrais', 'https://mesfrais-succession.be/bareme-succession-wallonie-2026.html'],
+    ['notaireWalRates', 'https://www.notaire.be/heritage-et-donations/heritage/impot-sur-lheritage-tarifs-des-droits-de-succession/calcul-et-tarifs-des-droits-de-succession-en-wallonie'],
     ['notaireWal', 'https://www.notaire.be/actualites/reforme-des-droits-de-succession-et-de-donation-en-wallonie-ce-qui-change-en-2028'],
+    ['wal75', 'https://www.notaire.be/actualites/heritage-en-wallonie-bientot-75000-euros-sans-droits-de-succession'],
   ];
   const group = rel => rel === 'partner' || rel === 'child' ? 'direct' : rel;
 
-  function slices(x, br) {
+  function slices(x, br, start = 0) {
     const out = []; let lo = 0;
-    for (const [hi, r] of br) { if (x > lo) out.push({ from: lo, to: Math.min(x, hi), r, tax: (Math.min(x, hi) - lo) * r }); lo = hi; }
+    for (const [hi, r] of br) {
+      const a = Math.max(lo, start), b = Math.min(start + x, hi);
+      if (b > a) out.push({ from: a, to: b, r, tax: (b - a) * r });
+      lo = hi;
+    }
     return out;
   }
   const progressive = (x, br) => slices(x, br).reduce((t, s) => t + s.tax, 0);
@@ -50,31 +63,43 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     const home = inp.rel === 'partner' ? Math.min(Math.max(0, inp.home || 0), share) : 0;
     if (home > 0) { lines.push({ label: t('line.home'), amt: -home, cls: 'sub' }); taxable -= home; }
 
-    const addSlices = (x, label) => {
-      const sl = slices(x, br);
+    const addSlices = (x, label, rates = br, start = 0) => {
+      const sl = slices(x, rates, start);
       if (label) lines.push({ label, amt: x, cls: 'sub' });
       for (const s of sl) lines.push({ label: `${eur(s.from)} – ${eur(s.to)}`, amt: s.to - s.from, rate: s.r, tax: s.tax });
       return sl.reduce((t, s) => t + s.tax, 0);
     };
 
     let tax = 0;
+    const kid = inp.rel === 'child', childHome = kid ? Math.min(Math.max(0, inp.home || 0), share) : 0;
+    // Seen from another region, that home is ordinary real estate in Flanders. The field is hidden there.
+    const ownHome = inp.region === 'vl' ? 0 : childHome;
     if (region === 'vl' && group(inp.rel) === 'direct') {
-      const re = Math.min(Math.max(0, inp.realEstate || 0), taxable);
-      let movable = taxable - re;
-      if (inp.rel === 'partner') {
-        const ex = Math.min(movable, 75000);
-        if (ex > 0) { lines.push({ label: t('line.vl75k'), amt: -ex, cls: 'sub' }); movable -= ex; }
-      }
+      const re = Math.min(Math.max(0, inp.realEstate || 0, ownHome), taxable);
+      const movable = taxable - re;
       if (re > 0) {
         tax += addSlices(movable, t('line.movable'));
         tax += addSlices(re, t('line.realEstate'));
       } else tax += addSlices(movable);
+      // The partner's exemption fills the lowest brackets.
+      const free = inp.rel === 'partner' ? progressive(Math.min(movable, 75000), br) : 0;
+      if (free > 0) { lines.push({ label: t('line.vl75k'), tax: -free, cls: 'sub' }); tax -= free; }
     } else {
-      tax += addSlices(taxable);
+      // The home counts first, so the other goods start in the bracket where the home stops (art. 66ter).
+      if (ownHome > 0) {
+        tax += addSlices(ownHome, t('line.childHome'), HOME_RATES[region]);
+        if (taxable > ownHome) tax += addSlices(taxable - ownHome, t('line.rest'), br, ownHome);
+      } else tax += addSlices(taxable);
+      if (region === 'vl' && inp.single) {
+        const part = Math.min(taxable, 100000), cut = progressive(part, br) - progressive(part, RATES.vl.direct);
+        if (cut > 0) { lines.push({ label: t('line.single', eur(100000)), tax: -cut, cls: 'sub' }); tax -= cut; }
+      }
       if (group(inp.rel) === 'direct' && region !== 'vl') {
         let abatt = region === 'bru' ? 15000 : (share <= 125000 ? 25000 : 12500);
-        if (inp.rel === 'child' && inp.age != null && inp.age !== '' && inp.age < 21) abatt += 2500 * (21 - inp.age);
-        const relief = progressive(Math.min(taxable, abatt), br);
+        if (kid && inp.age != null && inp.age !== '') abatt += 2500 * Math.max(0, 20 - inp.age);
+        const onHome = Math.min(ownHome, abatt), onRest = Math.min(taxable - ownHome, abatt - onHome);
+        const sum = sl => sl.reduce((t, s) => t + s.tax, 0);
+        const relief = (onHome > 0 ? sum(slices(onHome, HOME_RATES[region])) : 0) + sum(slices(onRest, br, ownHome));
         if (relief > 0) { lines.push({ label: t('line.taxFree', eur(abatt)), tax: -relief, cls: 'sub' }); tax -= relief; }
       }
     }
@@ -92,18 +117,20 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
 
   return {
     SOURCES,
-    GAPS: ['region', 'flanders2026', 'home', 'relations', 'reductions', 'abroad'],
-    state: { share: 200000, region: 'vl', rel: 'child', home: 0, realEstate: 0, age: 30 },
+    GAPS: ['region', 'home', 'together', 'gifts', 'relations', 'reductions', 'abroad'],
+    state: { share: 200000, region: 'vl', rel: 'child', home: 0, realEstate: 0, age: 30, single: false },
     urlFields: {
       share: ['share', 'num'], region: ['region', 'str', REGIONS], rel: ['rel', 'str', RELS],
-      home: ['home', 'num'], re: ['realEstate', 'num'], age: ['age', 'num'],
+      home: ['home', 'num'], re: ['realEstate', 'num'], age: ['age', 'num'], single: ['single', 'bool'],
     },
     fields: [
       { key: 'share', type: 'money', label: 'inh.shareOf' },
       { key: 'region', type: 'seg', label: 'regionOf', options: REGIONS, optLabel: 'region.' },
       { key: 'rel', type: 'segCol', label: 'inh.youAre', options: RELS, optLabel: 'rel.' },
       { key: 'home', type: 'money', label: 'home', hint: 'homeHint', show: s => s.rel === 'partner' },
+      { key: 'home', id: 'childHome', type: 'money', label: 'home', hint: 'childHomeHint', show: s => s.rel === 'child' && s.region !== 'vl' },
       { key: 'realEstate', type: 'money', label: 'realEstate', hint: 'realEstateHint', show: s => s.region === 'vl' && (s.rel === 'partner' || s.rel === 'child') },
+      { key: 'single', type: 'check', label: 'single', hint: 'singleHint', show: s => s.region === 'vl' && group(s.rel) !== 'direct' },
       { key: 'age', type: 'int', min: 0, max: 120, label: 'age', hint: 'ageHint', show: s => s.rel === 'child' && s.region !== 'vl' },
     ],
     totalLabel: 'inh.inhTax',
@@ -115,7 +142,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     chart: {
       xMax: 1000000, step: 5000, yMax: 60,
       title: s => t('chartTitle', t('rel.' + s.rel)),
-      deps: s => [s.rel, s.region, s.age],
+      deps: s => [s.rel, s.region, s.age, s.single],
       lines: s => REGIONS.map(k => ({ label: t('region.' + k), color: '--r-' + k, me: k === s.region, f: x => inheritanceTax({ ...s, share: x, home: 0, realEstate: 0 }, k).avg })),
     },
     ref: () => REGIONS.map(k => ({ h: t('region.' + k), table: { head: [t('inh.upTo'), ...GROUPS.map(g => t('relShort.' + g))], rows: refTable(k) }, note: t('note.' + k) })),

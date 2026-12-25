@@ -7,8 +7,11 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const WHAT = ['money', 'home'];
   const SOURCES = [
     ['itpLaw', 'https://www.consellgeneral.ad/fitxers/documents/lleis-1989-2002/llei-de-limpost-sobre-transmissions-patrimonials-immobiliaries.pdf'],
-    ['itpRate', 'https://andorraguides.com/property/everything-buy-sell/'],
-    ['noTax', 'https://www.hagnere-patrimoine.fr/guides-patrimoine/fiscalite-non-residents/gestion-patrimoine-expatrie-andorre'],
+    ['itpRate', 'https://www.govern.ad/ca/l/4191603'],
+    ['itpExempt', 'https://www.govern.ad/ca/tematiques/impostos-taxes-i-duana/impostos-en-andorra/altres-impostos'],
+    ['itpRuling', 'https://www.govern.ad/ca/l/4194185'],
+    ['firstHome', 'https://www.govern.ad/ca/l/4191606'],
+    ['succession', 'https://www.consellgeneral.ad/fitxers/documents/lleis-2014/llei-46-2014-del-18-de-desembre-de-la-successio-per-causa-de-mort'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -27,7 +30,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   }
 
   return {
-    GAPS: ['itpRate', 'itpBase', 'gains', 'legitima', 'notModelled'],
+    GAPS: ['noTax', 'firstHome', 'itpBase', 'gains', 'notModelled'],
     SOURCES,
     currency: 'EUR', nextStep: 100,
     state: { share: 300000, rel: 'child', how: 'inherit', what: 'home' },

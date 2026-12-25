@@ -7,6 +7,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     // ATP for 117+ hours a month, private sector; the other employer funds are per full-time employee.
     atp: { ee: 99 * 12, er: 198 * 12 },
     er: { aub: 705.25 * 4, barsel: 550 * 4, fin: 82 * 4, ferie: 5 * 4, aes: 457 },
+    // Barsel.dk, owed by a self-employed person whose profit is above the maximum parental benefit for a year.
+    barsel: { fee: 2200, above: 264420 },
     pf: 54100,
     bund: .1201,
     mellem: { at: 641200, r: .075 },
@@ -24,10 +26,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   };
   const ER_FIXED = Object.values(P.er).reduce((a, b) => a + b, 0) + P.atp.er;
 
-  // DST standardised monthly earnings 2025 minus pension contributions (12.5%); the median is scaled the same way.
+  // DST standardised monthly earnings 2025 (53,916 and 48,700) minus pension contributions, about 12.5%.
   const REF_WAGES = [
-    { key: 'med', m: 42070, year: 2025, color: '--w-med' },
-    { key: 'avg', m: 46250, year: 2025, color: '--w-avg' },
+    { key: 'med', m: 42610, year: 2025, color: '--w-med' },
+    { key: 'avg', m: 47180, year: 2025, color: '--w-avg' },
   ];
 
   // Ministers on the pre-2026 scheme, rates from 1 April 2026. Old-scheme MPs get a tax-free 73 304 kr. on top.
@@ -55,7 +57,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     skatRates: 'https://skat.dk/hjaelp/bundskat-mellemskat-topskat-og-toptopskat',
     rsm: 'https://www.rsm.global/denmark/sites/default/files/media/ePublikationer/Satser%20og%20bel%C3%B8bsgr%C3%A6nser%2020252026%20-%20RSM%20-%20NET_0.pdf',
     themis: 'https://themis.dk/synopsis/docs/Oversigt_over_beloebsgraenser_2026_.html',
-    besk: 'https://skm.dk/media/azxljwfl/faktaark-5-beskaeftigelsesfradrag.pdf',
+    besk: 'https://skat.dk/en-us/individuals/deductions-and-allowances/deductions-and-allowances-when-working/employment-and-job-allowances?oid=2245165',
     pskat: 'https://www.statistikbanken.dk/PSKAT',
     atp: 'https://www.borger.dk/pension-og-efterloen/atp-livslang-pension-oversigt/atp-bidraget/atp-satser-for-privat-virksomhed',
     sb: 'https://virk.dk/vejledning/samlet-betaling/sb-arbejdsgiver/sb-tidligere-satser/',
@@ -63,7 +65,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     bu: 'https://borger.dk/familie-og-boern/Familieydelser-oversigt/Boerne-ungeydelse',
     green: 'https://skat.dk/borger/fradrag/groen-check',
     vat: 'https://skat.dk/erhverv/moms',
-    wages: 'https://www.dst.dk/nyt/51150',
+    wages: 'https://www.dst.dk/nyt/54629',
+    couple: 'https://skat.dk/borger/aarsopgoerelse-forskudsopgoerelse-og-indkomst/forskudsopgoerelse/aegteskab-skilsmisse-og-skat',
+    noShare: 'https://tax.dk/skat/mellemskat.htm',
+    own: 'https://skat.dk/erhverv/egen-virksomhed/skat-af-egen-virksomhed',
+    barsel: 'https://virk.dk/vejledning/barsel-dk/bdk-selvstaendig',
     minPay: DOC_MIN,
     mpPay: DOC_MP,
     nb: 'https://www.nationalbanken.dk/media/eiybyol3/aarsrapport-2025-final-24-03-2026.pdf',
@@ -137,7 +143,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const vat = s.vat ? pos(net) * vatShare : 0;
     return {
       G, cost, net, u, tax, fam, allow, vatShare, regime,
-      parts: { er, ee: u.atp, am: u.am, kom: tax.kommune, kirke: tax.kirke, stat: tax.state, fam: fam.total, vat },
+      parts: { er, sf: 0, ee: u.atp, am: u.am, kom: tax.kommune, kirke: tax.kirke, stat: tax.state, fam: fam.total, vat },
     };
   }
 
@@ -148,7 +154,17 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return finish(G, u, incomeTaxes(u, s, env), famLoss(u, s), s, 0, G > 0 ? GOV.allow : 0, 'minister');
   }
 
+  // Sole trader: the whole profit is personal income, like a salary but without ATP or employer charges.
+  function computeFreelance(G, s, env) {
+    const barsel = G > P.barsel.above ? P.barsel.fee : 0;
+    const u = employeeSide(G - barsel, s, true);
+    u.m = G / 12;
+    const r = finish(G - barsel, u, incomeTaxes(u, s, env), famLoss(u, s), s, 0, 0, 'freelance');
+    return { ...r, G, cost: G, parts: { ...r.parts, sf: barsel } };
+  }
+
   function compute(G, s, env) {
+    if (s.regime === 'freelance') return computeFreelance(G, s, env);
     if (s.regime === 'minister') return computeMinister(G, s, env);
     const u = employeeSide(G, s);
     u.m = G / s.factor;
@@ -165,11 +181,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { net: computeMinister(p.lo, plain, env).net, allow: GOV.allow };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'am', 'stat', 'kom', 'kirke', 'fam', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', am: 'var(--k-csg)', stat: 'var(--k-fed)', kom: 'var(--k-com)', kirke: 'var(--k-reg)', fam: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'sf', 'ee', 'am', 'stat', 'kom', 'kirke', 'fam', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', sf: 'var(--k-ee)', ee: 'var(--k-ee)', am: 'var(--k-csg)', stat: 'var(--k-fed)', kom: 'var(--k-com)', kirke: 'var(--k-reg)', fam: 'var(--k-pa)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'am', 'stat', 'kom', 'kirke', 'fam', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'am', 'stat', 'kom', 'kirke', 'fam'], base: 'cost' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'sf', 'ee', 'am', 'stat', 'kom', 'kirke', 'fam', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'sf', 'ee', 'am', 'stat', 'kom', 'kirke', 'fam'], base: 'cost' },
     { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'am', 'stat', 'kom', 'kirke', 'fam'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
@@ -188,7 +204,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('minPay', 'mpPay')}`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       'factor12.12': () => `<h4>${t('tip.monthsPaid', num(12.12, 2))}</h4><p>${t('tip.f1212')}</p>`,
-      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint', eur(P.pf))}</p>${sources('rsm')}`,
+      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint', eur(P.pf))}</p><p class="m">${t('tip.jointCalc')}</p>${sources('couple', 'noShare')}`,
       paToggle: () => `<h4>${t('includePa')}</h4><p>${t('tip.church', num(P.kirkeAvg, 2) + '%')}</p>${sources('pskat')}`,
       komRule: () => `<h4>${t('comp.kom')}</h4><p>${t('tip.komRule', num(x.localRange()[0], 2) + '%', num(x.localRange()[1], 2) + '%')}</p>${sources('pskat')}`,
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r ? t('tip.grossCalc', eur2(r.u.m), num(s.factor, 2), eur(r.G)) : ''} ${t('tip.gross')}</p>`,
@@ -254,54 +270,78 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const freelanceTips = {
+      cost: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      gross: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      sf: r => `<h4>${t('comp.sf')}</h4><p>${t('tip.sf', eur(P.barsel.fee), eur(P.barsel.above))}</p>${r ? `<p><b>${eur(r.parts.sf)}</b>${t('aYear')}</p>` : ''}${sources('barsel')}`,
+      am: r => `<h4>${t('comp.am')}</h4><p>${t('f.tip.am')}</p>${r ? `<p>8% × ${eur(r.u.amBase)} = <b>${eur(r.parts.am)}</b></p>` : ''}${sources('own')}`,
+      pi: r => `<h4>${t('f.bd.pi')}</h4><p>${t('f.tip.pi', r ? ` = <b>${eur(r.u.pi)}</b>` : '')}</p>`,
+      besk: r => `${tipBuilders.besk(r)}<p class="m">${t('f.tip.besk')}</p>`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('f.tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
+      yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('f.yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
   }
 
   function breakdown(r, x) {
-    const s = x.s, p = r.parts, u = r.u, c = x.commune(), min = r.regime === 'minister';
-    const L = [{ op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G }];
-    if (min) L.push({ op: '+', k: 'allow', label: t('bd.allow'), v: r.allow, cls: 'sub' });
+    const s = x.s, p = r.parts, u = r.u, c = x.commune(), min = r.regime === 'minister', fl = r.regime === 'freelance';
+    const L = [{ op: '', k: 'gross', label: t(fl ? 'f.basis.gross' : min ? 'bd.minGross' : 'bd.gross'), v: r.G }];
+    if (fl) { if (p.sf > 0) L.push({ op: '−', k: 'sf', label: t('comp.sf'), v: p.sf, tax: p.sf }); }
+    else if (min) L.push({ op: '+', k: 'allow', label: t('bd.allow'), v: r.allow, cls: 'sub' });
     else L.push({ op: '+', k: 'er', label: t('comp.er'), v: p.er, tax: p.er, cls: 'sub' });
-    L.push(
+    if (!fl) L.push(
       { op: '=', k: 'cost', label: t(min ? 'bd.stateCost' : 'bd.cost'), v: r.cost, cls: 'tot' },
       { op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G },
     );
     if (p.ee > 0) L.push({ op: '−', k: 'ee', label: t('comp.ee'), v: p.ee, tax: p.ee });
     L.push(
       { op: '−', k: 'am', label: t('comp.am'), v: p.am, tax: p.am },
-      { op: '=', k: 'pi', label: t('bd.pi'), v: u.pi, cls: 'tot' },
+      { op: '=', k: 'pi', label: t(fl ? 'f.bd.pi' : 'bd.pi'), v: u.pi, cls: 'tot' },
       { op: '−', k: 'besk', label: t('bd.beskAll'), v: u.besk + u.single + u.job, cls: 'sub' },
       { op: '=', k: 'taxable', label: t('bd.taxable'), v: u.taxable, cls: 'sub' },
-      { op: '', k: 'pi', label: t('bd.pi'), v: u.pi },
+      { op: '', k: 'pi', label: t(fl ? 'f.bd.pi' : 'bd.pi'), v: u.pi },
       { op: '−', k: 'stat', label: t('comp.stat'), v: p.stat, tax: p.stat },
       { op: '−', k: 'kom', label: `${t('comp.kom')} (${num(s.local, 2)}%${c ? ', ' + c.name : ''})`, v: p.kom, tax: p.kom },
     );
     if (p.kirke > 0) L.push({ op: '−', k: 'kirke', label: `${t('comp.kirke')} (${num(kirkeOf(s), 2)}%)`, v: p.kirke, tax: p.kirke });
     if (p.fam > .5) L.push({ op: '−', k: 'fam', label: t('comp.fam'), v: p.fam, tax: p.fam });
     if (min) L.push({ op: '+', k: 'allow', label: t('bd.allow'), v: r.allow, cls: 'sub' });
-    L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
+    L.push({ op: '=', k: 'net', label: t(fl ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
 
-  // The work deductions grow with pay up to their caps; above the beskæftigelsesfradrag cap each krone is taxed in full.
-  function trap(x) {
-    const s = x.s, amAt = v => (v + P.atp.ee) / s.factor;
-    const band = [amAt(P.pf / (1 - P.am)), amAt(P.besk.max / P.besk.pct)];
-    return { band, text: [x.fmtM(band[0], 100), x.fmtM(band[1], 100) + x.perUnit(), x.fmtM(amAt(P.job.lo), 100), eur(P.besk.max)] };
-  }
+  // Every legal limit is on income after AM-bidrag (pi) or on the pay AM-bidrag is taken from (amBase).
+  function zones(x) {
+    const s = x.s, fl = s.regime === 'freelance', noAtp = fl || s.regime === 'minister', joint = s.household === 'joint', f = P.fam;
+    const amAt = v => (v + (noAtp ? 0 : P.atp.ee) + (fl && v > P.barsel.above ? P.barsel.fee : 0)) / x.months();
+    const piAt = v => amAt(v / (1 - P.am));
+    const at = (k, m, args) => ({ k, kind: 'step', band: [m, m], args });
+    const lone = !joint && s.children > 0;
+    const loft = Math.max(0, s.local / 100 + P.bund + P.mellem.r - P.loft);
 
-  function top(x) {
-    const s = x.s, pi = m => employeeSide(m * s.factor, s).pi;
-    const at = x.firstMonthly(m => pi(m) > P.mellem.at, 0, 1e6);
-    if (!at) return null;
-    const topAt = x.firstMonthly(m => pi(m) > P.top.at, 0, 1e6);
-    const tt = x.firstMonthly(m => pi(m) > P.toptop.at, 0, 1e6);
-    return { at, text: [x.fmtM(at, 100) + x.perUnit(), topAt ? x.fmtM(topAt, 100) + x.perUnit() : null, tt ? x.fmtM(tt, 1000) + x.perUnit() : null, eur(P.mellem.at)] };
+    // The personfradrag pool of a couple, less what the partner already uses.
+    const pu = joint ? x.env().partner : null, pool = joint ? 2 * P.pf : P.pf;
+    const freeB = pool - (pu ? pu.pi : 0), freeK = pool - (pu ? pu.taxable : 0);
+    const ded = P.besk.pct + (lone ? P.beskSingle.pct : 0);
+
+    const { benefit, greenMax } = famLoss({ pi: 0 }, s);
+    return [
+      freeB > 0 && freeK > 0 && { k: 'taxStart', kind: 'step', band: [piAt(freeB), amAt(freeK / (1 - P.am - ded))], args: [eur(P.pf), joint, fl] },
+      fl && { k: 'barsel', kind: 'cliff', band: [P.barsel.above / 12, P.barsel.above / 12], args: [eur(P.barsel.fee), eur(P.barsel.above)] },
+      lone && at('beskSingle', amAt(P.beskSingle.max / P.beskSingle.pct), [pct(P.beskSingle.pct), eur(P.beskSingle.max)]),
+      at('beskMax', amAt(P.besk.max / P.besk.pct), [pct(P.besk.pct, 2), eur(P.besk.max)]),
+      // Below this size the green check is too small to see on a raise of one step.
+      greenMax >= .018 * 12 * 1000 && { k: 'green', kind: 'trap', band: [piAt(f.greenLo), piAt(f.greenLo + greenMax / f.greenRate)], args: [eur(greenMax), pct(f.greenRate), eur(f.greenLo)] },
+      at('mellem', piAt(P.mellem.at), [eur(P.mellem.at), pct(P.mellem.r), loft > 0 && pct(P.mellem.r - loft, 2), pct(P.loft, 2)]),
+      at('top', piAt(P.top.at), [eur(P.top.at), pct(P.top.r)]),
+      benefit > 0 && { k: 'child', kind: 'trap', band: [piAt(f.lo), piAt(f.lo + benefit / f.rate)], args: [eur(benefit), pct(f.rate, 0), eur(f.lo), joint] },
+      at('toptop', piAt(P.toptop.at), [eur(P.toptop.at), pct(P.toptop.r, 0)]),
+    ];
   }
 
   return {
     P, SRC, REF_WAGES, POLITICIANS,
-    GAPS: ['polAm', 'mpOld', 'minNew', 'nbSplit', 'orsted', 'wages', 'childAge', 'singleParent', 'senior', 'erFunds', 'noCheck', 'notIncl'],
+    GAPS: ['y2027', 'flBarsel', 'flVso', 'flCover', 'polAm', 'mpOld', 'minNew', 'nbSplit', 'orsted', 'wages', 'childAge', 'senior', 'erFunds', 'noCheck', 'notIncl'],
     ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'DKK', nextStep: 1000,
     regions: [], sizes: [], minRoles: MIN_ROLES, factors: [12, 12.12], factorDigits: 2, vatStandard: 25,
@@ -327,7 +367,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: p => 'polTipNote.' + p.role,
     polSrc: p => t('src.' + (p.role || (p.regime.startsWith('mp') ? 'mpPay' : 'minPay'))),
     polNoteLink: 'minPay',
-    refKeys: ['er', 'am', 'taxable', 'levels', 'couple', 'fam', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['er', 'am', 'taxable', 'levels', 'couple', 'fam', 'vat', 'minister', 'free', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['enk'], src: { enk: ['own', 'barsel'] } },
   };
 };

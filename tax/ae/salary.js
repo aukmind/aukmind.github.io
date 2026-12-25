@@ -13,6 +13,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     gOld: { ee: .05, er: { private: .125, gov: .15 }, govShare: .025, min: 1000, max: { private: 50000, gov: 50000 } },
     iloe: { tier: 16000, lo: 5, hi: 10 },
     fnc: { pen: 2000 },
+    // Freelancer: no tax up to `turnover` a year, then `rate` on profit above `free`. The relief sets the profit to zero.
+    ct: { turnover: 1000000, free: 375000, rate: .09, relief: 3000000 },
     brackets: [[INF, 0]],
   };
 
@@ -37,6 +39,13 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     iloe: 'https://www.iloe.ae/',
     vat: 'https://tax.gov.ae/en/taxes/vat.aspx',
     minWage: 'https://taxnews.ey.com/news/2026-0219-uae-raises-minimum-salary-for-emirati-employees-in-the-private-sector-effective-1-january-2026',
+    nafis: 'https://www.khaleejtimes.com/uae/nafis-salary-rules-change-september-employees-need-know',
+    natural: 'https://mof.gov.ae/wp-content/uploads/2023/05/Cabinet-Decision-No.-49-of-2023.pdf',
+    ctRates: 'https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax',
+    relief: 'https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/',
+    selfPension: 'https://www.khaleejtimes.com/uae/social-insurance-scheme-expanded',
+    permit: 'https://www.middleeastbriefing.com/news/uae-freelance-licence-visa-costs-requirements-2026/',
+    flCheck: 'https://mazeed.com/blog/uae-corporate-tax-for-natural-persons-the-aed-1-million-rule/',
     fahr: DOC_FAHR,
     fnc: DOC_FNC,
   };
@@ -70,24 +79,32 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const net = G - pen;
     const vat = withVat(s, net);
     return { G, cost: G + er, net, u: { G, pen, role }, regime: 'minister',
-      parts: { er, ee: pen, iloe: 0, vat } };
+      parts: { er, ee: pen, iloe: 0, ct: 0, vat } };
+  }
+
+  function computeFreelance(G, s) {
+    const limit = s.fl === 'relief' ? P.ct.relief : P.ct.turnover, taxed = G > limit;
+    const free = Math.min(G, P.ct.free), base = taxed ? G - free : 0, ct = P.ct.rate * base, net = G - ct;
+    return { G, cost: G, net, u: { G, m: G / 12, taxed, limit, free, base }, regime: 'freelance',
+      parts: { er: 0, ee: 0, iloe: 0, ct, vat: withVat(s, net) } };
   }
 
   function compute(G, s, env) {
+    if (s.regime === 'freelance') return computeFreelance(G, s);
     if (s.regime === 'minister') return computeMinister(G, s, env);
     const pen = pension(G, s.region, s.size);
     const ui = iloe(G);
     const net = G - pen.ee - ui;
     const vat = withVat(s, net);
     return { G, cost: G + pen.er, net, u: { G, m: G / s.factor }, pen, ui,
-      parts: { er: pen.er, ee: pen.ee, iloe: ui, vat } };
+      parts: { er: pen.er, ee: pen.ee, iloe: ui, ct: 0, vat } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'iloe', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', iloe: 'var(--k-csg)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'iloe', 'ct', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', iloe: 'var(--k-csg)', ct: 'var(--k-ir)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'iloe', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'iloe'], base: 'cost' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'iloe', 'ct', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'iloe', 'ct'], base: 'cost' },
     { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'iloe'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
@@ -140,11 +157,26 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const basis = () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p><p class="m">${t('f.tip.permit')}</p>${sources('permit')}`;
+    const freelanceTips = {
+      gross: basis,
+      cost: basis,
+      taxable: r => `<h4>${t('bd.ctBase')}</h4><p>${t('f.tip.taxable', eur(P.ct.free))}</p>${r && r.u.taxed ? `<table>${row(t('f.basis.gross'), r.G)}${row(t('tip.ctFree'), -r.u.free)}${tot(t('bd.ctBase'), r.u.base)}</table>` : ''}${sources('ctRates')}`,
+      ct: r => `<h4>${t('comp.ct')}</h4><p>${t('f.tip.ct', s.fl, eur(P.ct.turnover), eur(P.ct.relief), eur(P.ct.free), pct(P.ct.rate, 0))}</p>${r ? `<table>${tot(r.u.taxed ? `${pct(P.ct.rate, 0)} × ${eur(r.u.base)}` : t('tip.ctNone', eur(r.u.limit)), r.parts.ct)}</table>` : ''}${sources('natural', 'ctRates', 'relief')}`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('f.tip.net')}${r ? ` <b>${eur(r.net)}</b>` : ''}</p>${sources('selfPension')}`,
+      yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('f.yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
   }
 
   function breakdown(r) {
     const p = r.parts, min = r.regime === 'minister';
+    if (r.regime === 'freelance') return [
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      { op: '', k: 'taxable', label: t('bd.ctBase'), v: r.u.base, cls: 'sub' },
+      { op: '−', k: 'ct', label: t('comp.ct'), v: p.ct, tax: p.ct },
+      { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
+    ];
     const L = [{ op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G }];
     if (p.er > .5) L.push({ op: '+', k: 'er', label: t(min ? 'bd.minEr' : 'comp.er'), v: p.er, tax: p.er, cls: 'sub' });
     if (!min && r.pen.gov > .5) L.push({ op: '', k: 'govShare', label: t('bd.govShare'), v: r.pen.gov, cls: 'sub' });
@@ -158,28 +190,22 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return L;
   }
 
-  // No income tax and no means-tested benefit, so no low-wage zone: the note explains what a low salary pays.
-  function trap(x) {
-    const m = REF_WAGES[0].m;
-    return { band: [m, m], text: [x.fmtM(m, 10), null] };
-  }
-
-  // Emiratis under the 2023 law in the private sector: the government's 2.5% stops at 20,000 a month, then the ceiling.
-  function top(x) {
-    const s = x.s;
-    if (s.region === 'expat') return null;
-    const law = s.region === 'nat' ? P.gNew : P.gOld;
-    const cap = law.max[s.size];
-    const cliff = s.region === 'nat' && s.size === 'private';
-    const at = cliff ? law.govBelow : cap;
-    return {
-      at: at * 12 / s.factor,
-      text: [x.fmtM(at * 12 / s.factor, 50) + x.perUnit(), x.fmtM(cap * 12 / s.factor, 50) + x.perUnit(), cliff ? 'cliff' : 'cap', eur(law.govShare * law.govBelow * 12)],
-    };
+  function zones(x) {
+    const s = x.s, k = 12 / x.months(), at = m => [m * k, m * k];
+    if (s.regime === 'freelance') {
+      const limit = s.fl === 'relief' ? P.ct.relief : P.ct.turnover;
+      return [{ k: 'ct', kind: 'cliff', band: at(limit / 12), args: [s.fl, eur(limit), eur(P.ct.rate * (limit - P.ct.free)), eur(P.ct.free), pct(P.ct.rate, 0)] }];
+    }
+    const law = s.region === 'nat' ? P.gNew : s.region === 'natOld' ? P.gOld : null;
+    return [
+      law && { k: 'floor', kind: 'step', band: at(law.min), args: [eur(law.min)] },
+      s.region === 'nat' && s.size === 'private' && { k: 'govShare', kind: 'cliff', band: at(law.govBelow), args: [pct(law.govShare, 1), eur(law.govShare * law.govBelow * 12)] },
+      law && { k: 'cap', kind: 'relief', band: at(law.max[s.size]), args: [eur(law.max[s.size])] },
+    ];
   }
 
   return {
-    GAPS: ['law1999', 'cas', 'iloe', 'minWage', 'scale2012', 'fnc2015', 'noMinisters', 'notIncl'],
+    GAPS: ['law1999', 'cas', 'iloe', 'minWage', 'relief', 'permit', 'flPension', 'scale2012', 'fnc2015', 'noMinisters', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'AED', nextStep: 500,
     regions: REGIONS, sizes: SIZES, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 5,
@@ -199,7 +225,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: p => 'polNote.civil',
     polSrc: p => t('src.pol.' + p.key),
     polNoteLink: 'fahr',
-    refKeys: ['noTax', 'gpssa', 'old', 'iloe', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['noTax', 'gpssa', 'old', 'iloe', 'vat', 'fl', 'minister', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['relief', 'normal'], max: { relief: P.ct.relief }, taxKeys: ['ct'], noCommune: ['relief', 'normal'], src: { relief: ['relief', 'flCheck'], normal: ['natural', 'ctRates', 'flCheck'] } },
   };
 };

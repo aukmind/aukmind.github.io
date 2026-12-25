@@ -7,6 +7,9 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['law1941', 'https://data.riksdagen.se/dokument/sfs-1941-416.html'],
     ['il', 'https://lagen.nu/1999:1229#K8P2'],
     ['il44', 'https://lagen.nu/1999:1229#K44P21'],
+    ['il45', 'https://lagen.nu/1999:1229#K45P33'],
+    ['stamp', 'https://data.riksdagen.se/dokument/sfs-1984-404.html'],
+    ['lm', 'https://www.lantmateriet.se/globalassets/fastigheter/andra-agare/fastighetsinskrivning---vi-sakrar-agandet-av-landets-viktigaste-tillgang.pdf'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 
@@ -23,7 +26,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
 
   return {
     SOURCES, currency: 'SEK', nextStep: 1000,
-    GAPS: ['dates', 'stamp', 'insurance', 'gains', 'pre2005', 'cohab', 'abroad'],
+    GAPS: ['dates', 'insurance', 'gains', 'pre2005', 'cohab', 'abroad'],
     state: { share: 1000000, rel: 'child' },
     urlFields: { share: ['share', 'num'], rel: ['rel', 'str', RELS] },
     moreLabel: 'more',

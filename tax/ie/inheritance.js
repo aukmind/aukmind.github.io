@@ -11,8 +11,10 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['thresholds', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-thresholds.aspx'],
     ['groups', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-groups.aspx'],
     ['aggregation', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-thresholds-rates-and-aggregation-rules/cat-aggregation-rules.aspx'],
-    ['dwelling', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-exemptions/dwelling-house/index.aspx'],
+    ['dwelling', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-exemptions/dwelling-house/qualifying-conditions-inheritance-on-after-251216.aspx'],
     ['parents', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-exemptions/certain-inheritances-taken-parents/index.aspx'],
+    ['farm', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-reliefs/agricultural-relief/what-are-the-conditions-for-agricultural-relief.aspx'],
+    ['business', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-reliefs/business-relief/index.aspx'],
     ['exemptions', 'https://www.revenue.ie/en/gains-gifts-and-inheritance/cat-exemptions/index.aspx'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
@@ -49,7 +51,7 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
   const plain = { share: 0, minorOfDeceased: false, parentExempt: false, home: 0, homeExempt: false, agri: 0, prior: 0 };
 
   return {
-    GAPS: ['financeBill', 'beforeOct', 'dwelling', 'agri', 'valuation'],
+    GAPS: ['beforeOct', 'dwelling', 'agri', 'valuation'],
     SOURCES,
     currency: 'EUR',
     state: { ...plain, share: 500000, rel: 'child' },

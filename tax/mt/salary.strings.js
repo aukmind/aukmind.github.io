@@ -9,17 +9,20 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  single: { en: `Single`, nl: `Alleenstaand`, fr: `Seul(e)` },
-  coupleHint: { en: `Married: you are taxed together as a couple, or each on your own if that costs less.`, nl: `Gehuwd: jullie worden samen als koppel belast, of elk apart als dat minder kost.`, fr: `Mariés : vous êtes imposés ensemble comme couple, ou chacun de votre côté si c'est moins cher.` },
+  'coupleHint': {
+    en: `Married couples can be taxed together on both incomes, or each on their own. We take the cheaper option.`,
+    nl: `Gehuwden kunnen samen op beide inkomens belast worden, of elk apart. We nemen de goedkoopste optie.`,
+    fr: `Les couples mariés peuvent être imposés ensemble sur leurs deux revenus, ou chacun de son côté. Nous prenons l'option la moins chère.`,
+  },
   'partsHint.single': {
     en: `As a parent, you pay no income tax on your first 14 500 € with one child, or 18 500 € with two or more.`,
     nl: `Als ouder betaal je geen inkomstenbelasting op je eerste € 14.500 met één kind, of € 18.500 met twee of meer.`,
     fr: `En tant que parent, vous ne payez pas d'impôt sur le revenu sur vos premiers 14 500 € avec un enfant, ou 18 500 € avec deux ou plus.`,
   },
   'partsHint.couple': {
-    en: `A married couple with children pays no income tax on its first 17 500 € with one child, or 22 500 € with two or more.`,
-    nl: `Een gehuwd koppel met kinderen betaalt geen inkomstenbelasting op zijn eerste € 17.500 met één kind, of € 22.500 met twee of meer.`,
-    fr: `Un couple marié avec enfants ne paie pas d'impôt sur le revenu sur ses premiers 17 500 € avec un enfant, ou 22 500 € avec deux ou plus.`,
+    en: `Taxed together, you pay no income tax on the first 17 500 € with one child, or 22 500 € with two or more. Taxed apart, each parent gets 14 500 € or 18 500 €.`,
+    nl: `Samen belast betaal je geen inkomstenbelasting op de eerste € 17.500 met één kind, of € 22.500 met twee of meer. Apart belast krijgt elke ouder € 14.500 of € 18.500.`,
+    fr: `Imposés ensemble, vous ne payez pas d'impôt sur les premiers 17 500 € avec un enfant, ou 22 500 € avec deux ou plus. Imposés séparément, chaque parent a 14 500 € ou 18 500 €.`,
   },
   includePa: { en: `Count the In-Work Benefit`, nl: `In-Work Benefit meetellen`, fr: `Compter l'In-Work Benefit` },
   vatStandard: { en: `(Maltese standard rate is 18%)`, nl: `(het Maltese normale tarief is 18%)`, fr: `(le taux normal maltais est de 18%)` },
@@ -86,24 +89,247 @@ window.TAX_STRINGS = {
   'src.pol.pm': { en: `Newsbook: 2026 ministerial pay rise`, nl: `Newsbook: loonsverhoging ministers 2026`, fr: `Newsbook : hausse des salaires ministériels 2026` },
   'src.pol.minister': { en: `Newsbook: 2026 ministerial pay rise`, nl: `Newsbook: loonsverhoging ministers 2026`, fr: `Newsbook : hausse des salaires ministériels 2026` },
 
-  bracketTop: { en: `35% rate`, nl: `tarief van 35%`, fr: `taux de 35%` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
-  trapTitle: { en: (a, b) => `Why the jumps between ${a} and ${b}?`, nl: (a, b) => `Waarom de sprongen tussen ${a} en ${b}?`, fr: (a, b) => `Pourquoi ces sauts entre ${a} et ${b} ?` },
-  trapBody: {
-    en: (a, b, iwb, lim) => `A single person earning ${lim} a year or less pays no income tax at all, so the minimum wage is tax-free. Earn one euro more and the 15% tax suddenly applies to everything above 12 000 €. At ${a} that costs about 67 € in one go. After that, each extra euro loses 15% to tax and 10% to social security, until the 25% rate starts at 16 000 €.${iwb ? ` The In-Work Benefit (a yearly payment for working parents) comes in fixed amounts by household income. It does not shrink slowly: earn one euro past a limit and you lose that amount at once. The last payment stops at ${iwb}.` : ''}`,
-    nl: (a, b, iwb, lim) => `Een alleenstaande die ${lim} per jaar of minder verdient, betaalt helemaal geen inkomstenbelasting, dus het minimumloon is belastingvrij. Verdien je één euro meer, dan geldt plots 15% belasting op alles boven € 12.000. Bij ${a} kost dat in één keer ongeveer € 67. Daarna gaat van elke extra euro 15% naar belasting en 10% naar sociale zekerheid, tot het tarief van 25% begint bij € 16.000.${iwb ? ` De In-Work Benefit (een jaarlijkse uitkering voor werkende ouders) komt in vaste bedragen volgens het gezinsinkomen. Hij daalt niet geleidelijk: verdien je één euro boven een grens, dan verlies je dat bedrag in één keer. De laatste uitkering stopt bij ${iwb}.` : ''}`,
-    fr: (a, b, iwb, lim) => `Une personne seule qui gagne ${lim} par an ou moins ne paie aucun impôt sur le revenu : le salaire minimum est donc exonéré. Gagnez un euro de plus et l'impôt de 15% s'applique soudain à tout ce qui dépasse 12 000 €. À ${a}, cela coûte d'un coup environ 67 €. Ensuite, chaque euro en plus perd 15% en impôt et 10% en sécurité sociale, jusqu'au taux de 25% qui commence à 16 000 €.${iwb ? ` L'In-Work Benefit (une aide annuelle pour les parents qui travaillent) est versé en montants fixes selon le revenu du foyer. Il ne baisse pas petit à petit : un euro au-dessus d'une limite et vous perdez ce montant d'un coup. Le dernier versement s'arrête à ${iwb}.` : ''}`,
+  'zone.r15': {
+    en: `Income tax starts`,
+    nl: `Inkomstenbelasting begint`,
+    fr: `Début de l'impôt`,
   },
-  topTitle: {
-    en: (top, cap) => `Why the step at ${top}${cap ? ` and the dip at ${cap}` : ''}?`,
-    nl: (top, cap) => `Waarom de sprong bij ${top}${cap ? ` en de daling bij ${cap}` : ''}?`,
-    fr: (top, cap) => `Pourquoi la marche à ${top}${cap ? ` et le creux à ${cap}` : ''} ?`,
+  'zoneTitle.r15': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
   },
-  topBody: {
-    en: (top, cap) => `From ${top}, your household earns more than 60 000 €. Every extra euro is then taxed at 35%, whatever your family situation.${cap ? ` At ${cap}, your basic wage reaches 559,30 € a week, the most that social security is charged on. Above that, you and your employer each pay a fixed 55,93 € a week. So each extra euro costs 10 points less in social security, for you and for your employer.` : ''}`,
-    nl: (top, cap) => `Vanaf ${top} verdient je gezin meer dan € 60.000. Elke extra euro wordt dan tegen 35% belast, wat je gezinssituatie ook is.${cap ? ` Bij ${cap} bereikt je basisloon € 559,30 per week, het hoogste bedrag waarop sociale zekerheid wordt geheven. Daarboven betalen jij en je werkgever elk een vast bedrag van € 55,93 per week. Elke extra euro kost dus 10 punten minder aan sociale zekerheid, voor jou en voor je werkgever.` : ''}`,
-    fr: (top, cap) => `À partir de ${top}, votre foyer gagne plus de 60 000 €. Chaque euro en plus est alors imposé à 35%, quelle que soit votre situation familiale.${cap ? ` À ${cap}, votre salaire de base atteint 559,30 € par semaine, le maximum sur lequel la sécurité sociale est prélevée. Au-delà, vous et votre employeur payez chacun un montant fixe de 55,93 € par semaine. Chaque euro en plus coûte donc 10 points de moins en sécurité sociale, pour vous comme pour votre employeur.` : ''}`,
+  'zoneBody.r15': {
+    en: (z, joint, r, lim, free, jump) => `${jump ? `An employee who earns ${lim} a year or less pays no income tax. Go over that line and the ${r} rate applies to everything above ${free}: about ${jump} in one go. After that, ${r} of each extra euro goes to income tax.` : joint ? `Here the couple has used up its tax-free amount. From this point, ${r} of each extra euro goes to income tax.` : `Here you have used up your own tax-free amount. From this point, ${r} of each extra euro goes to income tax.`}`,
+    nl: (z, joint, r, lim, free, jump) => `${jump ? `Een werknemer die ${lim} per jaar of minder verdient, betaalt geen inkomstenbelasting. Ga je erover, dan geldt het tarief van ${r} op alles boven ${free}: ongeveer ${jump} in één keer. Daarna gaat ${r} van elke extra euro naar de inkomstenbelasting.` : joint ? `Hier heeft het koppel zijn belastingvrije bedrag opgebruikt. Vanaf dit punt gaat ${r} van elke extra euro naar de inkomstenbelasting.` : `Hier heb je je eigen belastingvrije bedrag opgebruikt. Vanaf dit punt gaat ${r} van elke extra euro naar de inkomstenbelasting.`}`,
+    fr: (z, joint, r, lim, free, jump) => `${jump ? `Un salarié qui gagne ${lim} par an ou moins ne paie pas d'impôt sur le revenu. Au-delà, le taux de ${r} s'applique à tout ce qui dépasse ${free} : environ ${jump} d'un coup. Ensuite, ${r} de chaque euro en plus part en impôt.` : joint ? `Ici, le couple a épuisé son montant non imposé. À partir de là, ${r} de chaque euro en plus part en impôt sur le revenu.` : `Ici, vous avez épuisé votre propre montant non imposé. À partir de là, ${r} de chaque euro en plus part en impôt sur le revenu.`}`,
+  },
+  'zone.r25': {
+    en: `25% tax band`,
+    nl: `Schijf van 25%`,
+    fr: `Tranche à 25%`,
+  },
+  'zoneTitle.r25': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.r25': {
+    en: (z, joint, r) => `${joint ? `The couple's joint income` : `Your yearly income`} reaches the ${r} band. Only the part above this line is taxed at ${r}, not the rest.`,
+    nl: (z, joint, r) => `${joint ? `Het gezamenlijke inkomen van het koppel` : `Je jaarinkomen`} bereikt de schijf van ${r}. Alleen het deel boven deze grens wordt tegen ${r} belast, de rest niet.`,
+    fr: (z, joint, r) => `${joint ? `Le revenu commun du couple` : `Votre revenu annuel`} atteint la tranche à ${r}. Seule la partie au-dessus de cette limite est imposée à ${r}, pas le reste.`,
+  },
+  'zone.r35': {
+    en: `35% tax band`,
+    nl: `Schijf van 35%`,
+    fr: `Tranche à 35%`,
+  },
+  'zoneTitle.r35': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.r35': {
+    en: (z, joint, r) => `${joint ? `The couple's joint income` : `Your yearly income`} reaches the ${r} band. Only the part above this line is taxed at ${r}, not the rest.`,
+    nl: (z, joint, r) => `${joint ? `Het gezamenlijke inkomen van het koppel` : `Je jaarinkomen`} bereikt de schijf van ${r}. Alleen het deel boven deze grens wordt tegen ${r} belast, de rest niet.`,
+    fr: (z, joint, r) => `${joint ? `Le revenu commun du couple` : `Votre revenu annuel`} atteint la tranche à ${r}. Seule la partie au-dessus de cette limite est imposée à ${r}, pas le reste.`,
+  },
+  'zone.together': {
+    en: `Taxed together`,
+    nl: `Samen belast`,
+    fr: `Imposés ensemble`,
+  },
+  'zoneTitle.together': {
+    en: z => `Why so high up to ${z.to}?`,
+    nl: z => `Waarom zo hoog tot ${z.to}?`,
+    fr: z => `Pourquoi si élevé jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.together': {
+    en: `Here the couple saves by adding up both incomes, but your pay then sits on top of your partner's and is taxed at their rate. Past this point, being taxed apart costs less. You get a tax-free amount of your own, so your next euros carry no income tax.`,
+    nl: `Hier bespaart het koppel door beide inkomens samen te tellen, maar jouw loon komt dan boven op dat van je partner en wordt tegen dat tarief belast. Voorbij dit punt is apart belast worden goedkoper. Je krijgt een eigen belastingvrij bedrag, dus op je volgende euro's betaal je geen inkomstenbelasting.`,
+    fr: `Ici, le couple gagne à additionner ses deux revenus, mais votre revenu s'ajoute alors à celui de votre conjoint et est imposé à son taux. Au-delà, l'imposition séparée coûte moins cher. Vous avez votre propre montant non imposé, donc vos euros suivants ne paient pas d'impôt sur le revenu.`,
+  },
+  'zone.cap': {
+    en: `Social security cap`,
+    nl: `Plafond sociale zekerheid`,
+    fr: `Plafond de la sécu`,
+  },
+  'zoneTitle.cap': {
+    en: z => `Why does the rate drop at ${z.from}?`,
+    nl: z => `Waarom daalt het tarief bij ${z.from}?`,
+    fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.cap': {
+    en: (z, w, max) => `Social security only counts the first ${w} of your basic weekly wage. Past that, you pay a fixed ${max} a week and so does your employer. A raise no longer adds any social security, only income tax.`,
+    nl: (z, w, max) => `De sociale zekerheid telt alleen de eerste ${w} van je basisweekloon. Daarboven betaal je een vast bedrag van ${max} per week, en je werkgever ook. Op opslag komt er dan geen sociale zekerheid meer bij, alleen inkomstenbelasting.`,
+    fr: (z, w, max) => `La sécurité sociale ne compte que les premiers ${w} de votre salaire hebdomadaire de base. Au-delà, vous payez un montant fixe de ${max} par semaine, et votre employeur aussi. Une hausse n'ajoute alors plus de sécurité sociale, seulement de l'impôt.`,
+  },
+  'zone.c2min': {
+    en: `Minimum contribution ends`,
+    nl: `Einde minimumbijdrage`,
+    fr: `Fin de la cotisation minimum`,
+  },
+  'zoneTitle.c2min': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.c2min': {
+    en: (z, min, r) => `Below this turnover you pay a fixed minimum of ${min} a year in social security, however little you earn. So a bit more work adds nothing to it. From here you pay ${r} of your profit, and every extra euro counts.`,
+    nl: (z, min, r) => `Onder deze omzet betaal je een vast minimum van ${min} per jaar aan sociale zekerheid, hoe weinig je ook verdient. Wat meer werk voegt daar dus niets aan toe. Vanaf hier betaal je ${r} van je winst en telt elke extra euro mee.`,
+    fr: (z, min, r) => `Sous ce chiffre d'affaires, vous payez un minimum fixe de ${min} par an de sécurité sociale, même si vous gagnez très peu. Travailler un peu plus n'y ajoute donc rien. À partir d'ici, vous payez ${r} de votre bénéfice et chaque euro en plus compte.`,
+  },
+  'zone.c2cap': {
+    en: `Contribution cap`,
+    nl: `Plafond van de bijdrage`,
+    fr: `Plafond de cotisation`,
+  },
+  'zoneTitle.c2cap': {
+    en: z => `Why does the rate drop at ${z.from}?`,
+    nl: z => `Waarom daalt het tarief bij ${z.from}?`,
+    fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.c2cap': {
+    en: (z, max, r) => `Your social security reaches its maximum of ${max} a year. Up to here it takes ${r} of each extra euro. Past this point only income tax grows.`,
+    nl: (z, max, r) => `Je sociale zekerheid bereikt haar maximum van ${max} per jaar. Tot hier neemt ze ${r} van elke extra euro. Voorbij dit punt stijgt alleen de inkomstenbelasting nog.`,
+    fr: (z, max, r) => `Votre sécurité sociale atteint son maximum de ${max} par an. Jusqu'ici, elle prend ${r} de chaque euro en plus. Au-delà, seul l'impôt sur le revenu augmente.`,
+  },
+  'zone.iwbUp': {
+    en: `In-Work Benefit starts`,
+    nl: `In-Work Benefit begint`,
+    fr: `Début de l'In-Work Benefit`,
+  },
+  'zoneTitle.iwbUp': {
+    en: z => `What helps around ${z.to}?`,
+    nl: z => `Wat helpt rond ${z.to}?`,
+    fr: z => `Qu'est-ce qui aide autour de ${z.to} ?`,
+  },
+  'zoneBody.iwbUp': {
+    en: (z, amt) => `Working parents get the In-Work Benefit once their work income passes a minimum. Your household then receives up to about ${amt} a year here, so earning a little more brings in much more than the raise itself.`,
+    nl: (z, amt) => `Werkende ouders krijgen de In-Work Benefit zodra hun inkomen uit werk een minimum haalt. Je gezin krijgt hier dan tot ongeveer ${amt} per jaar, dus iets meer verdienen levert veel meer op dan de opslag zelf.`,
+    fr: (z, amt) => `Les parents qui travaillent touchent l'In-Work Benefit dès que leur revenu du travail dépasse un minimum. Votre foyer reçoit alors ici jusqu'à environ ${amt} par an : gagner un peu plus rapporte donc bien plus que la hausse elle-même.`,
+  },
+  'zone.iwbFade': {
+    en: `In-Work Benefit shrinks`,
+    nl: `In-Work Benefit krimpt`,
+    fr: `L'In-Work Benefit baisse`,
+  },
+  'zoneTitle.iwbFade': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.iwbFade': {
+    en: (z, a, b) => `The more your household earns, the smaller the In-Work Benefit: from about ${a} per child down to about ${b}. What you lose adds to tax and social security. The exact slope is an estimate.`,
+    nl: (z, a, b) => `Hoe meer je gezin verdient, hoe kleiner de In-Work Benefit: van ongeveer ${a} per kind naar ongeveer ${b}. Wat je verliest, komt boven op belasting en sociale zekerheid. De precieze helling is een schatting.`,
+    fr: (z, a, b) => `Plus votre foyer gagne, plus l'In-Work Benefit baisse : d'environ ${a} par enfant à environ ${b}. Ce que vous perdez s'ajoute à l'impôt et à la sécurité sociale. La pente exacte est une estimation.`,
+  },
+  'zone.iwbEnd': {
+    en: `In-Work Benefit ends`,
+    nl: `Einde In-Work Benefit`,
+    fr: `Fin de l'In-Work Benefit`,
+  },
+  'zoneTitle.iwbEnd': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.iwbEnd': {
+    en: (z, amt) => `Your household's work income, after tax and social security, passes the upper limit of the In-Work Benefit. The last ${amt} a year stops all at once.`,
+    nl: (z, amt) => `Het inkomen uit werk van je gezin, na belasting en sociale zekerheid, gaat over de bovengrens van de In-Work Benefit. De laatste ${amt} per jaar valt in één keer weg.`,
+    fr: (z, amt) => `Le revenu du travail de votre foyer, après impôt et sécurité sociale, dépasse la limite supérieure de l'In-Work Benefit. Les derniers ${amt} par an s'arrêtent d'un coup.`,
+  },
+  'f.eyebrow': {
+    en: `Malta · basis year 2026 · self-occupied`,
+    nl: `Malta · inkomstenjaar 2026 · zelfstandige`,
+    fr: `Malte · revenus 2026 · indépendant`,
+  },
+  'f.lead': {
+    en: `Every tax on what a freelancer invoices in Malta in 2026, up to what you can buy with it. Full-time self-occupied person, born in 1962 or later, on Class 2 social security.`,
+    nl: `Alle belastingen op wat een zelfstandige in Malta in 2026 factureert, tot wat je ermee kunt kopen. Voltijds zelfstandige, geboren in 1962 of later, met sociale zekerheid klasse 2.`,
+    fr: `Tous les prélèvements sur ce qu'un indépendant facture à Malte en 2026, jusqu'à ce que vous pouvez acheter avec. Indépendant à temps plein, né en 1962 ou après, en sécurité sociale classe 2.`,
+  },
+  'fl.self': {
+    en: `Self-occupied`,
+    nl: `Zelfstandige`,
+    fr: `Indépendant`,
+  },
+  'flHint.self': {
+    en: `Income tax at the normal rates, plus Class 2 social security: 15% of your profit, with a minimum and a maximum.`,
+    nl: `Inkomstenbelasting volgens de gewone tarieven, plus sociale zekerheid klasse 2: 15% van je winst, met een minimum en een maximum.`,
+    fr: `Impôt sur le revenu au barème normal, plus la sécurité sociale classe 2 : 15% de votre bénéfice, avec un minimum et un maximum.`,
+  },
+  'flTip.self': {
+    en: `You work for yourself, without a company. You pay income tax on your profit at the same rates as an employee, and your own social security (Class 2). There is no flat-rate deduction for expenses: only real costs with proof count.`,
+    nl: `Je werkt voor jezelf, zonder vennootschap. Je betaalt inkomstenbelasting op je winst volgens dezelfde tarieven als een werknemer, en je eigen sociale zekerheid (klasse 2). Er is geen forfaitaire aftrek voor kosten: alleen echte kosten met bewijs tellen.`,
+    fr: `Vous travaillez à votre compte, sans société. Vous payez l'impôt sur votre bénéfice au même barème qu'un salarié, et votre propre sécurité sociale (classe 2). Il n'y a pas de déduction forfaitaire pour frais : seuls les vrais frais avec preuve comptent.`,
+  },
+  'comp.sf': {
+    en: `Social security (Class 2)`,
+    nl: `Sociale zekerheid (klasse 2)`,
+    fr: `Sécurité sociale (classe 2)`,
+  },
+  'tip.sf': {
+    en: (minW, min, maxW, max) => `You pay your own social security: 15% of your yearly profit. It is at least ${minW} a week (${min} a year) and at most ${maxW} a week (${max} a year). You can't take it off your profit before income tax. The real bill uses last year's profit; here we use this year's. You pay it in April, August and December.`,
+    nl: (minW, min, maxW, max) => `Je betaalt je eigen sociale zekerheid: 15% van je jaarwinst. Dat is minstens ${minW} per week (${min} per jaar) en hoogstens ${maxW} per week (${max} per jaar). Je mag ze niet van je winst aftrekken voor de inkomstenbelasting. De echte rekening gebruikt de winst van vorig jaar; hier nemen we die van dit jaar. Je betaalt in april, augustus en december.`,
+    fr: (minW, min, maxW, max) => `Vous payez votre propre sécurité sociale : 15% de votre bénéfice annuel. C'est au moins ${minW} par semaine (${min} par an) et au plus ${maxW} par semaine (${max} par an). Vous ne pouvez pas la déduire de votre bénéfice avant l'impôt. La vraie facture se base sur le bénéfice de l'an dernier ; ici nous prenons celui de cette année. Vous la payez en avril, août et décembre.`,
+  },
+  'tip.sfMin': {
+    en: `minimum`,
+    nl: `minimum`,
+    fr: `minimum`,
+  },
+  'f.tip.itM': {
+    en: `The rates depend on your family. You pay the tax yourself, in advance payments through the year. Social security is not subtracted first. The tax exemption for low-paid employees does not apply to you.`,
+    nl: `De tarieven hangen af van je gezin. Je betaalt de belasting zelf, met voorschotten in de loop van het jaar. De sociale zekerheid wordt er niet eerst afgetrokken. De vrijstelling voor werknemers met een laag loon geldt niet voor jou.`,
+    fr: `Les taux dépendent de votre famille. Vous payez l'impôt vous-même, par acomptes au cours de l'année. La sécurité sociale n'est pas retirée avant. L'exonération des salariés à bas salaire ne vaut pas pour vous.`,
+  },
+  'f.tip.net': {
+    en: calc => `What is left over the year${calc}. It is your turnover minus social security and income tax, plus the In-Work Benefit if you chose to count it.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Het is je omzet min sociale zekerheid en inkomstenbelasting, plus de In-Work Benefit als je die laat meetellen.`,
+    fr: calc => `Ce qu'il vous reste sur l'année${calc}. C'est votre chiffre d'affaires moins la sécurité sociale et l'impôt sur le revenu, plus l'In-Work Benefit si vous choisissez de le compter.`,
+  },
+  'f.tip.yoursNoVat': {
+    en: `What you keep.`,
+    nl: `Wat je overhoudt.`,
+    fr: `Ce que vous gardez.`,
+  },
+  'tip.itYou': {
+    en: `You`,
+    nl: `Jij`,
+    fr: `Vous`,
+  },
+  'tip.itPartner': {
+    en: `Partner`,
+    nl: `Partner`,
+    fr: `Conjoint`,
+  },
+  'ref.fl': {
+    en: { h: `2 · Self-occupied (Class 2)`, li: [`<span class="num">15%</span> of your yearly profit: at least 36,18 € a week (1 881 € a year), at most 83,89 € a week (4 362 € a year).`, `Income tax uses the same rates as for employees, on the whole profit. Social security does not lower it.`] },
+    nl: { h: `2 · Zelfstandigen (klasse 2)`, li: [`<span class="num">15%</span> van je jaarwinst: minstens € 36,18 per week (€ 1.881 per jaar), hoogstens € 83,89 per week (€ 4.362 per jaar).`, `De inkomstenbelasting gebruikt dezelfde tarieven als voor werknemers, op de hele winst. Sociale zekerheid verlaagt ze niet.`] },
+    fr: { h: `2 · Indépendants (classe 2)`, li: [`<span class="num">15%</span> de votre bénéfice annuel : au moins 36,18 € par semaine (1 881 € par an), au plus 83,89 € par semaine (4 362 € par an).`, `L'impôt sur le revenu utilise le même barème que pour les salariés, sur tout le bénéfice. La sécurité sociale ne le réduit pas.`] },
+  },
+  'stat.mp': {
+    en: `MP`,
+    nl: `Parlementslid`,
+    fr: `Député`,
+  },
+  'pol.stat.mp': {
+    en: `Member of Parliament: 50% of the highest civil servant pay grade`,
+    nl: `Parlementslid: 50% van de hoogste loonschaal van de ambtenaren`,
+    fr: `Député : 50% de la grille la plus haute des fonctionnaires`,
+  },
+  'polTipNote.mp': {
+    en: `Half of the top civil servant pay grade (salary scale 1, 51 893 € in 2026). It is a part-time job: many MPs also work elsewhere.`,
+    nl: `De helft van de hoogste loonschaal van de ambtenaren (loonschaal 1, € 51.893 in 2026). Het is een deeltijdse functie: veel parlementsleden werken ook elders.`,
+    fr: `La moitié de la grille la plus haute des fonctionnaires (échelle 1, 51 893 € en 2026). C'est une fonction à temps partiel : beaucoup de députés travaillent aussi ailleurs.`,
+  },
+  'src.pol.mp': {
+    en: `Malta Independent: MPs' pay rule`,
+    nl: `Malta Independent: regel voor parlementslonen`,
+    fr: `Malta Independent : règle de paie des députés`,
   },
   'comp.er': { en: `Employer social security`, nl: `Werkgeversbijdrage sociale zekerheid`, fr: `Sécurité sociale patronale` },
   'comp.mf': { en: `Maternity Leave Fund`, nl: `Maternity Leave Fund`, fr: `Maternity Leave Fund` },
@@ -128,9 +354,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Married computation`, nl: `Gehuwdenberekening`, fr: `Imposition des couples mariés` },
   'tip.joint': {
-    en: `A married couple can add up both incomes and use the married rates: no tax on the first 15 000 €, or 17 500 € with one child, or 22 500 € with two or more. They can also choose to be taxed each on their own, like two single people. We use whichever costs less. Your tax = the couple's tax − what the couple would pay if you earned nothing. Unmarried couples are taxed as two single people (or two parents).`,
-    nl: `Een gehuwd koppel kan beide inkomens samentellen en het gehuwdentarief gebruiken: geen belasting op de eerste € 15.000, of € 17.500 met één kind, of € 22.500 met twee of meer. Ze kunnen ook kiezen om elk apart belast te worden, als twee alleenstaanden. Wij nemen wat het minst kost. Jouw belasting = de belasting van het koppel − wat het koppel zou betalen als jij niets verdiende. Ongehuwde koppels worden belast als twee alleenstaanden (of twee ouders).`,
-    fr: `Un couple marié peut additionner ses deux revenus et utiliser le barème des mariés : pas d'impôt sur les premiers 15 000 €, ou 17 500 € avec un enfant, ou 22 500 € avec deux ou plus. Il peut aussi choisir d'être imposé chacun de son côté, comme deux personnes seules. Nous prenons l'option la moins chère. Votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien. Les couples non mariés sont imposés comme deux personnes seules (ou deux parents).`,
+    en: `A married couple can add up both incomes and use the married rates: no tax on the first 15 000 €, or 17 500 € with one child, or 22 500 € with two or more. Each spouse can also be taxed alone, at the single rates or, with children, the parent rates. With one income, together is cheaper. With two similar incomes, apart usually is. We use whichever costs less. Your tax = the couple's tax − what the couple would pay if you earned nothing. Unmarried couples can only be taxed apart.`,
+    nl: `Een gehuwd koppel kan beide inkomens samentellen en het gehuwdentarief gebruiken: geen belasting op de eerste € 15.000, of € 17.500 met één kind, of € 22.500 met twee of meer. Elke echtgenoot kan ook apart belast worden, volgens het tarief voor alleenstaanden of, met kinderen, dat voor ouders. Met één inkomen is samen goedkoper. Met twee gelijkaardige inkomens is apart dat meestal. Wij nemen wat het minst kost. Jouw belasting = de belasting van het koppel − wat het koppel zou betalen als jij niets verdiende. Ongehuwde koppels kunnen alleen apart belast worden.`,
+    fr: `Un couple marié peut additionner ses deux revenus et utiliser le barème des mariés : pas d'impôt sur les premiers 15 000 €, ou 17 500 € avec un enfant, ou 22 500 € avec deux ou plus. Chaque conjoint peut aussi être imposé seul, au barème célibataire ou, avec des enfants, au barème parent. Avec un seul revenu, ensemble coûte moins cher. Avec deux revenus proches, c'est le plus souvent séparément. Nous prenons l'option la moins chère. Votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien. Les couples non mariés ne peuvent être imposés que séparément.`,
   },
   'tip.iwbToggle': {
     en: `Money paid once a year for each child to working families with low or middle incomes. It comes from the Department of Social Security. You have to ask for it, and it is based on what you earned two years before.`,
@@ -172,7 +398,6 @@ window.TAX_STRINGS = {
   'tip.itIncome': { en: `Chargeable income`, nl: `Belastbaar inkomen`, fr: `Revenu imposable` },
   'tip.itHhIncome': { en: `Couple's chargeable income`, nl: `Belastbaar inkomen van het koppel`, fr: `Revenu imposable du couple` },
   'tip.itLow': { en: lim => `Employment income of ${lim} or less: no tax`, nl: lim => `Inkomen uit arbeid van ${lim} of minder: geen belasting`, fr: lim => `Revenu salarial de ${lim} ou moins : pas d'impôt` },
-  'tip.itSeparate': { en: `Each spouse on single rates`, nl: `Elke echtgenoot volgens het tarief voor alleenstaanden`, fr: `Chaque conjoint au barème célibataire` },
   'tip.itHousehold': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
   'tip.itWithout': { en: `Couple's tax if you earned nothing`, nl: `Belasting van het koppel als jij niets verdiende`, fr: `Impôt du couple si vous ne gagniez rien` },
   'tip.itYours': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
@@ -185,9 +410,9 @@ window.TAX_STRINGS = {
   'table.parent2': { en: `Parent rates, two or more children`, nl: `Tarief ouders, twee of meer kinderen`, fr: `Barème parent, deux enfants ou plus` },
   'table.separate': { en: `Separate computation`, nl: `Aparte berekening`, fr: `Imposition séparée` },
   'tip.iwb': {
-    en: `Paid for each child under 23. The amount depends on what the household earns from work after social security and tax. Single parent: 1 627 € per child if that is between 6 600 € and 24 180 €. Both parents working: 1 627 € between 10 000 € and 36 846 €. Only one parent working: 856 € between 6 600 € and 27 180 €. Above that, 327 € per child up to 35 000 € (50 000 € when both work).`,
-    nl: `Betaald voor elk kind jonger dan 23. Het bedrag hangt af van wat het gezin verdient met werken, na sociale zekerheid en belasting. Alleenstaande ouder: € 1.627 per kind als dat tussen € 6.600 en € 24.180 ligt. Beide ouders werken: € 1.627 tussen € 10.000 en € 36.846. Maar één ouder werkt: € 856 tussen € 6.600 en € 27.180. Daarboven € 327 per kind tot € 35.000 (€ 50.000 als beiden werken).`,
-    fr: `Versé pour chaque enfant de moins de 23 ans. Le montant dépend de ce que le foyer gagne en travaillant, après sécurité sociale et impôt. Parent seul : 1 627 € par enfant si ce revenu est entre 6 600 € et 24 180 €. Les deux parents travaillent : 1 627 € entre 10 000 € et 36 846 €. Un seul parent travaille : 856 € entre 6 600 € et 27 180 €. Au-delà, 327 € par enfant jusqu'à 35 000 € (50 000 € si les deux travaillent).`,
+    en: `Paid for each child under 23. The amount depends on what the household earns from work after social security and tax. Single parent: up to 1 627 € per child, from 6 600 €. Both parents working: up to 1 627 €, from 10 000 €. Only one parent working: up to 856 €, from 6 600 €. It shrinks as you earn more, to 327 € per child, and stops above 35 000 € (50 000 € when both work). The slope is our estimate.`,
+    nl: `Betaald voor elk kind jonger dan 23. Het bedrag hangt af van wat het gezin verdient met werken, na sociale zekerheid en belasting. Alleenstaande ouder: tot € 1.627 per kind, vanaf € 6.600. Beide ouders werken: tot € 1.627, vanaf € 10.000. Maar één ouder werkt: tot € 856, vanaf € 6.600. Het krimpt naarmate je meer verdient, tot € 327 per kind, en stopt boven € 35.000 (€ 50.000 als beiden werken). De helling is onze schatting.`,
+    fr: `Versé pour chaque enfant de moins de 23 ans. Le montant dépend de ce que le foyer gagne en travaillant, après sécurité sociale et impôt. Parent seul : jusqu'à 1 627 € par enfant, à partir de 6 600 €. Les deux parents travaillent : jusqu'à 1 627 €, à partir de 10 000 €. Un seul parent travaille : jusqu'à 856 €, à partir de 6 600 €. Il baisse quand vous gagnez plus, jusqu'à 327 € par enfant, et s'arrête au-dessus de 35 000 € (50 000 € si les deux travaillent). La pente est notre estimation.`,
   },
   'tip.iwbNet': { en: `Household employment income after tax and social security`, nl: `Arbeidsinkomen van het gezin na belasting en sociale zekerheid`, fr: `Revenu salarial du foyer après impôt et sécurité sociale` },
   'tip.iwbWithout': { en: `Paid if you earned nothing`, nl: `Betaald als jij niets verdiende`, fr: `Versé si vous ne gagniez rien` },
@@ -219,21 +444,21 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.it': {
-    en: br => ({ h: `2 · Income tax`, li: [
+    en: br => ({ h: `3 · Income tax`, li: [
       `Rates for a single person, 2026:${br}`,
       `A single person who earns 12 445 € or less from work pays no tax.`,
       `Parent: no tax up to 13 000 €, then 15% up to 17 500 €. With one child these limits become 14 500 € and 21 000 €, with two or more 18 500 € and 25 500 €. Then 25% up to 60 000 €, and 35% above.`,
       `Married couple: no tax up to 15 000 €, then 15% up to 23 000 €. With one child these limits become 17 500 € and 26 500 €, with two or more 22 500 € and 32 000 €. Then 25% up to 60 000 €, and 35% above.`,
       `The lower rates for families with children are new in 2026 and will improve again in 2027 and 2028. You get them for a child under 18 (or under 23 if studying full-time), if the parent is Maltese or from the EU/EEA, or lives in Malta long-term with a child born and living in Malta.`,
     ] }),
-    nl: br => ({ h: `2 · Inkomstenbelasting`, li: [
+    nl: br => ({ h: `3 · Inkomstenbelasting`, li: [
       `Tarieven voor een alleenstaande, 2026:${br}`,
       `Een alleenstaande die € 12.445 of minder met werken verdient, betaalt geen belasting.`,
       `Ouder: geen belasting tot € 13.000, dan 15% tot € 17.500. Met één kind worden die grenzen € 14.500 en € 21.000, met twee of meer € 18.500 en € 25.500. Daarna 25% tot € 60.000, en 35% daarboven.`,
       `Gehuwd koppel: geen belasting tot € 15.000, dan 15% tot € 23.000. Met één kind worden die grenzen € 17.500 en € 26.500, met twee of meer € 22.500 en € 32.000. Daarna 25% tot € 60.000, en 35% daarboven.`,
       `De lagere tarieven voor gezinnen met kinderen zijn nieuw in 2026 en worden in 2027 en 2028 nog beter. Je krijgt ze voor een kind jonger dan 18 (of jonger dan 23 bij voltijds studeren), als de ouder Maltees is of uit de EU/EER komt, of al lang in Malta woont met een kind dat in Malta geboren is en er woont.`,
     ] }),
-    fr: br => ({ h: `2 · Impôt sur le revenu`, li: [
+    fr: br => ({ h: `3 · Impôt sur le revenu`, li: [
       `Taux pour une personne seule, 2026 :${br}`,
       `Une personne seule qui gagne 12 445 € ou moins en travaillant ne paie pas d'impôt.`,
       `Parent : pas d'impôt jusqu'à 13 000 €, puis 15% jusqu'à 17 500 €. Avec un enfant, ces limites passent à 14 500 € et 21 000 €, avec deux ou plus à 18 500 € et 25 500 €. Puis 25% jusqu'à 60 000 €, et 35% au-delà.`,
@@ -242,54 +467,54 @@ window.TAX_STRINGS = {
     ] }),
   },
   'ref.couple': {
-    en: { h: `3 · Couples`, li: [
+    en: { h: `4 · Couples`, li: [
       `Your tax = the couple's tax − what the couple would pay without your income. Social security is always paid by each person on their own pay.`,
-      `We use whichever costs less: taxed together as a married couple, or each taxed alone as a single person.`,
+      `We use whichever costs less: taxed together as a married couple, or each taxed alone at the single rates (the parent rates with children).`,
     ] },
-    nl: { h: `3 · Koppels`, li: [
+    nl: { h: `4 · Koppels`, li: [
       `Jouw belasting = de belasting van het koppel − wat het koppel zou betalen zonder jouw inkomen. Sociale zekerheid betaalt iedereen apart op zijn eigen loon.`,
-      `We nemen wat het minst kost: samen belast als gehuwd koppel, of elk apart belast als alleenstaande.`,
+      `We nemen wat het minst kost: samen belast als gehuwd koppel, of elk apart volgens het tarief voor alleenstaanden (met kinderen dat voor ouders).`,
     ] },
-    fr: { h: `3 · Couples`, li: [
+    fr: { h: `4 · Couples`, li: [
       `Votre impôt = l'impôt du couple − ce que paierait le couple sans votre revenu. La sécurité sociale est toujours payée par chacun sur son propre salaire.`,
-      `Nous prenons l'option la moins chère : imposés ensemble comme couple marié, ou chacun seul comme une personne seule.`,
+      `Nous prenons l'option la moins chère : imposés ensemble comme couple marié, ou chacun seul au barème célibataire (au barème parent avec des enfants).`,
     ] },
   },
   'ref.iwb': {
-    en: { h: `4 · In-Work Benefit`, li: [
-      `Paid per child, based on what the household earns from work after tax and social security: 1 627 € (single parent up to 24 180 €, or both parents working between 10 000 € and 36 846 €), 856 € (one parent working, up to 27 180 €), then 327 € up to 35 000 € (50 000 € when both work).`,
-      `In reality it is based on income from two years before; here we use this year's. We pay a fixed amount within each income range, but the official scheme may shrink it gradually.`,
+    en: { h: `5 · In-Work Benefit`, li: [
+      `Paid per child, based on what the household earns from work after tax and social security: up to 1 627 € (single parent, or both parents working), or up to 856 € (one parent working). It shrinks to 327 € and stops above 35 000 € (50 000 € when both work).`,
+      `In reality it is based on income from two years before; here we use this year's. The speed at which it shrinks is our estimate.`,
     ] },
-    nl: { h: `4 · In-Work Benefit`, li: [
-      `Per kind betaald, volgens wat het gezin met werken verdient na belasting en sociale zekerheid: € 1.627 (alleenstaande ouder tot € 24.180, of beide ouders werken tussen € 10.000 en € 36.846), € 856 (één ouder werkt, tot € 27.180), daarna € 327 tot € 35.000 (€ 50.000 als beiden werken).`,
-      `In werkelijkheid hangt hij af van het inkomen van twee jaar eerder; hier gebruiken we dat van dit jaar. We rekenen een vast bedrag binnen elke inkomensgroep, maar de officiële regeling kan hem geleidelijk verminderen.`,
+    nl: { h: `5 · In-Work Benefit`, li: [
+      `Per kind betaald, volgens wat het gezin met werken verdient na belasting en sociale zekerheid: tot € 1.627 (alleenstaande ouder, of beide ouders werken), of tot € 856 (één ouder werkt). Hij krimpt tot € 327 en stopt boven € 35.000 (€ 50.000 als beiden werken).`,
+      `In werkelijkheid hangt hij af van het inkomen van twee jaar eerder; hier gebruiken we dat van dit jaar. Hoe snel hij krimpt, is onze schatting.`,
     ] },
-    fr: { h: `4 · In-Work Benefit`, li: [
-      `Versé par enfant, selon ce que le foyer gagne en travaillant après impôt et sécurité sociale : 1 627 € (parent seul jusqu'à 24 180 €, ou les deux parents travaillent, entre 10 000 € et 36 846 €), 856 € (un seul parent travaille, jusqu'à 27 180 €), puis 327 € jusqu'à 35 000 € (50 000 € si les deux travaillent).`,
-      `En réalité, il dépend du revenu d'il y a deux ans ; ici nous prenons celui de cette année. Nous comptons un montant fixe dans chaque tranche de revenu, mais le dispositif officiel peut le réduire petit à petit.`,
+    fr: { h: `5 · In-Work Benefit`, li: [
+      `Versé par enfant, selon ce que le foyer gagne en travaillant après impôt et sécurité sociale : jusqu'à 1 627 € (parent seul, ou les deux parents travaillent), ou jusqu'à 856 € (un seul parent travaille). Il baisse jusqu'à 327 € et s'arrête au-dessus de 35 000 € (50 000 € si les deux travaillent).`,
+      `En réalité, il dépend du revenu d'il y a deux ans ; ici nous prenons celui de cette année. La vitesse à laquelle il baisse est notre estimation.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `5 · VAT`, li: [`Normal rate <span class="num">18%</span>. We assume you spend all your net pay at this rate, so the real figure is likely lower.`] },
-    nl: { h: `5 · Btw`, li: [`Normaal tarief <span class="num">18%</span>. We gaan ervan uit dat je je hele nettoloon tegen dit tarief uitgeeft, dus het echte bedrag ligt waarschijnlijk lager.`] },
-    fr: { h: `5 · TVA`, li: [`Taux normal de <span class="num">18%</span>. Nous supposons que vous dépensez tout votre salaire net à ce taux, donc le vrai montant est sans doute plus bas.`] },
+    en: { h: `6 · VAT`, li: [`Normal rate <span class="num">18%</span>. We assume you spend all your net pay at this rate, so the real figure is likely lower.`] },
+    nl: { h: `6 · Btw`, li: [`Normaal tarief <span class="num">18%</span>. We gaan ervan uit dat je je hele nettoloon tegen dit tarief uitgeeft, dus het echte bedrag ligt waarschijnlijk lager.`] },
+    fr: { h: `6 · TVA`, li: [`Taux normal de <span class="num">18%</span>. Nous supposons que vous dépensez tout votre salaire net à ce taux, donc le vrai montant est sans doute plus bas.`] },
   },
   'ref.minister': {
-    en: { h: `6 · Minister mode`, li: [`Prime Minister 64 866 €, minister 57 082 €. That is 125% and 110% of the top civil servant pay grade (salary scale 1, 51 893 € in 2026). Taxed like any employee.`] },
-    nl: { h: `6 · Ministermodus`, li: [`Eerste minister € 64.866, minister € 57.082. Dat is 125% en 110% van de hoogste loonschaal van de ambtenaren (loonschaal 1, € 51.893 in 2026). Belast zoals elke werknemer.`] },
-    fr: { h: `6 · Mode ministre`, li: [`Premier ministre 64 866 €, ministre 57 082 €. C'est 125% et 110% de la grille la plus haute des fonctionnaires (échelle 1, 51 893 € en 2026). Imposés comme tout salarié.`] },
+    en: { h: `7 · Minister mode`, li: [`Prime Minister 64 866 €, minister 57 082 €, MP 25 947 €. That is 125%, 110% and 50% of the top civil servant pay grade (salary scale 1, 51 893 € in 2026). Taxed like any employee.`] },
+    nl: { h: `7 · Ministermodus`, li: [`Eerste minister € 64.866, minister € 57.082, parlementslid € 25.947. Dat is 125%, 110% en 50% van de hoogste loonschaal van de ambtenaren (loonschaal 1, € 51.893 in 2026). Belast zoals elke werknemer.`] },
+    fr: { h: `7 · Mode ministre`, li: [`Premier ministre 64 866 €, ministre 57 082 €, député 25 947 €. C'est 125%, 110% et 50% de la grille la plus haute des fonctionnaires (échelle 1, 51 893 € en 2026). Imposés comme tout salarié.`] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Children's Allowance (only paid below an income limit, checked on income from two years before). The lower tax on overtime (15%) and on part-time work (10%). Tax cuts for school fees and childcare. The 15% rate for some highly qualified workers, and the special 35% rules for foreigners who live in Malta but whose permanent home is elsewhere. The detailed payslip rules (Categories A to F) for people under 18 and part-timers.`,
+      `Children's Allowance (only paid below an income limit, checked on income from two years before). The lower tax on overtime (15%) and on part-time work (10%, for employees and freelancers). Tax cuts for school fees and childcare. The 15% rate for some highly qualified workers, and the special 35% rules for foreigners who live in Malta but whose permanent home is elsewhere. The detailed payslip rules (Categories A to F) for people under 18 and part-timers.`,
       `The amounts are the tax you owe for the whole year, not what is taken from each payslip (FSS).`,
     ] },
     nl: { h: `Wat niet meegerekend is`, li: [
-      `Kinderbijslag (alleen betaald onder een inkomensgrens, getoetst aan het inkomen van twee jaar eerder). De lagere belasting op overuren (15%) en op deeltijdwerk (10%). Belastingverminderingen voor schoolgeld en kinderopvang. Het tarief van 15% voor sommige hooggekwalificeerde werknemers, en de bijzondere regels met 35% voor buitenlanders die in Malta wonen maar hun vaste thuis elders hebben. De gedetailleerde loonstrookregels (categorieën A tot F) voor min-18-jarigen en deeltijders.`,
+      `Kinderbijslag (alleen betaald onder een inkomensgrens, getoetst aan het inkomen van twee jaar eerder). De lagere belasting op overuren (15%) en op deeltijdwerk (10%, voor werknemers en zelfstandigen). Belastingverminderingen voor schoolgeld en kinderopvang. Het tarief van 15% voor sommige hooggekwalificeerde werknemers, en de bijzondere regels met 35% voor buitenlanders die in Malta wonen maar hun vaste thuis elders hebben. De gedetailleerde loonstrookregels (categorieën A tot F) voor min-18-jarigen en deeltijders.`,
       `De bedragen zijn de belasting die je voor het hele jaar verschuldigd bent, niet wat op elke loonstrook wordt ingehouden (FSS).`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les allocations familiales (versées seulement sous un plafond de revenu, vérifié sur le revenu d'il y a deux ans). L'impôt réduit sur les heures supplémentaires (15%) et le temps partiel (10%). Les réductions d'impôt pour frais de scolarité et de garde d'enfants. Le taux de 15% pour certains travailleurs très qualifiés, et les règles spéciales à 35% pour les étrangers qui vivent à Malte mais dont le foyer permanent est ailleurs. Les règles détaillées de la fiche de paie (catégories A à F) pour les moins de 18 ans et le temps partiel.`,
+      `Les allocations familiales (versées seulement sous un plafond de revenu, vérifié sur le revenu d'il y a deux ans). L'impôt réduit sur les heures supplémentaires (15%) et le temps partiel (10%, pour salariés et indépendants). Les réductions d'impôt pour frais de scolarité et de garde d'enfants. Le taux de 15% pour certains travailleurs très qualifiés, et les règles spéciales à 35% pour les étrangers qui vivent à Malte mais dont le foyer permanent est ailleurs. Les règles détaillées de la fiche de paie (catégories A à F) pour les moins de 18 ans et le temps partiel.`,
       `Les montants sont l'impôt dû pour toute l'année, pas ce qui est retenu sur chaque fiche de paie (FSS).`,
     ] },
   },
@@ -299,32 +524,83 @@ window.TAX_STRINGS = {
     fr: `Ce que vous paieriez sur un héritage, selon le lien de parenté →`,
   },
   disclaimer: {
-    en: `Estimate only, for a full-time employee with a steady weekly wage. Check your payslip and your FS3 for your real figures.`,
-    nl: `Enkel een schatting, voor een voltijdse werknemer met een constant weekloon. Controleer je loonstrook en je FS3 voor je echte cijfers.`,
-    fr: `Estimation uniquement, pour un salarié à temps plein au salaire hebdomadaire constant. Vérifiez votre fiche de paie et votre FS3 pour vos vrais chiffres.`,
+    en: `Estimate only, for full-time work with a steady income. Check your FS3 or your tax return for your real figures.`,
+    nl: `Enkel een schatting, voor voltijds werk met een stabiel inkomen. Controleer je FS3 of je belastingaangifte voor je echte cijfers.`,
+    fr: `Estimation uniquement, pour un travail à temps plein au revenu stable. Vérifiez votre FS3 ou votre déclaration d'impôt pour vos vrais chiffres.`,
+  },
+  'src.ita': {
+    en: `Income Tax Act (Cap. 123), art. 56`,
+    nl: `Income Tax Act (Cap. 123), art. 56`,
+    fr: `Income Tax Act (Cap. 123), art. 56`,
+  },
+  'src.ssa': {
+    en: `Social Security Act (Cap. 318), Tenth Schedule`,
+    nl: `Social Security Act (Cap. 318), bijlage 10`,
+    fr: `Social Security Act (Cap. 318), annexe 10`,
+  },
+  'src.class2': {
+    en: `Social Security: Class 2 rates 2026`,
+    nl: `Social Security: tarieven klasse 2, 2026`,
+    fr: `Social Security : taux classe 2, 2026`,
+  },
+  'src.oecd': {
+    en: `OECD: Maltese taxes and benefits`,
+    nl: `OESO: Maltese belastingen en uitkeringen`,
+    fr: `OCDE : impôts et prestations à Malte`,
+  },
+  'src.budget27': {
+    en: `KPMG: Malta budget 2027`,
+    nl: `KPMG: Maltese begroting 2027`,
+    fr: `KPMG : budget maltais 2027`,
+  },
+  'src.mpPay': {
+    en: `Malta Independent: MPs' pay rule`,
+    nl: `Malta Independent: regel voor parlementslonen`,
+    fr: `Malta Independent : règle de paie des députés`,
   },
   'src.pwcIt': { en: `PwC: Malta income tax rates 2026`, nl: `PwC: Maltese tarieven inkomstenbelasting 2026`, fr: `PwC : barèmes de l'impôt sur le revenu maltais 2026` },
   'src.pwcOther': { en: `PwC: Malta social security, VAT and duty`, nl: `PwC: Maltese sociale zekerheid, btw en rechten`, fr: `PwC : sécurité sociale, TVA et droits à Malte` },
-  'src.kpmg': { en: `KPMG: Malta budget 2026`, nl: `KPMG: Maltese begroting 2026`, fr: `KPMG : budget maltais 2026` },
-  'src.rsm': { en: `RSM: 2026 tax rates for parents`, nl: `RSM: tarieven 2026 voor ouders`, fr: `RSM : barèmes 2026 pour les parents` },
   'src.mtca': { en: `MTCA: tax rates for individuals 2026`, nl: `MTCA: belastingtarieven voor particulieren 2026`, fr: `MTCA : barèmes des particuliers 2026` },
   'src.ssc': { en: `PwC: payroll updates 2026`, nl: `PwC: loonupdates 2026`, fr: `PwC : nouveautés de la paie 2026` },
-  'src.hub': { en: `FreeMalta: 2026 tax and wage figures`, nl: `FreeMalta: belasting- en loongegevens 2026`, fr: `FreeMalta : chiffres fiscaux et salariaux 2026` },
   'src.iwb': { en: `Social Security: In-Work Benefit`, nl: `Social Security: In-Work Benefit`, fr: `Social Security : In-Work Benefit` },
-  'src.minWage': { en: `WageIndicator: minimum wage 2026`, nl: `WageIndicator: minimumloon 2026`, fr: `WageIndicator : salaire minimum 2026` },
+  'src.minWage': {
+    en: `DIER: wages and bonuses`,
+    nl: `DIER: lonen en bonussen`,
+    fr: `DIER : salaires et primes`,
+  },
   'src.median': { en: `Parliament: NSO median salary 2024`, nl: `Parlement: mediaanloon NSO 2024`, fr: `Parlement : salaire médian NSO 2024` },
   'src.pay': { en: `Newsbook: 2026 ministerial pay`, nl: `Newsbook: ministerlonen 2026`, fr: `Newsbook : salaires ministériels 2026` },
 
   // Known gaps and caveats
+  'gap.y2027': {
+    en: `Voted or announced for 2027, not used here: higher tax-free amounts for families (up to 30 000 € for a married couple with two children), a minimum wage 10.41 € a week higher.`,
+    nl: `Gestemd of aangekondigd voor 2027, hier niet gebruikt: hogere belastingvrije bedragen voor gezinnen (tot € 30.000 voor een gehuwd koppel met twee kinderen) en een minimumloon dat € 10,41 per week hoger ligt.`,
+    fr: `Voté ou annoncé pour 2027, pas utilisé ici : des montants non imposés plus élevés pour les familles (jusqu'à 30 000 € pour un couple marié avec deux enfants) et un salaire minimum plus haut de 10,41 € par semaine.`,
+  },
+  'gap.selfMain': {
+    en: `Freelancers: we count no business expenses and use this year's profit for social security, while the real bill uses last year's. With a profit of 910 € or less, no contribution is due. The 2026 minimum (36.18 €) and maximum (83.89 €) come from secondary sources. We treat Class 2 as not deductible, because the Income Tax Act lists no such deduction, but one unofficial guide says the opposite.`,
+    nl: `Zelfstandigen: we rekenen geen beroepskosten en gebruiken voor de sociale zekerheid de winst van dit jaar, terwijl de echte rekening die van vorig jaar neemt. Bij een winst van € 910 of minder is er geen bijdrage. Het minimum (€ 36,18) en maximum (€ 83,89) van 2026 komen uit secundaire bronnen. We behandelen klasse 2 als niet aftrekbaar, omdat de Income Tax Act geen aftrek vermeldt, maar één onofficiële gids zegt het omgekeerde.`,
+    fr: `Indépendants : nous ne comptons aucun frais professionnel et prenons le bénéfice de cette année pour la sécurité sociale, alors que la vraie facture prend celui de l'an dernier. Avec un bénéfice de 910 € ou moins, aucune cotisation n'est due. Le minimum (36,18 €) et le maximum (83,89 €) de 2026 viennent de sources secondaires. Nous traitons la classe 2 comme non déductible, car l'Income Tax Act ne prévoit pas cette déduction, mais un guide non officiel dit le contraire.`,
+  },
+  'gap.selfPart': {
+    en: `Freelancing next to a full-time job, studies or a pension can be taxed at a flat 10% on the first 12 000 € of profit a year (form TA22). This page only covers full-time freelancers.`,
+    nl: `Freelancen naast een voltijdse baan, studies of een pensioen kan belast worden tegen een vast tarief van 10% op de eerste € 12.000 winst per jaar (formulier TA22). Deze pagina gaat alleen over voltijdse zelfstandigen.`,
+    fr: `Une activité indépendante à côté d'un emploi à temps plein, d'études ou d'une pension peut être imposée à un taux fixe de 10% sur les premiers 12 000 € de bénéfice par an (formulaire TA22). Cette page ne traite que des indépendants à temps plein.`,
+  },
+  'gap.soleParent': {
+    en: `A parent who raises one child completely alone, with no money from the other parent, may use the married rates. That can save up to 275 € a year. We always use the parent rates.`,
+    nl: `Een ouder die één kind helemaal alleen opvoedt, zonder geld van de andere ouder, mag het gehuwdentarief gebruiken. Dat kan tot € 275 per jaar schelen. Wij gebruiken altijd het tarief voor ouders.`,
+    fr: `Un parent qui élève un enfant entièrement seul, sans argent de l'autre parent, peut utiliser le barème des mariés. Cela peut faire économiser jusqu'à 275 € par an. Nous utilisons toujours le barème parent.`,
+  },
   'gap.iwbBands': {
-    en: `The In-Work Benefit amounts (1 627 €, 856 € and 327 € per child) come from search engine previews of the Social Security website, which blocked us from opening it. We could not check them on the page itself.`,
-    nl: `De bedragen van de In-Work Benefit (€ 1.627, € 856 en € 327 per kind) komen uit voorbeelden in een zoekmachine van de website van Social Security, die ons blokkeerde. We konden ze niet op de pagina zelf nakijken.`,
-    fr: `Les montants de l'In-Work Benefit (1 627 €, 856 € et 327 € par enfant) viennent d'aperçus d'un moteur de recherche du site de la Social Security, qui nous a bloqué l'accès. Nous n'avons pas pu les vérifier sur la page elle-même.`,
+    en: `The In-Work Benefit limits and amounts (1 627 €, 856 € and 327 € per child) come from search engine previews of the Social Security website, which blocked us from opening it.`,
+    nl: `De grenzen en bedragen van de In-Work Benefit (€ 1.627, € 856 en € 327 per kind) komen uit voorbeelden in een zoekmachine van de website van Social Security, die ons blokkeerde.`,
+    fr: `Les limites et montants de l'In-Work Benefit (1 627 €, 856 € et 327 € par enfant) viennent d'aperçus d'un moteur de recherche du site de la Social Security, qui nous a bloqué l'accès.`,
   },
   'gap.iwbSteps': {
-    en: `We count the In-Work Benefit as a fixed amount for each income range. So it drops all at once when your income moves into the next range. The real benefit probably shrinks gradually instead, but we found no formula for it.`,
-    nl: `We rekenen de In-Work Benefit als een vast bedrag per inkomensgroep. Hij valt dus in één keer terug wanneer je inkomen in de volgende groep komt. De echte uitkering daalt wellicht eerder geleidelijk, maar we vonden er geen formule voor.`,
-    fr: `Nous comptons l'In-Work Benefit comme un montant fixe par tranche de revenu. Il chute donc d'un coup quand votre revenu passe dans la tranche suivante. La vraie aide diminue sans doute petit à petit, mais nous n'avons pas trouvé de formule.`,
+    en: `The In-Work Benefit shrinks as income grows, but we could not open the official 2026 table. We estimated the slope from an OECD chart for 2024, so in the middle range the amount can be a few hundred euros off.`,
+    nl: `De In-Work Benefit krimpt naarmate het inkomen stijgt, maar we konden de officiële tabel van 2026 niet openen. We schatten de helling uit een OESO-grafiek voor 2024, dus in het midden kan het bedrag enkele honderden euro's afwijken.`,
+    fr: `L'In-Work Benefit baisse quand le revenu augmente, mais nous n'avons pas pu ouvrir le tableau officiel de 2026. Nous avons estimé la pente à partir d'un graphique de l'OCDE pour 2024 : au milieu, le montant peut donc être faux de quelques centaines d'euros.`,
   },
   'gap.iwbYear': {
     en: `The In-Work Benefit is based on what you earned two years earlier. Here we use this year's pay, as if your income had not changed.`,
@@ -335,11 +611,6 @@ window.TAX_STRINGS = {
     en: `We assume every gross salary includes the bonuses and weekly extras required by law (512.52 € a year), with no social security on them. These amounts come from payroll guides, not from the official legal notice.`,
     nl: `We gaan ervan uit dat elk brutoloon de wettelijk verplichte bonussen en weektoeslagen bevat (€ 512,52 per jaar), zonder sociale zekerheid erop. Die bedragen komen uit loongidsen, niet uit de officiële wettelijke bekendmaking.`,
     fr: `Nous supposons que tout salaire brut inclut les primes et suppléments hebdomadaires obligatoires par la loi (512,52 € par an), sans sécurité sociale dessus. Ces montants viennent de guides de paie, pas de l'avis légal officiel.`,
-  },
-  'gap.maternity': {
-    en: `The employer's 0.3% payment to the Maternity Fund comes only from a search engine summary.`,
-    nl: `De bijdrage van 0,3% van de werkgever aan het moederschapsfonds komt alleen uit een samenvatting van een zoekmachine.`,
-    fr: `La contribution de 0,3% de l'employeur au fonds de maternité vient seulement d'un résumé de moteur de recherche.`,
   },
   'gap.born1962': {
     en: `Social security here assumes you were born in 1962 or later. Older workers pay at most 49.04 € a week instead of 55.93 €.`,
@@ -357,14 +628,9 @@ window.TAX_STRINGS = {
     fr: `La moitié des salariés gagne moins de 20 800 € par an (2024), et la moyenne est de 2 282 € par mois (2e trimestre 2026). Ce sont des chiffres provisoires de l'office statistique (NSO), pour des salaires de base sans primes. Le premier vient d'une réponse au Parlement que nous n'avons pu lire que via un moteur de recherche, le second d'un résumé de moteur de recherche.`,
   },
   'gap.govPay': {
-    en: `The Prime Minister's pay (64 866 €) and a minister's (57 082 €) are worked out as 125% and 110% of the top civil servant pay grade (salary scale 1, 51 893 €), from a news article of October 2025. Perks are not included. The Prime Minister declared 64 000 € for 2024.`,
-    nl: `Het loon van de eerste minister (€ 64.866) en van een minister (€ 57.082) is berekend als 125% en 110% van de hoogste loonschaal van de ambtenaren (loonschaal 1, € 51.893), volgens een nieuwsartikel van oktober 2025. Voordelen zijn niet meegeteld. De eerste minister gaf € 64.000 aan voor 2024.`,
-    fr: `La paie du Premier ministre (64 866 €) et d'un ministre (57 082 €) est calculée à 125% et 110% de la grille la plus haute des fonctionnaires (échelle 1, 51 893 €), d'après un article de presse d'octobre 2025. Les avantages ne sont pas comptés. Le Premier ministre a déclaré 64 000 € pour 2024.`,
-  },
-  'gap.noMp': {
-    en: `Members of Parliament are not shown: we found no recent figure for their pay, only old ones (21 000 € to 24 000 €).`,
-    nl: `Parlementsleden staan er niet bij: we vonden geen recent bedrag voor hun vergoeding, alleen oude cijfers (€ 21.000 tot € 24.000).`,
-    fr: `Les députés ne sont pas affichés : nous n'avons trouvé aucun montant récent de leur indemnité, seulement d'anciens chiffres (21 000 € à 24 000 €).`,
+    en: `The Prime Minister's pay (64 866 €) and a minister's (57 082 €) are worked out as 125% and 110% of the top civil servant pay grade (salary scale 1, 51 893 €), from a news article of October 2025. Perks are not included. The Prime Minister declared 64 000 € for 2024. An MP's 25 947 € is our calculation: 50% of the same grade, a rule reported in 2022.`,
+    nl: `Het loon van de eerste minister (€ 64.866) en van een minister (€ 57.082) is berekend als 125% en 110% van de hoogste loonschaal van de ambtenaren (loonschaal 1, € 51.893), volgens een nieuwsartikel van oktober 2025. Voordelen zijn niet meegeteld. De eerste minister gaf € 64.000 aan voor 2024. De € 25.947 van een parlementslid is onze berekening: 50% van dezelfde schaal, een regel uit een artikel van 2022.`,
+    fr: `La paie du Premier ministre (64 866 €) et d'un ministre (57 082 €) est calculée à 125% et 110% de la grille la plus haute des fonctionnaires (échelle 1, 51 893 €), d'après un article de presse d'octobre 2025. Les avantages ne sont pas comptés. Le Premier ministre a déclaré 64 000 € pour 2024. Les 25 947 € d'un député sont notre calcul : 50% de la même grille, une règle rapportée en 2022.`,
   },
   'gap.notIncl': {
     en: `Children's Allowance, the special tax rules for some groups and some tax cuts are left out. See "What's not included".`,

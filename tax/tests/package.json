@@ -2,7 +2,7 @@
   "name": "tax-tests",
   "private": true,
   "scripts": {
-    "test": "node strings.js && node run.js",
+    "test": "node strings.js && node model.js && node run.js",
     "strings": "node strings.js",
     "browser": "node run.js",
     "compare": "node run.js compare"

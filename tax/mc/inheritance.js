@@ -9,7 +9,8 @@ window.TAX_INHERIT = ({ t, eur, pct }) => {
     ['law276', 'https://legimonaco.mc/tnc/loi/1939/10-02-276@2019.12.28'],
     ['law580', 'https://legimonaco.mc/tnc/loi/1953/07-29-580@2023.07.15'],
     ['cvc', 'https://legimonaco.mc/tnc/loi/2019/12-17-1.481@2020.06.27'],
-    ['consulate', 'https://www.monaco-consulate.com/?page_id=887'],
+    ['official', 'https://monservicepublic.gouv.mc/en/themes/tax/information/general-information/inheritance-tax'],
+    ['conv1950', 'https://bofip.impots.gouv.fr/bofip/12961-PGP.html/identifiant=BOI-INT-CVB-MCO-30-20210602'],
   ];
   const pos = v => Math.max(0, Number(v) || 0);
 

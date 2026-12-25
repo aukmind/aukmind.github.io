@@ -85,9 +85,9 @@ window.TAX_STRINGS = {
     fr: 'Les héritiers doivent déclarer les biens dans un acte signé devant notaire (la déclaration causa mortis) dans l\'année du décès. En cas de retard, 4% d\'intérêts par an s\'ajoutent à ce qu\'ils doivent. Pour avoir les taux réduits sur le logement familial, l\'acte doit aussi être signé dans cette année.',
   },
   'who.gifts': {
-    en: 'Giving property away while you are alive costs the same 5% (3.5% on a first home, under conditions). Giving a family business or company shares to close family costs 1.5% until the end of 2026.',
-    nl: 'Onroerend goed weggeven tijdens je leven kost dezelfde 5% (3,5% op een eerste woning, onder voorwaarden). Een familiebedrijf of aandelen aan naaste familie geven kost 1,5% tot eind 2026.',
-    fr: 'Donner un bien immobilier de son vivant coûte le même 5% (3,5% sur une première résidence, sous conditions). Donner une entreprise familiale ou des actions à des proches coûte 1,5% jusqu\'à fin 2026.',
+    en: `Giving property away while you are alive costs the same 5%. When parents give a child a home to live in, the first 250 000 € is free and the rest pays 3.5%. Giving a family business or company shares to close family costs 1.5% until the end of 2026. For deaths from 2026, that 1.5% also applies when the giver died before the planned gift could be signed.`,
+    nl: `Onroerend goed weggeven tijdens je leven kost dezelfde 5%. Geven ouders een kind een woning om in te wonen, dan is de eerste € 250.000 vrij en betaalt de rest 3,5%. Een familiebedrijf of aandelen aan naaste familie geven kost 1,5% tot eind 2026. Voor overlijdens vanaf 2026 geldt die 1,5% ook als de gever stierf voor de geplande schenking getekend kon worden.`,
+    fr: `Donner un bien immobilier de son vivant coûte le même 5%. Quand des parents donnent à un enfant un logement pour y vivre, les premiers 250 000 € sont exonérés et le reste paie 3,5%. Donner une entreprise familiale ou des actions à des proches coûte 1,5% jusqu'à fin 2026. Pour les décès à partir de 2026, ce 1,5% vaut aussi si le donateur est mort avant de pouvoir signer la donation prévue.`,
   },
   'who.disabled': {
     en: 'A child listed on the official register of people with a disability pays nothing when inheriting property from a parent or guardian.',
@@ -112,7 +112,8 @@ window.TAX_STRINGS = {
 
   'src.act': { en: 'Duty on Documents and Transfers Act (Cap. 364), art. 32 and 35', nl: 'Duty on Documents and Transfers Act (Cap. 364), art. 32 en 35', fr: 'Duty on Documents and Transfers Act (Cap. 364), art. 32 et 35' },
   'src.pwc': { en: 'PwC: Malta, other taxes', nl: 'PwC: Malta, andere belastingen', fr: 'PwC : Malte, autres impôts' },
-  'src.kpmg': { en: 'KPMG: Malta budget 2026', nl: 'KPMG: Maltese begroting 2026', fr: 'KPMG : budget maltais 2026' },
+  'src.ln306': { en: 'Legal Notice 306 of 2025: 3.5% up to 400 000 €', nl: 'Legal Notice 306 van 2025: 3,5% tot € 400.000', fr: 'Legal Notice 306 de 2025 : 3,5% jusqu\'à 400 000 €' },
+  'src.relief': { en: 'Deloitte: 1.5% on some business inheritances', nl: 'Deloitte: 1,5% op sommige geërfde bedrijven', fr: 'Deloitte : 1,5% sur certaines entreprises héritées' },
   disclaimer: {
     en: 'This is an estimate for orientation only. Ask a notary for your own declaration.',
     nl: 'Dit is enkel een schatting ter oriëntatie. Vraag een notaris naar je eigen aangifte.',
@@ -121,9 +122,9 @@ window.TAX_STRINGS = {
 
   // Known gaps and caveats
   'gap.heirsSplit': {
-    en: `When several heirs share a home, we split the tax-free 35 000 € and the lower rate up to 400 000 € according to each heir's part. That is how we read the sharing rule in article 35; we found no worked example to confirm it.`,
-    nl: `Wanneer meerdere erfgenamen een woning delen, verdelen we de belastingvrije € 35.000 en het lagere tarief tot € 400.000 volgens het deel van elke erfgenaam. Zo lezen wij de verdeelregel in artikel 35; we vonden geen uitgewerkt voorbeeld dat het bevestigt.`,
-    fr: `Quand plusieurs héritiers se partagent un logement, nous répartissons les 35 000 € exonérés et le taux réduit jusqu'à 400 000 € selon la part de chacun. C'est notre lecture de la règle de partage de l'article 35 ; nous n'avons trouvé aucun exemple chiffré pour le confirmer.`,
+    en: `When several heirs share a home, we split the tax-free 35 000 € and the lower rate up to 400 000 € according to each heir's part, as article 35 says. If the deceased owned only part of the home, those amounts shrink in the same way: we don't calculate that.`,
+    nl: `Wanneer meerdere erfgenamen een woning delen, verdelen we de belastingvrije € 35.000 en het lagere tarief tot € 400.000 volgens het deel van elke erfgenaam, zoals artikel 35 bepaalt. Had de overledene maar een deel van de woning, dan krimpen die bedragen mee: dat berekenen we niet.`,
+    fr: `Quand plusieurs héritiers se partagent un logement, nous répartissons les 35 000 € exonérés et le taux réduit jusqu'à 400 000 € selon la part de chacun, comme le dit l'article 35. Si le défunt ne possédait qu'une partie du logement, ces montants baissent d'autant : nous ne le calculons pas.`,
   },
   'gap.homeConditions': {
     en: `You pick the lower rates for a home with a simple choice. By law they depend on conditions we don't check: the heir lives in the home, it is their only home, and the deed is signed within the year.`,
@@ -134,6 +135,11 @@ window.TAX_STRINGS = {
     en: `We work out the duty on the amount you enter. In real life it is due on the market value written in the deed, and the tax office can raise that value.`,
     nl: `We berekenen het recht op het bedrag dat je invoert. In werkelijkheid is het verschuldigd op de marktwaarde die in de akte staat, en de belastingdienst kan die waarde verhogen.`,
     fr: `Nous calculons le droit sur le montant saisi. En réalité, il est dû sur la valeur de marché écrite dans l'acte, et l'administration fiscale peut relever cette valeur.`,
+  },
+  'gap.rebate': {
+    en: `There is a 250 € discount if the deed is signed within six months of the death and the duty is not above 2 300 €. We leave it out. We read it in a search preview of the tax office's website, which blocked us.`,
+    nl: `Er is een korting van € 250 als de akte binnen zes maanden na het overlijden getekend wordt en het recht niet hoger is dan € 2.300. We laten ze weg. We lazen dit in een zoekvoorbeeld van de website van de belastingdienst, die ons blokkeerde.`,
+    fr: `Il existe une réduction de 250 € si l'acte est signé dans les six mois du décès et si le droit ne dépasse pas 2 300 €. Nous ne la comptons pas. Nous l'avons lue dans un aperçu de recherche du site de l'administration fiscale, qui nous a bloqué l'accès.`,
   },
   'gap.usufruct': {
     en: `A surviving spouse or cohabitant may keep the right to use the property for life (usufruct), which lowers what the other heirs declare. We don't calculate that: enter the value of your own part.`,

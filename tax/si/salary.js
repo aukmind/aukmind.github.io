@@ -4,6 +4,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const MIN_ROLES = ['mp', 'minister', 'pm'];
   const AGES = ['adult', 'young'];
   const BONUS = ['bonus', 'none'];
+  const KINDS = ['norm', 'sp'];
 
   const P = {
     // Net annual tax base bands.
@@ -21,16 +22,22 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ozpM: 39.36,
     regres: 1481.88,
     winter: 740.94,
+    // Self-employed: they pay both shares on 75% of profit before contributions, between 60% and 350% of the 2025 average wage.
+    self: { share: .75, min: 1521.62, max: 8876.11 },
+    norm: { rate: .8, upTo: 60000, tax: [[72000, .20], [INF, .35]], limit: 120000 },
+    // Child benefit: [monthly income per person up to, 1st, 2nd, 3rd and later child], for a child in primary school or younger.
+    cb: [[241.49, 147.69, 162.45, 177.24], [402.50, 126.26, 139.58, 152.82], [483.01, 96.24, 107.56, 118.85], [563.50, 75.91, 86.61, 97.51],
+      [711.12, 62.06, 72.42, 82.72], [858.67, 39.32, 49.21, 59.05], [1100.20, 29.52, 39.32, 49.21], [1328.28, 25.70, 35.53, 45.35]],
   };
   const EE = P.ee.piz + P.ee.zz + P.ee.other + P.ee.ltc;
   const ER = P.er.piz + P.er.zz + P.er.other + P.er.ltc;
   const MIN_WAGE = 1481.88;
 
-  // Monthly gross: minimum wage 2026, SURS median (May 2026) and mean (July 2026).
+  // Monthly gross: minimum wage 2026, SURS median and mean for September 2026.
   const REF_WAGES = [
     { key: 'min', m: MIN_WAGE, year: 2026, color: '--w-min' },
-    { key: 'med', m: 2293, year: 2026, color: '--w-med' },
-    { key: 'avg', m: 2708.63, year: 2026, color: '--w-avg' },
+    { key: 'med', m: 2333, year: 2026, color: '--w-med' },
+    { key: 'avg', m: 2711.48, year: 2026, color: '--w-avg' },
   ];
 
   // Monthly basic salary from 1 June 2026, the first step of the new pay scale for the new term. Ministers and MPs are a range of grades.
@@ -55,8 +62,16 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     regres: 'https://data.si/blog/obdavcitev-regresa/',
     winter: 'https://www.racunovodstvo.net/tabelice/173/zimski-regres',
     minWage: 'https://www.gov.si/novice/2026-01-28-dolocen-znesek-minimalne-place-za-2026/',
-    wages: 'https://www.stat.si/StatWeb/News/Index/14565',
+    wages: 'https://data.si/blog/povprecna-septembrska-placa/',
     vat: 'https://taxsummaries.pwc.com/slovenia/corporate/other-taxes',
+    addAllow: 'https://www.racunovodstvo.net/zakonodaja/zdoh/111-clen',
+    dep: 'https://www.racunovodstvo.net/zakonodaja/zdoh/115-clen',
+    norm: 'https://www.gov.si/novice/2025-11-24-novosti-pri-ugotavljanju-davcne-osnove-z-upostevanjem-normiranih-odhodkov-v-letu-2026/',
+    normLimit: 'https://www.gov.si/novice/2026-03-12-omilitev-pogojev-za-vstop-v-sistem-normiranih-odhodkov/',
+    selfBase: 'https://www.racunovodstvo.net/zakonodaja/zpiz/145-clen',
+    selfPay: 'https://data.si/blog/prispevki-za-s-p/',
+    referendum: 'https://tax-fin-lex.si/Home/Novica/38148',
+    cb: 'https://www.gov.si/teme/otroski-dodatek/',
     polPay: DOC_PAY,
     payLaw: 'https://www.gov.si/assets/ministrstva/MJU/Nov-placni-sistem/Pojasnila/Uskladitev-osnovnih-plac-in-placne-lestvice-s-1.-aprilom-2026.docx',
   };
@@ -84,9 +99,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return sum;
   };
 
+  const normTax = base => { let tax = 0, lo = 0; for (const [hi, k] of P.norm.tax) { if (base > lo) tax += k * (Math.min(base, hi) - lo); lo = hi; } return tax; };
+  const normCosts = G => P.norm.rate * Math.min(G, P.norm.upTo);
+
+  // s.p.: contributions on profit before contributions. A flat-rate s.p. (norm) pays a final tax of its own, outside the yearly return.
+  function selfEmployed(G, kind) {
+    const norm = kind === 'norm', costs = norm ? normCosts(G) : 0, profit = G - costs, flat = norm ? normTax(profit) : 0;
+    const base = 12 * Math.min(P.self.max, Math.max(P.self.min, P.self.share * profit / 12));
+    const piz = (P.ee.piz + P.er.piz) * base, zz = (P.ee.zz + P.er.zz) * base, other = (P.ee.other + P.er.other) * base, ltc = (P.ee.ltc + P.er.ltc) * base;
+    const due = piz + zz + other + ltc + P.ozp, ins = Math.min(due, G - flat);
+    return { G, m: G / 12, kind, costs, profit, flat, contribBase: base, piz, zz, other, ltc, ozp: P.ozp, due, ins, own: G - ins, outside: norm };
+  }
+
   // One taxpayer. Allowances only lower the base: nothing is paid out below zero tax.
   function personTax(p, { young = false, spouse = false, kids = 0 } = {}) {
-    if (!p.G) return { G: 0, ins: 0, preBase: 0, base: 0, general: 0, add: 0, young: 0, spouse: 0, kids: 0, tax: 0, preTax: 0 };
+    if (!p.G || p.outside) return { G: 0, ins: 0, preBase: 0, base: 0, general: 0, add: 0, young: 0, spouse: 0, kids: 0, tax: 0, preTax: 0 };
     const general = P.general, add = addAllow(p.G), yg = young ? P.young : 0, sp = spouse ? P.dep : 0;
     const preBase = Math.max(0, p.G - p.ins - general - add - yg - sp);
     const base = Math.max(0, preBase - kids);
@@ -100,7 +127,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       const me = personTax(mine, { young, kids: K });
       return { me, them: null, total: me.tax, pre: me.preTax, kidsMine: K };
     }
-    const spMe = mine.G > 0 && partner.G < P.dep, spThem = partner.G > 0 && mine.G < P.dep;
+    // Art. 115: only a partner with no job and no business counts as a dependant.
+    const spMe = !partner.G, spThem = !mine.G;
     const f = x => personTax(mine, { young, spouse: spMe, kids: x }).tax + personTax(partner, { spouse: spThem, kids: K - x }).tax;
     let lo = 0, hi = K;
     for (let i = 0; i < 80 && hi - lo > .01; i++) {
@@ -114,42 +142,61 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const none = employee(0);
 
+  // Child benefit a year, from the household's income after tax, contributions and flat-rate costs, per person per month.
+  const cbClass = per => { const i = P.cb.findIndex(c => per <= c[0]); return i < 0 ? P.cb.length : i; };
+  const cbMonth = (cls, n) => { let sum = 0; for (let i = 0; i < n && cls < P.cb.length; i++) sum += P.cb[cls][Math.min(i, 2) + 1]; return sum; };
+  function childBenefit(mine, partner, tax, kids) {
+    const own = Math.max(0, mine.G - (mine.costs || 0) - mine.ins - (mine.flat || 0));
+    const per = Math.max(0, own + (partner ? partner.own : 0) - tax) / 12 / (kids + (partner ? 2 : 1)), cls = cbClass(per);
+    return { per, cls, year: 12 * cbMonth(cls, kids) };
+  }
+
   // Your share = the household with your pay minus the household without it.
   function incomeTaxes(u, s, env) {
-    const couple = s.household === 'joint', pu = couple ? env.partner : null, young = s.region === 'young';
+    const couple = s.household === 'joint', pu = couple ? env.partner : null, young = s.regime !== 'freelance' && s.region === 'young';
     const hh = householdTax(u, pu, s.children, young);
     const wo = couple ? householdTax(none, pu, s.children, young) : null;
     const preWo = wo ? wo.pre : 0, totWo = wo ? wo.total : 0;
-    const ir = hh.pre - preWo;
+    const ir = hh.pre - preWo + (u.flat || 0);
     const kids = (hh.total - hh.pre) - (totWo - preWo);
-    return { hh, wo, ir, kids };
+    let cb = 0, cbd = null;
+    if (s.pa && s.children) {
+      const w = childBenefit(u, pu, hh.total, s.children), without = couple ? childBenefit(none, pu, totWo, s.children) : null;
+      cb = (without ? without.year : 0) - w.year;
+      cbd = { ...w, without };
+    }
+    return { hh, wo, ir, kids, cb, cbd };
+  }
+
+  function computeFreelance(G, s, env) {
+    const u = selfEmployed(G, s.fl), tax = incomeTaxes(u, s, env);
+    const net = G - u.ins - tax.ir - tax.kids - tax.cb, vatShare = s.vatRate / (100 + s.vatRate);
+    return { G, cost: G, net, bonus: 0, u, tax, vatShare, regime: 'freelance',
+      parts: { er: 0, ee: 0, sf: u.ins, ir: tax.ir, kids: tax.kids, cb: tax.cb, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
   }
 
   function compute(G, s, env) {
+    if (s.regime === 'freelance') return computeFreelance(G, s, env);
     const u = employee(G);
     u.m = G / s.factor;
     const tax = incomeTaxes(u, s, env);
     const emp = employerSide(G);
     const bonus = G > 0 && s.size !== 'none' ? P.regres + P.winter : 0;
-    const net = G + bonus - u.ins - tax.ir - tax.kids;
+    const net = G + bonus - u.ins - tax.ir - tax.kids - tax.cb;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
     return { G, cost: G + bonus + emp.er, net, bonus, u, tax, emp, vatShare, regime: s.regime === 'minister' ? 'minister' : undefined,
-      parts: { er: emp.er, ee: u.ins, ir: tax.ir, kids: tax.kids, vat } };
+      parts: { er: emp.er, ee: u.ins, sf: 0, ir: tax.ir, kids: tax.kids, cb: tax.cb, vat } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'ir', 'kids', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', kids: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'sf', 'ir', 'kids', 'cb', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', ir: 'var(--k-ir)', kids: 'var(--k-pa)', cb: 'var(--k-vm)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'ir', 'kids', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'ir', 'kids'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'kids'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'ir', 'kids', 'cb', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'ir', 'kids', 'cb'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'kids', 'cb'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
-
-  // Gross a year where a single person without children starts paying income tax.
-  const zeroTaxGross = young => (P.ozp + P.general + P.add.max + (young ? P.young : 0)) / (1 - EE + P.add.slope);
-  const topGross = young => (P.brackets[3][0] + P.ozp + P.general + (young ? P.young : 0)) / (1 - EE);
 
   function tips(x) {
     const s = x.s;
@@ -164,7 +211,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       return out;
     };
     const irTable = (p, label) => `${label ? `<tr><td colspan="2"><b>${label}</b></td></tr>` : ''}
-      ${row(t('tip.irIncome'), p.G)}
+      ${row(t(s.regime === 'freelance' && label !== t('tip.irPartner') ? 'f.basis.gross' : 'tip.irIncome'), p.G)}
       ${row('− ' + t('tip.irContrib'), -p.ins)}
       ${row('− ' + t('bd.general'), -p.general)}
       ${p.add ? row('− ' + t('bd.addAllow'), -p.add) : ''}
@@ -182,7 +229,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg', eur(P.young))}</p>${sources('allow')}`,
       size: () => `<h4>${t('employerSize')}</h4><p>${t('tip.size', eur(P.regres), eur(P.winter))}</p>${sources('regres', 'winter')}`,
-      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint', eur(P.dep))}</p>${sources('allow')}`,
+      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint', eur(P.dep))}</p>${sources('dep', 'allow')}`,
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r ? t('tip.grossCalc', eur2(r.u.m), s.factor, eur(r.G)) : ''} ${t('tip.gross')}</p>`,
       cost: r => {
         if (!r) return `<h4>${t('tip.costH')}</h4><p>${t('tip.costShort')}</p>`;
@@ -212,7 +259,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       eeLtc: () => `<h4>${t('bd.ltc')}</h4><p>${t('tip.ltc')}</p>${sources('ltc')}`,
       ozp: () => `<h4>${t('bd.ozp')}</h4><p>${t('tip.ozp', eur2(37.17), eur2(P.ozpM), eur2(P.ozp))}</p>${sources('ozp')}`,
       general: () => `<h4>${t('bd.general')}</h4><p>${t('tip.general', eur(P.general))}</p>${sources('rates')}`,
-      addAllow: r => `<h4>${t('bd.addAllow')}</h4><p>${t('tip.addAllow', eur(P.add.max), num(P.add.slope, 5), eur(P.add.limit))}</p>${sources('rates')}`,
+      addAllow: r => `<h4>${t('bd.addAllow')}</h4><p>${t('tip.addAllow', eur(P.add.max), num(P.add.slope, 5), eur(P.add.limit))}</p>${sources('rates', 'addAllow')}`,
       young: () => `<h4>${t('bd.young')}</h4><p>${t('tip.reg', eur(P.young))}</p>${sources('allow')}`,
       spouse: () => `<h4>${t('bd.spouse')}</h4><p>${t('tip.joint', eur(P.dep))}</p>${sources('allow')}`,
       base: () => `<h4>${t('bd.base')}</h4><p>${t('tip.base')}</p>${sources('rates')}`,
@@ -234,6 +281,15 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           ${h.them ? row(t('tip.kidsUsedThem'), h.them.kids) : ''}
           ${tot(t('tip.kidsSaved'), -r.parts.kids)}</table>` : ''}${sources('allow')}`;
       },
+      paToggle: () => `<h4>${t('comp.cb')}</h4><p>${t('tip.paToggle')}</p>${sources('cb')}`,
+      cb: r => {
+        const d = r && r.tax.cbd;
+        return `<h4>${t('comp.cb')}</h4><p>${t('tip.cb', eur(P.cb[P.cb.length - 1][0]))}</p>${d ? `<table>
+          ${row(t('tip.cbPer'), d.per)}
+          ${row(t('tip.cbWith'), d.year)}
+          ${d.without ? row(t('tip.cbWithout'), d.without.year) : ''}
+          ${tot(t('tip.cbYours'), -r.parts.cb)}</table>` : ''}${sources('cb')}`;
+      },
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
         <p>${t('tip.vat2', vr(s.vatRate), vr(100 + s.vatRate), pct(x.vatShare(), 2))}</p>
@@ -242,10 +298,65 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const flRate = (ee, er, d = 2) => pct(ee + er, d);
+    const freelanceTips = {
+      cost: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      gross: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      costs: r => `<h4>${t('bd.costs')}</h4><p>${t('tip.costs', pct(P.norm.rate, 0), eur(P.norm.upTo), eur(P.norm.rate * P.norm.upTo))}</p>${sources('norm')}`,
+      profit: () => `<h4>${t('bd.profit')}</h4><p>${t('tip.profit')}</p>${sources('norm')}`,
+      sfBase: () => `<h4>${t('bd.sfBase')}</h4><p>${t('tip.sfBase', eur(P.self.min), eur(P.self.max))}</p>${sources('selfBase', 'selfPay')}`,
+      sf: r => `<h4>${t('comp.sf')}</h4><p>${t('tip.sf', pct(EE + ER, 1), eur((EE + ER) * P.self.min + P.ozpM))}</p>${r ? `<table>
+          ${row(t('bd.sfBase'), r.u.contribBase)}
+          ${row(`${t('bd.eePiz')} ${flRate(P.ee.piz, P.er.piz)}`, r.u.piz)}
+          ${row(`${t('bd.sfZz')} ${flRate(P.ee.zz, P.er.zz)}`, r.u.zz)}
+          ${row(`${t('bd.eeOther')} ${flRate(P.ee.other, P.er.other)}`, r.u.other)}
+          ${row(`${t('bd.ltc')} ${flRate(P.ee.ltc, P.er.ltc, 0)}`, r.u.ltc)}
+          ${row(t('bd.ozp'), r.u.ozp)}
+          ${tot(t('tip.sfDue'), r.u.due)}</table>${r.u.due > r.u.ins + 1 ? `<p class="m">${t('tip.sfShort')}</p>` : ''}` : ''}${sources('selfBase', 'selfPay', 'ltc', 'ozp')}`,
+      general: () => `<h4>${t('bd.general')}</h4><p>${t('tip.general', eur(P.general))}</p>${sources('rates')}`,
+      base: () => `<h4>${t('bd.base')}</h4><p>${t('tip.flBase')}</p>${sources('rates')}`,
+      kids: s.fl === 'norm' ? () => `<h4>${t('comp.kids')}</h4><p>${t('tip.normKids')}</p>${sources('norm', 'allow')}` : tipBuilders.kids,
+      ir: r => {
+        if (s.fl !== 'norm') return tipBuilders.ir(r);
+        const T = P.norm.tax, h = r && r.tax.hh, lost = r ? r.parts.ir - r.u.flat : 0;
+        return `<h4>${t('comp.ir')}</h4><p>${t('tip.normIr', pct(T[0][1], 0), eur(T[0][0]), pct(T[1][1], 0))}</p>${r ? `<table>
+          ${row(t('bd.profit'), r.u.profit)}
+          ${row(`${pct(T[0][1], 0)} × ${eur(Math.min(r.u.profit, T[0][0]))}`, T[0][1] * Math.min(r.u.profit, T[0][0]))}
+          ${r.u.profit > T[0][0] ? row(`${pct(T[1][1], 0)} × ${eur(r.u.profit - T[0][0])}`, T[1][1] * (r.u.profit - T[0][0])) : ''}
+          ${h.them && Math.abs(lost) > .5 ? row(t('tip.normSpouse'), lost) : ''}
+          ${tot(t('youPay'), r.parts.ir)}</table>` : ''}${sources('norm', 'normLimit')}`;
+      },
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t('tip.flNet', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
+      yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('f.yourNetSalary')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? ` <b>${eur(r.net - r.parts.vat)}</b> (${pct((r.net - r.parts.vat) / r.cost)})` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
+  }
+
+  function familyLines(p) {
+    const L = [];
+    if (Math.abs(p.kids) > .5) L.push({ op: p.kids < 0 ? '+' : '−', k: 'kids', label: t(p.kids < 0 ? 'kidsReceived' : 'kidsLost'), v: Math.abs(p.kids), tax: p.kids });
+    if (Math.abs(p.cb) > .5) L.push({ op: p.cb < 0 ? '+' : '−', k: 'cb', label: t(p.cb < 0 ? 'cbReceived' : 'cbLost'), v: Math.abs(p.cb), tax: p.cb });
+    return L;
+  }
+
+  function freelanceBreakdown(r) {
+    const p = r.parts, u = r.u, me = r.tax.hh.me, norm = u.kind === 'norm';
+    const L = [{ op: '', k: 'gross', label: t('f.basis.gross'), v: r.G }];
+    if (norm) L.push({ op: '', k: 'costs', label: t('bd.costs'), v: u.costs, cls: 'sub' }, { op: '', k: 'profit', label: t('bd.profit'), v: u.profit, cls: 'sub' });
+    L.push({ op: '', k: 'sfBase', label: t('bd.sfBase'), v: u.contribBase, cls: 'sub' }, { op: '−', k: 'sf', label: t('comp.sf'), v: p.sf, tax: p.sf });
+    if (!norm) {
+      L.push({ op: '', k: 'general', label: t('bd.general'), v: me.general, cls: 'sub' });
+      if (me.add) L.push({ op: '', k: 'addAllow', label: t('bd.addAllow'), v: me.add, cls: 'sub' });
+      if (me.spouse) L.push({ op: '', k: 'spouse', label: t('bd.spouse'), v: me.spouse, cls: 'sub' });
+      L.push({ op: '', k: 'base', label: t('bd.base'), v: me.preBase, cls: 'sub' });
+    }
+    L.push({ op: p.ir < 0 ? '+' : '−', k: 'ir', label: t('comp.ir'), v: Math.abs(p.ir), tax: p.ir }, ...familyLines(p));
+    L.push({ op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' });
+    return L;
   }
 
   function breakdown(r, x) {
+    if (r.regime === 'freelance') return freelanceBreakdown(r);
     const p = r.parts, min = r.regime === 'minister', me = r.tax.hh.me, u = r.u, e = r.emp;
     const L = [
       { op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G },
@@ -270,44 +381,75 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     if (me.spouse) L.push({ op: '', k: 'spouse', label: t('bd.spouse'), v: me.spouse, cls: 'sub' });
     L.push({ op: '', k: 'base', label: t('bd.base'), v: me.preBase, cls: 'sub' });
     L.push({ op: p.ir < 0 ? '+' : '−', k: 'ir', label: t('comp.ir'), v: Math.abs(p.ir), tax: p.ir });
-    if (Math.abs(p.kids) > .5) L.push({ op: p.kids < 0 ? '+' : '−', k: 'kids', label: t(p.kids < 0 ? 'kidsReceived' : 'kidsLost'), v: Math.abs(p.kids), tax: p.kids });
+    L.push(...familyLines(p));
     if (r.bonus) L.push({ op: '+', k: 'bonus', label: t('bd.bonus'), v: r.bonus });
     L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
 
-  // The extra allowance tapers off by 1.17 per euro earned, so 16% tax plus 18.8% of lost allowance until it runs out.
-  function trap(x) {
-    const s = x.s, young = s.region === 'young';
-    const lo = zeroTaxGross(young) / s.factor, hi = P.add.limit / s.factor;
-    return { band: [lo, hi], text: [x.fmtM(lo, 10) + x.perUnit(), x.fmtM(hi, 10) + x.perUnit(), x.fmtM(MIN_WAGE * 12 / s.factor, 10)] };
-  }
+  function zones(x) {
+    const s = x.s, env = x.env(), yr = x.months(), fl = s.regime === 'freelance', norm = fl && s.fl === 'norm', sp = fl && !norm;
+    const couple = s.household === 'joint', step = 100, cap = norm ? P.norm.limit / yr : INF;
+    const at = (m, st = s) => compute(m * yr, st, env), noCb = { ...s, pa: false };
+    const next = (m, st) => { const a = at(Math.max(1, m), st), b = at(Math.max(1, m) + step, st); return (b.cost - b.net - a.cost + a.net) / (b.cost - a.cost); };
+    const seen = z => {
+      if (z.band[1] >= cap - 1) return false;
+      const st = z.kind === 'cliff' ? s : noCb, before = next(z.band[0] - 1.5 * step, st), all = [next(z.band[1] + .15 * step, st)];
+      for (let k = 0; k <= 10; k++) all.push(next(z.band[0] + (z.band[1] - z.band[0]) * k / 10, st));
+      if (z.kind === 'cliff') all.push(next(Math.max(1, z.band[0] - step / 2), st));
+      return Math.max(...all.map(v => Math.abs(v - before))) >= .02;
+    };
+    const first = test => x.firstMonthly(m => test(at(m, noCb)));
+    const point = (k, m, ...args) => m && { k, kind: 'step', band: [m, m], args };
+    const list = [];
+    // Monthly pay where the household moves to the next child benefit step.
+    const cliffs = s.pa && s.children ? P.cb.map(([lim], i) => ({ i, lim, m: x.firstMonthly(m => at(m).tax.cbd.per > lim) })).filter(c => c.m > 1) : [];
 
-  function top(x) {
-    const s = x.s, at = topGross(s.region === 'young') / s.factor;
-    return { at, text: [x.fmtM(at, 100) + x.perUnit()] };
+    if (fl) {
+      const full = first(r => r.u.ins >= r.u.due - .5), grow = first(r => r.u.contribBase > 12 * P.self.min + 1), top = first(r => r.u.contribBase >= 12 * P.self.max - 1);
+      list.push({ k: 'floor', kind: 'trap', band: [0, full], args: [eur((EE + ER) * P.self.min + P.ozpM), eur(P.self.min)] });
+      if (norm) list.push(point('normCap', P.norm.upTo / yr, eur(P.norm.upTo), pct(P.norm.rate, 0), pct(P.norm.tax[0][1], 0)));
+      list.push(point('sfGrow', grow, eur(P.self.min), pct(P.self.share, 0), pct(EE + ER, 1), pct(P.self.share * (EE + ER), 0)));
+      if (sp) list.push({ k: 'sfTop', kind: 'relief', band: [top, top], args: [eur(P.self.max)] });
+    }
+    if (!norm) {
+      const start = first(r => r.tax.hh.me.base > .5), limit = P.add.limit / yr;
+      if (start && start < limit - step / 2) list.push({ k: 'addAllow', kind: 'trap', band: [start, limit], args: [eur(P.add.limit), num(P.add.slope, 2), pct(P.brackets[0][1], 0), pct(P.brackets[0][1] * (1 + P.add.slope), 0), fl] });
+      else list.push(point('taxStart', start, pct(P.brackets[0][1], 0), s.children > 0));
+      P.brackets.slice(0, -1).forEach(([lim, lo], i) => {
+        const hi = P.brackets[i + 1][1], m = first(r => r.tax.hh.me.base > lim + .5);
+        list.push(point('b' + Math.round(hi * 100), m, eur(lim), pct(lo, 0), pct(hi, 0), couple && env.partner.G > 0 && s.children > 0, cliffs.some(c => Math.abs(c.m - m) < 1.6 * step)));
+      });
+    }
+
+    cliffs.forEach(({ i, m, lim }) => {
+      const less = cbMonth(i, s.children) - cbMonth(i + 1, s.children), left = cbMonth(i + 1, s.children);
+      list.push({ k: 'cb' + (i + 1), kind: 'cliff', band: [m, m], args: [eur2(lim), eur2(less), left ? eur2(left) : null] });
+    });
+    return list.filter(z => z && seen(z));
   }
 
   return {
-    GAPS: ['ozp', 'addAllow', 'dep', 'polStep', 'polSrc', 'median', 'bonus', 'young', 'notIncl'],
+    GAPS: ['next', 'norm', 'flBase', 'flStart', 'cb', 'dep', 'polStep', 'polSrc', 'wages', 'bonus', 'young', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,
     regions: AGES, sizes: BONUS, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 22,
-    features: {},
+    features: { pa: true },
     communes: false,
     local: null,
-    state: { salary: 2700, factor: 12, minRole: 'minister', commune: '', region: 'adult', local: 0, vatRate: 22, size: 'bonus' },
-    urlFields: { age: ['region', 'str', AGES], bonus: ['size', 'str', BONUS], role: ['minRole', 'str', MIN_ROLES] },
+    state: { salary: 2700, factor: 12, minRole: 'minister', commune: '', region: 'adult', pa: true, local: 0, vatRate: 22, size: 'bonus' },
+    urlFields: { age: ['region', 'str', AGES], bonus: ['size', 'str', BONUS], cb: ['pa', 'bool'], role: ['minRole', 'str', MIN_ROLES] },
     minSalary: role => ROLE[role].m * 12,
     env: s => ({ partner: employee(Math.max(0, Number(s.partnerGross) || 0)) }),
     compute,
     own: (p, plain, env) => ({ net: compute(p.lo, { ...plain, regime: 'minister' }, env).net, allow: 0 }),
-    segLabels: { kids: 'kidsLost' }, recvLabels: { kids: 'kidsReceived' },
+    segLabels: { kids: 'kidsLost', cb: 'cbLost' }, recvLabels: { kids: 'kidsReceived', cb: 'cbReceived' },
     polNote: p => 'polNote.' + p.regime,
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'polPay',
-    refKeys: ['er', 'ee', 'ir', 'kids', 'bonus', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['er', 'ee', 'freelance', 'ir', 'kids', 'cb', 'bonus', 'vat', 'minister', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: KINDS, max: { norm: P.norm.limit }, noCommune: KINDS, src: { norm: ['norm', 'normLimit', 'selfBase', 'referendum'], sp: ['selfBase', 'selfPay', 'rates'] } },
   };
 };

@@ -7,13 +7,16 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const P = {
     // Social Insurance Law (Law No. 1 of 2022), art. 11: monthly contribution salary up to QAR 100,000.
-    si: { ee: .07, er: .14, max: 100000, housingMax: 6000 },
+    si: { ee: .07, er: .14, max: 100000 },
+    // Income Tax Law (Law No. 24 of 2018): flat rate on business profit, Qataris exempt (art. 4).
+    profit: .10,
     minPension: 15000,
     brackets: [[INF, 0]],
   };
 
   const REF_WAGES = [
     { key: 'min', m: 1800, year: 2021, color: '--w-min' },
+    { key: 'avg', m: 12860, year: 2025, color: '--w-avg' },
   ];
 
   // Ministers' pay isn't published; minister mode takes the pay you enter, starting at 12 × the minimum government pension.
@@ -24,9 +27,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     pit: 'https://taxsummaries.pwc.com/qatar/individual/taxes-on-personal-income',
     other: 'https://taxsummaries.pwc.com/qatar/individual/other-taxes',
     corp: 'https://taxsummaries.pwc.com/qatar/corporate/other-taxes',
-    law: 'https://www.daman.gov.qa/English/Pensions/Pages/Laws-and-Legislations.aspx',
-    rivermate: 'https://www.rivermate.com/guides/qatar/taxes',
-    minWage: 'https://www.globalization-partners.com/globalpedia/qatar/',
+    law: 'https://www.daman.gov.qa/Regulations%20and%20Policies/Law-1-2022.pdf',
+    itl: 'https://www.gta.gov.qa/assets/pdf/Income%20Tax%20Law%20EN%202024.pdf',
+    calc: 'https://dhareeba.gov.qa/en/tax-calculator/income-tax',
+    gta: 'https://www.gta.gov.qa/en/investors-guide',
+    self: 'https://www.daman.gov.qa/Arabic/Pensions/RetirementSystems/CivilRetire/Pages/default.aspx',
+    rivermate: 'https://www.rivermate.com/guides/qatar',
+    labour: 'https://remotepeople.com/countries/qatar/employer-of-record/',
+    minWage: 'https://www.ilo.org/resource/news/qatars-new-minimum-wage-enters-force',
   };
 
   // Social insurance on the monthly contribution salary, Qataris only.
@@ -43,22 +51,29 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const si = social(G, 'nat');
     const net = G - si.ee;
     return { G, cost: G + si.er, net, u: { G }, si, regime: 'minister',
-      parts: { er: si.er, ee: si.ee, vat: withVat(s, net) } };
+      parts: { er: si.er, ee: si.ee, ir: 0, vat: withVat(s, net) } };
+  }
+
+  function computeFreelance(G, s) {
+    const ir = s.region === 'nat' ? 0 : P.profit * G, net = G - ir;
+    return { G, cost: G, net, u: { G, m: G / 12 }, regime: 'freelance',
+      parts: { er: 0, ee: 0, ir, vat: withVat(s, net) } };
   }
 
   function compute(G, s, env) {
     if (s.regime === 'minister') return computeMinister(G, s);
+    if (s.regime === 'freelance') return computeFreelance(G, s);
     const si = social(G, s.region);
     const net = G - si.ee;
     return { G, cost: G + si.er, net, u: { G, m: G / s.factor }, si,
-      parts: { er: si.er, ee: si.ee, vat: withVat(s, net) } };
+      parts: { er: si.er, ee: si.ee, ir: 0, vat: withVat(s, net) } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'ir', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee'], base: 'cost' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'ir', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'ir'], base: 'cost' },
     { key: 'employee', color: 'var(--c-emp)', set: ['ee'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
@@ -78,7 +93,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('law')}`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('pit')}`,
-      reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p>${sources('corp', 'law')}`,
+      reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p>${sources('corp', 'law', 'labour')}`,
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r && r.u.m != null ? t('tip.grossCalc', eur2(r.u.m), s.factor, eur(r.G)) : ''} ${t('tip.gross')}</p>`,
       cost: r => {
         if (!r) return `<h4>${t('tip.costH')}</h4><p>${t('tip.costShort')}</p>`;
@@ -90,15 +105,29 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         <p>${t('tip.vatNone')}</p>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
         ${r ? `<p>${t('tip.vat3', eur(r.net), pct(x.vatShare(), 2), eur(r.parts.vat))}</p>` : ''}
-        <p class="m">${t('tip.vatM')}</p>${sources('other', 'corp')}`,
+        <p class="m">${t('tip.vatM')}</p>${sources('gta', 'corp')}`,
       net: r => `<h4>${t('bd.net')}</h4><p>${t('tip.net', r ? t('tip.netCalc', eur(r.net), eur(r.net / 12)) : '')}</p>`,
       yours: r => `<h4>${s.vat ? t('tip.yoursH') : t('yourNetPay')}</h4><p>${s.vat ? t('tip.yoursVat') : t('tip.yoursNoVat')}${r ? t('tip.yoursCalc', eur(r.net - r.parts.vat), pct((r.net - r.parts.vat) / r.cost)) : ''}</p>`,
     };
-    return { tipBuilders, ministerTips };
+    const nat = s.region === 'nat';
+    const freelanceTips = {
+      cost: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      gross: () => `<h4>${t('f.basis.gross')}</h4><p>${t('f.basisTip.gross')}</p>`,
+      joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('f.tip.joint')}</p>${sources('itl')}`,
+      reg: () => `<h4>${t('region')}</h4><p>${t('f.tip.reg')}</p>${sources('itl', 'calc', 'self')}`,
+      ir: r => `<h4>${t('comp.ir')}</h4><p>${t(nat ? 'f.tip.irNat' : 'f.tip.ir')}</p>${r && !nat ? `<table>${row(t('f.tip.profit'), r.G)}${tot(`${vr(P.profit * 100)}% × ${eur(r.G)}`, r.parts.ir)}</table>` : ''}${sources('itl', 'calc')}`,
+      net: r => `<h4>${t('f.yourNetSalary')}</h4><p>${t(nat ? 'f.tip.netNat' : 'f.tip.net')}${r ? ` <b>${eur(r.net)}</b>` : ''}</p>`,
+    };
+    return { tipBuilders, ministerTips, freelanceTips };
   }
 
   function breakdown(r) {
     const p = r.parts, min = r.regime === 'minister';
+    if (r.regime === 'freelance') return [
+      { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
+      { op: '−', k: 'ir', label: t('comp.ir'), v: p.ir, tax: p.ir },
+      { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
+    ];
     const L = [{ op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G }];
     if (p.er > .5) L.push({ op: '+', k: 'er', label: t(min ? 'bd.minEr' : 'comp.er'), v: p.er, tax: p.er, cls: 'sub' });
     L.push(
@@ -110,22 +139,15 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return L;
   }
 
-  // No income tax and no means-tested benefit: the note only explains the minimum wage.
-  function trap(x) {
-    const m = REF_WAGES[0].m;
-    return { band: [m, m], text: [x.fmtM(m, 10), null] };
-  }
-
-  // Qataris: contributions stop at the QAR 100,000 monthly ceiling.
-  function top(x) {
+  function zones(x) {
     const s = x.s;
-    if (s.regime !== 'minister' && s.region !== 'nat') return null;
-    const at = P.si.max * 12 / s.factor;
-    return { at, text: [x.fmtM(at, 50) + x.perUnit()] };
+    if (s.regime === 'freelance' || (s.regime !== 'minister' && s.region !== 'nat')) return [];
+    const at = P.si.max * 12 / x.months();
+    return [{ k: 'cap', kind: 'relief', band: [at, at], args: [eur(P.si.max), eur(P.si.max * P.si.ee), eur(P.si.max * P.si.er)] }];
   }
 
   return {
-    GAPS: ['noCheck', 'noPolPay', 'casBase', 'treasury', 'ceiling', 'minWage', 'vat', 'notIncl'],
+    GAPS: ['noCheck', 'flPermit', 'flBasis', 'flNat', 'gcc', 'noPolPay', 'casBase', 'treasury', 'ceiling', 'wages', 'vat', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'QAR', nextStep: 400,
     regions: REGIONS, sizes: [], minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 0,
@@ -145,7 +167,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polTipNote: () => 'polNote.none',
     polSrc: () => t('src.law'),
     polNoteLink: 'law',
-    refKeys: ['noTax', 'si', 'expat', 'vat', 'minister', 'notIncl'],
-    tips, breakdown, trap, top,
+    refKeys: ['noTax', 'si', 'expat', 'fl', 'vat', 'minister', 'notIncl'],
+    tips, breakdown, zones,
+    freelance: { kinds: ['pro'], taxKeys: ['ir'], src: { pro: ['itl', 'calc', 'labour'] } },
   };
 };

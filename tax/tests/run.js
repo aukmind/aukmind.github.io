@@ -1,4 +1,4 @@
-// Headless checks for the tax pages: node tax/tests/run.js [cc ...] [compare] [--only salary|inheritance] [--shots]
+// Headless checks for the tax pages: node tax/tests/run.js [cc ...] [compare] [--only salary|inheritance] [--jobs n] [--shots]
 // Serves the repo itself, so no other server is needed. Exit code 1 on any failure.
 // The compare page and the gross/net/cost switch run with a full run, or when `compare` is named.
 const http = require('http');
@@ -23,7 +23,7 @@ const allCountries = () => {
   const src = fs.readFileSync(path.join(TAX, 'i18n.js'), 'utf8');
   return JSON.parse(src.match(/const COUNTRIES = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
 };
-const named = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--only');
+const named = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--only' && args[i - 1] !== '--jobs');
 const EXTRAS = named.includes('compare') || (!named.length && !only);
 const picked = named.filter(a => a !== 'compare');
 const countries = picked.length ? picked : named.length ? [] : allCountries().filter(cc => fs.existsSync(path.join(TAX, cc, 'salary.js')));
@@ -89,7 +89,7 @@ async function open(browser, url, { retries = 2 } = {}) {
   }
 }
 async function waitFrame(page) {
-  for (let i = 0; i < 100; i++) {
+  for (let i = 0; i < 300; i++) {
     const f = page.frames().find(f => f !== page.mainFrame() && f.url().includes('country='));
     if (f) return f;
     await page.waitForTimeout(100);
@@ -138,6 +138,9 @@ async function salary(browser, base, cc) {
     meta.min && ['minimum wage', `?lang=en&salary=${Math.round(meta.min)}`],
     ['high salary', `?lang=en&salary=${med * 10}`],
     ['couple with children', `?lang=en&salary=${med}&household=joint&partner=${med * 12}&kids=2`],
+    ['couple one income', `?lang=en&salary=${med}&household=joint`],
+    ['freelance', `?lang=en&regime=freelance&salary=${med}`],
+    ['freelance nl', `?lang=nl&regime=freelance&salary=${med}`],
     ['minister', `?lang=en&regime=minister`],
     ['minister fr', `?lang=fr&regime=minister`],
   ].filter(Boolean);
@@ -295,7 +298,8 @@ async function fileUrl(browser, cc) {
   const queue = [...countries];
   const worker = async () => {
     for (let cc; (cc = queue.shift());) {
-      if (only !== 'inheritance') await salary(browser, base, cc);
+      // One country that won't load must not stop the others.
+      if (only !== 'inheritance') await salary(browser, base, cc).catch(e => fail(cc, 'salary', e.message.split('\n')[0]));
       if (only !== 'salary') await inheritance(browser, base, cc);
       if (!only) await fileUrl(browser, cc);
       const mine = results.filter(r => r.cc === cc);
@@ -303,7 +307,7 @@ async function fileUrl(browser, cc) {
       for (const r of mine.filter(r => !r.ok)) console.log(`  FAIL ${r.what}: ${r.msg}`);
     }
   };
-  await Promise.all(Array.from({ length: Math.min(4, countries.length) }, worker));
+  await Promise.all(Array.from({ length: Math.min(+opt('--jobs') || 4, countries.length) }, worker));
   if (EXTRAS) {
     await comparePage(browser, base);
     for (const cc of ['be', 'gb']) await basisSwitch(browser, base, cc);

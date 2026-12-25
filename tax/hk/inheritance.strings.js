@@ -99,6 +99,7 @@ window.TAX_STRINGS = {
   },
 
   'src.ird': { en: 'IRD: estate duty', nl: 'IRD: successierechten', fr: 'IRD : droits de succession' },
+  'src.stamp': { en: 'EY: Court of Appeal on stamp duty and estates (2021)', nl: 'EY: hof van beroep over zegelrecht en nalatenschappen (2021)', fr: 'EY : cour d\'appel sur le droit de timbre et les successions (2021)' },
   'src.other': { en: 'PwC: other taxes in Hong Kong', nl: 'PwC: andere belastingen in Hongkong', fr: 'PwC : autres impôts à Hong Kong' },
   disclaimer: {
     en: 'This is only an estimate to give you an idea. For a real estate, ask a lawyer or the Probate Registry.',
@@ -106,9 +107,9 @@ window.TAX_STRINGS = {
     fr: 'Ceci n\'est qu\'une estimation pour vous donner une idée. Pour une vraie succession, demandez à un avocat ou au Probate Registry.',
   },
   'gap.stamp': {
-    en: 'The page assumes no stamp duty is due on a home or land passed on by a will or by the default rules. This was not confirmed with the Stamp Office.',
-    nl: 'De pagina neemt aan dat er geen zegelrecht is op een woning of grond die via een testament of de wettelijke regels overgaat. Dat werd niet nagevraagd bij het Stamp Office.',
-    fr: 'La page suppose qu\'aucun droit de timbre n\'est dû sur un logement ou un terrain transmis par testament ou selon les règles légales. Ce n\'est pas confirmé par le Stamp Office.',
+    en: 'No stamp duty is due on a home or land shared out as the will or the law says (EY, 2021). A court also ruled that a different split agreed by the heirs paid none, but not every case is that clear.',
+    nl: 'Er is geen zegelrecht op een woning of grond die verdeeld wordt zoals het testament of de wet het zegt (EY, 2021). Een rechtbank oordeelde ook dat een andere verdeling onder de erfgenamen er geen moest betalen, maar niet elk geval is zo duidelijk.',
+    fr: 'Aucun droit de timbre n\'est dû sur un logement ou un terrain partagé comme le dit le testament ou la loi (EY, 2021). Un tribunal a aussi jugé qu\'un autre partage convenu entre héritiers n\'en payait pas, mais tous les cas ne sont pas aussi clairs.',
   },
   'gap.before': {
     en: 'Deaths before 11 February 2006 still pay the old inheritance tax. The page doesn\'t work it out and shows 0.',
