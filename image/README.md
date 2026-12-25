@@ -11,7 +11,7 @@ Served as a static page under `aukmind.github.io/image/`. No build step: Vue 3 +
 | Convert | Convert | Same format / JPG / PNG / WEBP / PDF (AVIF where the browser can write it), quality, **Highest resolution** for HEIC |
 | | Compress | A quality, or a size every file must stay under (quality search, then shrinking if needed) |
 | | Resize | Longest side (1080…4K presets), percent, or width × height |
-| Edit | Crop | Photo by photo, free or fixed shapes, "Crop & next", same box for all |
+| Edit | Crop | Photo by photo, free or fixed shapes, straighten by up to 15°, "Crop & next", same box for all |
 | | Rotate | Turn or mirror one photo or the selection |
 | | Adjust | Brightness, contrast, saturation, warmth, black & white — exact live preview |
 | | Annotate | Text, arrows, lines, boxes, circles, drawing, highlighter, device and added fonts |
@@ -19,7 +19,7 @@ Served as a static page under `aukmind.github.io/image/`. No build step: Vue 3 +
 | | Metadata | View, keep, remove and edit tags (bulk over the selection); a remembered default for unedited photos |
 | | Watermark | Text, logo or both; one corner or a repeated pattern with optional grid lines; "Watermark & save all" |
 
-Saving: the header's split button downloads the selection (or everything) in the chosen format; its menu has Share… (send to apps / Save to Photos), ZIP, Make a PDF and Open in PDF Editor. Untouched JPG/PNG files are saved losslessly (metadata swapped, pixels untouched). Saved JPG/PNG files carry `Software: https://aukmind.com/image`.
+Saving: the header's split button downloads the selection (or everything) in the chosen format; its menu has Share… (send to apps / Save to Photos), ZIP, Make a PDF and Open in PDF Editor. SVG files are opened as PNG (2048 px); animated GIF/WEBP/PNG keep their first frame, with a warning. Untouched JPG/PNG files are saved losslessly (metadata swapped, pixels untouched). Saved JPG/PNG files carry `Software: https://aukmind.com/image`.
 
 ## Running
 

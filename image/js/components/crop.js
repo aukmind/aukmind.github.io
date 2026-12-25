@@ -39,6 +39,12 @@ export const CropTool = defineComponent({
         const rect = reactive(fittedBox(null, 1, MARGIN));
         const overlay = ref(null);
 
+        // Turned a few degrees before the crop; belongs to the photo in front of you, so it never carries over.
+        const angle = ref(0);
+        const straightened = (item) => (angle.value ? [...item.ops, { type: 'straighten', deg: angle.value }] : item.ops);
+        const stageOps = computed(() => (current.value ? straightened(current.value) : null));
+        watch(current, () => { angle.value = 0; });
+
         const ratio = computed(() => (current.value ? aspectOf(current.value) : 1));
         const aspectValue = (item = current.value) => {
             const a = ASPECTS.find(x => x.key === shape.value)?.value ?? null;
@@ -46,6 +52,8 @@ export const CropTool = defineComponent({
         };
         const reset = () => Object.assign(rect, fittedBox(aspectValue(), ratio.value, shape.value === 'free' ? MARGIN : 0));
         watch(shape, reset);
+        // Straightening alone shouldn't also trim the starting box's margin.
+        watch(angle, (now, was) => { if (!was && shape.value === 'free' && rect.x === MARGIN && rect.y === MARGIN) Object.assign(rect, fittedBox(null, 1)); });
         // Another photo with a different shape: re-fit a locked box; a free box keeps its place.
         watch(ratio, () => { if (shape.value !== 'free') reset(); });
 
@@ -61,7 +69,7 @@ export const CropTool = defineComponent({
         };
 
         const sizeLabel = computed(() => {
-            const size = current.value && sizeOf(current.value);
+            const size = current.value && sizeOf(current.value, stageOps.value);
             return size ? `${Math.round(rect.w * size.width)} × ${Math.round(rect.h * size.height)}` : '';
         });
 
@@ -70,12 +78,16 @@ export const CropTool = defineComponent({
             if (shape.value === 'free' || item === current.value) return { ...rect };
             return fittedBox(aspectValue(item), aspectOf(item));
         };
-        const crop = (list, summary) => store.addOp(list, item => ({ type: 'crop', ...boxFor(item) }), summary);
+        const crop = (list, summary) => store.edit(list, (item, ops) => {
+            const box = boxFor(item);
+            return [...(item === current.value ? straightened(item) : ops), ...(isFullBox(box) ? [] : [{ type: 'crop', ...box }])];
+        }, summary);
 
         const cropThis = () => {
             const item = current.value;
-            if (!item || isFullBox(rect)) return;
+            if (!item || (isFullBox(rect) && !angle.value)) return;
             if (!crop([item], `Cropped ${item.name}`)) return;
+            angle.value = 0;
             if (index.value < items.value.length - 1) go(index.value + 1);
             else store.setTool('convert');
         };
@@ -89,7 +101,7 @@ export const CropTool = defineComponent({
             cropThis();
         });
 
-        return { store, s, items, index, current, go, shape, rect, overlay, drag, sizeLabel, cropThis, cropAll, reset, boxStyle, ASPECTS, ICONS };
+        return { store, s, items, index, current, go, shape, rect, angle, stageOps, overlay, drag, sizeLabel, cropThis, cropAll, reset, boxStyle, ASPECTS, ICONS };
     },
     template: `
         <div class="tool">
@@ -112,7 +124,11 @@ export const CropTool = defineComponent({
             <div v-if="current" class="crop-flow">
                 <neighbor :item="items[index - 1]" label="Previous" :icon="ICONS.left" @go="go(index - 1)"/>
                 <div class="crop-flow__main">
-                    <image-stage :item="current">
+                    <div class="straighten">
+                        <span class="field__label">Straighten {{ angle }}°</span>
+                        <n-slider v-model:value="angle" :min="-15" :max="15" :step="0.5" :marks="{ 0: '' }" :tooltip="false" @dblclick="angle = 0"/>
+                    </div>
+                    <image-stage :item="current" :ops="stageOps">
                         <div class="crop" ref="overlay" @pointerdown="drag($event, 'new')">
                             <div class="crop__rect" :style="boxStyle(rect)" @pointerdown="drag($event, 'move')">
                                 <span class="crop__size">{{ sizeLabel }}</span>

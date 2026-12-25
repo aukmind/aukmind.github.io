@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resizeTarget, outputGeometry, fitSize, adjustPixels, arrowHead, watermarkSpots, patternLattice, reshapedSize } from '../js/img/render.js';
+import { resizeTarget, outputGeometry, straightenScale, fitSize, adjustPixels, arrowHead, watermarkSpots, patternLattice, reshapedSize } from '../js/img/render.js';
 
 test('resize modes', () => {
     assert.deepEqual(resizeTarget({ mode: 'percent', percent: 50 }, 4000, 3000), { width: 2000, height: 1500 });
@@ -51,4 +51,16 @@ test('a resize that changes the shape reshapes the canvas; a proportional one wa
     const before = { width: 4000, height: 3000 };
     assert.deepEqual(reshapedSize(2000, 1500, before, { mode: 'pixels', width: 1000, height: 1000, lock: false }), { width: 1500, height: 1500 });
     assert.equal(reshapedSize(2000, 1500, before, { mode: 'percent', percent: 50 }), null);
+});
+
+test('straightening keeps the proportions and leaves no empty corner', () => {
+    assert.equal(straightenScale(0, 400, 300), 1);
+    for (const [w, h, deg] of [[400, 300, 7], [300, 400, -12], [1000, 200, 15]]) {
+        const k = straightenScale(deg, w, h), a = (Math.abs(deg) * Math.PI) / 180;
+        assert.ok(k < 1);
+        // The kept frame's corner, turned back, still lies on the photo.
+        assert.ok(w * k * Math.cos(a) + h * k * Math.sin(a) <= w + 1e-6 && w * k * Math.sin(a) + h * k * Math.cos(a) <= h + 1e-6);
+        const g = outputGeometry([{ type: 'straighten', deg }], w, h);
+        assert.ok(Math.abs(g.width / g.height - w / h) < 0.03);
+    }
 });

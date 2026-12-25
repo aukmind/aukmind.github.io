@@ -96,12 +96,19 @@ export const WatermarkTool = defineComponent({
         const targets = computed(() => store.targets());
         const apply = () => {
             if (!ready.value) return false;
+            touched = false;
             return store.edit(targets.value, (item, ops) => [...splitLast(ops, 'watermark').base, op()], n => `Watermarked ${plural(n, 'image')}`);
         };
         const applyAndSave = async () => {
             const list = targets.value;
             if (apply()) await store.save('files', { items: list });
         };
+        // The preview shows the mark, so a plain Download after changing it must include it.
+        let touched = false;
+        watch(overlayOp, () => { touched = true; });
+        const draft = { dirty: () => touched && ready.value, apply };
+        store.setDraft(draft);
+        onBeforeUnmount(() => store.clearDraft(draft));
         const removeAll = () => {
             const marked = targets.value.filter(i => splitLast(i.ops, 'watermark').last);
             if (marked.length) store.edit(marked, (item, ops) => splitLast(ops, 'watermark').base, 'Removed the watermark');

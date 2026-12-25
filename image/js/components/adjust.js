@@ -64,7 +64,7 @@ export const AdjustTool = defineComponent({
                             :marks="{ 0: '' }" @dblclick="values[sl.key] = 0"/>
                     </div>
                     <label class="inline-switch"><n-switch v-model:value="values.grayscale" size="small"/> Black &amp; white</label>
-                    <p class="editor__empty">Double-click a slider to reset it. {{ changed ? 'Not applied yet.' : '' }}</p>
+                    <p class="editor__empty">Double-click a slider to reset it. {{ changed ? 'Applied when you move on or save.' : '' }}</p>
                 </aside>
             </div>
         </div>`,

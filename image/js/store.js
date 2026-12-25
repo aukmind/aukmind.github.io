@@ -2,6 +2,7 @@ import { TOOLS } from './tools.js';
 import { createEngine, THUMB_SIZE } from './img/decode.js';
 import { outputGeometry } from './img/render.js';
 import { FORMATS, outputName, uniqueNames, formatSize, baseName } from './img/encode.js';
+import { isSvg, svgToPng } from './img/svg.js';
 import { isPdf, pdfToImages, imagesToPdf } from './img/pdf.js';
 import { stripJpegMetadata, stripPngMetadata, exifInsertion, buildExif, jpegOrientation, readMeta, TAG } from './img/meta.js';
 import { customFont } from '/shared/fonts.js';
@@ -20,7 +21,7 @@ function plain(value) {
     return value;
 }
 
-const IMAGE_EXT = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|hei[cf]|hif)$/i;
+const IMAGE_EXT = /\.(jpe?g|jfif|png|webp|gif|bmp|avif|hei[cf]|hif|svg)$/i;
 // iOS's photo picker turns HEIC into JPEG by itself when HEIC isn't listed; elsewhere .heic must be listed to be pickable.
 const ACCEPT = isIOS ? 'image/*,.pdf,application/pdf' : 'image/*,.heic,.heif,.hif,image/heic,image/heif,.pdf,application/pdf';
 const MAX_HISTORY = 40;
@@ -106,6 +107,9 @@ export function createStore(message) {
 
     // Each step: the image order and every image's { ops, meta } before the change.
     const undoStack = [];
+    const redoStack = [];
+    let draft = null;
+    const savedState = new WeakMap(); // image -> its { ops, meta } at the last save
     const previews = new Map(); // id -> Map(ops array -> url)
     const requested = new Map(); // id -> ops array being rendered
     const metaCache = new WeakMap(); // File -> Promise of readMeta()
@@ -121,8 +125,16 @@ export function createStore(message) {
         state.caps.share = !!navigator.canShare?.({ files: [new File([new Uint8Array(1)], 'a.jpg', { type: 'image/jpeg' })] });
     } catch {}
 
+    const capture = (label) => ({ label, order: state.images.slice(), items: new Map(state.images.map(i => [i, { ops: i.ops, meta: i.meta }])) });
+    const restore = ({ order, items }) => {
+        state.images = order;
+        for (const [item, { ops, meta }] of items) Object.assign(item, { ops, meta });
+        const ids = new Set(state.images.map(i => i.id));
+        state.selected = state.selected.filter(id => ids.has(id));
+    };
     const snapshot = (label) => {
-        undoStack.push({ label, order: state.images.slice(), items: new Map(state.images.map(i => [i, { ops: i.ops, meta: i.meta }])) });
+        undoStack.push(capture(label));
+        redoStack.length = 0;
         if (undoStack.length > MAX_HISTORY) undoStack.shift();
         state.undoCount = undoStack.length;
     };
@@ -206,6 +218,7 @@ export function createStore(message) {
                 thumb: URL.createObjectURL(r.thumb), thumbBlob: markRaw(r.thumb), status: 'ready',
             });
             if (early) URL.revokeObjectURL(early);
+            if (r.animated) message.warning(`${item.name} is animated: only its first frame is kept`);
             if (item.ops.length) requestThumb(item);
         }).catch((err) => {
             console.error(err);
@@ -292,6 +305,9 @@ export function createStore(message) {
                 if (isPdf(file)) {
                     const pages = await store.run(`Reading ${file.name}`, progress => pdfToImages(file, progress));
                     if (pages) files.push(...pages);
+                } else if (isSvg(file)) {
+                    const png = await svgToPng(file).catch(() => null);
+                    png ? files.push(png) : message.error(`${file.name} isn't an SVG this browser can draw`);
                 } else if (isImageFile(file)) files.push(file);
                 else skipped++;
             }
@@ -356,14 +372,42 @@ export function createStore(message) {
         },
 
         undo() {
+            // Work still on the stage is the newest change: make it a step, so this undoes that and not something older.
+            if (draft?.onStage) store.flushDraft();
             const step = undoStack.pop();
             state.undoCount = undoStack.length;
             if (!step) return;
-            state.images = step.order;
-            for (const [item, { ops, meta }] of step.items) Object.assign(item, { ops, meta });
-            const ids = new Set(state.images.map(i => i.id));
-            state.selected = state.selected.filter(id => ids.has(id));
-            message.success(`Undid: ${step.label.toLowerCase()}`);
+            redoStack.push(capture(step.label));
+            restore(step);
+            store.notify(`Undid: ${step.label.toLowerCase()}`, 'Redo', () => {
+                state.notice = null;
+                store.redo();
+            });
+        },
+
+        redo() {
+            const step = redoStack.pop();
+            if (!step) return;
+            undoStack.push(capture(step.label));
+            state.undoCount = undoStack.length;
+            restore(step);
+            store.undoNotice(`Redid: ${step.label.toLowerCase()}`);
+        },
+
+        // What the current tool shows but hasn't written into the photos yet: { dirty(), apply() }.
+        setDraft(next) {
+            draft = next;
+        },
+        clearDraft(old) {
+            if (draft === old) draft = null;
+        },
+        flushDraft() {
+            if (draft?.dirty()) draft.apply();
+        },
+
+        // Edits that no save has included yet.
+        get unsaved() {
+            return !!draft?.dirty() || state.images.some(i => (i.ops.length || i.meta) && (savedState.get(i)?.ops !== i.ops || savedState.get(i)?.meta !== i.meta));
         },
 
         // Thumbnail of the image as edited, or the latest one while that renders (see wantThumb).
@@ -471,6 +515,7 @@ export function createStore(message) {
         // as: 'files' | 'zip' | 'share' | 'pdf' | 'pdfeditor'. With PDF chosen as the format, files and ZIP give the PDF
         // and Share shares it.
         async save(as = 'files', { items = store.targets() } = {}) {
+            store.flushDraft();
             items = items.filter(i => i.status === 'ready');
             if (!items.length) return message.warning('Wait for the images to finish loading');
             const pdfFormat = state.save.format === 'pdf';
@@ -480,6 +525,7 @@ export function createStore(message) {
             const editorTab = kind === 'pdfeditor' ? window.open('', '_blank') : null;
             const outs = await store.run(forPdf ? 'Preparing pages' : 'Saving', p => store.outputs(items, { forPdf }, p));
             if (!outs) return editorTab?.close();
+            items.forEach(i => savedState.set(i, { ops: i.ops, meta: i.meta }));
             const before = items.reduce((n, i) => n + i.size, 0);
             const after = outs.reduce((n, o) => n + o.blob.size, 0);
             const sizes = `${formatSize(before)} → ${formatSize(after)}`;

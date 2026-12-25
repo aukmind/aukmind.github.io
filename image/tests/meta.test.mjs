@@ -88,3 +88,19 @@ test('progressive JPEGs keep every scan', () => {
     assert.ok(!has(out, 'TestMake'));
     assert.ok(Buffer.from(prog).includes(Buffer.from(out.subarray(out.length - 200))));
 });
+
+test('unknown JPEG segments (content credentials, previews, gain maps) are dropped; JFIF, ICC and Adobe stay', () => {
+    const seg = (marker, body) => [0xff, marker, 0, body.length + 2, ...Buffer.from(body, 'latin1')];
+    const jpeg = Uint8Array.from([0xff, 0xd8, ...seg(0xe0, 'JFIF\0keep1'), ...seg(0xe0, 'JFXX\0preview'), ...seg(0xeb, 'JP jumb author'), ...seg(0xe2, 'ICC_PROFILE\0keep2'),
+        ...seg(0xe2, 'urn:iso:gainmap'), ...seg(0xe5, 'maker'), ...seg(0xee, 'Adobe keep3'), 0xff, 0xd9]);
+    const out = stripJpegMetadata(jpeg);
+    for (const kept of ['keep1', 'keep2', 'keep3']) assert.ok(has(out, kept), kept);
+    for (const gone of ['preview', 'author', 'gainmap', 'maker']) assert.ok(!has(out, gone), gone);
+});
+
+test('unknown PNG chunks (content credentials) are dropped', () => {
+    const chunk = (type, data) => [0, 0, 0, data.length, ...Buffer.from(type + data, 'latin1'), 0, 0, 0, 0];
+    const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, ...chunk('IHDR', 'x'.repeat(13)), ...chunk('caBX', 'author'), ...chunk('iCCP', 'colour'), ...chunk('IDAT', 'pixels'), ...chunk('IEND', '')]);
+    const out = stripPngMetadata(png);
+    assert.ok(has(out, 'colour') && has(out, 'pixels') && has(out, 'IEND') && !has(out, 'author'));
+});

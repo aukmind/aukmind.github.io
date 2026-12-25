@@ -2,7 +2,7 @@
 // (OffscreenCanvas in the worker). Positions are normalized to the image as it looks when the op is applied;
 // sizes (text, strokes, blur) are fractions of the shorter side, so they look the same at any resolution.
 //
-// Ops: rotate {deg} · flip {axis: 'h'|'v'} · crop {x,y,w,h} · resize {mode: 'percent'|'pixels'|'longest', percent, width, height, lock, side}
+// Ops: rotate {deg} (quarter turns) · straighten {deg} (small turn, corners cut off, same proportions) · flip {axis: 'h'|'v'} · crop {x,y,w,h} · resize {mode: 'percent'|'pixels'|'longest', percent, width, height, lock, side}
 //      adjust {brightness, contrast, saturation, warmth, grayscale} · blur {rects (shape: 'rect'|'ellipse'), kind: 'blur'|'pixelate', strength}
 //      annotate {elements} · watermark {text, image, opacity, angle, size, tile, lines, spacing, position, color, font, bold}
 
@@ -27,12 +27,23 @@ export function resizeTarget(op, w, h) {
     return { width: round(tw || w), height: round(th || h) };
 }
 
+// How much of each side is left once an image turned by `deg` is cut back to its own proportions with no empty corners.
+export function straightenScale(deg, w, h) {
+    const rad = Math.abs(deg * Math.PI) / 180;
+    const sin = Math.sin(rad), cos = Math.cos(rad);
+    return Math.min(w / (w * cos + h * sin), h / (w * sin + h * cos));
+}
+
 // Output size after all ops, and how many output pixels one source pixel becomes (for decoding at the right size).
 export function outputGeometry(ops, width, height) {
     let w = width, h = height, scale = 1;
     for (const op of ops) {
         if (op.type === 'rotate' && Math.abs(op.deg) % 180 === 90) {
             [w, h] = [h, w];
+        } else if (op.type === 'straighten') {
+            const k = straightenScale(op.deg, w, h);
+            w = round(w * k);
+            h = round(h * k);
         } else if (op.type === 'crop') {
             w = round(w * op.w);
             h = round(h * op.h);
@@ -147,6 +158,18 @@ function rotate(canvas, deg, makeCanvas) {
         else if (d === 180) ctx.setTransform(-1, 0, 0, -1, w, h);
         else ctx.setTransform(0, -1, 1, 0, 0, w);
     });
+}
+
+function straighten(canvas, deg, makeCanvas) {
+    const k = straightenScale(deg, canvas.width, canvas.height);
+    const w = round(canvas.width * k), h = round(canvas.height * k);
+    const out = makeCanvas(w, h);
+    const ctx = out.getContext('2d');
+    ctx.imageSmoothingQuality = 'high';
+    ctx.translate(w / 2, h / 2);
+    ctx.rotate((deg * Math.PI) / 180);
+    ctx.drawImage(canvas, -canvas.width / 2, -canvas.height / 2);
+    return out;
 }
 
 function flip(canvas, axis, makeCanvas) {
@@ -426,6 +449,7 @@ export function renderOps(source, ops, { baseWidth, baseHeight, makeCanvas, targ
             if (size) canvas = scaleTo(canvas, size.width, size.height, makeCanvas);
         } else if (op.type === 'rotate') canvas = rotate(canvas, op.deg, makeCanvas);
         else if (op.type === 'flip') canvas = flip(canvas, op.axis, makeCanvas);
+        else if (op.type === 'straighten') canvas = straighten(canvas, op.deg, makeCanvas);
         else if (op.type === 'crop') canvas = crop(canvas, op, makeCanvas);
         else if (op.type === 'adjust') canvas = adjust(own(), op);
         else if (op.type === 'blur') canvas = obscure(own(), op, makeCanvas);

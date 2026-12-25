@@ -273,11 +273,16 @@ export function jpegOrientation(bytes) {
     return (tiff && readTiffTags(tiff)[0x0112]) || 1;
 }
 
-// Drops Exif/XMP (APP1), MPF (APP2), APP12/APP13 (IPTC), comments and whatever trails the image;
-// keeps JFIF, ICC colour (APP2), Adobe (APP14) and the image.
+// Keeps the image, JFIF, ICC colour (APP2) and Adobe (APP14). Every other application segment goes, known or not:
+// Exif, XMP, IPTC, MPF, content credentials (APP11, which can name the author), embedded previews, comments.
 export function stripJpegMetadata(bytes) {
-    const isMpf = (seg) => seg.marker === 0xe2 && String.fromCharCode(...bytes.subarray(seg.start + 4, seg.start + 8)) === 'MPF\0';
-    const drop = (seg) => seg.marker === 0xe1 || seg.marker === 0xec || seg.marker === 0xed || seg.marker === 0xfe || isMpf(seg);
+    const KEPT = { 0xe0: 'JFIF\0', 0xe2: 'ICC_PROFILE\0', 0xee: 'Adobe' };
+    const drop = ({ marker, start }) => {
+        if (marker === 0xfe) return true;
+        if (marker < 0xe0 || marker > 0xef) return false;
+        const id = KEPT[marker];
+        return !id || String.fromCharCode(...bytes.subarray(start + 4, start + 4 + id.length)) !== id;
+    };
     const kept = jpegSegments(bytes).filter(s => !drop(s));
     const size = 2 + kept.reduce((n, s) => n + (s.end - s.start), 0);
     const out = new Uint8Array(size);
@@ -290,7 +295,8 @@ export function stripJpegMetadata(bytes) {
     return out;
 }
 
-const PNG_DROP = new Set(['tEXt', 'zTXt', 'iTXt', 'eXIf', 'tIME']);
+// What changes how a PNG looks; any other chunk is metadata.
+const PNG_KEEP = new Set(['IHDR', 'PLTE', 'IDAT', 'IEND', 'tRNS', 'cHRM', 'gAMA', 'iCCP', 'sBIT', 'sRGB', 'cICP', 'mDCV', 'cLLI', 'bKGD', 'pHYs', 'acTL', 'fcTL', 'fdAT']);
 
 export function stripPngMetadata(bytes) {
     const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
@@ -302,7 +308,7 @@ export function stripPngMetadata(bytes) {
         const len = v.getUint32(p);
         const type = String.fromCharCode(...bytes.subarray(p + 4, p + 8));
         const end = p + 12 + len;
-        if (!PNG_DROP.has(type)) parts.push(bytes.subarray(p, end));
+        if (PNG_KEEP.has(type)) parts.push(bytes.subarray(p, end));
         p = end;
         if (type === 'IEND') break;
     }

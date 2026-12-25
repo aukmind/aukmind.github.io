@@ -28,5 +28,19 @@ export function headerSize(b) {
     return null;
 }
 
+// GIF with a loop block, WebP with the animation flag, or PNG with an acTL chunk (which comes before the pixels).
+export function isAnimated(b) {
+    if (b.length < 30) return false;
+    if (text(b, 0, 3) === 'GIF') return text(b, 0, Math.min(b.length, 4096)).includes('NETSCAPE2.0');
+    if (text(b, 0, 4) === 'RIFF' && text(b, 12, 4) === 'VP8X') return !!(b[20] & 2);
+    if (b[0] !== 0x89 || text(b, 1, 3) !== 'PNG') return false;
+    for (let p = 8; p + 8 <= b.length; p += 12 + u32be(b, p)) {
+        const type = text(b, p + 4, 4);
+        if (type === 'acTL') return true;
+        if (type === 'IDAT') return false;
+    }
+    return false;
+}
+
 // 32×16 JPEG, red left half and blue right half, Exif orientation 6: shown 16×32 with red on top.
 export const ORIENTATION_PROBE = '/9j/4AAQSkZJRgABAQAAAQABAAD/4QAiRXhpZgAATU0AKgAAAAgAAQESAAMAAAABAAYAAAAAAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCAAQACADASIAAhEBAxEB/8QAFQABAQAAAAAAAAAAAAAAAAAAAAf/xAAUEAEAAAAAAAAAAAAAAAAAAAAA/8QAFQEBAQAAAAAAAAAAAAAAAAAACQf/xAAUEQEAAAAAAAAAAAAAAAAAAAAA/9oADAMBAAIRAxEAPwCDgJERhFwC6i6f/9k=';

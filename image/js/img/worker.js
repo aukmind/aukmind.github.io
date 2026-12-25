@@ -1,7 +1,7 @@
 import { isHeif, probeHeif, displaySize, clapRect, videoColorSpace, singleItemHeif } from './heif.js';
 import { renderOps, outputGeometry, fitSize, rotateCanvas, flipCanvas, scaleCanvas } from './render.js';
 import { encodeCanvas } from './encode.js';
-import { headerSize, ORIENTATION_PROBE } from './size.js';
+import { headerSize, isAnimated, ORIENTATION_PROBE } from './size.js';
 import { heifPaths } from './decode.js';
 
 const LIBHEIF_URL = 'https://esm.sh/libheif-js@1.19.8/wasm-bundle';
@@ -292,7 +292,7 @@ async function prepare({ file, thumbSize, proxyPixels }) {
     const head = await readBytes(file.slice(0, HEAD_BYTES));
     if (!isHeif(head)) {
         try {
-            return { ...(await nativeResult(file, headerSize(head), thumbSize)), heif: false };
+            return { ...(await nativeResult(file, headerSize(head), thumbSize)), heif: false, animated: isAnimated(head) };
         } catch {
             throw coded('unsupported', `${file.name} isn't an image this browser can open`);
         }

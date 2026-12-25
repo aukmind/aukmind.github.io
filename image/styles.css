@@ -1155,3 +1155,5 @@ a { color: var(--primary); }
 .stage { padding-bottom: 42px; }
 .stage__zoom { top: auto; bottom: 4px; right: 50%; transform: translateX(50%); }
 .more-toggle__summary { margin-left: 6px; color: var(--text-muted); font-weight: 400; }
+
+.straighten { display: grid; grid-template-columns: 110px minmax(0, 1fr); align-items: center; gap: 12px; max-width: 420px; margin: 0 auto 10px; }

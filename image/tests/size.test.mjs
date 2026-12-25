@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture } from './fixtures.mjs';
-import { headerSize, ORIENTATION_PROBE } from '../js/img/size.js';
+import { headerSize, isAnimated, ORIENTATION_PROBE } from '../js/img/size.js';
 
 test('JPEG: size from SOF, swapped by Exif orientation 6', () => {
     assert.deepEqual(headerSize(fixture('gps.jpg')), { width: 30, height: 40, rotated: true });
@@ -25,4 +25,15 @@ test('PNG: size from IHDR', () => {
 test('unknown or truncated headers give null', () => {
     assert.equal(headerSize(fixture('grid.heic')), null);
     assert.equal(headerSize(fixture('gps.jpg').subarray(0, 40)), null);
+});
+
+test('animation is spotted in GIF, WebP and PNG headers', () => {
+    const bytes = (...parts) => new Uint8Array([...Buffer.concat(parts.map(p => Buffer.from(p, 'latin1'))), ...new Array(40).fill(0)]);
+    const chunk = (type, data = '') => `${String.fromCharCode(0, 0, 0, data.length)}${type}${data}\0\0\0\0`;
+    const png = '\x89PNG\r\n\x1a\n' + chunk('IHDR', 'x'.repeat(13));
+    assert.equal(isAnimated(bytes('GIF89a', '\0'.repeat(20), 'NETSCAPE2.0')), true);
+    assert.equal(isAnimated(bytes('GIF89a')), false);
+    assert.equal(isAnimated(bytes('RIFF\0\0\0\0WEBPVP8X\0\0\0\0\x02')), true);
+    assert.equal(isAnimated(bytes(png, chunk('acTL', 'x'.repeat(8)))), true);
+    assert.equal(isAnimated(bytes(png, chunk('IDAT', 'acTL'))), false);
 });

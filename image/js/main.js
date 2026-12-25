@@ -1,7 +1,8 @@
 import { createStore } from './store.js';
 import { TOOL_GROUPS, toolById } from './tools.js';
 import { Icon, ICONS, useObjectUrls, useWindowListener, useBackClose, aspectOf } from './components/shared.js';
-import { useFileDrop } from '/shared/dom.js';
+import { useFileDrop, useKeydown } from '/shared/dom.js';
+import { useLeaveGuard } from '/shared/unsaved.js';
 import { formatSize, formatLabel } from './img/encode.js';
 import { isIOS, plural } from './util.js';
 import { ConvertTool } from './components/convert.js';
@@ -64,7 +65,7 @@ const WorkspaceBar = defineComponent({
             <icon :d="ICONS.image" :size="16" class="docbar__icon"/>
             <span class="docbar__meta">{{ plural(s.images.length, 'image') }}<span class="docbar__size"> · {{ formatSize(store.totalSize) }}</span></span>
             <div class="docbar__actions">
-                <n-button size="small" quaternary :disabled="!s.undoCount || !!s.busy" @click="store.undo()" title="Undo the last change">
+                <n-button size="small" quaternary :disabled="!s.undoCount || !!s.busy" @click="store.undo()" title="Undo the last change (Ctrl+Z)">
                     <template #icon><icon :d="ICONS.undo"/></template><span class="docbar__undo-label">Undo change</span>
                 </n-button>
                 <n-button-group size="small" class="docbar__download">
@@ -193,7 +194,7 @@ const Landing = defineComponent({
                         Take a photo
                     </n-button>
                 </div>
-                <span class="landing__or">or drop images and PDFs anywhere on this page · HEIC, JPG, PNG, WEBP, AVIF, GIF</span>
+                <span class="landing__or">or drop images and PDFs anywhere on this page · HEIC, JPG, PNG, WEBP, AVIF, GIF, SVG</span>
                 <span class="landing__privacy"><icon :d="ICONS.lock" :size="14"/> Photos never leave your device. Nothing is uploaded.</span>
             </section>
             <section v-for="g in groups" :key="g.name" class="landing__group">
@@ -220,6 +221,14 @@ const AppShell = defineComponent({
         watch(() => tool.value.id, () => { s.viewer.show = false; });
         const ToolView = () => TOOL_VIEWS[tool.value.id]();
         const fileDrag = useFileDrop(files => store.addFiles(files), { paste: true });
+
+        useLeaveGuard(() => store.unsaved);
+        useKeydown((e) => {
+            const key = e.key.toLowerCase();
+            if (!(e.ctrlKey || e.metaKey) || s.busy || s.viewer.show || (key !== 'z' && key !== 'y')) return;
+            e.preventDefault();
+            key === 'y' || e.shiftKey ? store.redo() : store.undo();
+        });
 
         const landing = computed(() => !s.images.length);
         return { store, s, tool, ToolView, fileDrag, landing, touch, ICONS };

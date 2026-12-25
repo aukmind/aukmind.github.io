@@ -356,7 +356,23 @@ export function useOpEditor(type, { load, toOp, draft, paused = null, delay = 80
     const stepper = useImageStepper();
     const { items, index, current, go } = stepper;
     const parts = computed(() => (current.value ? splitLast(current.value.ops, type) : { base: [], last: null }));
-    watch([current, () => parts.value.last], () => load(parts.value.last), { immediate: true });
+    // Work on a photo isn't lost by moving on: it's applied (one undo step) when you leave the photo, the tool, or save.
+    const dirtyOn = (item) => {
+        if (!item || !store.state.images.includes(item)) return false;
+        const { last } = splitLast(item.ops, type);
+        return JSON.stringify(toOp()) !== JSON.stringify(last);
+    };
+    const settle = (item) => dirtyOn(item) && apply([item], `Edited ${item.name}`);
+    watch([current, () => parts.value.last], (now, [before] = []) => {
+        if (before && before !== current.value) settle(before);
+        load(parts.value.last);
+    }, { immediate: true });
+    const pending = { onStage: true, dirty: () => dirtyOn(current.value), apply: () => settle(current.value) };
+    store.setDraft(pending);
+    onBeforeUnmount(() => {
+        store.flushDraft();
+        store.clearDraft(pending);
+    });
 
     const shown = shallowRef(null);
     const compose = () => {
