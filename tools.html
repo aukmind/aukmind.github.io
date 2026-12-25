@@ -104,7 +104,7 @@
         .sidebar.collapsed .tool-link:focus-visible::after { opacity: 1; }
 
         main { flex: 1; min-width: 0; position: relative; display: flex; flex-direction: column; background: var(--bg); }
-        #toolFrame { flex: 1; width: 100%; border: 0; background: var(--white); }
+        main > iframe { flex: 1; width: 100%; border: 0; background: var(--white); }
         .loader {
             position: absolute; inset: 0; display: grid; place-items: center;
             background: var(--white); transition: opacity .2s; z-index: 5;
@@ -166,7 +166,7 @@
     </style>
 </head>
 <body>
-    <a class="skip-link" href="#toolFrame">Skip to tool</a>
+    <a class="skip-link" href="#main">Skip to tool</a>
 
     <div class="backdrop" id="backdrop"></div>
 
@@ -198,7 +198,6 @@
     </aside>
 
     <main id="main">
-        <iframe id="toolFrame" title="Tool" allow="clipboard-read; clipboard-write; fullscreen"></iframe>
         <div class="loader" id="loader" role="status">
             <div class="loader-inner"><div class="spinner"></div><span id="loaderText">Loading…</span></div>
         </div>
@@ -218,12 +217,12 @@
               icon: 'M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3zM12 10a3 3 0 1 0 0 6 3 3 0 0 0 0-6z' },
             { id: 'pdf', path: 'pdfmerge/', name: 'PDF Editor', desc: 'Merge, reorder, edit, sign',
               icon: 'M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v10M14 2v4a2 2 0 0 0 2 2h4M10.4 12.6a2 2 0 1 1 3 3L8 21l-4 1 1-4z' },
-            { id: 'linkedin', path: 'linkedin/', name: 'LinkedIn Text', desc: 'Bold and italic for posts',
+            { id: 'linkedin', path: 'linkedin/', name: 'LinkedIn Text', desc: 'Bold, lists, emoji, preview',
               icon: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.71 1.637-1.548 3.37-1.548 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z', filled: true },
         ];
 
         const $ = (id) => document.getElementById(id);
-        const sidebar = $('sidebar'), backdrop = $('backdrop'), frame = $('toolFrame'), loader = $('loader');
+        const sidebar = $('sidebar'), backdrop = $('backdrop'), loader = $('loader');
         const menuToggle = $('menuToggle'), collapseToggle = $('collapseToggle');
         const mobile = window.matchMedia('(max-width: 767px)');
         const svg = (d, filled) => filled
@@ -244,7 +243,6 @@
                 else el.removeAttribute('aria-current');
             });
             document.title = `${tool.name} · Aukmind Tools`;
-            frame.title = tool.name;
             $('currentToolName').textContent = tool.name;
             localStorage.setItem('aukmind.tool', tool.id);
         }
@@ -256,25 +254,45 @@
                 || TOOLS[0];
             if (id !== tool.id) history.replaceState(null, '', '#' + tool.id);
             setActive(tool);
-            if (!frame.src.endsWith('/' + tool.path)) {
-                $('loaderText').textContent = `Loading ${tool.name}…`;
-                loader.classList.remove('done');
-                frame.src = tool.path;
-            }
+            show(tool);
             closeSheet();
         }
 
-        // Tools link to each other (e.g. Image → PDF Editor), so follow the frame instead of assuming.
-        frame.addEventListener('load', () => {
-            loader.classList.add('done');
+        // Every tool opened keeps its own frame, so switching tools never throws away open files or edits.
+        const frames = new Map();
+        function show(tool) {
+            if (!frames.has(tool.id)) {
+                const frame = document.createElement('iframe');
+                frame.title = tool.name;
+                frame.allow = 'camera; clipboard-read; clipboard-write; local-fonts; fullscreen';
+                frame.addEventListener('load', () => loaded(frame));
+                frame.src = tool.path;
+                frames.set(tool.id, frame);
+                $('main').prepend(frame);
+            }
+            const current = frames.get(tool.id);
+            for (const frame of frames.values()) frame.hidden = frame !== current;
+            $('loaderText').textContent = `Loading ${tool.name}…`;
+            loader.classList.toggle('done', !!current.dataset.loaded);
+        }
+
+        // Tools link to each other (e.g. Image → PDF Editor), so a frame can end up on another tool.
+        function loaded(frame) {
+            frame.dataset.loaded = '1';
+            if (!frame.hidden) loader.classList.add('done');
             let path;
             try { path = frame.contentWindow.location.pathname; } catch { return; }
+            const own = [...frames.keys()].find(id => frames.get(id) === frame);
             const tool = TOOLS.find(t => path.includes('/' + t.path));
-            if (tool && location.hash !== '#' + tool.id) {
-                history.replaceState(null, '', '#' + tool.id);
-                setActive(tool);
-            }
-        });
+            if (!tool || tool.id === own) return;
+            frames.delete(own);
+            frames.get(tool.id)?.remove();
+            frames.set(tool.id, frame);
+            frame.title = tool.name;
+            if (frame.hidden) return;
+            history.replaceState(null, '', '#' + tool.id);
+            setActive(tool);
+        }
 
         function openSheet() {
             sidebar.classList.add('open');

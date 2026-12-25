@@ -22,6 +22,7 @@ Static GitHub Pages site, no build step. One repo: the landing page, `tools.html
 | `options.js` | `OptionsToggle`, `OptionsPanel` |
 | `fonts.js` | `FontSelect`, `fontCss`, `customFont` |
 | `zoom.js` | `usePinchZoom` |
+| `unsaved.js` | `useLeaveGuard` — ask before leaving with unsaved work |
 | `load.js` | `loadScript`, `once` |
 | `handoff.js` | `sendHandoff`, `takeHandoff` — pass files between tools via IndexedDB |
 
@@ -29,4 +30,6 @@ Shared modules expect Vue and naive-ui as globals (CDN `<script>` tags), so tool
 
 ## Tests
 
-Per tool: `cd pdfmerge && npm test` (same for `image/`).
+Per tool: `cd pdfmerge && npm test` (same for `image/` and `linkedin/`).
+
+`tools.html` keeps one iframe per opened tool, so switching tools keeps open files.
