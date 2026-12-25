@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { pageGeometry, toPdfPoint, toPdfRect, placement, centeredPlacement, normalizeRotation } from '../js/pdf/geometry.js';
+import { pageGeometry, toPdfPoint, toPdfRect, toDisplayRect, placement, centeredPlacement, normalizeRotation } from '../js/pdf/geometry.js';
 
 const box = { x: 10, y: 20, width: 600, height: 800 };
 const close = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} != ${b}`);
@@ -37,4 +37,13 @@ test('centered placement with no angle centers the content', () => {
     const p = centeredPlacement(pageGeometry(box, 0), 0.5, 0.5, 100, 40, 0);
     close(p.x, 10 + 300 - 50);
     close(p.y, 20 + 400 - 20);
+});
+
+test('display rectangles survive the trip to PDF space and back at every rotation', () => {
+    const rect = { x: 0.1, y: 0.2, w: 0.3, h: 0.05 };
+    for (const rotation of [0, 90, 180, 270]) {
+        const geom = pageGeometry({ x: 7, y: -3, width: 400, height: 600 }, rotation);
+        const back = toDisplayRect(geom, toPdfRect(geom, rect));
+        for (const key of Object.keys(rect)) assert.ok(Math.abs(back[key] - rect[key]) < 1e-9, `${rotation} ${key}`);
+    }
 });

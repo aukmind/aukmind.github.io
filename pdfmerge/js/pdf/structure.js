@@ -1,6 +1,6 @@
 // Page surgery that keeps what hangs off the catalog (form, bookmarks, metadata) and leaves nothing of a deleted page in the file.
 
-const { PDFName, PDFDict, PDFArray, PDFRef, PDFStream, PDFString, PDFHexString, PDFPageLeaf, PDFObjectCopier, degrees } = PDFLib;
+const { PDFName, PDFDict, PDFArray, PDFRef, PDFStream, PDFString, PDFHexString, PDFPageLeaf, PDFObjectCopier, PDFNull } = PDFLib;
 
 const N = (key) => PDFName.of(key);
 const KEPT_PAGE_KEYS = new Set(['Type', 'Parent', 'MediaBox', 'CropBox', 'Rotate'].map(N));
@@ -10,6 +10,17 @@ const COPY_TAG = N('AukmindCopy');
 export function blankPage(node, context) {
     for (const key of node.keys()) if (!KEPT_PAGE_KEYS.has(key)) node.delete(key);
     node.set(N('Resources'), context.obj({}));
+}
+
+// References to objects that aren't there mean "null" to readers, but strict ones complain.
+function dropDangling(obj, context) {
+    const lost = (v) => v instanceof PDFRef && context.lookup(v) === undefined;
+    if (obj instanceof PDFStream) obj = obj.dict;
+    if (obj instanceof PDFDict) {
+        for (const [key, value] of obj.entries()) if (lost(value)) obj.delete(key);
+    } else if (obj instanceof PDFArray) {
+        for (let i = 0; i < obj.size(); i++) if (lost(obj.get(i))) obj.set(i, PDFNull);
+    }
 }
 
 const childrenOf = (obj) => (obj instanceof PDFDict ? obj.values() : obj instanceof PDFArray ? obj.asArray() : obj instanceof PDFStream ? obj.dict.values() : []);
@@ -26,7 +37,10 @@ export function dropUnreachable(doc) {
             seen.add(obj);
             const target = context.lookup(obj);
             if (target) stack.push(target);
-        } else for (const child of childrenOf(obj)) stack.push(child);
+        } else {
+            dropDangling(obj, context);
+            for (const child of childrenOf(obj)) stack.push(child);
+        }
     }
     for (const [ref] of context.enumerateIndirectObjects()) if (!seen.has(ref)) context.delete(ref);
 }

@@ -225,6 +225,7 @@ export const PageStage = defineComponent({
         name: { type: String, required: true },
         page: { type: Number, required: true },
         maxHeight: { type: Number, default: 75 },
+        readable: Boolean, // as wide as comfortable to read, scrolling the page, instead of fitting the screen's height
     },
     setup(props) {
         const store = inject('store');
@@ -272,7 +273,7 @@ export const PageStage = defineComponent({
             if (!wrap.value) return;
             // Leave room for the sticky top bar and tool bar so the whole page fits on screen.
             const maxH = Math.max(320, Math.min((window.innerHeight * props.maxHeight) / 100, window.innerHeight - 210));
-            const fit = Math.min(wrap.value.clientWidth, maxH * aspect.value);
+            const fit = Math.min(wrap.value.clientWidth, props.readable ? 960 : maxH * aspect.value);
             fitHeight.value = Math.ceil(fit / aspect.value);
             boxWidth.value = Math.floor(fit * zoom.value);
         };
@@ -343,6 +344,7 @@ export const PageNav = defineComponent({
         page: { type: Number, required: true },
         count: { type: Number, required: true },
         marks: { type: Object, default: null },
+        marksLabel: { type: String, default: 'Edited:' },
     },
     emits: ['update:page'],
     setup() {
@@ -358,7 +360,7 @@ export const PageNav = defineComponent({
             </span>
             <n-button size="small" circle :disabled="page >= count" @click="$emit('update:page', page + 1)" title="Next page"><icon :d="ICONS.right"/></n-button>
             <span v-if="marks && marks.size" class="pagenav__marks">
-                Edited:
+                {{ marksLabel }}
                 <button v-for="p in [...marks].sort((a, b) => a - b)" :key="p" type="button"
                     :class="['pagenav__mark', { 'pagenav__mark--on': p === page }]" @click="$emit('update:page', p)">{{ p }}</button>
             </span>

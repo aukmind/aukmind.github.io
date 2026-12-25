@@ -39,6 +39,19 @@ export function toPdfRect(geom, rect) {
     };
 }
 
+// The other way round: a PDF-space rectangle as a normalized display one.
+export function toDisplayRect(geom, { x, y, width, height }) {
+    const { box, rotation } = geom;
+    const [l, b, r, t] = [x - box.x, y - box.y, x + width - box.x, y + height - box.y];
+    const [left, top, right, bottom] = {
+        0: [l, box.height - t, r, box.height - b],
+        90: [b, l, t, r],
+        180: [box.width - r, b, box.width - l, t],
+        270: [box.height - t, box.width - r, box.height - b, box.width - l],
+    }[rotation];
+    return { x: left / geom.width, y: top / geom.height, w: (right - left) / geom.width, h: (bottom - top) / geom.height };
+}
+
 // Origin + size + rotation for drawing content that must look upright on screen.
 export function placement(geom, rect) {
     const origin = toPdfPoint(geom, rect.x, rect.y + rect.h);

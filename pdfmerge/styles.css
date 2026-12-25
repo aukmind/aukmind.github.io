@@ -1397,3 +1397,16 @@ a { color: var(--primary); }
 .pdf-meta { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0; font-size: 13px; }
 .pdf-meta dt { color: var(--text-muted); }
 .pdf-meta dd { margin: 0; overflow-wrap: anywhere; }
+
+/* Fields sit on the white page in both modes, over the value the page itself shows. */
+.form-layer { position: absolute; inset: 0; color-scheme: light; }
+.form-spot {
+  position: absolute; box-sizing: border-box; margin: 0; padding: 0 0.25em; border: 1px solid var(--primary-border); border-radius: 2px;
+  background: color-mix(in srgb, var(--paper) 88%, var(--primary)); color: CanvasText; font-family: Helvetica, Arial, sans-serif; line-height: 1.15; resize: none;
+}
+.form-spot:focus { outline: 2px solid var(--primary); outline-offset: 0; background: var(--paper); z-index: 1; }
+.form-spot:disabled { border-style: dashed; opacity: 0.75; }
+.form-spot--mark { display: grid; place-items: center; padding: 0; cursor: pointer; }
+.form-spot--radio { border-radius: 50%; }
+.form-spot--mark svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 3.5; }
+.form-spot--radio svg { fill: currentColor; stroke: none; }

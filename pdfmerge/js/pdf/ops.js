@@ -3,7 +3,7 @@ import { renderPageToCanvas, canvasToBytes, releaseCanvas, openPdf } from './han
 import { fontBytes, loadFontkit } from './fonts.js';
 import { rearrange, appendPages, blankPage, dropUnreachable } from './structure.js';
 
-const { PDFDocument, PDFName, PDFString, StandardFonts, BlendMode, degrees, rgb, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup, PDFBool } = PDFLib;
+const { PDFDocument, PDFName, PDFString, StandardFonts, BlendMode, degrees, rgb } = PDFLib;
 
 // Must match the editor's CSS (line-height 1.2) so text lands where it was previewed.
 export const TEXT_LINE_HEIGHT = 1.2;
@@ -240,53 +240,6 @@ export async function drawAnnotations(doc, elements, assets) {
     return doc.save();
 }
 
-// One unreadable field (rich text, odd widgets) is skipped, not the whole form.
-export function readFormFields(doc) {
-    return doc.getForm().getFields().map((field) => {
-        try {
-            return describeField(field);
-        } catch (err) {
-            console.warn('Unreadable form field', err);
-            return { name: field.getName(), type: 'unsupported' };
-        }
-    });
-}
-
-function describeField(field) {
-    const base = { name: field.getName(), readOnly: field.isReadOnly() };
-    if (field instanceof PDFTextField) return { ...base, type: 'text', value: field.getText() || '', multiline: field.isMultiline(), maxLength: field.getMaxLength() };
-    if (field instanceof PDFCheckBox) return { ...base, type: 'checkbox', value: field.isChecked() };
-    if (field instanceof PDFDropdown) return { ...base, type: 'select', options: field.getOptions(), value: field.getSelected()[0] ?? null };
-    if (field instanceof PDFOptionList) return { ...base, type: 'multiselect', options: field.getOptions(), value: field.getSelected() };
-    if (field instanceof PDFRadioGroup) return { ...base, type: 'radio', options: field.getOptions(), value: field.getSelected() ?? null };
-    return { ...base, type: 'unsupported' };
-}
-
-// values: only the fields that changed, so untouched ones keep the look the form's author gave them.
-export async function fillForm(doc, values, flatten) {
-    const form = doc.getForm();
-    for (const [name, value] of Object.entries(values)) {
-        const field = form.getField(name);
-        if (field.isReadOnly()) continue;
-        if (field instanceof PDFTextField) field.setText(value || undefined);
-        else if (field instanceof PDFCheckBox) value ? field.check() : field.uncheck();
-        else if (field instanceof PDFDropdown) value ? field.select(value) : field.clear();
-        else if (field instanceof PDFOptionList) value?.length ? field.select(value) : field.clear();
-        else if (field instanceof PDFRadioGroup) value ? field.select(value) : field.clear();
-    }
-    try {
-        form.updateFieldAppearances();
-    } catch (err) {
-        if (!/cannot encode/i.test(err.message)) throw err;
-        if (flatten) throw new Error('Some answers use characters the form\'s font can\'t draw, so they can\'t be locked in. Turn off "Lock fields after filling"');
-        // The values are stored; the reader that opens the file draws them with its own fonts.
-        form.acroForm.dict.set(PDFName.of('NeedAppearances'), PDFBool.True);
-        return doc.save({ updateFieldAppearances: false });
-    }
-    if (flatten) form.flatten();
-    return doc.save();
-}
-
 // Marks pages made from an image, so they can be rebuilt with other options; survives copyPages.
 const IMAGE_TAG = PDFName.of('PdfEditorImage');
 
@@ -364,6 +317,8 @@ export async function redact(handler, name, boxesByPage, { flattenAll = false } 
         }
         await pageToImagePage(out, canvas, handler.geometry(name, i + 1));
     }
+    await out.flush();
+    dropUnreachable(out);
     return out.save();
 }
 

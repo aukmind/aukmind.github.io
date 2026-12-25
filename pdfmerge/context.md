@@ -58,6 +58,9 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 - **pdf-lib `getPage(i)` walks the whole page tree** — O(N). Call `getPages()` once; geometry is cached per document.
 - **Reordering edits the original in place** (`structure.js` `rearrange`): a fresh document would lose the form, bookmarks and metadata. pdf-lib writes every object it parsed, so deleted pages must be blanked, unhooked (fields, bookmarks, structure tree) and swept with `dropUnreachable`, or their contents stay in the file.
 - **pdf-lib `copyPages` gives links a hidden copy of their target page** and forgets the form: `appendPages` redirects the links and adopts the fields (renamed on a clash).
+- **pdf-lib's `form.flatten()` draws hidden fields** (a form's own sums) and fails on fields without a page: use `flattenForm` in `forms.js`.
+- **emscripten's `callMain` changes the array it's given**: pass a copy, or a second run gets broken arguments.
+- **Starting a pdf.js worker takes ~0.5 s** and every edit reopens the file: `openPdf` shares one.
 - **Always open pdf.js documents with `openPdf`**: 3.11 runs code from crafted fonts unless `isEvalSupported` is false (CVE-2024-4367), and needs the cmaps for some CJK files.
 - **pdf-lib `copyPages` follows links into other pages**, leaking content of pages that were "removed" or redacted. `copySource` blanks unused pages first; keep using it.
 - **pdf-lib "loads" junk without error** (no page tree); `add()` checks `getPageCount()`.

@@ -44,7 +44,7 @@ async function run(args, input) {
     qpdf.FS.writeFile('/in.pdf', input);
     let code;
     try {
-        code = qpdf.callMain(args);
+        code = qpdf.callMain([...args]); // it changes the array it is given
     } catch (err) {
         code = err?.status ?? 2;
     }
@@ -59,15 +59,21 @@ export async function decryptPdf(bytes, password) {
     return out;
 }
 
+async function rewritten(bytes) {
+    return (await PDFLib.PDFDocument.load(bytes, { updateMetadata: false })).save();
+}
+
 export async function encryptPdf(bytes, { userPassword, ownerPassword, allowPrint, allowCopy, allowModify }) {
-    const out = await run([
+    const args = [
         // Named flags: a positional password starting with "-" would be read as an option.
         '--encrypt', `--user-password=${userPassword}`, `--owner-password=${ownerPassword}`, '--bits=256',
         `--print=${allowPrint ? 'full' : 'none'}`,
         `--extract=${allowCopy ? 'y' : 'n'}`,
         `--modify=${allowModify ? 'all' : 'none'}`,
         '--', '/in.pdf', '/out.pdf',
-    ], bytes);
+    ];
+    // qpdf refuses some damage the editor copes with: a clean re-save gets those through.
+    const out = (await run(args, bytes)) || (await run(args, await rewritten(bytes)));
     if (!out) throw new Error('Could not encrypt this PDF');
     return out;
 }

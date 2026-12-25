@@ -9,7 +9,7 @@ A PDF toolbox that runs entirely in the browser. Files are never uploaded: every
 | Organize | Organize | Reorder (drag), rotate, duplicate, delete and extract pages, add blank ones, split into several files (every N pages or by ranges); page numbers (six positions, formats, custom start, live preview); change how image pages were converted |
 | Edit | Edit | Text, boxes, ellipses, lines, highlights, white-out and images on top of pages, with undo |
 | | Crop | Page by page: crop, and the next page is ready with the same box; or crop all pages at once |
-| | Fill form | Fill text, checkbox, dropdown, list and radio fields; optionally flatten |
+| | Fill form | Fill text, checkbox, dropdown, list and radio fields right on the page (or as a list); optionally lock them in |
 | Convert | Compress | Downscale and re-encode pictures (light, balanced, strong), drop unused data; text is untouched |
 | | From PDF | Save as JPG/PNG (screen, standard or print resolution), Markdown or plain text |
 | | To PDF | Images (JPG/PNG/WebP/GIF/BMP/AVIF/HEIC) or camera scans to one PDF, with page size, orientation and margins |

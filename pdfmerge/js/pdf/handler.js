@@ -10,9 +10,12 @@ export const PDF_MIME = 'application/pdf';
 
 // isEvalSupported: a crafted font could run code in this page otherwise (CVE-2024-4367, fixed only in pdf.js 4.2).
 // The cmaps and fonts are for files that rely on them instead of embedding theirs (common in CJK documents).
+// One worker for every document: starting one takes half a second, and each edit reopens the file.
+let worker = null;
 export function openPdf(data) {
+    if (!worker || worker.destroyed) worker = new pdfjsLib.PDFWorker({ name: 'aukmind' });
     return pdfjsLib.getDocument({
-        data, isEvalSupported: false, cMapUrl: `${PDFJS_DATA}cmaps/`, cMapPacked: true, standardFontDataUrl: `${PDFJS_DATA}standard_fonts/`,
+        data, worker, isEvalSupported: false, cMapUrl: `${PDFJS_DATA}cmaps/`, cMapPacked: true, standardFontDataUrl: `${PDFJS_DATA}standard_fonts/`,
     }).promise;
 }
 
