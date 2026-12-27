@@ -43,7 +43,7 @@ cd aukmind.github.io && python3 -m http.server
 
 ## Libraries
 
-All loaded from CDNs with pinned versions: [pdf.js](https://mozilla.github.io/pdf.js/) (rendering, text), [pdf-lib](https://pdf-lib.js.org/) (editing), [qpdf-wasm](https://www.npmjs.com/package/@neslinesli93/qpdf-wasm) (encryption, loaded on first use), [@pdf-lib/fontkit](https://github.com/Hopding/fontkit) (custom fonts, loaded on first use), Vue 3 and Naive UI, SortableJS, jsdiff, JSZip, FileSaver.
+All loaded from CDNs with pinned versions: [pdf.js](https://github.com/aukmind/pdf.js) (rendering, text; our build with a few fixes), [pdf-lib](https://pdf-lib.js.org/) (editing), [qpdf-wasm](https://www.npmjs.com/package/@neslinesli93/qpdf-wasm) (encryption, loaded on first use), [@pdf-lib/fontkit](https://github.com/Hopding/fontkit) (custom fonts, loaded on first use), Vue 3 and Naive UI, SortableJS, jsdiff, JSZip, FileSaver.
 
 ## Limits
 

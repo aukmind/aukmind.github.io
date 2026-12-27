@@ -217,6 +217,30 @@ function drawAppearance(page, widget) {
     page.pushOperators(pushGraphicsState(), concatTransformationMatrix(sx, 0, 0, sy, to.x - x0 * sx, to.y - y0 * sy), drawObject(name), popGraphicsState());
 }
 
+// Draws the answers already in the form. False when one can't be: its font lacks a character, or two options share a code.
+function redraw(form, fields) {
+    let all = true;
+    for (const field of fields) {
+        const isList = field instanceof PDFDropdown || field instanceof PDFOptionList;
+        if (!isList && !(field instanceof PDFTextField)) continue;
+        const { dict } = field.acroField;
+        const kept = ['V', 'I'].map(key => [N(key), dict.get(N(key))]);
+        let store;
+        try {
+            if (isList) {
+                if (listOptions(field).length < field.acroField.getOptions().length) throw new Error('Same code twice');
+                store = setList(field, describe(field).value);
+            }
+            field.defaultUpdateAppearances(form.getDefaultFont());
+        } catch {
+            all = false;
+        }
+        store?.();
+        if (isList) for (const [key, value] of kept) if (value) dict.set(key, value); else dict.delete(key);
+    }
+    return all;
+}
+
 // values: only the fields that changed, so untouched ones keep the look the form's author gave them.
 export async function fillForm(doc, values, flatten) {
     const form = doc.getForm();
@@ -232,15 +256,19 @@ export async function fillForm(doc, values, flatten) {
         else if (field instanceof PDFCheckBox || field instanceof PDFRadioGroup) setChoice(field, value);
         else if (field instanceof PDFDropdown || field instanceof PDFOptionList) codes.push(setList(field, value));
     }
+    const { dict } = form.acroForm;
+    const stale = dict.lookup(N('NeedAppearances')) === PDFBool.True;
     try {
         form.updateFieldAppearances();
         codes.forEach(store => store?.());
+        // Such a form wants every field drawn anew, and viewers would replace our drawings with their own.
+        if (stale && redraw(form, fields.filter(field => !answers.some(([answered]) => answered === field)))) dict.delete(N('NeedAppearances'));
     } catch (err) {
         if (!/cannot encode/i.test(err.message)) throw err;
         if (flatten) throw new Error('Some answers use characters the form\'s font can\'t draw, so they can\'t be locked in. Turn off "Lock fields after filling"');
         codes.forEach(store => store?.());
         // The values are stored; the reader that opens the file draws them with its own fonts.
-        form.acroForm.dict.set(N('NeedAppearances'), PDFBool.True);
+        dict.set(N('NeedAppearances'), PDFBool.True);
         return doc.save({ updateFieldAppearances: false });
     }
     if (flatten) {

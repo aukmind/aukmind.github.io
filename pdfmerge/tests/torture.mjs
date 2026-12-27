@@ -7,7 +7,7 @@ import { serve, launch, closeApp, serveFiles } from './browser.mjs';
 const args = process.argv.slice(2);
 const opt = (name, fallback) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 const root = path.resolve(args[0]);
-const LIMIT = 45000;
+const LIMIT = 45000; // for each step: heavy files are fine as long as every step ends
 
 const [shard, shards] = opt('--shard', '1/1').split('/').map(Number);
 const seen = new Set();
@@ -37,20 +37,25 @@ async function worker() {
     let { browser, page } = await fresh();
     while (queue.length) {
         const file = queue.shift();
-        let timer;
         let at = 'start';
-        const watch = setInterval(() => page.evaluate(() => window.tortureStep).then((s) => { at = s; }, () => {}), 500);
+        let since = Date.now();
+        let watch;
+        const stuck = new Promise((_, reject) => {
+            watch = setInterval(() => {
+                page.evaluate(() => window.tortureStep).then((s) => { if (s !== at) { at = s; since = Date.now(); } }, () => {});
+                if (Date.now() - since > LIMIT) reject(new Error('too slow'));
+            }, 500);
+        });
         const run = page.evaluate(url => window.torture(url), `/__files/${file.split(path.sep).map(encodeURIComponent).join('/')}`);
         run.catch(() => {});
         try {
-            report[file] = await Promise.race([run, new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('too slow')), LIMIT); })]);
+            report[file] = await Promise.race([run, stuck]);
         } catch (err) {
             const slow = err.message === 'too slow';
             report[file] = { info: { status: 'stopped' }, problems: { [slow ? 'timeout' : 'crash']: `during ${at}${slow ? '' : `: ${err.message.split('\n')[0].slice(0, 150)}`}` } };
             await Promise.race([browser.close().catch(() => {}), new Promise(ok => setTimeout(ok, 3000))]);
             ({ browser, page } = await fresh());
         }
-        clearTimeout(timer);
         clearInterval(watch);
     }
     await browser.close();

@@ -86,6 +86,19 @@ test('lists read and store the code, and show the label', async () => {
     }
 });
 
+test('a form that asks viewers to redraw it is drawn in full, then stops asking', async () => {
+    const { PDFName, PDFBool } = globalThis.PDFLib;
+    const flag = PDFName.of('NeedAppearances');
+    const doc = await countryForm({ value: 'FR' });
+    doc.getForm().acroForm.dict.set(flag, PDFBool.True);
+    const after = await load(await fillForm(doc, { country: 'BE' }, false));
+    const form = after.getForm();
+    assert.equal(form.acroForm.dict.has(flag), false);
+    const { region } = fieldsOf(after);
+    assert.equal(region.value, 'FR', 'the untouched answer is kept');
+    assert.ok(form.getField('region').acroField.getWidgets()[0].getAppearances()?.normal, 'and drawn');
+});
+
 test('Find looks inside answers too', async () => {
     const doc = await countryForm({ value: 'FR' });
     assert.equal(findInFields(doc, 'fran ce').length, 2);

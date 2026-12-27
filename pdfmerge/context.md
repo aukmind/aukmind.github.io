@@ -72,6 +72,8 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 - **emscripten's `callMain` changes the array it's given**: pass a copy, or a second run gets broken arguments.
 - **Starting a pdf.js worker takes ~0.5 s** and every edit reopens the file: `openPdf` shares one.
 - **Always open pdf.js documents with `openPdf`** and close them with `closePdf`: it needs the cmaps for some CJK files and the WASM decoders for scans. The version lives in `/shared/pdfjs.js`, used by the image toolbox too, and in the preload in `index.html`; run `npm run test:corpora` after changing it.
+- **pdf.js is our build**: `github.com/aukmind/pdf.js`, one branch per fix from upstream master, all merged in `aukmind`, built in its GitHub releases and loaded by tag. Drop a branch once upstream has it.
+- **`NeedAppearances` tells viewers to redraw every field**, so `fillForm` draws them all and removes it; it stays when an answer can't be drawn.
 - **pdf-lib `copyPages` follows links into other pages**, leaking content of pages that were "removed" or redacted. `copySource` blanks unused pages first; keep using it.
 - **pdf-lib "loads" junk without error** (no page tree); `add()` checks `getPageCount()`.
 - **The qpdf-wasm build cannot repair damaged files**; Repair uses pdf-lib re-save, then pdf.js rasterization as fallback.
