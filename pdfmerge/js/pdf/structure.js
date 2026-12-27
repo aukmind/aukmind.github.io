@@ -197,7 +197,7 @@ export function rearrange(doc, pages, { standalone = false } = {}) {
         if (blank) {
             node = PDFPageLeaf.withContextAndParent(context, rootRef);
             node.set(N('MediaBox'), context.obj([0, 0, blank.width, blank.height]));
-            return context.register(node);
+            return { node, ref: context.register(node), angle: rotation };
         }
         if (placed.has(index)) {
             node = duplicate(all[index].node, context);
@@ -210,7 +210,6 @@ export function rearrange(doc, pages, { standalone = false } = {}) {
         return { node, ref, angle: all[index].getRotation().angle + rotation };
     });
     const kids = refs.map((entry) => {
-        if (entry instanceof PDFRef) return entry;
         entry.node.set(N('Rotate'), context.obj(((entry.angle % 360) + 360) % 360));
         entry.node.set(N('Parent'), rootRef);
         return entry.ref;

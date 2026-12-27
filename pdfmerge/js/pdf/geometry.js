@@ -78,7 +78,17 @@ export function centeredPlacement(geom, cu, cv, w, h, angle) {
     return { x: origin.x, y: origin.y, rotate: geom.rotation + angle };
 }
 
+// Boxes may be written corner-swapped, and a crop box only counts where it overlaps the page.
+export function visibleBox(media, crop) {
+    const edges = ({ x, y, width, height }) => [Math.min(x, x + width), Math.min(y, y + height), Math.max(x, x + width), Math.max(y, y + height)];
+    const m = edges(media);
+    const c = edges(crop);
+    const both = [Math.max(m[0], c[0]), Math.max(m[1], c[1]), Math.min(m[2], c[2]), Math.min(m[3], c[3])];
+    const [l, b, r, t] = both[2] > both[0] && both[3] > both[1] ? both : m;
+    return { x: l, y: b, width: r - l, height: t - b };
+}
+
 // Geometry of a pdf-lib page as pdf.js displays it (crop box, /Rotate applied).
 export function geometryOfPage(page) {
-    return pageGeometry(page.getCropBox(), page.getRotation().angle);
+    return pageGeometry(visibleBox(page.getMediaBox(), page.getCropBox()), page.getRotation().angle);
 }

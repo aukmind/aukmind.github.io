@@ -90,7 +90,12 @@ const TextExport = defineComponent({
         const empty = computed(() => pages.value && !markdown.value.trim());
 
         const copy = async () => {
-            await navigator.clipboard.writeText(markdown.value);
+            try {
+                await navigator.clipboard.writeText(markdown.value);
+            } catch {
+                store.message.error('The browser blocked copying. Select the text and copy it, or download it');
+                return;
+            }
             copied.value = true;
             setTimeout(() => { copied.value = false; }, 1500);
         };

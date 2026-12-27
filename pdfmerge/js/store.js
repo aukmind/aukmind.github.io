@@ -40,24 +40,29 @@ export function createStore(message) {
         'to-images': ['from-pdf', 'jpg'], 'to-markdown': ['from-pdf', 'md'], convert: ['from-pdf', null],
         images: ['to-pdf', 'images'], scan: ['to-pdf', 'scan'], numbers: ['organize', null, 'numbers'], protect: ['security'],
     };
-    const hashId = location.hash.slice(1);
-    const legacy = LEGACY[hashId];
-    const hashTool = legacy ? legacy[0] : hashId;
-    if (legacy) history.replaceState(null, '', `#${hashTool}`);
-    const knownTool = TOOLS.some(t => t.id === hashTool);
+    const readHash = () => {
+        const id = location.hash.slice(1);
+        const [tool, format, panel] = LEGACY[id] || [id];
+        if (!TOOLS.some(t => t.id === tool)) return null;
+        return { tool, params: format ? { format } : panel ? { panel } : null };
+    };
+    const link = readHash();
+    if (link) history.replaceState(null, '', `#${link.tool}`);
     // The hash also remembers the last tool across reloads; only a link someone opened counts as asking for that tool.
-    const linked = knownTool && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
+    const linked = !!link && performance.getEntriesByType('navigation')[0]?.type === 'navigate';
 
     const state = reactive({
         files: [], // every loaded file: the document plus locked/broken ones waiting to be added
         doc: null, // name of the one document being built
         appended: null, // { revision, from } after pages were added at the end
-        tool: knownTool ? hashTool : 'organize',
+        tool: link?.tool || 'organize',
         toolChosen: linked, // false: opening a document lands in Organize
-        toolParams: legacy?.[1] ? { format: legacy[1] } : legacy?.[2] ? { panel: legacy[2] } : null,
+        toolParams: link?.params || null,
         thumbSize: Number(readStored('pdfmerge.thumbSize', window.innerWidth < 600 ? 130 : 180)),
         thumbs: {}, // name -> { page: url }
         pendingImages: [],
+        imageLists: { images: [], scan: [] }, // To PDF's pictures, kept while other tools are open
+        imagesUnsaved: false,
         busy: null,
         revisions: {}, // name -> bumped on every in-place change so views re-render
         notice: null, // { text, actionLabel, action }
@@ -74,7 +79,17 @@ export function createStore(message) {
     const imageSources = new Map();
     // What the current tool shows but hasn't written into the document yet: { dirty(), apply() }.
     let draft = null;
-    let savedRevision = null;
+    let flushing = null;
+    let running = 0;
+    let savedFile = null;
+
+    // Waits for running operations and for the views to catch up with what they changed.
+    const settle = async () => {
+        while (running) {
+            await lastRun;
+            await new Promise(resolve => setTimeout(resolve));
+        }
+    };
 
     const renameKeys = (from, to) => {
         for (const map of [state.thumbs, state.revisions]) {
@@ -135,12 +150,18 @@ export function createStore(message) {
             let done = 0;
             const prepared = await mapLimit(files, 3, async (file) => {
                 const tag = `img${nextImage++}`;
-                imageSources.set(tag, { file, options: { ...DEFAULT_IMAGE_OPTIONS } });
-                const image = await prepareImage(file);
+                const image = await prepareImage(file).catch((err) => {
+                    console.error(err);
+                    message.error(`Couldn't read ${file.name}`);
+                    return null;
+                });
                 progress(++done / files.length);
+                if (!image) return null;
+                imageSources.set(tag, { file, options: { ...DEFAULT_IMAGE_OPTIONS } });
                 return { ...image, tag };
             });
-            return imagesToPdf(prepared, DEFAULT_IMAGE_OPTIONS);
+            const readable = prepared.filter(Boolean);
+            return readable.length ? imagesToPdf(readable, DEFAULT_IMAGE_OPTIONS) : null;
         });
         return bytes ? handler.add(new File([bytes], `${files[0].name.replace(/\.[^.]+$/, '')}.pdf`, { type: PDF_MIME })) : null;
     };
@@ -180,12 +201,17 @@ export function createStore(message) {
         // Writes pending work into the document. False when that failed (the user has been told why).
         async flushDraft() {
             if (!state.doc || !draft?.dirty()) return true;
-            return !!(await draft.apply());
+            // An Apply still running is writing this same work: applying again would add it twice.
+            await settle();
+            if (!draft?.dirty()) return true;
+            flushing ??= Promise.resolve(draft.apply()).finally(() => { flushing = null; });
+            return !!(await flushing);
         },
 
         get unsaved() {
             const doc = store.docInfo;
-            return !!doc && (!!draft?.dirty() || (doc.edits > 0 && savedRevision !== `${doc.name}#${state.revisions[doc.name] || 0}`));
+            if (state.imagesUnsaved && (state.imageLists.images.length || state.imageLists.scan.length)) return true;
+            return !!doc && (!!draft?.dirty() || (doc.edits > 0 && savedFile !== doc.file));
         },
 
         async setTool(id, params = null) {
@@ -256,10 +282,16 @@ export function createStore(message) {
             }
             if (!names.length) return;
             // Organize merges new pages into its unsaved board; every other tool restarts when the document grows.
-            if (state.tool !== 'organize') await store.flushDraft();
+            if (state.tool !== 'organize' && !(await store.flushDraft())) {
+                names.forEach(discard);
+                refresh();
+                message.warning('The pages were not added: your last changes couldn\'t be applied');
+                return;
+            }
             const doc = state.doc;
-            const before = handler.info(doc).pageCount;
+            let before;
             const ok = await store.run('Adding pages', async () => {
+                before = handler.info(doc).pageCount;
                 await handler.replace(doc, await appendDocuments(handler, doc, names), { keepPages: before });
                 return true;
             });
@@ -271,7 +303,7 @@ export function createStore(message) {
             const what = names.length === 1 ? names[0] : `${names.length} files`;
             store.notify(`Added ${what} · ${added} page${added > 1 ? 's' : ''}`, 'Undo', () => {
                 state.notice = null;
-                store.undoEdit(doc);
+                store.undoEdit();
             });
         },
 
@@ -297,9 +329,11 @@ export function createStore(message) {
         },
 
         async closeDocument() {
-            await store.flushDraft();
+            if (!(await store.flushDraft())) return;
+            await settle();
             const name = state.doc;
-            const file = handler.file(name);
+            if (!name) return;
+            const closed = handler.items.get(name);
             discard(name);
             state.doc = null;
             state.toolChosen = false;
@@ -307,14 +341,14 @@ export function createStore(message) {
             store.notify(`Closed ${name}`, 'Undo', async () => {
                 state.notice = null;
                 if (state.doc) return;
-                const restored = await handler.add(file);
+                state.doc = handler.restore(name, closed);
                 refresh();
-                state.doc = restored;
             });
         },
 
         async rename(name, wanted) {
             if (!(await store.flushDraft())) return name;
+            await settle();
             const next = handler.rename(name, wanted);
             if (!next) return name;
             renameKeys(name, next);
@@ -344,9 +378,12 @@ export function createStore(message) {
 
         async download() {
             if (!(await store.flushDraft())) return;
+            await settle();
             const name = state.doc;
-            saveAs(handler.file(name));
-            savedRevision = `${name}#${state.revisions[name] || 0}`;
+            if (!name) return;
+            const file = handler.file(name);
+            saveAs(file, name);
+            savedFile = file;
         },
 
         saveBytes(bytes, name, type = PDF_MIME) {
@@ -356,6 +393,7 @@ export function createStore(message) {
         // Queues behind a running operation so automatic callers aren't dropped. Returns undefined on failure.
         async run(label, fn) {
             const previous = lastRun;
+            running++;
             let finished;
             lastRun = new Promise(resolve => { finished = resolve; });
             await previous;
@@ -373,44 +411,58 @@ export function createStore(message) {
                 return undefined;
             } finally {
                 state.busy = null;
+                running--;
                 finished();
             }
         },
 
-        // Rewrites the document in place. fn returns the new bytes. Returns true on success.
+        // Rewrites the document in place. fn returns the new bytes, or null to leave it as it is. Returns true on success.
         async edit(label, fn, summary = null) {
             const name = state.doc;
             const ok = await store.run(label, async (progress) => {
                 const bytes = await fn(progress);
+                if (!bytes) return false;
                 await handler.replace(name, bytes);
                 return true;
             });
             if (!ok) return false;
             invalidate(name);
-            store.notify(summary || 'Changes applied', 'Undo', () => {
+            store.notify((typeof summary === 'function' ? summary() : summary) || 'Changes applied', 'Undo', () => {
                 state.notice = null;
-                store.undoEdit(name);
+                store.undoChange();
             });
             return true;
         },
 
-        async undoEdit(name) {
+        // Unapplied work counts as the last change: it is written first, so undoing it can be redone.
+        async undoChange() {
+            if (await store.flushDraft()) await store.undoEdit();
+        },
+
+        async undoEdit() {
+            await settle();
+            const name = state.doc;
+            if (!name) return;
             const ok = await store.run('Undoing', () => handler.undo(name));
             if (!ok) return;
             invalidate(name);
             store.notify('Undid the last change', 'Redo', () => {
                 state.notice = null;
-                store.redoEdit(name);
+                store.redoEdit();
             });
         },
 
-        async redoEdit(name) {
+        async redoEdit() {
+            if (!(await store.flushDraft())) return;
+            await settle();
+            const name = state.doc;
+            if (!name) return;
             const ok = await store.run('Redoing', () => handler.redo(name));
             if (!ok) return;
             invalidate(name);
             store.notify('Redone', 'Undo', () => {
                 state.notice = null;
-                store.undoEdit(name);
+                store.undoChange();
             });
         },
 
@@ -443,6 +495,11 @@ export function createStore(message) {
             return `${baseName(name)}-${suffix}.pdf`;
         },
     };
+
+    window.addEventListener('hashchange', () => {
+        const next = readHash();
+        if (next) store.setTool(next.tool, next.params);
+    });
 
     return store;
 }

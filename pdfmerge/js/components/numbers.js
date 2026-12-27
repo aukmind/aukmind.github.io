@@ -60,7 +60,7 @@ export const NumberFields = defineComponent({
         <label class="field"><span class="field__label">Font</span>
             <font-select v-model:value="numbers.font" class="field__control--md"/></label>
         <label class="field"><span class="field__label">First number</span>
-            <n-input-number :value="numbers.start" @update:value="v => numbers.start = v ?? 1" :min="0" size="small" class="field__control--sm"/></label>
+            <n-input-number :value="numbers.start" @update:value="v => numbers.start = v ?? 1" :min="0" :precision="0" size="small" class="field__control--sm"/></label>
         <label class="field field--grow"><span class="field__label">Size {{ numbers.size }}pt</span>
             <n-slider v-model:value="numbers.size" :min="6" :max="36" :tooltip="false"/></label>
         <label class="field field--grow"><span class="field__label">Margin</span>

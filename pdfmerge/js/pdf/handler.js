@@ -109,6 +109,7 @@ export class PDFHandler {
         const file = new File([bytes], name, { type: PDF_MIME });
         const doc = await parse(bytes);
         if (history) {
+            if (!item.versions.length) item.first = item.file; // the oldest versions are dropped, this one is not
             item.versions = [...item.versions.slice(-19), item.file];
             item.undone = [];
         }
@@ -117,7 +118,7 @@ export class PDFHandler {
 
     original(name) {
         const item = this._require(name);
-        return item.versions[0] || null;
+        return item.versions.length ? item.first : null;
     }
 
     undo(name) {
@@ -163,6 +164,15 @@ export class PDFHandler {
         item.pdfPromise?.then(pdf => pdf.destroy(), () => {});
         this.items.delete(name);
         this.order = this.order.filter(n => n !== name);
+    }
+
+    // Brings back what remove() took out, with its undo history.
+    restore(name, item) {
+        const next = this.uniqueName(name);
+        Object.assign(item, { removed: false, pdfPromise: null, thumbnails: new Map(), generation: item.generation + 1 });
+        this.items.set(next, item);
+        this.order.push(next);
+        return next;
     }
 
     // Shared, read-only parse. Never mutate it: tools that edit use freshDoc().
@@ -212,10 +222,7 @@ export class PDFHandler {
 
     // Caller owns the returned URL.
     async renderUrl(name, pageNumber, scale) {
-        const canvas = await this.renderCanvas(name, pageNumber, scale);
-        const blob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
-        releaseCanvas(canvas);
-        return URL.createObjectURL(blob);
+        return renderPageUrl(await (await this._pdf(name)).getPage(pageNumber), scale);
     }
 
     async renderCanvas(name, pageNumber, scale) {
@@ -355,13 +362,26 @@ function runBox(run, fromChar, toChar, displayWidth, displayHeight) {
     return { x: x0 / displayWidth, y: y0 / displayHeight, w: (Math.max(...xs) - x0) / displayWidth, h: (Math.max(...ys) - y0) / displayHeight };
 }
 
+// Browsers silently hand back an empty canvas past their limits; plans and posters get there at scale 2.
+const MAX_CANVAS_SIDE = 16384;
+const MAX_CANVAS_AREA = 1e8;
+
 export async function renderPageToCanvas(page, scale) {
-    const viewport = page.getViewport({ scale });
+    const full = page.getViewport({ scale: 1 });
+    const viewport = page.getViewport({ scale: Math.min(scale, MAX_CANVAS_SIDE / Math.max(full.width, full.height), Math.sqrt(MAX_CANVAS_AREA / (full.width * full.height))) });
     const canvas = document.createElement('canvas');
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
     await page.render({ canvasContext: canvas.getContext('2d'), viewport, background: 'white' }).promise;
     return canvas;
+}
+
+// Caller owns the returned URL.
+export async function renderPageUrl(page, scale) {
+    const canvas = await renderPageToCanvas(page, scale);
+    const blob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
+    releaseCanvas(canvas);
+    return URL.createObjectURL(blob);
 }
 
 // Frees a canvas's backing store now instead of whenever GC gets to it.

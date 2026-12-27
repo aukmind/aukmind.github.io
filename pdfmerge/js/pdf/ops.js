@@ -327,7 +327,7 @@ export async function redact(handler, name, boxesByPage, { flattenAll = false } 
 export async function repairPdf(file) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     try {
-        const doc = await PDFDocument.load(bytes.slice(), { throwOnInvalidObject: false });
+        const doc = await PDFDocument.load(bytes.slice(), { throwOnInvalidObject: false, updateMetadata: false });
         if (doc.getPageCount() > 0) return { bytes: await doc.save(), method: 'rebuilt' };
     } catch (err) {
         if (/encrypt/i.test(err.message)) throw new Error('This PDF is password-protected. Unlock it first');

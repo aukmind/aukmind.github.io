@@ -1,7 +1,7 @@
 import { PageStage, PageNav, Icon, ICONS, startDrag, resizeRect, boxStyle, useKeydown } from './shared.js';
 import { cropPages } from '../pdf/ops.js';
 
-const { defineComponent, inject, ref, reactive, computed } = Vue;
+const { defineComponent, inject, ref, reactive, computed, watch } = Vue;
 
 const MIN = 0.03;
 const FULL = { x: 0.05, y: 0.05, w: 0.9, h: 0.9 };
@@ -34,8 +34,10 @@ export const CropTool = defineComponent({
     setup() {
         const store = inject('store');
         const name = store.state.doc;
-        const count = store.docInfo.pageCount;
+        // Stays mounted while pages are added or an edit is undone, so the count can change.
+        const count = computed(() => store.docInfo?.pageCount || 1);
         const page = ref(1);
+        watch(count, (n) => { page.value = Math.min(page.value, n); });
         const rect = reactive({ ...FULL });
         const overlay = ref(null);
 
@@ -62,7 +64,7 @@ export const CropTool = defineComponent({
 
         const sizeLabel = computed(() => {
             void store.state.revisions[name];
-            const g = store.handler.geometry(name, page.value);
+            const g = store.handler.geometry(name, Math.min(page.value, count.value));
             const mm = (pt) => Math.round((pt * 25.4) / 72);
             return `${mm(rect.w * g.width)} × ${mm(rect.h * g.height)} mm`;
         });
@@ -75,15 +77,15 @@ export const CropTool = defineComponent({
         const finish = () => store.setTool('organize');
         const cropThis = async () => {
             const current = page.value;
-            if (!(await crop([current], `Cropped page ${current} of ${count}`))) return;
-            if (current < count) page.value = current + 1;
+            if (!(await crop([current], `Cropped page ${current} of ${count.value}`))) return;
+            if (current < count.value) page.value = current + 1;
             else finish();
         };
         const cropAll = async () => {
-            if (await crop(Array.from({ length: count }, (_, i) => i + 1), `Cropped all ${count} pages`)) finish();
+            if (await crop(Array.from({ length: count.value }, (_, i) => i + 1), `Cropped all ${count.value} pages`)) finish();
         };
 
-        const go = (p) => { if (p >= 1 && p <= count) page.value = p; };
+        const go = (p) => { if (p >= 1 && p <= count.value) page.value = p; };
         useKeydown((e) => {
             if (e.key === 'Enter' && !store.state.busy) {
                 e.preventDefault();

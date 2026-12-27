@@ -225,6 +225,7 @@ export const PageStage = defineComponent({
         name: { type: String, required: true },
         page: { type: Number, required: true },
         maxHeight: { type: Number, default: 75 },
+        source: { type: Function, default: null }, // draws the page from elsewhere: (page, scale) => object URL
         readable: Boolean, // as wide as comfortable to read, scrolling the page, instead of fitting the screen's height
     },
     setup(props) {
@@ -253,7 +254,7 @@ export const PageStage = defineComponent({
             // The old image is gone now, so flipping back to that page mid-render must not count as rendered.
             if (!keep) renderedPage = null;
             const revision = store.state.revisions[props.name];
-            const shown = await image.load(() => store.handler.renderUrl(props.name, page, scale), { keep }).catch((err) => {
+            const shown = await image.load(() => (props.source ? props.source(page, scale) : store.handler.renderUrl(props.name, page, scale)), { keep }).catch((err) => {
                 // An edit replaced the document mid-render; the revision watcher draws the new one.
                 if (store.state.revisions[props.name] === revision && !/destroyed/i.test(err.message)) console.error(err);
                 return false;
@@ -312,7 +313,7 @@ export const PageStage = defineComponent({
         });
         watch(() => props.page, () => { measure(); render(); });
         // Edited in place: same page number, new contents.
-        watch(() => store.state.revisions[props.name], () => {
+        watch(() => [store.state.revisions[props.name], props.source], () => {
             renderedPage = null;
             renderedScale = 0;
             measure();
@@ -355,7 +356,7 @@ export const PageNav = defineComponent({
             <n-button size="small" circle :disabled="page <= 1" @click="$emit('update:page', page - 1)" title="Previous page"><icon :d="ICONS.left"/></n-button>
             <span class="pagenav__label">Page
                 <n-input-number :value="page" @update:value="v => v && $emit('update:page', Math.min(count, Math.max(1, v)))"
-                    :min="1" :max="count" size="small" :show-button="false" class="pagenav__input"/>
+                    :min="1" :max="count" :precision="0" size="small" :show-button="false" class="pagenav__input"/>
                 of {{ count }}
             </span>
             <n-button size="small" circle :disabled="page >= count" @click="$emit('update:page', page + 1)" title="Next page"><icon :d="ICONS.right"/></n-button>

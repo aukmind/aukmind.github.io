@@ -4,6 +4,7 @@ import { PageStage, PageNav, Icon, ICONS, startDrag, clamp01, pointIn, boxStyle,
 import { SignaturePad } from './signature.js';
 import { drawAnnotations, redact, TEXT_LINE_HEIGHT } from '../pdf/ops.js';
 import { prepareImage } from '../pdf/images.js';
+import { findInFields } from '../pdf/forms.js';
 
 const { defineComponent, inject, ref, shallowRef, reactive, computed, nextTick, onBeforeUnmount, markRaw } = Vue;
 
@@ -300,8 +301,10 @@ export const AnnotateTool = defineComponent({
                 }
                 const next = resizeRect(orig, handle, dx, dy, 0.01, 0.005);
                 if (aspect) {
-                    const bottom = next.y + next.h;
+                    const [right, bottom] = [next.x + next.w, next.y + next.h];
+                    next.w = Math.min(next.w, (handle.includes('n') ? bottom : 1 - next.y) * aspect);
                     next.h = next.w / aspect;
+                    if (handle.includes('w')) next.x = right - next.w;
                     if (handle.includes('n')) next.y = bottom - next.h;
                 }
                 Object.assign(el, next);
@@ -320,18 +323,28 @@ export const AnnotateTool = defineComponent({
         const copyToAllPages = () => {
             const el = selectedEl.value;
             snapshot();
+            const from = store.handler.geometry(name, el.page);
             for (let p = 1; p <= count; p++) {
-                if (p !== el.page) elements.value.push({ ...el, id: nextId++, page: p });
+                if (p === el.page) continue;
+                const copy = { ...el, id: nextId++, page: p };
+                if (el.w) {
+                    // Same size and shape on pages of another format, shrunk only if it wouldn't fit.
+                    const to = store.handler.geometry(name, p);
+                    const [w, h] = [(el.w * from.width) / to.width, (el.h * from.height) / to.height];
+                    const fit = Math.min(1, 1 / w, 1 / h);
+                    Object.assign(copy, { w: w * fit, h: h * fit, x: Math.min(el.x, 1 - w * fit), y: Math.min(el.y, 1 - h * fit) });
+                }
+                elements.value.push(copy);
             }
         };
 
         const findResult = ref(null);
         const runFind = async () => {
-            const hits = await store.run('Searching', () => store.handler.findText(name, findQuery.value));
+            const hits = await store.run('Searching', async () => [...await store.handler.findText(name, findQuery.value), ...findInFields(store.handler.doc(name), findQuery.value)]);
             if (!hits) return;
             if (hits.length) snapshot();
             for (const hit of hits) elements.value.push({ id: nextId++, type: 'redact', page: hit.page, ...hit.rect, ...defaults.redact });
-            if (hits.length) page.value = hits[0].page;
+            if (hits.length) page.value = Math.min(...hits.map(h => h.page));
             findResult.value = hits.length ? `Marked ${hits.length} match${hits.length > 1 ? 'es' : ''}` : 'No matches';
         };
 
@@ -377,11 +390,15 @@ export const AnnotateTool = defineComponent({
                 const step = e.shiftKey ? 0.01 : 0.002;
                 const dx = e.key === 'ArrowLeft' ? -step : e.key === 'ArrowRight' ? step : 0;
                 const dy = e.key === 'ArrowUp' ? -step : e.key === 'ArrowDown' ? step : 0;
+                // The whole item stays on the page.
+                const within = (d, low, high) => Math.max(-low, Math.min(1 - high, d));
                 if (el.type === 'line') {
-                    el.x1 += dx; el.x2 += dx; el.y1 += dy; el.y2 += dy;
+                    const mx = within(dx, Math.min(el.x1, el.x2), Math.max(el.x1, el.x2));
+                    const my = within(dy, Math.min(el.y1, el.y2), Math.max(el.y1, el.y2));
+                    el.x1 += mx; el.x2 += mx; el.y1 += my; el.y2 += my;
                 } else {
-                    el.x = clamp01(el.x + dx);
-                    el.y = clamp01(el.y + dy);
+                    el.x += within(dx, el.x, el.x + (el.w || 0));
+                    el.y += within(dy, el.y, el.y + (el.h || 0));
                 }
             } else if (e.key === 'Enter' && el.type === 'text') {
                 e.preventDefault();
@@ -521,6 +538,7 @@ export const AnnotateTool = defineComponent({
                     </page-stage>
                     <p class="tool__note">
                         <template v-if="tool === 'text'">Click where the text should go</template>
+                        <template v-else-if="tool === 'place'">Click where the signature should go · Esc to stop</template>
                         <template v-else-if="tool === 'line'">Drag to draw a line</template>
                         <template v-else-if="tool !== 'select'">Drag on the page to draw · click for a default size</template>
                         <template v-else-if="mode === 'sign' && !elements.length">Click “Signature” to create one, then drag it into place</template>

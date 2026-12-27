@@ -83,7 +83,7 @@ const DocBar = defineComponent({
             <span class="docbar__meta">{{ doc.pageCount }} {{ doc.pageCount === 1 ? 'page' : 'pages' }}<span class="docbar__size"> · {{ formatSize(doc.size) }}</span></span>
             <span v-if="doc.edits" class="docbar__dot" title="Edited"></span>
             <div class="docbar__actions">
-                <n-button v-if="doc.edits" size="small" quaternary :disabled="!!store.state.busy" @click="store.undoEdit(doc.name)" title="Undo the last change">
+                <n-button v-if="doc.edits" size="small" quaternary :disabled="!!store.state.busy" @click="store.undoChange()" title="Undo the last change">
                     <template #icon><icon :d="ICONS.undo"/></template>Undo change
                 </n-button>
                 <n-button-group size="small" class="docbar__download">

@@ -13,16 +13,21 @@ export const CompressTool = defineComponent({
         const info = computed(() => store.docInfo);
 
         const apply = async () => {
-            const { name, size: before } = info.value;
+            const { name } = info.value;
+            let summary = null;
             result.value = null;
-            const bytes = await store.run('Compressing', async progress => compressPdf(await store.handler.freshDoc(name), level.value, progress));
-            if (!bytes) return;
-            if (bytes.length > before * 0.98) {
-                result.value = 'This PDF is already compact: nothing worth saving at this level.';
-                return;
-            }
-            const summary = `${formatSize(before)} → ${formatSize(bytes.length)} (${Math.round((1 - bytes.length / before) * 100)}% smaller)`;
-            if (await store.edit('Saving', async () => bytes, `Compressed · ${summary}`)) result.value = summary;
+            // One step, so pages added meanwhile wait their turn instead of being overwritten.
+            const done = await store.edit('Compressing', async (progress) => {
+                const before = store.handler.file(name).size;
+                const bytes = await compressPdf(await store.handler.freshDoc(name), level.value, progress);
+                if (bytes.length > before * 0.98) {
+                    result.value = 'This PDF is already compact: nothing worth saving at this level.';
+                    return null;
+                }
+                summary = `${formatSize(before)} → ${formatSize(bytes.length)} (${Math.round((1 - bytes.length / before) * 100)}% smaller)`;
+                return bytes;
+            }, () => `Compressed · ${summary}`);
+            if (done) result.value = summary;
         };
         return { store, info, level, levels: Object.entries(LEVELS), result, apply, formatSize, ICONS };
     },

@@ -7,11 +7,11 @@ export function useWindowListener(type, handler, options) {
     onBeforeUnmount(() => window.removeEventListener(type, handler, options));
 }
 
-// Keyboard shortcuts that leave text fields and sliders their own keys. Buttons are fine: a shortcut that also
+// Keyboard shortcuts that leave text fields and sliders their own keys, and stay quiet behind an open dialog. Buttons are fine: a shortcut that also
 // means something to a focused button (Enter) calls preventDefault.
 export function useKeydown(handler) {
     useWindowListener('keydown', (e) => {
-        if (e.defaultPrevented) return;
+        if (e.defaultPrevented || document.querySelector('.n-modal-mask')) return;
         const t = e.target;
         if (t instanceof Element && t.closest('input, textarea, select, [contenteditable], [role="slider"]')) return;
         handler(e);

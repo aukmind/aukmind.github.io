@@ -86,7 +86,7 @@ export const WatermarkTool = defineComponent({
             if (!image) return;
             if (mark.imageUrl) URL.revokeObjectURL(mark.imageUrl);
             mark.image = image;
-            mark.imageUrl = URL.createObjectURL(file.file);
+            mark.imageUrl = URL.createObjectURL(new Blob([image.bytes], { type: image.type === 'png' ? 'image/png' : 'image/jpeg' }));
         };
         onBeforeUnmount(() => mark.imageUrl && URL.revokeObjectURL(mark.imageUrl));
 

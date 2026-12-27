@@ -9,7 +9,7 @@ A PDF toolbox that runs entirely in the browser. Files are never uploaded: every
 | Organize | Organize | Reorder (drag), rotate, duplicate, delete and extract pages, add blank ones, split into several files (every N pages or by ranges); page numbers (six positions, formats, custom start, live preview); change how image pages were converted |
 | Edit | Edit | Text, boxes, ellipses, lines, highlights, white-out and images on top of pages, with undo |
 | | Crop | Page by page: crop, and the next page is ready with the same box; or crop all pages at once |
-| | Fill form | Fill text, checkbox, dropdown, list and radio fields right on the page (or as a list); optionally lock them in |
+| | Fill form | Fill text, checkbox, dropdown, list and radio fields right on the page (or as a list), preview the finished file; optionally lock them in |
 | Convert | Compress | Downscale and re-encode pictures (light, balanced, strong), drop unused data; text is untouched |
 | | From PDF | Save as JPG/PNG (screen, standard or print resolution), Markdown or plain text |
 | | To PDF | Images (JPG/PNG/WebP/GIF/BMP/AVIF/HEIC) or camera scans to one PDF, with page size, orientation and margins |
@@ -30,7 +30,7 @@ cd aukmind.github.io && python3 -m http.server
 # open http://localhost:8000/pdfmerge/
 ```
 
-Unit tests for the pure modules (page ranges, rotation geometry, Markdown extraction) use Node's built-in runner: `npm test`.
+`npm install`, then `npm test` runs everything with Node's built-in runner: the PDF logic (page ranges, geometry, forms, Markdown extraction) and `*.browser.test.mjs`, which click through the app in headless Chromium (needs network for the CDN libraries). `npm run test:unit` skips the browser.
 
 ## Layout
 

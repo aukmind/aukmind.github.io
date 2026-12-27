@@ -99,7 +99,7 @@ export const OrganizeTool = defineComponent({
         const extract = () => {
             const keys = new Set(selected.value);
             const range = pagesToRangeString(keysToPositions(board.value, selected.value)).replace(/\s+/g, '');
-            store.output('Extracting pages', `${baseName(name)}-pages-${range}.pdf`, compose(board.value.filter(i => keys.has(i.key)), { standalone: true }));
+            store.output('Extracting pages', `${baseName(name)}-${range.length > 40 ? `${keys.size}-pages` : `pages-${range}`}.pdf`, compose(board.value.filter(i => keys.has(i.key)), { standalone: true }));
         };
         const splitting = splitOptions();
         const split = () => store.run('Splitting', async (progress) => {
@@ -125,7 +125,7 @@ export const OrganizeTool = defineComponent({
         const { targetIndex, numberStyle, numberText } = useNumberPreview(numbers, displaySizes, numbered);
         // Unsaved reordering is applied in the same step, so page edits follow the board's order.
         const boardDoc = async () => (history.value.length
-            ? PDFLib.PDFDocument.load(await composePages(store.handler, name, board.value))
+            ? PDFLib.PDFDocument.load(await composePages(store.handler, name, board.value), { updateMetadata: false })
             : store.handler.freshDoc(name));
 
         const addNumbers = async () => {

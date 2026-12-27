@@ -55,9 +55,11 @@ export const CompareTool = defineComponent({
         const b = ref(null);
         // What the document is compared with: its version before your changes, or PDFs picked here. Never added to the document.
         const others = shallowRef([]);
+        let gone = false;
 
         const addOther = async (file) => {
             const name = await store.handler.add(file);
+            if (gone) return store.handler.remove(name);
             if (store.handler.info(name).status !== 'ok') {
                 store.handler.remove(name);
                 store.message.error(`Can't compare with ${file.name}: it's password-protected or damaged`);
@@ -73,7 +75,11 @@ export const CompareTool = defineComponent({
         const original = store.handler.original(a.value);
         const starting = ref(!!original);
         if (original) addOther(new File([original], `${baseName(a.value)} (before changes).pdf`, { type: PDF_MIME })).finally(() => { starting.value = false; });
-        onBeforeUnmount(() => others.value.forEach(name => store.handler.remove(name)));
+        onBeforeUnmount(() => {
+            gone = true;
+            textRun++;
+            others.value.forEach(name => store.handler.remove(name));
+        });
         const mode = ref('text');
         const onlyChanged = ref(true);
         const textPages = ref(null);
@@ -98,9 +104,14 @@ export const CompareTool = defineComponent({
                 if (mine !== textRun) return null;
                 let done = 0;
                 return mapLimit(Array.from({ length: total }, (_, i) => i + 1), 6, async (p) => {
+                    if (mine !== textRun) return null;
                     const parts = Diff.diffWordsWithSpace(await pageText(nameA, p), await pageText(nameB, p));
                     progress(++done / total);
                     return { page: p, parts, added: words(parts, 'added'), removed: words(parts, 'removed') };
+                }).catch((err) => {
+                    // Left, or picked another file, mid-way.
+                    if (mine === textRun) throw err;
+                    return null;
                 });
             });
             if (mine === textRun) textPages.value = result || [];
@@ -119,6 +130,10 @@ export const CompareTool = defineComponent({
                 const [ua, ub, ud] = await Promise.all([toUrl(ca, 'image/jpeg'), toUrl(cb, 'image/jpeg'), toUrl(canvas, 'image/png')]);
                 [ca, cb, canvas].forEach(releaseCanvas);
                 return { a: ua, b: ub, diff: ud, ratio };
+            }).catch((err) => {
+                if (gone) return;
+                console.error(err);
+                store.message.error(`Couldn't draw page ${p}`);
             });
         };
 

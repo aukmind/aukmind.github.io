@@ -22,6 +22,9 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 - **Opening a document lands in Organize** unless a tool was chosen first (landing card, or a link opened fresh — `state.toolChosen`). The hash also persists the last tool across reloads, so a reload doesn't count as choosing.
 - **Page numbers live only in Organize** (the standalone tool was removed; `#numbers` opens Organize with that panel).
 - **Fonts**: every text option uses `FontSelect` (`components/fonts.js`): PDF standard fonts, device fonts via `queryLocalFonts()` (Chromium only, permission once; auto-listed when already granted) and added .ttf/.otf files. Registry and bytes in `pdf/fonts.js`; `ops.fontLoader` embeds non-standard fonts as subsets through fontkit (lazy-loaded). Keys look like `device:<family>` / `file:<name>`.
+- **Fill form → Preview draws the real output**: `fillForm` runs on a copy and pdf.js renders it (`PageStage`'s `source`), so it can't differ from the download.
+- **Undo with unapplied work** writes that work first and then undoes it, so Redo brings it back. Closing a document can be undone with its whole history.
+- **To PDF's pictures live in the store** and survive switching tools; leaving the page warns until the PDF is made.
 - **Zoom in the page stage** (Crop, Edit, Sign, Redact): ctrl/⌘ + wheel (trackpad pinch), Safari gesture events, two-finger touch pinch and a −/%/+ pill; the page re-renders at the zoomed resolution (capped at 36 MP). Browser zoom is intercepted on the stage because it only stretched a low-res render.
 - **Header is one row**: tool icon, name and hint on the left, document on the right; slim 52 px app bar.
 - **Compare** compares the document with its version before your changes, or a PDF picked inside the tool (never appended).
@@ -59,6 +62,10 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 - **Reordering edits the original in place** (`structure.js` `rearrange`): a fresh document would lose the form, bookmarks and metadata. pdf-lib writes every object it parsed, so deleted pages must be blanked, unhooked (fields, bookmarks, structure tree) and swept with `dropUnreachable`, or their contents stay in the file.
 - **pdf-lib `copyPages` gives links a hidden copy of their target page** and forgets the form: `appendPages` redirects the links and adopts the fields (renamed on a clash).
 - **pdf-lib's `form.flatten()` draws hidden fields** (a form's own sums) and fails on fields without a page: use `flattenForm` in `forms.js`.
+- **One checkbox field can hold several boxes with different states** (Yes / No), and pdf-lib only knows the first: it lit both and saved "No" as "Yes". Choices go through `describeChoice` / `toggleChoice` / `setChoice` in `forms.js`, keyed by each box's own state; never `isChecked()` / `check()`.
+- **Dropdowns store a code and show a label**; pdf-lib writes the label. `setList` puts the code back after the looks are drawn.
+- **Read the document inside `store.edit` / `store.run`, not before**: operations queue, and pages can be added in between.
+- **Tools with `keepsState` outlive page count changes**: compute the count, don't copy it in `setup()`.
 - **emscripten's `callMain` changes the array it's given**: pass a copy, or a second run gets broken arguments.
 - **Starting a pdf.js worker takes ~0.5 s** and every edit reopens the file: `openPdf` shares one.
 - **Always open pdf.js documents with `openPdf`**: 3.11 runs code from crafted fonts unless `isEvalSupported` is false (CVE-2024-4367), and needs the cmaps for some CJK files.
@@ -79,7 +86,7 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 ## Running and testing
 
 - Serve the site root so `/shared/` resolves: `cd aukmind.github.io && python3 -m http.server`, open `/pdfmerge/`.
-- `npm test` runs `node:test` on the pure modules (ranges, geometry, markdown). Anything touching pdf-lib/pdf.js is verified in a browser.
+- `npm test` runs unit tests (ranges, geometry, markdown, forms) and headless browser tests (`forms.browser`, `app.browser`; helpers in `tests/browser.mjs`, PDFs built in `tests/fixtures.mjs`). `npm run test:unit` skips the browser. A bug fixed here gets a test that fails without the fix.
 - Browser checks are done with the Claude-in-Chrome tools in a dedicated tab (the user may be using another tab of the same window — never drive theirs). Stub `window.saveAs` to capture downloads instead of writing files.
 
 ## Conventions

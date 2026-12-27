@@ -1,8 +1,9 @@
 import { canvasToBlob } from '../pdf/handler.js';
 import { cssFont } from '../pdf/fonts.js';
 import { FontSelect } from './fonts.js';
+import { decodable } from '../pdf/heic.js';
 
-const { defineComponent, ref, watch, nextTick } = Vue;
+const { defineComponent, inject, ref, watch, nextTick } = Vue;
 
 const SCRIPT_FONTS = ['"Caveat"', '"Dancing Script"', '"Great Vibes"'];
 const INKS = [{ color: '#111827', label: 'Black ink' }, { color: '#1d4ed8', label: 'Blue ink' }];
@@ -35,6 +36,7 @@ export const SignaturePad = defineComponent({
     props: { show: { type: Boolean, default: false } },
     emits: ['update:show', 'done'],
     setup(props, { emit }) {
+        const store = inject('store');
         const tab = ref('draw');
         const ink = ref(INKS[0].color);
         const canvas = ref(null);
@@ -116,7 +118,7 @@ export const SignaturePad = defineComponent({
         };
 
         const uploadCanvas = async () => {
-            const bitmap = await createImageBitmap(upload.value);
+            const bitmap = await createImageBitmap(await decodable(upload.value));
             const scale = Math.min(1, 1200 / bitmap.width);
             const c = document.createElement('canvas');
             c.width = Math.round(bitmap.width * scale);
@@ -145,9 +147,15 @@ export const SignaturePad = defineComponent({
         const canSave = () => tabs[tab.value].ready();
 
         const save = async () => {
-            const source = await tabs[tab.value].source();
+            let source;
+            try {
+                source = await tabs[tab.value].source();
+            } catch (err) {
+                console.error(err);
+                return store.message.error('This picture can\'t be read. Try a JPG or PNG');
+            }
             const trimmed = trimCanvas(source);
-            if (!trimmed) return;
+            if (!trimmed) return store.message.warning('No signature found in this picture');
             const blob = await canvasToBlob(trimmed, 'image/png');
             emit('done', {
                 bytes: new Uint8Array(await blob.arrayBuffer()),

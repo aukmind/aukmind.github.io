@@ -2,7 +2,7 @@ import { geometryOfPage, toDisplayRect } from './geometry.js';
 import { dropUnreachable } from './structure.js';
 
 const {
-    PDFName, PDFDict, PDFArray, PDFStream, PDFRef, PDFBool, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup,
+    PDFName, PDFDict, PDFArray, PDFStream, PDFRef, PDFBool, PDFHexString, PDFTextField, PDFCheckBox, PDFDropdown, PDFOptionList, PDFRadioGroup,
     pushGraphicsState, popGraphicsState, concatTransformationMatrix, drawObject,
 } = PDFLib;
 const N = (key) => PDFName.of(key);
@@ -10,18 +10,75 @@ const N = (key) => PDFName.of(key);
 // Annotation flags Hidden (2) and NoView (32): fields a form uses for its own sums, never shown.
 const isHidden = (dict) => !!((dict.lookup(N('F'))?.asNumber?.() || 0) & 34);
 
+const OFF = N('Off');
+
+// One name per widget: the state that turns it on. Boxes of one field can have different ones ("Yes" / "No"), and then
+// only one is on at a time, checkbox or radio alike. pdf-lib only looks at a checkbox's first box.
+function onStates(field) {
+    const fallback = field instanceof PDFCheckBox ? N('Yes') : null;
+    return field.acroField.getWidgets().map(widget => widget.getOnValue() ?? fallback);
+}
+
+function describeChoice(field, type) {
+    const { acroField } = field;
+    const names = onStates(field);
+    const labels = acroField.getExportValues() || [];
+    const stored = acroField.V();
+    // Some writers only mark the box itself and leave the field without a value.
+    const on = stored instanceof PDFName ? stored : acroField.getWidgets().map(w => w.getAppearanceState()).find((s, i) => s && s === names[i]);
+    const states = names.map(state => state?.decodeText() ?? null);
+    const options = states
+        .map((value, i) => ({ value, label: labels[i]?.decodeText() || value }))
+        .filter((o, i) => o.value !== null && states.indexOf(o.value) === i);
+    return { type, states, options, value: names.includes(on) ? on.decodeText() : null };
+}
+
+// For checkboxes and radios, a field's value is the state that is on, or null. index = the widget's number.
+export const isChoiceOn = (field, value, index) => value !== null && field.states[index] === value;
+export const toggleChoice = (field, value, index) => (isChoiceOn(field, value, index) ? null : field.states[index]);
+
+function setChoice(field, value) {
+    const names = onStates(field);
+    const on = names.find(state => state && state.decodeText() === value) ?? OFF;
+    field.acroField.dict.set(N('V'), on);
+    field.acroField.getWidgets().forEach((widget, i) => widget.setAppearanceState(names[i] === on ? on : OFF));
+}
+
+// Lists can store a code ("BE") and show a label ("Belgium"); pdf-lib reads and writes one as the other.
+const listOptions = (field) => field.acroField.getOptions()
+    .map(({ value, display }) => ({ value: value.decodeText(), label: (display || value).decodeText() }))
+    .filter((o, i, all) => all.findIndex(x => x.value === o.value) === i);
+
+// pdf-lib draws the stored value, so store the labels until the looks are drawn. Returns what puts the codes in place.
+function setList(field, value) {
+    const wanted = [value ?? []].flat();
+    if (!wanted.length) return field.clear();
+    const options = listOptions(field);
+    field.select(wanted.map(v => options.find(o => o.value === v)?.label ?? v));
+    return () => {
+        const codes = wanted.map(v => PDFHexString.fromText(v));
+        field.acroField.dict.set(N('V'), codes.length === 1 ? codes[0] : field.doc.context.obj(codes));
+    };
+}
+
 function describe(field) {
     const base = { name: field.getName(), readOnly: field.isReadOnly() };
     if (field instanceof PDFTextField) return { ...base, type: 'text', value: field.getText() || '', multiline: field.isMultiline(), maxLength: field.getMaxLength(), password: field.isPassword() };
-    if (field instanceof PDFCheckBox) return { ...base, type: 'checkbox', value: field.isChecked() };
-    if (field instanceof PDFDropdown) return { ...base, type: 'select', options: field.getOptions(), value: field.getSelected()[0] ?? null };
-    if (field instanceof PDFOptionList) return { ...base, type: 'multiselect', options: field.getOptions(), value: field.getSelected() };
-    if (field instanceof PDFRadioGroup) return { ...base, type: 'radio', options: field.getOptions(), value: field.getSelected() ?? null };
+    if (field instanceof PDFCheckBox) return { ...base, ...describeChoice(field, 'checkbox') };
+    if (field instanceof PDFDropdown || field instanceof PDFOptionList) {
+        const options = listOptions(field);
+        const selected = field.getSelected().map(s => (options.find(o => o.value === s) ?? options.find(o => o.label === s))?.value ?? s);
+        // An answer typed in rather than picked.
+        for (const value of selected) if (!options.some(o => o.value === value)) options.push({ value, label: value });
+        const many = field instanceof PDFOptionList && field.isMultiselect();
+        return { ...base, type: many ? 'multiselect' : 'select', options, value: many ? selected : selected[0] ?? null };
+    }
+    if (field instanceof PDFRadioGroup) return { ...base, ...describeChoice(field, 'radio') };
     return { ...base, type: 'unsupported' };
 }
 
 // Every field with where it shows: places = [{ page, rect, index }], rect normalized as displayed, index = the widget's
-// number (a radio button's option). One unreadable field (rich text, odd widgets) is skipped, not the whole form.
+// number. One unreadable field (rich text, odd widgets) is skipped, not the whole form.
 export function readFormFields(doc) {
     const pageOf = new Map();
     const pages = doc.getPages();
@@ -41,6 +98,18 @@ export function readFormFields(doc) {
             console.warn('Unreadable form field', err);
             return { name: field.getName(), type: 'unsupported', places: [] };
         }
+    });
+}
+
+// Answers aren't part of a page's text: the boxes of the fields whose answer contains `query`, spaces and case ignored.
+export function findInFields(doc, query) {
+    const plain = (s) => String(s ?? '').replace(/\s+/g, '').toLowerCase();
+    const needle = plain(query);
+    if (!needle || !doc.catalog.get(N('AcroForm'))) return [];
+    return readFormFields(doc).flatMap((f) => {
+        if (!['text', 'select', 'multiselect'].includes(f.type)) return [];
+        const shown = f.type === 'text' ? [f.value] : f.options.filter(o => [f.value].flat().includes(o.value)).map(o => o.label);
+        return shown.some(v => plain(v).includes(needle)) ? f.places.map(({ page, rect }) => ({ page, rect })) : [];
     });
 }
 
@@ -102,20 +171,21 @@ function drawAppearance(page, widget) {
 // values: only the fields that changed, so untouched ones keep the look the form's author gave them.
 export async function fillForm(doc, values, flatten) {
     const form = doc.getForm();
+    const codes = [];
     for (const [name, value] of Object.entries(values)) {
         const field = form.getField(name);
         if (field.isReadOnly()) continue;
         if (field instanceof PDFTextField) field.setText(value || undefined);
-        else if (field instanceof PDFCheckBox) value ? field.check() : field.uncheck();
-        else if (field instanceof PDFDropdown) value ? field.select(value) : field.clear();
-        else if (field instanceof PDFOptionList) value?.length ? field.select(value) : field.clear();
-        else if (field instanceof PDFRadioGroup) value ? field.select(value) : field.clear();
+        else if (field instanceof PDFCheckBox || field instanceof PDFRadioGroup) setChoice(field, value);
+        else if (field instanceof PDFDropdown || field instanceof PDFOptionList) codes.push(setList(field, value));
     }
     try {
         form.updateFieldAppearances();
+        codes.forEach(store => store?.());
     } catch (err) {
         if (!/cannot encode/i.test(err.message)) throw err;
         if (flatten) throw new Error('Some answers use characters the form\'s font can\'t draw, so they can\'t be locked in. Turn off "Lock fields after filling"');
+        codes.forEach(store => store?.());
         // The values are stored; the reader that opens the file draws them with its own fonts.
         form.acroForm.dict.set(N('NeedAppearances'), PDFBool.True);
         return doc.save({ updateFieldAppearances: false });

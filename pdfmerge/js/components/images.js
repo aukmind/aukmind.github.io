@@ -6,7 +6,7 @@ import { canvasToBlob, releaseCanvas } from '../pdf/handler.js';
 import { isImage } from '../store.js';
 import { mapLimit } from '../util.js';
 
-const { defineComponent, inject, ref, reactive, watch, onBeforeUnmount, nextTick } = Vue;
+const { defineComponent, inject, ref, reactive, computed, watch, onBeforeUnmount, nextTick } = Vue;
 
 // Small JPEG preview so a stack of 12 MP photos doesn't keep full-size bitmaps alive in the grid.
 async function previewUrl(file) {
@@ -145,7 +145,8 @@ export const ImagesTool = defineComponent({
     props: { mode: { type: String, required: true } },
     setup(props) {
         const store = inject('store');
-        const images = ref([]);
+        // Lives in the store: looking at another tool must not throw the pictures away.
+        const images = computed({ get: () => store.state.imageLists[props.mode], set: (list) => { store.state.imageLists[props.mode] = list; } });
         const grid = ref(null);
         const cameraOpen = ref(false);
         const options = reactive({
@@ -159,8 +160,13 @@ export const ImagesTool = defineComponent({
             for (const file of files.filter(isImage)) {
                 images.value.push({ id: nextId++, file, url: null, rotation: 0, enhanced });
                 const item = images.value.at(-1);
-                previewUrl(file).then(url => { item.url = url; }).catch(err => console.error('Preview failed', err));
+                previewUrl(file).then(url => { item.url = url; }).catch((err) => {
+                    console.error('Preview failed', err);
+                    store.message.error(`Couldn't read ${file.name}`);
+                    images.value = images.value.filter(i => i.id !== item.id);
+                });
             }
+            store.state.imagesUnsaved = true;
         };
         const onCapture = (file, cleaned) => add([file], cleaned);
 
@@ -170,7 +176,10 @@ export const ImagesTool = defineComponent({
 
         const upload = useUpload(files => add(files));
 
-        const rotate = (img) => { img.rotation = (img.rotation + 90) % 360; };
+        const rotate = (img) => {
+            img.rotation = (img.rotation + 90) % 360;
+            store.state.imagesUnsaved = true;
+        };
         const remove = (img) => {
             if (img.url) URL.revokeObjectURL(img.url);
             images.value = images.value.filter(i => i !== img);
@@ -179,10 +188,13 @@ export const ImagesTool = defineComponent({
         useSortable(grid, (from, to) => {
             const [moved] = images.value.splice(from, 1);
             images.value.splice(to, 0, moved);
+            store.state.imagesUnsaved = true;
         });
-        onBeforeUnmount(() => images.value.forEach(i => i.url && URL.revokeObjectURL(i.url)));
 
-        const create = () => store.output('Creating PDF', props.mode === 'scan' ? 'scan.pdf' : 'images.pdf', async (progress) => {
+        const create = async () => {
+            if (await writePdf()) store.state.imagesUnsaved = false;
+        };
+        const writePdf = () => store.output('Creating PDF', props.mode === 'scan' ? 'scan.pdf' : 'images.pdf', async (progress) => {
             let done = 0;
             const prepared = await mapLimit(images.value, 3, async (img) => {
                 const result = await prepareImage(img.file, { rotation: img.rotation, enhance: options.enhance && !img.enhanced });
