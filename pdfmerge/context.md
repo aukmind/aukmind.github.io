@@ -65,12 +65,13 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 - **One checkbox field can hold several boxes with different states** (Yes / No), and pdf-lib only knows the first: it lit both and saved "No" as "Yes". Choices go through `describeChoice` / `toggleChoice` / `setChoice` in `forms.js`, keyed by each box's own state; never `isChecked()` / `check()`.
 - **Dropdowns store a code and show a label**; pdf-lib writes the label. `setList` puts the code back after the looks are drawn.
 - **pdf-lib believes what a file says about itself** and throws, or loses content, where viewers cope: `tidy.js` puts every parsed document in order (page tree, boxes, fields, self-containing drawings, unparsed objects). Parse through `handler.js`, not `PDFDocument.load`, or the fix is missing.
+- **pdf.js multiplies sizes by `UserUnit`** (a page's print scale), pdf-lib doesn't: size pages with `viewportOf`, never `page.getViewport`.
 - **A stuck page blocks the shared pdf.js worker** for every document: `_withPage` replaces the worker after 90 s and the page shows "No preview".
 - **Read the document inside `store.edit` / `store.run`, not before**: operations queue, and pages can be added in between.
 - **Tools with `keepsState` outlive page count changes**: compute the count, don't copy it in `setup()`.
 - **emscripten's `callMain` changes the array it's given**: pass a copy, or a second run gets broken arguments.
 - **Starting a pdf.js worker takes ~0.5 s** and every edit reopens the file: `openPdf` shares one.
-- **Always open pdf.js documents with `openPdf`**: 3.11 runs code from crafted fonts unless `isEvalSupported` is false (CVE-2024-4367), and needs the cmaps for some CJK files.
+- **Always open pdf.js documents with `openPdf`** and close them with `closePdf`: it needs the cmaps for some CJK files and the WASM decoders for scans. The version lives in `/shared/pdfjs.js`, used by the image toolbox too, and in the preload in `index.html`; run `npm run test:corpora` after changing it.
 - **pdf-lib `copyPages` follows links into other pages**, leaking content of pages that were "removed" or redacted. `copySource` blanks unused pages first; keep using it.
 - **pdf-lib "loads" junk without error** (no page tree); `add()` checks `getPageCount()`.
 - **The qpdf-wasm build cannot repair damaged files**; Repair uses pdf-lib re-save, then pdf.js rasterization as fallback.

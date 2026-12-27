@@ -1,6 +1,6 @@
 import { PageStage, PageNav, boxStyle, useKeydown } from './shared.js';
 import { readFormFields, fillForm, isChoiceOn, toggleChoice } from '../pdf/forms.js';
-import { openPdf, renderPageUrl } from '../pdf/handler.js';
+import { openPdf, closePdf, renderPageUrl } from '../pdf/handler.js';
 
 const { defineComponent, inject, ref, shallowRef, reactive, computed, watch, onBeforeUnmount } = Vue;
 
@@ -65,7 +65,7 @@ export const FormsTool = defineComponent({
             previewRun++;
             preview.value = null;
             previewError.value = '';
-            previewPdf?.then(pdf => pdf.destroy(), () => {});
+            previewPdf?.then(closePdf, () => {});
             previewPdf = null;
         };
         const openPreview = async () => {

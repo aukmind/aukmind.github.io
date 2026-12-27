@@ -2,32 +2,27 @@ import { geometryOfPage } from './geometry.js';
 import { imageTagOf } from './ops.js';
 import { mapLimit } from '../util.js';
 import { tidy } from './tidy.js';
+import { pdfjs, PDF_OPTIONS } from '/shared/pdfjs.js';
 
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
 const STUCK_AFTER = globalThis.pdfStuckAfter ?? 90_000; // tests don't wait that long
 
-const PDFJS_DATA = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
-
 export const PDF_MIME = 'application/pdf';
 
-// isEvalSupported: a crafted font could run code in this page otherwise (CVE-2024-4367, fixed only in pdf.js 4.2).
-// The cmaps and fonts are for files that rely on them instead of embedding theirs (common in CJK documents).
 // One worker for every document: starting one takes half a second, and each edit reopens the file.
 let worker = null;
 function sharedWorker() {
     if (!worker || worker.destroyed) {
-        worker = new pdfjsLib.PDFWorker({ name: 'aukmind' });
+        worker = new pdfjs.PDFWorker({ name: 'aukmind' });
         worker.lost = new Promise((_, reject) => { worker.lose = () => reject(new Error('Worker lost')); });
         worker.lost.catch(() => {});
     }
     return worker;
 }
 export function openPdf(data) {
-    return pdfjsLib.getDocument({
-        data, worker: sharedWorker(), isEvalSupported: false, cMapUrl: `${PDFJS_DATA}cmaps/`, cMapPacked: true, standardFontDataUrl: `${PDFJS_DATA}standard_fonts/`,
-    }).promise;
+    return pdfjs.getDocument({ data, worker: sharedWorker(), ...PDF_OPTIONS }).promise;
 }
+export const closePdf = (pdf) => pdf?.loadingTask.destroy();
 
 // updateMetadata would stamp pdf-lib's name and today's date into every file opened.
 // The document, and the bytes that describe it: other than the given ones when it had to be put in order.
@@ -49,7 +44,7 @@ export async function drawable(bytes, count) {
     } catch {
         return false;
     } finally {
-        pdf?.destroy();
+        closePdf(pdf);
     }
 }
 
@@ -188,7 +183,7 @@ export class PDFHandler {
             if (page <= keepPages) thumbnails.set(page, url);
             else URL.revokeObjectURL(url);
         }
-        item.pdfPromise?.then(pdf => pdf.destroy(), () => {});
+        item.pdfPromise?.then(closePdf, () => {});
         Object.assign(item, {
             file, doc, status: doc ? 'ok' : item.status, generation: item.generation + 1,
             pdfPromise: null, rewritten: null, thumbnails, texts: new Map(), geometries: null, imageTags: null,
@@ -200,7 +195,7 @@ export class PDFHandler {
         if (!item) return;
         item.removed = true;
         for (const url of item.thumbnails.values()) URL.revokeObjectURL(url);
-        item.pdfPromise?.then(pdf => pdf.destroy(), () => {});
+        item.pdfPromise?.then(closePdf, () => {});
         this.items.delete(name);
         this.order = this.order.filter(n => n !== name);
     }
@@ -274,8 +269,8 @@ export class PDFHandler {
         const item = this._require(name);
         if (item.texts.has(pageNumber)) return item.texts.get(pageNumber);
         const page = await (await this._pdf(name)).getPage(pageNumber);
-        const reading = page.getViewport({ scale: 1, rotation: 0 });
-        const shown = page.getViewport({ scale: 1 });
+        const reading = viewportOf(page, { rotation: 0 });
+        const shown = viewportOf(page);
         // One page of garbage must not cost the text of all the others.
         const content = await page.getTextContent().catch((err) => {
             console.warn(`No text from page ${pageNumber}`, err);
@@ -284,7 +279,7 @@ export class PDFHandler {
         const items = content.items
             .filter(run => run.str !== undefined)
             .map(run => {
-                const t = pdfjsLib.Util.transform(reading.transform, run.transform);
+                const t = pdfjs.Util.transform(reading.transform, run.transform);
                 return {
                     str: run.str,
                     x: t[4],
@@ -293,7 +288,7 @@ export class PDFHandler {
                     width: run.width,
                     eol: run.hasEOL,
                     font: content.styles[run.fontName]?.fontFamily,
-                    display: pdfjsLib.Util.transform(shown.transform, run.transform),
+                    display: pdfjs.Util.transform(shown.transform, run.transform),
                 };
             });
         const result = { width: reading.width, height: reading.height, displayWidth: shown.width, displayHeight: shown.height, items };
@@ -448,9 +443,14 @@ function runBox(run, fromChar, toChar, displayWidth, displayHeight) {
 const MAX_CANVAS_SIDE = 16384;
 const MAX_CANVAS_AREA = 1e8;
 
+// In the page's own units, as pdf-lib counts: pdf.js multiplies by UserUnit, a page's print scale.
+export function viewportOf(page, { scale = 1, ...options } = {}) {
+    return page.getViewport({ scale: scale / (page.userUnit || 1), ...options });
+}
+
 export async function renderPageToCanvas(page, scale) {
-    const full = page.getViewport({ scale: 1 });
-    const viewport = page.getViewport({ scale: Math.min(scale, MAX_CANVAS_SIDE / Math.max(full.width, full.height), Math.sqrt(MAX_CANVAS_AREA / (full.width * full.height))) });
+    const full = viewportOf(page);
+    const viewport = viewportOf(page, { scale: Math.min(scale, MAX_CANVAS_SIDE / Math.max(full.width, full.height), Math.sqrt(MAX_CANVAS_AREA / (full.width * full.height))) });
     const canvas = document.createElement('canvas');
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);

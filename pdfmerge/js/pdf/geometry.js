@@ -90,5 +90,6 @@ export function visibleBox(media, crop) {
 
 // Geometry of a pdf-lib page as pdf.js displays it (crop box, /Rotate applied).
 export function geometryOfPage(page) {
-    return pageGeometry(visibleBox(page.getMediaBox(), page.getCropBox()), page.getRotation().angle);
+    const scale = page.node.lookup(PDFLib.PDFName.of('UserUnit'))?.asNumber?.();
+    return { ...pageGeometry(visibleBox(page.getMediaBox(), page.getCropBox()), page.getRotation().angle), userUnit: scale > 0 ? scale : 1 };
 }

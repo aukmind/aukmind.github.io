@@ -153,3 +153,20 @@ test('an answer far down a list box is drawn, and the list is stored whole', asy
     assert.deepEqual(field.getSelected(), ['Item 25']);
     assert.equal(field.acroField.dict.lookup(N('TI')).asNumber(), 24);
 });
+
+test('locking a form keeps its answers above a drawn background', async () => {
+    const square = `<< /Type /Annot /Subtype /Square /Rect [0 0 90 90] /AP << /N 9 0 R >> >>`;
+    const { doc } = await open(pdf({
+        3: page('/Annots [5 0 R 4 0 R 6 0 R]'), 4: '<< /Type /Annot /Subtype /Widget /FT /Tx /T (t) /Rect [10 10 80 30] >>',
+        5: square, 6: square.replace('0 0 90 90', '100 100 150 150'), 9: LOOK,
+    }, '/AcroForm << /Fields [4 0 R] >>'));
+    const after = await load(await fillForm(doc, { t: 'Hi' }, true));
+    const left = after.getPage(0).node.Annots().asArray().map(ref => after.context.lookup(ref));
+    assert.deepEqual(left.map(a => a.lookup(N('Rect')).asRectangle().x), [100], 'only the square under the field is drawn in');
+    assert.equal(after.getPage(0).node.Resources().lookup(N('XObject')).keys().length, 2);
+});
+
+test('a page scale is read, and odd ones ignored', async () => {
+    const unit = async (value) => geometryOfPage((await open(pdf({ 3: page(`/UserUnit ${value}`) }))).doc.getPage(0)).userUnit;
+    assert.deepEqual([await unit(2.5), await unit(0), await unit('/No')], [2.5, 1, 1]);
+});

@@ -146,6 +146,16 @@ export function findInFields(doc, query) {
     });
 }
 
+function overlap(a, b) {
+    const [p, q] = [a, b].map((annot) => {
+        const rect = annot.lookup(N('Rect'));
+        if (!(rect instanceof PDFArray) || rect.size() !== 4) return null;
+        const { x, y, width, height } = rect.asRectangle();
+        return [Math.min(x, x + width), Math.min(y, y + height), Math.max(x, x + width), Math.max(y, y + height)];
+    });
+    return !!p && !!q && p[0] < q[2] && q[0] < p[2] && p[1] < q[3] && q[1] < p[3];
+}
+
 // Draws each visible field's look onto its page and drops the form. (pdf-lib's own flatten also draws hidden fields,
 // and gives up on fields whose page it can't find.)
 export function flattenForm(doc) {
@@ -153,11 +163,17 @@ export function flattenForm(doc) {
         const annots = page.node.Annots();
         if (!annots) continue;
         const draw = [];
+        const covered = [];
         for (let i = annots.size() - 1; i >= 0; i--) {
-            const widget = annots.lookup(i);
-            if (!(widget instanceof PDFDict) || widget.lookup(N('Subtype')) !== N('Widget')) continue;
+            const annot = annots.lookup(i);
+            if (!(annot instanceof PDFDict)) continue;
+            const isField = annot.lookup(N('Subtype')) === N('Widget');
+            // Annotations sit on top of the page: a drawn background would now hide the fields above it, so it goes along.
+            if (!isField && !(annot.get(N('AP')) && !isHidden(annot) && covered.some(field => overlap(field, annot)))) continue;
             annots.remove(i);
-            if (!isHidden(widget)) draw.unshift(widget);
+            if (isHidden(annot)) continue;
+            draw.unshift(annot);
+            covered.push(annot);
         }
         for (const widget of draw) drawAppearance(page, widget);
     }

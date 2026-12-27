@@ -29,7 +29,7 @@ const ExportImages = defineComponent({
                 const files = [];
                 for (const [i, p] of pages.value.entries()) {
                     const g = store.handler.geometry(name, p);
-                    let scale = dpi.value / 72;
+                    let scale = (dpi.value / 72) * g.userUnit;
                     scale = Math.min(scale, Math.sqrt(MAX_PIXELS / (g.width * g.height)));
                     const canvas = await store.handler.renderCanvas(name, p, scale);
                     files.push({ name: `${base}-page-${String(p).padStart(String(count).length, '0')}.${format.value}`, blob: await canvasToBlob(canvas, type, 0.92) });

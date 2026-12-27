@@ -1,5 +1,5 @@
 // Runs in the browser: puts one PDF through the app's own code. Returns what went wrong, as { step: message }.
-import { PDFHandler, openPdf, renderPageToCanvas, releaseCanvas } from '../js/pdf/handler.js';
+import { PDFHandler, openPdf, closePdf, viewportOf, renderPageToCanvas, releaseCanvas } from '../js/pdf/handler.js';
 import { composePages, appendDocuments, addPageNumbers, cropPages, redact, repairPdf } from '../js/pdf/ops.js';
 import { readFormFields, fillForm, toggleChoice } from '../js/pdf/forms.js';
 import { compressPdf } from '../js/pdf/compress.js';
@@ -10,7 +10,7 @@ const load = (bytes) => PDFLib.PDFDocument.load(bytes, { updateMetadata: false }
 
 async function draw(pdf, number) {
     const page = await pdf.getPage(number);
-    const { width, height } = page.getViewport({ scale: 1 });
+    const { width, height } = viewportOf(page);
     return shoot(await renderPageToCanvas(page, SIDE / Math.max(width, height)));
 }
 
@@ -22,7 +22,7 @@ function shoot(canvas) {
 
 async function withPdf(bytes, fn) {
     const pdf = await openPdf(bytes.slice());
-    try { return await fn(pdf); } finally { pdf.destroy(); }
+    try { return await fn(pdf); } finally { closePdf(pdf); }
 }
 
 // Pages redrawn as pictures blur at the edges: compare averages of 6 x 6 blocks instead of pixels.
@@ -88,7 +88,7 @@ window.torture = async (url, password = '') => {
     await step('open', () => withPdf(start, async (pdf) => {
         if (pdf.numPages !== count) return `pdf.js sees ${pdf.numPages} pages, pdf-lib ${count}`;
         for (let p = 1; p <= Math.min(count, 5); p++) {
-            const v = (await pdf.getPage(p)).getViewport({ scale: 1 });
+            const v = viewportOf(await pdf.getPage(p));
             const g = handler.geometry(name, p);
             if (Math.abs(v.width - g.width) > 1 || Math.abs(v.height - g.height) > 1) return `page ${p} is ${v.width}x${v.height}, the overlay thinks ${g.width}x${g.height}`;
         }
@@ -100,7 +100,7 @@ window.torture = async (url, password = '') => {
     // Redacted pages are pictures: draw both large and shrink them, or hairlines count as a difference.
     const large = async (bytes) => withPdf(bytes, async (pdf) => {
         const page = await pdf.getPage(1);
-        const { width, height } = page.getViewport({ scale: 1 });
+        const { width, height } = viewportOf(page);
         const canvas = await renderPageToCanvas(page, Math.min(2, 2400 / Math.max(width, height)));
         const small = Object.assign(document.createElement('canvas'), { width: Math.max(6, Math.round(canvas.width / 6)), height: Math.max(6, Math.round(canvas.height / 6)) });
         const ctx = small.getContext('2d');
@@ -131,7 +131,7 @@ window.torture = async (url, password = '') => {
         const g = handler.geometry(name, 1);
         const bytes = await cropPages(await handler.freshDoc(name), { x: 0.1, y: 0.2, w: 0.5, h: 0.4 }, [1]);
         return withPdf(bytes, async (pdf) => {
-            const v = (await pdf.getPage(1)).getViewport({ scale: 1 });
+            const v = viewportOf(await pdf.getPage(1));
             return Math.abs(v.width - g.width * 0.5) > 1 || Math.abs(v.height - g.height * 0.4) > 1 ? `cropped to ${v.width}x${v.height} from ${g.width}x${g.height}` : null;
         });
     });

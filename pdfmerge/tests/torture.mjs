@@ -67,6 +67,8 @@ for (const [file, { problems }] of bad) for (const [step, message] of Object.ent
 for (const [what, list] of Object.entries(groups).sort((a, b) => b[1].length - a[1].length)) console.log(`${String(list.length).padStart(4)}  ${what}  [${list.slice(0, 3).join(', ')}]`);
 const status = {};
 for (const { info } of Object.values(report)) { const s = info.refused ? `refused: ${info.refused}` : info.status; status[s] = (status[s] || 0) + 1; }
+const cured = Object.keys(report).map(f => path.basename(f)).filter(f => known[f] && !failing.some(([file]) => path.basename(file) === f));
+if (cured.length) console.log(`Listed as known but fine now: ${cured.join(', ')}`);
 console.log(status, `${files.length} files, ${bad.length} with problems, ${failing.length - bad.length} known`);
 if (opt('--out')) writeFileSync(opt('--out'), JSON.stringify(report, null, 1));
 process.exitCode = bad.length ? 1 : 0;

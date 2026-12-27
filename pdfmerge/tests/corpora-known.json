@@ -1,8 +1,7 @@
 {
   "pdfium": {
     "bug_1646.pdf": "heavy on purpose: every step works, together they pass the time limit",
-    "bug_451265.pdf": "pdf.js 3.11 throws on this page: the app shows No preview (a pattern that contains itself)",
-    "bug_509964646.pdf": "pdf.js 3.11 throws on this page: the app shows No preview (a pattern that contains itself)"
+    "bug_509964646.pdf": "pdf.js 6.5 throws on this page: the app shows No preview (a pattern that contains itself)"
   },
   "qpdf": {
     "inline-images-ii-all.pdf": "heavy on purpose: every step works, together they pass the time limit",
@@ -15,26 +14,18 @@
     "issue12841_reduced.pdf": "heavy on purpose: every step works, together they pass the time limit",
     "issue5567.pdf": "heavy on purpose: every step works, together they pass the time limit",
     "perf_structure_transfer_functions.pdf": "heavy on purpose: every step works, together they pass the time limit",
-    "axial_shading_many_inputs.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "bitmap-symbol-context-reuse.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "bitmap-symbol-texthuffrefinecustom.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "bomb_giant.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "bug2099432_w.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "bug2099432_w2.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "issue16263.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "issue19517.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "issue22630.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "issue_cmap12.pdf": "pdf.js 3.11 never finishes this page: the app gives up on it and shows No preview",
-    "issue17554.pdf": "pdf.js 3.11 throws on this page: the app shows No preview",
-    "issue17848.pdf": "pdf.js 3.11 throws on this page: the app shows No preview",
-    "operator_list_cycle.pdf": "pdf.js 3.11 throws on this page: the app shows No preview",
-    "transfer_maps.pdf": "pdf.js 3.11 throws on this page: the app shows No preview",
-    "type3_glyph_error.pdf": "pdf.js 3.11 throws on this page: the app shows No preview",
+    "bug2099432_w.pdf": "pdf.js 6.5 never finishes this page: the app gives up on it and shows No preview",
+    "bug2099432_w2.pdf": "pdf.js 6.5 never finishes this page: the app gives up on it and shows No preview",
+    "issue16263.pdf": "pdf.js 6.5 never finishes this page: the app gives up on it and shows No preview",
+    "issue19517.pdf": "pdf.js 6.5 never finishes this page: the app gives up on it and shows No preview",
+    "issue22630.pdf": "pdf.js 6.5 never finishes this page: the app gives up on it and shows No preview",
+    "type3_glyph_error.pdf": "pdf.js 6.5 throws on this page: the app shows No preview",
     "bug1844576.pdf": "pdf.js draws its own look for fields that are not locked, slightly different from the one saved",
     "bug1844583.pdf": "pdf.js draws its own look for fields that are not locked, slightly different from the one saved",
     "bug2055455.pdf": "pdf.js draws its own look for fields that are not locked, slightly different from the one saved",
     "issue22720.pdf": "pdf.js draws its own look for fields that are not locked, slightly different from the one saved",
-    "freetext_no_appearance.pdf": "the note has no look of its own and pdf.js 3.11 makes one up differently each time; its text is saved intact"
+    "freetext_no_appearance.pdf": "the note has no look of its own and pdf.js 6.5 makes one up differently each time; its text is saved intact",
+    "issue1905.pdf": "heavy on purpose: every step works, together they pass the time limit"
   },
   "vera": {
     "isartor-6-1-12-t01-fail-a.pdf": "heavy on purpose: every step works, together they pass the time limit"

@@ -39,4 +39,4 @@ then open `http://localhost:8000/image/`. On an Android phone over USB (secure c
 
 ## Libraries (CDN, pinned)
 
-Vue 3.5, naive-ui 2.45, Sortable 1.15; loaded on first use: libheif-js 1.19 (HEIC fallback), exifr 7.1 (reading metadata), pdf.js 3.11 (PDF pages in), pdf-lib 1.17 (PDF out), JSZip 3.10.
+Vue 3.5, naive-ui 2.45, Sortable 1.15; loaded on first use: libheif-js 1.19 (HEIC fallback), exifr 7.1 (reading metadata), pdf.js 6.5 (PDF pages in, from `/shared/pdfjs.js`), pdf-lib 1.17 (PDF out), JSZip 3.10.

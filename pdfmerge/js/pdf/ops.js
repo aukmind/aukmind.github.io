@@ -1,5 +1,5 @@
 import { geometryOfPage, toPdfPoint, toPdfRect, placement, centeredPlacement } from './geometry.js';
-import { renderPageToCanvas, canvasToBytes, releaseCanvas, openPdf, drawable } from './handler.js';
+import { renderPageToCanvas, canvasToBytes, releaseCanvas, openPdf, closePdf, drawable, viewportOf } from './handler.js';
 import { fontBytes, loadFontkit } from './fonts.js';
 import { tidy } from './tidy.js';
 import { rearrange, appendPages, blankPage, dropUnreachable } from './structure.js';
@@ -292,7 +292,9 @@ export async function replacePages(doc, replacements) {
 async function pageToImagePage(out, canvas, geom) {
     const image = await out.embedJpg(await canvasToBytes(canvas, 'image/jpeg', 0.92));
     releaseCanvas(canvas);
-    out.addPage([geom.width, geom.height]).drawImage(image, { x: 0, y: 0, width: geom.width, height: geom.height });
+    const page = out.addPage([geom.width, geom.height]);
+    page.drawImage(image, { x: 0, y: 0, width: geom.width, height: geom.height });
+    if (geom.userUnit > 0 && geom.userUnit !== 1) page.node.set(PDFName.of('UserUnit'), out.context.obj(geom.userUnit)); // same size on paper
 }
 
 // Pages with boxes become flat images so the covered text is gone, not just hidden.
@@ -347,15 +349,15 @@ export async function repairPdf(file) {
         const out = await PDFDocument.create();
         for (let p = 1; p <= pdf.numPages; p++) {
             const page = await pdf.getPage(p);
-            const viewport = page.getViewport({ scale: 1 });
+            const viewport = viewportOf(page);
             const canvas = await renderPageToCanvas(page, 2);
-            await pageToImagePage(out, canvas, { width: viewport.width, height: viewport.height });
+            await pageToImagePage(out, canvas, { width: viewport.width, height: viewport.height, userUnit: page.userUnit });
         }
         return { bytes: await out.save(), method: 'rasterized' };
     } catch (err) {
         console.error(err);
         throw new Error('This file is too damaged to recover');
     } finally {
-        pdf.destroy();
+        closePdf(pdf);
     }
 }

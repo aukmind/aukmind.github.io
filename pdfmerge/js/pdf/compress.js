@@ -36,7 +36,7 @@ function imageUses(doc) {
     const uses = new Map();
     for (const page of doc.getPages()) {
         const { width, height } = page.getSize();
-        const side = Math.max(width, height);
+        const side = Math.max(width, height) * (page.node.lookup(N('UserUnit'))?.asNumber?.() || 1);
         const seen = new Set();
         const visit = (resources) => {
             const xobjects = resources instanceof PDFDict ? resources.lookup(N('XObject')) : null;
