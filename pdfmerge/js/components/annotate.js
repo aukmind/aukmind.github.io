@@ -1,6 +1,6 @@
 import { FontSelect } from './fonts.js';
 import { cssFont } from '../pdf/fonts.js';
-import { PageStage, PageNav, Icon, ICONS, startDrag, clamp01, pointIn, boxStyle, resizeRect, pickFiles, useKeydown } from './shared.js';
+import { PageStage, PageNav, Icon, ICONS, startDrag, clamp01, boxStyle, resizeRect, pickFiles, useKeydown } from './shared.js';
 import { SignaturePad } from './signature.js';
 import { drawAnnotations, redact, TEXT_LINE_HEIGHT } from '../pdf/ops.js';
 import { prepareImage } from '../pdf/images.js';
@@ -227,8 +227,20 @@ export const AnnotateTool = defineComponent({
             if (t !== 'select') selectedId.value = null;
         };
 
+        // Everything a finger can change before a second one turns the gesture into a pinch; the result puts it back.
+        const beforeDrag = () => {
+            const was = { elements: elements.value.map(el => ({ ...el })), history: history.value, selected: selectedId.value, tool: tool.value };
+            return () => {
+                elements.value = was.elements;
+                history.value = was.history;
+                lastChange = null;
+                selectedId.value = was.selected;
+                tool.value = was.tool;
+            };
+        };
+
         const onStageDown = (event) => {
-            if (event.button > 0) return;
+            if (event.button > 0 || !event.isPrimary) return;
             // pointerdown precedes the blur that commits; unmounting the editor first would drop the edit in Firefox.
             if (editingId.value !== null) document.activeElement?.blur();
             editingId.value = null;
@@ -238,18 +250,20 @@ export const AnnotateTool = defineComponent({
                 return;
             }
             if (t === 'place') {
+                // Placed when the finger lifts: until then it may still become a pinch.
                 const asset = assets[armed.value];
-                if (asset) placeImage(asset, signatureWidth(asset), pointIn(event, overlay.value));
-                event.preventDefault();
+                startDrag(event, overlay.value, () => {}, (end, at) => { if (end && asset) placeImage(asset, signatureWidth(asset), at); });
                 return;
             }
             if (t === 'text') {
-                const at = pointIn(event, overlay.value);
-                addText(at.x, at.y);
-                tool.value = mode.idle;
-                event.preventDefault();
+                startDrag(event, overlay.value, () => {}, (end, at) => {
+                    if (!end) return;
+                    addText(at.x, at.y);
+                    tool.value = mode.idle;
+                });
                 return;
             }
+            const restore = beforeDrag();
             let el;
             const start = startDrag(event, overlay.value, (p, s) => {
                 if (el.type === 'line') {
@@ -258,7 +272,8 @@ export const AnnotateTool = defineComponent({
                 } else {
                     Object.assign(el, { x: Math.min(s.x, p.x), y: Math.min(s.y, p.y), w: Math.abs(p.x - s.x), h: Math.abs(p.y - s.y) });
                 }
-            }, () => {
+            }, (end) => {
+                if (!end) return restore();
                 if (el.type === 'line') {
                     if (Math.hypot(el.x2 - el.x1, el.y2 - el.y1) < 0.01) {
                         el.x2 = Math.min(1, el.x1 + 0.25);
@@ -276,7 +291,8 @@ export const AnnotateTool = defineComponent({
         };
 
         const onElementDown = (event, el, handle = null) => {
-            if (editingId.value === el.id) return;
+            if (editingId.value === el.id || !event.isPrimary) return;
+            const restore = beforeDrag();
             selectedId.value = el.id;
             if (tool.value !== 'place') tool.value = mode.idle;
             const orig = { ...el };
@@ -308,7 +324,7 @@ export const AnnotateTool = defineComponent({
                     if (handle.includes('n')) next.y = bottom - next.h;
                 }
                 Object.assign(el, next);
-            });
+            }, end => end || restore());
         };
 
         // Remember style edits so the next element of that kind matches.

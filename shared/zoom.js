@@ -1,6 +1,7 @@
 const { onMounted, onBeforeUnmount } = Vue;
 
-// Zoom gestures on a scrolling element: ctrl/⌘ + wheel (trackpad pinch), Safari gesture events, two-finger touch pinch.
+// Zoom gestures on a scrolling element: ctrl/⌘ + wheel (trackpad pinch), Safari gesture events, two-finger touch pinch,
+// which also moves the page: one finger is busy drawing or dragging, so it's the only way around a zoomed page.
 // get() returns the current zoom; set(zoom, point) applies it, keeping `point` ({ clientX, clientY }) in place.
 // The element needs `touch-action: pan-x pan-y` so the browser pans but leaves pinches to us.
 export function usePinchZoom(el, { get, set }) {
@@ -19,7 +20,7 @@ export function usePinchZoom(el, { get, set }) {
     const middle = (t) => ({ clientX: (t[0].clientX + t[1].clientX) / 2, clientY: (t[0].clientY + t[1].clientY) / 2 });
     const onTouchStart = (e) => {
         if (e.touches.length !== 2) return;
-        pinch = { distance: spread(e.touches) || 1, base: get() };
+        pinch = { distance: spread(e.touches) || 1, base: get(), at: middle(e.touches) };
         // A one-finger drag that started first (crop box, drawing) must not keep following the pinch.
         window.dispatchEvent(new PointerEvent('pointercancel'));
     };
@@ -31,7 +32,12 @@ export function usePinchZoom(el, { get, set }) {
         latest = [pinch.base * (spread(e.touches) / pinch.distance), middle(e.touches)];
         frame ||= requestAnimationFrame(() => {
             frame = 0;
-            set(...latest);
+            if (!pinch) return;
+            const [zoom, at] = latest;
+            el.value.scrollLeft -= at.clientX - pinch.at.clientX;
+            el.value.scrollTop -= at.clientY - pinch.at.clientY;
+            pinch.at = at;
+            set(zoom, at);
         });
     };
     const onTouchEnd = (e) => { if (e.touches.length < 2) pinch = null; };

@@ -79,7 +79,9 @@ export const SignaturePad = defineComponent({
             const r = canvas.value.getBoundingClientRect();
             return { x: e.clientX - r.left, y: e.clientY - r.top };
         };
+        // Only the first finger draws: a palm or a second finger would add its own lines.
         const down = (e) => {
+            if (!e.isPrimary) return;
             canvas.value.setPointerCapture(e.pointerId);
             last = pos(e);
             ctx.strokeStyle = ink.value;
@@ -90,7 +92,7 @@ export const SignaturePad = defineComponent({
             hasInk.value = true;
         };
         const move = (e) => {
-            if (!last) return;
+            if (!last || !e.isPrimary) return;
             const p = pos(e);
             const mid = { x: (last.x + p.x) / 2, y: (last.y + p.y) / 2 };
             ctx.beginPath();
@@ -99,7 +101,7 @@ export const SignaturePad = defineComponent({
             ctx.stroke();
             last = { ...p, mid };
         };
-        const up = () => { last = null; };
+        const up = (e) => { if (e.isPrimary) last = null; };
         const clear = () => setupCanvas();
 
         const typedCanvas = async () => {

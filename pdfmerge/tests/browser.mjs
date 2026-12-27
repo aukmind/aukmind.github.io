@@ -47,10 +47,10 @@ export async function serve() {
     return `http://127.0.0.1:${server.address().port}/pdfmerge/`;
 }
 
-export async function openApp(hash = '') {
+export async function openApp(hash = '', options = {}) {
     const site = await serve();
     browser = await launch();
-    const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, ...options });
     page.setDefaultTimeout(15000);
     page.errors = [];
     page.on('pageerror', e => page.errors.push(e.message));
@@ -78,6 +78,25 @@ export async function addPdf(page, name, bytes) {
     await page.getByText(/^\s*Added /).waitFor();
 }
 export const openTool = (page, label) => page.locator('.rail__item', { hasText: label }).click();
+
+// Two fingers spreading on an element; the first one lands a little earlier and moves, as real fingers do.
+export async function pinch(page, selector) {
+    const zoom = page.locator('.stage__zoom-level');
+    await zoom.click();
+    await page.locator('.stage__img').waitFor();
+    const cdp = await page.context().newCDPSession(page);
+    // The middle of the screen first: on a phone the page starts below the fold.
+    await page.locator(selector).evaluate(el => el.scrollIntoView({ block: 'center' }));
+    const b = await page.locator(selector).boundingBox();
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    const send = (type, ...points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+    await send('touchStart', [x - 20, y]);
+    await send('touchMove', [x - 26, y]);
+    await send('touchStart', [x - 26, y], [x + 20, y]);
+    for (let i = 1; i < 6; i++) await send('touchMove', [x - 26 - i * 8, y], [x + 20 + i * 8, y]);
+    await send('touchEnd');
+    await page.waitForFunction(() => document.querySelector('.stage__zoom-level').textContent !== '100%');
+}
 
 export async function download(page) {
     const [file] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download', exact: true }).first().click()]);

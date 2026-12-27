@@ -621,7 +621,7 @@ a { color: var(--primary); }
 .editor__empty { font-size: 13px; line-height: 1.5; color: var(--text-muted); }
 
 @media (max-width: 900px) {
-  .editor { flex-direction: column; }
+  .editor { flex-direction: column; align-items: stretch; } /* else a zoomed page widens the whole screen */
   .editor__props { width: 100%; position: static; min-height: 0; }
 }
 

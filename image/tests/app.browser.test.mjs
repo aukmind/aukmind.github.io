@@ -324,3 +324,25 @@ test('index.html preloads every module the page starts with, and only those', as
     assert.deepEqual(listed, [...wanted].sort());
     assert.deepEqual(listed.filter(u => !loaded.includes(u)), []);
 });
+
+test('two fingers move a zoomed photo', async () => {
+    await start(phone);
+    await open(await photo('a.jpg'));
+    await tool('Blur');
+    await pinch('.blur-layer');
+    const cdp = await page.context().newCDPSession(page);
+    const send = (type, ...points) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map(([x, y], id) => ({ x, y, id })) });
+    const at = () => page.evaluate(() => { const el = document.querySelector('.stage__scroll'); return [el.scrollLeft, el.scrollTop]; });
+    const b = await page.locator('.stage__scroll').boundingBox();
+    const x = b.x + b.width / 2, y = b.y + b.height / 2;
+    const [left, top] = await at();
+    await send('touchStart', [x - 30, y], [x + 30, y]);
+    for (let i = 1; i < 6; i++) {
+        await send('touchMove', [x - 30 - i * 10, y - i * 8], [x + 30 - i * 10, y - i * 8]);
+        await page.waitForTimeout(40);
+    }
+    await send('touchEnd');
+    const [left2, top2] = await at();
+    assert.ok(Math.abs(left2 - left - 50) < 4 && Math.abs(top2 - top - 40) < 4, `moved ${left2 - left}, ${top2 - top}`);
+    assert.equal(await page.locator('.blur-box').count(), 0);
+});

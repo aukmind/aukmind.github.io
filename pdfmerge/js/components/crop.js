@@ -42,6 +42,7 @@ export const CropTool = defineComponent({
         const overlay = ref(null);
 
         const drag = (event, mode) => {
+            if (!event.isPrimary) return;
             const orig = { ...rect };
             startDrag(event, overlay.value, (p, s) => {
                 const dx = p.x - s.x;
@@ -59,7 +60,7 @@ export const CropTool = defineComponent({
                     return;
                 }
                 Object.assign(rect, resizeRect(orig, mode, dx, dy, MIN));
-            });
+            }, end => end || Object.assign(rect, orig)); // no end point: it became a pinch
         };
 
         const sizeLabel = computed(() => {
