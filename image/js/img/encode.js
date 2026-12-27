@@ -15,18 +15,15 @@ export const formatLabel = (format) => (format === 'original' ? null : format ==
 export async function searchQuality(encode, maxBytes, { min = 0.05, max = 0.95, steps = 7 } = {}) {
     const top = await encode(max);
     if (top.size <= maxBytes) return { blob: top, quality: max, fits: true };
-    let lo = min, hi = max, best = null;
-    let smallest = top, smallestQ = max;
+    const bottom = await encode(min);
+    if (bottom.size > maxBytes) return bottom.size < top.size ? { blob: bottom, quality: min, fits: false } : { blob: top, quality: max, fits: false };
+    let lo = min, hi = max, best = { blob: bottom, quality: min, fits: true };
     for (let i = 0; i < steps; i++) {
         const q = (lo + hi) / 2;
         const blob = await encode(q);
-        if (blob.size < smallest.size) { smallest = blob; smallestQ = q; }
         if (blob.size <= maxBytes) { best = { blob, quality: q, fits: true }; lo = q; } else hi = q;
     }
-    if (best) return best;
-    const bottom = await encode(min);
-    if (bottom.size <= maxBytes) return { blob: bottom, quality: min, fits: true };
-    return bottom.size < smallest.size ? { blob: bottom, quality: min, fits: false } : { blob: smallest, quality: smallestQ, fits: false };
+    return best;
 }
 
 export async function encodeCanvas(canvas, { format = 'jpeg', quality = 0.9, maxBytes = null }) {

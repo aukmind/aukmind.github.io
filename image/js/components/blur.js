@@ -34,6 +34,7 @@ export const BlurTool = defineComponent({
         });
 
         const drag = (event, mode, i = -1) => {
+            if (!event.isPrimary) return;
             const el = overlay.value;
             if (mode === 'new') {
                 const at = pointIn(event, el);
@@ -49,9 +50,18 @@ export const BlurTool = defineComponent({
                 if (mode === 'new') Object.assign(r, drawnBox(st, p, null, 1, 0));
                 else if (mode === 'move') Object.assign(r, moveBox(orig, dx, dy));
                 else Object.assign(r, resizeRect(orig, mode, dx, dy, MIN));
-            }, () => {
+            }, (end) => {
                 dragging.value = false;
                 const r = rects.value[i];
+                // A second finger landed: it was a pinch, not a drag.
+                if (!end) {
+                    if (mode !== 'new') Object.assign(r, orig);
+                    else {
+                        rects.value.splice(i, 1);
+                        active.value = -1;
+                    }
+                    return;
+                }
                 // A tap without a drag makes a sensible default box there.
                 if (mode === 'new' && r && (r.w < MIN || r.h < MIN)) Object.assign(r, { x: Math.max(0, Math.min(0.88, r.x - 0.06)), y: Math.max(0, Math.min(0.92, r.y - 0.04)), w: 0.12, h: 0.08 });
             });

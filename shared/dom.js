@@ -119,7 +119,7 @@ export function startDrag(event, el, onMove, onEnd = null) {
         window.removeEventListener('pointermove', move);
         window.removeEventListener('pointerup', up);
         window.removeEventListener('pointercancel', up);
-        onEnd?.(e.clientX || e.clientY ? pointIn(e, el) : null, start, e);
+        onEnd?.(e.type !== 'pointercancel' ? pointIn(e, el) : null, start, e);
     };
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);

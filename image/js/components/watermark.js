@@ -4,7 +4,7 @@ import { BUILTIN_FONTS, drawWatermark } from '../img/render.js';
 import { splitLast } from '../img/ops.js';
 import { readStored, writeStored, plural } from '../util.js';
 
-const { defineComponent, inject, reactive, ref, shallowRef, computed, watch, markRaw, onMounted, onBeforeUnmount } = Vue;
+const { defineComponent, inject, reactive, ref, shallowRef, computed, watch, markRaw, nextTick, onMounted, onBeforeUnmount } = Vue;
 
 const POSITIONS = [
     { key: 'tl', label: 'Top left' }, { key: 'top', label: 'Top' }, { key: 'tr', label: 'Top right' },
@@ -78,6 +78,17 @@ export const WatermarkTool = defineComponent({
             if (mark.content === 'text') mark.content = 'logo';
         };
 
+        // Back on a photo that already has a mark: carry on from that one, logo included.
+        const restore = async (last) => {
+            if (!last) return;
+            const { type, text, imageBlob, ...look } = last;
+            Object.assign(mark, look, { content: text && imageBlob ? 'both' : imageBlob ? 'logo' : 'text' }, text ? { text } : {});
+            if (!imageBlob) return;
+            logo.value = markRaw(imageBlob);
+            logoUrl.value = URL.createObjectURL(imageBlob);
+            logoBitmap.value = markRaw(await createImageBitmap(imageBlob));
+        };
+
         const useText = computed(() => mark.content !== 'logo' && !!mark.text.trim());
         const useLogo = computed(() => mark.content !== 'text' && !!logo.value);
         const ready = computed(() => useText.value || useLogo.value);
@@ -105,7 +116,9 @@ export const WatermarkTool = defineComponent({
         };
         // The preview shows the mark, so a plain Download after changing it must include it.
         let touched = false;
-        watch(overlayOp, () => { touched = true; });
+        let restoring = true;
+        watch(overlayOp, () => { if (!restoring) touched = true; });
+        restore(current.value && splitLast(current.value.ops, 'watermark').last).then(nextTick).finally(() => { restoring = false; });
         const draft = { dirty: () => touched && ready.value, apply };
         store.setDraft(draft);
         onBeforeUnmount(() => store.clearDraft(draft));
@@ -122,7 +135,7 @@ export const WatermarkTool = defineComponent({
             <div class="tool__bar">
                 <div class="tool__row">
                     <image-nav v-if="items.length > 1" :items="items" :index="index" @update:index="go"/>
-                    <span class="tool__count">Applies to {{ s.selected.length ? s.selected.length + ' selected' : 'all ' + plural(s.images.length, 'image') }}</span>
+                    <span class="tool__count">Applies to {{ s.selected.length ? s.selected.length + ' selected' : (s.images.length === 1 ? 'this image' : 'all ' + s.images.length + ' images') }}</span>
                 </div>
                 <div class="tool__primary">
                     <n-button quaternary :disabled="!hasMark" @click="removeAll">Remove</n-button>

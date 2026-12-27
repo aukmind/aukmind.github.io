@@ -33,7 +33,8 @@ export const ConvertTool = defineComponent({
 
         const targets = computed(() => store.targets());
         // Quality matters only when some output is lossy; PNG ignores it.
-        const lossy = computed(() => s.save.format === 'pdf' || targets.value.some(i => isLossy(store.formatFor(i))));
+        const asIs = computed(() => !compress.value && s.save.format !== 'pdf' && targets.value.length > 0 && targets.value.every(store.savesAsIs));
+        const lossy = computed(() => s.save.format === 'pdf' || (!asIs.value && targets.value.some(i => isLossy(store.formatFor(i)))));
         const pngOnly = computed(() => compress.value && targets.value.length && targets.value.every(i => store.formatFor(i) === 'png'));
         const actionLabel = computed(() => {
             const what = plural(targets.value.length, 'image');
@@ -55,7 +56,7 @@ export const ConvertTool = defineComponent({
         const save = () => store.save('files', { items: targets.value });
         const removeOne = (item) => store.remove([item.id], `Removed ${item.name}`);
 
-        return { store, s, compress, formats, sizeMode, setSizeMode, lossy, pngOnly, actionLabel, heicCount, phone, moreOpen, showMore, moreSummary, save, removeOne, SIZE_PRESETS, ICONS };
+        return { store, s, compress, formats, sizeMode, setSizeMode, asIs, lossy, pngOnly, actionLabel, heicCount, phone, moreOpen, showMore, moreSummary, save, removeOne, SIZE_PRESETS, ICONS };
     },
     template: `
         <div class="tool">
@@ -81,7 +82,7 @@ export const ConvertTool = defineComponent({
                         <icon :d="ICONS.down" :size="14" :class="['options-toggle__chevron', { 'options-toggle__chevron--open': moreOpen }]"/>
                     </n-button>
                     <div v-if="(!compress && showMore) || (compress && sizeMode === 'quality')" class="field field--grow quality-field">
-                        <span class="field__label">Quality {{ s.save.quality }}%<em v-if="!lossy"> · PNG is lossless</em></span>
+                        <span class="field__label">Quality {{ s.save.quality }}%<em v-if="asIs"> · unchanged photos keep theirs</em><em v-else-if="!lossy"> · PNG is lossless</em></span>
                         <n-slider :value="s.save.quality" @update:value="v => store.setSave({ quality: v })" :min="10" :max="100" :step="1" :disabled="!lossy"/>
                     </div>
                     <div v-else-if="compress" class="field">

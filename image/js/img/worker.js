@@ -1,5 +1,5 @@
-import { isHeif, probeHeif, displaySize, clapRect, videoColorSpace, singleItemHeif } from './heif.js';
-import { renderOps, outputGeometry, fitSize, rotateCanvas, flipCanvas, scaleCanvas } from './render.js';
+import { isHeif, probeHeif, displaySize, clapRect, videoColorSpace, singleItemHeif, isDisplayP3 } from './heif.js';
+import { renderOps, outputGeometry, fitSize, rotateCanvas, flipCanvas, scaleCanvas, p3ToSrgb } from './render.js';
 import { encodeCanvas } from './encode.js';
 import { headerSize, isAnimated, ORIENTATION_PROBE } from './size.js';
 import { heifPaths } from './decode.js';
@@ -53,13 +53,15 @@ function tileCanvas(desc, scale) {
     return { canvas, place };
 }
 
+// Returns the primaries the decoder says its frames have.
 async function decodeWebCodecs(desc, place) {
-    let failure = null;
+    let failure = null, primaries = null;
     let count = 0;
     const decoder = new VideoDecoder({
         output: (frame) => {
             try {
                 place(Number(frame.timestamp), frame);
+                primaries = frame.colorSpace?.primaries;
                 count++;
             } finally {
                 frame.close();
@@ -78,6 +80,20 @@ async function decodeWebCodecs(desc, place) {
     }
     if (failure) throw failure;
     if (count !== desc.tiles.length) throw new Error(`Hardware decoder returned ${count} of ${desc.tiles.length} tiles`);
+    return primaries;
+}
+
+// Reads a canvas's numbers as Display P3, which they are when the decoder ignored the photo's profile: taken for sRGB,
+// every colour comes out duller. In bands, to keep the pixel copies small.
+function readAsP3(canvas) {
+    const ctx = canvas.getContext('2d');
+    const band = Math.max(1, Math.floor(4e6 / canvas.width));
+    for (let y = 0; y < canvas.height; y += band) {
+        const pixels = ctx.getImageData(0, y, canvas.width, Math.min(band, canvas.height - y));
+        p3ToSrgb(pixels.data);
+        ctx.putImageData(pixels, 0, y);
+    }
+    return canvas;
 }
 
 // Interleaved RGBA straight from libheif, cropped to the item size. libheif-js's display() assumes the decoded
@@ -116,16 +132,16 @@ async function decodeWasmTiles(desc, place) {
 }
 
 // Whole file through libheif: it applies the transforms and keeps alpha. For images with an alpha plane.
-async function decodeWasmWhole(bytes, scale) {
+async function decodeWasmWhole(desc, bytes, scale) {
     const lib = await loadLibheif();
     const images = new lib.HeifDecoder().decode(bytes.slice().buffer);
-    const image = images.find(i => i.is_primary?.()) || images[0];
+    const image = images.find(i => lib.heif_image_handle_is_primary_image(i.handle)) || images[0];
     if (!image) throw new Error('No image found in this HEIC file');
     const pixels = libheifPixels(lib, image);
     images.forEach(i => i.free?.());
     const full = makeCanvas(pixels.width, pixels.height);
     full.getContext('2d').putImageData(pixels, 0, 0);
-    return downscale(full, scale);
+    return downscale(isDisplayP3(desc) ? readAsP3(full) : full, scale);
 }
 
 // clap / irot / imir in property order. irot turns anticlockwise; imir axis 1 mirrors left-right (as libheif does).
@@ -153,10 +169,10 @@ function applyTransforms(canvas, desc) {
 }
 
 async function decodeDesc(desc, scale, path, bytes) {
-    if (path === 'wasm' && desc.alpha) return decodeWasmWhole(bytes, scale);
+    if (path === 'wasm' && desc.alpha) return decodeWasmWhole(desc, bytes, scale);
     const { canvas, place } = tileCanvas(desc, scale);
-    if (path === 'webcodecs') await decodeWebCodecs(desc, place);
-    else await decodeWasmTiles(desc, place);
+    const primaries = path === 'webcodecs' ? await decodeWebCodecs(desc, place) : await decodeWasmTiles(desc, place);
+    if (isDisplayP3(desc) && primaries !== 'smpte432') readAsP3(canvas);
     return applyTransforms(canvas, desc);
 }
 
@@ -265,8 +281,6 @@ async function decodeAt(blob, size, w, h) {
     return null;
 }
 
-// Size + thumbnail for a file the browser opens itself. With the size in the header, the thumbnail is decoded
-// small directly instead of the whole photo.
 // `blob` (a file the browser decodes itself, `size` its displayed size) at about `need` of that size.
 // Straight at the reduced size when that can be trusted here; else in full, then scaled down.
 async function decodeScaled(blob, size, need) {
@@ -416,7 +430,10 @@ async function encodeResult(out, encode, opaque) {
         ctx.fillRect(0, 0, canvas.width, canvas.height);
         ctx.globalCompositeOperation = 'source-over';
     }
-    let result = await encodeCanvas(canvas, encode);
+    let result = await encodeCanvas(canvas, encode).catch((err) => {
+        // Every browser has its own canvas limit, and a cryptic message for it.
+        throw canvas.width * canvas.height > 100e6 ? new Error(`${out.width}×${out.height} is larger than this browser can draw`) : err;
+    });
     // A size limit quality alone can't reach: shrink the pixels until the file fits.
     for (let tries = 0; encode.maxBytes && !result.fits && tries < 6; tries++) {
         const f = Math.max(0.3, Math.min(0.9, Math.sqrt(encode.maxBytes / result.blob.size) * 0.95));

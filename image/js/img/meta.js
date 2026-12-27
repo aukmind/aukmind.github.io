@@ -49,7 +49,7 @@ export function parseTagValue(key, input) {
     if (key === 'latitude' && Math.abs(n) > 90) throw new Error('Latitude is between -90 and 90');
     if (key === 'longitude' && Math.abs(n) > 180) throw new Error('Longitude is between -180 and 180');
     if (def.type === 'short') return Math.round(Math.abs(n));
-    return def.type === 'gps' ? n : Math.abs(n);
+    return def.type === 'gps' || key === 'GPSAltitude' ? n : Math.abs(n);
 }
 
 export function formatTagValue(key, value) {
@@ -62,19 +62,27 @@ export function formatTagValue(key, value) {
 const showRaw = (v) => (v instanceof Uint8Array || ArrayBuffer.isView(v) ? `${v.length} bytes`
     : Array.isArray(v) ? v.join(', ') : typeof v === 'object' && v ? JSON.stringify(v).slice(0, 80) : String(v));
 
+// XMP writes dates as 2024-05-31T14:05:00+02:00; Exif only takes 2024:05:31 14:05:00.
+function exifDate(v) {
+    const m = String(v).match(/^(\d{4})[-:](\d\d)[-:](\d\d)[T ](\d\d:\d\d)(:\d\d)?/);
+    return m ? `${m[1]}:${m[2]}:${m[3]} ${m[4]}${m[5] || ':00'}` : '';
+}
+
 // Everything a photo reveals: editable tags (TAGS keys), plus the rest as read-only [name, value] pairs.
 export async function readMeta(blob) {
     const lib = await loadExifr();
     const raw = await lib.parse(blob, { tiff: true, exif: true, gps: true, xmp: true, iptc: true, icc: false, ifd1: false, reviveValues: false, mergeOutput: true }).catch(() => null);
     if (!raw || !Object.keys(raw).length) return null;
     const tags = {};
+    raw.BodySerialNumber ??= raw.SerialNumber; // exifr's name for the same Exif tag
     for (const t of TAGS) {
         const v = raw[t.key];
         if (v == null || v === '') continue;
-        const value = t.type === 'ascii' || t.type === 'date' ? String(v).replace(/\0+$/, '').trim() : Number(v);
+        const value = t.type === 'date' ? exifDate(v) : t.type === 'ascii' ? String(v).replace(/\0+$/, '').trim() : Number(v);
         if (value !== '' && !Number.isNaN(value)) tags[t.key] = value;
     }
-    const skip = new Set([...TAGS.map(t => t.key), 'GPSLatitude', 'GPSLongitude', 'GPSLatitudeRef', 'GPSLongitudeRef', 'GPSAltitudeRef', 'MakerNote', 'ExifIFDPointer', 'GPSInfoIFDPointer']);
+    if (tags.GPSAltitude > 0 && Number(raw.GPSAltitudeRef?.[0] ?? raw.GPSAltitudeRef) === 1) tags.GPSAltitude *= -1; // below sea level
+    const skip = new Set([...TAGS.map(t => t.key), 'GPSLatitude', 'GPSLongitude', 'GPSLatitudeRef', 'GPSLongitudeRef', 'GPSAltitudeRef', 'SerialNumber', 'MakerNote', 'ExifIFDPointer', 'GPSInfoIFDPointer']);
     const other = Object.entries(raw).filter(([k, v]) => !skip.has(k) && v != null && v !== '').map(([k, v]) => [k, showRaw(v)]);
     return { tags, other, count: Object.keys(raw).length };
 }
@@ -122,8 +130,8 @@ function gpsEntries(tags) {
         out.push({ tag: 4, type: TYPE.rational, count: 3, data: be.rationals(dms(tags.longitude)) });
     }
     if (tags.GPSAltitude != null) {
-        out.push({ tag: 5, type: TYPE.byte, count: 1, data: new Uint8Array([0]) });
-        out.push({ tag: 6, type: TYPE.rational, count: 1, data: be.rationals([tags.GPSAltitude]) });
+        out.push({ tag: 5, type: TYPE.byte, count: 1, data: new Uint8Array([tags.GPSAltitude < 0 ? 1 : 0]) });
+        out.push({ tag: 6, type: TYPE.rational, count: 1, data: be.rationals([Math.abs(tags.GPSAltitude)]) });
     }
     return out.length > 1 ? out : [];
 }
@@ -315,6 +323,32 @@ export function stripPngMetadata(bytes) {
     const out = new Uint8Array(parts.reduce((n, x) => n + x.length, 0));
     let o = 0;
     for (const x of parts) { out.set(x, o); o += x.length; }
+    return out;
+}
+
+// What a WebP needs to look the same; Exif, XMP and unknown chunks go, and so do their flags.
+const WEBP_KEEP = new Set(['VP8X', 'VP8 ', 'VP8L', 'ALPH', 'ANIM', 'ANMF', 'ICCP']);
+
+export function stripWebpMetadata(bytes) {
+    const name = (at) => String.fromCharCode(...bytes.subarray(at, at + 4));
+    if (name(0) !== 'RIFF' || name(8) !== 'WEBP') throw new Error('Not a WebP');
+    const v = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const parts = [bytes.slice(0, 12)];
+    for (let p = 12; p + 8 <= bytes.length;) {
+        const size = v.getUint32(p + 4, true);
+        const end = p + 8 + size + (size & 1);
+        if (p + 8 + size > bytes.length) throw new Error('Truncated WebP');
+        if (WEBP_KEEP.has(name(p))) {
+            const chunk = bytes.slice(p, end);
+            if (name(p) === 'VP8X') chunk[8] &= ~0x0c;
+            parts.push(chunk);
+        }
+        p = end;
+    }
+    const out = new Uint8Array(parts.reduce((n, x) => n + x.length, 0));
+    let o = 0;
+    for (const x of parts) { out.set(x, o); o += x.length; }
+    new DataView(out.buffer).setUint32(4, out.length - 8, true);
     return out;
 }
 

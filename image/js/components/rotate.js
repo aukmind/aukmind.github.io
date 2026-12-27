@@ -15,7 +15,7 @@ export const RotateTool = defineComponent({
         const flip = (items, axis) => store.edit(items, (item, ops) => withFlip(ops, axis),
             items.length === 1 ? `Mirrored ${items[0].name}` : n => `Mirrored ${plural(n, 'image')}`);
 
-        return { store, s, targets, rotate, flip, ICONS };
+        return { plural, store, s, targets, rotate, flip, ICONS };
     },
     template: `
         <div class="tool">
@@ -28,9 +28,14 @@ export const RotateTool = defineComponent({
                         <n-button size="small" @click="flip(targets, 'h')"><template #icon><icon :d="ICONS.flipH"/></template>Mirror</n-button>
                         <n-button size="small" @click="flip(targets, 'v')"><template #icon><icon :d="ICONS.flipV"/></template>Flip</n-button>
                     </div>
-                    <span class="tool__count">{{ s.selected.length ? s.selected.length + ' selected' : 'All ' + s.images.length + ' images' }} · each photo also has its own buttons</span>
+                    <span class="tool__count">{{ s.selected.length ? s.selected.length + ' selected' : s.images.length === 1 ? '1 image' : 'All ' + s.images.length + ' images · each photo also has its own buttons' }}</span>
                 </div>
                 <selection-bar :items="s.images" v-model:selected="s.selected"/>
+                <div class="tool__primary">
+                    <n-button type="primary" :disabled="!!s.busy" @click="store.save()">
+                        <template #icon><icon :d="ICONS.download"/></template>Save {{ plural(targets.length, 'image') }}
+                    </n-button>
+                </div>
             </div>
             <image-grid :items="s.images" v-model:selected="s.selected">
                 <template #actions="{ item }">

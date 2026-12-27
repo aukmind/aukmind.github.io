@@ -37,6 +37,9 @@ function boxes(bytes, start, end) {
     return out;
 }
 
+// 'auxid:1' is HEVC's own name for alpha (Apple writes that one); MPEG-B's spells it out.
+const isAlphaUrn = (urn) => /alpha|hevc:2015:auxid:1$/.test(urn);
+
 const child = (bytes, box, type, skip = 0) => boxes(bytes, box.start + skip, box.end).find(b => b.type === type);
 
 export function isHeif(bytes) {
@@ -188,6 +191,22 @@ export function hvcCInfo(hvcC) {
     };
 }
 
+// Is this image in Display P3, as phones shoot? By the ICC profile's red and green primaries (its name varies), else nclx.
+export function isDisplayP3({ icc, nclx }) {
+    if (!icc) return nclx?.primaries === 12;
+    if (icc.length < 132) return false;
+    const v = new DataView(icc.buffer, icc.byteOffset, icc.byteLength);
+    const near = (tag, [x, y]) => {
+        for (let i = 0, p = 132; i < v.getUint32(128) && p + 12 <= icc.length; i++, p += 12) {
+            if (text(icc, p) !== tag) continue;
+            const at = v.getUint32(p + 4);
+            return at + 16 <= icc.length && Math.abs(v.getInt32(at + 8) / 65536 - x) < 0.01 && Math.abs(v.getInt32(at + 12) / 65536 - y) < 0.01;
+        }
+        return false;
+    };
+    return near('rXYZ', [0.5151, 0.2412]) && near('gXYZ', [0.2919, 0.6922]);
+}
+
 // The nclx colour box as a WebCodecs VideoColorSpaceInit (unknown codes are left to the bitstream).
 export function videoColorSpace(nclx) {
     if (!nclx) return null;
@@ -265,19 +284,30 @@ export function parseHeif(input) {
     const prop = (id, type) => propsOf(id).find(p => p.type === type) || null;
     const data = (id) => itemData(bytes, locs.get(id), idat);
 
-    const describe = (id) => {
+    const describe = (id, depth = 0) => {
         const item = items.get(id);
         if (!item) throw new Error(`HEIF: missing item ${id}`);
+        // Coded as a difference from another picture: alone it can't be decoded, and libheif never returns from trying.
+        if (refs.some(r => r.type === 'pred' && r.from === id)) throw new Error('HEIF: unsupported predicted image');
         const own = propsOf(id);
         const transforms = own.filter(p => p.type === 'irot' || p.type === 'imir' || p.type === 'clap');
         const colr = own.filter(p => p.type === 'colr');
-        const alphaRef = refs.find(r => r.type === 'auxl' && r.to.includes(id) && /alpha/.test(prop(r.from, 'auxC')?.urn || ''));
+        // iPhones may put a grid's colour information on its tiles only.
+        if (!colr.length && item.type === 'grid') colr.push(...propsOf(refs.find(r => r.type === 'dimg' && r.from === id)?.to[0]).filter(p => p.type === 'colr'));
+        const alphaRef = refs.find(r => r.type === 'auxl' && r.to.includes(id) && isAlphaUrn(prop(r.from, 'auxC')?.urn || ''));
         const base = {
             id, kind: item.type, transforms,
             nclx: colr.find(c => c.nclx)?.nclx || null,
             icc: colr.find(c => c.icc)?.icc || null,
             alpha: !!alphaRef,
         };
+        if (item.type === 'iden') {
+            // The same picture as another item, with more transforms on top.
+            const source = refs.find(r => r.type === 'dimg' && r.from === id)?.to[0];
+            if (source == null || depth > 4) throw new Error('HEIF: bad derived image');
+            const image = describe(source, depth + 1);
+            return { ...image, id, transforms: [...image.transforms, ...transforms], alpha: image.alpha || base.alpha };
+        }
         if (item.type === 'hvc1') {
             const ispe = prop(id, 'ispe');
             const hvcC = prop(id, 'hvcC')?.data;

@@ -2,7 +2,9 @@
   "name": "image-toolbox",
   "private": true,
   "scripts": {
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:unit": "node --test $(ls tests/*.test.mjs | grep -v browser)",
+    "test:corpora": "node tests/corpora.mjs"
   },
   "type": "module"
 }

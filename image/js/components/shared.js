@@ -10,7 +10,7 @@ const { defineComponent, inject, provide, computed, ref, shallowRef, watch, next
 export { Icon, ICONS };
 export { useWindowListener, useKeydown, pickFiles, useObjectUrls, clamp01, pointIn, boxStyle, resizeRect, startDrag } from '/shared/dom.js';
 
-// Aspect ratio of an image once its ops are applied (1 while its size isn't known yet).
+// Size of an image once its ops are applied (null while it isn't known yet).
 export function sizeOf(item, ops = item.ops) {
     return item.width ? outputGeometry(ops, item.width, item.height) : null;
 }

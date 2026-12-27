@@ -1,6 +1,6 @@
 import { ImageStage, ImageNav, Icon, ICONS, useOpEditor, useKeydown, startDrag, pointIn, resizeRect, sizeOf } from './shared.js';
 import { FontSelect, fontCss } from '/shared/fonts.js';
-import { BUILTIN_FONTS, arrowHead } from '../img/render.js';
+import { BUILTIN_FONTS, TEXT_BASELINE, arrowHead, canvasFont } from '../img/render.js';
 import { drawnBox } from '../img/crop.js';
 
 const { defineComponent, inject, ref, reactive, computed, nextTick } = Vue;
@@ -20,6 +20,7 @@ const HIGHLIGHT = '#facc15';
 const NAMES = { text: 'Text', arrow: 'Arrow', line: 'Line', rect: 'Box', ellipse: 'Circle', pen: 'Drawing', highlight: 'Highlight' };
 const isBox = (el) => el.kind === 'rect' || el.kind === 'ellipse';
 let nextId = 1;
+const ruler = document.createElement('canvas').getContext('2d');
 
 // One annotation in the SVG layer (w × h = the photo's output size). Its own component, so editing one
 // element (a pen stroke, a keystroke in its text) re-renders only that element.
@@ -35,24 +36,27 @@ const AnnotItem = defineComponent({
             return arrowHead(el.x1 * props.w, el.y1 * props.h, el.x2 * props.w, el.y2 * props.h, stroke.value * 4).map(p => p.join(',')).join(' ');
         });
         const font = computed(() => fontCss(props.el.font, BUILTIN_FONTS));
-        // An estimate for the label background; the saved file measures the real text.
-        const textWidth = computed(() => Math.max(...lines.value.map(l => l.length)) * props.el.size * props.unit * 0.55);
-        return { lines, stroke, points, head, font, textWidth };
+        const px = computed(() => props.el.size * props.unit);
+        const textWidth = computed(() => {
+            ruler.font = canvasFont(props.el.font, px.value, props.el.bold, { [props.el.font]: font.value });
+            return Math.max(...lines.value.map(l => ruler.measureText(l).width));
+        });
+        return { TEXT_BASELINE, px, lines, stroke, points, head, font, textWidth };
     },
     template: `
         <g :class="['annot__item', { 'annot__item--on': active }]" @pointerdown.stop="$emit('grab', $event)">
             <template v-if="el.kind === 'text'">
-                <rect v-if="el.background" :x="el.x * w - el.size * unit * 0.2" :y="el.y * h - el.size * unit * 0.1"
-                    :width="textWidth + el.size * unit * 0.4" :height="lines.length * el.size * unit * 1.2 + el.size * unit * 0.1" :fill="el.background"/>
-                <text :x="el.x * w" :y="el.y * h" :font-size="el.size * unit" :font-family="font"
-                    :font-weight="el.bold || el.font === 'impact' ? 700 : 400" :fill="el.color" dominant-baseline="text-before-edge">
-                    <tspan v-for="(line, i) in lines" :key="i" :x="el.x * w" :dy="i ? el.size * unit * 1.2 : 0">{{ line || ' ' }}</tspan>
+                <rect v-if="el.background" :x="el.x * w - px * 0.2" :y="el.y * h - px * 0.1"
+                    :width="textWidth + px * 0.4" :height="lines.length * px * 1.2 + px * 0.1" :fill="el.background"/>
+                <text :x="el.x * w" :y="el.y * h + px * TEXT_BASELINE" :font-size="px" :font-family="font"
+                    :font-weight="el.bold || el.font === 'impact' ? 700 : 400" :fill="el.color">
+                    <tspan v-for="(line, i) in lines" :key="i" :x="el.x * w" :dy="i ? px * 1.2 : 0">{{ line || ' ' }}</tspan>
                 </text>
             </template>
             <rect v-else-if="el.kind === 'rect'" :x="el.x * w" :y="el.y * h" :width="el.w * w" :height="el.h * h"
-                :fill="el.fill ? el.color : 'transparent'" :stroke="el.color" :stroke-width="stroke" stroke-linejoin="round"/>
+                :fill="el.fill ? el.color : 'transparent'" :stroke="el.fill ? 'none' : el.color" :stroke-width="stroke" stroke-linejoin="round"/>
             <ellipse v-else-if="el.kind === 'ellipse'" :cx="(el.x + el.w / 2) * w" :cy="(el.y + el.h / 2) * h"
-                :rx="el.w * w / 2" :ry="el.h * h / 2" :fill="el.fill ? el.color : 'transparent'" :stroke="el.color" :stroke-width="stroke"/>
+                :rx="el.w * w / 2" :ry="el.h * h / 2" :fill="el.fill ? el.color : 'transparent'" :stroke="el.fill ? 'none' : el.color" :stroke-width="stroke"/>
             <template v-else-if="el.kind === 'line' || el.kind === 'arrow'">
                 <line :x1="el.x1 * w" :y1="el.y1 * h" :x2="el.x2 * w" :y2="el.y2 * h" :stroke="el.color" :stroke-width="stroke" stroke-linecap="round"/>
                 <polyline v-if="el.kind === 'arrow'" :points="head" fill="none" :stroke="el.color" :stroke-width="stroke" stroke-linecap="round" stroke-linejoin="round"/>
@@ -115,7 +119,14 @@ export const AnnotateTool = defineComponent({
             area?.select();
         });
 
+        const discard = (id) => {
+            elements.value = elements.value.filter(e => e.id !== id);
+            active.value = null;
+        };
+
+        // A drag that ends without a point was the first finger of a pinch: what it started goes away again.
         const onDown = (event) => {
+            if (!event.isPrimary) return;
             const el = overlay.value;
             const p = pointIn(event, el);
             if (mode.value === 'select') {
@@ -123,9 +134,8 @@ export const AnnotateTool = defineComponent({
                 return;
             }
             if (mode.value === 'text') {
-                event.preventDefault();
-                add({ kind: 'text', x: p.x, y: p.y, text: 'Text', size: style.size, font: style.font, bold: style.bold, background: style.background ? '#ffffff' : null });
-                focusText();
+                const label = add({ kind: 'text', x: p.x, y: p.y, text: 'Text', size: style.size, font: style.font, bold: style.bold, background: style.background ? '#ffffff' : null });
+                startDrag(event, el, () => {}, end => (end ? focusText() : discard(label.id)));
                 return;
             }
             if (mode.value === 'pen' || mode.value === 'highlight') {
@@ -141,8 +151,9 @@ export const AnnotateTool = defineComponent({
                 startDrag(event, el, (q) => {
                     pending.push([q.x, q.y]);
                     frame ||= requestAnimationFrame(flush);
-                }, () => {
+                }, (end) => {
                     cancelAnimationFrame(frame);
+                    if (!end) return discard(line.id);
                     flush();
                 });
                 return;
@@ -154,7 +165,8 @@ export const AnnotateTool = defineComponent({
             startDrag(event, el, (q, st) => {
                 if (isBox(shape)) Object.assign(shape, drawnBox(st, q, null, 1, 0));
                 else Object.assign(shape, { x2: q.x, y2: q.y });
-            }, () => {
+            }, (end) => {
+                if (!end) return discard(shape.id);
                 // A tap places a sensible default-sized shape.
                 const tiny = isBox(shape) ? shape.w < 0.01 && shape.h < 0.01 : Math.hypot(shape.x2 - shape.x1, shape.y2 - shape.y1) < 0.01;
                 if (!tiny) return;
@@ -165,6 +177,7 @@ export const AnnotateTool = defineComponent({
         };
 
         const moveEl = (event, el) => {
+            if (!event.isPrimary) return;
             active.value = el.id;
             const orig = JSON.parse(JSON.stringify(el));
             startDrag(event, overlay.value, (q, st) => {
@@ -172,23 +185,21 @@ export const AnnotateTool = defineComponent({
                 if ('x' in orig) Object.assign(el, { x: orig.x + dx, y: orig.y + dy });
                 if ('x1' in orig) Object.assign(el, { x1: orig.x1 + dx, y1: orig.y1 + dy, x2: orig.x2 + dx, y2: orig.y2 + dy });
                 if (orig.points) el.points = orig.points.map(([x, y]) => [x + dx, y + dy]);
-            });
+            }, end => end || Object.assign(el, orig));
             if (el.kind === 'text') focusText();
         };
 
         const handle = (event, el, which) => {
+            if (!event.isPrimary) return;
             const orig = { ...el };
             startDrag(event, overlay.value, (q, st) => {
                 if (which === 'p1') Object.assign(el, { x1: q.x, y1: q.y });
                 else if (which === 'p2') Object.assign(el, { x2: q.x, y2: q.y });
                 else Object.assign(el, resizeRect(orig, which, q.x - st.x, q.y - st.y, 0.01));
-            });
+            }, end => end || Object.assign(el, orig));
         };
 
-        const removeActive = () => {
-            elements.value = elements.value.filter(e => e.id !== active.value);
-            active.value = null;
-        };
+        const removeActive = () => discard(active.value);
         useKeydown((e) => {
             if ((e.key === 'Delete' || e.key === 'Backspace') && active.value) removeActive();
             if (e.key === 'Escape') active.value = null;

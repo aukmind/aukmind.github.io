@@ -4,7 +4,7 @@ import { outputGeometry } from './img/render.js';
 import { FORMATS, outputName, uniqueNames, formatSize, baseName } from './img/encode.js';
 import { isSvg, svgToPng } from './img/svg.js';
 import { isPdf, pdfToImages, imagesToPdf } from './img/pdf.js';
-import { stripJpegMetadata, stripPngMetadata, exifInsertion, buildExif, jpegOrientation, readMeta, TAG } from './img/meta.js';
+import { stripJpegMetadata, stripPngMetadata, stripWebpMetadata, exifInsertion, buildExif, jpegOrientation, readMeta, TAG } from './img/meta.js';
 import { customFont } from '/shared/fonts.js';
 import { pickFiles } from '/shared/dom.js';
 import { loadScript } from '/shared/load.js';
@@ -54,7 +54,10 @@ function sourceKind(file) {
 }
 
 const isImageFile = (file) => file.type.startsWith('image/') || IMAGE_EXT.test(file.name || '');
-const sniff = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'jpeg' : b[0] === 0x89 && b[1] === 0x50 && b[2] === 0x4e && b[3] === 0x47 ? 'png' : null);
+const ascii = (b, o) => String.fromCharCode(...b.subarray(o, o + 4));
+const sniff = (b) => (b[0] === 0xff && b[1] === 0xd8 ? 'jpeg' : ascii(b, 1).startsWith('PNG') ? 'png' : ascii(b, 0) === 'RIFF' && ascii(b, 8) === 'WEBP' ? 'webp' : null);
+const CLEANERS = { jpeg: stripJpegMetadata, png: stripPngMetadata, webp: stripWebpMetadata };
+const carriesMeta = (format) => format === 'jpeg' || format === 'png';
 
 let nextId = 1;
 
@@ -218,13 +221,16 @@ export function createStore(message) {
                 thumb: URL.createObjectURL(r.thumb), thumbBlob: markRaw(r.thumb), status: 'ready',
             });
             if (early) URL.revokeObjectURL(early);
-            if (r.animated) message.warning(`${item.name} is animated: only its first frame is kept`);
+            if (r.animated) message.warning(`${item.name} is animated: ${item.kind === 'gif' ? 'only its first frame is kept' : 'edits and other formats keep only its first frame'}`);
             if (item.ops.length) requestThumb(item);
         }).catch((err) => {
             console.error(err);
             message.error(err.code === 'unsupported' ? err.message : `Couldn't open ${item.name}: ${err.message}`);
-            state.images = state.images.filter(i => i !== item);
+            const without = (list) => list.filter(i => i !== item);
+            state.images = without(state.images);
             state.selected = state.selected.filter(id => id !== item.id);
+            // Undo must not bring back a photo that can't be opened.
+            for (const step of [...undoStack, ...redoStack]) step.order = without(step.order);
         });
     };
 
@@ -438,11 +444,30 @@ export function createStore(message) {
         // Output format for one image under the current settings.
         formatFor(item) {
             const f = state.save.format;
-            if (f !== 'original' && f !== 'pdf') return f === 'avif' && !state.caps.avif ? 'jpeg' : f;
+            if (f !== 'original' && f !== 'pdf') return state.caps[f] === false ? 'jpeg' : f;
             if (item.kind === 'jpeg' || item.kind === 'png') return item.kind;
             if (item.kind === 'webp') return state.caps.webp ? 'webp' : 'png';
             if (item.kind === 'avif' && state.caps.avif) return 'avif';
             return item.kind === 'heic' || item.kind === 'avif' ? 'jpeg' : 'png';
+        },
+
+        // Saved without touching a pixel: only its metadata is swapped.
+        savesAsIs(item) {
+            return !item.ops.length && !item.proxy && !!CLEANERS[item.kind] && store.formatFor(item) === item.kind;
+        },
+
+        // The file with its metadata replaced by `tiff`. Null when it isn't what its name says or can't be parsed.
+        async cleaned(item, tiffFor) {
+            const bytes = new Uint8Array(await item.file.arrayBuffer());
+            if (sniff(bytes) !== item.kind) return null;
+            try {
+                const clean = CLEANERS[item.kind](bytes);
+                if (!carriesMeta(item.kind)) return new Blob([clean], { type: FORMATS[item.kind].mime });
+                return await withExif(clean, tiffFor(item.kind === 'jpeg' ? jpegOrientation(bytes) : 1), item.kind);
+            } catch (err) {
+                console.warn(`Lossless save of ${item.name} failed, re-encoding`, err);
+                return null;
+            }
         },
 
         // What the file itself carries (read once per file).
@@ -458,8 +483,8 @@ export function createStore(message) {
             return policyTags((await store.readMeta(item))?.tags, state.save.metaDefault);
         },
 
-        // Renders (or losslessly cleans) each image. Returns [{ name, blob, width, height }].
-        // Saving from Compress always re-encodes, under its size limit if one is set.
+        // Renders (or losslessly cleans) each image. Returns [{ item, name, blob, width, height }].
+        // Saving from Compress re-encodes, under its size limit if one is set, unless the file as it is does better.
         async outputs(items, { forPdf = false } = {}, progress = null) {
             const s = state.save;
             const compress = state.tool === 'compress';
@@ -469,28 +494,20 @@ export function createStore(message) {
             for (const [i, item] of items.entries()) {
                 const format = forPdf ? (item.kind === 'png' ? 'png' : 'jpeg') : store.formatFor(item);
                 const tags = forPdf ? {} : await store.tagsToWrite(item);
-                const carries = format === 'jpeg' || format === 'png';
+                const carries = carriesMeta(format);
                 if (Object.keys(tags).length && !carries) unwritable++;
                 tags.Software = SOFTWARE;
                 let blob = null, width = item.width, height = item.height;
-                if (!forPdf && !compress && !item.ops.length && !item.proxy && format === item.kind && carries) {
-                    // Untouched JPEG/PNG: swap the metadata, keep the pixels bit for bit. The bytes decide, not the name:
-                    // a mislabelled file (or one the cleaner can't parse) goes through the encoder instead.
-                    const bytes = new Uint8Array(await item.file.arrayBuffer());
-                    try {
-                        if (sniff(bytes) === format) {
-                            const clean = format === 'png' ? stripPngMetadata(bytes) : stripJpegMetadata(bytes);
-                            const orientation = format === 'jpeg' ? jpegOrientation(bytes) : 1;
-                            blob = await withExif(clean, buildExif(tags, { orientation }), format);
-                        }
-                    } catch (err) {
-                        console.warn(`Lossless save of ${item.name} failed, re-encoding`, err);
-                    }
-                }
+                const asIs = !forPdf && store.savesAsIs(item) ? await store.cleaned(item, orientation => buildExif(tags, { orientation })) : null;
+                // In Compress, a file already under the limit is as good as it gets.
+                if (!compress || (maxBytes && asIs?.size <= maxBytes)) blob = asIs;
                 if (!blob) {
+                    const exif = carries ? buildExif(tags) : null;
+                    // The metadata counts towards the limit too (10 bytes of JPEG segment or 12 of PNG chunk around it).
+                    const room = maxBytes && Math.max(1, maxBytes - (exif ? exif.length + 12 : 0));
                     let r;
                     try {
-                        r = await engine.render(imageFor(item, s.highest), item.ops, { format, quality: s.quality / 100, maxBytes }, { fonts: await fontsFor(item.ops) });
+                        r = await engine.render(imageFor(item, s.highest), item.ops, { format, quality: maxBytes ? 0.95 : s.quality / 100, maxBytes: room }, { fonts: await fontsFor(item.ops) });
                     } catch (err) {
                         // One unreadable image doesn't cost the rest of the batch.
                         console.error(err);
@@ -499,11 +516,12 @@ export function createStore(message) {
                         continue;
                     }
                     ({ blob, width, height } = r);
-                    if (carries) blob = await withExif(blob, buildExif(tags), format);
-                    if (maxBytes && !r.fits) message.warning(`${item.name} is still ${formatSize(blob.size)} at the lowest quality`);
+                    if (carries) blob = await withExif(blob, exif, format);
+                    if (asIs && !maxBytes && asIs.size <= blob.size) blob = asIs;
+                    else if (maxBytes && !r.fits) message.warning(`${item.name} is still ${formatSize(blob.size)} at the lowest quality`);
                     else if (r.shrunk) message.info(`${item.name} was made ${width}×${height} to stay under ${formatSize(maxBytes)}`);
                 }
-                out.push({ name: outputName(item.name, format), blob, width, height });
+                out.push({ item, name: outputName(item.name, format), blob, width, height });
                 progress?.((i + 1) / items.length);
             }
             if (unwritable) message.warning(`${plural(unwritable, 'file')} saved without the metadata you kept: only JPG and PNG can carry it`);
@@ -525,8 +543,10 @@ export function createStore(message) {
             const editorTab = kind === 'pdfeditor' ? window.open('', '_blank') : null;
             const outs = await store.run(forPdf ? 'Preparing pages' : 'Saving', p => store.outputs(items, { forPdf }, p));
             if (!outs) return editorTab?.close();
-            items.forEach(i => savedState.set(i, { ops: i.ops, meta: i.meta }));
-            const before = items.reduce((n, i) => n + i.size, 0);
+            const rendered = outs.map(({ item }) => [item, { ops: item.ops, meta: item.meta }]);
+            // Only what really left the app counts as saved, or the "unsaved work" prompt would stay silent.
+            const markSaved = () => rendered.forEach(([item, edits]) => savedState.set(item, edits));
+            const before = outs.reduce((n, o) => n + o.item.size, 0);
             const after = outs.reduce((n, o) => n + o.blob.size, 0);
             const sizes = `${formatSize(before)} → ${formatSize(after)}`;
             const stem = items.length === 1 ? baseName(items[0].name) : 'images';
@@ -539,18 +559,22 @@ export function createStore(message) {
                 }
                 if (kind === 'pdfeditor') {
                     await sendHandoff(files);
+                    markSaved();
                     if (editorTab) editorTab.location.href = '/pdfmerge/#import';
                     else location.href = '/pdfmerge/#import';
                 } else if (kind === 'share') {
                     await store.share(files);
+                    markSaved();
                 } else if (kind === 'pdf') {
                     download(files[0], files[0].name);
+                    markSaved();
                     message.success(`Saved ${files[0].name} · ${formatSize(files[0].size)}`);
                 } else if (kind === 'zip') {
                     const JSZip = await loadScript(ZIP_URL, 'JSZip');
                     const zip = new JSZip();
                     for (const f of files) zip.file(f.name, f);
                     download(await zip.generateAsync({ type: 'blob' }), `${stem}.zip`);
+                    markSaved();
                     message.success(`Saved ${stem}.zip · ${sizes}`);
                 } else {
                     for (const [i, f] of files.entries()) {
@@ -558,9 +582,11 @@ export function createStore(message) {
                         if (i) await new Promise(r => setTimeout(r, 250));
                         download(f, f.name);
                     }
+                    markSaved();
                     message.success(files.length === 1 ? `Saved ${files[0].name} · ${sizes}` : `Saved ${plural(files.length, 'image')} · ${sizes}`);
                 }
             } catch (err) {
+                editorTab?.close();
                 if (err.name === 'AbortError') return;
                 console.error(err);
                 message.error(err.message || String(err));

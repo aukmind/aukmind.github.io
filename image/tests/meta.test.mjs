@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fixture } from './fixtures.mjs';
-import { buildExif, readTiffTags, jpegOrientation, stripJpegMetadata, spliceExif, stripPngMetadata, parseTagValue, formatTagValue } from '../js/img/meta.js';
+import { stripWebpMetadata, buildExif, readTiffTags, jpegOrientation, stripJpegMetadata, spliceExif, stripPngMetadata, parseTagValue, formatTagValue } from '../js/img/meta.js';
 
 const gpsJpeg = fixture('gps.jpg');
 const has = (bytes, text) => Buffer.from(bytes).includes(Buffer.from(text));
@@ -103,4 +103,19 @@ test('unknown PNG chunks (content credentials) are dropped', () => {
     const png = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, ...chunk('IHDR', 'x'.repeat(13)), ...chunk('caBX', 'author'), ...chunk('iCCP', 'colour'), ...chunk('IDAT', 'pixels'), ...chunk('IEND', '')]);
     const out = stripPngMetadata(png);
     assert.ok(has(out, 'colour') && has(out, 'pixels') && has(out, 'IEND') && !has(out, 'author'));
+});
+
+test('an altitude below sea level stays below', () => {
+    const { gps } = readTiffTags(buildExif({ GPSAltitude: -12.5 }));
+    assert.deepEqual([gps[5][0], gps[6]], [1, 12.5]);
+});
+
+test('WebP: Exif, XMP and unknown chunks go with their flags, the picture stays', () => {
+    const chunk = (name, data) => [...Buffer.from(name), data.length, 0, 0, 0, ...data, ...(data.length & 1 ? [0] : [])];
+    const body = [...Buffer.from('WEBP'), ...chunk('VP8X', [0x2c, 0, 0, 0, 1, 0, 0, 1, 0, 0]), ...chunk('ICCP', [1, 2, 3]), ...chunk('VP8L', [0x2f, 9]), ...chunk('EXIF', [5, 5, 5]), ...chunk('XMP ', [6]), ...chunk('C2PA', [7])];
+    const out = Buffer.from(stripWebpMetadata(new Uint8Array([...Buffer.from('RIFF'), body.length, 0, 0, 0, ...body])));
+    assert.equal(out.readUInt32LE(4), out.length - 8);
+    assert.equal(out[20], 0x20, 'only the colour profile flag is left');
+    assert.ok(out.includes('ICCP') && out.includes('VP8L'));
+    for (const gone of ['EXIF', 'XMP ', 'C2PA']) assert.ok(!out.includes(gone), gone);
 });

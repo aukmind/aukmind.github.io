@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { resizeTarget, outputGeometry, straightenScale, fitSize, adjustPixels, arrowHead, watermarkSpots, patternLattice, reshapedSize } from '../js/img/render.js';
+import { p3ToSrgb, cropPixels, resizeTarget, outputGeometry, straightenScale, fitSize, adjustPixels, arrowHead, watermarkSpots, patternLattice, reshapedSize } from '../js/img/render.js';
 
 test('resize modes', () => {
     assert.deepEqual(resizeTarget({ mode: 'percent', percent: 50 }, 4000, 3000), { width: 2000, height: 1500 });
@@ -63,4 +63,22 @@ test('straightening keeps the proportions and leaves no empty corner', () => {
         const g = outputGeometry([{ type: 'straighten', deg }], w, h);
         assert.ok(Math.abs(g.width / g.height - w / h) < 0.03);
     }
+});
+
+test('a crop is exactly the size asked for wherever the box sits, and never empty', () => {
+    for (const x of [0, 0.1003, 0.2507, 0.5]) {
+        const box = cropPixels({ x, y: 0, w: 0.5, h: 0.5 }, 1001, 1001);
+        assert.deepEqual([box.width, box.height], [501, 501]);
+        assert.ok(box.x + box.width <= 1001);
+    }
+    assert.deepEqual(cropPixels({ x: 0.9, y: 0.9, w: 0.1, h: 0.1 }, 1, 2), { x: 0, y: 1, width: 1, height: 1 });
+});
+
+test('longest side is a cap: smaller photos are not enlarged', () => {
+    assert.deepEqual(resizeTarget({ mode: 'longest', side: 2048 }, 800, 600), { width: 800, height: 600 });
+});
+
+test('Display P3 to sRGB: greys stay, colours get stronger, alpha is left alone', () => {
+    const out = [...p3ToSrgb(new Uint8ClampedArray([128, 128, 128, 7, 60, 200, 80, 255, 210, 160, 130, 255]))];
+    [128, 128, 128, 7, 0, 203, 58, 255, 219, 157, 125, 255].forEach((v, i) => assert.ok(Math.abs(out[i] - v) <= 1, `${out}`));
 });

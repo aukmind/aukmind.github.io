@@ -132,6 +132,11 @@ export const MetadataTool = defineComponent({
                     <span class="tool__count">remembered on this device</span>
                 </div>
                 <selection-bar :items="s.images" v-model:selected="s.selected"/>
+                <div class="tool__primary">
+                    <n-button type="primary" :disabled="!!s.busy" @click="store.save()">
+                        <template #icon><icon :d="ICONS.download"/></template>Save {{ plural(targets.length, 'image') }}
+                    </n-button>
+                </div>
             </div>
             <div class="editor meta-editor">
                 <div class="editor__main">

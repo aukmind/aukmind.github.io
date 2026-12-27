@@ -15,7 +15,8 @@ export function resizeTarget(op, w, h) {
         return { width: round(w * p), height: round(h * p) };
     }
     if (op.mode === 'longest') {
-        const r = (op.side || Math.max(w, h)) / Math.max(w, h);
+        // A cap: smaller photos stay as they are.
+        const r = Math.min(1, (op.side || Infinity) / Math.max(w, h));
         return { width: round(w * r), height: round(h * r) };
     }
     const tw = op.width || null, th = op.height || null;
@@ -34,6 +35,12 @@ export function straightenScale(deg, w, h) {
     return Math.min(w / (w * cos + h * sin), h / (w * sin + h * cos));
 }
 
+// A crop box in whole pixels. The size is rounded first, so a square crop is square wherever the box sits.
+export function cropPixels(r, w, h) {
+    const width = Math.min(w, round(w * r.w)), height = Math.min(h, round(h * r.h));
+    return { x: Math.min(w - width, Math.round(r.x * w)), y: Math.min(h - height, Math.round(r.y * h)), width, height };
+}
+
 // Output size after all ops, and how many output pixels one source pixel becomes (for decoding at the right size).
 export function outputGeometry(ops, width, height) {
     let w = width, h = height, scale = 1;
@@ -45,8 +52,7 @@ export function outputGeometry(ops, width, height) {
             w = round(w * k);
             h = round(h * k);
         } else if (op.type === 'crop') {
-            w = round(w * op.w);
-            h = round(h * op.h);
+            ({ width: w, height: h } = cropPixels(op, w, h));
         } else if (op.type === 'resize') {
             const t = resizeTarget(op, w, h);
             scale *= Math.max(t.width / w, t.height / h);
@@ -79,6 +85,27 @@ export function adjustPixels(data, { brightness = 0, contrast = 0, saturation = 
         data[i] = clampByte(y + (r - y) * s);
         data[i + 1] = clampByte(y + (g - y) * s);
         data[i + 2] = clampByte(y + (bl - y) * s);
+    }
+    return data;
+}
+
+let p3Tables = null;
+
+// Display P3 numbers to sRGB ones, in place on RGBA bytes (both share one gamma curve). Done by hand because Firefox
+// ignores the colour space given to ImageData.
+export function p3ToSrgb(data) {
+    if (!p3Tables) {
+        const linear = Float32Array.from({ length: 256 }, (_, i) => (i <= 10 ? i / 255 / 12.92 : ((i / 255 + 0.055) / 1.055) ** 2.4));
+        const encoded = Uint8ClampedArray.from({ length: 16385 }, (_, i) => 255 * (i / 16384 <= 0.0031308 ? (12.92 * i) / 16384 : 1.055 * (i / 16384) ** (1 / 2.4) - 0.055));
+        p3Tables = { linear, encoded };
+    }
+    const { linear, encoded } = p3Tables;
+    const byte = (v) => encoded[v <= 0 ? 0 : v >= 1 ? 16384 : (v * 16384 + 0.5) | 0];
+    for (let i = 0; i < data.length; i += 4) {
+        const r = linear[data[i]], g = linear[data[i + 1]], b = linear[data[i + 2]];
+        data[i] = byte(1.2249402 * r - 0.2249402 * g);
+        data[i + 1] = byte(1.0420569 * g - 0.0420569 * r);
+        data[i + 2] = byte(1.0982736 * b - 0.0196376 * r - 0.0786361 * g);
     }
     return data;
 }
@@ -181,8 +208,7 @@ function flip(canvas, axis, makeCanvas) {
 }
 
 function crop(canvas, r, makeCanvas) {
-    const x = Math.round(r.x * canvas.width), y = Math.round(r.y * canvas.height);
-    const w = Math.min(canvas.width - x, round(r.w * canvas.width)), h = Math.min(canvas.height - y, round(r.h * canvas.height));
+    const { x, y, width: w, height: h } = cropPixels(r, canvas.width, canvas.height);
     const out = makeCanvas(w, h);
     out.getContext('2d').drawImage(canvas, x, y, w, h, 0, 0, w, h);
     return out;
@@ -208,7 +234,7 @@ function obscure(canvas, op, makeCanvas) {
     const strength = op.strength || 5;
     for (const r of op.rects || []) {
         const x = Math.max(0, Math.floor(r.x * canvas.width)), y = Math.max(0, Math.floor(r.y * canvas.height));
-        const w = Math.min(canvas.width - x, Math.ceil(r.w * canvas.width)), h = Math.min(canvas.height - y, Math.ceil(r.h * canvas.height));
+        const w = Math.min(canvas.width, Math.ceil((r.x + r.w) * canvas.width)) - x, h = Math.min(canvas.height, Math.ceil((r.y + r.h) * canvas.height)) - y;
         if (w < 1 || h < 1) continue;
         const block = Math.max(2, unit * 0.006 * strength);
         const sw = Math.max(1, Math.round(w / block)), sh = Math.max(1, Math.round(h / block));
@@ -241,6 +267,10 @@ function obscure(canvas, op, makeCanvas) {
     return canvas;
 }
 
+// Where the baseline sits below an annotation's top, in text heights. Fixed, because canvas and SVG disagree on what the
+// "top" of a font is, and the text must be saved where the editor showed it.
+export const TEXT_BASELINE = 0.85;
+
 function textLines(el) {
     return String(el.text || '').split('\n');
 }
@@ -257,7 +287,6 @@ export function drawElement(ctx, el, w, h, fonts = {}) {
         case 'text': {
             const px = (el.size || 0.05) * unit;
             ctx.font = canvasFont(el.font, px, el.bold, fonts);
-            ctx.textBaseline = 'top';
             const lines = textLines(el);
             const lh = px * 1.2;
             if (el.background) {
@@ -266,7 +295,7 @@ export function drawElement(ctx, el, w, h, fonts = {}) {
                 ctx.fillRect(el.x * w - px * 0.2, el.y * h - px * 0.1, width + px * 0.4, lh * lines.length + px * 0.1);
                 ctx.fillStyle = el.color || '#e11d48';
             }
-            lines.forEach((line, i) => ctx.fillText(line, el.x * w, el.y * h + i * lh));
+            lines.forEach((line, i) => ctx.fillText(line, el.x * w, el.y * h + px * TEXT_BASELINE + i * lh));
             break;
         }
         case 'rect':

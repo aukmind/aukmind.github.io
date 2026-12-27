@@ -37,7 +37,17 @@ export const ResizeTool = defineComponent({
         });
 
         const apply = () => {
-            store.edit(targets.value, (item, ops) => [...without(ops), { ...op.value }], n => `Resized ${plural(n, 'image')}`);
+            // Photos that already have that size are left alone, so they still save without re-encoding.
+            const list = targets.value.filter((item) => {
+                const now = sizeOf(item), base = sizeOf(item, without(item.ops));
+                const next = base && resizeTarget(op.value, base.width, base.height);
+                return !now || next.width !== now.width || next.height !== now.height;
+            });
+            if (!list.length) return store.message.info(opt.mode === 'longest' ? `Nothing to shrink: no longest side is over ${opt.side} px` : 'Already that size');
+            store.edit(list, (item, ops) => {
+                const base = sizeOf(item, without(ops)), next = resizeTarget(op.value, base.width, base.height);
+                return next.width === base.width && next.height === base.height ? without(ops) : [...without(ops), { ...op.value }];
+            }, n => `Resized ${plural(n, 'image')}`);
         };
         const resized = computed(() => targets.value.filter(i => i.ops.some(o => o.type === 'resize')));
         const reset = () => store.edit(resized.value, (item, ops) => without(ops), 'Back to the original size');
@@ -57,7 +67,7 @@ export const ResizeTool = defineComponent({
                         </n-radio-group>
                     </div>
                     <div class="field resize-inputs">
-                        <span class="field__label">{{ opt.mode === 'longest' ? 'Longest side (px)' : opt.mode === 'percent' ? 'Percent of current size' : (opt.lock ? 'Fit inside (px)' : 'Exact size (px)') }}</span>
+                        <span class="field__label">{{ opt.mode === 'longest' ? 'Longest side at most (px)' : opt.mode === 'percent' ? 'Percent of the original size' : (opt.lock ? 'Fit inside (px)' : 'Exact size (px)') }}</span>
                         <div v-if="opt.mode === 'longest'" class="size-target">
                             <n-input-number v-model:value="opt.side" :min="16" :max="20000" size="small" class="field__control--sm" :show-button="false"/>
                             <n-button-group size="small">

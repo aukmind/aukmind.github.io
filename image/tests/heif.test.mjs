@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { fixture } from './fixtures.mjs';
-import { parseHeif, isHeif, displaySize, hevcCodecString, clapRect, videoColorSpace, singleItemHeif } from '../js/img/heif.js';
+import { parseHeif, isHeif, displaySize, hevcCodecString, clapRect, videoColorSpace, singleItemHeif, isDisplayP3 } from '../js/img/heif.js';
 
 
 test('grid fixture: tiles, output size and transforms in property order', () => {
@@ -83,4 +83,22 @@ test('AVIF is not HEIF even though it lists mif1', () => {
     assert.ok(!isHeif(ftyp('avif', 'mif1', 'miaf')));
     assert.ok(isHeif(ftyp('heic', 'mif1', 'heic')));
     assert.ok(isHeif(ftyp('mif1', 'heic')));
+});
+
+test('Display P3 is told by the profile\'s primaries, or by nclx', () => {
+    const profile = (r, g) => {
+        const b = new Uint8Array(196), v = new DataView(b.buffer);
+        v.setUint32(128, 2);
+        [['rXYZ', 156, r], ['gXYZ', 176, g]].forEach(([tag, at, [x, y]], i) => {
+            b.set(Buffer.from(tag), 132 + i * 12);
+            v.setUint32(136 + i * 12, at);
+            v.setInt32(at + 8, x * 65536);
+            v.setInt32(at + 12, y * 65536);
+        });
+        return b;
+    };
+    assert.ok(isDisplayP3({ icc: profile([0.5151, 0.2412], [0.2919, 0.6922]) }));
+    assert.ok(!isDisplayP3({ icc: profile([0.4361, 0.2225], [0.3851, 0.7169]), nclx: { primaries: 12 } }), 'sRGB profile wins over nclx');
+    assert.ok(isDisplayP3({ icc: null, nclx: { primaries: 12 } }));
+    assert.ok(!isDisplayP3({ icc: null, nclx: null }));
 });

@@ -24,6 +24,7 @@ async function transact(fn) {
             fn(tx.objectStore(STORE), (v) => { result = v; });
             tx.oncomplete = () => resolve(result);
             tx.onerror = () => reject(tx.error);
+            tx.onabort = () => reject(tx.error || new Error('Not enough space to pass the files on')); // a full disk only aborts
         });
     } finally {
         db.close();
