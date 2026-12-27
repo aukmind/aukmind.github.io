@@ -283,3 +283,44 @@ test('metadata: XMP dates become Exif dates, and the camera serial is read back'
     });
     assert.deepEqual(tags, { CreateDate: '2024:05:31 14:05:00', BodySerialNumber: 'AB-1' });
 });
+
+test('a transparent picture named .jpg keeps its transparency on screen once edited', async () => {
+    await start();
+    const buffer = Buffer.from(await page.evaluate(async () => {
+        const c = new OffscreenCanvas(100, 100), ctx = c.getContext('2d');
+        ctx.fillStyle = '#e11d48';
+        ctx.fillRect(40, 40, 20, 20);
+        return [...new Uint8Array(await (await c.convertToBlob()).arrayBuffer())];
+    }));
+    await open({ name: 'a.jpg', mimeType: 'image/jpeg', buffer });
+    const before = await page.locator('.image-card__img').getAttribute('src');
+    await tool('Rotate');
+    await button('Right').click();
+    await page.waitForFunction(src => document.querySelector('.image-card__img').src !== src, before);
+    const alpha = await page.evaluate(async () => {
+        const b = await createImageBitmap(await (await fetch(document.querySelector('.image-card__img').src)).blob());
+        const ctx = new OffscreenCanvas(1, 1).getContext('2d');
+        ctx.drawImage(b, 0, 0);
+        return ctx.getImageData(0, 0, 1, 1).data[3];
+    });
+    assert.equal(alpha, 0);
+});
+
+test('index.html preloads every module the page starts with, and only those', async () => {
+    await start();
+    const [listed, loaded] = await page.evaluate(() => [
+        [...document.querySelectorAll('link[rel=modulepreload]')].map(l => new URL(l.href).pathname).sort(),
+        [...new Set(performance.getEntriesByType('resource').map(r => new URL(r.name)).filter(u => u.origin === location.origin && u.pathname.endsWith('.js')).map(u => u.pathname))].sort(),
+    ]);
+    const { readFileSync } = await import('node:fs');
+    const wanted = new Set();
+    const walk = (url) => {
+        if (wanted.has(url)) return;
+        wanted.add(url);
+        const source = readFileSync(new URL(`../..${url}`, import.meta.url), 'utf8');
+        for (const [, to] of source.matchAll(/^(?:import|export)\b[^;]*?from '([^']+)'/gm)) walk(new URL(to, `http://x${url}`).pathname);
+    };
+    walk('/image/js/main.js');
+    assert.deepEqual(listed, [...wanted].sort());
+    assert.deepEqual(listed.filter(u => !loaded.includes(u)), []);
+});

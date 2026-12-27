@@ -92,20 +92,27 @@ export function adjustPixels(data, { brightness = 0, contrast = 0, saturation = 
 let p3Tables = null;
 
 // Display P3 numbers to sRGB ones, in place on RGBA bytes (both share one gamma curve). Done by hand because Firefox
-// ignores the colour space given to ImageData.
+// ignores the colour space given to ImageData. Whole numbers and one write per pixel: phones do 12 million of these.
 export function p3ToSrgb(data) {
+    const ONE = 1 << 14, SHIFT = 6;
     if (!p3Tables) {
-        const linear = Float32Array.from({ length: 256 }, (_, i) => (i <= 10 ? i / 255 / 12.92 : ((i / 255 + 0.055) / 1.055) ** 2.4));
-        const encoded = Uint8ClampedArray.from({ length: 16385 }, (_, i) => 255 * (i / 16384 <= 0.0031308 ? (12.92 * i) / 16384 : 1.055 * (i / 16384) ** (1 / 2.4) - 0.055));
-        p3Tables = { linear, encoded };
+        const linear = Array.from({ length: 256 }, (_, i) => (i <= 10 ? i / 255 / 12.92 : ((i / 255 + 0.055) / 1.055) ** 2.4));
+        const times = (k) => Int32Array.from(linear, v => Math.round(v * k * (ONE << SHIFT)));
+        // Out-of-range results land in the padding on both sides, so the loop needs no clamping.
+        const encoded = Uint8ClampedArray.from({ length: 2 * ONE }, (_, i) => {
+            const v = Math.min(1, Math.max(0, (i - ONE / 2) / ONE));
+            return 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+        });
+        p3Tables = { encoded, rr: times(1.2249402), rg: times(-0.2249402), gr: times(-0.0420569), gg: times(1.0420569), br: times(-0.0196376), bg: times(-0.0786361), bb: times(1.0982736) };
     }
-    const { linear, encoded } = p3Tables;
-    const byte = (v) => encoded[v <= 0 ? 0 : v >= 1 ? 16384 : (v * 16384 + 0.5) | 0];
-    for (let i = 0; i < data.length; i += 4) {
-        const r = linear[data[i]], g = linear[data[i + 1]], b = linear[data[i + 2]];
-        data[i] = byte(1.2249402 * r - 0.2249402 * g);
-        data[i + 1] = byte(1.0420569 * g - 0.0420569 * r);
-        data[i + 2] = byte(1.0982736 * b - 0.0196376 * r - 0.0786361 * g);
+    const { encoded, rr, rg, gr, gg, br, bg, bb } = p3Tables;
+    const pixels = new Uint32Array(data.buffer, data.byteOffset, data.length >> 2);
+    const zero = (ONE / 2 << SHIFT) + (1 << (SHIFT - 1));
+    for (let i = 0; i < pixels.length; i++) {
+        const p = pixels[i], r = p & 255, g = (p >> 8) & 255, b = (p >> 16) & 255;
+        if (r === g && g === b) continue;
+        pixels[i] = (p & 0xff000000) | (encoded[(bb[b] + br[r] + bg[g] + zero) >> SHIFT] << 16)
+            | (encoded[(gg[g] + gr[r] + zero) >> SHIFT] << 8) | encoded[(rr[r] + rg[g] + zero) >> SHIFT];
     }
     return data;
 }

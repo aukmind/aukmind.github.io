@@ -1,6 +1,9 @@
 // Worker pool. Highest priority first, newest first within a priority (the thumbnails in view were asked for last).
-// `large` tasks (full-size decodes) run one at a time across the pool: Android kills tabs that use too much memory.
+// `cost` is roughly how many pixels a task holds: together the running ones stay under BUDGET (a bigger one runs alone),
+// because Android kills tabs that use too much memory.
 // Tasks with an `affinity` key go to the worker that last ran that key when it's free (it keeps that image decoded).
+export const BUDGET = 50e6;
+
 export class WorkerPool {
     constructor(url, size) {
         this.url = url;
@@ -8,12 +11,12 @@ export class WorkerPool {
         this.workers = [];
         this.queue = [];
         this.seq = 0;
-        this.largeRunning = false;
+        this.running = 0; // the cost of what's running
     }
 
-    run(type, payload, { priority = 0, large = false, tag = null, affinity = null, onProgress = null } = {}) {
+    run(type, payload, { priority = 0, cost = 0, tag = null, affinity = null, onProgress = null } = {}) {
         return new Promise((resolve, reject) => {
-            this.queue.push({ type, payload, priority, large, tag, affinity, onProgress, resolve, reject, seq: this.seq++ });
+            this.queue.push({ type, payload, priority, cost, tag, affinity, onProgress, resolve, reject, seq: this.seq++ });
             this.pump();
         });
     }
@@ -43,7 +46,7 @@ export class WorkerPool {
         let best = -1;
         for (let i = 0; i < this.queue.length; i++) {
             const t = this.queue[i];
-            if (t.large && this.largeRunning) continue;
+            if (this.running && this.running + t.cost > BUDGET) continue;
             const b = this.queue[best];
             if (best === -1 || t.priority > b.priority || (t.priority === b.priority && t.seq > b.seq)) best = i;
         }
@@ -63,12 +66,12 @@ export class WorkerPool {
                 w.affinity = task.affinity;
             }
             w.busy = task;
-            if (task.large) this.largeRunning = true;
+            this.running += task.cost;
             try {
                 w.worker.postMessage({ type: task.type, payload: task.payload });
             } catch (err) {
-                // Uncloneable payload: fail this task without holding the worker (or the large slot) forever.
-                if (task.large) this.largeRunning = false;
+                // Uncloneable payload: fail this task without holding the worker (or its share of the budget) forever.
+                this.running -= task.cost;
                 w.busy = null;
                 task.reject(err);
             }
@@ -76,7 +79,7 @@ export class WorkerPool {
     }
 
     finish(w) {
-        if (w.busy?.large) this.largeRunning = false;
+        this.running -= w.busy?.cost || 0;
         w.busy = null;
         this.pump();
     }
@@ -99,7 +102,7 @@ export class WorkerPool {
         const task = w.busy;
         w.worker.terminate();
         this.workers = this.workers.filter(x => x !== w);
-        if (task?.large) this.largeRunning = false;
+        this.running -= task?.cost || 0;
         task?.reject(new Error(event.message || 'The image worker stopped (out of memory?)'));
         this.pump();
     }

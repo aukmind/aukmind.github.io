@@ -106,7 +106,8 @@ function libheifPixels(lib, image) {
         if (!plane) throw new Error('HEIC decode returned no pixels');
         const w = Math.min(plane.width, image.get_width()), h = Math.min(plane.height, image.get_height());
         const out = new ImageData(w, h);
-        for (let y = 0; y < h; y++) out.data.set(plane.data.subarray(y * plane.stride, y * plane.stride + w * 4), y * w * 4);
+        if (plane.stride === w * 4) out.data.set(plane.data.subarray(0, w * h * 4));
+        else for (let y = 0; y < h; y++) out.data.set(plane.data.subarray(y * plane.stride, y * plane.stride + w * 4), y * w * 4);
         return out;
     } finally {
         lib.heif_image_release(res.image);
@@ -116,6 +117,7 @@ function libheifPixels(lib, image) {
 // libheif one tile at a time (each wrapped in a tiny HEIF), so a 50 MP photo never sits in memory at full size.
 async function decodeWasmTiles(desc, place) {
     const lib = await loadLibheif();
+    const p3 = isDisplayP3(desc);
     const decoder = new lib.HeifDecoder();
     let scratch = null;
     for (let i = 0; i < desc.tiles.length; i++) {
@@ -124,6 +126,7 @@ async function decodeWasmTiles(desc, place) {
         if (!image) throw new Error('The HEIC decoder could not read a tile');
         const pixels = libheifPixels(lib, image);
         image.free?.();
+        if (p3) p3ToSrgb(pixels.data); // here rather than on the finished canvas, which would have to be read back
         const w = pixels.width, h = pixels.height;
         if (!scratch || scratch.width !== w || scratch.height !== h) scratch = makeCanvas(w, h);
         scratch.getContext('2d').putImageData(pixels, 0, 0);
@@ -171,8 +174,10 @@ function applyTransforms(canvas, desc) {
 async function decodeDesc(desc, scale, path, bytes) {
     if (path === 'wasm' && desc.alpha) return decodeWasmWhole(desc, bytes, scale);
     const { canvas, place } = tileCanvas(desc, scale);
-    const primaries = path === 'webcodecs' ? await decodeWebCodecs(desc, place) : await decodeWasmTiles(desc, place);
-    if (isDisplayP3(desc) && primaries !== 'smpte432') readAsP3(canvas);
+    if (path === 'webcodecs') {
+        const primaries = await decodeWebCodecs(desc, place);
+        if (isDisplayP3(desc) && primaries !== 'smpte432') readAsP3(canvas);
+    } else await decodeWasmTiles(desc, place);
     return applyTransforms(canvas, desc);
 }
 
@@ -229,16 +234,16 @@ const hasTransparency = (image) => {
     return false;
 };
 
-// Previews: WebP (small, keeps transparency). Where it can't be written (Safari), JPEG unless there's
-// transparency to show: PNG of a big stage preview is slow to make and to decode. `opaque`: known not to have any.
+// Previews: JPEG when the picture is known to be `opaque` (phones write it several times faster than WebP), else WebP,
+// which keeps transparency. Where that can't be written (Safari), PNG only if there is transparency to show.
 async function encodePreview(canvas, opaque = false, quality = 0.85) {
-    const type = (await webpOk()) ? 'image/webp' : opaque || !hasTransparency(canvas) ? 'image/jpeg' : 'image/png';
+    const type = opaque ? 'image/jpeg' : (await webpOk()) ? 'image/webp' : !hasTransparency(canvas) ? 'image/jpeg' : 'image/png';
     return ownCanvas(canvas).convertToBlob({ type, quality });
 }
 
-async function previewBlob(image, maxSide, quality = 0.85) {
+async function previewBlob(image, maxSide, opaque = false, quality = 0.85) {
     const size = fitSize(image.width, image.height, maxSide);
-    return { blob: await encodePreview(scaleCanvas(image, size.width, size.height, makeCanvas), false, quality), width: size.width, height: size.height };
+    return { blob: await encodePreview(scaleCanvas(image, size.width, size.height, makeCanvas), opaque, quality), width: size.width, height: size.height };
 }
 
 async function readBytes(blob) {
@@ -291,10 +296,10 @@ async function decodeScaled(blob, size, need) {
 
 // Size + thumbnail of a file the browser opens itself. `size` (from the header, when known) lets the thumbnail be
 // decoded small directly.
-async function nativeResult(file, size, thumbSize) {
+async function nativeResult(file, size, thumbSize, opaque = false) {
     const image = size ? await decodeScaled(file, size, Math.min(1, thumbSize / Math.max(size.width, size.height))) : await createImageBitmap(file);
     const width = size?.width ?? image.width, height = size?.height ?? image.height;
-    const { blob: thumb } = await previewBlob(image, thumbSize);
+    const { blob: thumb } = await previewBlob(image, thumbSize, opaque);
     image.close?.();
     return { width, height, originalWidth: width, originalHeight: height, proxy: null, thumb, rotated: !!size?.rotated };
 }
@@ -306,7 +311,8 @@ async function prepare({ file, thumbSize, proxyPixels }) {
     const head = await readBytes(file.slice(0, HEAD_BYTES));
     if (!isHeif(head)) {
         try {
-            return { ...(await nativeResult(file, headerSize(head), thumbSize)), heif: false, animated: isAnimated(head) };
+            const opaque = head[0] === 0xff && head[1] === 0xd8;
+            return { ...(await nativeResult(file, headerSize(head), thumbSize, opaque)), opaque, heif: false, animated: isAnimated(head) };
         } catch {
             throw coded('unsupported', `${file.name} isn't an image this browser can open`);
         }
@@ -331,7 +337,7 @@ async function prepare({ file, thumbSize, proxyPixels }) {
         try {
             const t = displaySize(parsed.thumbnail);
             const { image } = await decodeHeif({ file, bytes, parsed, part: 'thumbnail', scale: Math.min(1, thumbSize / Math.max(t.width, t.height)) });
-            const { blob } = await previewBlob(image, thumbSize);
+            const { blob } = await previewBlob(image, thumbSize, !parsed.primary.alpha);
             self.postMessage({ progress: { thumb: blob, width: full.width, height: full.height } });
         } catch (err) {
             console.warn('Embedded thumbnail failed', err);
@@ -341,8 +347,8 @@ async function prepare({ file, thumbSize, proxyPixels }) {
     const scale = Math.min(1, Math.sqrt(proxyPixels / (full.width * full.height)));
     const { image } = await decodeHeif({ file, bytes, parsed, scale });
     const proxy = await image.convertToBlob(parsed.primary.alpha ? { type: 'image/png' } : { type: 'image/jpeg', quality: 0.95 });
-    const { blob: thumb } = await previewBlob(image, thumbSize);
-    return { width: image.width, height: image.height, originalWidth: full.width, originalHeight: full.height, proxy, thumb, heif: true, rotated: false };
+    const { blob: thumb } = await previewBlob(image, thumbSize, !parsed.primary.alpha);
+    return { width: image.width, height: image.height, originalWidth: full.width, originalHeight: full.height, proxy, thumb, opaque: !parsed.primary.alpha, heif: true, rotated: false };
 }
 
 const registeredFonts = new Set();
@@ -487,7 +493,7 @@ async function bench({ file, path }) {
         out.width = width || image.width;
         out.height = height || image.height;
         out.samples = sample(image, SAMPLE_POINTS);
-        out.preview = (await previewBlob(image, 480, 0.9)).blob;
+        out.preview = (await previewBlob(image, 480, true, 0.9)).blob;
         image.close?.();
         out.ok = true;
     } catch (err) {
@@ -511,7 +517,12 @@ async function capabilities() {
     return { videoDecoder: typeof VideoDecoder !== 'undefined', webp: await webpOk(), avif: await canEncode('image/avif') };
 }
 
-const HANDLERS = { prepare, render, bench, capabilities };
+// Has the HEIC decoder ready before the photos come, in browsers that need the downloaded one.
+async function warm() {
+    if (caps.native !== true && typeof VideoDecoder === 'undefined') await loadLibheif();
+}
+
+const HANDLERS = { warm, prepare, render, bench, capabilities };
 
 self.onmessage = async ({ data: { type, payload } }) => {
     try {

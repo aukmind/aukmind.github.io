@@ -12,13 +12,14 @@ export const formatLabel = (format) => (format === 'original' ? null : format ==
 
 // Binary search on quality for the best quality whose output fits in maxBytes.
 // encode(quality) resolves to a Blob. Returns { blob, quality, fits }; when nothing fits, the smallest try.
-export async function searchQuality(encode, maxBytes, { min = 0.05, max = 0.95, steps = 7 } = {}) {
+export async function searchQuality(encode, maxBytes, { min = 0.05, max = 0.95, steps = 7, near = 0.95 } = {}) {
     const top = await encode(max);
     if (top.size <= maxBytes) return { blob: top, quality: max, fits: true };
     const bottom = await encode(min);
     if (bottom.size > maxBytes) return bottom.size < top.size ? { blob: bottom, quality: min, fits: false } : { blob: top, quality: max, fits: false };
     let lo = min, hi = max, best = { blob: bottom, quality: min, fits: true };
-    for (let i = 0; i < steps; i++) {
+    // Within 5% of the limit is close enough: another try costs a full encode for a difference nobody sees.
+    for (let i = 0; i < steps && best.blob.size < maxBytes * near; i++) {
         const q = (lo + hi) / 2;
         const blob = await encode(q);
         if (blob.size <= maxBytes) { best = { blob, quality: q, fits: true }; lo = q; } else hi = q;

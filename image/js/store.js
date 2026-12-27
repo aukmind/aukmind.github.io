@@ -9,7 +9,7 @@ import { customFont } from '/shared/fonts.js';
 import { pickFiles } from '/shared/dom.js';
 import { loadScript } from '/shared/load.js';
 import { sendHandoff } from '/shared/handoff.js';
-import { readStored, writeStored, isIOS, plural } from './util.js';
+import { readStored, writeStored, isIOS, plural, mapLimit } from './util.js';
 
 const { reactive, markRaw, toRaw } = Vue;
 
@@ -162,7 +162,7 @@ export function createStore(message) {
 
     // What a render decodes: the proxy, or the file itself, with what prepare learnt about it.
     const imageFor = (item, highest = false) => {
-        const opaque = item.kind === 'jpeg' || item.kind === 'heic';
+        const { opaque } = item; // from the bytes: a HEIC can be a cut-out, and a .jpg can be a PNG
         return (highest && item.proxy) || !item.proxy
             ? { source: item.file, width: item.originalWidth, height: item.originalHeight, heif: item.heif, rotated: item.rotated, opaque }
             : { source: item.proxy, width: item.width, height: item.height, heif: false, rotated: false, opaque };
@@ -217,9 +217,10 @@ export function createStore(message) {
             const early = item.thumb;
             Object.assign(item, {
                 width: r.width, height: r.height, originalWidth: r.originalWidth, originalHeight: r.originalHeight,
-                heif: r.heif, rotated: r.rotated, proxy: r.proxy ? markRaw(r.proxy) : null,
+                heif: r.heif, rotated: r.rotated, opaque: !!r.opaque, proxy: r.proxy ? markRaw(r.proxy) : null,
                 thumb: URL.createObjectURL(r.thumb), thumbBlob: markRaw(r.thumb), status: 'ready',
             });
+            if (r.proxy) writeStored('image.heic', true);
             if (early) URL.revokeObjectURL(early);
             if (r.animated) message.warning(`${item.name} is animated: ${item.kind === 'gif' ? 'only its first frame is kept' : 'edits and other formats keep only its first frame'}`);
             if (item.ops.length) requestThumb(item);
@@ -296,6 +297,8 @@ export function createStore(message) {
         },
 
         async pick() {
+            // While the picker is open, get the HEIC decoder: only for people who opened HEIC before, it's a big download.
+            if (readStored('image.heic', false)) engine.warm().catch(() => {});
             return store.addFiles(await pickFiles({ accept: ACCEPT, multiple: true }));
         },
 
@@ -325,7 +328,7 @@ export function createStore(message) {
             const items = files.map(file => reactive({
                 id: `i${nextId++}`, name: file.name, file: markRaw(file), size: file.size, kind: sourceKind(file),
                 status: 'loading', width: 0, height: 0, originalWidth: 0, originalHeight: 0,
-                heif: false, rotated: false, proxy: null, ops: markRaw([]), meta: null, thumb: null, thumbBlob: null,
+                heif: false, rotated: false, opaque: false, proxy: null, ops: markRaw([]), meta: null, thumb: null, thumbBlob: null,
             }));
             state.images.push(...items);
             // First file first: the top of the grid fills in before the bottom.
@@ -489,9 +492,9 @@ export function createStore(message) {
             const s = state.save;
             const compress = state.tool === 'compress';
             const maxBytes = compress && s.target ? s.target * 1024 : null;
-            const out = [];
-            let unwritable = 0;
-            for (const [i, item] of items.entries()) {
+            let unwritable = 0, done = 0;
+            // Two at a time, as many as there are workers; they come back in order.
+            const results = await mapLimit(items, 2, async (item) => {
                 const format = forPdf ? (item.kind === 'png' ? 'png' : 'jpeg') : store.formatFor(item);
                 const tags = forPdf ? {} : await store.tagsToWrite(item);
                 const carries = carriesMeta(format);
@@ -512,8 +515,8 @@ export function createStore(message) {
                         // One unreadable image doesn't cost the rest of the batch.
                         console.error(err);
                         message.error(`Couldn't save ${item.name}: ${err.message}`);
-                        progress?.((i + 1) / items.length);
-                        continue;
+                        progress?.(++done / items.length);
+                        return null;
                     }
                     ({ blob, width, height } = r);
                     if (carries) blob = await withExif(blob, exif, format);
@@ -521,9 +524,10 @@ export function createStore(message) {
                     else if (maxBytes && !r.fits) message.warning(`${item.name} is still ${formatSize(blob.size)} at the lowest quality`);
                     else if (r.shrunk) message.info(`${item.name} was made ${width}×${height} to stay under ${formatSize(maxBytes)}`);
                 }
-                out.push({ item, name: outputName(item.name, format), blob, width, height });
-                progress?.((i + 1) / items.length);
-            }
+                progress?.(++done / items.length);
+                return { item, name: outputName(item.name, format), blob, width, height };
+            });
+            const out = results.filter(Boolean);
             if (unwritable) message.warning(`${plural(unwritable, 'file')} saved without the metadata you kept: only JPG and PNG can carry it`);
             if (!out.length) throw new Error('Nothing could be saved');
             uniqueNames(out.map(o => o.name)).forEach((name, i) => { out[i].name = name; });
