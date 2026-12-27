@@ -2,7 +2,7 @@
 // /Rotate applied, normalized 0..1) and PDF user space (bottom-left origin).
 
 export function normalizeRotation(angle) {
-    return ((Math.round(angle / 90) * 90) % 360 + 360) % 360;
+    return angle % 90 ? 0 : ((angle % 360) + 360) % 360; // viewers ignore odd angles
 }
 
 export function pageGeometry(box, rotation) {

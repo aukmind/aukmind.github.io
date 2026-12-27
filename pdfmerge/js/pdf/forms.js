@@ -49,13 +49,27 @@ const listOptions = (field) => field.acroField.getOptions()
     .map(({ value, display }) => ({ value: value.decodeText(), label: (display || value).decodeText() }))
     .filter((o, i, all) => all.findIndex(x => x.value === o.value) === i);
 
+// A list box taller than its frame is drawn from the top, hiding a lower answer: draw it from that answer on.
+function scrollTo(field, index) {
+    const { dict } = field.acroField;
+    const rows = Math.min(...field.acroField.getWidgets().map(w => Math.abs(w.getRectangle().height))) / 16;
+    const all = dict.lookup(N('Opt'));
+    if (index < Math.max(1, Math.floor(rows)) || !(all instanceof PDFArray)) return null;
+    const kept = dict.get(N('Opt'));
+    dict.set(N('Opt'), field.doc.context.obj(all.asArray().slice(index)));
+    dict.set(N('TI'), field.doc.context.obj(index));
+    return () => dict.set(N('Opt'), kept);
+}
+
 // pdf-lib draws the stored value, so store the labels until the looks are drawn. Returns what puts the codes in place.
 function setList(field, value) {
     const wanted = [value ?? []].flat();
     if (!wanted.length) return field.clear();
     const options = listOptions(field);
     field.select(wanted.map(v => options.find(o => o.value === v)?.label ?? v));
+    const unscroll = field instanceof PDFOptionList && scrollTo(field, options.findIndex(o => o.value === wanted[0]));
     return () => {
+        if (unscroll) unscroll();
         const codes = wanted.map(v => PDFHexString.fromText(v));
         field.acroField.dict.set(N('V'), codes.length === 1 ? codes[0] : field.doc.context.obj(codes));
     };
@@ -68,8 +82,10 @@ function describe(field) {
     if (field instanceof PDFDropdown || field instanceof PDFOptionList) {
         const options = listOptions(field);
         const selected = field.getSelected().map(s => (options.find(o => o.value === s) ?? options.find(o => o.label === s))?.value ?? s);
-        // An answer typed in rather than picked.
-        for (const value of selected) if (!options.some(o => o.value === value)) options.push({ value, label: value });
+        const known = (value) => options.some(o => o.value === value);
+        // An answer typed in rather than picked; lists have no such thing.
+        if (field instanceof PDFDropdown && selected[0] && !known(selected[0])) options.push({ value: selected[0], label: selected[0] });
+        for (let i = selected.length - 1; i >= 0; i--) if (!known(selected[i])) selected.splice(i, 1);
         const many = field instanceof PDFOptionList && field.isMultiselect();
         return { ...base, type: many ? 'multiselect' : 'select', options, value: many ? selected : selected[0] ?? null };
     }
@@ -84,7 +100,7 @@ export function readFormFields(doc) {
     const pages = doc.getPages();
     const geometries = pages.map(geometryOfPage);
     pages.forEach((page, i) => page.node.Annots()?.asArray().forEach(ref => pageOf.set(doc.context.lookup(ref), i)));
-    return doc.getForm().getFields().map((field) => {
+    return mergeNamesakes(doc.getForm().getFields().map((field) => {
         try {
             const places = field.acroField.getWidgets().flatMap(({ dict }, index) => {
                 const page = pageOf.get(dict);
@@ -98,7 +114,24 @@ export function readFormFields(doc) {
             console.warn('Unreadable form field', err);
             return { name: field.getName(), type: 'unsupported', places: [] };
         }
-    });
+    }));
+}
+
+// Fields of the same name are one field written twice: one answer, shown in every place.
+function mergeNamesakes(fields) {
+    const byName = new Map();
+    for (const field of fields) {
+        const first = byName.get(field.name);
+        if (!first) byName.set(field.name, field);
+        else if (first.type === field.type) {
+            const shift = first.states?.length ?? 0;
+            first.places.push(...field.places.map(p => ({ ...p, index: shift ? p.index + shift : first.places.length + p.index })));
+            if (field.states) first.states.push(...field.states);
+            if (field.options) first.options.push(...field.options.filter(o => !first.options.some(x => x.value === o.value)));
+            first.value ??= field.value;
+        }
+    }
+    return [...byName.values()];
 }
 
 // Answers aren't part of a page's text: the boxes of the fields whose answer contains `query`, spaces and case ignored.
@@ -172,8 +205,12 @@ function drawAppearance(page, widget) {
 export async function fillForm(doc, values, flatten) {
     const form = doc.getForm();
     const codes = [];
-    for (const [name, value] of Object.entries(values)) {
-        const field = form.getField(name);
+    const fields = form.getFields();
+    const answers = Object.entries(values).flatMap(([name, value]) => {
+        const same = fields.filter(f => f.getName() === name);
+        return same.filter(f => f.constructor === same[0].constructor).map(field => [field, value]);
+    });
+    for (const [field, value] of answers) {
         if (field.isReadOnly()) continue;
         if (field instanceof PDFTextField) field.setText(value || undefined);
         else if (field instanceof PDFCheckBox || field instanceof PDFRadioGroup) setChoice(field, value);

@@ -77,3 +77,19 @@ export async function plainPdf(count, from = 200) {
     return doc.save();
 }
 export const widths = async (bytes) => (await load(bytes)).getPages().map(p => p.getWidth());
+
+// A file written by hand, broken on purpose: objects = { number: 'body' }, 1 is the catalog.
+export function rawPdf(objects) {
+    let out = '%PDF-1.7\n';
+    const at = {};
+    for (const [n, body] of Object.entries(objects)) {
+        at[n] = out.length;
+        out += `${n} 0 obj\n${body}\nendobj\n`;
+    }
+    const size = Math.max(...Object.keys(objects).map(Number)) + 1;
+    const xref = out.length;
+    out += `xref\n0 ${size}\n0000000000 65535 f \n`;
+    for (let n = 1; n < size; n++) out += at[n] ? `${String(at[n]).padStart(10, '0')} 00000 n \n` : '0000000000 00000 f \n';
+    return Buffer.from(`${out}trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`, 'latin1');
+}
+export const stream = (text, dict = '') => `<< /Length ${text.length} ${dict}>>\nstream\n${text}\nendstream`;

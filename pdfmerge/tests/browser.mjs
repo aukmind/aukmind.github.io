@@ -8,10 +8,13 @@ import { chromium } from 'playwright';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png' };
-let server, browser;
+let server, browser, filesRoot = null;
+
+// Also serves a folder outside the site, under /__files/.
+export const serveFiles = (folder) => { filesRoot = folder; };
 
 // Playwright can't download browsers on every distro: fall back to the newest cached headless shell.
-async function launch() {
+export async function launch() {
     if (process.env.CHROMIUM_PATH) return chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
     try {
         return await chromium.launch();
@@ -26,12 +29,14 @@ async function launch() {
     }
 }
 
-export async function openApp(hash = '') {
+export async function serve() {
     server = http.createServer(async (req, res) => {
-        let file = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+        const url = decodeURIComponent(new URL(req.url, 'http://x').pathname);
+        const root = filesRoot && url.startsWith('/__files/') ? filesRoot : ROOT;
+        let file = path.join(root, root === ROOT ? url : url.slice('/__files'.length));
         if (file.endsWith('/')) file += 'index.html';
         try {
-            if (!file.startsWith(ROOT + path.sep)) throw new Error('outside');
+            if (!file.startsWith(root + path.sep)) throw new Error('outside');
             const body = await readFile(file);
             res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] || 'application/octet-stream' }).end(body);
         } catch {
@@ -39,12 +44,17 @@ export async function openApp(hash = '') {
         }
     });
     await new Promise(ok => server.listen(0, '127.0.0.1', ok));
+    return `http://127.0.0.1:${server.address().port}/pdfmerge/`;
+}
+
+export async function openApp(hash = '') {
+    const site = await serve();
     browser = await launch();
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     page.setDefaultTimeout(15000);
     page.errors = [];
     page.on('pageerror', e => page.errors.push(e.message));
-    await page.goto(`http://127.0.0.1:${server.address().port}/pdfmerge/${hash}`);
+    await page.goto(site + hash);
     return page;
 }
 

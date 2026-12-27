@@ -136,7 +136,10 @@ export function createStore(message) {
                 .then(url => {
                     if (url && state.thumbs[name]) state.thumbs[name][page] = url;
                 })
-                .catch(err => console.error('Thumbnail failed', err))
+                .catch((err) => {
+                    console.error('Thumbnail failed', err);
+                    if (state.thumbs[name]) state.thumbs[name][page] = false;
+                })
                 .finally(() => {
                     active--;
                     pump();
@@ -364,7 +367,7 @@ export function createStore(message) {
                 queue.push({ name, page });
                 pump();
             }
-            return state.thumbs[name]?.[page] || null;
+            return state.thumbs[name]?.[page] ?? null; // false: it can't be drawn
         },
 
         pageAspect(name, page) {

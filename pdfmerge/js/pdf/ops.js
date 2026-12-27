@@ -1,6 +1,7 @@
 import { geometryOfPage, toPdfPoint, toPdfRect, placement, centeredPlacement } from './geometry.js';
-import { renderPageToCanvas, canvasToBytes, releaseCanvas, openPdf } from './handler.js';
+import { renderPageToCanvas, canvasToBytes, releaseCanvas, openPdf, drawable } from './handler.js';
 import { fontBytes, loadFontkit } from './fonts.js';
+import { tidy } from './tidy.js';
 import { rearrange, appendPages, blankPage, dropUnreachable } from './structure.js';
 
 const { PDFDocument, PDFName, PDFString, StandardFonts, BlendMode, degrees, rgb } = PDFLib;
@@ -328,7 +329,10 @@ export async function repairPdf(file) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     try {
         const doc = await PDFDocument.load(bytes.slice(), { throwOnInvalidObject: false, updateMetadata: false });
-        if (doc.getPageCount() > 0) return { bytes: await doc.save(), method: 'rebuilt' };
+        tidy(doc);
+        const count = doc.getPageCount();
+        const rebuilt = count > 0 && await doc.save();
+        if (rebuilt && await drawable(rebuilt, count)) return { bytes: rebuilt, method: 'rebuilt' };
     } catch (err) {
         if (/encrypt/i.test(err.message)) throw new Error('This PDF is password-protected. Unlock it first');
     }
@@ -348,6 +352,9 @@ export async function repairPdf(file) {
             await pageToImagePage(out, canvas, { width: viewport.width, height: viewport.height });
         }
         return { bytes: await out.save(), method: 'rasterized' };
+    } catch (err) {
+        console.error(err);
+        throw new Error('This file is too damaged to recover');
     } finally {
         pdf.destroy();
     }

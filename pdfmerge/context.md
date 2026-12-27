@@ -64,6 +64,8 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 - **pdf-lib's `form.flatten()` draws hidden fields** (a form's own sums) and fails on fields without a page: use `flattenForm` in `forms.js`.
 - **One checkbox field can hold several boxes with different states** (Yes / No), and pdf-lib only knows the first: it lit both and saved "No" as "Yes". Choices go through `describeChoice` / `toggleChoice` / `setChoice` in `forms.js`, keyed by each box's own state; never `isChecked()` / `check()`.
 - **Dropdowns store a code and show a label**; pdf-lib writes the label. `setList` puts the code back after the looks are drawn.
+- **pdf-lib believes what a file says about itself** and throws, or loses content, where viewers cope: `tidy.js` puts every parsed document in order (page tree, boxes, fields, self-containing drawings, unparsed objects). Parse through `handler.js`, not `PDFDocument.load`, or the fix is missing.
+- **A stuck page blocks the shared pdf.js worker** for every document: `_withPage` replaces the worker after 90 s and the page shows "No preview".
 - **Read the document inside `store.edit` / `store.run`, not before**: operations queue, and pages can be added in between.
 - **Tools with `keepsState` outlive page count changes**: compute the count, don't copy it in `setup()`.
 - **emscripten's `callMain` changes the array it's given**: pass a copy, or a second run gets broken arguments.
@@ -87,6 +89,7 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 
 - Serve the site root so `/shared/` resolves: `cd aukmind.github.io && python3 -m http.server`, open `/pdfmerge/`.
 - `npm test` runs unit tests (ranges, geometry, markdown, forms) and headless browser tests (`forms.browser`, `app.browser`; helpers in `tests/browser.mjs`, PDFs built in `tests/fixtures.mjs`). `npm run test:unit` skips the browser. A bug fixed here gets a test that fails without the fix.
+- `npm run test:corpora` runs public PDF suites (`tests/corpora.mjs`, pinned commits) through `tests/torture-page.js`: open, save, delete, duplicate, append, number, crop, compress, redact, fill, lock, each compared with the original. Don't edit `js/` during a run, the files are served live. Files that fail for a known reason are in `tests/corpora-known.json`; new breakage found there gets a small handmade PDF in `tidy.test.mjs`. No PDF is stored in the repo, and never use personal ones.
 - Browser checks are done with the Claude-in-Chrome tools in a dedicated tab (the user may be using another tab of the same window — never drive theirs). Stub `window.saveAs` to capture downloads instead of writing files.
 
 ## Conventions

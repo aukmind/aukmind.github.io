@@ -1,8 +1,11 @@
 import { geometryOfPage } from './geometry.js';
 import { imageTagOf } from './ops.js';
 import { mapLimit } from '../util.js';
+import { tidy } from './tidy.js';
 
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const STUCK_AFTER = globalThis.pdfStuckAfter ?? 90_000; // tests don't wait that long
 
 const PDFJS_DATA = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/';
 
@@ -12,15 +15,43 @@ export const PDF_MIME = 'application/pdf';
 // The cmaps and fonts are for files that rely on them instead of embedding theirs (common in CJK documents).
 // One worker for every document: starting one takes half a second, and each edit reopens the file.
 let worker = null;
+function sharedWorker() {
+    if (!worker || worker.destroyed) {
+        worker = new pdfjsLib.PDFWorker({ name: 'aukmind' });
+        worker.lost = new Promise((_, reject) => { worker.lose = () => reject(new Error('Worker lost')); });
+        worker.lost.catch(() => {});
+    }
+    return worker;
+}
 export function openPdf(data) {
-    if (!worker || worker.destroyed) worker = new pdfjsLib.PDFWorker({ name: 'aukmind' });
     return pdfjsLib.getDocument({
-        data, worker, isEvalSupported: false, cMapUrl: `${PDFJS_DATA}cmaps/`, cMapPacked: true, standardFontDataUrl: `${PDFJS_DATA}standard_fonts/`,
+        data, worker: sharedWorker(), isEvalSupported: false, cMapUrl: `${PDFJS_DATA}cmaps/`, cMapPacked: true, standardFontDataUrl: `${PDFJS_DATA}standard_fonts/`,
     }).promise;
 }
 
 // updateMetadata would stamp pdf-lib's name and today's date into every file opened.
-const parse = (bytes) => PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
+// The document, and the bytes that describe it: other than the given ones when it had to be put in order.
+async function read(bytes) {
+    const doc = await PDFLib.PDFDocument.load(bytes, { updateMetadata: false });
+    return { doc, bytes: tidy(doc) ? await doc.save({ updateFieldAppearances: false }) : bytes };
+}
+const parse = async (bytes) => (await read(bytes)).doc;
+
+// Both libraries must agree on the pages, or some would never draw.
+export async function drawable(bytes, count) {
+    let pdf;
+    try {
+        pdf = await openPdf(bytes.slice(0));
+        if (pdf.numPages !== count) return false;
+        const step = Math.max(1, Math.floor(count / 50));
+        for (let p = 1; p <= count; p += step) await pdf.getPage(p);
+        return true;
+    } catch {
+        return false;
+    } finally {
+        pdf?.destroy();
+    }
+}
 
 export function baseName(name) {
     return name.replace(/\.pdf$/i, '');
@@ -51,9 +82,17 @@ export class PDFHandler {
         let status = 'ok';
         this.pending.add(name);
         try {
-            doc = await parse(await file.arrayBuffer());
+            const given = await file.arrayBuffer();
+            let { doc: parsed, bytes } = await read(given);
             // pdf-lib happily "loads" junk with no page tree; that only blows up on first use.
-            if (doc.getPageCount() < 1) throw new Error('No pages');
+            const count = parsed.getPageCount();
+            if (count < 1) throw new Error('No pages');
+            if (!(await drawable(bytes, count))) {
+                bytes = await parsed.save({ updateFieldAppearances: false });
+                if (!(await drawable(bytes, count))) throw new Error('Pages can\'t be drawn');
+            }
+            if (bytes !== given) file = new File([bytes], name, { type: PDF_MIME });
+            doc = parsed;
         } catch (err) {
             doc = null;
             status = /encrypt/i.test(err.message) ? 'locked' : 'broken';
@@ -106,8 +145,8 @@ export class PDFHandler {
     // keepPages: leading pages known to be unchanged, whose thumbnails stay valid.
     async replace(name, bytes, { history = true, keepPages = 0 } = {}) {
         const item = this._require(name);
-        const file = new File([bytes], name, { type: PDF_MIME });
-        const doc = await parse(bytes);
+        const { doc, bytes: sound } = await read(bytes);
+        const file = new File([sound], name, { type: PDF_MIME });
         if (history) {
             if (!item.versions.length) item.first = item.file; // the oldest versions are dropped, this one is not
             item.versions = [...item.versions.slice(-19), item.file];
@@ -152,7 +191,7 @@ export class PDFHandler {
         item.pdfPromise?.then(pdf => pdf.destroy(), () => {});
         Object.assign(item, {
             file, doc, status: doc ? 'ok' : item.status, generation: item.generation + 1,
-            pdfPromise: null, thumbnails, texts: new Map(), geometries: null, imageTags: null,
+            pdfPromise: null, rewritten: null, thumbnails, texts: new Map(), geometries: null, imageTags: null,
         });
     }
 
@@ -222,11 +261,11 @@ export class PDFHandler {
 
     // Caller owns the returned URL.
     async renderUrl(name, pageNumber, scale) {
-        return renderPageUrl(await (await this._pdf(name)).getPage(pageNumber), scale);
+        return this._withPage(name, pageNumber, page => renderPageUrl(page, scale));
     }
 
     async renderCanvas(name, pageNumber, scale) {
-        return renderPageToCanvas(await (await this._pdf(name)).getPage(pageNumber), scale);
+        return this._withPage(name, pageNumber, page => renderPageToCanvas(page, scale));
     }
 
     // Text runs in reading space (page unrotated, top-left origin, y on the baseline).
@@ -237,7 +276,11 @@ export class PDFHandler {
         const page = await (await this._pdf(name)).getPage(pageNumber);
         const reading = page.getViewport({ scale: 1, rotation: 0 });
         const shown = page.getViewport({ scale: 1 });
-        const content = await page.getTextContent();
+        // One page of garbage must not cost the text of all the others.
+        const content = await page.getTextContent().catch((err) => {
+            console.warn(`No text from page ${pageNumber}`, err);
+            return { items: [], styles: {} };
+        });
         const items = content.items
             .filter(run => run.str !== undefined)
             .map(run => {
@@ -308,10 +351,49 @@ export class PDFHandler {
         return item;
     }
 
+    // An index broken halfway only shows once a page needs the missing part; pdf-lib's rewrite has a sound one.
+    async _withPage(name, pageNumber, fn) {
+        const item = this._require(name);
+        const attempt = async () => {
+            const opening = this._pdf(name);
+            const { worker: mine } = item;
+            let timer;
+            const stuck = new Promise((_, reject) => {
+                timer = setTimeout(() => {
+                    reject(new Error(`Page ${pageNumber} takes too long to draw`));
+                    // Every document shares the worker: one page that never ends would block them all.
+                    mine.destroy();
+                    mine.lose(); // the other pages waiting for it start over with a new one
+                }, STUCK_AFTER);
+            });
+            try {
+                return await Promise.race([opening.then(pdf => pdf.getPage(pageNumber)).then(fn), stuck, mine.lost]);
+            } finally {
+                clearTimeout(timer);
+            }
+        };
+        try {
+            return await attempt();
+        } catch (err) {
+            if (err.message === 'Worker lost' && !item.removed) return attempt();
+            if (!/xref/i.test(err.message) || !item.doc) throw err;
+            const { generation } = item;
+            item.rewritten ??= item.doc.save({ updateFieldAppearances: false }).then((bytes) => {
+                if (item.generation === generation) item.pdfPromise = openPdf(bytes);
+            });
+            await item.rewritten;
+            return attempt();
+        }
+    }
+
     _pdf(name) {
         const item = this._require(name);
         // pdf.js takes ownership of the buffer it's given, so every caller shares one load.
-        item.pdfPromise ??= item.file.arrayBuffer().then(openPdf);
+        if (item.worker?.destroyed) item.pdfPromise = null;
+        if (!item.pdfPromise) {
+            item.worker = sharedWorker();
+            item.pdfPromise = item.file.arrayBuffer().then(openPdf);
+        }
         return item.pdfPromise;
     }
 }

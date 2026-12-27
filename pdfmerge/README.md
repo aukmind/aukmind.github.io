@@ -30,7 +30,7 @@ cd aukmind.github.io && python3 -m http.server
 # open http://localhost:8000/pdfmerge/
 ```
 
-`npm install`, then `npm test` runs everything with Node's built-in runner: the PDF logic (page ranges, geometry, forms, Markdown extraction) and `*.browser.test.mjs`, which click through the app in headless Chromium (needs network for the CDN libraries). `npm run test:unit` skips the browser.
+`npm install`, then `npm test` runs everything with Node's built-in runner: the PDF logic (page ranges, geometry, forms, Markdown extraction) and `*.browser.test.mjs`, which click through the app in headless Chromium (needs network for the CDN libraries). `npm run test:unit` skips the browser. `npm run test:corpora` fetches five public PDF test suites (about 5,100 files, 360 MB, kept in `~/.cache/aukmind-pdf-corpora`) and puts every file through the app; add names to run some: `npm run test:corpora pdfium qpdf`.
 
 ## Layout
 

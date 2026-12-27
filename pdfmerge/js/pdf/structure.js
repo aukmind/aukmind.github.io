@@ -1,6 +1,6 @@
 // Page surgery that keeps what hangs off the catalog (form, bookmarks, metadata) and leaves nothing of a deleted page in the file.
 
-const { PDFName, PDFDict, PDFArray, PDFRef, PDFStream, PDFString, PDFHexString, PDFPageLeaf, PDFObjectCopier, PDFNull } = PDFLib;
+const { PDFName, PDFDict, PDFArray, PDFRef, PDFStream, PDFString, PDFHexString, PDFPage, PDFPageLeaf, PDFObjectCopier, PDFInvalidObject, PDFNull } = PDFLib;
 
 const N = (key) => PDFName.of(key);
 const KEPT_PAGE_KEYS = new Set(['Type', 'Parent', 'MediaBox', 'CropBox', 'Rotate'].map(N));
@@ -23,7 +23,18 @@ function dropDangling(obj, context) {
     }
 }
 
-const childrenOf = (obj) => (obj instanceof PDFDict ? obj.values() : obj instanceof PDFArray ? obj.asArray() : obj instanceof PDFStream ? obj.dict.values() : []);
+// What pdf-lib couldn't parse is written back as it was, so whatever it mentions is still needed.
+export function sourceOf(obj) {
+    const raw = new Uint8Array(obj.sizeInBytes());
+    obj.copyBytesInto(raw, 0);
+    return Array.from(raw, c => String.fromCharCode(c)).join('');
+}
+
+function mentionedIn(obj) {
+    return [...sourceOf(obj).matchAll(/(\d+)\s+(\d+)\s+R\b/g)].map(m => PDFRef.of(Number(m[1]), Number(m[2])));
+}
+
+const childrenOf = (obj) => (obj instanceof PDFInvalidObject ? mentionedIn(obj) : obj instanceof PDFDict ? obj.values() : obj instanceof PDFArray ? obj.asArray() : obj instanceof PDFStream ? obj.dict.values() : []);
 
 // pdf-lib writes every object it parsed, used or not: drop the ones nothing points to.
 export function dropUnreachable(doc) {
@@ -135,7 +146,7 @@ const isWidget = (annot) => annot instanceof PDFDict && annot.lookup(N('Subtype'
 
 // A second copy of a page: shares its content, but owns the arrays later edits push to.
 // Its form fields keep their look but become plain stamps: one field can't hold two different answers.
-function duplicate(node, context) {
+export function duplicate(node, context) {
     const copy = node.clone(context);
     const contents = node.lookup(N('Contents'));
     if (contents instanceof PDFArray) copy.set(N('Contents'), contents.clone(context));
@@ -221,7 +232,7 @@ export function rearrange(doc, pages, { standalone = false } = {}) {
     dropUnreachable(doc);
 }
 
-function redirectRefs(context, to) {
+export function redirectRefs(context, to) {
     const visit = (obj) => {
         if (obj instanceof PDFStream) return visit(obj.dict);
         if (obj instanceof PDFDict) {
@@ -237,15 +248,15 @@ function redirectRefs(context, to) {
 }
 
 // The copied widgets' fields join the document's form; a name already taken gets a number so the two don't mirror each other.
-function adoptFields(doc, src, pages) {
+function adoptFields(doc, src, pages, copier) {
     const { context } = doc;
     const roots = new Set();
     for (const page of pages) for (const ref of page.node.Annots()?.asArray() || []) {
         if (!(ref instanceof PDFRef) || !isWidget(context.lookup(ref))) continue;
         let top = ref;
         for (let depth = 0; depth < 32; depth++) {
-            const parent = context.lookup(top)?.get(N('Parent'));
-            if (!(parent instanceof PDFRef)) break;
+            const parent = context.lookup(top).get(N('Parent'));
+            if (!(parent instanceof PDFRef) || !(context.lookup(parent) instanceof PDFDict)) break;
             top = parent;
         }
         roots.add(top);
@@ -260,7 +271,7 @@ function adoptFields(doc, src, pages) {
     const da = srcForm instanceof PDFDict ? srcForm.lookup(N('DA')) : null;
     const resources = srcForm instanceof PDFDict ? srcForm.lookup(N('DR')) : null;
     if (resources instanceof PDFDict) {
-        const copied = PDFObjectCopier.for(src.context, context).copy(resources);
+        const copied = copier.copy(resources);
         const own = form.lookup(N('DR'));
         if (!(own instanceof PDFDict)) form.set(N('DR'), copied);
         else for (const [kind, value] of copied.entries()) {
@@ -281,12 +292,38 @@ function adoptFields(doc, src, pages) {
     }
 }
 
+// Layers (optional content) the source hides must stay hidden: which ones are off is written in the catalog.
+function adoptLayers(doc, src, copier) {
+    const { catalog, context } = doc;
+    const theirs = src.catalog.lookup(N('OCProperties'));
+    if (!(theirs instanceof PDFDict) || !(theirs.lookup(N('OCGs')) instanceof PDFArray)) return;
+    const copy = copier.copy(theirs);
+    const mine = catalog.lookup(N('OCProperties'));
+    const [to, from] = [mine, copy].map(o => (o instanceof PDFDict ? o.lookup(N('D')) : null));
+    if (!(mine instanceof PDFDict) || !(mine.lookup(N('OCGs')) instanceof PDFArray) || !(to instanceof PDFDict)) return catalog.set(N('OCProperties'), context.register(copy));
+    const list = (dict, key) => (dict instanceof PDFDict && dict.lookup(N(key)) instanceof PDFArray ? dict.lookup(N(key)).asArray() : []);
+    const extend = (dict, key, more) => { if (more.length) dict.set(N(key), context.obj([...list(dict, key), ...more])); };
+    const layers = list(copy, 'OCGs');
+    extend(mine, 'OCGs', layers);
+    for (const key of ['Order', 'RBGroups', 'Locked']) extend(to, key, list(from, key));
+    // Spelled out one by one: the two documents may start from a different base state.
+    const base = from instanceof PDFDict && from.lookup(N('BaseState')) === N('OFF');
+    const off = new Set(base ? layers.filter(ref => !list(from, 'ON').includes(ref)) : list(from, 'OFF'));
+    extend(to, 'OFF', layers.filter(ref => off.has(ref)));
+    extend(to, 'ON', layers.filter(ref => !off.has(ref)));
+}
+
 // Adds every page of `src` (a private parse: it gets tagged) at the end of `doc`, with working links and form fields.
 export async function appendPages(doc, src) {
     const { context } = doc;
     src.getPages().forEach((page, i) => page.node.set(COPY_TAG, src.context.obj(i)));
-    const pages = await doc.copyPages(src, src.getPageIndices());
-    pages.forEach(page => doc.addPage(page));
+    // One copier for everything, so fields, layers and pages keep pointing at the same copies.
+    await src.flush();
+    const copier = PDFObjectCopier.for(src.context, context);
+    const pages = src.getPages().map((page) => {
+        const node = copier.copy(page.node);
+        return doc.addPage(PDFPage.of(node, context.register(node), doc));
+    });
 
     // copyPages gives links their own hidden copy of the page they lead to: point them at the real one.
     const real = new Set(pages.map(p => p.ref));
@@ -298,5 +335,6 @@ export async function appendPages(doc, src) {
     if (redirect.size) redirectRefs(context, redirect);
     pages.forEach(page => page.node.delete(COPY_TAG));
     for (const ref of redirect.keys()) context.delete(ref);
-    adoptFields(doc, src, pages);
+    adoptFields(doc, src, pages, copier);
+    adoptLayers(doc, src, copier);
 }

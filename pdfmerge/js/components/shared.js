@@ -139,6 +139,7 @@ const PageCard = defineComponent({
              @click="$emit('pick', index, $event)">
             <div class="page-card__sheet" :style="sheetStyle">
                 <img v-if="thumb" :src="thumb" :style="imgStyle" class="page-card__img" draggable="false" :alt="'Page ' + (index + 1)"/>
+                <div v-else-if="thumb === false" class="page-card__loading">No preview</div>
                 <div v-else-if="!item.blank" class="page-card__loading"><n-spin size="small"/></div>
                 <slot v-if="visible" name="overlay"></slot>
                 <span v-if="selectable" class="page-card__check"><icon :d="ICONS.check" :size="14"/></span>

@@ -2,7 +2,7 @@ import { dropUnreachable } from './structure.js';
 import { unpredict } from './predictor.js';
 import { canvasToBytes, releaseCanvas } from './handler.js';
 
-const { PDFName, PDFDict, PDFArray, PDFRef, PDFRawStream, PDFNumber, PDFBool, decodePDFRawStream } = PDFLib;
+const { PDFName, PDFDict, PDFArray, PDFRef, PDFStream, PDFRawStream, PDFNumber, PDFBool, decodePDFRawStream } = PDFLib;
 const N = (key) => PDFName.of(key);
 
 // lossless: also turn photos stored without loss into JPEG.
@@ -44,9 +44,11 @@ function imageUses(doc) {
             for (const [, ref] of xobjects.entries()) {
                 if (!(ref instanceof PDFRef) || seen.has(ref)) continue;
                 seen.add(ref);
-                const dict = doc.context.lookup(ref)?.dict;
+                const object = doc.context.lookup(ref);
+                if (!(object instanceof PDFStream)) continue;
+                const { dict } = object;
                 if (dict?.lookup(N('Subtype')) === N('Image')) uses.set(ref, Math.max(uses.get(ref) || 0, side));
-                else if (dict) visit(dict.lookup(N('Resources')));
+                else visit(dict.lookup(N('Resources')));
             }
         };
         visit(page.node.Resources());
