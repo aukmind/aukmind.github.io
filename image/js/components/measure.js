@@ -1,6 +1,6 @@
 import { ImageStage, ImageNav, Icon, ICONS, useOpEditor, sizeOf } from './shared.js';
-import { OptionsToggle, OptionsPanel } from '/shared/options.js';
-import { useMeasures, MeasureLayer, MeasurePalette, MeasureScale, MeasureSide, MeasureNote, scaleLabel, saveCsv } from '/shared/measure/editor.js';
+import { OptionsPanel } from '/shared/options.js';
+import { useMeasures, MeasureLayer, MeasurePalette, MeasureScale, MeasureSide, MeasureNote, saveCsv } from '/shared/measure/editor.js';
 import { scaleView, DEFAULT_SCALE } from '/shared/measure/units.js';
 import { splitMeasures } from '../img/ops.js';
 import { outputGeometry } from '../img/render.js';
@@ -13,10 +13,9 @@ const split = (item, ops) => splitMeasures(ops, item.width, item.height);
 
 // Measures are one op, drawn into saved photos and live in a PDF. The photo's scale and print resolution are kept with them.
 export const MeasureTool = defineComponent({
-    components: { ImageStage, ImageNav, Icon, OptionsToggle, OptionsPanel, MeasureLayer, MeasurePalette, MeasureNote, MeasureScale, MeasureSide },
+    components: { ImageStage, ImageNav, Icon, OptionsPanel, MeasureLayer, MeasurePalette, MeasureNote, MeasureScale, MeasureSide },
     setup() {
         const store = inject('store');
-        const panel = ref(null);
         const key = ref(null);
         const size = ref({ width: 1000, height: 1000 });
         const viewFor = (scale, box) => ({ ...box, paperMm: 25.4 / (scale.dpi || DPI), px: true });
@@ -76,18 +75,17 @@ export const MeasureTool = defineComponent({
             ed.change({ items: [] });
         };
 
-        return { s: store.state, items, index, current, go, parts, ed, panel, apply, targets, scaleToAll, groups, csv, total, removeAll, scaleLabel, ICONS };
+        return { s: store.state, items, index, current, go, parts, ed, apply, targets, scaleToAll, groups, csv, total, removeAll, ICONS };
     },
     template: `
         <div class="tool">
             <div class="tool__bar">
                 <div class="tool__row">
                     <measure-palette :ed="ed"/>
-                    <options-toggle v-model="panel" value="scale" :label="scaleLabel(ed)" :icon="ICONS.ruler"/>
                     <image-nav v-if="items.length > 1" :items="items" :index="index" @update:index="go"/>
                 </div>
-                <options-panel :open="panel === 'scale'">
-                    <measure-scale :ed="ed" @draw="panel = null" thing="photo">
+                <options-panel :open="ed.scaleOpen">
+                    <measure-scale :ed="ed" thing="photo">
                         <label class="field"><span class="field__label">Print resolution, dpi</span>
                             <n-input-number :value="Math.round(ed.model.scale.dpi)" @update:value="v => v > 0 && ed.setScale({ dpi: v })" :min="1" :show-button="false" size="small" class="measure-scale__ratio"/></label>
                         <n-button v-if="targets > 1" size="small" :disabled="!!s.busy" @click="scaleToAll">Use on {{ s.selected.length ? 'the ' + targets + ' picked' : 'all ' + targets }} photos</n-button>
@@ -103,8 +101,8 @@ export const MeasureTool = defineComponent({
             <div v-if="current" class="editor">
                 <div class="editor__main">
                     <measure-note :ed="ed"/>
-                    <image-stage :item="current" :ops="parts.base" v-slot="{ width, url }">
-                        <measure-layer :ed="ed" :width="width" :url="url"/>
+                    <image-stage :item="current" :ops="parts.base" v-slot="{ width, url, fit }">
+                        <measure-layer :ed="ed" :width="width" :url="url" :fit="fit"/>
                     </image-stage>
                 </div>
                 <measure-side :ed="ed" :groups="groups" @csv="csv">

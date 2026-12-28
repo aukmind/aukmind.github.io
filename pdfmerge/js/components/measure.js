@@ -1,19 +1,18 @@
 import { PageStage, PageNav, Icon, ICONS } from './shared.js';
-import { OptionsToggle, OptionsPanel } from './options.js';
+import { OptionsPanel } from './options.js';
 import { saveMeasures } from '../pdf/ops.js';
 import { baseName } from '../pdf/handler.js';
-import { useMeasures, MeasureLayer, MeasurePalette, MeasureScale, MeasureSide, MeasureNote, scaleLabel, saveCsv } from '/shared/measure/editor.js';
+import { useMeasures, MeasureLayer, MeasurePalette, MeasureScale, MeasureSide, MeasureNote, saveCsv } from '/shared/measure/editor.js';
 import { readMeasures, infoOf } from '/shared/measure/pdf.js';
 
 const { defineComponent, inject, ref, computed, watch, onBeforeUnmount } = Vue;
 
 export const MeasureTool = defineComponent({
-    components: { PageStage, PageNav, Icon, OptionsToggle, OptionsPanel, MeasureLayer, MeasurePalette, MeasureNote, MeasureScale, MeasureSide },
+    components: { PageStage, PageNav, Icon, OptionsPanel, MeasureLayer, MeasurePalette, MeasureNote, MeasureScale, MeasureSide },
     setup() {
         const store = inject('store');
         const name = store.state.doc;
         const page = ref(1);
-        const panel = ref(null);
         const revision = computed(() => store.state.revisions[name] || 0);
         // Stays mounted while the document changes under it, so the count can too.
         const count = computed(() => store.docInfo?.pageCount || 1);
@@ -74,27 +73,26 @@ export const MeasureTool = defineComponent({
         const csv = () => saveCsv(groups.value, `${baseName(name)}-measures.csv`, 'Page');
         const changed = computed(() => ed.dirty());
 
-        return { store, name, page, count, panel, ed, source, save, removeAll, drawIn, total, groups, csv, changed, scaleLabel, ICONS };
+        return { store, name, page, count, ed, source, save, removeAll, drawIn, total, groups, csv, changed, ICONS };
     },
     template: `
         <div class="tool">
             <div class="tool__bar">
                 <div class="tool__row">
                     <measure-palette :ed="ed"/>
-                    <options-toggle v-model="panel" value="scale" :label="scaleLabel(ed)" :icon="ICONS.ruler"/>
                     <div class="tool__primary">
                         <n-button :disabled="!ed.past.length && !ed.drawing" @click="ed.undo()" title="Undo (Ctrl+Z)"><template #icon><icon :d="ICONS.undo"/></template>Undo</n-button>
                         <n-button type="primary" :disabled="!changed || !!store.state.busy" @click="save">Apply changes</n-button>
                     </div>
                 </div>
-                <options-panel :open="panel === 'scale'"><measure-scale :ed="ed" @draw="panel = null" :pages="count"/></options-panel>
+                <options-panel :open="ed.scaleOpen"><measure-scale :ed="ed" :pages="count"/></options-panel>
             </div>
             <div class="editor">
                 <div class="editor__main">
                     <page-nav v-model:page="page" :count="count"/>
                     <measure-note :ed="ed"/>
-                    <page-stage :name="name" :page="page" :max-height="80" :source="source" v-slot="{ width, url }">
-                        <measure-layer :ed="ed" :width="width" :url="url"/>
+                    <page-stage :name="name" :page="page" :max-height="80" :source="source" v-slot="{ width, url, fit }">
+                        <measure-layer :ed="ed" :width="width" :url="url" :fit="fit"/>
                     </page-stage>
                 </div>
                 <measure-side :ed="ed" :groups="groups" @csv="csv">

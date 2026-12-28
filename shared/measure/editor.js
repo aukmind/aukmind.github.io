@@ -1,10 +1,12 @@
 // The measure tool both apps show: drawing, editing, scale panel and list. The app decides where measures are stored.
 import { startDrag, useKeydown } from '../dom.js';
 import { Icon, ICONS } from '../icons.js';
-import { UNITS, DEFAULT_SCALE, INCH_FRACTIONS, scaleView, formatLength, formatArea, parseLength, ratioText, lengthUnit, areaUnit, decimals } from './units.js';
+import { CHOICES, DEFAULT_SCALE, INCH_FRACTIONS, scaleView, formatLength, formatArea, lengthIn, areaIn, mmOf, parseLength, parseRatio, ratioText } from './units.js';
+import { KEYS, withKey, twoLetters } from './keys.js';
+import { COLORS, useColors } from './colors.js';
 import * as S from './shapes.js';
 import { snap, SNAP_LABELS } from './snap.js';
-import { layout, svgPath, textSize, summary, sourceIds, labelOf, FONT, COLORS } from './draw.js';
+import { layout, svgPath, textSize, summary, sourceIds, labelOf, FONT } from './draw.js';
 import { loadClipper, combine, refreshed } from './clip.js';
 
 const { defineComponent, ref, shallowRef, reactive, computed, watch, nextTick, onMounted, onBeforeUnmount } = Vue;
@@ -19,13 +21,13 @@ const MODES = [
     { id: 'polygon', label: 'Area', icon: 'M5 9l8-5 7 7-4 9H7z' },
 ];
 const HINTS = {
-    select: 'Tap a measure to change it, drag to move it · drag an edge or a point of the selected one · small dots add a point',
+    select: 'Click a measure to change it, drag to move it · Ctrl+click for more · small dots add a point',
     line: 'Click both ends, or drag · Shift keeps it straight · type a number to set the length',
-    chain: 'Each click adds a segment · click the first point to make an area · Enter or double click to finish',
+    chain: 'Each click adds a segment · click the first point to make an area',
     rectangle: 'Click two opposite corners, or drag · Shift makes a square · or type its size, like 4 x 3',
     circle: 'Click the centre, then the edge · or type the radius',
-    polygon: 'Click around the area, then the first point, Enter or double click to close it',
-    calibrate: 'Draw over a length you know, then type what it is',
+    polygon: 'Click around the area, point after point',
+    calibrate: 'Click both ends of a length you know, then type what it is',
 };
 const TOUCH_HINTS = {
     select: 'Tap a measure to change it, slide it to move it',
@@ -38,6 +40,11 @@ const TOUCH_HINTS = {
 };
 const RATIOS = [1, 20, 50, 100, 200, 500];
 const MAX_HISTORY = 60;
+const JOINS = [
+    { id: 'union', label: 'Union', icon: 'M4 4h10v6h6v10H10v-6H4z', title: 'Everything the selected areas cover' },
+    { id: 'intersection', label: 'Intersection', icon: 'M4 4h10v10H4zM10 10h10v10H10zM10 12h2M12 10v4', title: 'What the selected areas share' },
+    { id: 'difference', label: 'Difference', icon: 'M14 10V4H4v10h6v-4zM14 14h6v6h-6', title: 'The first one selected, minus the others' },
+];
 const TWO_POINTS = ['line', 'rectangle', 'circle', 'calibrate'];
 
 // page: ref to the key of the page in view. infoOf(key) → { width, height, paperMm, px }. single: one scale, no page of its
@@ -58,11 +65,14 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
     const typed = ref('');
     const color = ref(COLORS[0]);
     const scope = ref('doc');
+    const scaleOpen = ref(false); // the scale panel; while it's open or its line is drawn, the mode is 'calibrate'
 
     const info = computed(() => infoOf(page.value));
     const scaleOf = (key) => model.value.own[key] || model.value.scale;
     const viewOf = (key) => scaleView(scaleOf(key), infoOf(key));
     const view = computed(() => scaleView(scaleOf(page.value), info.value));
+    // What a bare number means here: the unit that suits the size of the page.
+    const typedUnit = computed(() => (['ft-in', 'px'].includes(view.value.unit) ? view.value.unit : lengthIn(info.value.width * view.value.k, view.value).unit));
     const items = computed(() => model.value.items.filter(m => m.page === page.value));
     const chosen = computed(() => items.value.filter(m => selected.value.includes(m.id)));
     const only = computed(() => (chosen.value.length === 1 ? chosen.value[0] : null));
@@ -84,6 +94,21 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
     };
     const update = (m, key = null) => change({ items: replace([m]) }, key);
 
+    let anchor = null;
+    // Ctrl adds or takes away one, Shift takes the run of the list since the last one, a plain click picks just this one.
+    const pickItem = (id, { toggle = false, range = false } = {}) => {
+        const ids = items.value.map(m => m.id);
+        const from = ids.indexOf(anchor), to = ids.indexOf(id);
+        point.value = null;
+        if (range && from >= 0 && to >= 0) {
+            const run = ids.slice(Math.min(from, to), Math.max(from, to) + 1);
+            selected.value = [...selected.value.filter(i => !run.includes(i)), ...(from <= to ? run : run.reverse())];
+            return;
+        }
+        anchor = id;
+        if (!toggle) selected.value = [id];
+        else selected.value = selected.value.includes(id) ? selected.value.filter(i => i !== id) : [...selected.value, id];
+    };
     const keepSelection = () => {
         const ids = new Set(items.value.map(m => m.id));
         selected.value = selected.value.filter(id => ids.has(id));
@@ -111,12 +136,20 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
         typed.value = '';
     };
     const setMode = (next) => {
-        cancel();
+        settle();
         mode.value = next;
         point.value = null;
         several.value = false;
         if (next !== 'select') selected.value = [];
-        if (next !== 'calibrate') calibration.value = null;
+        if (next !== 'calibrate') {
+            calibration.value = null;
+            scaleOpen.value = false;
+        }
+    };
+    const toggleScale = () => {
+        const open = !scaleOpen.value;
+        setMode(open ? 'calibrate' : 'select');
+        scaleOpen.value = open;
     };
     watch(page, () => {
         cancel();
@@ -154,6 +187,8 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
         point.value = null;
     };
 
+    // Ends the shape with the points it has, as in Revit; one that needs more goes away.
+    const end = () => (canFinish.value ? finish() : cancel());
     const canFinish = computed(() => !!drawing.value && drawing.value.points.length >= { chain: 2, polygon: 3 }[drawing.value.type]);
     const finish = (type = drawing.value?.type) => {
         const d = drawing.value;
@@ -193,7 +228,7 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
     // A number typed while drawing: towards the pointer, or for the last segment when there is none (touch).
     const applyTyped = (value) => {
         const d = drawing.value;
-        const { k, unit } = view.value;
+        const { k } = view.value, unit = typedUnit.value;
         const parts = String(value).split(/\s*[x×*]\s*/i).map(v => parseLength(v, unit));
         typed.value = '';
         if (!d || parts.includes(null)) return false;
@@ -246,7 +281,7 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
 
     const setScale = (patch) => {
         const next = { ...scaleOf(page.value), ...patch };
-        if (patch.unit && !('precision' in patch)) next.precision = UNITS[patch.unit].precision;
+        if (patch.unit && !('precision' in patch)) next.precision = CHOICES[patch.unit].precision;
         const { own } = model.value;
         change(scope.value === 'page' && !single ? { own: { ...own, [page.value]: next } } : { scale: next }, `scale:${Object.keys(patch)}`);
     };
@@ -269,15 +304,18 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
         if (!mm || !calibration.value) return false;
         const [a, b] = calibration.value.points;
         setScale({ ratio: mm / (dist(a, b) * info.value.paperMm) });
-        setMode('line');
+        setMode('select');
         return true;
     };
 
-    const show = async (key, id) => {
-        if (key !== page.value) goTo(key);
+    const show = async (key, id, how = {}) => {
+        if (key !== page.value) {
+            goTo(key);
+            how = {}; // only measures of one page can be selected together
+        }
         await nextTick();
-        setMode('select');
-        selected.value = [id];
+        if (mode.value !== 'select') setMode('select');
+        pickItem(id, how);
         await nextTick();
         document.querySelector('.measure__on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     };
@@ -301,9 +339,19 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
             baseline = fresh;
         }, () => {});
     };
-    const settle = () => (canFinish.value ? finish() : cancel());
+    const settle = () => { if (drawing.value) end(); };
     const dirty = () => canFinish.value || (model.value !== baseline && JSON.stringify(model.value) !== JSON.stringify(baseline));
 
+    const letters = twoLetters();
+    const act = (action) => {
+        if (action === 'scale') toggleScale();
+        else if (action === 'remove') remove();
+        else if (action === 'duplicate') { if (chosen.value.length) duplicate(); }
+        else if (action === 'fit') editor.fit?.();
+        else if (JOINS.some(j => j.id === action)) { if (areas.value.length > 1) join(action); }
+        else setMode(action);
+    };
+    const nameField = () => document.querySelector('.measure-side__name input');
     useKeydown((e) => {
         const key = e.key.toLowerCase();
         const take = (fn) => {
@@ -314,11 +362,11 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
             const back = key === 'z' && !e.shiftKey, again = key === 'y' || (key === 'z' && e.shiftKey);
             if (back && (drawing.value || past.value.length || appUndo)) take(undo);
             else if (again && (future.value.length || appRedo)) take(redo);
+            else if (key === 'd') take(() => act('duplicate'));
             return;
         }
         if (e.key === 'Escape') {
-            if (drawing.value) cancel();
-            else if (calibration.value) calibration.value = null;
+            if (drawing.value && mode.value !== 'calibrate') end();
             else if (mode.value !== 'select') setMode('select');
             else {
                 selected.value = [];
@@ -336,14 +384,24 @@ export function useMeasures({ page, infoOf, goTo, single = false, undo: appUndo 
             typed.value = e.key;
             focusTyped();
         });
+        else if (e.altKey) return;
+        else if (mode.value === 'select' && only.value) {
+            // The field gets the key itself, so accents and other keyboards' ways of typing work too.
+            if (/^[\p{L}\p{N}]$/u.test(e.key) || e.key === 'Dead') nameField()?.select();
+        } else if (/^[a-z]$/i.test(e.key)) {
+            const action = letters(e.key);
+            if (action) take(() => act(action));
+        }
     });
 
-    return reactive({
+    const editor = reactive({
         model, past, future, mode, selected, several, point, drawing, hover, calibration, typed, color, scope, single, page,
         info, view, items, chosen, only, areas, canFinish,
         undo, redo, cancel, setMode, capture, remember, put, replace, update, change, make, place, finish, applyTyped, remove, duplicate, join, shifted,
         scaleOf, viewOf, setScale, setScope, scaleToAll, calibrate, show, load, settle, dirty,
+        scaleOpen, toggleScale, typedUnit, end, pickItem, fit: null,
     });
+    return editor;
 }
 
 const MeasureShape = defineComponent({
@@ -367,9 +425,10 @@ const TICK = { close: 'M-7-7h14v14h-14z', point: 'M-6-6h12v12h-12z', centre: 'M0
 // Goes over the page or photo. width: how wide it is shown, in px. url: its picture, for the magnifier.
 export const MeasureLayer = defineComponent({
     components: { MeasureShape },
-    props: { ed: { type: Object, required: true }, width: { type: Number, required: true }, url: { type: String, default: null } },
+    props: { ed: { type: Object, required: true }, width: { type: Number, required: true }, url: { type: String, default: null }, fit: { type: Function, default: null } },
     setup(props) {
         const { ed } = props;
+        ed.fit = () => props.fit?.();
         const root = ref(null);
         const touch = ref(matchMedia('(pointer: coarse)').matches);
         const loupe = ref(null);
@@ -502,6 +561,7 @@ export const MeasureLayer = defineComponent({
         };
 
         const onDown = (e) => {
+            if (e.button === 2 && ed.drawing) ed.end();
             if (e.button > 0 || !e.isPrimary) return;
             touch.value = e.pointerType !== 'mouse';
             if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
@@ -514,7 +574,7 @@ export const MeasureLayer = defineComponent({
             });
             const has = ed.selected.includes(m.id);
             if (e.shiftKey || e.ctrlKey || e.metaKey || ed.several) {
-                return drag(e, () => null, () => { ed.selected = has ? ed.selected.filter(id => id !== m.id) : [...ed.selected, m.id]; });
+                return drag(e, () => null, () => ed.pickItem(m.id, { toggle: !e.shiftKey, range: e.shiftKey }));
             }
             if ('handle' in found) return dragPoint(e, m, found.handle, () => { ed.point = ed.point === found.handle ? null : found.handle; });
             if (found.adder) {
@@ -528,7 +588,7 @@ export const MeasureLayer = defineComponent({
             const alone = has && ed.selected.length === 1;
             const selection = has ? ed.selected : [m.id];
             const choose = () => {
-                ed.selected = selection;
+                if (!has) ed.pickItem(m.id);
                 ed.point = null;
             };
             const begin = (move) => drag(e, (...args) => {
@@ -581,7 +641,7 @@ export const MeasureLayer = defineComponent({
     },
     template: `
         <div ref="root" :class="['measure', ed.mode === 'select' ? 'measure--select' : 'measure--draw', over && 'measure--' + over]"
-             @pointerdown="onDown" @pointermove="onHover" @pointerleave="onLeave">
+             @contextmenu="ed.mode !== 'select' && $event.preventDefault()" @pointerdown="onDown" @pointermove="onHover" @pointerleave="onLeave">
             <svg class="measure__svg" :viewBox="'0 0 ' + ed.info.width + ' ' + ed.info.height" preserveAspectRatio="none">
                 <g id="measure-art">
                     <path v-for="h in halo" :key="h.id" :d="svgPath(h.d)" class="measure__on" vector-effect="non-scaling-stroke"/>
@@ -605,16 +665,25 @@ export const MeasureLayer = defineComponent({
         </div>`,
 });
 
+// The tools, the scale, and what can be done with several areas: always in the same place, only sometimes enabled.
 export const MeasurePalette = defineComponent({
     components: { Icon },
     props: { ed: { type: Object, required: true } },
-    setup: () => ({ MODES }),
+    setup: () => ({ MODES, JOINS, ICONS, withKey, ratioText }),
     template: `
         <div class="palette" role="toolbar" aria-label="Measure">
-            <button v-for="t in MODES" :key="t.id" type="button" :title="t.label" :aria-pressed="ed.mode === t.id"
+            <button v-for="t in MODES" :key="t.id" type="button" :title="withKey(t.label, t.id)" :aria-pressed="ed.mode === t.id"
                 :class="['palette__btn', { 'palette__btn--on': ed.mode === t.id }]" @click="ed.setMode(t.id)">
                 <icon :d="t.icon" :size="18"/><span>{{ t.label }}</span>
             </button>
+        </div>
+        <button type="button" :title="withKey('Scale', 'scale')" :aria-expanded="ed.scaleOpen" :aria-pressed="ed.mode === 'calibrate'"
+            :class="['palette__btn', 'measure-scale-btn', { 'palette__btn--on': ed.mode === 'calibrate' }]" @click="ed.toggleScale()">
+            <icon :d="ICONS.ruler" :size="18"/>{{ ed.scaleOf(ed.page).ratio ? 'Scale ' + ratioText(ed.scaleOf(ed.page).ratio) : 'Set scale' }}
+        </button>
+        <div class="palette measure-joins" role="group" aria-label="Combine areas">
+            <button v-for="j in JOINS" :key="j.id" type="button" class="palette__btn" :title="withKey(j.label, j.id) + ': ' + j.title" :aria-label="j.label"
+                :disabled="ed.areas.length < 2" @click="ed.join(j.id)"><icon :d="j.icon" :size="18"/><span>{{ j.label }}</span></button>
         </div>`,
 });
 
@@ -623,7 +692,14 @@ export const MeasureNote = defineComponent({
     props: { ed: { type: Object, required: true } },
     setup(props) {
         const { ed } = props;
-        const hints = matchMedia('(pointer: coarse)').matches ? TOUCH_HINTS : HINTS;
+        const touch = matchMedia('(pointer: coarse)').matches;
+        const hint = computed(() => {
+            if (touch) return TOUCH_HINTS[ed.mode];
+            if (ed.mode === 'select' && ed.only) return 'Type to name it · Delete removes it · Ctrl+D copies it · Esc, then two letters for a tool';
+            if (ed.areas.length > 1) return JOINS.map(j => withKey(j.label, j.id)).join(' · ');
+            return HINTS[ed.mode];
+        });
+        const unitName = (unit) => (unit === 'ft-in' ? 'ft' : unit);
         const live = computed(() => {
             const d = ed.drawing;
             const last = d && (ed.hover ? [d.points.at(-1), ed.hover.at] : d.points.length > 1 ? d.points.slice(-2) : null);
@@ -635,51 +711,69 @@ export const MeasureNote = defineComponent({
 
         const enter = (e) => ed.applyTyped(e.target.value);
         const known = ref('');
-        const example = computed(() => (ed.scaleOf(ed.page).unit === 'ft-in' ? '12\' 6"' : `like 5 ${ed.scaleOf(ed.page).unit}`));
+        const knownUnit = computed(() => ({ auto: 'm', 'auto-imperial': 'ft' }[ed.scaleOf(ed.page).unit] || unitName(ed.scaleOf(ed.page).unit)));
         const wrong = ref(false);
         watch(() => ed.calibration, () => {
             known.value = '';
             wrong.value = false;
         });
         const setKnown = () => { wrong.value = !ed.calibrate(known.value); };
-        return { hints, live, enter, known, example, wrong, setKnown };
+        return { touch, hint, live, enter, known, knownUnit, unitName, wrong, setKnown };
     },
     template: `
         <div class="measure-note">
             <div v-if="ed.drawing" class="measure-note__typed">
                 <input v-if="ed.drawing.type !== 'calibrate'" :value="ed.typed" @input="ed.typed = $event.target.value" @keydown.enter.prevent.stop="enter" @keydown.esc.stop="ed.typed = ''; $event.target.blur()"
                     :placeholder="live.text || (ed.drawing.type === 'circle' ? 'Radius' : ed.drawing.type === 'rectangle' ? '4 x 3' : 'Length')" aria-label="Type a size" autocomplete="off" enterkeyhint="done"/>
+                <span v-if="ed.drawing.type !== 'calibrate'">{{ unitName(ed.typedUnit) }}</span>
                 <span class="measure-note__angle">{{ live.angle }}</span>
-                <button v-if="ed.canFinish" type="button" @click="ed.finish()">Done</button>
-                <button type="button" @click="ed.cancel()">Cancel</button>
+                <button v-if="['chain', 'polygon'].includes(ed.drawing.type)" type="button" :disabled="!ed.canFinish" @click="ed.finish()">Done</button>
+                <button type="button" @click="ed.mode === 'calibrate' ? ed.setMode('select') : ed.cancel()">Cancel</button>
+                <span v-if="!touch && ['chain', 'polygon'].includes(ed.drawing.type)" class="measure-note__how">Right click, Enter, Esc or double click ends it</span>
             </div>
             <div v-else-if="ed.calibration" class="measure-note__typed">
                 <span>This line is</span>
-                <input v-model="known" :class="{ 'measure-note__wrong': wrong }" @keydown.enter.prevent.stop="setKnown" @keydown.esc.stop="ed.calibration = null"
-                    :placeholder="example" aria-label="Its real length" autocomplete="off" enterkeyhint="done"/>
+                <input v-model="known" :class="{ 'measure-note__wrong': wrong }" @keydown.enter.prevent.stop="setKnown" @keydown.esc.stop="ed.setMode('select')"
+                    placeholder="its length" aria-label="Its real length" autocomplete="off" enterkeyhint="done"/>
+                <span>{{ knownUnit }}</span>
                 <button type="button" :disabled="!known.trim()" @click="setKnown">Set scale</button>
-                <button type="button" @click="ed.calibration = null">Cancel</button>
+                <button type="button" @click="ed.setMode('select')">Cancel</button>
             </div>
-            <p v-else>{{ hints[ed.mode] }}</p>
+            <p v-else>{{ hint }}</p>
         </div>`,
 });
 
-export const scaleLabel = (ed) => (ed.scaleOf(ed.page).ratio ? `Scale ${ratioText(ed.scaleOf(ed.page).ratio)}` : 'Set scale');
-
-// Scale by a known length (drawn on the page: 'draw' is the moment to make room for that) or by ratio. pages: how many there are. The slot takes what an app adds.
+// Scale by a known length or by ratio. pages: how many there are. The slot takes what an app adds.
 export const MeasureScale = defineComponent({
-    emits: ['draw'],
     props: { ed: { type: Object, required: true }, pages: { type: Number, default: 1 }, thing: { type: String, default: 'page' } },
     setup(props) {
         const { ed } = props;
         const scale = computed(() => ed.scaleOf(ed.page));
-        const units = Object.keys(UNITS).filter(u => u !== 'px').map(u => ({ value: u, label: u === 'ft-in' ? 'ft and in' : u }));
+        const units = Object.entries(CHOICES).map(([value, c]) => ({ value, label: c.label || value }));
         const precisions = computed(() => (scale.value.unit === 'ft-in'
             ? INCH_FRACTIONS.map(d => ({ value: d, label: d === 1 ? '1 in' : `1/${d} in` }))
             : [0, 1, 2, 3, 4].map(d => ({ value: d, label: d ? `0.${'0'.repeat(d - 1)}1` : '1' }))));
         const paper = computed(() => [ed.info.width, ed.info.height].map(v => Math.round(v * ed.info.paperMm)).join(' x '));
-        const ratio = computed(() => (scale.value.ratio ? Number(scale.value.ratio.toPrecision(5)) : null));
-        return { scale, ratio, units, precisions, paper, RATIOS, ratioText };
+        const typed = ref('');
+        const wrong = ref(false);
+        watch(() => scale.value.ratio, (ratio) => {
+            typed.value = ratio ? ratioText(ratio) : '';
+            wrong.value = false;
+        }, { immediate: true });
+        const pick = (ratio) => {
+            ed.setScale({ ratio });
+            ed.setMode('select');
+        };
+        // Leaving the field takes the ratio too, but keeps the panel: the click may be on its unit or precision.
+        const enter = (done) => {
+            const text = typed.value.trim();
+            const ratio = text ? parseRatio(text) : null;
+            wrong.value = !!text && !ratio;
+            if (wrong.value) return;
+            if (text !== (scale.value.ratio ? ratioText(scale.value.ratio) : '')) ed.setScale({ ratio });
+            if (done && ratio) ed.setMode('select');
+        };
+        return { scale, typed, wrong, pick, enter, units, precisions, paper, RATIOS, ratioText };
     },
     template: `
         <div class="measure-scale">
@@ -694,11 +788,11 @@ export const MeasureScale = defineComponent({
                     <n-button :type="ed.scope === 'page' ? 'primary' : 'default'" @click="ed.setScope('page')">This page only</n-button>
                 </n-button-group></div>
             <div class="field"><span class="field__label">From a length you know</span>
-                <n-button size="small" @click="ed.setMode('calibrate'); $emit('draw')">Draw over it</n-button></div>
-            <div class="field"><span class="field__label">Or a ratio, 1 to</span>
+                <n-button size="small" @click="ed.scaleOpen = false">Draw over it</n-button></div>
+            <div class="field"><span :class="['field__label', { 'measure-scale__wrong': wrong }]">{{ wrong ? 'Type it like 1:50 or 40000:1' : 'Or a ratio, on paper : in reality' }}</span>
                 <div class="measure-scale__row">
-                    <n-input-number :value="ratio" @update:value="v => ed.setScale({ ratio: v > 0 ? v : null })" size="small" :min="0" :show-button="false" placeholder="None" class="measure-scale__ratio"/>
-                    <n-button v-for="r in RATIOS" :key="r" size="small" :type="scale.ratio === r ? 'primary' : 'default'" @click="ed.setScale({ ratio: r })">{{ r }}</n-button>
+                    <n-input v-model:value="typed" size="small" placeholder="1:50" :status="wrong ? 'error' : undefined" class="measure-scale__ratio" :input-props="{ 'aria-label': 'Ratio' }" @blur="enter(false)" @keyup.enter="enter(true)"/>
+                    <n-button v-for="r in RATIOS" :key="r" size="small" :type="scale.ratio === r ? 'primary' : 'default'" @click="pick(r)">1:{{ r }}</n-button>
                 </div></div>
             <label class="field"><span class="field__label">Unit</span>
                 <n-select :value="scale.unit" @update:value="v => ed.setScale({ unit: v })" :options="units" size="small" class="measure-scale__unit"/></label>
@@ -714,16 +808,24 @@ const cell = (v) => {
     const safe = /^[=+\-@\t]/.test(s) && !/^-?[\d.]+$/.test(s) ? `'${s}` : s; // a name must not run as a formula in a spreadsheet
     return /[",\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
 };
+// Six digits, however small or large, and never as 1e-7.
+const plainNumber = (n) => (n ? n.toFixed(Math.min(100, Math.max(0, 5 - Math.floor(Math.log10(Math.abs(n)))))).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') : '0');
 // groups: [{ key, label, items, view, scale }]. Plain numbers, so a spreadsheet can add them up.
 export function measuresCsv(groups, thing = 'Page') {
+    const all = groups.flatMap(g => g.items.map(m => ({ g, m, px: g.view.unit === 'px', v: S.valuesOf(m, g.view.k) })));
+    // One unit for the whole column, so it adds up: the one that suits the largest value. Pixels can't be turned into it.
+    const units = [...new Set(groups.map(g => g.view.unit).filter(u => u !== 'px'))];
+    const imperial = scaleView({ unit: units[0] || 'auto', precision: 2 }, { paperMm: 1 }).unit;
+    const view = units.length === 1 ? { unit: units[0], precision: 2 } : { unit: imperial, precision: 2 };
+    const largest = (pick) => Math.max(0, ...all.filter(r => !r.px).map(r => pick(r.v) || 0));
+    const lengths = lengthIn(largest(v => Math.max(v.length || 0, v.perimeter || 0)), view).unit;
+    const areas = areaIn(largest(v => v.area), view).unit;
+    const number = (value, unit, power) => (value === undefined ? '' : plainNumber(value / mmOf(unit) ** power));
     const rows = [[thing, 'Type', 'Name', 'Length', 'Perimeter', 'Unit', 'Area', 'Area unit', 'Segments', 'Scale']];
-    for (const g of groups) for (const m of g.items) {
-        const v = S.valuesOf(m, g.view.k), { mm } = UNITS[g.view.unit];
-        const digits = g.view.unit === 'ft-in' ? 4 : g.view.precision;
-        const length = (n) => (n === undefined ? '' : (n / mm).toFixed(digits));
-        rows.push([g.label, TYPES[m.type].label, labelOf(m, g.items), length(v.length), length(v.perimeter), lengthUnit(g.view.unit),
-            v.area === undefined ? '' : (v.area / mm ** 2).toFixed(g.view.unit === 'ft-in' ? 4 : decimals(g.view)), v.area === undefined ? '' : areaUnit(g.view.unit),
-            m.type === 'chain' ? v.segments.map(length).join(' + ') : '', ratioText(g.scale.ratio)]);
+    for (const { g, m, px, v } of all) {
+        const [l, a] = px ? ['px', 'px'] : [lengths, areas];
+        rows.push([g.label, TYPES[m.type].label, labelOf(m, g.items), number(v.length, l, 1), number(v.perimeter, l, 1), l, number(v.area, a, 2), v.area === undefined ? '' : `${a}²`,
+            m.type === 'chain' ? v.segments.map(n => number(n, l, 1)).join(' + ') : '', ratioText(g.scale.ratio)]);
     }
     return `\ufeff${rows.map(r => r.map(cell).join(',')).join('\r\n')}\r\n`;
 }
@@ -735,7 +837,7 @@ export function saveCsv(groups, name, thing) {
     setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
 }
 
-// The selected measure, then every measure with totals. The slot holds the app's own buttons.
+// Every measure with totals, then the selected one, so that selecting moves nothing. The slot holds the app's own buttons.
 export const MeasureSide = defineComponent({
     components: { Icon },
     props: { ed: { type: Object, required: true }, groups: { type: Array, required: true } },
@@ -756,8 +858,12 @@ export const MeasureSide = defineComponent({
         });
         const length = computed(() => (ed.only?.type === 'line' ? formatLength(S.valuesOf(ed.only, ed.view.k).length, ed.view) : ''));
         const setLength = (e) => {
-            const mm = parseLength(e.target.value, ed.view.unit), m = ed.only;
-            if (mm && m && e.target.value !== length.value) ed.update({ ...m, points: [m.points[0], S.atLength(...m.points, mm / ed.view.k)] });
+            const m = ed.only;
+            if (!m) return;
+            // A bare number is in the unit the field showed.
+            const unit = ed.view.unit === 'ft-in' || ed.view.unit === 'px' ? ed.view.unit : lengthIn(S.valuesOf(m, ed.view.k).length, ed.view).unit;
+            const mm = parseLength(e.target.value, unit);
+            if (mm && e.target.value !== length.value) ed.update({ ...m, points: [m.points[0], S.atLength(...m.points, mm / ed.view.k)] });
             e.target.value = length.value;
         };
         const crossed = computed(() => ed.only?.type === 'polygon' && ed.only.points.length < 200 && S.crossesItself(ed.only.points));
@@ -765,12 +871,24 @@ export const MeasureSide = defineComponent({
             ed.color = c;
             if (ed.chosen.length) ed.change({ items: ed.replace(ed.chosen.map(m => ({ ...m, color: c }))) }, `color:${ed.selected}`);
         };
+        const { recent, keep } = useColors();
+        const color = computed(() => ed.only?.color || ed.color);
+        let nameBefore = '';
+        const setName = (name) => ed.update({ ...ed.only, name }, `name:${ed.only.id}`);
+        const nameKey = (e) => {
+            if (e.key !== 'Enter' && e.key !== 'Escape') return;
+            if (e.key === 'Escape' && ed.only.name !== nameBefore) setName(nameBefore);
+            e.stopPropagation();
+            e.target.blur();
+        };
+        const nameFocus = () => { nameBefore = ed.only?.name || ''; };
+        const pick = (key, id, e) => ed.show(key, id, { toggle: e.ctrlKey || e.metaKey, range: e.shiftKey });
         const totals = computed(() => {
             const out = new Map();
             for (const g of props.groups) for (const m of g.items) {
                 const v = S.valuesOf(m, g.view.k);
-                // Sizes in different units (a page without a scale) can't be added up.
-                const key = `${m.type}|${g.view.unit}|${g.view.scaled}`;
+                // Pixels, sizes on paper and real sizes can't be added up.
+                const key = `${m.type}|${g.view.unit === 'px'}|${g.view.scaled}`;
                 const t = out.get(key) || { type: m.type, view: g.view, n: 0, sum: 0 };
                 t.n++;
                 t.sum += v.area ?? v.length;
@@ -781,41 +899,16 @@ export const MeasureSide = defineComponent({
         const count = computed(() => props.groups.reduce((n, g) => n + g.items.length, 0));
         const title = computed(() => (ed.only ? TYPES[ed.only.type].label : ed.chosen.length ? `${ed.chosen.length} measures` : 'New measures'));
         const removable = computed(() => ed.only && ed.point !== null && S.canRemovePoint(ed.only));
-        return { rows, length, setLength, crossed, setColor, totals, count, title, removable, summary, labelOf, COLORS, ICONS };
+        return { rows, length, setLength, crossed, setColor, totals, count, title, removable, recent, keep, color, setName, nameKey, nameFocus, pick, summary, labelOf, withKey, JOINS, COLORS, ICONS };
     },
     template: `
         <aside class="editor__props measure-side">
-            <section class="measure-side__one">
-                <h2 class="editor__title">{{ title }}</h2>
-                <div class="measure-colors" role="group" aria-label="Colour">
-                    <button v-for="c in COLORS" :key="c" type="button" :class="['measure-colors__one', { 'measure-colors__one--on': (ed.only ? ed.only.color : ed.color) === c }]" :style="{ background: c }" :title="c" @click="setColor(c)"></button>
-                </div>
-                <template v-if="ed.only">
-                    <n-input :value="ed.only.name" @update:value="v => ed.update({ ...ed.only, name: v }, 'name:' + ed.only.id)" size="small" placeholder="Name" maxlength="80"/>
-                    <label v-if="ed.only.type === 'line'" class="measure-side__length"><span>Length</span><input :value="length" @change="setLength" @keydown.enter="$event.target.blur()" aria-label="Length"/></label>
-                    <dl class="measure-side__values"><template v-for="[k, v] in rows" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></template></dl>
-                    <p v-if="crossed" class="measure-side__warn">The outline crosses itself, so this area is not right.</p>
-                </template>
-                <p v-else-if="!ed.chosen.length" class="editor__empty">Select a measure to see its values, name it or change it.</p>
-                <template v-if="ed.chosen.length">
-                    <div class="measure-side__buttons">
-                        <n-button size="small" :type="ed.several ? 'primary' : 'default'" @click="ed.several = !ed.several" title="Tap more measures to select them too (or Shift-click)">Select more</n-button>
-                        <n-button size="small" @click="ed.duplicate()">Duplicate</n-button>
-                        <n-button size="small" type="error" secondary @click="ed.remove()">{{ removable ? 'Delete point' : 'Delete' }}</n-button>
-                    </div>
-                    <div class="measure-side__buttons" role="group" aria-label="Combine areas">
-                        <n-button size="small" :disabled="ed.areas.length < 2" @click="ed.join('union')" title="Everything the selected areas cover">Union</n-button>
-                        <n-button size="small" :disabled="ed.areas.length < 2" @click="ed.join('intersection')" title="What the selected areas share">Intersection</n-button>
-                        <n-button size="small" :disabled="ed.areas.length < 2" @click="ed.join('difference')" title="The first one selected, minus the others">Difference</n-button>
-                    </div>
-                </template>
-            </section>
             <section class="measure-side__all">
                 <h2 class="editor__title">Measures <span class="measure-side__count">{{ count || '' }}</span></h2>
                 <div class="measure-side__list">
                     <template v-for="g in groups" :key="g.key">
                         <h3 v-if="groups.length > 1 || g.key !== ed.page" class="measure-side__group">{{ g.label }}</h3>
-                        <button v-for="m in g.items" :key="m.id" type="button" :class="['measure-side__item', { 'measure-side__item--on': ed.selected.includes(m.id) }]" @click="ed.show(g.key, m.id)">
+                        <button v-for="m in g.items" :key="m.id" type="button" :class="['measure-side__item', { 'measure-side__item--on': ed.selected.includes(m.id) }]" @click="pick(g.key, m.id, $event)">
                             <i :style="{ background: m.color }"></i><span>{{ labelOf(m, g.items) }}</span><b>{{ summary(m, g.view) }}</b>
                         </button>
                     </template>
@@ -826,6 +919,31 @@ export const MeasureSide = defineComponent({
                     <n-button size="small" :disabled="!count" @click="$emit('csv')"><template #icon><icon :d="ICONS.download"/></template>CSV</n-button>
                     <slot></slot>
                 </div>
+            </section>
+            <section class="measure-side__one">
+                <h2 class="editor__title">{{ title }}</h2>
+                <div class="measure-colors" role="group" aria-label="Colour">
+                    <button v-for="c in [...COLORS, ...recent]" :key="c" type="button" :class="['measure-colors__one', { 'measure-colors__one--on': color === c }]" :style="{ background: c }" :title="c" @click="setColor(c)"></button>
+                    <label class="measure-colors__one measure-colors__new" title="Another colour"><icon :d="ICONS.plus" :size="14"/>
+                        <input type="color" :value="color" aria-label="Another colour" @input="setColor($event.target.value)" @change="keep($event.target.value)"/></label>
+                </div>
+                <template v-if="ed.only">
+                    <n-input :key="ed.only.id" class="measure-side__name" :value="ed.only.name" @update:value="setName" @focus="nameFocus" @keydown="nameKey" size="small" placeholder="Name" maxlength="80"/>
+                    <label v-if="ed.only.type === 'line'" class="measure-side__length"><span>Length</span><input :value="length" @change="setLength" @keydown.enter="$event.target.blur()" aria-label="Length"/></label>
+                    <dl class="measure-side__values"><template v-for="[k, v] in rows" :key="k"><dt>{{ k }}</dt><dd>{{ v }}</dd></template></dl>
+                    <p v-if="crossed" class="measure-side__warn">The outline crosses itself, so this area is not right.</p>
+                </template>
+                <p v-else-if="!ed.chosen.length" class="editor__empty">Select a measure to see its values, name it or change it.</p>
+                <template v-if="ed.chosen.length">
+                    <div class="measure-side__buttons">
+                        <n-button size="small" :type="ed.several ? 'primary' : 'default'" @click="ed.several = !ed.several" title="Tap more measures to select them too (or Ctrl+click)">Select more</n-button>
+                        <n-button size="small" :title="withKey('Ctrl+D', 'duplicate')" @click="ed.duplicate()">Duplicate</n-button>
+                        <n-button size="small" type="error" secondary @click="ed.remove()">{{ removable ? 'Delete point' : 'Delete' }}</n-button>
+                    </div>
+                    <div class="measure-side__buttons" role="group" aria-label="Combine areas">
+                        <n-button v-for="j in JOINS" :key="j.id" size="small" :disabled="ed.areas.length < 2" @click="ed.join(j.id)" :title="withKey(j.label, j.id) + ': ' + j.title">{{ j.label }}</n-button>
+                    </div>
+                </template>
             </section>
         </aside>`,
 });

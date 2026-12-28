@@ -3,7 +3,6 @@ import { edges, ringsOf, isArea, isCombined, valuesOf, middle, dimensionLine, di
 import { formatLength, formatArea, scaleView } from './units.js';
 
 export const FONT = 'Helvetica, Arial, "Liberation Sans", sans-serif';
-export const COLORS = ['#dc2626', '#ea580c', '#16a34a', '#2563eb', '#7c3aed', '#111827'];
 
 // Helvetica's own widths, from space to ~, in thousandths of the text size.
 const WIDTHS = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015,
@@ -13,7 +12,7 @@ export function textWidth(text, size) {
     let w = 0;
     for (const ch of text) {
         const code = ch.codePointAt(0);
-        w += WIDTHS[code - 32] ?? (code < 0x100 ? (ch === '²' ? 333 : 600) : code < 0x1100 ? 650 : 1000);
+        w += WIDTHS[code - 32] ?? (code < 0x100 ? (ch === '²' ? 333 : ch === 'µ' ? 576 : 600) : code < 0x1100 ? 650 : 1000);
     }
     return (w * size) / 1000;
 }

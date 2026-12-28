@@ -46,7 +46,7 @@ const tool = async (label) => {
     await page.locator('.rail__item', { hasText: label }).click();
     if (label === 'Measure') await page.locator('.stage__img').waitFor();
 };
-const mode = (label) => page.locator(`.palette__btn[title="${label}"]`).click();
+const mode = (label) => page.locator(`.palette__btn[title^="${label} ("]`).click();
 const button = (name) => page.getByRole('button', { name, exact: true });
 const list = () => page.locator('.measure-side__item').evaluateAll(all => all.map(el => `${el.querySelector('span').textContent}: ${el.querySelector('b').textContent}`));
 const click = async (...points) => {
@@ -62,13 +62,13 @@ async function saved(item) {
     return readFile(await file.path());
 }
 async function calibrate() {
-    await page.getByRole('button', { name: 'Set scale' }).click();
+    await page.locator('.measure-scale-btn').click();
     await button('Draw over it').click();
     await page.locator('.measure-scale').waitFor({ state: 'detached' });
     await click([0.25, 0.9], [0.75, 0.9]);
     await page.getByLabel('Its real length').fill('4 m');
     await page.keyboard.press('Enter');
-    await page.getByRole('button', { name: /^Scale / }).waitFor();
+    await page.locator('.measure-scale-btn', { hasText: /Scale \d/ }).waitFor();
 }
 const reds = (bytes) => page.evaluate(async (list) => {
     const image = await createImageBitmap(new Blob([new Uint8Array(list)]));
@@ -125,13 +125,14 @@ test('one scale for all photos, each with its own measures', async () => {
     await calibrate();
     await mode('Distance');
     await click([0.25, 0.5], [0.75, 0.5]);
-    await page.getByRole('button', { name: /^Scale / }).click();
+    await page.locator('.measure-scale-btn').click();
     await button('Use on all 2 photos').click();
     await page.getByText('Same scale on 2 photos').waitFor();
     await page.locator('[title^="Next photo"]').click();
     await page.locator('.measure-side__group', { hasText: 'p1.png' }).waitFor();
-    await page.getByRole('button', { name: /^Scale / }).click();
+    await page.locator('.measure-scale-btn').click();
     await page.locator('.measure-scale').waitFor({ state: 'detached' });
+    await mode('Distance');
     await click([0.25, 0.5], [0.5, 0.5]);
     assert.deepEqual((await list()).map(number).map(v => v.toFixed(1)), ['4.0', '2.0']);
 });
@@ -149,7 +150,7 @@ test('a PDF gets live measures, and they come back from one', async () => {
     await page.keyboard.down('Shift');
     await click([0.55, 0.65]);
     await page.keyboard.up('Shift');
-    await button('Difference').click();
+    await button('Difference').first().click();
     await page.locator('.measure-side__item', { hasText: 'Difference' }).waitFor();
     const before = (await list()).map(number);
     const pdf = await saved('Make a PDF');

@@ -2,9 +2,9 @@
 // key (KEY) with what those can't hold: on each annotation the type, name, size, label place and sources; on a page's
 // viewport whether its scale is its own; in the catalog the document's scale. Needs the global PDFLib when called.
 // Anything here with an unknown version or damaged values is left exactly as it is.
-import { TYPES, isArea, isCombined, corners, dist, ringsOf, newId } from './shapes.js';
-import { UNITS, scaleView, validScale, ratioText, areaUnit, decimals, lengthUnit } from './units.js';
-import { layout, boundsOfLayout, summary, sourceIds, textWidth } from './draw.js';
+import { TYPES, isCombined, corners, dist, ringsOf, newId, valuesOf } from './shapes.js';
+import { scaleView, validScale, ratioText, lengthIn, areaIn, mmOf, inFeetInches } from './units.js';
+import { layout, boundsOfLayout, summary, sourceIds } from './draw.js';
 
 const KEY = 'AukmindMeasure';
 const VERSION = 1;
@@ -68,18 +68,20 @@ function viewportOf(node) {
     return index < 0 ? null : { index, dict: list.lookup(index).lookup(N(KEY)) };
 }
 
-// The /Measure dictionary: what a length in the page's units becomes, in words every reader knows.
-function measureDict(context, view, ratio) {
-    const { mm } = UNITS[view.unit];
+// The /Measure dictionary: what a length in the page's units becomes. The units are those `length` and `area` (in mm) are
+// shown in, so a reader that works a value out itself writes what we wrote.
+function measureDict(context, view, ratio, length, area) {
     const format = (unit, factor, digits) => ({ Type: 'NumberFormat', U: text(unit), C: factor, D: 10 ** digits, F: digits ? 'D' : 'R', FD: true });
-    const length = view.unit === 'ft-in'
-        ? [{ Type: 'NumberFormat', U: text('ft'), C: 1 }, { Type: 'NumberFormat', U: text('in'), C: 12, D: view.precision, F: view.precision > 1 ? 'F' : 'R', FD: true }]
-        : [format(view.unit, 1, view.precision)];
+    const l = lengthIn(length, view), a = areaIn(area ?? length ** 2, view);
+    const mm = mmOf(l.unit);
+    const lengths = inFeetInches(length, view)
+        ? [{ Type: 'NumberFormat', U: text('ft'), C: 304.8 ** -1 * mm, D: 1, F: 'T' }, { Type: 'NumberFormat', U: text('in'), C: 12, D: view.precision, F: view.precision > 1 ? 'F' : 'R', FD: true }]
+        : [format(l.unit, 1, l.digits)];
     return context.obj({
         Type: 'Measure', Subtype: 'RL', R: text(ratioText(ratio || 1)),
-        X: [format(lengthUnit(view.unit), view.k / mm, 4)],
-        D: length,
-        A: [format(areaUnit(view.unit), 1, decimals(view))],
+        X: [format(l.unit, view.k / mm, 4)],
+        D: lengths,
+        A: [format(`${a.unit}²`, (mm / mmOf(a.unit)) ** 2, a.digits)],
         T: [format('°', 1, 1)],
     });
 }
@@ -288,11 +290,12 @@ async function annotation(doc, page, m, { matrix, view, measure, font, source })
     const flat = (points) => points.flatMap(p => apply(matrix, p)).map(round);
     const subtype = SUBTYPES[m.type] || 'Polygon';
     const value = summary(m, view);
+    const real = valuesOf(m, view.k);
     const dict = {
         Type: 'Annot', Subtype: subtype, Rect: rect, P: page.ref, F: PRINT_AND_LOCKED,
         NM: text(m.id), Contents: text(m.name ? `${m.name}: ${value}` : value), Subj: text(TYPES[m.type].label),
         C: rgbOf(m.color), BS: { W: round(m.size * 0.11), ...(source ? { S: 'D', D: [3, 2] } : {}) },
-        AP: { N: await appearance(doc, shapes, matrix, rect, font) }, Measure: measure,
+        AP: { N: await appearance(doc, shapes, matrix, rect, font) }, Measure: measure(real.length ?? real.perimeter, real.area),
     };
     if (INTENTS[subtype]) dict.IT = INTENTS[subtype];
     const data = { V: VERSION, Type: PDFLib.PDFString.of(TYPES[m.type].id), Size: round(m.size) };
@@ -318,19 +321,20 @@ export async function writeMeasures(doc, geometries, { scale, pages }) {
     const { context } = doc;
     const before = readMeasures(doc, geometries);
     const font = pages.some(p => p.items.length) ? await doc.embedFont(PDFLib.StandardFonts.Helvetica) : null;
-    const shared = new Map(); // pages with the same scale share one /Measure
+    const shared = new Map(); // the same /Measure is written once
     setDocumentScale(doc, scale);
     for (const [i, page] of doc.getPages().entries()) {
         const { items, scale: own } = pages[i];
         const geom = geometries[i];
         const used = own || scale || validScale(null);
         const view = scaleView(used, infoOf(geom));
-        const key = JSON.stringify([view, used.ratio]);
-        const measure = () => {
-            if (!shared.has(key)) shared.set(key, context.register(measureDict(context, view, used.ratio)));
+        const measure = (length, area) => {
+            const dict = measureDict(context, view, used.ratio, length, area);
+            const key = dict.toString();
+            if (!shared.has(key)) shared.set(key, context.register(dict));
             return shared.get(key);
         };
-        setViewport(doc, page.node, geom, used, !!own, used.ratio ? measure() : null);
+        setViewport(doc, page.node, geom, used, !!own, used.ratio ? measure(geom.width * view.k) : null);
 
         const old = new Set(before.pages[i].refs);
         const annots = page.node.lookup(N('Annots'));
@@ -338,7 +342,7 @@ export async function writeMeasures(doc, geometries, { scale, pages }) {
         const sources = sourceIds(items);
         const matrix = pageMatrix(geom);
         const added = [];
-        for (const m of items) added.push(await annotation(doc, page, m, { matrix, view, measure: measure(), font, source: sources.has(m.id) }));
+        for (const m of items) added.push(await annotation(doc, page, m, { matrix, view, measure, font, source: sources.has(m.id) }));
         if (kept.length || added.length) page.node.set(N('Annots'), context.obj([...kept, ...added]));
         else if (old.size) page.node.delete(N('Annots'));
     }
@@ -394,6 +398,7 @@ export function copyPageScale(from, geomFrom, to, geomTo) {
     const viewport = viewportOf(from.node);
     const own = viewport && ownScaleOf(viewport.dict);
     if (!own) return;
-    const measure = own.ratio ? measureDict(to.doc.context, scaleView(own, infoOf(geomTo)), own.ratio) : null;
+    const view = scaleView(own, infoOf(geomTo));
+    const measure = own.ratio ? measureDict(to.doc.context, view, own.ratio, geomTo.width * view.k) : null;
     setViewport(to.doc, to.node, geomTo, own, true, measure);
 }

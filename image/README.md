@@ -14,7 +14,7 @@ Served as a static page under `aukmind.github.io/image/`. No build step: Vue 3 +
 | Edit | Crop | Photo by photo, free or fixed shapes, straighten by up to 15°, "Crop & next", same box for all |
 | | Rotate | Turn or mirror one photo or the selection |
 | | Adjust | Brightness, contrast, saturation, warmth, black & white — exact live preview |
-| | Measure | Set the scale from a known length (or a ratio and the print resolution), then measure distances and areas, combine areas, CSV. Drawn into saved photos, live and editable in a PDF |
+| | Measure | Set the scale from a known length (or a ratio and the print resolution), then measure distances and areas, combine areas, CSV; two-letter shortcuts as in Revit. Drawn into saved photos, live and editable in a PDF |
 | | Annotate | Text, arrows, lines, boxes, circles, drawing, highlighter, device and added fonts |
 | Privacy | Blur | Boxes or circles that blur or pixelate |
 | | Metadata | View, keep, remove and edit tags (bulk over the selection); a remembered default for unedited photos |

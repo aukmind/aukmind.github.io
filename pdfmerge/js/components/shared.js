@@ -329,7 +329,7 @@ export const PageStage = defineComponent({
                 <div class="stage__page" :style="{ width: boxWidth + 'px', aspectRatio: aspect }">
                     <img v-if="url" :src="url" class="stage__img" draggable="false" alt=""/>
                     <div v-else class="stage__spin"><n-spin/></div>
-                    <slot :width="boxWidth" :url="url"></slot>
+                    <slot :width="boxWidth" :url="url" :fit="() => setZoom(1)"></slot>
                 </div>
             </div>
             <div class="stage__zoom" role="group" aria-label="Zoom">

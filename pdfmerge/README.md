@@ -8,7 +8,7 @@ A PDF toolbox that runs entirely in the browser. Files are never uploaded: every
 |---|---|---|
 | Organize | Organize | Reorder (drag), rotate, duplicate, delete and extract pages, add blank ones, split into several files (every N pages or by ranges); page numbers (six positions, formats, custom start, live preview); change how image pages were converted |
 | Edit | Edit | Text, boxes, ellipses, lines, highlights, white-out and images on top of pages, with undo |
-| | Measure | Set the scale (draw over a known length, or a ratio), then measure distances, running totals, rectangles, circles and free areas, and their union, intersection or difference; list with totals, CSV. Measures are saved as standard annotations and can be changed again later |
+| | Measure | Set the scale (draw over a known length, or a ratio), then measure distances, running totals, rectangles, circles and free areas, and their union, intersection or difference; list with totals, CSV. Units follow the size, and two-letter shortcuts work as in Revit (see the tooltips). Measures are saved as standard annotations and can be changed again later |
 | | Crop | Page by page: crop, and the next page is ready with the same box; or crop all pages at once |
 | | Fill form | Fill text, checkbox, dropdown, list and radio fields right on the page (or as a list), preview the finished file; optionally lock them in |
 | Convert | Compress | Downscale and re-encode pictures (light, balanced, strong), drop unused data; text is untouched |

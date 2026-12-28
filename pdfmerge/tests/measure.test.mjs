@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { load } from './fixtures.mjs';
 import * as clipper from 'clipper2-ts';
-import { formatLength, formatArea, parseLength, scaleView, validScale, ratioText } from '../../shared/measure/units.js';
+import { twoLetters } from '../../shared/measure/keys.js';
+import { formatLength, formatArea, parseLength, parseRatio, scaleView, validScale, ratioText } from '../../shared/measure/units.js';
 import * as S from '../../shared/measure/shapes.js';
 import { snap } from '../../shared/measure/snap.js';
 import { setClipper, combine, refreshed } from '../../shared/measure/clip.js';
@@ -40,6 +41,39 @@ test('feet and inches round to the fraction asked for and carry over', () => {
     assert.equal(formatArea(304.8 ** 2 * 12.345, { unit: 'ft-in', precision: 8 }), '12.35 ft²');
 });
 
+test('values are shown in the unit that suits them, and never as 0', () => {
+    const f = (mm, unit = 'auto', precision = 2) => formatLength(mm, { unit, precision });
+    const a = (mm2, unit = 'auto', precision = 2) => formatArea(mm2, { unit, precision });
+    assert.deepEqual([f(2.5e6), f(1500), f(350), f(7), f(0.0123), f(4.5e-6), f(1e-9), f(0)], ['2.50 km', '1.50 m', '35.00 cm', '7.00 mm', '12.30 µm', '4.50 nm', '0.0010 nm', '0.00 m']);
+    assert.deepEqual([a(3e12), a(2e6), a(2419), a(50), a(1e-4), a(1e-10)], ['3.00 km²', '2.00 m²', '24.19 cm²', '50.00 mm²', '100.00 µm²', '100.00 nm²']);
+    const i = (inches) => f(inches * 25.4, 'auto-imperial');
+    assert.deepEqual([i(63360), i(18), i(0.5), i(0.02), i(2e-5)], ['1.00 mi', '1.50 ft', '0.50 in', '20.00 mil', '20.00 µin']);
+    // A unit chosen by hand stays until it would show nothing.
+    assert.deepEqual([f(40, 'm'), f(4, 'm'), a(2419, 'm'), f(5e7, 'cm', 1), f(0.001, 'ft-in', 8), f(0, 'ft-in', 8)], ['0.04 m', '0.40 cm', '24.19 cm²', '5000000.0 cm', '0.04 mil', '0"']);
+    for (const ratio of [1 / 40000, 40000]) for (const unit of ['auto', 'auto-imperial', 'm', 'ft-in', 'km', 'mm']) {
+        const view = scaleView({ ratio, unit, precision: unit === 'ft-in' ? 8 : 2 }, { paperMm: PT });
+        for (const text of [formatLength(10 * view.k, view), formatArea(100 * view.k ** 2, view)]) assert.match(text, /[1-9]/, `${ratio} ${unit}`);
+    }
+});
+
+test('ratios are read however thousands are written, or refused', () => {
+    for (const text of ['40.000:1', '40,000:1', '40 000:1', '40000 : 1', '40\'000:1', '40\u00a0000:1']) near(parseRatio(text), 1 / 40000, 1e-12);
+    assert.deepEqual(['1:0.5', '1:0,5', '2:1', '1:50', '50', '1/50', '1:40.000', '1:1.250,5', '1:70.9'].map(parseRatio), [0.5, 0.5, 0.5, 50, 50, 50, 40000, 1250.5, 70.9]);
+    assert.deepEqual(['', '0', '1:0', 'x', '1:2:3', '1:-5', '40.00.0', '1:'].map(parseRatio), Array(8).fill(null));
+    assert.equal(ratioText(1 / 40000), '40000:1');
+});
+
+test('two letters make a shortcut, unless they come far apart', () => {
+    let time = 0;
+    const type = twoLetters(() => time);
+    assert.deepEqual([...'xdiMD'].map(type), [null, null, 'line', null, 'select']);
+    type('d');
+    time = 5000;
+    assert.equal(type('i'), null);
+    assert.equal(type('i'), null);
+    assert.deepEqual([...'cc'].map(type), [null, 'duplicate']);
+});
+
 test('typed lengths are understood in any unit', () => {
     const p = (text, unit = 'm') => parseLength(text, unit);
     near(p('2.5'), 2500);
@@ -50,6 +84,9 @@ test('typed lengths are understood in any unit', () => {
     near(p('5 3', 'ft-in'), 63 * 25.4);
     near(p('6', 'ft-in'), 72 * 25.4);
     near(p('1/2"'), 12.7);
+    near(p('3 um'), 0.003, 1e-9);
+    near(p('7', 'µm'), 0.007, 1e-9);
+    near(p('7', 'auto-imperial'), 7 * 304.8);
     for (const bad of ['', 'abc', '0', '-3', '3 4 5', '5 3']) assert.equal(p(bad), null, bad);
 });
 
@@ -199,6 +236,21 @@ test('other readers get standard measurement annotations', async () => {
     // One outline with the hole joined to it: the plain area formula gives what is written.
     const numbers = get(list[7], 'Vertices').asArray().map(v => v.asNumber());
     near(Math.abs(S.ringArea(numbers.flatMap((v, i) => (i % 2 ? [] : [[v, numbers[i + 1]]])))), 100 * 100 - 20 * 20, 0.5);
+});
+
+test('/Measure says the unit each value is written in', async () => {
+    const doc = await pages(null);
+    await write(doc, [square(0, 0, 10), make('line', [[0, 50], [0, 390]], { off: 0 })], { scale: { ratio: 1 / 40000, unit: 'auto', precision: 2 } });
+    const again = await reload(doc);
+    const text = (v) => v.lookup(0).lookup(N('U')).decodeText();
+    const value = (i, key) => annots(again).lookup(i).lookup(N('Measure')).lookup(N(key));
+    const factor = (i, key) => value(i, key).lookup(0).lookup(N('C')).asNumber();
+    const contents = (i) => annots(again).lookup(i).lookup(N('Contents')).decodeText();
+    assert.ok(contents(0).endsWith(` ${text(value(0, 'A'))}`), contents(0));
+    near(100 * factor(0, 'X') ** 2 * factor(0, 'A'), parseFloat(contents(0)), 0.01);
+    assert.ok(contents(1).endsWith(` ${text(value(1, 'D'))}`), contents(1));
+    near(340 * factor(1, 'X') * factor(1, 'D'), parseFloat(contents(1)), 0.01);
+    assert.deepEqual(read(again).scale, { ratio: 1 / 40000, unit: 'auto', precision: 2 });
 });
 
 test('a measure moved in another reader is where that reader left it', async () => {
