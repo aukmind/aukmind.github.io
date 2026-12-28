@@ -2,7 +2,7 @@
 """Rebuild the commune file of a tax page from the official sources.
 
     python3 update_communes.py be   # tax/be/communes.js: communal tax rates (FPS Finance) + REFNIS codes (Statbel)
-    python3 update_communes.py fr   # tax/fr/communes.js: versement mobilité (URSSAF) + commune names (INSEE COG)
+    python3 update_communes.py fr   # tax/fr/communes.js: versement mobilité (URSSAF) + commune names (INSEE COG) + rent zones (OpenFisca)
     python3 update_communes.py ch   # tax/ch/communes.js + the DATA lines of ch/salary.js and ch/inheritance.js (ESTV, see update_ch.py)
     python3 update_communes.py dk   # tax/dk/communes.js: kommuneskat + kirkeskat (Danmarks Statistik, PSKAT)
     python3 update_communes.py pt   # tax/pt/communes.js: municipal IRS share (Portal das Finanças) + names (DGT CAOP)
@@ -43,6 +43,8 @@ FR_VM_CSV = 'https://open.urssaf.fr/api/explore/v2.1/catalog/datasets/table_taux
 FR_COG_CSV = 'https://www.insee.fr/fr/statistiques/fichier/8740222/v_commune_2026.csv'
 FR_MVT_CSV = 'https://www.insee.fr/fr/statistiques/fichier/8740222/v_mvt_commune_2026.csv'
 FR_AT = '20261001'
+# Official housing-help zones (arrêté of 17 March 1978) by 2014 commune code.
+FR_ZONE_CSV = 'https://raw.githubusercontent.com/openfisca/openfisca-france/master/openfisca_france/assets/apl/20110914_zonage.csv'
 
 DK_PSKAT_CSV = ('https://api.statbank.dk/v1/data/PSKAT/CSV?lang=da&valuePresentation=CodeAndValue'
                 '&OMR%C3%85DE=*&SKATPCT=KOM,KIRKE&Tid=2026&delimiter=Semicolon')
@@ -292,10 +294,21 @@ def update_be():
     write_js(os.path.join(HERE, 'be', 'communes.js'), rows)
 
 
+def fr_zones(path, coms, children):
+    with open(path, encoding='utf-8-sig') as f:
+        by_code = {r['CODGEO']: int(r['Zonage'][0]) for r in csv.DictReader(f)}
+    zones = {}
+    for com in coms:
+        # A commune that changed code since 2014 is found through the codes it absorbed.
+        old = [by_code[k] for k in children.get(com, ()) if k in by_code]
+        zones[com] = by_code.get(com) or (min(old) if old else None)
+    return zones
+
+
 def update_fr():
     with tempfile.TemporaryDirectory() as tmp:
-        vm, cog, mvt = (fetch(u, os.path.join(tmp, n)) for u, n in
-                        [(FR_VM_CSV, 'vm.csv'), (FR_COG_CSV, 'cog.csv'), (FR_MVT_CSV, 'mvt.csv')])
+        vm, cog, mvt, zon = (fetch(u, os.path.join(tmp, n)) for u, n in
+                        [(FR_VM_CSV, 'vm.csv'), (FR_COG_CSV, 'cog.csv'), (FR_MVT_CSV, 'mvt.csv'), (FR_ZONE_CSV, 'zone.csv')])
         active = {}
         with open(vm, encoding='utf-8-sig') as f:
             for r in csv.DictReader(f, delimiter=';'):
@@ -322,15 +335,20 @@ def update_fr():
             for r in csv.DictReader(f):
                 if r['COM_AV'] != r['COM_AP'] and r['COM_AP'] in coms and r['COM_AV'] not in coms:
                     children[r['COM_AP']].add(r['COM_AV'])
-    rows = []
+        zones = fr_zones(zon, coms, children)
+    rows, unknown = [], 0
     for r in cog_rows:
         if r['TYPECOM'] != 'COM' or r['DEP'].startswith('97'):
             continue
         kids = [active[k] for k in children.get(r['COM'], ()) if k in active]
         rate = max(kids) if r['COM'] in ('75056', '69123', '13055') and kids else active.get(r['COM'], max(kids, default=0.0))
-        rows.append([r['LIBELLE'], round(rate, 3), r['DEP']])
+        zone = zones[r['COM']]
+        unknown += zone is None
+        # Zone 3 is left out: the page takes it by default.
+        rows.append([r['LIBELLE'], round(rate, 3), r['DEP']] + ([zone] if zone in (1, 2) else []))
     rows.sort(key=lambda c: (c[0], c[2]))
     write_js(os.path.join(HERE, 'fr', 'communes.js'), rows)
+    print(f'{unknown} communes without a rent zone, taken as zone 3')
 
 
 def update_ch():
@@ -823,7 +841,7 @@ def build_us(tmpdir):
 # State laws of 2026 newer than the Tax Foundation table (February), and its July sales tax averages.
 # Drop both once US_INCOME_XLSX and US_SALES_XLSX point to a later edition.
 US_LATE_LAWS = {
-    'AZ': {"sd": [16100, 32200]},
+    'AZ': {"sd": [16100, 32200], "cr": [0, 0, 125]},
     'AR': {"s": [[0, 0.02], [4600, 0.037]], "low": {"to": 94700, "end": 97800, "s": [[0, 0], [5600, 0.02], [11200, 0.03], [16000, 0.034], [26400, 0.037]]}},
     'CA': {"s": [[0, 0.01], [11456, 0.02], [27157, 0.04], [42861, 0.06], [59498, 0.08], [75197, 0.093], [384109, 0.103], [460927, 0.113], [768213, 0.123], [1000000, 0.133]], "m": [[0, 0.01], [22912, 0.02], [54314, 0.04], [85722, 0.06], [118996, 0.08], [150394, 0.093], [768218, 0.103], [921854, 0.113], [1000000, 0.123], [1536426, 0.133]], "sd": [5900, 11800], "cr": [158, 316, 491]},
     'GA': {"s": [[0, 0.0499]], "sd": [15000, 30000], "ex": [0, 0, 5000]},

@@ -11,9 +11,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Living together. In India each person is taxed alone. Couples never file together, and the new system gives no tax break for children, so nothing here depends on your household.`,
-    nl: `Samenwonend. In India wordt elke persoon apart belast. Koppels doen nooit samen aangifte, en het nieuwe stelsel geeft geen belastingvoordeel voor kinderen, dus niets hier hangt af van je gezin.`,
-    fr: `En couple. En Inde, chacun est imposé seul. Les couples ne déclarent jamais ensemble, et le nouveau régime n'offre aucun avantage pour les enfants : rien ici ne dépend de votre foyer.`,
+    en: `Living together. In India each person is taxed alone. Couples never file together, and the new system gives no tax break for children. Only the Ladki Bahin payment in Maharashtra, if you switch it on, looks at the pay of the whole family.`,
+    nl: `Samenwonend. In India wordt elke persoon apart belast. Koppels doen nooit samen aangifte, en het nieuwe stelsel geeft geen belastingvoordeel voor kinderen. Alleen de Ladki Bahin-uitkering in Maharashtra, als je ze aanzet, kijkt naar het loon van het hele gezin.`,
+    fr: `En couple. En Inde, chacun est imposé seul. Les couples ne déclarent jamais ensemble, et le nouveau régime n'offre aucun avantage pour les enfants. Seule l'aide Ladki Bahin au Maharashtra, si vous l'activez, regarde le salaire de toute la famille.`,
   },
   cadre: { en: `Professional tax (Maharashtra rates)`, nl: `Beroepsbelasting (tarieven Maharashtra)`, fr: `Taxe professionnelle (barème du Maharashtra)` },
   region: { en: `Tax regime`, nl: `Belastingstelsel`, fr: `Régime fiscal` },
@@ -206,9 +206,9 @@ window.TAX_STRINGS = {
     fr: `Depuis septembre 2025, la GST (la taxe sur vos achats) a deux taux principaux : 5% pour les biens courants et 18% pour la plupart du reste, plus 40% sur le luxe, le tabac et autres. Les aliments frais, l'éducation et la santé n'en ont pas. On applique 18% à tout : c'est donc un maximum.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross minus provident fund, minus state health insurance (ESI), minus professional tax, minus income tax. Your provident fund savings are still yours, just locked away.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto min provident fund, min staatsziekteverzekering (ESI), min beroepsbelasting, min inkomstenbelasting. Je provident-fundspaargeld blijft van jou, het staat alleen vast.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut moins le provident fund, moins l'assurance santé publique (ESI), moins la taxe professionnelle, moins l'impôt. Votre épargne provident fund reste à vous, juste bloquée.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross minus provident fund, minus state health insurance (ESI), minus professional tax, minus income tax, plus Ladki Bahin if you count it. Your provident fund savings are still yours, just locked away.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto min provident fund, min staatsziekteverzekering (ESI), min beroepsbelasting, min inkomstenbelasting, plus Ladki Bahin als je dat meetelt. Je provident-fundspaargeld blijft van jou, het staat alleen vast.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut moins le provident fund, moins l'assurance santé publique (ESI), moins la taxe professionnelle, moins l'impôt, plus Ladki Bahin si vous le comptez. Votre épargne provident fund reste à vous, juste bloquée.`,
   },
 
   // Rules used
@@ -288,46 +288,46 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.fl': {
-    en: { h: `6 · Freelancer`, li: [
+    en: { h: `7 · Freelancer`, li: [
       `Half of receipts (section 58, formerly 44ADA): a resident in a listed profession (law, medicine, engineering, architecture, accountancy, technical consultancy, IT and a few others) is taxed on <span class="num">50%</span> of receipts, or on the real profit if they declare more. Limit: ₹5,000,000 a year, ₹7,500,000 if at most 5% comes in cash.`,
       `Real profit: income tax on receipts minus real costs. This page counts no costs, except professional tax.`,
       `Same tax rates and tax discount as an employee, but no flat deduction. No compulsory provident fund or state health insurance. Professional tax: ₹2,500 a year.`,
     ] },
-    nl: { h: `6 · Zelfstandige`, li: [
+    nl: { h: `7 · Zelfstandige`, li: [
       `Helft van de ontvangsten (sectie 58, vroeger 44ADA): een inwoner met een beroep op de lijst (recht, geneeskunde, ingenieur, architectuur, boekhouding, technisch advies, IT en enkele andere) wordt belast op <span class="num">50%</span> van de ontvangsten, of op de echte winst als hij of zij meer aangeeft. Grens: ₹ 5.000.000 per jaar, ₹ 7.500.000 als hoogstens 5% contant binnenkomt.`,
       `Echte winst: inkomstenbelasting op de ontvangsten min de echte kosten. Deze pagina telt geen kosten, behalve de beroepsbelasting.`,
       `Dezelfde tarieven en belastingkorting als een werknemer, maar geen vaste aftrek. Geen verplicht provident fund of staatsziekteverzekering. Beroepsbelasting: ₹ 2.500 per jaar.`,
     ] },
-    fr: { h: `6 · Indépendant`, li: [
+    fr: { h: `7 · Indépendant`, li: [
       `Moitié des recettes (section 58, ex-44ADA) : un résident exerçant une profession de la liste (droit, médecine, ingénierie, architecture, comptabilité, conseil technique, informatique et quelques autres) est imposé sur <span class="num">50%</span> de ses recettes, ou sur son bénéfice réel s'il déclare plus. Limite : 5 000 000 ₹ par an, 7 500 000 ₹ si 5% au plus sont reçus en espèces.`,
       `Bénéfice réel : impôt sur les recettes moins les vrais frais. Cette page ne compte aucun frais, sauf la taxe professionnelle.`,
       `Mêmes taux et même réduction d'impôt qu'un salarié, mais pas d'abattement fixe. Ni provident fund ni assurance santé publique obligatoires. Taxe professionnelle : 2 500 ₹ par an.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `7 · GST on spending`, li: [
+    en: { h: `8 · GST on spending`, li: [
       `Standard rate <span class="num">18%</span>, applied to all of your net pay as if you spent all of it. Use the slider to try 5% or other rates.`,
       `The GST hidden in a price = price × r / (100 + r). At 18% that is 18 / 118 = <span class="num">15.25%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · GST op uitgaven`, li: [
+    nl: { h: `8 · GST op uitgaven`, li: [
       `Normaal tarief <span class="num">18%</span>, toegepast op je hele nettoloon alsof je het helemaal uitgeeft. Gebruik de schuifregelaar om 5% of andere tarieven te proberen.`,
       `De GST verstopt in een prijs = prijs × r / (100 + r). Bij 18% is dat 18 / 118 = <span class="num">15,25%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · GST sur les dépenses`, li: [
+    fr: { h: `8 · GST sur les dépenses`, li: [
       `Taux normal <span class="num">18%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer 5% ou d'autres taux.`,
       `La GST cachée dans un prix = prix × r / (100 + r). À 18%, cela fait 18 / 118 = <span class="num">15,25%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Government and Parliament`, li: [
+    en: { h: `9 · Government and Parliament`, li: [
       `MP salary <span class="num">₹124,000</span> a month. Ministers add a small hospitality allowance: Prime Minister ₹3,000, Cabinet ₹2,000, Minister of State ₹1,000.`,
       `Taxed as "other income" (no flat deduction), old system, because the new one also taxes the constituency and daily allowances. Tax-free money, housing and pension not counted.`,
     ] },
-    nl: { h: `8 · Regering en parlement`, li: [
+    nl: { h: `9 · Regering en parlement`, li: [
       `Loon parlementslid <span class="num">₹ 124.000</span> per maand. Ministers krijgen er een kleine representatievergoeding bij: premier ₹ 3.000, kabinet ₹ 2.000, staatsminister ₹ 1.000.`,
       `Belast als "ander inkomen" (geen vaste aftrek), oud stelsel, omdat het nieuwe ook de vergoedingen voor kiesdistrict en dagelijkse kosten belast. Belastingvrij geld, woning en pensioen niet meegeteld.`,
     ] },
-    fr: { h: `8 · Gouvernement et Parlement`, li: [
+    fr: { h: `9 · Gouvernement et Parlement`, li: [
       `Salaire de député <span class="num">124 000 ₹</span> par mois. Les ministres ajoutent une petite indemnité de représentation : Premier ministre 3 000 ₹, Cabinet 2 000 ₹, ministre d'État 1 000 ₹.`,
       `Imposés comme « autre revenu » (sans abattement fixe), ancien régime, car le nouveau impose aussi les indemnités de circonscription et journalières. Argent exonéré, logement et pension non comptés.`,
     ] },
@@ -335,15 +335,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Gratuity (a lump sum the employer owes you when you leave after 5 years), the NPS pension plan, rent allowance and other old-system tax breaks, health insurance (80D), perks, and the tax on employer retirement payments above ₹750,000.`,
-      `Lower rates for people over 60, income taxed at special rates, and smaller state charges. The figures are the year's tax for the same pay every month, not rounded to ₹10.`,
+      `Ration cards, given only to families far below a full-time wage, and cash payments to women in other states. Lower rates for people over 60, income taxed at special rates, and smaller state charges. The figures are the year's tax for the same pay every month, not rounded to ₹10.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Gratuity (een bedrag dat de werkgever je verschuldigd is als je na 5 jaar vertrekt), het NPS-pensioenplan, huurtoelage en andere voordelen van het oude stelsel, ziekteverzekering (80D), voordelen in natura, en de belasting op pensioenbijdragen van de werkgever boven ₹ 750.000.`,
-      `Lagere tarieven voor 60-plussers, inkomen tegen bijzondere tarieven, en kleinere staatsheffingen. De bedragen zijn de belasting van het jaar bij elke maand hetzelfde loon, niet afgerond op ₹ 10.`,
+      `Rantsoenkaarten, enkel voor gezinnen ver onder een voltijds loon, en uitkeringen aan vrouwen in andere staten. Lagere tarieven voor 60-plussers, inkomen tegen bijzondere tarieven, en kleinere staatsheffingen. De bedragen zijn de belasting van het jaar bij elke maand hetzelfde loon, niet afgerond op ₹ 10.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Gratuity (une somme que l'employeur vous doit quand vous partez après 5 ans), le plan de retraite NPS, l'allocation logement et les autres avantages de l'ancien régime, l'assurance santé (80D), les avantages en nature, et l'impôt sur les versements retraite de l'employeur au-delà de 750 000 ₹.`,
-      `Taux réduits pour les plus de 60 ans, revenus à taux spéciaux, et petites taxes des États. Les montants sont l'impôt de l'année pour la même paie chaque mois, sans arrondi à 10 ₹.`,
+      `Les cartes de rationnement, réservées aux familles bien en dessous d'un salaire à temps plein, et les versements aux femmes dans d'autres États. Taux réduits pour les plus de 60 ans, revenus à taux spéciaux, et petites taxes des États. Les montants sont l'impôt de l'année pour la même paie chaque mois, sans arrondi à 10 ₹.`,
     ] },
   },
 
@@ -550,9 +550,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi ce creux à ${z.from} ?`,
   },
   'zoneBody.esi': {
-    en: (z, limit, amt) => `State health insurance (ESI) covers you while your basic salary is ${limit} a month or less, so up to ${z.from} of gross here. One rupee above and it stops: you and your employer save ${amt} a month together, which is why a raise around this point costs less. But you also lose the free care and sick pay that came with it.`,
-    nl: (z, limit, amt) => `De staatsziekteverzekering (ESI) dekt je zolang je basisloon ${limit} per maand of minder is, hier dus tot ${z.from} bruto. Eén roepie meer en ze stopt: jij en je werkgever sparen samen ${amt} per maand uit, en daarom kost opslag rond dit punt minder. Maar je verliest ook de gratis zorg en het ziektegeld die erbij hoorden.`,
-    fr: (z, limit, amt) => `L'assurance santé publique (ESI) vous couvre tant que votre salaire de base est de ${limit} par mois ou moins, donc ici jusqu'à ${z.from} de brut. Une roupie de plus et elle s'arrête : vous et l'employeur économisez ensemble ${amt} par mois, et c'est pourquoi une hausse autour de ce point coûte moins. Mais vous perdez aussi les soins gratuits et les indemnités maladie qui allaient avec.`,
+    en: (z, limit, amt) => `State health insurance (ESI) covers you while your basic salary is ${limit} a month or less, so up to ${z.from} of gross here. One rupee above and it stops: you and your employer save ${amt} a month together, which is why a raise around this point costs less. But you also lose the sick pay and the free care that came with it, for you and your family.`,
+    nl: (z, limit, amt) => `De staatsziekteverzekering (ESI) dekt je zolang je basisloon ${limit} per maand of minder is, hier dus tot ${z.from} bruto. Eén roepie meer en ze stopt: jij en je werkgever sparen samen ${amt} per maand uit, en daarom kost opslag rond dit punt minder. Maar je verliest ook het ziektegeld en de gratis zorg die erbij hoorden, voor jou en je gezin.`,
+    fr: (z, limit, amt) => `L'assurance santé publique (ESI) vous couvre tant que votre salaire de base est de ${limit} par mois ou moins, donc ici jusqu'à ${z.from} de brut. Une roupie de plus et elle s'arrête : vous et l'employeur économisez ensemble ${amt} par mois, et c'est pourquoi une hausse autour de ce point coûte moins. Mais vous perdez aussi les indemnités maladie et les soins gratuits qui allaient avec, pour vous et votre famille.`,
   },
   'zone.top': {
     en: `Top tax slice`,
@@ -628,5 +628,102 @@ window.TAX_STRINGS = {
     en: (z, line, rate, was) => `${was ? `Above ${line} of taxable income a year, the extra tax for high incomes goes from ${was} to ${rate} of your whole tax, not just of the part above.` : `Above ${line} of taxable income a year, an extra ${rate} is added to your whole tax, not just to the part above.`} To avoid a sudden jump, your tax can't grow by more than what you earn above the line. So each extra rupee goes to tax, plus the 4% extra charge, until the full ${rate} is reached at ${z.to}.`,
     nl: (z, line, rate, was) => `${was ? `Boven ${line} belastbaar inkomen per jaar gaat de extra belasting voor hoge inkomens van ${was} naar ${rate} van je hele belasting, niet enkel van het deel erboven.` : `Boven ${line} belastbaar inkomen per jaar komt er ${rate} bij op je hele belasting, niet enkel op het deel erboven.`} Om een plotse sprong te vermijden, kan je belasting niet meer stijgen dan wat je boven de grens verdient. Dus gaat elke extra roepie naar belasting, plus de extra heffing van 4%, tot de volle ${rate} bereikt is bij ${z.to}.`,
     fr: (z, line, rate, was) => `${was ? `Au-delà de ${line} de revenu imposable par an, le supplément pour hauts revenus passe de ${was} à ${rate} de tout votre impôt, pas seulement de la part au-dessus.` : `Au-delà de ${line} de revenu imposable par an, ${rate} s'ajoutent à tout votre impôt, pas seulement à la part au-dessus.`} Pour éviter un saut brutal, votre impôt ne peut pas augmenter de plus que ce que vous gagnez au-delà du seuil. Chaque roupie en plus part donc à l'impôt, avec le supplément de 4%, jusqu'à atteindre les ${rate} pleins à ${z.to}.`,
+  },
+
+  // Ladki Bahin
+  'opt.ladki': {
+    en: `Ladki Bahin (Maharashtra)`,
+    nl: `Ladki Bahin (Maharashtra)`,
+    fr: `Ladki Bahin (Maharashtra)`,
+  },
+  'comp.lb': {
+    en: `Ladki Bahin`,
+    nl: `Ladki Bahin`,
+    fr: `Ladki Bahin`,
+  },
+  'lbReceived': {
+    en: `+ Ladki Bahin, paid to a woman at home`,
+    nl: `+ Ladki Bahin, betaald aan een vrouw in het gezin`,
+    fr: `+ Ladki Bahin, versé à une femme du foyer`,
+  },
+  'lbLost': {
+    en: `Ladki Bahin your pay costs the family`,
+    nl: `Ladki Bahin dat je loon het gezin kost`,
+    fr: `Ladki Bahin que votre salaire fait perdre à la famille`,
+  },
+  'tip.paToggle': {
+    en: `India has few payments that depend on your pay. The page can count one: Ladki Bahin, a monthly payment to women in the state of Maharashtra. Switch it on below if it applies to you.`,
+    nl: `India heeft weinig uitkeringen die van je loon afhangen. De pagina kan er één meetellen: Ladki Bahin, een maandelijkse uitkering voor vrouwen in de staat Maharashtra. Zet ze hieronder aan als ze voor jou geldt.`,
+    fr: `L'Inde a peu d'aides qui dépendent du salaire. La page peut en compter une : Ladki Bahin, un versement mensuel aux femmes de l'État du Maharashtra. Activez-la ci-dessous si elle vous concerne.`,
+  },
+  'tip.lb': {
+    en: (pay, max) => `The state of Maharashtra pays ${pay} a month to a woman aged 21 to 65, straight to her bank account. She has to apply. The income of the whole family may not pass ${max} a year. One rupee more and the payment is gone. Families that pay income tax, own a car or have someone in a permanent government job don't get it.`,
+    nl: (pay, max) => `De staat Maharashtra betaalt ${pay} per maand aan een vrouw van 21 tot 65, rechtstreeks op haar rekening. Ze moet het aanvragen. Het inkomen van het hele gezin mag niet boven ${max} per jaar komen. Eén roepie meer en de uitkering is weg. Gezinnen die inkomstenbelasting betalen, een auto hebben of iemand met een vaste overheidsbaan tellen, krijgen ze niet.`,
+    fr: (pay, max) => `L'État du Maharashtra verse ${pay} par mois à une femme de 21 à 65 ans, directement sur son compte. Elle doit en faire la demande. Le revenu de toute la famille ne peut pas dépasser ${max} par an. Une roupie de plus et l'aide disparaît. Les familles qui paient l'impôt sur le revenu, ont une voiture ou comptent quelqu'un dans un emploi public permanent n'y ont pas droit.`,
+  },
+  'tip.lbFamily': {
+    en: `Income of the family, per year`,
+    nl: `Inkomen van het gezin, per jaar`,
+    fr: `Revenu de la famille, par an`,
+  },
+  'tip.lbPaid': {
+    en: `Ladki Bahin for the year`,
+    nl: `Ladki Bahin voor het jaar`,
+    fr: `Ladki Bahin sur l'année`,
+  },
+  'tip.lbWithout': {
+    en: `What the family would get without your pay`,
+    nl: `Wat het gezin zonder jouw loon zou krijgen`,
+    fr: `Ce que la famille toucherait sans votre salaire`,
+  },
+  'tip.lbYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'zone.lb': {
+    en: `Ladki Bahin stops`,
+    nl: `Ladki Bahin stopt`,
+    fr: `Fin de Ladki Bahin`,
+  },
+  'zoneTitle.lb': {
+    en: z => `Why does a raise cost so much at ${z.from}?`,
+    nl: z => `Waarom kost opslag zoveel bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle si cher à ${z.from} ?`,
+  },
+  'zoneBody.lb': {
+    en: (z, pay, max, two) => `Ladki Bahin pays a woman in the family ${pay} a month, as long as the whole family earns no more than ${max} a year. One rupee more and it stops completely.${two ? ' Your partner\'s pay counts too, so this comes at a lower pay for you.' : ''} After that, a raise costs what it did before.`,
+    nl: (z, pay, max, two) => `Ladki Bahin betaalt een vrouw in het gezin ${pay} per maand, zolang het hele gezin niet meer dan ${max} per jaar verdient. Eén roepie meer en het stopt helemaal.${two ? ' Het loon van je partner telt ook mee, dus voor jou komt dit bij een lager loon.' : ''} Daarna kost opslag weer wat hij daarvoor kostte.`,
+    fr: (z, pay, max, two) => `Ladki Bahin verse ${pay} par mois à une femme de la famille, tant que toute la famille ne gagne pas plus de ${max} par an. Une roupie de plus et tout s'arrête.${two ? ' Le salaire de votre partenaire compte aussi : pour vous, cela arrive donc à un salaire plus bas.' : ''} Ensuite, une hausse coûte la même part qu'avant.`,
+  },
+  'ref.lb': {
+    en: { h: `6 · Ladki Bahin (Maharashtra, optional)`, li: [`<span class="num">₹1,500</span> a month for a woman aged 21 to 65, while the family earns up to <span class="num">₹250,000</span> a year. Off unless you switch it on.`] },
+    nl: { h: `6 · Ladki Bahin (Maharashtra, optioneel)`, li: [`<span class="num">₹ 1.500</span> per maand voor een vrouw van 21 tot 65, zolang het gezin tot <span class="num">₹ 250.000</span> per jaar verdient. Staat uit tot je het aanzet.`] },
+    fr: { h: `6 · Ladki Bahin (Maharashtra, en option)`, li: [`<span class="num">1 500 ₹</span> par mois pour une femme de 21 à 65 ans, tant que la famille gagne jusqu'à <span class="num">250 000 ₹</span> par an. Désactivé tant que vous ne l'activez pas.`] },
+  },
+  'src.lb': {
+    en: `Ladki Bahin: amount, limit and who is left out (2026)`,
+    nl: `Ladki Bahin: bedrag, grens en wie buiten de boot valt (2026)`,
+    fr: `Ladki Bahin : montant, plafond et exclusions (2026)`,
+  },
+  'src.lbCheck': {
+    en: `Lokmat Times: Ladki Bahin checked against tax data`,
+    nl: `Lokmat Times: Ladki Bahin nagekeken met belastinggegevens`,
+    fr: `Lokmat Times : Ladki Bahin vérifié avec les données fiscales`,
+  },
+  'gap.lb': {
+    en: `The Ladki Bahin amount and limit come from the press and guides: the state's own site couldn't be read. We count one eligible woman per family and take this year's gross pay as the family's income. A rise to ₹2,100 a month was promised, but we found no sign that it is paid.`,
+    nl: `Het bedrag en de grens van Ladki Bahin komen uit de pers en gidsen: de site van de staat zelf was niet leesbaar. We tellen één vrouw per gezin en nemen het brutoloon van dit jaar als gezinsinkomen. Een verhoging naar ₹ 2.100 per maand is beloofd, maar we vonden geen teken dat ze betaald wordt.`,
+    fr: `Le montant et le plafond de Ladki Bahin viennent de la presse et de guides : le site de l'État n'a pas pu être lu. Nous comptons une seule femme par famille et prenons le salaire brut de cette année comme revenu familial. Une hausse à 2 100 ₹ par mois a été promise, mais rien n'indique qu'elle soit versée.`,
+  },
+  'gap.lbOther': {
+    en: `Other states also pay women a monthly amount, each with its own rules and income limit. Only the one in Maharashtra is counted.`,
+    nl: `Ook andere staten betalen vrouwen een maandelijks bedrag, elk met eigen regels en inkomensgrens. Enkel dat van Maharashtra telt mee.`,
+    fr: `D'autres États versent aussi une somme mensuelle aux femmes, chacun avec ses règles et son plafond. Seule celle du Maharashtra est comptée.`,
+  },
+  'gap.ration': {
+    en: `Ration cards (cheap or free grain) are not counted. In Maharashtra the income limit is about ₹59,000 a year in towns, and ₹100,000 for the saffron card. That is less than ₹8,500 a month, far below a full-time wage.`,
+    nl: `Rantsoenkaarten (goedkoop of gratis graan) tellen niet mee. In Maharashtra ligt de inkomensgrens rond ₹ 59.000 per jaar in steden, en ₹ 100.000 voor de saffraankleurige kaart. Dat is minder dan ₹ 8.500 per maand, ver onder een voltijds loon.`,
+    fr: `Les cartes de rationnement (céréales gratuites ou à bas prix) ne sont pas comptées. Au Maharashtra, le plafond de revenu est d'environ 59 000 ₹ par an en ville, et de 100 000 ₹ pour la carte safran. C'est moins de 8 500 ₹ par mois, bien en dessous d'un salaire à temps plein.`,
   },
 };

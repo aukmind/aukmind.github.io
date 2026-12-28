@@ -118,6 +118,7 @@ window.TAX_STRINGS = {
     nl: links => `Beweeg over een naam voor details, klik om in te zoomen. Het loon is per jaar, op de grafiek als jaarloon ÷ 12. Hongaarse politici worden belast als werknemers, dus iedereen staat op het eigen brutoloon. Bronnen: ${links}.`,
     fr: links => `Survolez un nom pour les détails, cliquez pour zoomer. La rémunération est annuelle, placée sur le graphique en montant de l'année ÷ 12. Les politiques hongrois sont imposés comme des salariés : chacun est placé à son propre brut. Sources : ${links}.`,
   },
+  'src.childHelp': { en: `Child protection act (family help)`, nl: `Wet op de kinderbescherming (gezinssteun)`, fr: `Loi sur la protection de l'enfance (aides aux familles)` },
   'src.pol.pm': { en: `Index: Act XLIX of 2026`, nl: `Index: wet XLIX van 2026`, fr: `Index : loi XLIX de 2026` },
   'src.pol.min': { en: `Telex: government pay, September 2026`, nl: `Telex: regeringslonen, september 2026`, fr: `Telex : salaires du gouvernement, septembre 2026` },
   'src.pol.minMp': { en: `Telex: government pay, September 2026`, nl: `Telex: regeringslonen, september 2026`, fr: `Telex : salaires du gouvernement, septembre 2026` },
@@ -417,15 +418,15 @@ window.TAX_STRINGS = {
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Child benefit (családi pótlék, paid whatever you earn), the tax discount for people with a disability, lower employer charges for some new hires, and the bigger family discount for a child with a long-term illness.`,
+      `Child benefit (családi pótlék, paid whatever you earn), the tax discount for people with a disability, lower employer charges for some new hires, and the bigger family discount for a child with a long-term illness. Free school and kindergarten meals and other help for families with low pay.`,
       `The changes voted for 2027. Amounts are the tax for the year, assuming the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Kinderbijslag (családi pótlék, betaald wat je ook verdient), de belastingkorting voor mensen met een handicap, lagere werkgeverslasten voor sommige nieuwe aanwervingen, en de grotere gezinskorting voor een langdurig ziek kind.`,
+      `Kinderbijslag (családi pótlék, betaald wat je ook verdient), de belastingkorting voor mensen met een handicap, lagere werkgeverslasten voor sommige nieuwe aanwervingen, en de grotere gezinskorting voor een langdurig ziek kind. Gratis maaltijden op school en in de kleuterschool en andere steun voor gezinnen met een laag loon.`,
       `De wijzigingen die voor 2027 zijn goedgekeurd. De bedragen zijn de belasting voor het jaar, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les allocations familiales (családi pótlék, versées quel que soit le salaire), la réduction d'impôt des personnes handicapées, les charges patronales réduites pour certaines embauches, et la réduction familiale plus grande pour un enfant atteint d'une maladie de longue durée.`,
+      `Les allocations familiales (családi pótlék, versées quel que soit le salaire), la réduction d'impôt des personnes handicapées, les charges patronales réduites pour certaines embauches, et la réduction familiale plus grande pour un enfant atteint d'une maladie de longue durée. La cantine gratuite et les autres aides aux familles à bas salaire.`,
       `Les changements votés pour 2027. Les montants sont l'impôt de l'année, avec le même salaire chaque mois.`,
     ] },
   },
@@ -521,6 +522,11 @@ window.TAX_STRINGS = {
     en: `We assume politicians pay income tax, social security and the employer's 13% like employees. That is the general rule for MPs' pay; we didn't check it office by office.`,
     nl: `We nemen aan dat politici inkomstenbelasting, sociale zekerheid en de 13% van de werkgever betalen zoals werknemers. Dat is de algemene regel voor het parlementsloon; we controleerden het niet per functie.`,
     fr: `On suppose que les politiques paient l'impôt sur le revenu, la sécurité sociale et les 13% de l'employeur comme des salariés. C'est la règle générale pour l'indemnité des députés ; nous ne l'avons pas vérifiée fonction par fonction.`,
+  },
+  'gap.lowHelp': {
+    en: `No benefit for low incomes is counted, because none changes much with full-time pay. Families under Ft 64,125 net per person a month (Ft 69,825 for a single parent, child benefit included) can get free school meals and two payments a year (rendszeres gyermekvédelmi kedvezmény). With one or two children, a full-time minimum wage is already above that. Free crèche and kindergarten meals stop at Ft 279,061 net per person, about Ft 1.5 million gross for a couple with one pay and two children. We estimate them at Ft 10,000 to 25,000 a month per child. Families with 3 children always get them. Housing help is up to each town, and minimum income help stops once you have a job.`,
+    nl: `Er is geen steun voor lage inkomens meegerekend, want geen enkele verandert veel bij een voltijds loon. Gezinnen onder Ft 64.125 netto per persoon per maand (Ft 69.825 voor een alleenstaande ouder, kinderbijslag inbegrepen) kunnen gratis schoolmaaltijden en twee betalingen per jaar krijgen (rendszeres gyermekvédelmi kedvezmény). Met één of twee kinderen ligt een voltijds minimumloon daar al boven. Gratis maaltijden in crèche en kleuterschool stoppen bij Ft 279.061 netto per persoon, zo'n Ft 1,5 miljoen bruto voor een koppel met één loon en twee kinderen. We schatten ze op Ft 10.000 tot 25.000 per maand per kind. Gezinnen met 3 kinderen krijgen ze altijd. Woonsteun hangt van de gemeente af, en bijstand stopt zodra je een job hebt.`,
+    fr: `Aucune aide aux bas revenus n'est comptée, car aucune ne change beaucoup avec un salaire à temps plein. Les familles sous 64 125 Ft nets par personne et par mois (69 825 Ft pour un parent isolé, allocations familiales comprises) peuvent avoir la cantine gratuite et deux versements par an (rendszeres gyermekvédelmi kedvezmény). Avec un ou deux enfants, un salaire minimum à temps plein dépasse déjà cette limite. Les repas gratuits en crèche et maternelle s'arrêtent à 279 061 Ft nets par personne, environ 1,5 million Ft bruts pour un couple avec un salaire et deux enfants. Nous les estimons entre 10 000 et 25 000 Ft par mois et par enfant. Les familles de 3 enfants les ont toujours. L'aide au logement dépend de chaque commune, et le revenu minimum s'arrête dès que vous avez un emploi.`,
   },
   'gap.fullYear': {
     en: `Politicians' pay for the year is today's monthly pay × 12. But the MP cut only started in July 2026, and the new Prime Minister pay in October 2026, so the real 2026 totals are different.`,

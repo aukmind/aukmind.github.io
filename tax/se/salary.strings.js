@@ -11,12 +11,12 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `In Sweden each person is taxed on their own income. A partner only changes how child benefit is split.`,
-    nl: `In Zweden betaalt ieder belasting op het eigen inkomen. Een partner verandert alleen hoe de kinderbijslag verdeeld wordt.`,
-    fr: `En Suède, chacun est imposé sur ses propres revenus. Un conjoint change seulement le partage des allocations familiales.`,
+    en: `In Sweden each person is taxed on their own income. A partner changes how child benefit is split, and how much help for low incomes you get.`,
+    nl: `In Zweden betaalt ieder belasting op het eigen inkomen. Een partner verandert hoe de kinderbijslag verdeeld wordt, en hoeveel steun voor lage inkomens je krijgt.`,
+    fr: `En Suède, chacun est imposé sur ses propres revenus. Un conjoint change le partage des allocations familiales, et le montant des aides aux bas revenus.`,
   },
   cadre: { en: `Member of the Church of Sweden`, nl: `Lid van de Zweedse Kerk`, fr: `Membre de l'Église de Suède` },
-  includePa: { en: `Count child benefit (barnbidrag)`, nl: `Kinderbijslag (barnbidrag) meetellen`, fr: `Compter les allocations familiales (barnbidrag)` },
+  includePa: { en: `Count child benefit and help for low incomes`, nl: `Kinderbijslag en steun voor lage inkomens meetellen`, fr: `Compter les allocations familiales et les aides aux bas revenus` },
   commune: { en: `Municipality (kommun)`, nl: `Gemeente (kommun)`, fr: `Commune (kommun)` },
   searchCommune: { en: `Search a municipality`, nl: `Zoek een gemeente`, fr: `Rechercher une commune` },
   searchN: { en: n => `Search ${n} municipalities`, nl: n => `Zoek in ${n} gemeenten`, fr: n => `Rechercher parmi ${n} communes` },
@@ -264,9 +264,9 @@ window.TAX_STRINGS = {
     fr: `Le même crédit d'impôt que pour les salariés, parce que vous travaillez vous-même dans l'entreprise. Il ne baisse que l'impôt communal. Il augmente avec votre bénéfice imposé jusqu'à 478 336 kr par an, puis ne bouge plus.`,
   },
   'tip.flNet': {
-    en: calc => `What you keep over the year${calc}. Turnover − your contributions − pension fee − income taxes after credits − fees, + child benefit if you count it.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − je bijdragen − pensioenbijdrage − inkomstenbelasting na kortingen − andere bijdragen, + kinderbijslag als je die meetelt.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − vos cotisations − cotisation retraite − impôts sur le revenu après réductions − taxes, + allocations familiales si vous les comptez.`,
+    en: calc => `What you keep over the year${calc}. Turnover − your contributions − pension fee − income taxes after credits − fees, + child benefit and + or − other benefits if you count them.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − je bijdragen − pensioenbijdrage − inkomstenbelasting na kortingen − andere bijdragen, + kinderbijslag en + of − andere steun als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − vos cotisations − cotisation retraite − impôts sur le revenu après réductions − taxes, + allocations familiales et + ou − les autres aides si vous les comptez.`,
   },
   'tip.flYours': { en: `What you keep.`, nl: `Wat je overhoudt.`, fr: `Ce que vous gardez.` },
   'tip.flYoursVat': {
@@ -431,9 +431,9 @@ window.TAX_STRINGS = {
     fr: `Non pris en compte : le taux de 12% (hôtels, restaurants), 6% sur l'alimentation d'avril 2026 à fin 2027, le taux de 6% (livres, transports), et les dépenses sans TVA, comme le loyer. Le montant réel est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. Gross − pension fee − income taxes after credits − fees, + child benefit if you count it.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − pensioenbijdrage − inkomstenbelasting na kortingen − bijdragen, + kinderbijslag als je die meetelt.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisation retraite − impôts sur le revenu après réductions − taxes, + allocations familiales si vous les comptez.`,
+    en: calc => `What lands in your bank account over the year${calc}. Gross − pension fee − income taxes after credits − fees, + child benefit and + or − other benefits if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − pensioenbijdrage − inkomstenbelasting na kortingen − bijdragen, + kinderbijslag en + of − andere steun als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisation retraite − impôts sur le revenu après réductions − taxes, + allocations familiales et + ou − les autres aides si vous les comptez.`,
   },
 
   // Rules used
@@ -554,16 +554,19 @@ window.TAX_STRINGS = {
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Pensions and insurance from sector agreements (ITP, SAF-LO, AFA), deductions for travel to work and for a second home near work, tax credits for home repairs and household help (ROT/RUT), housing allowance, child support, and income from savings.`,
+      `Pensions and insurance from sector agreements (ITP, SAF-LO, AFA), deductions for travel to work and for a second home near work, tax credits for home repairs and household help (ROT/RUT), child support, and income from savings.`,
       `Workers aged 66 born in 1959 get the bigger senior tax-free amount but full employer fees: pick the closest age group. Amounts are the final tax for the year, smoothed: the tax office rounds the tax-free amount up to the next kr 100. Sweden has no minimum wage set by law, so none is shown.`,
+      `Bostadsbidrag for people aged 18 to 28 without children, help for seniors, sick pay and unemployment benefit next to work. They also shrink when pay rises.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Pensioenen en verzekeringen uit cao's (ITP, SAF-LO, AFA), aftrek voor woon-werkverkeer en voor een tweede woning bij het werk, belastingkortingen voor verbouwingen en huishoudhulp (ROT/RUT), huurtoeslag, kinderalimentatie, en inkomen uit spaargeld.`,
+      `Pensioenen en verzekeringen uit cao's (ITP, SAF-LO, AFA), aftrek voor woon-werkverkeer en voor een tweede woning bij het werk, belastingkortingen voor verbouwingen en huishoudhulp (ROT/RUT), kinderalimentatie, en inkomen uit spaargeld.`,
       `Werknemers van 66 geboren in 1959 krijgen het grotere belastingvrije bedrag voor ouderen maar volledige werkgeversbijdragen: kies de dichtste leeftijdsgroep. De bedragen zijn de definitieve belasting voor het jaar, afgevlakt: de belastingdienst rondt het belastingvrije bedrag af naar boven op 100 kronen. Zweden heeft geen wettelijk minimumloon, dus er wordt er geen getoond.`,
+      `Bostadsbidrag voor wie 18 tot 28 is zonder kinderen, steun voor senioren, en een ziekte- of werkloosheidsuitkering naast werk. Ook die krimpen als het loon stijgt.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les retraites et assurances des conventions collectives (ITP, SAF-LO, AFA), les déductions pour les trajets et pour un second logement près du travail, les crédits d'impôt pour travaux et aide à domicile (ROT/RUT), l'aide au logement, les pensions alimentaires et les revenus de l'épargne.`,
+      `Les retraites et assurances des conventions collectives (ITP, SAF-LO, AFA), les déductions pour les trajets et pour un second logement près du travail, les crédits d'impôt pour travaux et aide à domicile (ROT/RUT), les pensions alimentaires et les revenus de l'épargne.`,
       `Les salariés de 66 ans nés en 1959 ont le montant non imposé plus grand des seniors mais des cotisations patronales pleines : choisissez la tranche d'âge la plus proche. Les montants sont l'impôt définitif de l'année, lissé : le fisc arrondit le montant non imposé à la centaine supérieure. La Suède n'a pas de salaire minimum légal, aucun n'est donc affiché.`,
+      `Le bostadsbidrag des 18 à 28 ans sans enfant, les aides aux seniors, les indemnités de maladie ou de chômage à côté d'un travail. Elles baissent aussi quand le salaire monte.`,
     ] },
   },
 
@@ -668,8 +671,143 @@ window.TAX_STRINGS = {
     fr: `La rémunération du gouverneur de la Riksbank (3,6 millions de kr) et des directeurs de SBAB et Sveaskog vient de leurs rapports 2025. Le montant haut des directeurs comprend ce qui est versé pour leur retraite.`,
   },
   'gap.notIncl': {
-    en: `Pensions from sector agreements, work deductions, the home repair and household help credits (ROT/RUT), housing allowance and income from savings are left out: see "What's not included".`,
-    nl: `Pensioenen uit cao's, aftrekposten voor werk, de kortingen voor verbouwingen en huishoudhulp (ROT/RUT), huurtoeslag en inkomen uit spaargeld zijn weggelaten: zie "Wat niet is meegerekend".`,
-    fr: `Les retraites des conventions collectives, les déductions liées au travail, les crédits pour travaux et aide à domicile (ROT/RUT), l'aide au logement et les revenus de l'épargne sont laissés de côté : voir « Ce qui n'est pas inclus ».`,
+    en: `Pensions from sector agreements, work deductions, the home repair and household help credits (ROT/RUT), child support and income from savings are left out: see "What's not included".`,
+    nl: `Pensioenen uit cao's, aftrekposten voor werk, de kortingen voor verbouwingen en huishoudhulp (ROT/RUT), kinderalimentatie en inkomen uit spaargeld zijn weggelaten: zie "Wat niet is meegerekend".`,
+    fr: `Les retraites des conventions collectives, les déductions liées au travail, les crédits pour travaux et aide à domicile (ROT/RUT), les pensions alimentaires et les revenus de l'épargne sont laissés de côté : voir « Ce qui n'est pas inclus ».`,
+  },
+
+  // Benefits for low incomes
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'ben.bo': { en: `Housing allowance (bostadsbidrag)`, nl: `Woontoeslag (bostadsbidrag)`, fr: `Aide au logement (bostadsbidrag)` },
+  'ben.care': { en: `Daycare below the highest fee`, nl: `Opvang onder de hoogste prijs`, fr: `Garde sous le tarif maximal` },
+  'ben.fs': { en: `Welfare top-up (försörjningsstöd)`, nl: `Bijstand als aanvulling (försörjningsstöd)`, fr: `Complément d'aide sociale (försörjningsstöd)` },
+  'opt.welfare': { en: `Count the welfare top-up (försörjningsstöd)`, nl: `Bijstand als aanvulling meetellen (försörjningsstöd)`, fr: `Compter le complément d'aide sociale (försörjningsstöd)` },
+  'tip.benMonth': { en: `Benefits per month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.benWithout': { en: `Without your pay, per month`, nl: `Zonder jouw loon, per maand`, fr: `Sans votre salaire, par mois` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.ben': {
+    en: `Help for households with low income. Bostadsbidrag helps families with children pay for housing. Försörjningsstöd is welfare: it fills the gap when everything else isn't enough to live on. If you pay for daycare, the lower fee at low income is counted here too. Each one shrinks when the household earns more.`,
+    nl: `Steun voor gezinnen met een laag inkomen. Bostadsbidrag helpt gezinnen met kinderen hun woning te betalen. Försörjningsstöd is bijstand: die vult aan als al de rest niet genoeg is om van te leven. Betaal je voor opvang, dan telt de lagere prijs bij een laag inkomen hier ook mee. Elk ervan krimpt als het gezin meer verdient.`,
+    fr: `Des aides pour les foyers à faible revenu. Le bostadsbidrag aide les familles avec enfants à payer leur logement. Le försörjningsstöd est l'aide sociale : il complète quand tout le reste ne suffit pas pour vivre. Si vous payez une garde, le tarif réduit des bas revenus est aussi compté ici. Chacune baisse quand le foyer gagne plus.`,
+  },
+  'tip.benM': {
+    en: `Calculated for a household with no savings, paying an average rent. You have to apply for each of them.`,
+    nl: `Berekend voor een gezin zonder spaargeld, met een gemiddelde huur. Je moet elk ervan zelf aanvragen.`,
+    fr: `Calculé pour un foyer sans épargne, avec un loyer moyen. Il faut demander chacune de ces aides.`,
+  },
+  'tip.paToggle': {
+    en: `Counts bostadsbidrag (housing allowance for families), försörjningsstöd (welfare top-up) and child benefit. The first two aren't taxes, but they work like one in reverse: they shrink when you earn more. Turn it off to see taxes only.`,
+    nl: `Telt bostadsbidrag (woontoeslag voor gezinnen), försörjningsstöd (bijstand als aanvulling) en kinderbijslag mee. De eerste twee zijn geen belastingen, maar ze werken als een omgekeerde belasting: ze krimpen als je meer verdient. Zet het uit om alleen de belastingen te zien.`,
+    fr: `Compte le bostadsbidrag (aide au logement des familles), le försörjningsstöd (complément d'aide sociale) et les allocations familiales. Les deux premiers ne sont pas des impôts, mais ils agissent comme un impôt à l'envers : ils baissent quand vous gagnez plus. Désactivez pour ne voir que les impôts.`,
+  },
+  'tip.rent': {
+    en: rent => `Only used for the benefits. We assume ${rent} a month, the average housing cost for a household like yours in 2026 according to Försäkringskassan. Low is small towns, average is the Gothenburg area, high is the Stockholm area. It mostly changes the welfare top-up: housing allowance already stops counting rent well below these amounts.`,
+    nl: rent => `Alleen gebruikt voor de steun. We rekenen met ${rent} per maand, de gemiddelde woonkost voor een gezin als het jouwe in 2026 volgens Försäkringskassan. Laag zijn kleine gemeenten, gemiddeld is de regio Göteborg, hoog is de regio Stockholm. Het verandert vooral de bijstand: de woontoeslag telt huur al veel lager dan deze bedragen niet meer mee.`,
+    fr: rent => `Utilisé seulement pour les aides. Nous comptons ${rent} par mois, le coût moyen du logement d'un foyer comme le vôtre en 2026 selon la Försäkringskassan. Bas : petites communes. Moyens : région de Göteborg. Élevés : région de Stockholm. Cela change surtout l'aide sociale : l'aide au logement ne compte plus le loyer bien avant ces montants.`,
+  },
+  'tip.welfare': {
+    en: `Every town must top up a household that can't live on its income, using amounts set by the government plus the real rent. Every krona of take-home pay comes off it, so a raise brings nothing until you no longer need it. You only get it with practically no savings. Turn it off if that isn't you: the housing allowance then shows on its own. Children are counted as 7 to 10 years old.`,
+    nl: `Elke gemeente moet het inkomen aanvullen van een gezin dat er niet van kan leven, met bedragen van de regering plus de echte huur. Elke kroon nettoloon gaat ervan af, dus opslag levert niets op tot je de steun niet meer nodig hebt. Je krijgt hem alleen als je bijna geen spaargeld hebt. Zet het uit als dat niet voor jou geldt: dan zie je de woontoeslag apart. Kinderen tellen als 7 tot 10 jaar oud.`,
+    fr: `Chaque commune doit compléter le revenu d'un foyer qui ne peut pas en vivre, avec des montants fixés par le gouvernement plus le loyer réel. Chaque couronne de salaire net en est retirée : une hausse ne rapporte donc rien tant que vous en avez besoin. Il faut n'avoir presque aucune épargne. Désactivez-le si ce n'est pas votre cas : l'aide au logement apparaît alors seule. Les enfants sont comptés comme ayant 7 à 10 ans.`,
+  },
+  'tip.care': {
+    en: (max, cap) => `Turn this on if you pay for daycare. We assume a first child of 4 in preschool, and a second of 8 and a third of 10 in after-school care. Other children cost nothing. The fee is a share of what the household earns, up to ${max} a month from ${cap} of pay. We count what you save compared with that highest fee. The fee you still pay does not come off your net pay.`,
+    nl: (max, cap) => `Zet dit aan als je voor opvang betaalt. We gaan uit van een eerste kind van 4 in de voorschool, en een tweede van 8 en een derde van 10 in de naschoolse opvang. Andere kinderen kosten niets. De prijs is een deel van wat het gezin verdient, tot ${max} per maand vanaf ${cap} loon. We tellen wat je bespaart tegenover die hoogste prijs. De prijs die je zelf nog betaalt, gaat niet van je nettoloon af.`,
+    fr: (max, cap) => `Activez ceci si vous payez une garde. Nous supposons un premier enfant de 4 ans à l'école maternelle, puis un deuxième de 8 ans et un troisième de 10 ans en garderie après l'école. Les autres enfants ne coûtent rien. Le tarif est une part de ce que gagne le foyer, jusqu'à ${max} par mois à partir de ${cap} de salaire. Nous comptons ce que vous économisez par rapport à ce maximum. Le tarif qui reste à payer n'est pas retiré de votre net.`,
+  },
+  'zone.topup': { en: `Welfare takes raises`, nl: `Bijstand slokt opslag op`, fr: `L'aide sociale absorbe tout` },
+  'zoneTitle.topup': {
+    en: z => `Why does a raise bring almost nothing up to ${z.to}?`,
+    nl: z => `Waarom levert opslag bijna niets op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse ne rapporte-t-elle presque rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, more) => `Below ${z.to}${z.per}, your household earns too little to live on by Swedish rules, so the town pays the rest (försörjningsstöd). Each krona you take home is a krona less from the town. Someone who has had this help for 6 months can keep a quarter of their pay for up to two years, which isn't counted here.${more ? ' Past this zone, housing allowance is left, and it shrinks more slowly.' : ' Past this zone, you keep a normal share of each raise.'}`,
+    nl: (z, more) => `Onder ${z.to}${z.per} verdient je gezin volgens de Zweedse regels te weinig om van te leven, dus betaalt de gemeente de rest (försörjningsstöd). Elke kroon die je netto overhoudt, is een kroon minder van de gemeente. Wie deze steun al 6 maanden krijgt, mag tot twee jaar lang een kwart van het loon houden. Dat is hier niet meegeteld.${more ? ' Voorbij deze zone blijft de woontoeslag over, en die krimpt trager.' : ' Voorbij deze zone hou je een normaal deel van elke opslag.'}`,
+    fr: (z, more) => `Sous ${z.to}${z.per}, votre foyer gagne trop peu pour vivre selon les règles suédoises, et la commune paie le reste (försörjningsstöd). Chaque couronne nette gagnée est une couronne de moins de la commune. Celui qui touche cette aide depuis 6 mois peut garder un quart de son salaire pendant deux ans au plus, ce qui n'est pas compté ici.${more ? " Après cette zone, il reste l'aide au logement, qui baisse moins vite." : ' Après cette zone, vous gardez une part normale de chaque hausse.'}`,
+  },
+  'zone.fade': { en: `Housing allowance fades`, nl: `Woontoeslag loopt af`, fr: `L'aide au logement baisse` },
+  'zoneTitle.fade': {
+    en: z => `Why does a raise bring less up to ${z.to}?`,
+    nl: z => `Waarom levert opslag minder op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle moins jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.fade': {
+    en: (z, max, taper, lo, joint, two) => `Families with children get bostadsbidrag, still ${max} a month where this zone starts. It loses ${taper} of the pay before tax above ${lo} a month${joint ? ' for each parent' : ''}. You pay income tax on the same money.${two ? ' Your partner\'s pay already used up part of it.' : ''} Past ${z.to}${z.per} it is gone, and you keep a normal share of each raise again.`,
+    nl: (z, max, taper, lo, joint, two) => `Gezinnen met kinderen krijgen bostadsbidrag, nog ${max} per maand waar deze zone begint. Er gaat ${taper} af van het brutoloon boven ${lo} per maand${joint ? ' voor elke ouder' : ''}. Op hetzelfde geld betaal je ook belasting.${two ? ' Het loon van je partner heeft al een deel opgebruikt.' : ''} Voorbij ${z.to}${z.per} is de toeslag weg, en hou je weer een normaal deel van elke opslag.`,
+    fr: (z, max, taper, lo, joint, two) => `Les familles avec enfants touchent le bostadsbidrag, encore ${max} par mois au début de cette zone. Il perd ${taper} du salaire brut au-delà de ${lo} par mois${joint ? ' pour chaque parent' : ''}. Sur le même argent, vous payez aussi l'impôt.${two ? ' Le salaire de votre partenaire en a déjà consommé une partie.' : ''} Après ${z.to}${z.per}, il a disparu, et vous gardez de nouveau une part normale de chaque hausse.`,
+  },
+  'zone.care': { en: `Daycare fee follows pay`, nl: `Opvang volgt het loon`, fr: `La garde suit le salaire` },
+  'zoneTitle.care': {
+    en: z => `Why does daycare cost more up to ${z.to}?`,
+    nl: z => `Waarom kost de opvang meer tot ${z.to}?`,
+    fr: z => `Pourquoi la garde coûte-t-elle plus jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.care': {
+    en: (z, rate, cap, two, free) => `The daycare fee for your children is ${rate} of what the household earns before tax, after a first ${free} a month that is free. So part of every raise goes to daycare.${two ? ' Your partner\'s pay counts too.' : ''} Once the household earns ${cap} a month, you pay the highest fee and it stops rising.`,
+    nl: (z, rate, cap, two, free) => `De opvang van je kinderen kost ${rate} van wat het gezin bruto verdient, na een eerste ${free} per maand die niet meetelt. Een deel van elke opslag gaat dus naar de opvang.${two ? ' Het loon van je partner telt mee.' : ''} Vanaf ${cap} gezinsloon per maand betaal je de hoogste prijs en stijgt die niet meer.`,
+    fr: (z, rate, cap, two, free) => `La garde de vos enfants coûte ${rate} de ce que le foyer gagne avant impôt, après ${free} par mois qui ne comptent pas. Une partie de chaque hausse va donc à la garde.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Dès que le foyer gagne ${cap} par mois, vous payez le tarif maximal et il n'augmente plus.`,
+  },
+  'ref.ben': {
+    en: { h: `9 · Benefits for low incomes`, li: [
+      `Bostadsbidrag for families, per month: <span class="num">half</span> of the rent between kr 1,400 and kr 6,800 (1 child), kr 7,900 (2) or kr 8,600 (3 or more), + kr 1,500, kr 2,000 or kr 2,650 for the children. At most kr 4,200, kr 5,200 or kr 6,200.`,
+      `It loses <span class="num">20%</span> of gross pay above kr 12,500 a month for a single parent, or above kr 6,250 for each parent in a couple. Under kr 100 nothing is paid.`,
+      `Försörjningsstöd: what you need − take-home pay − child benefit − bostadsbidrag. Needs per month: kr 3,940 single or kr 7,100 couple, + kr 3,820 per child, + kr 1,280 to kr 2,830 for shared costs, + rent.`,
+      `Daycare (only if switched on): <span class="num">3%</span> of household pay for a first child in preschool, 1% each for the next two in after-school care. The first kr 10,000 a month is free, and pay above kr 61,560 doesn't count.`,
+    ] },
+    nl: { h: `9 · Steun voor lage inkomens`, li: [
+      `Bostadsbidrag voor gezinnen, per maand: <span class="num">de helft</span> van de huur tussen kr 1.400 en kr 6.800 (1 kind), kr 7.900 (2) of kr 8.600 (3 of meer), + kr 1.500, kr 2.000 of kr 2.650 voor de kinderen. Hoogstens kr 4.200, kr 5.200 of kr 6.200.`,
+      `Er gaat <span class="num">20%</span> af van het brutoloon boven kr 12.500 per maand voor een alleenstaande ouder, of boven kr 6.250 voor elke ouder in een koppel. Onder kr 100 wordt niets betaald.`,
+      `Försörjningsstöd: wat je nodig hebt − nettoloon − kinderbijslag − bostadsbidrag. Nodig per maand: kr 3.940 alleen of kr 7.100 als koppel, + kr 3.820 per kind, + kr 1.280 tot kr 2.830 voor gedeelde kosten, + huur.`,
+      `Opvang (alleen als je het aanzet): <span class="num">3%</span> van het gezinsloon voor een eerste kind in de voorschool, 1% voor elk van de volgende twee in de naschoolse opvang. De eerste kr 10.000 per maand telt niet mee, en loon boven kr 61.560 ook niet.`,
+    ] },
+    fr: { h: `9 · Aides aux bas revenus`, li: [
+      `Bostadsbidrag des familles, par mois : <span class="num">la moitié</span> du loyer entre 1 400 kr et 6 800 kr (1 enfant), 7 900 kr (2) ou 8 600 kr (3 ou plus), + 1 500 kr, 2 000 kr ou 2 650 kr pour les enfants. Au plus 4 200 kr, 5 200 kr ou 6 200 kr.`,
+      `Il perd <span class="num">20%</span> du salaire brut au-delà de 12 500 kr par mois pour un parent isolé, ou au-delà de 6 250 kr pour chaque parent d'un couple. Sous 100 kr, rien n'est versé.`,
+      `Försörjningsstöd : ce qu'il faut pour vivre − salaire net − allocations familiales − bostadsbidrag. Besoins par mois : 3 940 kr seul ou 7 100 kr en couple, + 3 820 kr par enfant, + 1 280 kr à 2 830 kr de frais communs, + loyer.`,
+      `Garde (si activée) : <span class="num">3%</span> du salaire du foyer pour un premier enfant en maternelle, 1% pour chacun des deux suivants en garderie après l'école. Les 10 000 premières couronnes par mois ne comptent pas, ni le salaire au-delà de 61 560 kr.`,
+    ] },
+  },
+  'src.bo': { en: `Försäkringskassan: housing allowance for families`, nl: `Försäkringskassan: woontoeslag voor gezinnen`, fr: `Försäkringskassan : aide au logement des familles` },
+  'src.boLaw': { en: `Social insurance code, chapter 97 (Riksdag)`, nl: `Socialezekerheidswet, hoofdstuk 97 (Riksdag)`, fr: `Code de la sécurité sociale, chapitre 97 (Riksdag)` },
+  'src.rents': { en: `Försäkringskassan: average housing costs 2026`, nl: `Försäkringskassan: gemiddelde woonkosten 2026`, fr: `Försäkringskassan : coûts moyens du logement 2026` },
+  'src.norm': { en: `SFS 2025:1046: welfare amounts for 2026`, nl: `SFS 2025:1046: bijstandsbedragen 2026`, fr: `SFS 2025:1046 : montants 2026 de l'aide sociale` },
+  'src.care': { en: `SFS 2026:3: highest daycare fees`, nl: `SFS 2026:3: hoogste prijs van de opvang`, fr: `SFS 2026:3 : tarif maximal de la garde` },
+  'gap.benWho': {
+    en: `Benefits assume you apply for everything you can get, have no savings, and that both parents live with the children. For bostadsbidrag, savings above kr 100,000 count as extra income, and the home can't be too large. Amounts aren't rounded down to the next kr 100.`,
+    nl: `De steun gaat ervan uit dat je alles aanvraagt waar je recht op hebt, geen spaargeld hebt, en dat de ouders bij de kinderen wonen. Voor bostadsbidrag telt spaargeld boven kr 100.000 als extra inkomen, en mag de woning niet te groot zijn. De bedragen zijn niet afgerond op kr 100 naar beneden.`,
+    fr: `Les aides supposent que vous demandez tout ce à quoi vous avez droit, sans épargne, et que les parents vivent avec les enfants. Pour le bostadsbidrag, l'épargne au-delà de 100 000 kr compte comme un revenu en plus, et le logement ne doit pas être trop grand. Les montants ne sont pas arrondis à la centaine inférieure.`,
+  },
+  'gap.benRent': {
+    en: `Rents are Försäkringskassan's average housing costs for 2026 by region and number of children. The average level uses the Gothenburg area. With a lower rent, the welfare top-up ends at a lower pay.`,
+    nl: `De huren zijn de gemiddelde woonkosten van Försäkringskassan voor 2026, per regio en aantal kinderen. Het gemiddelde niveau is de regio Göteborg. Met een lagere huur stopt de bijstand bij een lager loon.`,
+    fr: `Les loyers sont les coûts moyens du logement 2026 de la Försäkringskassan, par région et nombre d'enfants. Le niveau moyen est la région de Göteborg. Avec un loyer plus bas, l'aide sociale s'arrête à un salaire plus bas.`,
+  },
+  'gap.benWelfare': {
+    en: `Försörjningsstöd uses the national amounts for children aged 7 to 10. Teenagers get up to kr 1,140 a month more, younger children less. Electricity, travel to work, union fees and home insurance also count as needs but are left out, so the real help is a bit larger. Freelancers and seniors don't get it here: towns usually ask a business owner to look for a job first, and seniors have other help.`,
+    nl: `Försörjningsstöd gebruikt de nationale bedragen voor kinderen van 7 tot 10 jaar. Tieners krijgen tot kr 1.140 per maand meer, jongere kinderen minder. Elektriciteit, woon-werkverkeer, vakbond en woonverzekering tellen ook als nodige kosten maar zijn weggelaten, dus de echte steun is iets hoger. Zelfstandigen en senioren krijgen hem hier niet: gemeenten vragen een ondernemer meestal eerst werk te zoeken, en senioren hebben andere steun.`,
+    fr: `Le försörjningsstöd utilise les montants nationaux pour des enfants de 7 à 10 ans. Les adolescents reçoivent jusqu'à 1 140 kr de plus par mois, les plus jeunes moins. L'électricité, les trajets, le syndicat et l'assurance habitation comptent aussi comme besoins mais sont laissés de côté : la vraie aide est un peu plus élevée. Les indépendants et les seniors ne l'ont pas ici : les communes demandent en général à un entrepreneur de chercher d'abord un emploi, et les seniors ont d'autres aides.`,
+  },
+  'gap.benCare': {
+    en: `Daycare uses the national fee ceiling in force since 1 July 2026 for the whole year. Before July, the first kr 10,000 of pay wasn't free. Many towns charge less at low pay, and children aged 3 to 5 have free hours that lower the fee. Neither is counted.`,
+    nl: `De opvang gebruikt het nationale maximum dat sinds 1 juli 2026 geldt, voor het hele jaar. Vóór juli telde de eerste kr 10.000 loon wel mee. Veel gemeenten vragen minder bij een laag loon, en kinderen van 3 tot 5 hebben gratis uren die de prijs verlagen. Dat is allebei niet meegeteld.`,
+    fr: `La garde utilise le plafond national en vigueur depuis le 1er juillet 2026, pour toute l'année. Avant juillet, les 10 000 premières couronnes de salaire comptaient. Beaucoup de communes demandent moins aux bas salaires, et les enfants de 3 à 5 ans ont des heures gratuites qui baissent le tarif. Rien de cela n'est compté.`,
+  },
+  'gap.benYouth': {
+    en: `People aged 18 to 28 without children can also get bostadsbidrag, at most about kr 1,300 a month. It loses a third of income above kr 41,000 a year (kr 58,000 for a couple), so it is gone at a low part-time wage. It isn't counted.`,
+    nl: `Wie 18 tot 28 is zonder kinderen, kan ook bostadsbidrag krijgen, hoogstens ongeveer kr 1.300 per maand. Er gaat een derde af van het inkomen boven kr 41.000 per jaar (kr 58.000 voor een koppel), dus is het op bij een laag deeltijds loon. Het is niet meegeteld.`,
+    fr: `Les 18 à 28 ans sans enfant peuvent aussi toucher le bostadsbidrag, au plus environ 1 300 kr par mois. Il perd un tiers du revenu au-delà de 41 000 kr par an (58 000 kr en couple) : il disparaît donc dès un petit temps partiel. Il n'est pas compté.`,
+  },
+  'gap.benYear': {
+    en: `From January 2027 bostadsbidrag follows monthly pay, and families earning kr 520,000 or more over 12 months get nothing at all. The welfare amounts are rewritten too. This page shows the 2026 rules, with your pay spread evenly over the year.`,
+    nl: `Vanaf januari 2027 volgt bostadsbidrag het maandloon, en krijgen gezinnen die over 12 maanden kr 520.000 of meer verdienen helemaal niets. Ook de bijstandsbedragen worden herschreven. Deze pagina toont de regels van 2026, met je loon gelijk verdeeld over het jaar.`,
+    fr: `Dès janvier 2027, le bostadsbidrag suit le salaire mensuel, et les familles qui gagnent 520 000 kr ou plus sur 12 mois ne touchent plus rien. Les montants de l'aide sociale sont aussi réécrits. Cette page montre les règles de 2026, avec votre salaire réparti également sur l'année.`,
+  },
+  'gap.benOut': {
+    en: `What a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
 };

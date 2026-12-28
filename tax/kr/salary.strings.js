@@ -10,9 +10,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Korea taxes each person alone. If your spouse earns ₩5,000,000 a year or less, ₩1,500,000 more of your income is tax-free. The work and child benefits look at what you earn together.`,
-    nl: `Korea belast elke persoon apart. Verdient je partner ₩ 5.000.000 per jaar of minder, dan is ₩ 1.500.000 extra van jouw inkomen belastingvrij. De werk- en kinderbonus kijken naar wat jullie samen verdienen.`,
-    fr: `La Corée impose chaque personne séparément. Si votre conjoint gagne 5 000 000 ₩ par an ou moins, 1 500 000 ₩ de plus de votre revenu sont exonérés. Les primes pour le travail et les enfants regardent vos revenus à deux.`,
+    en: `Korea taxes each person alone. If your spouse earns ₩5,000,000 a year or less, ₩1,500,000 more of your income is tax-free. All benefits look at what you earn together.`,
+    nl: `Korea belast elke persoon apart. Verdient je partner ₩ 5.000.000 per jaar of minder, dan is ₩ 1.500.000 extra van jouw inkomen belastingvrij. Alle steun kijkt naar wat jullie samen verdienen.`,
+    fr: `La Corée impose chaque personne séparément. Si votre conjoint gagne 5 000 000 ₩ par an ou moins, 1 500 000 ₩ de plus de votre revenu sont exonérés. Toutes les aides regardent vos revenus à deux.`,
   },
   region: { en: `Children's ages`, nl: `Leeftijd van de kinderen`, fr: `Âge des enfants` },
   'region.old': { en: `10 or older`, nl: `10 of ouder`, fr: `10 ans ou plus` },
@@ -93,9 +93,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: (lim, ded) => `In Korea each person files alone; couples never file together. If your spouse earns ${lim} a year or less, ${ded} more of your income is tax-free. Your children are counted on your return: each child can be claimed by one parent only. The work and child benefits depend on your joint income, so your pay can shrink what the household gets.`,
-    nl: (lim, ded) => `In Korea doet elke persoon apart aangifte; koppels nooit samen. Verdient je partner ${lim} per jaar of minder, dan is ${ded} extra van jouw inkomen belastingvrij. Je kinderen tellen op jouw aangifte: elk kind kan door maar één ouder ingebracht worden. De werk- en kinderbonus hangen af van jullie gezamenlijke inkomen, dus jouw loon kan verkleinen wat het gezin krijgt.`,
-    fr: (lim, ded) => `En Corée, chacun déclare seul ; les couples ne déclarent jamais ensemble. Si votre conjoint gagne ${lim} par an ou moins, ${ded} de plus de votre revenu sont exonérés. Vos enfants comptent sur votre déclaration : chaque enfant n'est déclaré que par un seul parent. Les primes travail et enfants dépendent de vos revenus à deux : votre salaire peut donc réduire ce que reçoit le foyer.`,
+    en: (lim, ded) => `In Korea each person files alone; couples never file together. If your spouse earns ${lim} a year or less, ${ded} more of your income is tax-free. Your children are counted on your return: each child can be claimed by one parent only. All benefits depend on your joint income, so your pay can shrink what the household gets.`,
+    nl: (lim, ded) => `In Korea doet elke persoon apart aangifte; koppels nooit samen. Verdient je partner ${lim} per jaar of minder, dan is ${ded} extra van jouw inkomen belastingvrij. Je kinderen tellen op jouw aangifte: elk kind kan door maar één ouder ingebracht worden. Alle steun hangt af van jullie gezamenlijke inkomen, dus jouw loon kan verkleinen wat het gezin krijgt.`,
+    fr: (lim, ded) => `En Corée, chacun déclare seul ; les couples ne déclarent jamais ensemble. Si votre conjoint gagne ${lim} par an ou moins, ${ded} de plus de votre revenu sont exonérés. Vos enfants comptent sur votre déclaration : chaque enfant n'est déclaré que par un seul parent. Toutes les aides dépendent de vos revenus à deux : votre salaire peut donc réduire ce que reçoit le foyer.`,
   },
   'tip.reg': {
     en: (one, two, more) => `For each child up to age 20, ₩1,500,000 of your income is tax-free. Older children also give money off your tax: ${one} for one child, ${two} for two, and ${more} more for each extra child. In 2026 that starts with children born in 2016 or before. Younger ones get a monthly child payment instead, whatever you earn, so it isn't shown. This age limit rises each year, to 13 in 2030.`,
@@ -258,29 +258,29 @@ window.TAX_STRINGS = {
     fr: { h: `6 · Impôt local sur le revenu`, li: [`<span class="num">10%</span> de l'impôt national en plus, partout pareil.`] },
   },
   'ref.vat': {
-    en: { h: `9 · VAT on spending`, li: [
+    en: { h: `10 · VAT on spending`, li: [
       `Standard rate <span class="num">10%</span>, applied to all of your net pay as if you spent all of it.`,
       `The VAT hidden in a price = price × r / (100 + r). At 10% that is 10 / 110 = <span class="num">9.09%</span> of what you pay.`,
     ] },
-    nl: { h: `9 · Btw op uitgaven`, li: [
+    nl: { h: `10 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">10%</span>, toegepast op je hele nettoloon alsof je het helemaal uitgeeft.`,
       `De btw verstopt in een prijs = prijs × r / (100 + r). Bij 10% is dat 10 / 110 = <span class="num">9,09%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `9 · TVA sur les dépenses`, li: [
+    fr: { h: `10 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">10%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 10%, cela fait 10 / 110 = <span class="num">9,09%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `10 · Government and National Assembly`, li: [
+    en: { h: `11 · Government and National Assembly`, li: [
       `President <span class="num">₩271,772,000</span>, Prime Minister ₩210,690,000, Deputy Prime Minister ₩159,401,000, minister ₩154,932,000, vice minister ₩150,467,000 a year (2026). MPs ₩160.9 million, of which ₩47 million untaxed.`,
       `No unemployment insurance. Appointed officials pay 9% for the public servants' pension; the President and MPs 4.75% for the National Pension.`,
     ] },
-    nl: { h: `10 · Regering en Nationale Vergadering`, li: [
+    nl: { h: `11 · Regering en Nationale Vergadering`, li: [
       `President <span class="num">₩ 271.772.000</span>, premier ₩ 210.690.000, vicepremier ₩ 159.401.000, minister ₩ 154.932.000, viceminister ₩ 150.467.000 per jaar (2026). Parlementsleden ₩ 160,9 miljoen, waarvan ₩ 47 miljoen onbelast.`,
       `Geen werkloosheidsverzekering. Benoemde ambtsdragers betalen 9% voor het ambtenarenpensioen; de president en parlementsleden 4,75% voor het nationale pensioen.`,
     ] },
-    fr: { h: `10 · Gouvernement et Assemblée nationale`, li: [
+    fr: { h: `11 · Gouvernement et Assemblée nationale`, li: [
       `Président <span class="num">271 772 000 ₩</span>, Premier ministre 210 690 000 ₩, vice-Premier ministre 159 401 000 ₩, ministre 154 932 000 ₩, vice-ministre 150 467 000 ₩ par an (2026). Députés 160,9 millions ₩, dont 47 millions ₩ non imposés.`,
       `Pas d'assurance chômage. Les responsables nommés versent 9% à la retraite des fonctionnaires ; le Président et les députés 4,75% à la retraite nationale.`,
     ] },
@@ -288,14 +288,17 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Things most employees also deduct in the year-end tax check: card spending, housing savings and rent, medical and school costs, insurance, retirement savings and donations. With them, income tax is usually lower than shown.`,
+      `Help we can't put a price on: medical aid, where health care is nearly free and no health premium is due, and cheaper electricity, phone and transport. They end at the same limits as the basic living benefits, so those points cost more than shown.`,
       `Tax-free pay such as the ₩200,000 monthly meal allowance; the child allowance; a small employer fee that guarantees unpaid wages; and the severance pay employers must save up (one month's pay per year worked). The figures assume the same pay every month, one employer, under 60, living in Korea.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Wat de meeste werknemers ook aftrekken bij de afrekening op het jaareinde: kaartuitgaven, woonsparen en huur, medische en schoolkosten, verzekeringen, pensioensparen en giften. Daarmee is de inkomstenbelasting meestal lager dan getoond.`,
+      `Steun zonder vast bedrag: medische bijstand, waarbij zorg bijna gratis is en je geen ziektepremie betaalt, en goedkopere stroom, telefoon en vervoer. Die stoppen bij dezelfde grenzen als de basissteun, dus die punten kosten meer dan getoond.`,
       `Belastingvrij loon zoals de maaltijdvergoeding van ₩ 200.000 per maand; de kinderbijslag; een kleine werkgeversbijdrage die onbetaalde lonen waarborgt; en het ontslaggeld dat werkgevers moeten opsparen (een maandloon per gewerkt jaar). De bedragen gaan uit van elke maand hetzelfde loon, één werkgever, jonger dan 60, wonend in Korea.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Ce que la plupart des salariés déduisent aussi lors de la régularisation de fin d'année : dépenses par carte, épargne logement et loyer, frais médicaux et scolaires, assurances, épargne retraite et dons. Avec elles, l'impôt est en général plus bas qu'affiché.`,
+      `Les aides sans montant fixe : l'aide médicale, avec des soins presque gratuits et sans cotisation maladie, et des réductions sur l'électricité, le téléphone et les transports. Elles s'arrêtent aux mêmes limites que les aides de base : ces points coûtent donc plus qu'affiché.`,
       `Les éléments non imposables comme l'indemnité de repas de 200 000 ₩ par mois ; l'allocation pour enfant ; une petite cotisation patronale qui garantit les salaires impayés ; et l'indemnité de départ que l'employeur doit mettre de côté (un mois de salaire par année travaillée). Les montants supposent le même salaire chaque mois, un seul employeur, moins de 60 ans, et une résidence en Corée.`,
     ] },
   },
@@ -354,7 +357,6 @@ window.TAX_STRINGS = {
 
   // Freelance, benefits, chart zones and caveats
   'f.eyebrow': { en: `South Korea · income 2026 · freelancer`, nl: `Zuid-Korea · inkomen 2026 · zelfstandige`, fr: `Corée du Sud · revenus 2026 · indépendant` },
-  includePa: { en: `Include the work and child benefits`, nl: `Werk- en kinderbonus meetellen`, fr: `Compter les primes travail et enfants` },
   benReceived: { en: `Work and child benefits`, nl: `Werk- en kinderbonus`, fr: `Primes travail et enfants` },
   benLost: { en: `Benefits lost`, nl: `Verloren bonussen`, fr: `Primes perdues` },
   'comp.ben': { en: `Work and child benefits`, nl: `Werk- en kinderbonus`, fr: `Primes travail et enfants` },
@@ -386,11 +388,6 @@ window.TAX_STRINGS = {
   },
   'tip.soloDed': { en: `Single parent deduction`, nl: `Aftrek alleenstaande ouder`, fr: `Déduction parent seul` },
   'tip.benH': { en: `Work and child benefits`, nl: `Werk- en kinderbonus`, fr: `Primes travail et enfants` },
-  'tip.paToggle': {
-    en: `Two yearly payments from the tax office for households with low income: one for people who work (EITC, 근로장려금) and one per child under 18 (CTC, 자녀장려금). You must apply for them, and the household must own less than ₩240 million in total, rental deposit included. Turn this off if that is not you.`,
-    nl: `Twee jaarlijkse uitkeringen van de belastingdienst voor gezinnen met een laag inkomen: een voor wie werkt (EITC, 근로장려금) en een per kind onder 18 (CTC, 자녀장려금). Je moet ze aanvragen, en het gezin moet in totaal minder dan ₩ 240 miljoen bezitten, huurwaarborg inbegrepen. Zet dit uit als dat niet voor jou geldt.`,
-    fr: `Deux versements annuels du fisc pour les foyers à faible revenu : un pour ceux qui travaillent (EITC, 근로장려금) et un par enfant de moins de 18 ans (CTC, 자녀장려금). Il faut les demander, et le foyer doit posséder moins de 240 millions ₩ au total, caution locative comprise. Désactivez si ce n'est pas votre cas.`,
-  },
   'tip.ben': {
     en: `The work benefit grows with your first earnings, stays flat, then shrinks to zero: at ₩22 million a year for one person, ₩32 million for a couple with one income or a single parent, ₩44 million for a couple with two. The child benefit is ₩1,000,000 per child, falling to ₩500,000 just below ₩70 million a year, and nothing from there. The money taken off your tax for the same children is subtracted from it.`,
     nl: `De werkbonus groeit met je eerste inkomsten, blijft dan gelijk en daalt daarna tot nul: bij ₩ 22 miljoen per jaar voor één persoon, ₩ 32 miljoen voor een koppel met één inkomen of een alleenstaande ouder, ₩ 44 miljoen voor een koppel met twee. De kinderbonus is ₩ 1.000.000 per kind, daalt tot ₩ 500.000 net onder ₩ 70 miljoen per jaar, en is vanaf dan nul. De belastingkorting voor dezelfde kinderen gaat eraf.`,
@@ -411,9 +408,9 @@ window.TAX_STRINGS = {
     fr: { h: `7 · Primes travail et enfants`, li: [`Prime de travail, au plus par an : 1 650 000 ₩ pour une personne (revenu sous 22 millions ₩), 2 850 000 ₩ pour un couple à un revenu ou un parent seul (sous 32 millions ₩), 3 300 000 ₩ pour un couple à deux (sous 44 millions ₩).`, `Prime enfant : 500 000 à 1 000 000 ₩ par enfant de moins de 18 ans, revenu du foyer sous 70 millions ₩. Pour les deux, le foyer doit posséder moins de 240 millions ₩ ; à partir de 170 millions ₩, on n'a que la moitié.`] },
   },
   'ref.fl': {
-    en: { h: `8 · Freelancer`, li: [`Software freelancer (code 940926). Standard expense rate <span class="num">20.9%</span>, or simple rate <span class="num">64.4%</span> when last year's turnover was below ₩36 million. Real books from ₩75 million.`, `Pension <span class="num">9.5%</span> and health <span class="num">7.19%</span> of income after expenses, all paid by you. Work insurances: 0.8% and 0.25% of 79.1% of turnover. Same income tax scale as employees.`] },
-    nl: { h: `8 · Zelfstandige`, li: [`Softwarefreelancer (code 940926). Standaard kostenpercentage <span class="num">20,9%</span>, of eenvoudig percentage <span class="num">64,4%</span> als de omzet van vorig jaar onder ₩ 36 miljoen lag. Echte boekhouding vanaf ₩ 75 miljoen.`, `Pensioen <span class="num">9,5%</span> en ziekte <span class="num">7,19%</span> van het inkomen na kosten, volledig door jou betaald. Arbeidsverzekeringen: 0,8% en 0,25% van 79,1% van de omzet. Zelfde belastingschaal als werknemers.`] },
-    fr: { h: `8 · Indépendant`, li: [`Freelance en logiciel (code 940926). Taux de frais standard <span class="num">20,9%</span>, ou taux simple <span class="num">64,4%</span> si le chiffre d'affaires de l'an dernier était sous 36 millions ₩. Vraie comptabilité dès 75 millions ₩.`, `Retraite <span class="num">9,5%</span> et maladie <span class="num">7,19%</span> du revenu après frais, entièrement à votre charge. Assurances du travail : 0,8% et 0,25% de 79,1% du chiffre d'affaires. Même barème d'impôt que les salariés.`] },
+    en: { h: `9 · Freelancer`, li: [`Software freelancer (code 940926). Standard expense rate <span class="num">20.9%</span>, or simple rate <span class="num">64.4%</span> when last year's turnover was below ₩36 million. Real books from ₩75 million.`, `Pension <span class="num">9.5%</span> and health <span class="num">7.19%</span> of income after expenses, all paid by you. Work insurances: 0.8% and 0.25% of 79.1% of turnover. Same income tax scale as employees.`] },
+    nl: { h: `9 · Zelfstandige`, li: [`Softwarefreelancer (code 940926). Standaard kostenpercentage <span class="num">20,9%</span>, of eenvoudig percentage <span class="num">64,4%</span> als de omzet van vorig jaar onder ₩ 36 miljoen lag. Echte boekhouding vanaf ₩ 75 miljoen.`, `Pensioen <span class="num">9,5%</span> en ziekte <span class="num">7,19%</span> van het inkomen na kosten, volledig door jou betaald. Arbeidsverzekeringen: 0,8% en 0,25% van 79,1% van de omzet. Zelfde belastingschaal als werknemers.`] },
+    fr: { h: `9 · Indépendant`, li: [`Freelance en logiciel (code 940926). Taux de frais standard <span class="num">20,9%</span>, ou taux simple <span class="num">64,4%</span> si le chiffre d'affaires de l'an dernier était sous 36 millions ₩. Vraie comptabilité dès 75 millions ₩.`, `Retraite <span class="num">9,5%</span> et maladie <span class="num">7,19%</span> du revenu après frais, entièrement à votre charge. Assurances du travail : 0,8% et 0,25% de 79,1% du chiffre d'affaires. Même barème d'impôt que les salariés.`] },
   },
   'fl.std': { en: `Standard rate`, nl: `Standaardtarief`, fr: `Taux standard` },
   'fl.simple': { en: `Simple rate`, nl: `Eenvoudig tarief`, fr: `Taux simple` },
@@ -518,13 +515,6 @@ window.TAX_STRINGS = {
     en: `Turnover minus pension, health and work insurances, minus national and local income tax, plus the benefits if you get them.`,
     nl: `Omzet min pensioen, ziekte- en arbeidsverzekeringen, min nationale en lokale inkomstenbelasting, plus de bonussen als je die krijgt.`,
     fr: `Chiffre d'affaires moins retraite, maladie et assurances du travail, moins l'impôt national et local, plus les primes si vous y avez droit.`,
-  },
-  'zone.workUp': { en: `Work benefit grows`, nl: `Werkbonus groeit`, fr: `Prime de travail monte` },
-  'zoneTitle.workUp': { en: z => `Why is a raise worth so much up to ${z.to}?`, nl: z => `Waarom levert opslag zoveel op tot ${z.to}?`, fr: z => `Pourquoi une hausse rapporte-t-elle autant jusqu'à ${z.to} ?` },
-  'zoneBody.workUp': {
-    en: (z, max) => `A yearly benefit rewards the first money you earn: it grows with your income until it reaches ${max} a year. That is why the line can go below zero here: the state adds more than it takes.`,
-    nl: (z, max) => `Een jaarlijkse bonus beloont het eerste geld dat je verdient: hij groeit met je inkomen tot ${max} per jaar. Daarom kan de lijn hier onder nul gaan: de staat legt meer bij dan hij neemt.`,
-    fr: (z, max) => `Une prime annuelle récompense les premiers revenus : elle grandit avec eux jusqu'à ${max} par an. C'est pourquoi la courbe peut passer sous zéro : l'État ajoute plus qu'il ne prend.`,
   },
   'zone.workFade': { en: `Work benefit fades`, nl: `Werkbonus verdwijnt`, fr: `Fin de la prime de travail` },
   'zoneTitle.workFade': { en: z => `Why does a raise cost more from ${z.from} to ${z.to}?`, nl: z => `Waarom kost opslag meer van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus de ${z.from} à ${z.to} ?` },
@@ -725,5 +715,133 @@ window.TAX_STRINGS = {
     en: `Children are all counted on your tax return, even if it would pay to put one on your partner's. The one-time credit for a birth or adoption, the wedding credit and the extra ₩500,000 deduction for some women are left out.`,
     nl: `Alle kinderen tellen op jouw aangifte, ook als het voordeliger is er een bij je partner te zetten. De eenmalige korting voor een geboorte of adoptie, de huwelijkskorting en de extra aftrek van ₩ 500.000 voor sommige vrouwen zijn weggelaten.`,
     fr: `Tous les enfants comptent sur votre déclaration, même s'il vaudrait mieux en mettre un sur celle de votre partenaire. Le crédit unique pour une naissance ou une adoption, celui pour un mariage et la déduction de 500 000 ₩ pour certaines femmes sont laissés de côté.`,
+  },
+
+  // Basic living benefits
+  'comp.wel': { en: `Basic living benefits`, nl: `Basissteun`, fr: `Aides de base` },
+  welReceived: { en: `+ Basic living benefits, paid to the household`, nl: `+ Basissteun, betaald aan het gezin`, fr: `+ Aides de base, versées au foyer` },
+  welLost: { en: `Basic benefits your pay costs the household`, nl: `Basissteun die je loon het gezin kost`, fr: `Aides de base que votre salaire fait perdre au foyer` },
+  'wel.live': { en: `Livelihood benefit`, nl: `Leefgeld`, fr: `Aide de subsistance` },
+  'wel.house': { en: `Housing benefit`, nl: `Huursteun`, fr: `Aide au logement` },
+  'wel.edu': { en: `School grant`, nl: `Schooltoelage`, fr: `Aide scolaire` },
+  'wel.solo': { en: `Single-parent child support`, nl: `Kindersteun alleenstaande ouder`, fr: `Aide enfants, parent seul` },
+  'rent.top': { en: `Seoul`, nl: `Seoel`, fr: `Séoul` },
+  'rent.high': { en: `Gyeonggi, Incheon`, nl: `Gyeonggi, Incheon`, fr: `Gyeonggi, Incheon` },
+  'rent.mid': { en: `Big cities`, nl: `Grote steden`, fr: `Grandes villes` },
+  'rent.low': { en: `Elsewhere`, nl: `Elders`, fr: `Ailleurs` },
+  'tip.rent': {
+    en: rent => `Only used for the housing benefit. Korea has four rent zones: Seoul; Gyeonggi and Incheon; the other big cities and Sejong; everywhere else. We assume you rent and pay at least the highest rent the benefit covers in your zone: ${rent} a month for your household.`,
+    nl: rent => `Alleen gebruikt voor de huursteun. Korea heeft vier huurzones: Seoel; Gyeonggi en Incheon; de andere grote steden en Sejong; al de rest. We gaan ervan uit dat je huurt en minstens de hoogste huur betaalt die de steun in jouw zone dekt: ${rent} per maand voor jouw gezin.`,
+    fr: rent => `Utilisé seulement pour l'aide au logement. La Corée a quatre zones de loyer : Séoul ; Gyeonggi et Incheon ; les autres grandes villes et Sejong ; le reste du pays. Nous supposons que vous êtes locataire et payez au moins le loyer maximal couvert dans votre zone : ${rent} par mois pour votre foyer.`,
+  },
+  'tip.paToggle': {
+    en: `Two groups of help. The basic living benefits (기초생활보장) pay for living costs, rent and school when a household earns little, and support single parents. The tax office pays a yearly work benefit (EITC, 근로장려금) and a child benefit (CTC, 자녀장려금). None of them is a tax, but they shrink when you earn more, so they work like one. You must apply, and you can't own much: for the basic benefits, about ₩53 million to ₩99 million with your rental deposit, depending on the region, and in practice no car. Turn this off if that is not you.`,
+    nl: `Twee soorten steun. De basissteun (기초생활보장) betaalt mee voor levensonderhoud, huur en school als een gezin weinig verdient, en helpt alleenstaande ouders. De belastingdienst betaalt elk jaar een werkbonus (EITC, 근로장려금) en een kinderbonus (CTC, 자녀장려금). Het zijn geen belastingen, maar ze krimpen als je meer verdient en werken dus als een belasting. Je moet ze aanvragen, en je mag niet veel bezitten: voor de basissteun ongeveer ₩ 53 tot 99 miljoen, huurwaarborg inbegrepen, afhankelijk van de regio, en in de praktijk geen auto. Zet dit uit als dat niet voor jou geldt.`,
+    fr: `Deux groupes d'aides. Les aides de base (기초생활보장) paient une partie de la vie courante, du loyer et de l'école quand un foyer gagne peu, et soutiennent les parents seuls. Le fisc verse chaque année une prime de travail (EITC, 근로장려금) et une prime enfant (CTC, 자녀장려금). Ce ne sont pas des impôts, mais elles baissent quand vous gagnez plus : elles agissent donc comme un impôt. Il faut les demander, et ne pas posséder beaucoup : pour les aides de base, environ 53 à 99 millions ₩ selon la région, caution locative comprise, et en pratique pas de voiture. Désactivez si ce n'est pas votre cas.`,
+  },
+  'tip.wel': {
+    en: `Not a tax, but it shrinks when you earn more. 70% of the household's pay before tax counts. The livelihood benefit fills the gap up to 32% of the country's median income. The housing benefit pays the rent, less 30% of what you have above that line, and stops at 48%. The school grant stops at 50%, and the support for single parents at 65%.`,
+    nl: `Geen belasting, maar de steun krimpt als je meer verdient. 70% van het brutoloon van het gezin telt mee. Het leefgeld vult aan tot 32% van het mediane inkomen van het land. De huursteun betaalt de huur, min 30% van wat je boven die lijn hebt, en stopt bij 48%. De schooltoelage stopt bij 50%, en de steun voor alleenstaande ouders bij 65%.`,
+    fr: `Ce n'est pas un impôt, mais ces aides baissent quand vous gagnez plus. 70% du salaire brut du foyer compte. L'aide de subsistance complète jusqu'à 32% du revenu médian du pays. L'aide au logement paie le loyer, moins 30% de ce que vous avez au-dessus de cette ligne, et s'arrête à 48%. L'aide scolaire s'arrête à 50%, et l'aide aux parents seuls à 65%.`,
+  },
+  'tip.welCounted': { en: `Pay that counts, a month (70%)`, nl: `Loon dat meetelt, per maand (70%)`, fr: `Salaire compté, par mois (70%)` },
+  'tip.welMonth': { en: `Benefits a month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.welYear': { en: `Because of your pay, a year`, nl: `Door jouw loon, per jaar`, fr: `Du fait de votre salaire, par an` },
+  'tip.welM': {
+    en: `Calculated for a tenant aged 35 to 64 without savings that count, with children in primary school. You have to apply. For a couple with two incomes, we count what the household gets with your pay, minus what it would get without it.`,
+    nl: `Berekend voor een huurder van 35 tot 64 jaar zonder spaargeld dat meetelt, met kinderen in de lagere school. Je moet de steun aanvragen. Voor een koppel met twee inkomens tellen we wat het gezin krijgt met jouw loon, min wat het zonder zou krijgen.`,
+    fr: `Calculé pour un locataire de 35 à 64 ans sans épargne qui compte, avec des enfants à l'école primaire. Il faut demander ces aides. Pour un couple à deux revenus, on compte ce que reçoit le foyer avec votre salaire, moins ce qu'il recevrait sans.`,
+  },
+  'f.tip.wel': {
+    en: `For a freelancer, the profit you declare to the tax office counts, not your turnover.`,
+    nl: `Voor een zelfstandige telt de winst die je aan de belastingdienst aangeeft, niet je omzet.`,
+    fr: `Pour un indépendant, c'est le bénéfice déclaré au fisc qui compte, pas le chiffre d'affaires.`,
+  },
+  'zone.live': { en: `Livelihood benefit shrinks`, nl: `Leefgeld krimpt`, fr: `Subsistance en baisse` },
+  'zoneTitle.live': { en: z => `Why do you keep so little up to ${z.to}?`, nl: z => `Waarom hou je zo weinig over tot ${z.to}?`, fr: z => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?` },
+  'zoneBody.live': {
+    en: (z, cut, two, bonus, rent) => `Below ${z.to}${z.per}, ${two ? "your pay and your partner's together are" : 'the pay is'} too low to live on, so the livelihood benefit pays the rest. It loses ${cut} of every extra won you earn, and you pay contributions on top. ${bonus ? `The yearly work benefit (up to ${bonus}) softens this at first, then shrinks too. ` : ''}At the worst point, a raise loses ${z.peak}. In this zone you also get your full rent back, up to ${rent} a month.`,
+    nl: (z, cut, two, bonus, rent) => `Onder ${z.to}${z.per} ${two ? 'zijn jullie lonen samen' : 'is het loon'} te laag om van te leven, dus betaalt het leefgeld de rest. Van elke extra won die je verdient, gaat er ${cut} van dat leefgeld af, en daarbovenop betaal je bijdragen. ${bonus ? `De jaarlijkse werkbonus (tot ${bonus}) verzacht dat eerst, en krimpt daarna ook. ` : ''}Op het ergste punt gaat ${z.peak} van een opslag verloren. In deze zone krijg je ook je volledige huur terug, tot ${rent} per maand.`,
+    fr: (z, cut, two, bonus, rent) => `Sous ${z.to}${z.per}, ${two ? 'vos deux salaires réunis ne suffisent pas' : 'le salaire ne suffit pas'} pour vivre, et l'aide de subsistance paie le reste. Elle perd ${cut} de chaque won gagné en plus, et vous payez aussi les cotisations. ${bonus ? `La prime de travail annuelle (jusqu'à ${bonus}) adoucit cela au début, puis baisse à son tour. ` : ''}Au pire endroit, une hausse perd ${z.peak}. Dans cette zone, votre loyer est aussi remboursé en entier, jusqu'à ${rent} par mois.`,
+  },
+  'zone.house': { en: `Housing benefit shrinks`, nl: `Huursteun krimpt`, fr: `Aide au logement en baisse` },
+  'zoneTitle.house': { en: z => `Why does a raise cost more from ${z.from} to ${z.to}?`, nl: z => `Waarom kost opslag meer van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus de ${z.from} à ${z.to} ?` },
+  'zoneBody.house': {
+    en: (z, cut, bonus) => `Your household is above the livelihood line but still gets help with the rent. That help loses ${cut} of every raise.${bonus ? ' The yearly work benefit runs out here too.' : ''} Tax and contributions come on top: at the worst point, a raise loses ${z.peak}.`,
+    nl: (z, cut, bonus) => `Je gezin zit boven de grens voor leefgeld, maar krijgt nog hulp met de huur. Die hulp verliest ${cut} van elke opslag.${bonus ? ' Ook de jaarlijkse werkbonus loopt hier ten einde.' : ''} Belasting en bijdragen komen daarbovenop: op het ergste punt gaat ${z.peak} van een opslag verloren.`,
+    fr: (z, cut, bonus) => `Votre foyer dépasse la ligne de subsistance mais reçoit encore une aide pour le loyer. Elle perd ${cut} de chaque hausse.${bonus ? " La prime de travail annuelle s'épuise ici aussi." : ''} L'impôt et les cotisations s'y ajoutent : au pire endroit, une hausse perd ${z.peak}.`,
+  },
+  'zone.houseEnd': { en: `Housing benefit ends`, nl: `Einde huursteun`, fr: `Fin de l'aide au logement` },
+  'zoneTitle.houseEnd': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.houseEnd': {
+    en: (z, also, lost, two) => `The housing benefit doesn't shrink to zero. When ${two ? 'your joint pay passes' : 'your pay passes'} this line, the last ${lost} a month stops at once. A small raise across it leaves you with less money than before.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, lost, two) => `De huursteun krimpt niet tot nul. Zodra ${two ? 'jullie gezamenlijke loon' : 'je loon'} deze lijn passeert, valt de laatste ${lost} per maand in één keer weg. Met een kleine opslag eroverheen hou je minder over dan ervoor.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, lost, two) => `L'aide au logement ne baisse pas jusqu'à zéro. Quand ${two ? 'vos deux salaires dépassent' : 'votre salaire dépasse'} cette ligne, les derniers ${lost} par mois s'arrêtent d'un coup. Une petite hausse qui la franchit vous laisse avec moins d'argent qu'avant.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.eduEnd': { en: `School grant ends`, nl: `Einde schooltoelage`, fr: `Fin de l'aide scolaire` },
+  'zoneTitle.eduEnd': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.eduEnd': {
+    en: (z, also, lost, two) => `The school grant stops at once when ${two ? 'your joint pay passes' : 'your pay passes'} this line: the household loses ${lost} a year. Past it, everything is back to normal.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, lost, two) => `De schooltoelage stopt in één keer zodra ${two ? 'jullie gezamenlijke loon' : 'je loon'} deze lijn passeert: het gezin verliest ${lost} per jaar. Daarna is alles weer normaal.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, lost, two) => `L'aide scolaire s'arrête d'un coup quand ${two ? 'vos deux salaires dépassent' : 'votre salaire dépasse'} cette ligne : le foyer perd ${lost} par an. Après, tout redevient normal.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'zone.soloEnd': { en: `Single-parent support ends`, nl: `Einde steun alleenstaande`, fr: `Fin de l'aide parent seul` },
+  'zoneTitle.soloEnd': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.soloEnd': {
+    en: (z, also, lost, kids) => `A single parent with a low or middle income gets support for ${kids === 1 ? 'the child' : 'each child'}. It never shrinks: it stops at once at this line, and you lose ${lost} a month. You need a much bigger raise to earn that back.${also.length ? ` Right next to it: ${also.join(', ').toLowerCase()}.` : ''}`,
+    nl: (z, also, lost, kids) => `Een alleenstaande ouder met een laag of gemiddeld inkomen krijgt steun voor ${kids === 1 ? 'het kind' : 'elk kind'}. Die krimpt nooit: ze stopt in één keer bij deze lijn, en je verliest ${lost} per maand. Je hebt een veel grotere opslag nodig om dat terug te verdienen.${also.length ? ` Vlak ernaast: ${also.join(', ').toLowerCase()}.` : ''}`,
+    fr: (z, also, lost, kids) => `Un parent seul au revenu bas ou moyen reçoit une aide pour ${kids === 1 ? "l'enfant" : 'chaque enfant'}. Elle ne baisse jamais : elle s'arrête d'un coup à cette ligne, et vous perdez ${lost} par mois. Il faut une hausse bien plus grande pour compenser.${also.length ? ` Juste à côté : ${also.join(', ').toLowerCase()}.` : ''}`,
+  },
+  'ref.wel': {
+    en: { h: `8 · Basic living benefits`, li: [
+      `70% of the household's pay before tax counts. For four people, a month: livelihood benefit up to <span class="num">₩2,078,316</span> of counted income, housing benefit up to ₩3,117,474, school grant up to ₩3,247,369.`,
+      `Housing benefit for four people: at most ₩571,000 a month in Seoul, ₩463,000 in Gyeonggi and Incheon, ₩381,000 in the other big cities, ₩329,000 elsewhere.`,
+      `School grant: ₩502,000 a year per child in primary school. Single parents: ₩230,000 a month per child under 18, up to ₩3,483,373 of counted income for three people.`,
+    ] },
+    nl: { h: `8 · Basissteun`, li: [
+      `70% van het brutoloon van het gezin telt mee. Voor vier personen, per maand: leefgeld tot <span class="num">₩ 2.078.316</span> meegeteld inkomen, huursteun tot ₩ 3.117.474, schooltoelage tot ₩ 3.247.369.`,
+      `Huursteun voor vier personen: hoogstens ₩ 571.000 per maand in Seoel, ₩ 463.000 in Gyeonggi en Incheon, ₩ 381.000 in de andere grote steden, ₩ 329.000 elders.`,
+      `Schooltoelage: ₩ 502.000 per jaar per kind in de lagere school. Alleenstaande ouders: ₩ 230.000 per maand per kind onder 18, tot ₩ 3.483.373 meegeteld inkomen voor drie personen.`,
+    ] },
+    fr: { h: `8 · Aides de base`, li: [
+      `70% du salaire brut du foyer compte. Pour quatre personnes, par mois : aide de subsistance jusqu'à <span class="num">2 078 316 ₩</span> de revenu compté, aide au logement jusqu'à 3 117 474 ₩, aide scolaire jusqu'à 3 247 369 ₩.`,
+      `Aide au logement pour quatre personnes : au plus 571 000 ₩ par mois à Séoul, 463 000 ₩ à Gyeonggi et Incheon, 381 000 ₩ dans les autres grandes villes, 329 000 ₩ ailleurs.`,
+      `Aide scolaire : 502 000 ₩ par an et par enfant en primaire. Parents seuls : 230 000 ₩ par mois et par enfant de moins de 18 ans, jusqu'à 3 483 373 ₩ de revenu compté pour trois personnes.`,
+    ] },
+  },
+  'src.wel': { en: `Health and Welfare Ministry: basic living benefits`, nl: `Ministerie van Welzijn: basissteun`, fr: `Ministère de la Santé et des Affaires sociales : aides de base` },
+  'src.welRent': { en: `Housing benefit: rent zones 2026`, nl: `Huursteun: huurzones 2026`, fr: `Aide au logement : zones de loyer 2026` },
+  'src.welCount': { en: `Ministry handbook 2020: how much pay counts`, nl: `Handboek van het ministerie 2020: hoeveel loon meetelt`, fr: `Manuel du ministère 2020 : part du salaire comptée` },
+  'src.welSchool': { en: `Government news: school grant 2026`, nl: `Overheidsnieuws: schooltoelage 2026`, fr: `Actualités du gouvernement : aide scolaire 2026` },
+  'src.welSolo': { en: `Family Ministry: support for single parents`, nl: `Ministerie van Gezin: steun voor alleenstaande ouders`, fr: `Ministère de la Famille : aide aux parents seuls` },
+  'gap.wel': {
+    en: `The basic living benefits assume you apply, rent your home, have no savings above the free amount (₩99 million in Seoul, ₩80 million in Gyeonggi, ₩77 million in big cities, ₩53 million elsewhere, rental deposit included) and no car that counts. Children are in primary school; older pupils get a bigger school grant. The livelihood benefit is refused if your parents or grown children earn over ₩130 million a year or own over ₩1.2 billion.`,
+    nl: `De basissteun gaat ervan uit dat je die aanvraagt, huurt, geen spaargeld hebt boven het vrije bedrag (₩ 99 miljoen in Seoel, ₩ 80 miljoen in Gyeonggi, ₩ 77 miljoen in grote steden, ₩ 53 miljoen elders, huurwaarborg inbegrepen) en geen auto die meetelt. De kinderen zitten in de lagere school; oudere leerlingen krijgen een hogere schooltoelage. Leefgeld wordt geweigerd als je ouders of volwassen kinderen meer dan ₩ 130 miljoen per jaar verdienen of meer dan ₩ 1,2 miljard bezitten.`,
+    fr: `Les aides de base supposent que vous les demandez, que vous êtes locataire, sans épargne au-delà du montant libre (99 millions ₩ à Séoul, 80 millions ₩ à Gyeonggi, 77 millions ₩ dans les grandes villes, 53 millions ₩ ailleurs, caution comprise) et sans voiture qui compte. Les enfants sont en primaire ; les plus grands reçoivent une aide scolaire plus élevée. L'aide de subsistance est refusée si vos parents ou enfants adultes gagnent plus de 130 millions ₩ par an ou possèdent plus de 1,2 milliard ₩.`,
+  },
+  'gap.welCount': {
+    en: `That 30% of pay is left out of the count comes from the ministry's 2020 handbook. Newer articles say the same, but we could not open the 2026 handbook. For single-parent support, the same 30% comes from a 2022 announcement. Freelancers are counted on their declared profit, which the office can correct if it looks too low.`,
+    nl: `Dat 30% van het loon niet meetelt, komt uit het handboek van 2020 van het ministerie. Nieuwere artikels zeggen hetzelfde, maar het handboek van 2026 konden we niet openen. Voor de steun aan alleenstaande ouders komt diezelfde 30% uit een aankondiging voor 2022. Bij zelfstandigen telt de aangegeven winst, die de dienst kan verhogen als ze te laag lijkt.`,
+    fr: `Le fait que 30% du salaire ne compte pas vient du manuel 2020 du ministère. Des articles plus récents disent la même chose, mais nous n'avons pas pu ouvrir le manuel 2026. Pour l'aide aux parents seuls, ces mêmes 30% viennent d'une annonce pour 2022. Pour les indépendants, c'est le bénéfice déclaré qui compte ; l'administration peut le relever s'il paraît trop bas.`,
+  },
+  'gap.welAid': {
+    en: `Medical aid isn't counted. While 70% of a household's pay stays under 40% of the median income (₩2,597,895 a month for four people, so about ₩3,710,000 of pay), health care is nearly free and no health premium is due. We still charge the premium there, so you keep a bit more than shown below that point and lose more when you cross it. Its test also looks at what your parents and children can pay.`,
+    nl: `Medische bijstand is niet meegeteld. Zolang 70% van het gezinsloon onder 40% van het mediane inkomen blijft (₩ 2.597.895 per maand voor vier personen, dus ongeveer ₩ 3.710.000 loon), is zorg bijna gratis en betaal je geen ziektepremie. Wij rekenen die premie daar toch aan, dus onder dat punt hou je iets meer over dan getoond, en erboven verlies je meer. De test kijkt ook naar wat je ouders en kinderen kunnen betalen.`,
+    fr: `L'aide médicale n'est pas comptée. Tant que 70% du salaire du foyer reste sous 40% du revenu médian (2 597 895 ₩ par mois pour quatre personnes, soit environ 3 710 000 ₩ de salaire), les soins sont presque gratuits et aucune cotisation maladie n'est due. Nous comptons quand même la cotisation : sous ce point, vous gardez un peu plus qu'affiché, et vous perdez plus en le franchissant. Le contrôle regarde aussi ce que vos parents et enfants peuvent payer.`,
+  },
+  'gap.welYoung': {
+    en: `We assume you are 35 or older. Up to age 34, the first ₩600,000 of monthly pay doesn't count for the basic benefits, so they last about ₩600,000 further. Single parents aged 25 to 34 also get ₩100,000 more a month per child.`,
+    nl: `We gaan ervan uit dat je 35 of ouder bent. Tot 34 jaar telt de eerste ₩ 600.000 van je maandloon niet mee voor de basissteun, dus loopt die ongeveer ₩ 600.000 langer door. Alleenstaande ouders van 25 tot 34 krijgen ook ₩ 100.000 per maand per kind extra.`,
+    fr: `Nous supposons que vous avez 35 ans ou plus. Jusqu'à 34 ans, les 600 000 premiers wons du salaire mensuel ne comptent pas pour les aides de base : elles durent donc environ 600 000 ₩ de plus. Les parents seuls de 25 à 34 ans reçoivent aussi 100 000 ₩ de plus par mois et par enfant.`,
+  },
+  'gap.welDuru': {
+    en: `Not counted: in firms with fewer than 10 staff, the state can pay 80% of the pension and unemployment premiums of new members for up to three years, for pay below about ₩2,700,000 a month (Durunuri). We only found this in news articles. Past that pay, you would lose about ₩122,000 a month at once.`,
+    nl: `Niet meegeteld: in bedrijven met minder dan 10 mensen kan de staat tot drie jaar lang 80% van de pensioen- en werkloosheidspremies van nieuwe leden betalen, bij een loon onder ongeveer ₩ 2.700.000 per maand (Durunuri). We vonden dit alleen in nieuwsartikels. Boven dat loon zou je in één keer ongeveer ₩ 122.000 per maand verliezen.`,
+    fr: `Non compté : dans les entreprises de moins de 10 personnes, l'État peut payer jusqu'à trois ans 80% des cotisations retraite et chômage des nouveaux affiliés, pour un salaire sous environ 2 700 000 ₩ par mois (Durunuri). Nous ne l'avons trouvé que dans la presse. Au-delà de ce salaire, vous perdriez environ 122 000 ₩ par mois d'un coup.`,
+  },
+  'gap.welOut': {
+    en: `What a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
 };

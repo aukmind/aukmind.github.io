@@ -159,6 +159,32 @@ window.TAX_STRINGS = {
   'comp.ee': { en: `Employee social security`, nl: `Werknemersbijdragen`, fr: `Cotisations salariales` },
   'comp.irpfS': { en: `Income tax, State part`, nl: `Inkomstenbelasting, deel van de staat`, fr: `Impôt sur le revenu, part de l'État` },
   'comp.irpfR': { en: `Income tax, regional part`, nl: `Inkomstenbelasting, regionaal deel`, fr: `Impôt sur le revenu, part régionale` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'ben.imv': { en: `+ Ingreso mínimo vital`, nl: `+ Ingreso mínimo vital`, fr: `+ Ingreso mínimo vital` },
+  'ben.child': { en: `+ Child supplement`, nl: `+ Kindertoeslag`, fr: `+ Complément enfants` },
+  'tip.ben': {
+    en: `Two payments from Social Security. The "ingreso mínimo vital" (minimum income) tops up your household's money to a guaranteed amount. The child supplement (CAPI) is a fixed amount per child: it comes on top, and also goes to families who earn too much for the minimum income, up to a limit.`,
+    nl: `Twee betalingen van de sociale zekerheid. Het "ingreso mínimo vital" (minimuminkomen) vult het geld van je gezin aan tot een gewaarborgd bedrag. De kindertoeslag (CAPI) is een vast bedrag per kind: die komt erbovenop, en gaat ook naar gezinnen die te veel verdienen voor het minimuminkomen, tot een grens.`,
+    fr: `Deux aides de la Sécurité sociale. L'« ingreso mínimo vital » (revenu minimum) complète l'argent de votre foyer jusqu'à un montant garanti. Le complément enfants (CAPI) est un montant fixe par enfant : il s'ajoute, et va aussi aux familles qui gagnent trop pour le revenu minimum, jusqu'à une limite.`,
+  },
+  'tip.benM': {
+    en: `Calculated for a household with few savings, no other income and the same pay as last year. Children who aren't under 3 are counted as 6 to 17. You have to apply. If you already get the minimum income and start earning more, part of the rise is ignored for about a year, so the loss comes later.`,
+    nl: `Berekend voor een gezin met weinig spaargeld, zonder ander inkomen en met hetzelfde loon als vorig jaar. Kinderen die niet jonger dan 3 zijn, tellen als 6 tot 17. Je moet het zelf aanvragen. Krijg je het minimuminkomen al en ga je meer verdienen, dan telt een deel van de stijging ongeveer een jaar niet mee. Het verlies komt dan later.`,
+    fr: `Calculé pour un foyer avec peu d'épargne, sans autre revenu et avec le même salaire que l'an dernier. Les enfants de 3 ans et plus sont comptés comme ayant 6 à 17 ans. Il faut en faire la demande. Si vous touchez déjà le revenu minimum et gagnez plus, une partie de la hausse est ignorée pendant environ un an : la perte vient donc plus tard.`,
+  },
+  'tip.benNeed': { en: `Guaranteed amount per month`, nl: `Gewaarborgd bedrag per maand`, fr: `Montant garanti par mois` },
+  'tip.benLimit': { en: `Limit for the child supplement`, nl: `Grens voor de kindertoeslag`, fr: `Limite du complément enfants` },
+  'tip.benCounted': { en: `Household pay that counts, after contributions and tax`, nl: `Gezinsloon dat meetelt, na bijdragen en belasting`, fr: `Revenus du foyer pris en compte, après cotisations et impôt` },
+  'tip.benMonth': { en: `Benefits per month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.benWithout': { en: `Benefits if you earned nothing`, nl: `Steun als jij niets verdiende`, fr: `Aides sans vos revenus` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.paToggle': {
+    en: `The minimum income (ingreso mínimo vital) and the child supplement. They aren't taxes, but losing them as your pay rises works like one: while you get the minimum income, it shrinks by every euro you take home. About half of the households with a right to it never apply, and more for the child supplement. Turn this off if you don't get them, for example because of your savings or because you live alone and are under 23.`,
+    nl: `Het minimuminkomen (ingreso mínimo vital) en de kindertoeslag. Het zijn geen belastingen, maar ze verliezen als je loon stijgt werkt wel zo: zolang je het minimuminkomen krijgt, krimpt het met elke euro die je netto verdient. Ongeveer de helft van de gezinnen met recht erop vraagt het nooit aan, bij de kindertoeslag nog meer. Zet dit uit als je ze niet krijgt, bijvoorbeeld door je spaargeld of omdat je alleen woont en jonger dan 23 bent.`,
+    fr: `Le revenu minimum (ingreso mínimo vital) et le complément enfants. Ce ne sont pas des impôts, mais les perdre quand le salaire monte agit comme un impôt : tant que vous touchez le revenu minimum, il baisse de chaque euro net gagné. Environ la moitié des foyers qui y ont droit ne le demandent jamais, et plus encore pour le complément enfants. Désactivez-les si vous ne les touchez pas, par exemple à cause de votre épargne ou parce que vous vivez seul et avez moins de 23 ans.`,
+  },
   'er.cc': { en: `Pensions and health ("common contingencies")`, nl: `Pensioen en ziekte ("gemeenschappelijke risico's")`, fr: `Retraite et santé (« risques communs »)` },
   'er.unemp': { en: `Unemployment`, nl: `Werkloosheid`, fr: `Chômage` },
   'er.fogasa': { en: `Wage guarantee fund (FOGASA)`, nl: `Loongarantiefonds (FOGASA)`, fr: `Fonds de garantie des salaires (FOGASA)` },
@@ -287,9 +313,9 @@ window.TAX_STRINGS = {
     fr: `Certaines choses ont une TVA plus basse : 10 % ou 4 % (alimentation, transport, logement). Le loyer n'en a pas. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse. Les Canaries appliquent l'IGIC (7 %), Ceuta et Melilla l'IPSI.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross − social security − income tax.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − sociale bijdragen − inkomstenbelasting.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − impôt sur le revenu.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross − social security − income tax, plus or minus the benefits counted.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − sociale bijdragen − inkomstenbelasting, plus of min de meegetelde steun.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − impôt sur le revenu, plus ou moins les aides comptées.`,
   },
 
   // Rules used
@@ -394,30 +420,44 @@ window.TAX_STRINGS = {
       `Déduction d'impôt pour bas salaires : <span class="num">590,89 €</span> jusqu'à 17 094 € de brut, puis 20 % de moins de ce qui dépasse, nulle à 20 048,45 € (RD-ley 5/2026, validé en mars 2026).`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `7 · Benefits for low incomes`, li: [
+      `Minimum income (ingreso mínimo vital), guaranteed per month: <span class="num">€733.60</span> for one person, <span class="num">30%</span> of that more per extra person, up to <span class="num">€1 613.92</span>. A single parent gets <span class="num">€161.39</span> more. Your household's pay after contributions and income tax comes off in full. Under €10 a month, nothing is paid.`,
+      `Child supplement, per child per month: <span class="num">€115</span> under 3, <span class="num">€80.50</span> from 3 to 5, <span class="num">€57.50</span> from 6 to 17. Paid in full while the household's net income is below three times the guaranteed amount (without the single-parent extra), then nothing: <span class="num">€3 521</span> a month for a couple with one child, <span class="num">€4 182</span> with two.`,
+    ] },
+    nl: { h: `7 · Steun voor lage inkomens`, li: [
+      `Minimuminkomen (ingreso mínimo vital), gewaarborgd per maand: <span class="num">€ 733,60</span> voor één persoon, <span class="num">30%</span> daarvan extra per persoon erbij, tot <span class="num">€ 1.613,92</span>. Een alleenstaande ouder krijgt <span class="num">€ 161,39</span> meer. Het loon van je gezin na bijdragen en inkomstenbelasting gaat er volledig af. Onder € 10 per maand wordt niets betaald.`,
+      `Kindertoeslag, per kind per maand: <span class="num">€ 115</span> onder 3 jaar, <span class="num">€ 80,50</span> van 3 tot 5, <span class="num">€ 57,50</span> van 6 tot 17. Volledig betaald zolang het netto-inkomen van het gezin onder drie keer het gewaarborgde bedrag ligt (zonder de extra voor alleenstaande ouders), daarna niets: <span class="num">€ 3.521</span> per maand voor een koppel met één kind, <span class="num">€ 4.182</span> met twee.`,
+    ] },
+    fr: { h: `7 · Aides aux bas revenus`, li: [
+      `Revenu minimum (ingreso mínimo vital), garanti par mois : <span class="num">733,60 €</span> pour une personne, <span class="num">30 %</span> de ce montant en plus par personne supplémentaire, jusqu'à <span class="num">1 613,92 €</span>. Un parent seul reçoit <span class="num">161,39 €</span> de plus. Les revenus du foyer après cotisations et impôt sont déduits en entier. Sous 10 € par mois, rien n'est versé.`,
+      `Complément enfants, par enfant et par mois : <span class="num">115 €</span> avant 3 ans, <span class="num">80,50 €</span> de 3 à 5 ans, <span class="num">57,50 €</span> de 6 à 17 ans. Versé en entier tant que le revenu net du foyer reste sous trois fois le montant garanti (sans le supplément parent seul), puis rien : <span class="num">3 521 €</span> par mois pour un couple avec un enfant, <span class="num">4 182 €</span> avec deux.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `VAT is the tax included in shop prices. Normal rate <span class="num">21%</span>. We act as if you spend all your net pay. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 21% that's 21 / 121 = <span class="num">17.36%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">21%</span>. We doen alsof je je hele nettoloon uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 21% is dat 21 / 121 = <span class="num">17,36%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `La TVA est l'impôt compris dans les prix en magasin. Taux normal <span class="num">21 %</span>. Nous faisons comme si vous dépensiez tout votre salaire net. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 21 %, cela fait 21 / 121 = <span class="num">17,36 %</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Government and parliament`, li: [
+    en: { h: `9 · Government and parliament`, li: [
       `Prime minister <span class="num">€96 922</span> a year, deputy PM <span class="num">€91 097</span>, minister <span class="num">€85 513</span>, in 12 payments, taxed like salaries.`,
       `MP <span class="num">€3 366.99</span> a month × 14, plus €2 163 a month for expenses with no tax (€1 032 for Madrid).`,
     ] },
-    nl: { h: `8 · Regering en parlement`, li: [
+    nl: { h: `9 · Regering en parlement`, li: [
       `Premier <span class="num">€ 96.922</span> per jaar, vicepremier <span class="num">€ 91.097</span>, minister <span class="num">€ 85.513</span>, in 12 uitbetalingen, belast als loon.`,
       `Kamerlid <span class="num">€ 3.366,99</span> per maand × 14, plus € 2.163 per maand voor onkosten zonder belasting (€ 1.032 voor Madrid).`,
     ] },
-    fr: { h: `8 · Gouvernement et Parlement`, li: [
+    fr: { h: `9 · Gouvernement et Parlement`, li: [
       `Président du gouvernement <span class="num">96 922 €</span> par an, vice-président <span class="num">91 097 €</span>, ministre <span class="num">85 513 €</span>, en 12 versements, imposés comme des salaires.`,
       `Député <span class="num">3 366,99 €</span> par mois × 14, plus 2 163 € par mois pour frais sans impôt (1 032 € pour Madrid).`,
     ] },
@@ -426,14 +466,17 @@ window.TAX_STRINGS = {
     en: { h: `What's not included`, li: [
       `País Vasco and Navarra (their own tax systems), Ceuta and Melilla (60% off the tax). Regional deductions (rent, births, school...), the tax credits for mothers and large families, disability and people over 65.`,
       `Temporary contracts, hiring discounts, accident rates for risky jobs, pension plans, perks from your employer. The figures are your final tax for the year, not the tax taken from your pay each month.`,
+      `Help that also depends on income: the regional minimum incomes, the discount on electricity (bono social, about 42.5% off below a yearly income limit) and rent help for young people.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Baskenland en Navarra (eigen belastingstelsel), Ceuta en Melilla (60% minder belasting). Regionale aftrekken (huur, geboorte, school...), de belastingkortingen voor moeders en grote gezinnen, handicap en 65-plussers.`,
       `Tijdelijke contracten, kortingen voor aanwervingen, ongevallentarieven voor risicojobs, pensioenplannen, extraatjes van je werkgever. De bedragen zijn je uiteindelijke belasting voor het jaar, niet de belasting die elke maand van je loon gaat.`,
+      `Andere steun die van je inkomen afhangt: de regionale minimuminkomens, de korting op elektriciteit (bono social, ongeveer 42,5% onder een jaarlijkse inkomensgrens) en huurhulp voor jongeren.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Pays basque et Navarre (fiscalité propre), Ceuta et Melilla (60 % d'impôt en moins). Déductions régionales (loyer, naissance, école...), crédits d'impôt pour les mères et familles nombreuses, handicap et plus de 65 ans.`,
       `CDD, aides à l'embauche, taux d'accident des métiers à risque, plans de retraite, avantages de l'employeur. Les montants sont votre impôt final de l'année, pas la retenue de chaque mois.`,
+      `D'autres aides selon le revenu : les revenus minimums régionaux, la remise sur l'électricité (bono social, environ 42,5 % sous une limite de revenu annuel) et l'aide au loyer des jeunes.`,
     ] },
   },
 
@@ -461,6 +504,10 @@ window.TAX_STRINGS = {
   'src.smi': { en: `Minimum wage 2026 (RD 126/2026)`, nl: `Minimumloon 2026 (RD 126/2026)`, fr: `Salaire minimum 2026 (RD 126/2026)` },
   'src.ine': { en: `INE: wage structure survey 2024`, nl: `INE: loonstructuurenquête 2024`, fr: `INE : enquête sur la structure des salaires 2024` },
   'src.iva': { en: `Tax agency: VAT rates`, nl: `Belastingdienst: btw-tarieven`, fr: `Agence fiscale : taux de TVA` },
+  'src.imv': { en: `BOE: minimum income law (Ley 19/2021)`, nl: `BOE: wet op het minimuminkomen (Ley 19/2021)`, fr: `BOE : loi sur le revenu minimum (Ley 19/2021)` },
+  'src.imvYear': { en: `BOE: 2026 amounts (RD-ley 3/2026)`, nl: `BOE: bedragen 2026 (RD-ley 3/2026)`, fr: `BOE : montants 2026 (RD-ley 3/2026)` },
+  'src.imvWork': { en: `BOE: minimum income and work (RD 789/2022)`, nl: `BOE: minimuminkomen en werk (RD 789/2022)`, fr: `BOE : revenu minimum et travail (RD 789/2022)` },
+  'src.capi': { en: `Ministry of Inclusion: child supplement`, nl: `Ministerie van Inclusie: kindertoeslag`, fr: `Ministère de l'Inclusion : complément enfants` },
   'src.govPay': { en: `Ministry of Finance: public pay 2026`, nl: `Ministerie van Financiën: overheidslonen 2026`, fr: `Ministère des Finances : rémunérations publiques 2026` },
   'src.payRise': { en: `RD-ley 14/2025 (public pay 2025–2026)`, nl: `RD-ley 14/2025 (overheidslonen 2025–2026)`, fr: `le RD-ley 14/2025 (rémunérations publiques 2025-2026)` },
   'src.mpPay': { en: `Congreso: MPs' pay`, nl: `Congreso: vergoeding Kamerleden`, fr: `Congreso : rémunération des députés` },
@@ -513,6 +560,31 @@ window.TAX_STRINGS = {
     en: `Single parents: we take off the €2 150 for filing with the children, which requires not living with the other parent.`,
     nl: `Alleenstaande ouders: we trekken de € 2.150 af voor een aangifte met de kinderen; daarvoor mag je niet samenwonen met de andere ouder.`,
     fr: `Parents seuls : nous retirons les 2 150 € de la déclaration avec les enfants, ce qui suppose de ne pas vivre avec l'autre parent.`,
+  },
+  'gap.benSimple': {
+    en: `Benefits assume that you apply, that your savings are small enough (for example under <span class="num">€26 410</span> for one person, own home not counted) and that you are 23 or older if you have no children. A child from 3 to 5 gets <span class="num">€23</span> a month more than we count. We left out the extra for a disability.`,
+    nl: `De steun gaat ervan uit dat je ze aanvraagt, dat je spaargeld klein genoeg is (bijvoorbeeld onder <span class="num">€ 26.410</span> voor één persoon, eigen woning niet meegeteld) en dat je zonder kinderen minstens 23 bent. Een kind van 3 tot 5 krijgt <span class="num">€ 23</span> per maand meer dan wij tellen. De extra voor een handicap is weggelaten.`,
+    fr: `Les aides supposent que vous les demandez, que votre épargne est assez faible (par exemple sous <span class="num">26 410 €</span> pour une personne, hors résidence principale) et que vous avez au moins 23 ans si vous n'avez pas d'enfant. Un enfant de 3 à 5 ans reçoit <span class="num">23 €</span> par mois de plus que notre calcul. Le supplément pour handicap est laissé de côté.`,
+  },
+  'gap.benYear': {
+    en: `The minimum income and the child supplement look at last year's income. We use this year's pay, as if it hadn't changed. If you already get the minimum income and earn more than the year before, the first <span class="num">€6 000</span> of that rise and half of the rest (<span class="num">55%</span> for single parents) are ignored at the next yearly check. The year after, the same pay counts in full.`,
+    nl: `Het minimuminkomen en de kindertoeslag kijken naar het inkomen van vorig jaar. Wij gebruiken het loon van dit jaar, alsof het niet veranderd is. Krijg je het minimuminkomen al en verdien je meer dan het jaar ervoor, dan tellen de eerste <span class="num">€ 6.000</span> van die stijging en de helft van de rest (<span class="num">55%</span> voor alleenstaande ouders) niet mee bij de volgende jaarlijkse controle. Het jaar daarna telt hetzelfde loon volledig.`,
+    fr: `Le revenu minimum et le complément enfants regardent les revenus de l'année précédente. Nous prenons le salaire de cette année, comme s'il n'avait pas changé. Si vous touchez déjà le revenu minimum et gagnez plus que l'année d'avant, les premiers <span class="num">6 000 €</span> de cette hausse et la moitié du reste (<span class="num">55 %</span> pour un parent seul) sont ignorés à la révision annuelle suivante. L'année d'après, le même salaire compte en entier.`,
+  },
+  'gap.benFl': {
+    en: `Self-employed people and the minimum income: we count the income that goes on the tax form, after contributions, the flat costs and the relief for small incomes, minus income tax. That is how we read the law. We found no official example.`,
+    nl: `Zelfstandigen en het minimuminkomen: we tellen het inkomen dat op de belastingaangifte komt, na bijdragen, de forfaitaire kosten en de vermindering voor kleine inkomens, min de inkomstenbelasting. Zo lezen wij de wet. Een officieel voorbeeld vonden we niet.`,
+    fr: `Indépendants et revenu minimum : nous comptons le revenu qui figure dans la déclaration, après cotisations, frais forfaitaires et réduction pour petits revenus, moins l'impôt. C'est notre lecture de la loi. Nous n'avons pas trouvé d'exemple officiel.`,
+  },
+  'gap.benOut': {
+    en: `The benefits a household would get if nobody worked aren't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `De steun die een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Les aides qu'un foyer toucherait si personne ne travaillait ne sont pas comptées comme reprises par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
+  },
+  'gap.benOther': {
+    en: `Not counted: the regional minimum incomes (mostly paid only when the national one isn't, each region has its own rules), the electricity discount (its value depends on your use) and rent help for young people (limited budget). Losing one of them as your pay rises makes the real loss bigger than shown.`,
+    nl: `Niet meegeteld: de regionale minimuminkomens (meestal alleen betaald als het nationale er niet is, met eigen regels per regio), de korting op elektriciteit (hangt af van je verbruik) en huurhulp voor jongeren (beperkt budget). Verlies je er een van als je loon stijgt, dan is het echte verlies groter dan hier getoond.`,
+    fr: `Non comptés : les revenus minimums régionaux (le plus souvent versés seulement à défaut du national, avec des règles propres à chaque région), la remise sur l'électricité (elle dépend de votre consommation) et l'aide au loyer des jeunes (budget limité). En perdre une quand le salaire monte rend la perte réelle plus grande que celle affichée.`,
   },
   'gap.wages': {
     en: `Typical pay: from INE's 2024 wage survey, the latest one, divided into 14 payments. The median is the pay that half of employees earn more than; the mean is the average.`,
@@ -630,9 +702,31 @@ window.TAX_STRINGS = {
     fr: (joint, single) => `Revenu après cotisations − les parts non imposées. Un couple marié qui déclare ensemble retire ${joint} ; un parent seul qui déclare avec ses enfants, ${single}.`,
   },
   'tip.flNetEnd': {
-    en: calc => `What is left for you over the year${calc}. Turnover − contributions − income tax.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − bijdragen − inkomstenbelasting.`,
-    fr: calc => `Ce qui vous reste sur l'année${calc}. Chiffre d'affaires − cotisations − impôt sur le revenu.`,
+    en: calc => `What is left for you over the year${calc}. Turnover − contributions − income tax, plus or minus the benefits counted.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − bijdragen − inkomstenbelasting, plus of min de meegetelde steun.`,
+    fr: calc => `Ce qui vous reste sur l'année${calc}. Chiffre d'affaires − cotisations − impôt sur le revenu, plus ou moins les aides comptées.`,
+  },
+  'zone.imv': { en: `Minimum income shrinks`, nl: `Minimuminkomen krimpt`, fr: `Le revenu minimum baisse` },
+  'zoneTitle.imv': {
+    en: z => `Why does a raise bring nothing up to ${z.to}?`,
+    nl: z => `Waarom levert opslag niets op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse ne rapporte-t-elle rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.imv': {
+    en: (z, need, kids, two, fl) => `Spain guarantees your household ${need} a month${kids ? ', on top of the child supplement' : ''}. If your ${fl ? 'income' : 'pay'} after contributions and tax${two ? ', together with your partner\'s,' : ''} is lower, the "ingreso mínimo vital" pays the difference. So each extra euro you take home is taken off that benefit, and the household ends up with the same amount.${fl ? ' A small part of what you earn doesn\'t count, such as the flat amount for costs and the relief for small incomes. That relief shrinks as you earn more, so a raise can cost you more than it brings.' : ''} Past ${z.to}${z.per}, the benefit is gone and a raise is yours again, minus normal contributions and tax.`,
+    nl: (z, need, kids, two, fl) => `Spanje waarborgt je gezin ${need} per maand${kids ? ', boven op de kindertoeslag' : ''}. Is je ${fl ? 'inkomen' : 'loon'} na bijdragen en belasting${two ? ', samen met dat van je partner,' : ''} lager, dan betaalt het "ingreso mínimo vital" het verschil. Elke extra euro die je netto verdient, gaat dus van die steun af, en je gezin houdt hetzelfde bedrag over.${fl ? ' Een klein deel van wat je verdient telt niet mee, zoals het forfait voor kosten en de vermindering voor kleine inkomens. Die vermindering krimpt als je meer verdient, dus opslag kan meer kosten dan hij opbrengt.' : ''} Voorbij ${z.to}${z.per} is de steun weg en is opslag weer voor jou, min de gewone bijdragen en belasting.`,
+    fr: (z, need, kids, two, fl) => `L'Espagne garantit à votre foyer ${need} par mois${kids ? ', en plus du complément enfants' : ''}. Si votre ${fl ? 'revenu' : 'salaire'} après cotisations et impôt${two ? ', avec celui de votre partenaire,' : ''} est plus bas, l'« ingreso mínimo vital » verse la différence. Chaque euro net en plus est donc retiré de cette aide, et le foyer garde le même montant.${fl ? ' Une petite part de vos gains ne compte pas, comme le forfait pour frais et la réduction pour petits revenus. Cette réduction baisse quand vous gagnez plus : une hausse peut donc coûter plus qu\'elle ne rapporte.' : ''} Après ${z.to}${z.per}, l'aide a disparu et une hausse est de nouveau pour vous, moins les cotisations et l'impôt habituels.`,
+  },
+  'zone.child': { en: `Child supplement ends`, nl: `Kindertoeslag valt weg`, fr: `Fin du complément enfants` },
+  'zoneTitle.child': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.child': {
+    en: (z, limit, loss, kids) => `Here your household's income after contributions and tax reaches ${limit} a month. That is the limit for the child supplement (CAPI). One euro more and the whole ${loss} a month for your ${kids > 1 ? 'children' : 'child'} is gone at once. A small raise at this point leaves you with less money. In real life it stops the year after, because last year's income is used.`,
+    nl: (z, limit, loss, kids) => `Hier bereikt het inkomen van je gezin na bijdragen en belasting ${limit} per maand. Dat is de grens voor de kindertoeslag (CAPI). Eén euro meer en de volle ${loss} per maand voor je ${kids > 1 ? 'kinderen' : 'kind'} valt in één keer weg. Met een kleine opslag op dit punt hou je minder over. In het echt stopt ze pas het jaar erna, omdat het inkomen van vorig jaar telt.`,
+    fr: (z, limit, loss, kids) => `Ici, le revenu de votre foyer après cotisations et impôt atteint ${limit} par mois. C'est la limite du complément enfants (CAPI). Un euro de plus et les ${loss} par mois pour ${kids > 1 ? 'vos enfants' : 'votre enfant'} disparaissent d'un coup. Une petite hausse à ce point vous laisse avec moins d'argent. En réalité, il s'arrête l'année suivante, car on regarde les revenus de l'année passée.`,
   },
   'zone.smi': {
     en: `Low-pay help fades`,
@@ -775,14 +869,14 @@ window.TAX_STRINGS = {
     fr: `L'aide aux petits revenus baisse`,
   },
   'zoneTitle.flLow': {
-    en: z => `Why does income tax start hard at ${z.from}?`,
-    nl: z => `Waarom begint de inkomstenbelasting hard bij ${z.from}?`,
-    fr: z => `Pourquoi l'impôt démarre-t-il fort à ${z.from} ?`,
+    en: (z, red, hi, late) => late ? `Why is a raise taxed so much up to ${z.to}?` : `Why does income tax start hard at ${z.from}?`,
+    nl: (z, red, hi, late) => late ? `Waarom kost opslag zoveel tot ${z.to}?` : `Waarom begint de inkomstenbelasting hard bij ${z.from}?`,
+    fr: (z, red, hi, late) => late ? `Pourquoi une hausse est-elle si taxée jusqu'à ${z.to} ?` : `Pourquoi l'impôt démarre-t-il fort à ${z.from} ?`,
   },
   'zoneBody.flLow': {
-    en: (z, red, hi) => `Income tax starts here. At the same time, the untaxed part for small businesses (up to ${red} a year) shrinks. It is gone when your income reaches ${hi} a year, at about ${z.to}${z.per} of turnover. The peaks come from the contribution brackets.`,
-    nl: (z, red, hi) => `Hier begint de inkomstenbelasting. Tegelijk krimpt het onbelaste deel voor kleine zelfstandigen (tot ${red} per jaar). Het is weg als je inkomen ${hi} per jaar bereikt, bij ongeveer ${z.to} omzet${z.per}. De pieken komen van de bijdrageschijven.`,
-    fr: (z, red, hi) => `L'impôt commence ici. En même temps, la part non imposée des petits indépendants (jusqu'à ${red} par an) baisse. Elle disparaît quand votre revenu atteint ${hi} par an, vers ${z.to} de chiffre d'affaires${z.per}. Les pics viennent des tranches de cotisation.`,
+    en: (z, red, hi, late) => `${late ? 'You already pay income tax here' : 'Income tax starts here'}. At the same time, the untaxed part for small businesses (up to ${red} a year) shrinks. It is gone when your income reaches ${hi} a year, at about ${z.to}${z.per} of turnover. The peaks come from the contribution brackets.`,
+    nl: (z, red, hi, late) => `${late ? 'Je betaalt hier al inkomstenbelasting' : 'Hier begint de inkomstenbelasting'}. Tegelijk krimpt het onbelaste deel voor kleine zelfstandigen (tot ${red} per jaar). Het is weg als je inkomen ${hi} per jaar bereikt, bij ongeveer ${z.to} omzet${z.per}. De pieken komen van de bijdrageschijven.`,
+    fr: (z, red, hi, late) => `${late ? 'Vous payez déjà l\'impôt ici' : 'L\'impôt commence ici'}. En même temps, la part non imposée des petits indépendants (jusqu'à ${red} par an) baisse. Elle disparaît quand votre revenu atteint ${hi} par an, vers ${z.to} de chiffre d'affaires${z.per}. Les pics viennent des tranches de cotisation.`,
   },
   'zone.stairs': {
     en: `Contribution brackets`,

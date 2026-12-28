@@ -304,10 +304,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
-    GAPS: ['check', 'isn', 'rt', 'jan', 'issste', 'pef', 'polBonus', 'avg', 'fl', 'next', 'notIncl'],
+    GAPS: ['check', 'isn', 'rt', 'jan', 'issste', 'pef', 'polBonus', 'avg', 'fl', 'next', 'noBen', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'MXN', nextStep: 2000,
     regions: [], sizes: [], minRoles: MIN_ROLES, factors: [12.6, 12], factorDigits: 1, vatStandard: 16,
+    noBenefits: 'noBen',
     features: {},
     local: { label: 'isnLabel', tip: 'isnRule', digits: 2, step: .05, range: list => list.length ? [Math.min(...list.map(c => c.rate)), Math.max(...list.map(c => c.rate))] : [2.5, 4.25], notDue: () => false, hideInMinister: true },
     state: { salary: 20000, factor: 12.6, minRole: 'pres', commune: '09', region: '', local: 4, vatRate: 16, size: '' },

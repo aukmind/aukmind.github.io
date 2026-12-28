@@ -386,8 +386,17 @@ header{position:relative}
         </div>
       </div>
 
-      <div class="field" v-if="C.features.pa && !minister">
+      <div class="field" v-if="hasBenefits">
         <label class="switch"><input type="checkbox" v-model="s.pa"> <span v-tip.panel="'paToggle'">{{ t('includePa') }}</span></label>
+      </div>
+      <div class="field" v-if="benefitsOn && C.rents">
+        <div class="lbl">{{ t('rentLevel') }}</div>
+        <div class="seg full">
+          <button v-for="k in C.rents" :key="k" :class="{on:s.rent===k}" @click="s.rent=k" v-tip.panel="'rent'">{{ t('rent.' + k) }}</button>
+        </div>
+      </div>
+      <div class="field" v-for="o in (benefitsOn && C.options || []).filter(o => !o.show || o.show(s))" :key="o.key">
+        <label class="switch"><input type="checkbox" v-model="s[o.key]"> <span v-tip.panel="o.key">{{ t('opt.' + o.key) }}</span></label>
       </div>
 
       <div class="divider" v-if="(hasCommunes || hasRegions || C.local) && !(freelance && (C.freelance.noCommune || []).includes(s.fl))"></div>
@@ -759,6 +768,8 @@ const app = Vue.createApp({
     const freelance = computed(() => s.regime === 'freelance');
     const employee = computed(() => s.regime === 'employee');
     const months = computed(() => monthsOf(s));
+    const hasBenefits = computed(() => !!C.features.pa && !minister.value && (!C.showBenefits || C.showBenefits(s)));
+    const benefitsOn = computed(() => hasBenefits.value && s.pa);
     // Shared labels have a freelance twin ("turnover" for "gross salary"); a key without one reads the same.
     const tf = (k, ...a) => t(freelance.value && has('f.' + k) ? 'f.' + k : k, ...a);
     // The same cost to whoever pays: an employer's budget becomes the freelancer's turnover, and back.
@@ -850,6 +861,7 @@ const app = Vue.createApp({
     }
     function pickCommune(c) {
       s.commune = c.id; s.local = c.rate; s.region = c.region;
+      if (c.rent && s.rent !== 'none') s.rent = c.rent;
       combo.open = false;
       document.getElementById('commune').blur();
     }
@@ -870,9 +882,12 @@ const app = Vue.createApp({
     };
     const grossFor = (amount, basis) => invert(amount, basis, s, env.value);
     const basis = computed(() => s.regime === 'minister' || (s.regime === 'freelance' && s.basis === 'cost') ? 'gross' : s.basis);
+    // Where benefits take a whole raise, several gross amounts give the same net: stay on the one shown before the switch.
+    let lastGross = 0;
     const annualGross = computed(() => {
-      const v = Number(s.salary) || 0;
-      return grossFor(s.period === 'month' ? v * months.value : v, basis.value);
+      const v = (Number(s.salary) || 0) * (s.period === 'month' ? months.value : 1), b = basis.value;
+      if (b !== 'gross' && v > 0 && lastGross > 0 && Math.abs(compute(lastGross, s, env.value)[b] - v) < .01 * months.value) return lastGross;
+      return grossFor(v, b);
     });
     // This country next to the compare page's defaults, at this page's salary.
     const compareHref = computed(() => {
@@ -888,6 +903,7 @@ const app = Vue.createApp({
     function setBasis(b) {
       if (b === basis.value) return;
       const G = annualGross.value;
+      lastGross = G;
       if (G > 0) {
         const A = b === 'gross' ? G : compute(G, s, env.value)[b];
         s.salary = Math.round((s.period === 'month' ? A / months.value : A) * 100) / 100;
@@ -1589,7 +1605,7 @@ const app = Vue.createApp({
     return { shareState, shareLink, C, country, TaxI18n,
       money, moneyIn, moneyOut, basis, setBasis, compareHref, s, setPeriod, communes, commune, communeLabel, communesError, localRange, hasCommunes, hasRegions, vatStd, partsHint,
       combo, comboList, filtered, shown, openCombo, moveHi, pickCommune,
-      annualGross, vatShare, zoneNotes, rowDefs, rows, cur, barSegs, splitRows, raiseHtml, breakdown,
+      annualGross, hasBenefits, benefitsOn, vatShare, zoneNotes, rowDefs, rows, cur, barSegs, splitRows, raiseHtml, breakdown,
       heads, POLITICIANS, polName, minister, toggleMinister, setMinRole, tipHtml, tipPos, tipEl, keepTip, hideTipSoon, allSources, refSections, refLegend, polLegend, showPolitician, link,
       freelance, employee, hasFreelance, flOver, months, tf, setStatus, home, homes, homeNote, setHome, situations, signedEur, ngLines, ngHidden, ngRows,
       eur, sym, num, int, pct, vr, NEXT_STEP, t, lang, LANGS, setLang, zoomBy, resetZoom,

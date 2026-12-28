@@ -26,7 +26,6 @@ window.TAX_STRINGS = {
     fr: `La Croatie impose chacun séparément. Si l'un de vous gagne au plus 3 600 € par an, l'autre a 300 € de plus par mois sans impôt. L'avantage fiscal pour enfants va au parent à qui il rapporte le plus.`,
   },
   cadre: { en: `State pension only (no private pension fund)`, nl: `Alleen staatspensioen (geen privé-pensioenfonds)`, fr: `Retraite publique seulement (pas de fonds de pension privé)` },
-  includePa: { en: `Count child benefit (doplatak za djecu)`, nl: `Kinderbijslag (doplatak za djecu) meetellen`, fr: `Compter les allocations familiales (doplatak za djecu)` },
   commune: { en: `City or municipality`, nl: `Stad of gemeente`, fr: `Ville ou commune` },
   searchCommune: { en: `Search a city or municipality`, nl: `Zoek een stad of gemeente`, fr: `Rechercher une ville ou une commune` },
   searchN: { en: n => `Search ${n} cities and municipalities`, nl: n => `Zoek in ${n} steden en gemeenten`, fr: n => `Rechercher parmi ${n} villes et communes` },
@@ -185,6 +184,21 @@ window.TAX_STRINGS = {
   },
 
   // Zones
+  'zone.zmn': {
+    en: `Pay replaces assistance`,
+    nl: `Loon vervangt bijstand`,
+    fr: `Le salaire remplace l'aide`,
+  },
+  'zoneTitle.zmn': {
+    en: z => `Why does a raise cost you money below ${z.to}?`,
+    nl: z => `Waarom kost een opslag je geld onder ${z.to}?`,
+    fr: z => `Pourquoi une hausse vous coûte-t-elle de l'argent sous ${z.to} ?`,
+  },
+  'zoneBody.zmn': {
+    en: (z, need, home, energy, fee, min) => `Up to ${z.to}${z.per}, the guaranteed minimum (zajamčena minimalna naknada) tops up your household's take-home pay to ${need} a month. Each extra euro you take home cuts it by one euro. The city's help with housing costs is ${home} of that top-up, so it shrinks too, and you end up with less. At ${z.to}${z.per} the help with energy bills, up to ${energy} a month, also stops.${fee ? ` You also pay fixed contributions of ${fee} a month here, however little you bring in.` : ''}${min ? ` A full-time job at the minimum wage pays ${min}, which is above this zone.` : ''}`,
+    nl: (z, need, home, energy, fee, min) => `Tot ${z.to}${z.per} vult het gegarandeerde minimum (zajamčena minimalna naknada) het nettoloon van je gezin aan tot ${need} per maand. Van elke extra euro die je netto overhoudt, gaat een euro van die aanvulling af. De hulp van de stad voor woonkosten is ${home} van die aanvulling en krimpt dus mee. Zo hou je minder over. Bij ${z.to}${z.per} stopt ook de hulp voor energiefacturen, tot ${energy} per maand.${fee ? ` Je betaalt hier ook vaste bijdragen van ${fee} per maand, hoe weinig je ook binnenbrengt.` : ''}${min ? ` Een voltijdse job aan het minimumloon betaalt ${min}, en dat ligt boven deze zone.` : ''}`,
+    fr: (z, need, home, energy, fee, min) => `Jusqu'à ${z.to}${z.per}, le minimum garanti (zajamčena minimalna naknada) complète le salaire net de votre foyer jusqu'à ${need} par mois. Chaque euro net en plus le réduit d'un euro. L'aide de la ville pour le logement vaut ${home} de ce complément et baisse donc aussi : au final, il vous reste moins. À ${z.to}${z.per}, l'aide pour les factures d'énergie, jusqu'à ${energy} par mois, s'arrête aussi.${fee ? ` Vous payez aussi des cotisations fixes de ${fee} par mois ici, même si vous encaissez très peu.` : ''}${min ? ` Un emploi à temps plein au salaire minimum paie ${min}, au-dessus de cette zone.` : ''}`,
+  },
   'zone.depLost': {
     en: `Partner loses tax break`,
     nl: `Partner verliest voordeel`,
@@ -426,6 +440,48 @@ window.TAX_STRINGS = {
     nl: `Verloren kinderbijslag`,
     fr: `Allocations familiales perdues`,
   },
+  'comp.zmn': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  zmnReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  zmnLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'zmn.zmn': {
+    en: `Guaranteed minimum`,
+    nl: `Gegarandeerd minimum`,
+    fr: `Minimum garanti`,
+  },
+  'zmn.home': {
+    en: `Housing costs`,
+    nl: `Woonkosten`,
+    fr: `Frais de logement`,
+  },
+  'zmn.energy': {
+    en: `Energy bills`,
+    nl: `Energiefacturen`,
+    fr: `Factures d'énergie`,
+  },
+  'tip.zmnNeed': {
+    en: `Guaranteed minimum for your household, per month`,
+    nl: `Gegarandeerd minimum voor je gezin, per maand`,
+    fr: `Minimum garanti pour votre foyer, par mois`,
+  },
+  'tip.zmnCounted': {
+    en: `Take-home pay that counts, per month`,
+    nl: `Nettoloon dat meetelt, per maand`,
+    fr: `Salaire net pris en compte, par mois`,
+  },
+  'tip.paToggle': {
+    en: `Counts the guaranteed minimum (zajamčena minimalna naknada), which tops up very low pay, and child benefit. You have to ask for both. Untick it if you don't.`,
+    nl: `Telt het gegarandeerde minimum (zajamčena minimalna naknada) mee, dat heel lage lonen aanvult, en de kinderbijslag. Je moet ze allebei aanvragen. Vink dit uit als je dat niet doet.`,
+    fr: `Compte le minimum garanti (zajamčena minimalna naknada), qui complète les très bas salaires, et les allocations familiales. Il faut demander les deux. Décochez si vous ne le faites pas.`,
+  },
+  'tip.zmn': {
+    en: (home, energy) => `The guaranteed minimum (zajamčena minimalna naknada) fills the gap between your household's take-home pay and a legal limit. With it, the city pays at least ${home} of the same amount for housing costs, and the State pays up to ${energy} a month of energy bills. Child benefit doesn't count as income here.`,
+    nl: (home, energy) => `Het gegarandeerde minimum (zajamčena minimalna naknada) vult het nettoloon van je gezin aan tot een wettelijke grens. Wie het krijgt, krijgt van de stad ook minstens ${home} van datzelfde bedrag voor woonkosten, en van de staat tot ${energy} per maand voor energiefacturen. Kinderbijslag telt hier niet als inkomen.`,
+    fr: (home, energy) => `Le minimum garanti (zajamčena minimalna naknada) complète le salaire net de votre foyer jusqu'à un plafond légal. Avec lui, la ville verse au moins ${home} du même montant pour les frais de logement, et l'État paie jusqu'à ${energy} par mois de factures d'énergie. Les allocations familiales ne comptent pas comme revenu ici.`,
+  },
   'tip.dzMember': {
     en: `Net income per person`,
     nl: `Netto-inkomen per persoon`,
@@ -472,9 +528,9 @@ window.TAX_STRINGS = {
     fr: `Certains salariés ne cotisent qu'à la retraite publique, sans fonds de pension privé (surtout ceux qui avaient plus de 50 ans en 2002, ou qui ont quitté le fonds privé). Ils versent les 20% entiers à la retraite publique. La remise pour bas salaires s'applique alors aux 20%.`,
   },
   'tip.dzToggle': {
-    en: cap => `Paid by the pension office (HZMO) for children until they finish school. You get it if, the year before, the household's net income was at most ${cap} a month per person. The amount drops in steps as income goes up, so a raise can make you lose part of it.`,
-    nl: cap => `Betaald door de pensioendienst (HZMO) voor kinderen tot ze klaar zijn met school. Je krijgt het als het netto-inkomen van het gezin het jaar ervoor hoogstens ${cap} per maand per persoon was. Het bedrag daalt in stappen als het inkomen stijgt, dus door een opslag kun je een deel ervan verliezen.`,
-    fr: cap => `Versées par la caisse de retraite (HZMO) pour les enfants jusqu'à la fin de leur scolarité. Vous y avez droit si, l'année d'avant, le revenu net du ménage était au plus de ${cap} par mois et par personne. Le montant baisse par paliers quand le revenu monte : une augmentation peut vous en faire perdre une partie.`,
+    en: cap => `Child benefit is paid by the pension office (HZMO) for children until they finish school. You get it if, the year before, the household's net income was at most ${cap} a month per person. The amount drops in steps as income goes up, so a raise can make you lose part of it.`,
+    nl: cap => `De kinderbijslag wordt betaald door de pensioendienst (HZMO) voor kinderen tot ze klaar zijn met school. Je krijgt ze als het netto-inkomen van het gezin het jaar ervoor hoogstens ${cap} per maand per persoon was. Het bedrag daalt in stappen als het inkomen stijgt, dus door een opslag kun je een deel ervan verliezen.`,
+    fr: cap => `Les allocations familiales sont versées par la caisse de retraite (HZMO) pour les enfants jusqu'à la fin de leur scolarité. Vous y avez droit si, l'année d'avant, le revenu net du ménage était au plus de ${cap} par mois et par personne. Le montant baisse par paliers quand le revenu monte : une augmentation peut vous en faire perdre une partie.`,
   },
   'tip.pdRule': {
     en: `Since 2024, each city and town sets its own two income tax rates, within limits: towns 15 to 20% and 25 to 30%, cities up to 21% and 31%, large cities and regional capitals up to 22% and 32%, Zagreb up to 23% and 33%. If a city decided nothing, 20% and 30% apply. Pick your city above, or set the lower rate here; the higher one is then 10 points more.`,
@@ -627,62 +683,76 @@ window.TAX_STRINGS = {
       `Plus <span class="num">66,36 €</span> pour le 3e et le 4e enfant.`,
     ] },
   },
+  'ref.zmn': {
+    en: { h: `5 · Benefits for low incomes`, li: [
+      `Guaranteed minimum per month, with take-home pay taken off in full: <span class="num">170 €</span> for one adult, <span class="num">442 €</span> for a single parent with 1 child, <span class="num">637.50 €</span> with 2 children, <span class="num">561 €</span> for a couple with 2 children.`,
+      `On top: at least <span class="num">30%</span> of the amount paid for housing costs, and up to <span class="num">70 €</span> a month for energy bills until 31 March 2027.`,
+    ] },
+    nl: { h: `5 · Steun voor lage inkomens`, li: [
+      `Gegarandeerd minimum per maand, waar het nettoloon volledig van afgaat: <span class="num">€ 170</span> voor één volwassene, <span class="num">€ 442</span> voor een alleenstaande ouder met 1 kind, <span class="num">€ 637,50</span> met 2 kinderen, <span class="num">€ 561</span> voor een koppel met 2 kinderen.`,
+      `Daarbovenop: minstens <span class="num">30%</span> van het uitbetaalde bedrag voor woonkosten, en tot <span class="num">€ 70</span> per maand voor energiefacturen tot 31 maart 2027.`,
+    ] },
+    fr: { h: `5 · Aides aux bas revenus`, li: [
+      `Minimum garanti par mois, dont le salaire net est déduit en entier : <span class="num">170 €</span> pour un adulte, <span class="num">442 €</span> pour un parent seul avec 1 enfant, <span class="num">637,50 €</span> avec 2 enfants, <span class="num">561 €</span> pour un couple avec 2 enfants.`,
+      `En plus : au moins <span class="num">30%</span> du montant versé pour le logement, et jusqu'à <span class="num">70 €</span> par mois pour les factures d'énergie jusqu'au 31 mars 2027.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `5 · VAT on spending`, li: [
+    en: { h: `6 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">25%</span>, counted here as if you spent all your net pay. Move the slider to try other rates.`,
       `The VAT part of a price = price × r / (100 + r). At 25%, that's 25 / 125 = <span class="num">20%</span> of what you pay.`,
     ] },
-    nl: { h: `5 · Btw op uitgaven`, li: [
+    nl: { h: `6 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">25%</span>, hier gerekend alsof je je hele nettoloon uitgeeft. Verschuif de schuifregelaar om andere tarieven te proberen.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 25% is dat 25 / 125 = <span class="num">20%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `5 · TVA sur les dépenses`, li: [
+    fr: { h: `6 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">25%</span>, compté ici comme si vous dépensiez tout votre salaire net. Bougez le curseur pour essayer d'autres taux.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 25%, cela fait 25 / 125 = <span class="num">20%</span> de ce que vous payez.`,
     ] },
   },
   'ref.fl': {
-    en: { h: `6 · Freelancers`, li: [
+    en: { h: `7 · Freelancers`, li: [
       `Contributions are <span class="num">36.5%</span> of a fixed base: <span class="num">797.20 €</span> a month in the flat-rate scheme (290.98 €), <span class="num">1 295.45 €</span> with accounts (472.84 €).`,
       `Flat-rate scheme: <span class="num">12%</span> tax on 15% of the top of your turnover band, from <span class="num">203.40 €</span> a year (up to 11 300 €) to <span class="num">1 080 €</span> (up to 60 000 €).`,
       `With accounts: your city's rates on turnover − expenses − contributions − tax-free amount.`,
     ] },
-    nl: { h: `6 · Zelfstandigen`, li: [
+    nl: { h: `7 · Zelfstandigen`, li: [
       `De bijdragen zijn <span class="num">36,5%</span> van een vaste basis: <span class="num">€ 797,20</span> per maand in het forfaitaire stelsel (€ 290,98), <span class="num">€ 1.295,45</span> met boekhouding (€ 472,84).`,
       `Forfaitair stelsel: <span class="num">12%</span> belasting op 15% van de bovengrens van je omzetschijf, van <span class="num">€ 203,40</span> per jaar (tot € 11.300) tot <span class="num">€ 1.080</span> (tot € 60.000).`,
       `Met boekhouding: de tarieven van je stad op omzet − kosten − bijdragen − belastingvrij bedrag.`,
     ] },
-    fr: { h: `6 · Indépendants`, li: [
+    fr: { h: `7 · Indépendants`, li: [
       `Les cotisations sont de <span class="num">36,5%</span> d'une base fixe : <span class="num">797,20 €</span> par mois au forfait (290,98 €), <span class="num">1 295,45 €</span> avec comptabilité (472,84 €).`,
       `Forfait : <span class="num">12%</span> d'impôt sur 15% du haut de votre tranche de chiffre d'affaires, de <span class="num">203,40 €</span> par an (jusqu'à 11 300 €) à <span class="num">1 080 €</span> (jusqu'à 60 000 €).`,
       `Avec comptabilité : les taux de votre ville sur chiffre d'affaires − frais − cotisations − montant libre d'impôt.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Officials`, li: [
+    en: { h: `8 · Officials`, li: [
       `Base of <span class="num">947.18 €</span> a month × 9.30 for the President, 7.86 for the Prime Minister and the Speaker, 7.14 for a deputy Prime Minister, 6.42 for a minister, 5.27 for an MP. Plus 0.5% per year of work, up to 20%.`,
       `Taxed like salaries; the State pays the health contribution on them.`,
     ] },
-    nl: { h: `7 · Ambtsdragers`, li: [
+    nl: { h: `8 · Ambtsdragers`, li: [
       `Basis van <span class="num">€ 947,18</span> per maand × 9,30 voor de president, 7,86 voor de premier en de parlementsvoorzitter, 7,14 voor een vicepremier, 6,42 voor een minister, 5,27 voor een parlementslid. Plus 0,5% per gewerkt jaar, tot 20%.`,
       `Belast als lonen; de staat betaalt er de gezondheidsbijdrage op.`,
     ] },
-    fr: { h: `7 · Responsables publics`, li: [
+    fr: { h: `8 · Responsables publics`, li: [
       `Base de <span class="num">947,18 €</span> par mois × 9,30 pour le président, 7,86 pour le Premier ministre et le président du Parlement, 7,14 pour un vice-Premier ministre, 6,42 pour un ministre, 5,27 pour un député. Plus 0,5% par année de travail, jusqu'à 20%.`,
       `Imposés comme des salaires ; l'État paie la cotisation santé dessus.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Tax-free extras (Christmas bonus, meal and travel money), the tax cut for Croatians coming back from abroad, tax breaks for disability, voluntary private pension savings, other income and the yearly tax return.`,
+      `Tax-free extras (Christmas bonus, meal and travel money), the tax cut for Croatians coming back from abroad, tax breaks for disability, voluntary private pension savings, lower kindergarten fees, other income and the yearly tax return.`,
       `Child benefit is really based on last year's income; here we use this year's. `,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Belastingvrije extra's (kerstpremie, maaltijd- en reisgeld), de belastingkorting voor Kroaten die uit het buitenland terugkeren, belastingvoordelen bij handicap, vrijwillig privé-pensioensparen, ander inkomen en de jaarlijkse aangifte.`,
+      `Belastingvrije extra's (kerstpremie, maaltijd- en reisgeld), de belastingkorting voor Kroaten die uit het buitenland terugkeren, belastingvoordelen bij handicap, vrijwillig privé-pensioensparen, lagere prijzen voor kinderopvang, ander inkomen en de jaarlijkse aangifte.`,
       `Kinderbijslag hangt eigenlijk af van het inkomen van vorig jaar; hier gebruiken we dat van dit jaar.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les extras non imposés (prime de Noël, indemnités de repas et de transport), la baisse d'impôt pour les Croates qui reviennent de l'étranger, les avantages liés au handicap, l'épargne retraite privée volontaire, les autres revenus et la déclaration annuelle.`,
+      `Les extras non imposés (prime de Noël, indemnités de repas et de transport), la baisse d'impôt pour les Croates qui reviennent de l'étranger, les avantages liés au handicap, l'épargne retraite privée volontaire, les tarifs réduits des crèches et maternelles, les autres revenus et la déclaration annuelle.`,
       `Les allocations familiales se calculent en réalité sur les revenus de l'année précédente ; ici sur ceux de l'année.`,
     ] },
   },
@@ -704,6 +774,10 @@ window.TAX_STRINGS = {
   'src.doprinosi': { en: `Contributions Act (zakon.hr)`, nl: `Wet op de bijdragen (zakon.hr)`, fr: `Loi sur les cotisations (zakon.hr)` },
   'src.bases': { en: `Contribution bases for 2026 (NN 150/25)`, nl: `Grondslagen voor bijdragen 2026 (NN 150/25)`, fr: `Bases de cotisations 2026 (NN 150/25)` },
   'src.relief': { en: `Government: 2024 tax changes and pillar I relief`, nl: `Regering: belastingwijzigingen 2024 en korting pijler I`, fr: `Gouvernement : réforme fiscale 2024 et allègement pilier I` },
+  'src.zmn': { en: `Social Welfare Act (zakon.hr)`, nl: `Wet op de sociale bijstand (zakon.hr)`, fr: `Loi sur l'aide sociale (zakon.hr)` },
+  'src.zmnBase': { en: `NN 5/26: base of the guaranteed minimum 2026`, nl: `NN 5/26: basis van het gegarandeerde minimum 2026`, fr: `NN 5/26 : base du minimum garanti 2026` },
+  'src.zmnEx': { en: `Government: examples for 2026`, nl: `Regering: voorbeelden voor 2026`, fr: `Gouvernement : exemples pour 2026` },
+  'src.energy': { en: `NN 101/26: help with energy bills`, nl: `NN 101/26: hulp voor energiefacturen`, fr: `NN 101/26 : aide pour les factures d'énergie` },
   'src.dz': { en: `Child Benefit Act (zakon.hr)`, nl: `Wet op de kinderbijslag (zakon.hr)`, fr: `Loi sur les allocations familiales (zakon.hr)` },
   'src.minWage': {
     en: `Minimum wage decree for 2026 (NN 132/25)`,
@@ -781,6 +855,31 @@ window.TAX_STRINGS = {
     en: `Child benefit really follows last year's income; we use this year's. The extra for single parents whose partner died or is unknown is left out.`,
     nl: `De kinderbijslag hangt eigenlijk af van het inkomen van vorig jaar; wij nemen dat van dit jaar. De toeslag voor wie alleen is omdat de andere ouder overleden of onbekend is, telt niet mee.`,
     fr: `Les allocations familiales suivent en réalité les revenus de l'année précédente ; nous prenons ceux de l'année. Le supplément quand l'autre parent est décédé ou inconnu n'est pas compté.`,
+  },
+  'gap.zmn': {
+    en: `The guaranteed minimum depends on what you own too: we assume no savings, no second home and no expensive car. We count the legal minimum for housing (30%) and the full 70 € for energy. Cities can pay more, and people with lower bills get less. After at least 6 months on this help, a new job can keep half of it for 3 months. We don't count that.`,
+    nl: `Het gegarandeerde minimum hangt ook af van wat je bezit: we nemen aan dat je geen spaargeld, tweede woning of dure auto hebt. Voor wonen tellen we het wettelijke minimum (30%) en voor energie de volle € 70. Steden kunnen meer geven, en wie lagere facturen heeft, krijgt minder. Na minstens 6 maanden steun kun je bij een nieuwe job 3 maanden lang de helft houden. Dat tellen we niet mee.`,
+    fr: `Le minimum garanti dépend aussi de ce que vous possédez : nous supposons aucune épargne, pas de second logement ni de voiture chère. Nous comptons le minimum légal pour le logement (30%) et les 70 € entiers pour l'énergie. Les villes peuvent donner plus, et ceux qui ont des factures plus basses reçoivent moins. Après au moins 6 mois d'aide, un nouvel emploi permet d'en garder la moitié pendant 3 mois. Nous ne le comptons pas.`,
+  },
+  'gap.zmnLone': {
+    en: `For a single parent, the guaranteed minimum assumes the other parent pays nothing. If the other parent helps, the limit is lower: 476 € instead of 637.50 € with 2 children.`,
+    nl: `Voor een alleenstaande ouder gaan we er bij het gegarandeerde minimum van uit dat de andere ouder niets betaalt. Betaalt die wel mee, dan ligt de grens lager: € 476 in plaats van € 637,50 met 2 kinderen.`,
+    fr: `Pour un parent seul, le minimum garanti suppose que l'autre parent ne paie rien. S'il participe, le plafond est plus bas : 476 € au lieu de 637,50 € avec 2 enfants.`,
+  },
+  'gap.zmnFl': {
+    en: `For a flat-rate freelancer, the law looks at the fixed income of the turnover band. For the guaranteed minimum we count the money you really keep, because it would pile up as savings and end the help.`,
+    nl: `Voor een zelfstandige in het forfait kijkt de wet naar het vaste inkomen van de omzetschijf. Voor het gegarandeerde minimum tellen wij het geld dat je echt overhoudt, want dat zou spaargeld worden en de steun stoppen.`,
+    fr: `Pour un indépendant au forfait, la loi regarde le revenu fixe de la tranche. Pour le minimum garanti, nous comptons l'argent que vous gardez vraiment, car il deviendrait de l'épargne et mettrait fin à l'aide.`,
+  },
+  'gap.zmnOut': {
+    en: `If nobody else at home has a pay, we don't count the help you would get without working as something your job takes away. The gain from starting to work is smaller than it looks here.`,
+    nl: `Als niemand anders in huis een loon heeft, tellen we de steun die je zonder werk zou krijgen niet als iets wat je job je afneemt. Beginnen werken levert dus minder op dan het hier lijkt.`,
+    fr: `Si personne d'autre au foyer n'a de salaire, nous ne comptons pas l'aide que vous auriez sans travailler comme une perte due à l'emploi. Commencer à travailler rapporte donc moins qu'il n'y paraît ici.`,
+  },
+  'gap.kinder': {
+    en: `Kindergarten fees depend on income, but each city sets its own, so we leave them out. In Zagreb a full day costs 19.91 € to 79.63 € a month per child, in steps of about 20 €.`,
+    nl: `De prijs van kinderopvang hangt af van het inkomen, maar elke stad bepaalt die zelf. Daarom tellen we die niet mee. In Zagreb kost een volledige dag € 19,91 tot € 79,63 per maand per kind, in stappen van ongeveer € 20.`,
+    fr: `Le prix des crèches et maternelles dépend du revenu, mais chaque ville fixe le sien : nous ne le comptons pas. À Zagreb, la journée complète coûte de 19,91 € à 79,63 € par mois et par enfant, par paliers d'environ 20 €.`,
   },
   'gap.hiRate': {
     en: `When you set the city's lower rate yourself, we put the higher rate 10 points above it. A city can choose a different gap within the limits.`,

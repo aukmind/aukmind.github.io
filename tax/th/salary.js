@@ -249,10 +249,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
-    GAPS: ['noCheck', 'flKind', 'flNone', 'joint', 'children', 'wcf', 'next', 'wages', 'polPay', 'polSso', 'notIncl'],
+    GAPS: ['noCheck', 'flKind', 'flNone', 'joint', 'children', 'wcf', 'next', 'wages', 'polPay', 'polSso', 'noBen', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'THB', nextStep: 4000,
     regions: [], sizes: [], minRoles: MIN_ROLES, factors: [12, 13, 14], factorDigits: 0, vatStandard: 7,
+    noBenefits: 'noBen',
     features: {},
     communes: false,
     local: null,

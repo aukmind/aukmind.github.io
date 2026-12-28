@@ -9,7 +9,7 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  coupleHint: { en: `In Finland each partner is taxed on their own income. Your partner's income doesn't change your tax.`, nl: `In Finland betaalt ieder belasting op het eigen inkomen. Het inkomen van je partner verandert jouw belasting niet.`, fr: `En Finlande, chacun est imposé sur ses propres revenus. Ceux de votre conjoint ne changent pas votre impôt.` },
+  coupleHint: { en: `In Finland each partner is taxed on their own income. Your partner's income doesn't change your tax, but benefits look at both.`, nl: `In Finland betaalt ieder belasting op het eigen inkomen. Het inkomen van je partner verandert jouw belasting niet, maar voor steun tellen beide mee.`, fr: `En Finlande, chacun est imposé sur ses propres revenus. Ceux de votre conjoint ne changent pas votre impôt, mais les aides tiennent compte des deux.` },
   partsHint: {
     en: (one, two) => `Each child under 18 adds ${one} to your tax discount for working (${two} for a single parent).`,
     nl: (one, two) => `Elk kind jonger dan 18 voegt ${one} toe aan je belastingkorting voor werkenden (${two} voor een alleenstaande ouder).`,
@@ -148,6 +148,31 @@ window.TAX_STRINGS = {
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
 
   // Zones
+  'zone.topup': { en: `Welfare tops up your pay`, nl: `Bijstand vult je loon aan`, fr: `L'aide sociale complète la paie` },
+  'zoneTitle.topup': { en: z => `Why does a raise bring nothing below ${z.to}?`, nl: z => `Waarom levert opslag niets op onder ${z.to}?`, fr: z => `Pourquoi une hausse ne rapporte-t-elle rien sous ${z.to} ?` },
+  'zoneBody.topup': {
+    en: (z, kids, two, seek, couple) => `Below ${z.to}${z.per}, ${two ? `your two salaries aren't` : `your pay isn't`} enough to live on by Kela's count, so welfare (toimeentulotuki) pays the rest. Since 2026 it counts every euro an adult takes home: earn 1 € more and you get 1 € less. You keep nothing of a raise until welfare ends.${couple && !two ? seek ? ` Your partner's jobseeker benefit counts too, so welfare ends earlier.` : ` We assume your partner has no income at all. If they are a registered jobseeker, this zone ends much earlier: use the switch.` : ''}`,
+    nl: (z, kids, two, seek, couple) => `Onder ${z.to}${z.per} ${two ? `zijn jullie twee lonen` : `is je loon`} volgens Kela niet genoeg om van te leven, dus betaalt de bijstand (toimeentulotuki) de rest. Sinds 2026 telt elke euro mee die een volwassene netto verdient: verdien je 1 € meer, dan krijg je 1 € minder. Van opslag houd je niets over tot de bijstand stopt.${couple && !two ? seek ? ` De werkloosheidsuitkering van je partner telt ook mee, dus stopt de bijstand vroeger.` : ` We nemen aan dat je partner helemaal geen inkomen heeft. Is die ingeschreven als werkzoekende, dan eindigt deze zone veel vroeger: gebruik de schakelaar.` : ''}`,
+    fr: (z, kids, two, seek, couple) => `Sous ${z.to}${z.per}, ${two ? `vos deux salaires ne suffisent` : `votre salaire ne suffit`} pas pour vivre selon Kela, et l'aide sociale (toimeentulotuki) paie le reste. Depuis 2026, elle compte chaque euro net gagné par un adulte : 1 € gagné en plus, c'est 1 € d'aide en moins. Une hausse ne vous laisse rien tant que l'aide n'est pas finie.${couple && !two ? seek ? ` L'allocation chômage de votre conjoint compte aussi, donc l'aide s'arrête plus tôt.` : ` On suppose que votre conjoint n'a aucun revenu. S'il est inscrit comme demandeur d'emploi, cette zone finit bien plus tôt : utilisez l'option.` : ''}`,
+  },
+  'zone.housing': { en: `Housing allowance shrinks`, nl: `Huurtoeslag daalt`, fr: `Aide au logement en baisse` },
+  'zoneTitle.housing': { en: z => `Why does a raise cost so much between ${z.from} and ${z.to}?`, nl: z => `Waarom kost opslag zoveel tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi une hausse coûte-t-elle si cher entre ${z.from} et ${z.to} ?` },
+  'zoneBody.housing': {
+    en: (z, cut, own, pay, two, after, seek) => `${after ? `Welfare has ended, but the housing allowance (asumistuki) still pays part of your rent.` : `The housing allowance (asumistuki) pays part of your rent, in full up to here.`} Kela expects you to pay ${own} of each extra euro of pay before tax towards the rent, and covers ${pay} of what is left. So each extra euro costs ${cut} of allowance, on top of contributions and tax. At the worst point, a raise loses ${z.peak}.${two ? ` Your partner's pay counts too, so this starts at a lower pay for you.` : seek ? ` Your partner's jobseeker benefit counts as pay here, so this starts at a lower pay for you.` : ''} At ${z.to}${z.per} the allowance is gone. Amounts under 15 € a month aren't paid, so the last bit goes at once.`,
+    nl: (z, cut, own, pay, two, after, seek) => `${after ? `De bijstand is gestopt, maar de huurtoeslag (asumistuki) betaalt nog een deel van je huur.` : `De huurtoeslag (asumistuki) betaalt een deel van je huur, tot hier het volle bedrag.`} Kela verwacht dat je ${own} van elke extra euro brutoloon aan de huur besteedt, en betaalt ${pay} van wat overblijft. Elke extra euro kost dus ${cut} toeslag, boven op bijdragen en belasting. Op het slechtste punt verlies je ${z.peak} van je opslag.${two ? ` Het loon van je partner telt ook mee, dus begint dit bij een lager loon voor jou.` : seek ? ` De werkloosheidsuitkering van je partner telt hier als loon, dus begint dit bij een lager loon voor jou.` : ''} Bij ${z.to}${z.per} is de toeslag op. Bedragen onder € 15 per maand worden niet betaald, dus valt het laatste stukje in één keer weg.`,
+    fr: (z, cut, own, pay, two, after, seek) => `${after ? `L'aide sociale est finie, mais l'aide au logement (asumistuki) paie encore une partie du loyer.` : `L'aide au logement (asumistuki) paie une partie du loyer, au complet jusqu'ici.`} Kela attend que vous mettiez ${own} de chaque euro brut en plus dans le loyer, et couvre ${pay} du reste. Chaque euro en plus coûte donc ${cut} d'aide, en plus des cotisations et de l'impôt. Au pire endroit, une hausse perd ${z.peak}.${two ? ` Le salaire de votre conjoint compte aussi, donc cela commence à un salaire plus bas pour vous.` : seek ? ` L'allocation chômage de votre conjoint compte ici comme un salaire, donc cela commence à un salaire plus bas pour vous.` : ''} À ${z.to}${z.per}, l'aide a disparu. Les montants sous 15 € par mois ne sont pas versés : le dernier morceau tombe d'un coup.`,
+  },
+  'zone.care': { en: `Daycare gets dearer`, nl: `Opvang wordt duurder`, fr: `La garderie coûte plus cher` },
+  'zoneTitle.care': {
+    en: (z, rate, max, min, two, already) => already ? `Why is it higher up to ${z.to}?` : `Why is it higher between ${z.from} and ${z.to}?`,
+    nl: (z, rate, max, min, two, already) => already ? `Waarom is het hoger tot ${z.to}?` : `Waarom is het hoger tussen ${z.from} en ${z.to}?`,
+    fr: (z, rate, max, min, two, already) => already ? `Pourquoi est-ce plus haut jusqu'à ${z.to} ?` : `Pourquoi est-ce plus haut entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.care': {
+    en: (z, rate, max, min, two, already) => `The daycare fee follows the pay of the whole household. ${already ? `Your partner's pay alone already means a fee.` : `Below ${z.from} daycare is free, then the fee starts at ${min} a month.`} Each extra euro of pay before tax adds ${rate} to it, 11 months a year.${two ? ` Your partner's pay counts too, so this comes at a lower pay for you.` : ''} At ${z.to} you reach the highest fee, ${max} a month, and a raise no longer changes it.`,
+    nl: (z, rate, max, min, two, already) => `De prijs van de opvang volgt het loon van het hele gezin. ${already ? `Door het loon van je partner alleen betaal je al.` : `Onder ${z.from} is opvang gratis, daarna begint de prijs bij ${min} per maand.`} Elke extra euro brutoloon voegt er ${rate} aan toe, 11 maanden per jaar.${two ? ` Het loon van je partner telt ook mee, dus komt dit bij een lager loon voor jou.` : ''} Bij ${z.to} betaal je de hoogste prijs, ${max} per maand, en verandert opslag daar niets meer aan.`,
+    fr: (z, rate, max, min, two, already) => `Le prix de la garderie suit les salaires de tout le foyer. ${already ? `Le salaire de votre conjoint suffit déjà à la rendre payante.` : `Sous ${z.from}, elle est gratuite, puis le prix commence à ${min} par mois.`} Chaque euro brut en plus y ajoute ${rate}, 11 mois par an.${two ? ` Le salaire de votre conjoint compte aussi, donc cela arrive à un salaire plus bas pour vous.` : ''} À ${z.to}, vous payez le prix maximal, ${max} par mois, et une hausse n'y change plus rien.`,
+  },
   'zone.yelMin': { en: `Pension insurance starts`, nl: `Pensioenverzekering begint`, fr: `Début de l'assurance retraite` },
   'zoneTitle.yelMin': { en: z => `Why the peak at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.yelMin': {
@@ -314,9 +339,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Separate taxation`, nl: `Afzonderlijke aanslag`, fr: `Imposition séparée` },
   'tip.joint': {
-    en: `In Finland each partner is taxed alone, so being a couple changes nothing here. One exception: a single parent gets twice the extra amount per child in the tax discount for working.`,
-    nl: `In Finland wordt ieder apart belast, dus een koppel zijn verandert hier niets. Eén uitzondering: een alleenstaande ouder krijgt het dubbele extra bedrag per kind in de belastingkorting voor werkenden.`,
-    fr: `En Finlande, chacun est imposé seul : être en couple ne change rien ici. Une exception : un parent seul reçoit le double du montant par enfant dans la réduction d'impôt pour les travailleurs.`,
+    en: `In Finland each partner is taxed alone, so being a couple doesn't change your tax. One exception: a single parent gets twice the extra amount per child in the tax discount for working. Benefits and daycare fees do look at the pay of the whole household.`,
+    nl: `In Finland wordt ieder apart belast, dus een koppel zijn verandert je belasting niet. Eén uitzondering: een alleenstaande ouder krijgt het dubbele extra bedrag per kind in de belastingkorting voor werkenden. Steun en opvangkosten hangen wel af van het loon van het hele gezin.`,
+    fr: `En Finlande, chacun est imposé seul : être en couple ne change pas votre impôt. Une exception : un parent seul reçoit le double du montant par enfant dans la réduction d'impôt pour les travailleurs. Les aides et le prix de la garderie dépendent, eux, des salaires de tout le foyer.`,
   },
   'tip.size': {
     en: `Your employer pays 0.31% for unemployment insurance on the first €2 509 500 of total wages a year, and 1.23% on the rest. At a bigger employer, your pay falls in "the rest".`,
@@ -416,10 +441,55 @@ window.TAX_STRINGS = {
     fr: `Les taux réduits de 13,5% et 10% (alimentation, restaurants, médicaments, livres, transports) et les dépenses sans TVA, comme le loyer, ne sont pas pris en compte. Le montant réel est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. Gross − contributions − income taxes.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − bijdragen − inkomstenbelastingen.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − impôts sur le revenu.`,
+    en: calc => `What lands in your bank account over the year${calc}. Gross − contributions − income taxes, + benefits you receive and − daycare fees your pay adds, if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − bijdragen − inkomstenbelastingen, + de steun die je krijgt en − de opvangkosten die door je loon stijgen, als je ze meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − impôts sur le revenu, + les aides reçues et − les frais de garde que votre salaire ajoute, si vous les comptez.`,
   },
+
+  // Benefits
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'comp.care': { en: `Daycare fee added by your pay`, nl: `Opvangkosten door je loon`, fr: `Frais de garde dus à votre salaire` },
+  careLost: { en: `Daycare fee added by your pay`, nl: `Opvangkosten door je loon`, fr: `Frais de garde dus à votre salaire` },
+  careReceived: { en: `+ Cheaper daycare`, nl: `+ Goedkopere opvang`, fr: `+ Garderie moins chère` },
+  'opt.seeker': { en: `Partner is a registered jobseeker`, nl: `Partner is ingeschreven als werkzoekende`, fr: `Conjoint inscrit comme demandeur d'emploi` },
+  'ben.at': { en: `Housing allowance (asumistuki)`, nl: `Huurtoeslag (asumistuki)`, fr: `Aide au logement (asumistuki)` },
+  'ben.tt': { en: `Welfare (toimeentulotuki)`, nl: `Bijstand (toimeentulotuki)`, fr: `Aide sociale (toimeentulotuki)` },
+  'tip.paToggle': {
+    en: (rent, ax) => `Adds the housing allowance${ax ? '' : ` and welfare`} that Kela pays to homes with low pay, and shows how they shrink when you earn more. We assume you rent, have no savings and apply for everything. The rent follows your municipality and household: ${rent} a month here.${ax ? ` Åland has its own welfare, which isn't counted.` : ''}`,
+    nl: (rent, ax) => `Telt de huurtoeslag${ax ? '' : ` en de bijstand`} mee die Kela betaalt aan gezinnen met een laag loon, en toont hoe die dalen als je meer verdient. We nemen aan dat je huurt, geen spaargeld hebt en alles aanvraagt. De huur volgt je gemeente en gezin: hier ${rent} per maand.${ax ? ` Åland heeft een eigen bijstand, die niet is meegeteld.` : ''}`,
+    fr: (rent, ax) => `Ajoute l'aide au logement${ax ? '' : ` et l'aide sociale`} que Kela verse aux foyers à bas salaire, et montre comment elles baissent quand vous gagnez plus. On suppose que vous êtes locataire, sans épargne, et que vous demandez tout. Le loyer suit votre commune et votre foyer : ${rent} par mois ici.${ax ? ` Åland a sa propre aide sociale, qui n'est pas comptée.` : ''}`,
+  },
+  'tip.seeker': {
+    en: (pay, half, off, on) => `Off: your partner has no income at all, not even a jobseeker's benefit. Welfare then counts their full living costs, though Kela can cut that part by half (${half} a month) if they don't look for work. On: your partner is registered as looking for full-time work and gets the yleistuki, about ${pay} a month before tax. Your pay doesn't lower it, but it counts as income for welfare and the housing allowance.${off ? ` Here, welfare ends at about ${off} of your pay with the switch off, and ${on} with it on.` : ''}`,
+    nl: (pay, half, off, on) => `Uit: je partner heeft helemaal geen inkomen, ook geen werkloosheidsuitkering. De bijstand telt dan al zijn of haar leefkosten mee, al kan Kela dat deel halveren (${half} per maand) als je partner geen werk zoekt. Aan: je partner is ingeschreven als voltijds werkzoekende en krijgt de yleistuki, ongeveer ${pay} bruto per maand. Je loon verlaagt die niet, maar ze telt als inkomen voor de bijstand en de huurtoeslag.${off ? ` Hier stopt de bijstand bij ongeveer ${off} van jouw loon met de schakelaar uit, en bij ${on} met de schakelaar aan.` : ''}`,
+    fr: (pay, half, off, on) => `Non coché : votre conjoint n'a aucun revenu, pas même une allocation chômage. L'aide sociale compte alors tous ses frais de vie, mais Kela peut réduire cette part de moitié (${half} par mois) s'il ne cherche pas de travail. Coché : votre conjoint est inscrit pour un emploi à temps plein et touche la yleistuki, environ ${pay} brut par mois. Votre salaire ne la réduit pas, mais elle compte comme revenu pour l'aide sociale et l'aide au logement.${off ? ` Ici, l'aide sociale s'arrête à environ ${off} de votre salaire si ce n'est pas coché, et à ${on} si ça l'est.` : ''}`,
+  },
+  'tip.care': {
+    en: (kids, max, min) => `We assume ${kids > 1 ? `your youngest child is 4 and in municipal daycare all day, and the others are 7 to 9 and at school` : `your child is 4 and in municipal daycare all day`}. The fee depends on the pay of the whole household before tax: nothing at first, then ${min} to ${max} a month, 11 months a year. We only count the part your pay adds. With the switch off, no child is in daycare.`,
+    nl: (kids, max, min) => `We nemen aan dat ${kids > 1 ? `je jongste kind 4 is en de hele dag naar de gemeentelijke opvang gaat, en dat de andere 7 tot 9 zijn en naar school gaan` : `je kind 4 is en de hele dag naar de gemeentelijke opvang gaat`}. De prijs hangt af van het brutoloon van het hele gezin: eerst niets, dan ${min} tot ${max} per maand, 11 maanden per jaar. We tellen alleen het deel dat door jouw loon erbij komt. Met de schakelaar uit gaat geen kind naar de opvang.`,
+    fr: (kids, max, min) => `On suppose que ${kids > 1 ? `votre plus jeune enfant a 4 ans et va toute la journée à la garderie municipale, et que les autres ont de 7 à 9 ans et vont à l'école` : `votre enfant a 4 ans et va toute la journée à la garderie municipale`}. Le prix dépend des salaires bruts de tout le foyer : rien au début, puis de ${min} à ${max} par mois, 11 mois par an. On ne compte que la part que votre salaire ajoute. Sans cette option, aucun enfant n'est à la garderie.`,
+  },
+  'tip.careFee': { en: `Fee for the household, per month`, nl: `Prijs voor het gezin, per maand`, fr: `Prix pour le foyer, par mois` },
+  'tip.careYear': { en: m => `Your share, for ${m} months`, nl: m => `Jouw deel, voor ${m} maanden`, fr: m => `Votre part, pour ${m} mois` },
+  'tip.ben': {
+    en: ax => ax ? `The housing allowance pays part of the rent when the household's pay is low. The more you earn before tax, the smaller it gets.` : `Two payments from Kela for households with low pay. The housing allowance pays part of the rent, and shrinks as pay before tax rises. If that and your take-home pay still aren't enough for the living costs set by law, welfare pays the rest.`,
+    nl: ax => ax ? `De huurtoeslag betaalt een deel van de huur als het gezin weinig verdient. Hoe meer je bruto verdient, hoe kleiner ze wordt.` : `Twee betalingen van Kela voor gezinnen met een laag loon. De huurtoeslag betaalt een deel van de huur en daalt als het brutoloon stijgt. Is dat samen met je nettoloon nog niet genoeg voor de leefkosten uit de wet, dan betaalt de bijstand de rest.`,
+    fr: ax => ax ? `L'aide au logement paie une partie du loyer quand le foyer gagne peu. Plus vous gagnez en brut, plus elle baisse.` : `Deux versements de Kela pour les foyers à bas salaire. L'aide au logement paie une partie du loyer et baisse quand le brut monte. Si, avec votre net, cela ne suffit toujours pas pour les frais de vie fixés par la loi, l'aide sociale paie le reste.`,
+  },
+  'tip.benM': {
+    en: (rent, kids) => `For a tenant${rent ? ` paying ${rent} a month` : ''}, with no savings${kids ? ` and children aged 3 to 9` : ''}. You have to apply for both. If nobody in the home has pay, what you would get isn't counted as lost by working.`,
+    nl: (rent, kids) => `Voor een huurder${rent ? ` die ${rent} per maand betaalt` : ''}, zonder spaargeld${kids ? ` en met kinderen van 3 tot 9 jaar` : ''}. Je moet beide zelf aanvragen. Heeft niemand in huis loon, dan telt wat je zou krijgen niet als verloren door te werken.`,
+    fr: (rent, kids) => `Pour un locataire${rent ? ` qui paie ${rent} par mois` : ''}, sans épargne${kids ? ` et avec des enfants de 3 à 9 ans` : ''}. Il faut demander les deux. Si personne n'a de salaire dans le foyer, ce que vous toucheriez n'est pas compté comme perdu en travaillant.`,
+  },
+  'tip.benNeed': { en: `Living costs that welfare counts`, nl: `Leefkosten die de bijstand meetelt`, fr: `Frais de vie pris en compte par l'aide sociale` },
+  'tip.benPay': { en: `take-home pay of the household`, nl: `nettoloon van het gezin`, fr: `revenu net du foyer` },
+  'tip.benKids': { en: `child benefit`, nl: `kinderbijslag`, fr: `allocations familiales` },
+  'tip.benKidsAlone': { en: `child benefit and child support`, nl: `kinderbijslag en alimentatie`, fr: `allocations familiales et pension alimentaire` },
+  'tip.benMonth': { en: `Benefits per month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.benWithout': { en: `without your pay`, nl: `zonder jouw loon`, fr: `sans votre salaire` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
 
   // Rules used
   refEyebrow: {
@@ -556,17 +626,34 @@ window.TAX_STRINGS = {
       `Député <span class="num">7 637 €</span>/mois (7 944 € après 4 ans, 8 393 € après 12), plus une indemnité de frais non imposée de 987 € à 1 809 €. Président de l'Eduskunta 15 315 €.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `10 · Benefits and daycare`, li: [
+      `Housing allowance: <span class="num">70%</span> of (rent up to a limit − your own share). The own share is <span class="num">50%</span> of the household's gross pay above €667 + €94 per adult + €296 per child. Rent limit in the Helsinki region for 1 to 4 people: €563, €808, €1 019, €1 188 a month. Tenants only.`,
+      `Welfare: living costs − take-home pay − other benefits. Per month €578.43 for one person, €665.19 for a single parent, €497.45 for each partner, €375.98, €347.06 and €318.14 for the 1st, 2nd and later children under 10, + rent up to the municipality's limit, water and electricity.`,
+      `Daycare, from August 2026: <span class="num">10.7%</span> of gross household pay above €4 369 (2 people), €5 635 (3) or €6 399 (4), at most €335 a month. Below €32 nothing is charged.`,
+    ] },
+    nl: { h: `10 · Steun en opvang`, li: [
+      `Huurtoeslag: <span class="num">70%</span> van (huur tot een grens − je eigen deel). Het eigen deel is <span class="num">50%</span> van het brutoloon van het gezin boven € 667 + € 94 per volwassene + € 296 per kind. Huurgrens in de regio Helsinki voor 1 tot 4 personen: € 563, € 808, € 1.019, € 1.188 per maand. Alleen voor huurders.`,
+      `Bijstand: leefkosten − nettoloon − andere steun. Per maand € 578,43 voor één persoon, € 665,19 voor een alleenstaande ouder, € 497,45 per partner, € 375,98, € 347,06 en € 318,14 voor het 1e, 2e en elk volgend kind onder 10, + huur tot de grens van de gemeente, water en elektriciteit.`,
+      `Opvang, vanaf augustus 2026: <span class="num">10,7%</span> van het brutoloon van het gezin boven € 4.369 (2 personen), € 5.635 (3) of € 6.399 (4), hoogstens € 335 per maand. Onder € 32 betaal je niets.`,
+    ] },
+    fr: { h: `10 · Aides et garderie`, li: [
+      `Aide au logement : <span class="num">70%</span> de (loyer jusqu'à un plafond − votre part). Votre part est <span class="num">50%</span> du brut du foyer au-delà de 667 € + 94 € par adulte + 296 € par enfant. Plafond de loyer dans la région d'Helsinki pour 1 à 4 personnes : 563 €, 808 €, 1 019 €, 1 188 € par mois. Locataires seulement.`,
+      `Aide sociale : frais de vie − revenu net − autres aides. Par mois 578,43 € pour une personne, 665,19 € pour un parent seul, 497,45 € par conjoint, 375,98 €, 347,06 € et 318,14 € pour le 1er, le 2e et chaque enfant suivant de moins de 10 ans, + loyer jusqu'au plafond de la commune, eau et électricité.`,
+      `Garderie, dès août 2026 : <span class="num">10,7%</span> du brut du foyer au-delà de 4 369 € (2 personnes), 5 635 € (3) ou 6 399 € (4), au plus 335 € par mois. Sous 32 €, rien n'est facturé.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Deductions for travel to work, for paid help at home and for unemployment fund fees (union fees no longer count since 2026). The bigger tax discount for working at 65 and over. Perks like a company car. Housing allowance and child benefit (paid whatever your income).`,
+      `Deductions for travel to work, for paid help at home and for unemployment fund fees (union fees no longer count since 2026). The bigger tax discount for working at 65 and over. Perks like a company car. Child benefit (lapsilisä), which is the same whatever you earn. The jobseeker's benefit of someone who also works part-time, and the home care allowance for parents of a child under 3: both shrink with pay.`,
       `Finland has no minimum wage set by law: the lowest pay is set in sector agreements. Amounts are your final tax for the year, not what is taken monthly using your tax card.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Aftrekken voor woon-werkverkeer, voor betaalde hulp thuis en voor bijdragen aan een werkloosheidskas (vakbondsbijdragen tellen niet meer sinds 2026). De grotere belastingkorting voor werkenden vanaf 65. Voordelen zoals een auto van de zaak. Huurtoeslag en kinderbijslag (betaald wat je ook verdient).`,
+      `Aftrekken voor woon-werkverkeer, voor betaalde hulp thuis en voor bijdragen aan een werkloosheidskas (vakbondsbijdragen tellen niet meer sinds 2026). De grotere belastingkorting voor werkenden vanaf 65. Voordelen zoals een auto van de zaak. Kinderbijslag (lapsilisä), die gelijk blijft wat je ook verdient. De werkloosheidsuitkering van wie ook deeltijds werkt, en de thuiszorgtoelage voor ouders van een kind jonger dan 3: beide dalen met het loon.`,
       `Finland heeft geen wettelijk minimumloon: het laagste loon staat in cao's. De bedragen zijn je definitieve belasting voor het jaar, niet wat er maandelijks wordt afgehouden volgens je belastingkaart.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les déductions pour les trajets domicile-travail, l'aide payée à domicile et les cotisations à une caisse de chômage (les cotisations syndicales ne comptent plus depuis 2026). La réduction plus grande pour les travailleurs de 65 ans et plus. Les avantages comme une voiture de société. L'aide au logement et les allocations familiales (versées quel que soit le revenu).`,
+      `Les déductions pour les trajets domicile-travail, l'aide payée à domicile et les cotisations à une caisse de chômage (les cotisations syndicales ne comptent plus depuis 2026). La réduction plus grande pour les travailleurs de 65 ans et plus. Les avantages comme une voiture de société. Les allocations familiales (lapsilisä), identiques quel que soit le revenu. L'allocation chômage de ceux qui travaillent aussi à temps partiel, et l'allocation de garde à domicile pour un enfant de moins de 3 ans : les deux baissent avec le salaire.`,
       `La Finlande n'a pas de salaire minimum légal : le plus bas salaire est fixé par les conventions collectives. Les montants sont votre impôt définitif de l'année, pas ce qui est retenu chaque mois selon votre carte d'impôt.`,
     ] },
   },
@@ -598,12 +685,53 @@ window.TAX_STRINGS = {
   'src.sava': { en: `Vero: insured person's sickness insurance contribution 2026`, nl: `Vero: ziekteverzekeringsbijdrage 2026`, fr: `Vero : cotisation d'assurance maladie 2026` },
   'src.entDed': { en: `Vero: deduction for entrepreneurs`, nl: `Vero: ondernemersaftrek`, fr: `Vero : déduction d'entrepreneur` },
   'src.vat': { en: `Vero: VAT rates`, nl: `Vero: btw-tarieven`, fr: `Vero : taux de TVA` },
+  'src.at': { en: `Kela: housing allowance`, nl: `Kela: huurtoeslag`, fr: `Kela : aide au logement` },
+  'src.tt': { en: `Kela: how welfare is worked out`, nl: `Kela: berekening van de bijstand`, fr: `Kela : calcul de l'aide sociale` },
+  'src.ttBase': { en: `Kela: welfare amounts for living costs`, nl: `Kela: bijstandsbedragen voor leefkosten`, fr: `Kela : montants de l'aide sociale` },
+  'src.ttRent': { en: `Decree 965/2025: rent limits for welfare`, nl: `Decreet 965/2025: huurgrenzen voor de bijstand`, fr: `Décret 965/2025 : plafonds de loyer de l'aide sociale` },
+  'src.care': { en: `Ministry of Education: daycare fees`, nl: `Ministerie van Onderwijs: prijs van de opvang`, fr: `Ministère de l'Éducation : prix de la garderie` },
+  'src.seeker': { en: `Kela: yleistuki for jobseekers`, nl: `Kela: yleistuki voor werkzoekenden`, fr: `Kela : yleistuki pour demandeurs d'emploi` },
   'src.govPay': { en: `Duunitori: what ministers and MPs earn`, nl: `Duunitori: wat ministers en parlementsleden verdienen`, fr: `Duunitori : ce que gagnent ministres et députés` },
   'src.govCut': { en: `the government's 5% cut`, nl: `de verlaging met 5% van de regering`, fr: `la baisse de 5% du gouvernement` },
   'src.mpPay': { en: `Verkkouutiset: MP fees`, nl: `Verkkouutiset: parlementsvergoedingen`, fr: `Verkkouutiset : indemnités des députés` },
   'src.ceoPay': { en: `Yle: pay of state-company heads`, nl: `Yle: loon van topmensen van staatsbedrijven`, fr: `Yle : revenus des dirigeants d'entreprises publiques` },
 
   // Known gaps
+  'gap.benTenant': {
+    en: `Benefits: we assume a tenant with no savings who applies for everything. Homeowners get no housing allowance since 2025. Savings above €10 000 (€20 000 for two adults) lower it, and from €50 000 nothing is paid. Welfare expects you to use your savings first.`,
+    nl: `Steun: we gaan uit van een huurder zonder spaargeld die alles aanvraagt. Wie een eigen woning heeft, krijgt sinds 2025 geen huurtoeslag. Spaargeld boven € 10.000 (€ 20.000 voor twee volwassenen) verlaagt ze, en vanaf € 50.000 krijg je niets. Voor bijstand moet je eerst je spaargeld gebruiken.`,
+    fr: `Aides : on suppose un locataire sans épargne qui demande tout. Les propriétaires n'ont plus d'aide au logement depuis 2025. Une épargne au-delà de 10 000 € (20 000 € pour deux adultes) la réduit, et dès 50 000 € rien n'est versé. Pour l'aide sociale, il faut d'abord utiliser son épargne.`,
+  },
+  'gap.benRent': {
+    en: `Benefits: the rent is set at the welfare rent limit of your area. In Helsinki, Espoo, Vantaa and Kauniainen that is the exact limit. For the 24 larger towns, and for the rest of the country, it is the middle value of the group. Without a municipality, we use the larger towns. We add Kela's guide amounts for water and electricity. A lower rent means less welfare, and a zone that ends sooner.`,
+    nl: `Steun: de huur staat op de huurgrens van de bijstand in je streek. In Helsinki, Espoo, Vantaa en Kauniainen is dat de exacte grens. Voor de 24 grotere steden, en voor de rest van het land, is het de middelste waarde van de groep. Zonder gemeente nemen we de grotere steden. We tellen Kela's richtbedragen voor water en elektriciteit erbij. Een lagere huur geeft minder bijstand, en een zone die vroeger stopt.`,
+    fr: `Aides : le loyer est fixé au plafond de loyer de l'aide sociale dans votre zone. À Helsinki, Espoo, Vantaa et Kauniainen, c'est le plafond exact. Pour les 24 plus grandes villes, et pour le reste du pays, c'est la valeur médiane du groupe. Sans commune choisie, on prend les plus grandes villes. On ajoute les montants indicatifs de Kela pour l'eau et l'électricité. Un loyer plus bas donne moins d'aide sociale, et une zone plus courte.`,
+  },
+  'gap.benPartner': {
+    en: `Couple with 1 income: unless you use the switch, your partner has no income and isn't a registered jobseeker. That makes the welfare zone longer. In practice Kela asks a partner who can work to register, and most then get about €800 a month before tax.`,
+    nl: `Koppel met 1 inkomen: zonder de schakelaar heeft je partner geen inkomen en is die niet ingeschreven als werkzoekende. Dat maakt de bijstandszone langer. In de praktijk vraagt Kela een partner die kan werken om zich in te schrijven, en meestal krijgt die dan ongeveer € 800 bruto per maand.`,
+    fr: `Couple avec 1 revenu : sauf si vous cochez l'option, votre conjoint n'a aucun revenu et n'est pas inscrit comme demandeur d'emploi. Cela allonge la zone d'aide sociale. En pratique, Kela demande à un conjoint capable de travailler de s'inscrire, et il touche alors le plus souvent environ 800 € brut par mois.`,
+  },
+  'gap.benKids': {
+    en: `Benefits: children are taken as aged 3 to 9. Welfare adds about €42 a month for each child aged 10 to 17. For a single parent we count child support of €197.71 a month per child, the amount Kela pays when the other parent doesn't. More support means less welfare and a slightly higher daycare fee.`,
+    nl: `Steun: we rekenen met kinderen van 3 tot 9 jaar. De bijstand geeft ongeveer € 42 per maand meer voor elk kind van 10 tot 17. Voor een alleenstaande ouder tellen we € 197,71 alimentatie per maand per kind, het bedrag dat Kela betaalt als de andere ouder niet betaalt. Meer alimentatie betekent minder bijstand en iets duurdere opvang.`,
+    fr: `Aides : les enfants ont de 3 à 9 ans. L'aide sociale ajoute environ 42 € par mois pour chaque enfant de 10 à 17 ans. Pour un parent seul, on compte une pension alimentaire de 197,71 € par mois et par enfant, le montant que Kela verse quand l'autre parent ne paie pas. Une pension plus élevée donne moins d'aide sociale et une garderie un peu plus chère.`,
+  },
+  'gap.benYear': {
+    en: `Benefits: welfare uses the amounts in force since 1 March 2026 for the whole year (slightly higher in January and February). Your pay is spread evenly, with the holiday bonus. In real life welfare is worked out month by month, and you only report a raise for the housing allowance once it reaches €400 a month, so the loss often comes later. Doctor's bills and home insurance, which welfare can also cover, are left out.`,
+    nl: `Steun: de bijstand gebruikt de bedragen die sinds 1 maart 2026 gelden voor het hele jaar (in januari en februari iets hoger). Je loon is gelijk verdeeld, met het vakantiegeld. In het echt wordt bijstand maand per maand berekend, en voor de huurtoeslag meld je opslag pas vanaf € 400 per maand, dus komt het verlies vaak later. Doktersrekeningen en woningverzekering, die de bijstand ook kan betalen, ontbreken.`,
+    fr: `Aides : l'aide sociale utilise pour toute l'année les montants en vigueur depuis le 1er mars 2026 (un peu plus élevés en janvier et février). Votre salaire est réparti également, prime de vacances comprise. En réalité, l'aide sociale se calcule mois par mois, et pour l'aide au logement on ne déclare une hausse qu'à partir de 400 € par mois : la perte arrive donc souvent plus tard. Les frais médicaux et l'assurance habitation, que l'aide sociale peut aussi couvrir, sont omis.`,
+  },
+  'gap.benAland': {
+    en: `Åland: the housing allowance uses Åland's own formula. Welfare there is run by Åland itself. We couldn't confirm its amounts, so it isn't counted, and the lowest salaries look better off for a raise than they are.`,
+    nl: `Åland: de huurtoeslag gebruikt de eigen formule van Åland. De bijstand wordt er door Åland zelf geregeld. We konden de bedragen niet bevestigen, dus is die niet meegeteld. Bij de laagste lonen lijkt opslag daardoor meer op te leveren dan in het echt.`,
+    fr: `Åland : l'aide au logement suit la formule propre à Åland. L'aide sociale y est gérée par Åland. Nous n'avons pas pu confirmer ses montants, elle n'est donc pas comptée : aux plus bas salaires, une hausse paraît rapporter plus qu'en réalité.`,
+  },
+  'gap.careYear': {
+    en: `Daycare: the amounts in force since 1 August 2026 are used for the whole year. Until July the highest fee was €311, and the fee started at an income about 7% lower. Only one child is in daycare. A second one would cost 40% of the first, so a raise would cost a bit more. Private daycare and shorter days are priced differently.`,
+    nl: `Opvang: de bedragen die sinds 1 augustus 2026 gelden, zijn voor het hele jaar gebruikt. Tot juli was de hoogste prijs € 311, en begon de prijs bij een inkomen dat ongeveer 7% lager lag. Er gaat maar één kind naar de opvang. Een tweede kost 40% van het eerste, dus zou opslag iets meer kosten. Privéopvang en kortere dagen hebben andere prijzen.`,
+    fr: `Garderie : les montants en vigueur depuis le 1er août 2026 sont utilisés pour toute l'année. Jusqu'en juillet, le prix maximal était de 311 €, et il commençait à un revenu environ 7% plus bas. Un seul enfant est à la garderie. Un deuxième coûterait 40% du premier, et une hausse coûterait donc un peu plus. La garde privée et les journées plus courtes ont d'autres prix.`,
+  },
   'gap.next': {
     en: `From 2027: the tax discount for working rises to €3 660, the entrepreneur deduction to 5.5%, and the employee's unemployment contribution falls to 0.74%. Not used here. A pension income tied to real freelance income is planned for 2028.`,
     nl: `Vanaf 2027: de belastingkorting voor werkenden stijgt naar € 3.660, de ondernemersaftrek naar 5,5%, en de werkloosheidsbijdrage van de werknemer daalt naar 0,74%. Hier niet gebruikt. Een pensioeninkomen dat aan het echte inkomen van zelfstandigen vasthangt, is gepland voor 2028.`,
@@ -655,9 +783,9 @@ window.TAX_STRINGS = {
     fr: `12,5 mois compte la prime de vacances (lomaraha) comme un demi-mois de salaire. Le vrai montant dépend de votre convention collective et des jours de congé acquis.`,
   },
   'gap.onlyWage': {
-    en: `We assume your salary is your only income. Income from savings, benefits or a second job would change the Yle tax, the basic tax-free amount and the tax discount for working.`,
-    nl: `We nemen aan dat je loon je enige inkomen is. Inkomen uit spaargeld, uitkeringen of een tweede job zou de Yle-belasting, het belastingvrije basisbedrag en de belastingkorting voor werkenden veranderen.`,
-    fr: `On suppose que votre salaire est votre seul revenu. Des revenus d'épargne, des prestations ou un second emploi changeraient la taxe Yle, le montant de base non imposé et la réduction pour les travailleurs.`,
+    en: `We assume your salary is your only income. Income from savings, a pension or a second job would change the Yle tax, the basic tax-free amount and the tax discount for working.`,
+    nl: `We nemen aan dat je loon je enige inkomen is. Inkomen uit spaargeld, een pensioen of een tweede job zou de Yle-belasting, het belastingvrije basisbedrag en de belastingkorting voor werkenden veranderen.`,
+    fr: `On suppose que votre salaire est votre seul revenu. Des revenus d'épargne, une pension ou un second emploi changeraient la taxe Yle, le montant de base non imposé et la réduction pour les travailleurs.`,
   },
   'gap.check': {
     en: `For a single person with no children, at 7.57% municipal tax and 1.38% church tax, the net matches the Veronmaksajat 2026 table to the euro at every salary in it. Children, couples and Åland weren't checked against an official calculator.`,
@@ -665,9 +793,9 @@ window.TAX_STRINGS = {
     fr: `Pour une personne seule sans enfant, à 7,57% d'impôt communal et 1,38% d'impôt d'Église, le net correspond à l'euro près au tableau Veronmaksajat 2026, à chaque salaire du tableau. Enfants, couples et Åland n'ont pas été vérifiés avec un simulateur officiel.`,
   },
   'gap.notIncl': {
-    en: `Other deductions and benefits (travel to work, help at home, unemployment fund, perks, housing allowance, child benefit) are left out: see "What's not included".`,
-    nl: `Andere aftrekken en uitkeringen (woon-werkverkeer, hulp thuis, werkloosheidskas, voordelen in natura, huurtoeslag, kinderbijslag) zijn weggelaten: zie "Wat niet is meegerekend".`,
-    fr: `Les autres déductions et prestations (trajets, aide à domicile, caisse de chômage, avantages en nature, aide au logement, allocations familiales) sont omises : voir « Ce qui n'est pas inclus ».`,
+    en: `Other deductions and benefits (travel to work, help at home, unemployment fund, perks, unemployment benefit for part-time workers, home care allowance) are left out: see "What's not included".`,
+    nl: `Andere aftrekken en uitkeringen (woon-werkverkeer, hulp thuis, werkloosheidskas, voordelen in natura, werkloosheidsuitkering bij deeltijds werk, thuiszorgtoelage) zijn weggelaten: zie "Wat niet is meegerekend".`,
+    fr: `Les autres déductions et prestations (trajets, aide à domicile, caisse de chômage, avantages en nature, chômage des travailleurs à temps partiel, allocation de garde à domicile) sont omises : voir « Ce qui n'est pas inclus ».`,
   },
   'gap.wages': {
     en: `Median (€3 739: half of full-time workers earn more, half less) and average (€4 201) monthly pay are total full-time earnings for 2025, without the holiday bonus. 2026 levels will be higher.`,

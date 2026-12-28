@@ -29,6 +29,8 @@ window.TAX_STRINGS = {
   cadre: { en: `I rent my home (rent deduction)`, nl: `Ik huur mijn woning (huuraftrek)`, fr: `Je loue mon logement (déduction de loyer)` },
   hfLabel: { en: `Housing fund rate, each side`, nl: `Bijdrage woningfonds, per kant`, fr: `Taux du fonds de logement, de chaque côté` },
   vatStandard: { en: `(China's standard rate is 13%)`, nl: `(het Chinese normale tarief is 13%)`, fr: `(le taux normal chinois est de 13%)` },
+  'opt.dibao': { en: `Count dibao (Shanghai registration)`, nl: `Dibao meetellen (registratie in Shanghai)`, fr: `Compter le dibao (inscription à Shanghai)` },
+  'opt.rentsub': { en: `Count the rent subsidy (Beijing registration)`, nl: `Huursubsidie meetellen (registratie in Peking)`, fr: `Compter l'aide au loyer (inscription à Pékin)` },
 
   // Minister mode
   ministerOn: { en: `💼 I AM A LEADER`, nl: `💼 IK BEN LEIDER`, fr: `💼 JE SUIS DIRIGEANT` },
@@ -95,6 +97,28 @@ window.TAX_STRINGS = {
   'src.pol.cmccChair': { en: `China Mobile annual report 2025, note 11`, nl: `Jaarverslag China Mobile 2025, toelichting 11`, fr: `Rapport annuel 2025 de China Mobile, note 11` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
+  'zone.dibao': { en: `Dibao shrinks`, nl: `Dibao krimpt`, fr: `Le dibao diminue` },
+  'zoneTitle.dibao': {
+    en: z => `Why does work bring in almost nothing up to ${z.to}?`,
+    nl: z => `Waarom levert werken bijna niets op tot ${z.to}?`,
+    fr: z => `Pourquoi travailler ne rapporte-t-il presque rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.dibao': {
+    en: (z, need, keep, min, two, hf) => `Dibao tops your household up to ${need} a month. It counts all pay after tax and social insurance${two ? ', your partner\'s too' : ''}, so each extra yuan you take home takes one off the aid. There is one exception: once your pay reaches the minimum wage of ${min}, ${keep} of it no longer counts. That is why the line dips there.${hf ? ' Only your housing fund still grows with a raise.' : ''} Past ${z.to}${z.per} the aid is gone and you keep your raises again.`,
+    nl: (z, need, keep, min, two, hf) => `Dibao vult het inkomen van je gezin aan tot ${need} per maand. Al het loon na belasting en sociale verzekering telt mee${two ? ', ook dat van je partner' : ''}, dus elke yuan die je extra overhoudt, gaat van de steun af. Er is één uitzondering: zodra je loon het minimumloon van ${min} haalt, telt ${keep} ervan niet meer mee. Daarom zakt de lijn daar even.${hf ? ' Alleen je woningfonds groeit nog bij opslag.' : ''} Voorbij ${z.to}${z.per} is de steun weg en hou je je opslag weer.`,
+    fr: (z, need, keep, min, two, hf) => `Le dibao complète les revenus de votre foyer jusqu'à ${need} par mois. Il compte toute la paie après impôt et assurance sociale${two ? ', celle de votre partenaire aussi' : ''} : chaque yuan net en plus retire donc un yuan d'aide. Une exception : dès que votre paie atteint le salaire minimum de ${min}, ${keep} n'en sont plus comptés. C'est pourquoi la ligne plonge à cet endroit.${hf ? ' Seul votre fonds de logement grossit encore avec une hausse.' : ''} Au-delà de ${z.to}${z.per}, l'aide a disparu et vous gardez de nouveau vos hausses.`,
+  },
+  'zone.rentsub': { en: `Rent subsidy steps`, nl: `Stappen huursubsidie`, fr: `Paliers de l'aide au loyer` },
+  'zoneTitle.rentsub': {
+    en: z => `Why does a raise cost so much up to ${z.to}?`,
+    nl: z => `Waarom kost opslag zo veel tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle autant jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.rentsub': {
+    en: (z, first, n, last, limit, size, two) => `Beijing pays part of the rent for registered households without a home of their own. The amount depends on income per person after tax and contributions, and it drops ${n > 1 ? `in ${n} steps` : 'in one step'}, each time all at once. ${n > 1 ? `It starts at ${first} a month here. The last step is` : 'That step is'} the hardest: above ${limit} per person (${size} in your household) you lose the last ${last} a month. A small raise that crosses a step leaves you with less money than before.${two ? ' Your partner\'s pay counts too.' : ''}`,
+    nl: (z, first, n, last, limit, size, two) => `Peking betaalt een deel van de huur voor geregistreerde gezinnen zonder eigen woning. Het bedrag hangt af van het inkomen per persoon na belasting en bijdragen, en het daalt ${n > 1 ? `in ${n} stappen` : 'in één stap'}, telkens in één keer. ${n > 1 ? `Hier begint het bij ${first} per maand. De laatste stap is` : 'Die stap is'} de zwaarste: boven ${limit} per persoon (${size} in je gezin) verlies je de laatste ${last} per maand. Met een kleine opslag over zo'n stap hou je minder over dan ervoor.${two ? ' Het loon van je partner telt ook mee.' : ''}`,
+    fr: (z, first, n, last, limit, size, two) => `Pékin paie une partie du loyer des foyers inscrits qui n'ont pas de logement à eux. Le montant dépend du revenu par personne après impôt et cotisations, et il baisse ${n > 1 ? `en ${n} paliers` : 'en un palier'}, chaque fois d'un coup. ${n > 1 ? `Il part ici de ${first} par mois. Le dernier palier est` : 'Ce palier est'} le plus dur : au-dessus de ${limit} par personne (${size} dans votre foyer), vous perdez les derniers ${last} par mois. Une petite hausse qui franchit un palier vous laisse avec moins d'argent qu'avant.${two ? ' La paie de votre partenaire compte aussi.' : ''}`,
+  },
 
   // Chart zones
   'zone.floor': {
@@ -415,15 +439,20 @@ window.TAX_STRINGS = {
     fr: (k, lim) => k === 'gt' ? `Cinq tranches de 5% à 35% sur le bénéfice imposable de l'année. L'impôt sur les premiers ${lim} est réduit de moitié jusqu'à fin 2027.` : `Les sept mêmes tranches qu'un salaire, de 3% à 45%, sur le revenu imposable de l'année. Ce que les clients ont retenu d'avance est réglé dans la déclaration annuelle.`,
   },
   'f.tip.net': {
-    en: `What you keep over the year: turnover minus your social insurance and income tax.`,
-    nl: `Wat je over het jaar overhoudt: omzet min je sociale verzekering en inkomstenbelasting.`,
-    fr: `Ce que vous gardez sur l'année : chiffre d'affaires moins votre assurance sociale et l'impôt.`,
+    en: `What you keep over the year: turnover minus your social insurance and income tax, plus the benefits you switch on.`,
+    nl: `Wat je over het jaar overhoudt: omzet min je sociale verzekering en inkomstenbelasting, plus de steun die je aanzet.`,
+    fr: `Ce que vous gardez sur l'année : chiffre d'affaires moins votre assurance sociale et l'impôt, plus les aides que vous activez.`,
   },
 
   // Tax components
   'comp.er': { en: `Employer social insurance`, nl: `Sociale verzekering werkgever`, fr: `Assurance sociale patronale` },
   'comp.ee': { en: `Your social insurance`, nl: `Jouw sociale verzekering`, fr: `Votre assurance sociale` },
   'comp.ir': { en: `Income tax (IIT)`, nl: `Inkomstenbelasting (IIT)`, fr: `Impôt sur le revenu (IIT)` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  'ben.dibao': { en: `Dibao (minimum living guarantee)`, nl: `Dibao (gegarandeerd levensminimum)`, fr: `Dibao (minimum vital garanti)` },
+  'ben.rentsub': { en: `Beijing rent subsidy`, nl: `Huursubsidie van Peking`, fr: `Aide au loyer de Pékin` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
   'comp.hf': { en: `Housing fund (your account)`, nl: `Woningfonds (je eigen rekening)`, fr: `Fonds de logement (votre compte)` },
   'bd.hfEe': { en: `Housing fund, your part`, nl: `Woningfonds, jouw deel`, fr: `Fonds de logement, votre part` },
   'bd.hfEr': { en: `Housing fund, employer part`, nl: `Woningfonds, deel werkgever`, fr: `Fonds de logement, part patronale` },
@@ -442,9 +471,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Couples never file together in China. Your partner's pay only matters for shared tax breaks. For each child, one parent takes the full CN¥2,000 a month, or both take half. The rent break goes to one of you if you work in the same city. The page tries every split and keeps the best one. If your partner could already use the breaks alone, your work adds no new saving, or only the difference.`,
-    nl: `Koppels doen in China nooit samen aangifte. Het loon van je partner telt alleen voor de gedeelde belastingvoordelen. Per kind neemt één ouder de volle CN¥ 2.000 per maand, of allebei de helft. Het voordeel voor huur gaat naar één van jullie als jullie in dezelfde stad werken. De pagina probeert elke verdeling en houdt de beste. Kon je partner de voordelen al alleen gebruiken, dan levert jouw werk geen nieuwe besparing op, of enkel het verschil.`,
-    fr: `En Chine, les couples ne déclarent jamais ensemble. La paie de votre partenaire ne compte que pour les avantages partagés. Pour chaque enfant, un parent prend les 2 000 CN¥ par mois en entier, ou chacun la moitié. L'avantage pour le loyer va à un seul de vous deux si vous travaillez dans la même ville. La page essaie chaque partage et garde le meilleur. Si votre partenaire pouvait déjà utiliser ces avantages, votre travail n'apporte pas d'économie en plus, ou seulement la différence.`,
+    en: `Couples never file together in China. Your partner's pay only matters for shared tax breaks and for the benefits you can switch on. For each child, one parent takes the full CN¥2,000 a month, or both take half. The rent break goes to one of you if you work in the same city. The page tries every split and keeps the best one. If your partner could already use the breaks alone, your work adds no new saving, or only the difference.`,
+    nl: `Koppels doen in China nooit samen aangifte. Het loon van je partner telt alleen voor de gedeelde belastingvoordelen en voor de steun die je kunt aanzetten. Per kind neemt één ouder de volle CN¥ 2.000 per maand, of allebei de helft. Het voordeel voor huur gaat naar één van jullie als jullie in dezelfde stad werken. De pagina probeert elke verdeling en houdt de beste. Kon je partner de voordelen al alleen gebruiken, dan levert jouw werk geen nieuwe besparing op, of enkel het verschil.`,
+    fr: `En Chine, les couples ne déclarent jamais ensemble. La paie de votre partenaire ne compte que pour les avantages partagés et pour les aides que vous pouvez activer. Pour chaque enfant, un parent prend les 2 000 CN¥ par mois en entier, ou chacun la moitié. L'avantage pour le loyer va à un seul de vous deux si vous travaillez dans la même ville. La page essaie chaque partage et garde le meilleur. Si votre partenaire pouvait déjà utiliser ces avantages, votre travail n'apporte pas d'économie en plus, ou seulement la différence.`,
   },
   'tip.reg': {
     en: `Each city sets the lowest and highest pay that social insurance is charged on (60% and 300% of the local average wage), plus limits for the housing fund. Beijing: CN¥7,270 to CN¥36,348 from July 2026. Shanghai: CN¥7,546 to CN¥37,731, also from July 2026. The rates are about the same: 10.5% for you, about 26% for your employer. Other cities differ; Shenzhen and Guangzhou use lower amounts.`,
@@ -461,6 +490,38 @@ window.TAX_STRINGS = {
     nl: amt => `Huur je in een provinciehoofdstad of een grote stad zoals Peking of Shanghai, dan is ${amt} per maand van je inkomen belastingvrij (minder in kleinere steden). Je kunt het niet combineren met het voordeel van CN¥ 1.000 per maand voor hypotheekrente.`,
     fr: amt => `Si vous louez dans une capitale de province ou une grande ville comme Pékin ou Shanghai, ${amt} par mois de votre revenu sont exonérés (moins dans les petites villes). Ce n'est pas cumulable avec l'avantage de 1 000 CN¥ par mois pour les intérêts d'emprunt.`,
   },
+  'tip.paToggle': {
+    en: `One benefit you can add below: dibao, the minimum living guarantee, in Shanghai, or the rent subsidy in Beijing. They aren't taxes, but they shrink when you earn more. They start switched off, because they are only for people whose household registration (hukou) is in that city. Most people who moved there for work get nothing.`,
+    nl: `Eén soort steun die je hieronder kunt meetellen: dibao, het gegarandeerde levensminimum, in Shanghai, of de huursubsidie in Peking. Het zijn geen belastingen, maar ze krimpen als je meer verdient. Ze staan eerst uit, omdat ze alleen zijn voor wie met zijn huishouden in die stad geregistreerd is (hukou). De meeste mensen die er voor werk naartoe verhuisden, krijgen niets.`,
+    fr: `Une aide que vous pouvez ajouter ci-dessous : le dibao, le minimum vital garanti, à Shanghai, ou l'aide au loyer à Pékin. Ce ne sont pas des impôts, mais elles baissent quand vous gagnez plus. Elles sont désactivées au départ, car elles sont réservées aux personnes dont le foyer est inscrit (hukou) dans cette ville. La plupart de ceux qui y sont venus travailler n'ont rien.`,
+  },
+  'tip.dibao': {
+    en: (need, keep, min) => `Your household gets ${need} a month minus its pay after tax and social insurance: CN¥1,690 per adult and CN¥2,200 per child, since July 2026. If you earn at least the minimum wage (${min}), ${keep} of your pay is left out. Only for people registered in Shanghai, with less than about CN¥40,000 to CN¥49,000 of savings per person.`,
+    nl: (need, keep, min) => `Je gezin krijgt ${need} per maand min het loon na belasting en sociale verzekering: CN¥ 1.690 per volwassene en CN¥ 2.200 per kind, sinds juli 2026. Verdien je minstens het minimumloon (${min}), dan telt ${keep} van je loon niet mee. Alleen voor wie in Shanghai geregistreerd is, met minder dan ongeveer CN¥ 40.000 tot CN¥ 49.000 spaargeld per persoon.`,
+    fr: (need, keep, min) => `Votre foyer reçoit ${need} par mois moins sa paie après impôt et assurance sociale : 1 690 CN¥ par adulte et 2 200 CN¥ par enfant, depuis juillet 2026. Si vous gagnez au moins le salaire minimum (${min}), ${keep} de votre paie ne comptent pas. Seulement pour les personnes inscrites à Shanghai, avec moins de 40 000 à 49 000 CN¥ d'épargne par personne environ.`,
+  },
+  'tip.rentsub': {
+    en: limit => `For households registered in Beijing's urban area that rent on the open market and own no home there. It pays CN¥1,000 to CN¥1,900 a month for one or two people and CN¥1,200 to CN¥2,500 for three or more, by income per person. Above ${limit} per person there is nothing. We assume your rent is at least as high as the subsidy.`,
+    nl: limit => `Voor gezinnen die in het stedelijke deel van Peking geregistreerd zijn, op de vrije markt huren en er geen woning bezitten. Je krijgt CN¥ 1.000 tot CN¥ 1.900 per maand voor één of twee personen en CN¥ 1.200 tot CN¥ 2.500 voor drie of meer, volgens het inkomen per persoon. Boven ${limit} per persoon krijg je niets. We nemen aan dat je huur minstens zo hoog is als de subsidie.`,
+    fr: limit => `Pour les foyers inscrits en zone urbaine de Pékin, qui louent sur le marché libre et n'y possèdent aucun logement. Elle verse 1 000 à 1 900 CN¥ par mois pour une ou deux personnes et 1 200 à 2 500 CN¥ pour trois ou plus, selon le revenu par personne. Au-dessus de ${limit} par personne, il n'y a rien. On suppose que votre loyer est au moins égal à l'aide.`,
+  },
+  'tip.benDibao': {
+    en: `Tops a registered Shanghai household up to a fixed amount per person, each month.`,
+    nl: `Vult het inkomen van een geregistreerd gezin in Shanghai elke maand aan tot een vast bedrag per persoon.`,
+    fr: `Complète chaque mois les revenus d'un foyer inscrit à Shanghai jusqu'à un montant fixe par personne.`,
+  },
+  'tip.benRent': {
+    en: `Helps a registered Beijing household without a home of its own to pay the rent. The amount drops in steps as income per person rises.`,
+    nl: `Helpt een geregistreerd gezin in Peking zonder eigen woning om de huur te betalen. Het bedrag daalt in stappen als het inkomen per persoon stijgt.`,
+    fr: `Aide un foyer inscrit à Pékin, sans logement à lui, à payer son loyer. Le montant baisse par paliers quand le revenu par personne monte.`,
+  },
+  'tip.benNeed': { en: `Amount set for your household`, nl: `Bedrag vastgelegd voor je gezin`, fr: `Montant fixé pour votre foyer` },
+  'tip.benNet': { en: `Household pay after tax and contributions`, nl: `Gezinsloon na belasting en bijdragen`, fr: `Paie du foyer après impôt et cotisations` },
+  'tip.benKept': { en: `Pay that doesn't count`, nl: `Loon dat niet meetelt`, fr: `Paie non prise en compte` },
+  'tip.benHead': { en: n => `Income per person (${n} in the home)`, nl: n => `Inkomen per persoon (${n} in huis)`, fr: n => `Revenu par personne (${n} dans le foyer)` },
+  'tip.benMonth': { en: `Benefit per month`, nl: `Steun per maand`, fr: `Aide par mois` },
+  'tip.benWithout': { en: `Same, without your pay`, nl: `Zelfde, zonder jouw loon`, fr: `Idem, sans votre paie` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
   'tip.hfRule': {
     en: `You and your employer each pay the same rate, between 5% and 12%; the employer picks it. Beijing employers often use 12%, Shanghai ones 7% (plus up to 5% into an extra fund).`,
     nl: `Jij en je werkgever betalen elk hetzelfde tarief, tussen 5% en 12%; de werkgever kiest het. Werkgevers in Peking nemen vaak 12%, in Shanghai 7% (plus tot 5% in een extra fonds).`,
@@ -514,9 +575,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation, l'eau, les livres et les transports sont à 9% et beaucoup de services à 6%. On applique quand même 13% à toutes vos dépenses : c'est donc un maximum.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus your social insurance, minus your housing fund, minus income tax.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min je sociale verzekering, min je woningfonds, min inkomstenbelasting.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins votre assurance sociale, moins votre fonds de logement, moins l'impôt sur le revenu.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus your social insurance, minus your housing fund, minus income tax, plus the benefits you switch on.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min je sociale verzekering, min je woningfonds, min inkomstenbelasting, plus de steun die je aanzet.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins votre assurance sociale, moins votre fonds de logement, moins l'impôt sur le revenu, plus les aides que vous activez.`,
   },
 
   // Rules used
@@ -564,62 +625,76 @@ window.TAX_STRINGS = {
     nl: { h: `5 · Eindejaarsbonus`, li: [`Tot 31 december 2027 mag een jaarlijkse bonus apart belast worden. Deel hem door 12 en zoek het tarief van dat bedrag in de maandtabel (3% tot CN¥ 3.000 per maand, tot 45% boven CN¥ 80.000). Pas dat tarief toe op de hele bonus, min een vast bedrag uit dezelfde tabel. De goedkoopste optie wordt gebruikt.`] },
     fr: { h: `5 · Prime de fin d'année`, li: [`Jusqu'au 31 décembre 2027, une prime annuelle peut être imposée à part. On la divise par 12 et on cherche le taux de ce montant dans le barème mensuel (3% jusqu'à 3 000 CN¥ par mois, jusqu'à 45% au-delà de 80 000 CN¥). On applique ce taux à toute la prime, moins un montant fixe du même barème. L'option la moins chère est retenue.`] },
   },
+  'ref.ben': {
+    en: { h: `6 · Benefits that shrink with pay (off by default)`, li: [
+      `Shanghai dibao: <span class="num">CN¥1,690</span> a month per adult and <span class="num">CN¥2,200</span> per child, minus household pay after tax and social insurance. <span class="num">CN¥870</span> of each worker's pay is left out from the minimum wage of CN¥2,740 up.`,
+      `Beijing rent subsidy by monthly income per person, for 1 or 2 people and for 3 or more: up to CN¥2,700 <span class="num">CN¥1,900 / 2,500</span>, CN¥3,200 <span class="num">CN¥1,600 / 2,000</span>, CN¥3,700 <span class="num">CN¥1,300 / 1,500</span>, CN¥4,200 <span class="num">CN¥1,000 / 1,200</span>.`,
+    ] },
+    nl: { h: `6 · Steun die krimpt met je loon (standaard uit)`, li: [
+      `Dibao in Shanghai: <span class="num">CN¥ 1.690</span> per maand per volwassene en <span class="num">CN¥ 2.200</span> per kind, min het gezinsloon na belasting en sociale verzekering. Van elke werker telt <span class="num">CN¥ 870</span> loon niet mee vanaf het minimumloon van CN¥ 2.740.`,
+      `Huursubsidie in Peking volgens het maandinkomen per persoon, voor 1 of 2 personen en voor 3 of meer: tot CN¥ 2.700 <span class="num">CN¥ 1.900 / 2.500</span>, CN¥ 3.200 <span class="num">CN¥ 1.600 / 2.000</span>, CN¥ 3.700 <span class="num">CN¥ 1.300 / 1.500</span>, CN¥ 4.200 <span class="num">CN¥ 1.000 / 1.200</span>.`,
+    ] },
+    fr: { h: `6 · Aides qui baissent avec la paie (désactivées par défaut)`, li: [
+      `Dibao à Shanghai : <span class="num">1 690 CN¥</span> par mois et par adulte et <span class="num">2 200 CN¥</span> par enfant, moins la paie du foyer après impôt et assurance sociale. <span class="num">870 CN¥</span> de la paie de chaque travailleur ne comptent pas à partir du salaire minimum de 2 740 CN¥.`,
+      `Aide au loyer à Pékin selon le revenu mensuel par personne, pour 1 ou 2 personnes et pour 3 ou plus : jusqu'à 2 700 CN¥ <span class="num">1 900 / 2 500 CN¥</span>, 3 200 CN¥ <span class="num">1 600 / 2 000 CN¥</span>, 3 700 CN¥ <span class="num">1 300 / 1 500 CN¥</span>, 4 200 CN¥ <span class="num">1 000 / 1 200 CN¥</span>.`,
+    ] },
+  },
   'ref.fl': {
-    en: { h: `6 · Freelancers`, li: [
+    en: { h: `7 · Freelancers`, li: [
       `Social insurance paid by yourself, on the lowest base: <span class="num">CN¥2,120.38</span> a month in Beijing (pension 20% and unemployment 1% of CN¥7,270, plus CN¥593.68 for health), <span class="num">CN¥2,263.80</span> in Shanghai (30% of CN¥7,546).`,
       `Independent: fees minus <span class="num">20%</span> for costs, then the same tax-free amounts and the same scale as a salary.`,
       `Sole trader: taxable profit up to CN¥30,000 at <span class="num">5%</span>, to CN¥90,000 at 10%, to CN¥300,000 at 20%, to CN¥500,000 at 30%, above that <span class="num">35%</span>. The tax on the first CN¥2 million is cut by half until 31 December 2027.`,
     ] },
-    nl: { h: `6 · Zelfstandigen`, li: [
+    nl: { h: `7 · Zelfstandigen`, li: [
       `Sociale verzekering die je zelf betaalt, op de laagste basis: <span class="num">CN¥ 2.120,38</span> per maand in Peking (pensioen 20% en werkloosheid 1% van CN¥ 7.270, plus CN¥ 593,68 voor ziekte), <span class="num">CN¥ 2.263,80</span> in Shanghai (30% van CN¥ 7.546).`,
       `Zelfstandige: inkomsten min <span class="num">20%</span> voor kosten, daarna dezelfde belastingvrije bedragen en dezelfde schaal als voor loon.`,
       `Eenmanszaak: belastbare winst tot CN¥ 30.000 aan <span class="num">5%</span>, tot CN¥ 90.000 aan 10%, tot CN¥ 300.000 aan 20%, tot CN¥ 500.000 aan 30%, daarboven <span class="num">35%</span>. De belasting op de eerste CN¥ 2 miljoen is gehalveerd tot 31 december 2027.`,
     ] },
-    fr: { h: `6 · Indépendants`, li: [
+    fr: { h: `7 · Indépendants`, li: [
       `Assurance sociale payée par vous-même, sur la base la plus basse : <span class="num">2 120,38 CN¥</span> par mois à Pékin (retraite 20% et chômage 1% de 7 270 CN¥, plus 593,68 CN¥ pour la maladie), <span class="num">2 263,80 CN¥</span> à Shanghai (30% de 7 546 CN¥).`,
       `Indépendant : honoraires moins <span class="num">20%</span> pour frais, puis les mêmes montants exonérés et le même barème qu'un salaire.`,
       `Entrepreneur individuel : bénéfice imposable jusqu'à 30 000 CN¥ à <span class="num">5%</span>, jusqu'à 90 000 CN¥ à 10%, jusqu'à 300 000 CN¥ à 20%, jusqu'à 500 000 CN¥ à 30%, au-delà <span class="num">35%</span>. L'impôt sur les 2 premiers millions de CN¥ est réduit de moitié jusqu'au 31 décembre 2027.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `Standard rate <span class="num">13%</span>, applied to all of your net pay as if you spent all of it.`,
       `The VAT hidden in a price = price × r / (100 + r). At 13% that is 13 / 113 = <span class="num">11.50%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">13%</span>, toegepast op je hele nettoloon alsof je het helemaal uitgeeft.`,
       `De btw verstopt in een prijs = prijs × r / (100 + r). Bij 13% is dat 13 / 113 = <span class="num">11,50%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">13%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 13%, cela fait 13 / 113 = <span class="num">11,50%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · State leaders`, li: [
+    en: { h: `9 · State leaders`, li: [
       `President and Premier: <span class="num">CN¥11,385</span> a month of base pay since the 2015 reform, the last amount made public. Taxed like any salary.`,
       `Bosses of big state-owned companies: pay capped since 2015; China Mobile's CEO got CN¥625,000 for 2025.`,
     ] },
-    nl: { h: `8 · Staatsleiders`, li: [
+    nl: { h: `9 · Staatsleiders`, li: [
       `President en premier: <span class="num">CN¥ 11.385</span> per maand basisloon sinds de hervorming van 2015, het laatste bedrag dat bekend werd gemaakt. Belast zoals elk loon.`,
       `Bazen van grote staatsbedrijven: loon begrensd sinds 2015; de CEO van China Mobile kreeg CN¥ 625.000 voor 2025.`,
     ] },
-    fr: { h: `8 · Dirigeants de l'État`, li: [
+    fr: { h: `9 · Dirigeants de l'État`, li: [
       `Président et Premier ministre : <span class="num">11 385 CN¥</span> par mois de traitement de base depuis la réforme de 2015, le dernier montant rendu public. Imposés comme tout salaire.`,
       `Patrons des grandes entreprises publiques : paie plafonnée depuis 2015 ; le directeur général de China Mobile a reçu 625 000 CN¥ pour 2025.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Other cities' amounts and rates; the national childcare payment of CN¥3,600 a year per child under 3 (paid whatever you earn); the tax breaks for serious illness, adult education and home loans; private pension accounts (up to CN¥12,000 tax-free) and company pension plans.`,
+      `Dibao in Beijing, public rental housing and its rent subsidy, help with medical bills and school costs; other cities' amounts and rates; the national childcare payment of CN¥3,600 a year per child under 3 (paid whatever you earn); the tax breaks for serious illness, adult education and home loans; private pension accounts (up to CN¥12,000 tax-free) and company pension plans.`,
       `Tax-free allowances for foreigners (housing, school) and the 15% tax limit in the Greater Bay Area. The figures are the year's tax for the same pay every month at one employer. Social insurance is worked out on this year's pay, not last year's.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Bedragen en tarieven van andere steden; de nationale kinderopvangtoelage van CN¥ 3.600 per jaar per kind jonger dan 3 (betaald wat je ook verdient); de belastingvoordelen voor ernstige ziekte, volwassenenonderwijs en woonleningen; privépensioenrekeningen (tot CN¥ 12.000 belastingvrij) en bedrijfspensioenen.`,
+      `Dibao in Peking, sociale huurwoningen en de huursubsidie daarvoor, hulp bij medische kosten en schoolkosten; bedragen en tarieven van andere steden; de nationale kinderopvangtoelage van CN¥ 3.600 per jaar per kind jonger dan 3 (betaald wat je ook verdient); de belastingvoordelen voor ernstige ziekte, volwassenenonderwijs en woonleningen; privépensioenrekeningen (tot CN¥ 12.000 belastingvrij) en bedrijfspensioenen.`,
       `Belastingvrije vergoedingen voor buitenlanders (woning, school) en de belastinggrens van 15% in de Greater Bay Area. De bedragen zijn de belasting van het jaar bij elke maand hetzelfde loon bij één werkgever. Sociale verzekering wordt berekend op het loon van dit jaar, niet van vorig jaar.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les montants et taux des autres villes ; l'aide nationale de garde de 3 600 CN¥ par an et par enfant de moins de 3 ans (versée quel que soit le revenu) ; les avantages pour maladie grave, formation pour adultes et emprunt immobilier ; les comptes de retraite privés (jusqu'à 12 000 CN¥ exonérés) et les retraites d'entreprise.`,
+      `Le dibao à Pékin, les logements publics et leur aide au loyer, les aides pour frais médicaux et scolaires ; les montants et taux des autres villes ; l'aide nationale de garde de 3 600 CN¥ par an et par enfant de moins de 3 ans (versée quel que soit le revenu) ; les avantages pour maladie grave, formation pour adultes et emprunt immobilier ; les comptes de retraite privés (jusqu'à 12 000 CN¥ exonérés) et les retraites d'entreprise.`,
       `Les indemnités exonérées des étrangers (logement, école) et la limite d'impôt de 15% de la Greater Bay Area. Les montants sont l'impôt de l'année pour la même paie chaque mois chez un seul employeur. L'assurance sociale est calculée sur la paie de cette année, pas de l'an passé.`,
     ] },
   },
@@ -644,6 +719,11 @@ window.TAX_STRINGS = {
   'src.bjBase': { en: `Beijing HRSS: 2026 contribution bases`, nl: `Peking HRSS: bijdragebasissen 2026`, fr: `Pékin, ressources humaines : bases de cotisation 2026` },
   'src.bjHf': { en: `Beijing Housing Fund: 2026 year`, nl: `Woningfonds Peking: jaar 2026`, fr: `Fonds de logement de Pékin : année 2026` },
   'src.shBase': { en: `Shanghai: 2026 contribution bases (press)`, nl: `Shanghai: bijdragebasissen 2026 (pers)`, fr: `Shanghai : bases de cotisation 2026 (presse)` },
+  'src.dibao': { en: `Shanghai civil affairs: dibao from July 2026`, nl: `Shanghai, burgerzaken: dibao vanaf juli 2026`, fr: `Shanghai, affaires civiles : dibao dès juillet 2026` },
+  'src.dibaoIncome': { en: `Shanghai: how income is counted (2024)`, nl: `Shanghai: hoe het inkomen telt (2024)`, fr: `Shanghai : comment le revenu est compté (2024)` },
+  'src.dibaoKeep': { en: `Shanghai: pay left out for workers (2025)`, nl: `Shanghai: loon dat niet meetelt (2025)`, fr: `Shanghai : paie non comptée (2025)` },
+  'src.rentsub': { en: `Beijing housing commission: market rent subsidy`, nl: `Peking, huisvesting: subsidie voor markthuur`, fr: `Pékin, logement : aide au loyer du marché` },
+  'src.rentsubIncome': { en: `Beijing: public rental form, what income counts`, nl: `Peking: formulier sociale huur, welk inkomen telt`, fr: `Pékin : formulaire de logement public, revenu compté` },
   'src.shMed': { en: `Shanghai: health insurance rates 2026`, nl: `Shanghai: tarieven ziekteverzekering 2026`, fr: `Shanghai : taux d'assurance maladie 2026` },
   'src.share': { en: `Tax office: rules on extra tax breaks`, nl: `Belastingdienst: regels extra belastingvoordelen`, fr: `Administration fiscale : règles des avantages en plus` },
   'src.law': { en: `Individual Income Tax Law`, nl: `Wet op de personenbelasting`, fr: `Loi sur l'impôt sur le revenu` },
@@ -699,6 +779,21 @@ window.TAX_STRINGS = {
     en: `Freelancers can join the housing fund in some cities. It is voluntary and left out.`,
     nl: `In sommige steden kunnen zelfstandigen aansluiten bij het woningfonds. Het is vrijwillig en weggelaten.`,
     fr: `Dans certaines villes, les indépendants peuvent cotiser au fonds de logement. C'est facultatif et laissé de côté.`,
+  },
+  'gap.aid': {
+    en: `Dibao and the rent subsidy are off by default: they need a household registration (hukou) in the city, few savings, and an application. For Beijing we found no dibao amount for 2026, so it isn't counted there. Shanghai has its own rent help, which we didn't work out.`,
+    nl: `Dibao en de huursubsidie staan standaard uit: je moet met je huishouden in de stad geregistreerd zijn (hukou), weinig spaargeld hebben en een aanvraag doen. Voor Peking vonden we geen dibao-bedrag voor 2026, dus daar telt het niet mee. Shanghai heeft een eigen huurhulp, die we niet hebben uitgewerkt.`,
+    fr: `Le dibao et l'aide au loyer sont désactivés par défaut : il faut un foyer inscrit (hukou) dans la ville, peu d'épargne et une demande. Pour Pékin, nous n'avons trouvé aucun montant de dibao pour 2026 : il n'y est pas compté. Shanghai a sa propre aide au loyer, que nous n'avons pas calculée.`,
+  },
+  'gap.dibao': {
+    en: `Shanghai dibao looks at the last three months of pay after tax and social insurance. The rules don't say clearly whether the housing fund comes off too; the page takes it off. Someone who loses aid after starting a job keeps part of it for 2 to 6 months more, which isn't shown. Children are under 16 or still at school. Full-time pay below the minimum wage is really counted as the minimum wage.`,
+    nl: `Dibao in Shanghai kijkt naar de laatste drie maanden loon na belasting en sociale verzekering. De regels zeggen niet duidelijk of ook het woningfonds eraf gaat; de pagina trekt het af. Wie steun verliest door een nieuwe baan, houdt een deel nog 2 tot 6 maanden, wat we niet tonen. Kinderen zijn jonger dan 16 of nog op school. Voltijds loon onder het minimumloon telt eigenlijk mee als het minimumloon.`,
+    fr: `Le dibao de Shanghai regarde les trois derniers mois de paie après impôt et assurance sociale. Les règles ne disent pas clairement si le fonds de logement est aussi retiré ; la page le retire. Celui qui perd l'aide en commençant un emploi en garde une partie 2 à 6 mois de plus, ce qui n'est pas affiché. Les enfants ont moins de 16 ans ou sont encore à l'école. Une paie à temps plein sous le salaire minimum est en fait comptée comme le salaire minimum.`,
+  },
+  'gap.rentsub': {
+    en: `Beijing's rent subsidy uses the average income of the last 12 months. The notice doesn't say if that is before or after tax. A city form for public rentals counts income after tax, social insurance and housing fund, so the page does the same. The table dates from 2020; a guide from November 2026 still shows it. Homes on dibao get more, and four outer districts (Huairou, Pinggu, Miyun, Yanqing) pay 60% of it.`,
+    nl: `De huursubsidie van Peking kijkt naar het gemiddelde inkomen van de laatste 12 maanden. Het bericht zegt niet of dat voor of na belasting is. Een formulier van de stad voor sociale huur telt het inkomen na belasting, sociale verzekering en woningfonds, dus de pagina doet hetzelfde. De tabel is van 2020; een gids van november 2026 toont ze nog. Gezinnen met dibao krijgen meer, en vier buitendistricten (Huairou, Pinggu, Miyun, Yanqing) betalen 60% ervan.`,
+    fr: `L'aide au loyer de Pékin prend le revenu moyen des 12 derniers mois. L'avis ne dit pas si c'est avant ou après impôt. Un formulaire de la ville pour le logement public compte le revenu après impôt, assurance sociale et fonds de logement : la page fait pareil. Le barème date de 2020 ; un guide de novembre 2026 le montre encore. Les foyers au dibao reçoivent plus, et quatre districts extérieurs (Huairou, Pinggu, Miyun, Yanqing) en versent 60%.`,
   },
   'gap.leaders': {
     en: `The President's and Premier's pay is the 2015 base pay (CN¥11,385 a month), from a press article. Later raises were never made public.`,

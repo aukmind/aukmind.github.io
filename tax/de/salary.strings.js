@@ -15,12 +15,6 @@ window.TAX_STRINGS = {
     fr: `Mariés ou partenaires enregistrés. Vous êtes imposés ensemble : vos revenus sont additionnés puis coupés en deux, ce qui baisse surtout l'impôt quand un seul de vous travaille. Les enfants comptent pour vous deux.`,
   },
   cadre: { en: `Church member (Kirchensteuer)`, nl: `Lid van een kerk (Kirchensteuer)`, fr: `Membre d'une Église (Kirchensteuer)` },
-  includePa: { en: `Count benefits for low incomes`, nl: `Steun voor lage inkomens meetellen`, fr: `Compter les aides aux bas revenus` },
-  employerSize: { en: `Rents where you live`, nl: `Huurprijzen waar je woont`, fr: `Loyers là où vous habitez` },
-  'size.low': { en: `Low`, nl: `Laag`, fr: `Bas` },
-  'size.mid': { en: `Average`, nl: `Gemiddeld`, fr: `Moyens` },
-  'size.high': { en: `High`, nl: `Hoog`, fr: `Élevés` },
-  'size.top': { en: `Very high`, nl: `Zeer hoog`, fr: `Très élevés` },
   region: { en: `Federal state`, nl: `Deelstaat`, fr: `Land` },
   'region.other': { en: `Other states`, nl: `Andere deelstaten`, fr: `Autres Länder` },
   'region.bybw': { en: `Bavaria, Baden-Württ.`, nl: `Beieren, Baden-Württ.`, fr: `Bavière, Bade-Wurt.` },
@@ -405,7 +399,7 @@ window.TAX_STRINGS = {
     nl: `Grundsicherung (Bürgergeld tot juli 2026), Kinderzuschlag en Wohngeld. Het zijn geen belastingen, maar ze werken als een omgekeerde belasting: ze krimpen als je meer verdient. Voor gezinnen kan dat een hele opslag opslokken. Zet het uit als je ze niet krijgt, bijvoorbeeld door je spaargeld.`,
     fr: `Grundsicherung (Bürgergeld jusqu'en juillet 2026), Kinderzuschlag et Wohngeld. Ce ne sont pas des impôts, mais elles agissent comme un impôt à l'envers : elles baissent quand vous gagnez plus. Pour une famille, cela peut avaler toute une hausse. Désactivez-les si vous n'y avez pas droit, par exemple à cause de votre épargne.`,
   },
-  'tip.size': {
+  'tip.rent': {
     en: warm => `Only used for the benefits. Germany sorts every town into seven rent levels (Mietenstufen). Low is level I, average III, high V and very high VII. We assume your rent is right at the Wohngeld limit for that level: ${warm} a month for your household, heating included.`,
     nl: warm => `Alleen gebruikt voor de steun. Duitsland deelt elke gemeente in bij één van zeven huurniveaus (Mietenstufen). Laag is niveau I, gemiddeld III, hoog V en zeer hoog VII. We gaan uit van een huur precies op de Wohngeld-grens van dat niveau: ${warm} per maand voor jouw gezin, verwarming inbegrepen.`,
     fr: warm => `Utilisé seulement pour les aides. L'Allemagne classe chaque commune dans l'un des sept niveaux de loyer (Mietenstufen). Bas correspond au niveau I, moyens au III, élevés au V et très élevés au VII. Nous supposons un loyer juste à la limite du Wohngeld pour ce niveau : ${warm} par mois pour votre foyer, chauffage compris.`,

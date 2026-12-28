@@ -10,9 +10,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Each partner is taxed on their own. You can share the tax break for children between you. If your partner has no job and no business, you can claim them as someone you support. Child benefit looks at both incomes together.`,
-    nl: `Elke partner wordt apart belast. Jullie kunnen het belastingvoordeel voor kinderen onder elkaar verdelen. Heeft je partner geen job en geen eigen zaak, dan kun je die opgeven als iemand die je onderhoudt. De kinderbijslag kijkt naar beide inkomens samen.`,
-    fr: `Chaque partenaire est imposé séparément. Vous pouvez partager entre vous l'avantage fiscal pour enfants. Si votre partenaire n'a ni emploi ni activité, vous pouvez le déclarer comme personne à votre charge. Les allocations familiales regardent les deux revenus ensemble.`,
+    en: `Each partner is taxed on their own. You can share the tax break for children between you. If your partner has no job and no business, you can claim them as someone you support. Child benefit and other help look at both incomes together.`,
+    nl: `Elke partner wordt apart belast. Jullie kunnen het belastingvoordeel voor kinderen onder elkaar verdelen. Heeft je partner geen job en geen eigen zaak, dan kun je die opgeven als iemand die je onderhoudt. De kinderbijslag en andere steun kijken naar beide inkomens samen.`,
+    fr: `Chaque partenaire est imposé séparément. Vous pouvez partager entre vous l'avantage fiscal pour enfants. Si votre partenaire n'a ni emploi ni activité, vous pouvez le déclarer comme personne à votre charge. Les allocations familiales et les autres aides regardent les deux revenus ensemble.`,
   },
   region: { en: `Your age`, nl: `Je leeftijd`, fr: `Votre âge` },
   'region.adult': { en: `29 or older`, nl: `29 of ouder`, fr: `29 ans ou plus` },
@@ -21,6 +21,9 @@ window.TAX_STRINGS = {
   'size.bonus': { en: `Legal minimum, tax-free`, nl: `Wettelijk minimum, belastingvrij`, fr: `Minimum légal, exonéré` },
   'size.none': { en: `Leave out`, nl: `Weglaten`, fr: `Ne pas compter` },
   vatStandard: { en: `(Slovenian standard rate is 22%)`, nl: `(het Sloveense normale tarief is 22%)`, fr: `(le taux normal slovène est de 22%)` },
+
+  'rent.high': { en: `Ljubljana`, nl: `Ljubljana`, fr: `Ljubljana` },
+  'opt.care': { en: `One child in kindergarten`, nl: `Eén kind op de kleuteropvang`, fr: `Un enfant à la crèche ou maternelle` },
 
   // Minister mode
   ministerOn: { en: `💼 I AM A MINISTER`, nl: `💼 IK BEN MINISTER`, fr: `💼 JE SUIS MINISTRE` },
@@ -120,15 +123,70 @@ window.TAX_STRINGS = {
     nl: `Een zelfstandige (s.p.) met een volledige boekhouding. Je omzet min je kosten en bijdragen wordt belast zoals een loon, met dezelfde tarieven, belastingvrije bedragen en voordelen voor kinderen en een partner. Het loont als je echte kosten hoog zijn. Zonder kosten, zoals we hier aannemen, is het forfait goedkoper.`,
     fr: `Un entrepreneur individuel (s.p.) avec une comptabilité complète. Votre chiffre d'affaires moins vos frais et cotisations est imposé comme un salaire, avec les mêmes taux, montants libres d'impôt et avantages pour enfants et partenaire. C'est intéressant si vos vrais frais sont élevés. Sans frais, comme nous le supposons ici, le forfait coûte moins cher.`,
   },
-  includePa: {
-    en: `Count child benefit (otroški dodatek)`,
-    nl: `Kinderbijslag meetellen (otroški dodatek)`,
-    fr: `Compter les allocations familiales (otroški dodatek)`,
-  },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
 
   // Chart zones
+  'zone.topup': {
+    en: `Pay replaces assistance`,
+    nl: `Loon vervangt bijstand`,
+    fr: `Le salaire remplace l'aide`,
+  },
+  'zoneTitle.topup': {
+    en: z => `Why does a raise bring nothing below ${z.to}?`,
+    nl: z => `Waarom levert een opslag niets op onder ${z.to}?`,
+    fr: z => `Pourquoi une hausse ne rapporte rien sous ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, need, couple, kids, min) => `Up to ${z.to}${z.per}, social assistance (denarna socialna pomoč) tops up what your household lives on to about ${need} a month. Each extra euro you take home makes the top-up one euro smaller, so a raise brings you nothing.${couple || kids ? ' The limit counts everyone at home, so this can also hit a full-time job.' : ''}${min ? ` You also owe at least ${min} a month in contributions here, however little you bring in.` : ''} You have to ask for this help and have few savings.`,
+    nl: (z, need, couple, kids, min) => `Tot ${z.to}${z.per} vult de bijstand (denarna socialna pomoč) aan waarvan je gezin leeft, tot ongeveer ${need} per maand. Elke extra euro die je netto overhoudt, maakt de aanvulling een euro kleiner. Een opslag levert je dus niets op.${couple || kids ? ' De grens telt iedereen in huis mee, dus dit kan ook een voltijdse job treffen.' : ''}${min ? ` Je betaalt hier ook minstens ${min} bijdragen per maand, hoe weinig je ook binnenbrengt.` : ''} Je moet deze steun aanvragen en weinig spaargeld hebben.`,
+    fr: (z, need, couple, kids, min) => `Jusqu'à ${z.to}${z.per}, l'aide sociale (denarna socialna pomoč) complète ce dont vit votre foyer jusqu'à environ ${need} par mois. Chaque euro net en plus réduit ce complément d'un euro : une hausse ne vous rapporte donc rien.${couple || kids ? ' Le plafond compte toutes les personnes du foyer, un emploi à temps plein peut donc aussi être touché.' : ''}${min ? ` Vous devez aussi au moins ${min} de cotisations par mois ici, même si vous encaissez très peu.` : ''} Il faut demander cette aide et avoir peu d'épargne.`,
+  },
+  'zone.hours60': {
+    en: `More hours, more help`,
+    nl: `Meer uren, meer steun`,
+    fr: `Plus d'heures, plus d'aide`,
+  },
+  'zoneTitle.hours60': {
+    en: z => `Why the dip at ${z.from}?`,
+    nl: z => `Waarom de dip bij ${z.from}?`,
+    fr: z => `Pourquoi le creux à ${z.from} ?`,
+  },
+  'zoneBody.hours60': {
+    en: (z, h, more) => `Social assistance has a higher limit for people who work more. At the minimum wage, this pay means ${h} hours of work a month. Past that point the top-up grows by about ${more} a month at once, so working more pays off here. With a higher hourly wage, you reach these hours at a higher salary.`,
+    nl: (z, h, more) => `De bijstand heeft een hogere grens voor wie meer werkt. Aan het minimumloon staat dit loon voor ${h} uur werk per maand. Voorbij dat punt stijgt de aanvulling in één keer met ongeveer ${more} per maand, dus meer werken loont hier. Met een hoger uurloon bereik je deze uren bij een hoger loon.`,
+    fr: (z, h, more) => `Le plafond de l'aide sociale est plus haut pour ceux qui travaillent plus. Au salaire minimum, cette paie correspond à ${h} heures de travail par mois. Au-delà, le complément augmente d'un coup d'environ ${more} par mois : travailler plus rapporte donc ici. Avec un salaire horaire plus élevé, vous atteignez ces heures à un salaire plus haut.`,
+  },
+  'zone.hours128': {
+    en: `More hours, more help`,
+    nl: `Meer uren, meer steun`,
+    fr: `Plus d'heures, plus d'aide`,
+  },
+  'zoneTitle.hours128': {
+    en: z => `Why the dip at ${z.from}?`,
+    nl: z => `Waarom de dip bij ${z.from}?`,
+    fr: z => `Pourquoi le creux à ${z.from} ?`,
+  },
+  'zoneBody.hours128': {
+    en: (z, h, more) => `Social assistance has a higher limit for people who work more. At the minimum wage, this pay means ${h} hours of work a month. Past that point the top-up grows by about ${more} a month at once, so working more pays off here. With a higher hourly wage, you reach these hours at a higher salary.`,
+    nl: (z, h, more) => `De bijstand heeft een hogere grens voor wie meer werkt. Aan het minimumloon staat dit loon voor ${h} uur werk per maand. Voorbij dat punt stijgt de aanvulling in één keer met ongeveer ${more} per maand, dus meer werken loont hier. Met een hoger uurloon bereik je deze uren bij een hoger loon.`,
+    fr: (z, h, more) => `Le plafond de l'aide sociale est plus haut pour ceux qui travaillent plus. Au salaire minimum, cette paie correspond à ${h} heures de travail par mois. Au-delà, le complément augmente d'un coup d'environ ${more} par mois : travailler plus rapporte donc ici. Avec un salaire horaire plus élevé, vous atteignez ces heures à un salaire plus haut.`,
+  },
+  'zone.rentFade': {
+    en: `Rent subsidy shrinks`,
+    nl: `Huursteun krimpt`,
+    fr: `L'aide au loyer baisse`,
+  },
+  'zoneTitle.rentFade': {
+    en: z => `Why do you keep so little up to ${z.to}?`,
+    nl: z => `Waarom hou je zo weinig over tot ${z.to}?`,
+    fr: z => `Pourquoi gardez-vous si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.rentFade': {
+    en: (z, amount, cut, kids, two) => `The rent subsidy (subvencija najemnine) is ${amount} a month at the start of this stretch. Each extra euro your household takes home cuts it by ${cut}, on top of the contributions and tax you already pay.${kids ? ' Child benefit steps can fall in the same stretch and make some raises worse.' : ''}${two ? ' Your partner\'s pay counts too, so this starts at a lower pay for you.' : ''} At ${z.to}${z.per} the subsidy is gone.`,
+    nl: (z, amount, cut, kids, two) => `De huursteun (subvencija najemnine) is ${amount} per maand aan het begin van dit stuk. Van elke extra euro die je gezin netto overhoudt, gaat ${cut} van de huursteun af, boven op de bijdragen en belasting die je al betaalt.${kids ? ' In hetzelfde stuk kunnen trappen van de kinderbijslag vallen, die sommige opslagen nog slechter maken.' : ''}${two ? ' Het loon van je partner telt mee, dus dit begint voor jou bij een lager loon.' : ''} Bij ${z.to}${z.per} is de steun weg.`,
+    fr: (z, amount, cut, kids, two) => `L'aide au loyer (subvencija najemnine) est de ${amount} par mois au début de cette zone. Chaque euro net en plus dans le foyer la réduit de ${cut}, en plus des cotisations et de l'impôt que vous payez déjà.${kids ? ' Des paliers des allocations familiales peuvent tomber dans la même zone et aggraver certaines hausses.' : ''}${two ? ' Le salaire de votre partenaire compte aussi, cela commence donc plus bas pour vous.' : ''} À ${z.to}${z.per}, l'aide a disparu.`,
+  },
   'zone.addAllow': {
     en: `Extra allowance fades`,
     nl: `Extra aftrek verdwijnt`,
@@ -222,58 +280,58 @@ window.TAX_STRINGS = {
   'zone.cb1': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
   'zoneTitle.cb1': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.cb1': {
-    en: (z, lim, less, left) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point brings in little, or even leaves you with less.`,
-    nl: (z, lim, less, left) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
-    fr: (z, lim, less, left) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
+    en: (z, lim, less, left, fee, soft) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}.${fee ? ` The kindergarten fee follows the same steps and goes up by ${fee} a month.` : ''}${soft === 'dsp' ? ' Social assistance makes up for the lost child benefit, but not for the higher fee.' : soft === 'rent' ? ' The rent subsidy rises a little and makes up for part of the lost child benefit.' : ''} A small raise just past this point brings in little, or even leaves you with less.`,
+    nl: (z, lim, less, left, fee, soft) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}.${fee ? ` De prijs van de kleuteropvang volgt dezelfde trappen en stijgt met ${fee} per maand.` : ''}${soft === 'dsp' ? ' De bijstand vult de verloren kinderbijslag aan, maar niet de hogere opvangprijs.' : soft === 'rent' ? ' De huursteun stijgt een beetje en vangt een deel van de verloren kinderbijslag op.' : ''} Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
+    fr: (z, lim, less, left, fee, soft) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}.${fee ? ` Le prix de la crèche ou maternelle suit les mêmes paliers et augmente de ${fee} par mois.` : ''}${soft === 'dsp' ? ' L\'aide sociale compense l\'allocation perdue, mais pas la hausse du prix de garde.' : soft === 'rent' ? ' L\'aide au loyer augmente un peu et compense une partie de l\'allocation perdue.' : ''} Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
   },
   'zone.cb2': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
   'zoneTitle.cb2': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.cb2': {
-    en: (z, lim, less, left) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point brings in little, or even leaves you with less.`,
-    nl: (z, lim, less, left) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
-    fr: (z, lim, less, left) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
+    en: (z, lim, less, left, fee, soft) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}.${fee ? ` The kindergarten fee follows the same steps and goes up by ${fee} a month.` : ''}${soft === 'dsp' ? ' Social assistance makes up for the lost child benefit, but not for the higher fee.' : soft === 'rent' ? ' The rent subsidy rises a little and makes up for part of the lost child benefit.' : ''} A small raise just past this point brings in little, or even leaves you with less.`,
+    nl: (z, lim, less, left, fee, soft) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}.${fee ? ` De prijs van de kleuteropvang volgt dezelfde trappen en stijgt met ${fee} per maand.` : ''}${soft === 'dsp' ? ' De bijstand vult de verloren kinderbijslag aan, maar niet de hogere opvangprijs.' : soft === 'rent' ? ' De huursteun stijgt een beetje en vangt een deel van de verloren kinderbijslag op.' : ''} Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
+    fr: (z, lim, less, left, fee, soft) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}.${fee ? ` Le prix de la crèche ou maternelle suit les mêmes paliers et augmente de ${fee} par mois.` : ''}${soft === 'dsp' ? ' L\'aide sociale compense l\'allocation perdue, mais pas la hausse du prix de garde.' : soft === 'rent' ? ' L\'aide au loyer augmente un peu et compense une partie de l\'allocation perdue.' : ''} Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
   },
   'zone.cb3': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
   'zoneTitle.cb3': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.cb3': {
-    en: (z, lim, less, left) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point brings in little, or even leaves you with less.`,
-    nl: (z, lim, less, left) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
-    fr: (z, lim, less, left) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
+    en: (z, lim, less, left, fee, soft) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}.${fee ? ` The kindergarten fee follows the same steps and goes up by ${fee} a month.` : ''}${soft === 'dsp' ? ' Social assistance makes up for the lost child benefit, but not for the higher fee.' : soft === 'rent' ? ' The rent subsidy rises a little and makes up for part of the lost child benefit.' : ''} A small raise just past this point brings in little, or even leaves you with less.`,
+    nl: (z, lim, less, left, fee, soft) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}.${fee ? ` De prijs van de kleuteropvang volgt dezelfde trappen en stijgt met ${fee} per maand.` : ''}${soft === 'dsp' ? ' De bijstand vult de verloren kinderbijslag aan, maar niet de hogere opvangprijs.' : soft === 'rent' ? ' De huursteun stijgt een beetje en vangt een deel van de verloren kinderbijslag op.' : ''} Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
+    fr: (z, lim, less, left, fee, soft) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}.${fee ? ` Le prix de la crèche ou maternelle suit les mêmes paliers et augmente de ${fee} par mois.` : ''}${soft === 'dsp' ? ' L\'aide sociale compense l\'allocation perdue, mais pas la hausse du prix de garde.' : soft === 'rent' ? ' L\'aide au loyer augmente un peu et compense une partie de l\'allocation perdue.' : ''} Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
   },
   'zone.cb4': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
   'zoneTitle.cb4': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.cb4': {
-    en: (z, lim, less, left) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point brings in little, or even leaves you with less.`,
-    nl: (z, lim, less, left) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
-    fr: (z, lim, less, left) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
+    en: (z, lim, less, left, fee, soft) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}.${fee ? ` The kindergarten fee follows the same steps and goes up by ${fee} a month.` : ''}${soft === 'dsp' ? ' Social assistance makes up for the lost child benefit, but not for the higher fee.' : soft === 'rent' ? ' The rent subsidy rises a little and makes up for part of the lost child benefit.' : ''} A small raise just past this point brings in little, or even leaves you with less.`,
+    nl: (z, lim, less, left, fee, soft) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}.${fee ? ` De prijs van de kleuteropvang volgt dezelfde trappen en stijgt met ${fee} per maand.` : ''}${soft === 'dsp' ? ' De bijstand vult de verloren kinderbijslag aan, maar niet de hogere opvangprijs.' : soft === 'rent' ? ' De huursteun stijgt een beetje en vangt een deel van de verloren kinderbijslag op.' : ''} Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
+    fr: (z, lim, less, left, fee, soft) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}.${fee ? ` Le prix de la crèche ou maternelle suit les mêmes paliers et augmente de ${fee} par mois.` : ''}${soft === 'dsp' ? ' L\'aide sociale compense l\'allocation perdue, mais pas la hausse du prix de garde.' : soft === 'rent' ? ' L\'aide au loyer augmente un peu et compense une partie de l\'allocation perdue.' : ''} Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
   },
   'zone.cb5': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
   'zoneTitle.cb5': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.cb5': {
-    en: (z, lim, less, left) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point brings in little, or even leaves you with less.`,
-    nl: (z, lim, less, left) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
-    fr: (z, lim, less, left) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
+    en: (z, lim, less, left, fee, soft) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}.${fee ? ` The kindergarten fee follows the same steps and goes up by ${fee} a month.` : ''}${soft === 'dsp' ? ' Social assistance makes up for the lost child benefit, but not for the higher fee.' : soft === 'rent' ? ' The rent subsidy rises a little and makes up for part of the lost child benefit.' : ''} A small raise just past this point brings in little, or even leaves you with less.`,
+    nl: (z, lim, less, left, fee, soft) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}.${fee ? ` De prijs van de kleuteropvang volgt dezelfde trappen en stijgt met ${fee} per maand.` : ''}${soft === 'dsp' ? ' De bijstand vult de verloren kinderbijslag aan, maar niet de hogere opvangprijs.' : soft === 'rent' ? ' De huursteun stijgt een beetje en vangt een deel van de verloren kinderbijslag op.' : ''} Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
+    fr: (z, lim, less, left, fee, soft) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}.${fee ? ` Le prix de la crèche ou maternelle suit les mêmes paliers et augmente de ${fee} par mois.` : ''}${soft === 'dsp' ? ' L\'aide sociale compense l\'allocation perdue, mais pas la hausse du prix de garde.' : soft === 'rent' ? ' L\'aide au loyer augmente un peu et compense une partie de l\'allocation perdue.' : ''} Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
   },
   'zone.cb6': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
   'zoneTitle.cb6': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.cb6': {
-    en: (z, lim, less, left) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point brings in little, or even leaves you with less.`,
-    nl: (z, lim, less, left) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
-    fr: (z, lim, less, left) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
+    en: (z, lim, less, left, fee, soft) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}.${fee ? ` The kindergarten fee follows the same steps and goes up by ${fee} a month.` : ''}${soft === 'dsp' ? ' Social assistance makes up for the lost child benefit, but not for the higher fee.' : soft === 'rent' ? ' The rent subsidy rises a little and makes up for part of the lost child benefit.' : ''} A small raise just past this point brings in little, or even leaves you with less.`,
+    nl: (z, lim, less, left, fee, soft) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}.${fee ? ` De prijs van de kleuteropvang volgt dezelfde trappen en stijgt met ${fee} per maand.` : ''}${soft === 'dsp' ? ' De bijstand vult de verloren kinderbijslag aan, maar niet de hogere opvangprijs.' : soft === 'rent' ? ' De huursteun stijgt een beetje en vangt een deel van de verloren kinderbijslag op.' : ''} Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
+    fr: (z, lim, less, left, fee, soft) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}.${fee ? ` Le prix de la crèche ou maternelle suit les mêmes paliers et augmente de ${fee} par mois.` : ''}${soft === 'dsp' ? ' L\'aide sociale compense l\'allocation perdue, mais pas la hausse du prix de garde.' : soft === 'rent' ? ' L\'aide au loyer augmente un peu et compense une partie de l\'allocation perdue.' : ''} Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
   },
   'zone.cb7': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
   'zoneTitle.cb7': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.cb7': {
-    en: (z, lim, less, left) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point brings in little, or even leaves you with less.`,
-    nl: (z, lim, less, left) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
-    fr: (z, lim, less, left) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
+    en: (z, lim, less, left, fee, soft) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}.${fee ? ` The kindergarten fee follows the same steps and goes up by ${fee} a month.` : ''}${soft === 'dsp' ? ' Social assistance makes up for the lost child benefit, but not for the higher fee.' : soft === 'rent' ? ' The rent subsidy rises a little and makes up for part of the lost child benefit.' : ''} A small raise just past this point brings in little, or even leaves you with less.`,
+    nl: (z, lim, less, left, fee, soft) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}.${fee ? ` De prijs van de kleuteropvang volgt dezelfde trappen en stijgt met ${fee} per maand.` : ''}${soft === 'dsp' ? ' De bijstand vult de verloren kinderbijslag aan, maar niet de hogere opvangprijs.' : soft === 'rent' ? ' De huursteun stijgt een beetje en vangt een deel van de verloren kinderbijslag op.' : ''} Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
+    fr: (z, lim, less, left, fee, soft) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}.${fee ? ` Le prix de la crèche ou maternelle suit les mêmes paliers et augmente de ${fee} par mois.` : ''}${soft === 'dsp' ? ' L\'aide sociale compense l\'allocation perdue, mais pas la hausse du prix de garde.' : soft === 'rent' ? ' L\'aide au loyer augmente un peu et compense une partie de l\'allocation perdue.' : ''} Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
   },
   'zone.cb8': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
   'zoneTitle.cb8': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.cb8': {
-    en: (z, lim, less, left) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}. A small raise just past this point brings in little, or even leaves you with less.`,
-    nl: (z, lim, less, left) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}. Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
-    fr: (z, lim, less, left) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}. Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
+    en: (z, lim, less, left, fee, soft) => `Child benefit (otroški dodatek) goes down in steps. Here your household's income after tax and contributions passes ${lim} per person a month. The benefit drops by ${less} a month at once${left ? `, to ${left} for all your children` : ', and nothing is left'}.${fee ? ` The kindergarten fee follows the same steps and goes up by ${fee} a month.` : ''}${soft === 'dsp' ? ' Social assistance makes up for the lost child benefit, but not for the higher fee.' : soft === 'rent' ? ' The rent subsidy rises a little and makes up for part of the lost child benefit.' : ''} A small raise just past this point brings in little, or even leaves you with less.`,
+    nl: (z, lim, less, left, fee, soft) => `De kinderbijslag (otroški dodatek) daalt in trappen. Hier komt het gezinsinkomen na belasting en bijdragen boven ${lim} per persoon per maand. De bijslag zakt in één keer met ${less} per maand${left ? `, tot ${left} voor al je kinderen` : ', en er blijft niets over'}.${fee ? ` De prijs van de kleuteropvang volgt dezelfde trappen en stijgt met ${fee} per maand.` : ''}${soft === 'dsp' ? ' De bijstand vult de verloren kinderbijslag aan, maar niet de hogere opvangprijs.' : soft === 'rent' ? ' De huursteun stijgt een beetje en vangt een deel van de verloren kinderbijslag op.' : ''} Een kleine opslag net voorbij dit punt brengt weinig op, of je houdt zelfs minder over.`,
+    fr: (z, lim, less, left, fee, soft) => `Les allocations familiales (otroški dodatek) baissent par paliers. Ici, le revenu du foyer après impôt et cotisations dépasse ${lim} par personne et par mois. L'allocation perd d'un coup ${less} par mois${left ? ` et passe à ${left} pour tous vos enfants` : ', et il ne reste rien'}.${fee ? ` Le prix de la crèche ou maternelle suit les mêmes paliers et augmente de ${fee} par mois.` : ''}${soft === 'dsp' ? ' L\'aide sociale compense l\'allocation perdue, mais pas la hausse du prix de garde.' : soft === 'rent' ? ' L\'aide au loyer augmente un peu et compense une partie de l\'allocation perdue.' : ''} Une petite hausse juste après ce point rapporte peu, ou vous laisse même avec moins.`,
   },
   'zone.floor': {
     en: `Minimum contributions`,
@@ -491,14 +549,14 @@ window.TAX_STRINGS = {
   'tip.kidsUsedThem': { en: `Used by your partner`, nl: `Door je partner gebruikt`, fr: `Utilisé par votre partenaire` },
   'tip.kidsSaved': { en: `Tax it saves, your share`, nl: `Bespaarde belasting, jouw deel`, fr: `Impôt économisé, votre part` },
   'tip.paToggle': {
-    en: `Child benefit is a monthly payment for children under 18 that depends on household income. Untick it if you don't claim it, or if what you own puts you over the limit.`,
-    nl: `Kinderbijslag is een maandelijkse uitkering voor kinderen onder 18 die afhangt van het gezinsinkomen. Vink dit uit als je ze niet aanvraagt, of als je bezit je boven de grens brengt.`,
-    fr: `Les allocations familiales sont versées chaque mois pour les enfants de moins de 18 ans, selon le revenu du foyer. Décochez si vous ne les demandez pas, ou si votre patrimoine vous fait dépasser la limite.`,
+    en: `Counts child benefit and social assistance, which top up low pay and shrink when you earn more. You can also add the rent subsidy and cheaper kindergarten. You have to ask for each of them. Untick it if you don't, or if your savings put you over the limit.`,
+    nl: `Telt kinderbijslag en bijstand mee, die lage lonen aanvullen en krimpen als je meer verdient. Je kunt ook huursteun en goedkopere kleuteropvang toevoegen. Je moet ze allemaal aanvragen. Vink dit uit als je dat niet doet, of als je spaargeld je boven de grens brengt.`,
+    fr: `Compte les allocations familiales et l'aide sociale, qui complètent les bas salaires et baissent quand vous gagnez plus. Vous pouvez aussi ajouter l'aide au loyer et la crèche ou maternelle moins chère. Il faut demander chacune de ces aides. Décochez si vous ne le faites pas, ou si votre épargne vous fait dépasser la limite.`,
   },
   'tip.cb': {
-    en: max => `A monthly payment for each child. It depends on the household's yearly income after tax and contributions, divided by 12 and by the number of people. Above ${max} per person there is nothing. For a couple, we compare with what the household would get if you earned nothing.`,
-    nl: max => `Een maandelijkse uitkering per kind. Ze hangt af van het jaarinkomen van het gezin na belasting en bijdragen, gedeeld door 12 en door het aantal personen. Boven ${max} per persoon krijg je niets. Voor een koppel vergelijken we met wat het gezin zou krijgen als jij niets verdiende.`,
-    fr: max => `Un versement mensuel par enfant. Il dépend du revenu annuel du foyer après impôt et cotisations, divisé par 12 et par le nombre de personnes. Au-dessus de ${max} par personne, il n'y a rien. Pour un couple, nous comparons avec ce que le foyer recevrait si vous ne gagniez rien.`,
+    en: max => `A monthly payment for each child. It depends on the household's yearly income after tax and contributions, divided by 12 and by the number of people. Above ${max} per person there is nothing. If your partner earns too, we compare with what the household would get without your pay.`,
+    nl: max => `Een maandelijkse uitkering per kind. Ze hangt af van het jaarinkomen van het gezin na belasting en bijdragen, gedeeld door 12 en door het aantal personen. Boven ${max} per persoon krijg je niets. Verdient je partner ook, dan vergelijken we met wat het gezin zonder jouw loon zou krijgen.`,
+    fr: max => `Un versement mensuel par enfant. Il dépend du revenu annuel du foyer après impôt et cotisations, divisé par 12 et par le nombre de personnes. Au-dessus de ${max} par personne, il n'y a rien. Si votre partenaire gagne aussi un salaire, nous comparons avec ce que le foyer recevrait sans votre paie.`,
   },
   'tip.cbPer': {
     en: `Income per person, per month`,
@@ -519,6 +577,78 @@ window.TAX_STRINGS = {
     en: `Change due to your income`,
     nl: `Verschil door jouw inkomen`,
     fr: `Différence due à votre revenu`,
+  },
+  'comp.ben': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'ben.dsp': {
+    en: `Social assistance`,
+    nl: `Bijstand`,
+    fr: `Aide sociale`,
+  },
+  'ben.rent': {
+    en: `Rent subsidy`,
+    nl: `Huursteun`,
+    fr: `Aide au loyer`,
+  },
+  'ben.care': {
+    en: `Kindergarten discount`,
+    nl: `Korting op kleuteropvang`,
+    fr: `Réduction crèche ou maternelle`,
+  },
+  'tip.ben': {
+    en: `Social assistance (denarna socialna pomoč) fills the gap between your household's income and a legal minimum. That minimum is higher for people who work. If you pick a rent level, the rent subsidy (subvencija najemnine) is added. If you have a child in kindergarten, we add the discount compared with the highest fee.`,
+    nl: `De bijstand (denarna socialna pomoč) vult het gezinsinkomen aan tot een wettelijk minimum. Dat minimum ligt hoger voor wie werkt. Kies je een huurniveau, dan komt de huursteun (subvencija najemnine) erbij. Met een kind op de kleuteropvang tellen we de korting op de hoogste prijs erbij.`,
+    fr: `L'aide sociale (denarna socialna pomoč) complète le revenu du foyer jusqu'à un minimum légal. Ce minimum est plus haut pour ceux qui travaillent. Si vous choisissez un niveau de loyer, l'aide au loyer (subvencija najemnine) s'ajoute. Avec un enfant à la crèche ou maternelle, nous ajoutons la réduction par rapport au tarif le plus élevé.`,
+  },
+  'tip.benM': {
+    en: `Calculated for a home with few savings, with the same pay every month. Help you would get without any pay at home isn't counted as something your job takes away.`,
+    nl: `Berekend voor een gezin met weinig spaargeld en elke maand hetzelfde loon. Steun die je zou krijgen als niemand in huis werkte, tellen we niet als iets wat je job je afneemt.`,
+    fr: `Calculé pour un foyer avec peu d'épargne et le même salaire chaque mois. L'aide que vous auriez si personne ne travaillait n'est pas comptée comme une perte due à votre emploi.`,
+  },
+  'tip.benNeed': {
+    en: `Legal minimum for your household, per month`,
+    nl: `Wettelijk minimum voor je gezin, per maand`,
+    fr: `Minimum légal pour votre foyer, par mois`,
+  },
+  'tip.benCounted': {
+    en: `Income that counts, per month`,
+    nl: `Inkomen dat meetelt, per maand`,
+    fr: `Revenu pris en compte, par mois`,
+  },
+  'tip.benMonth': {
+    en: `Benefits per month`,
+    nl: `Steun per maand`,
+    fr: `Aides par mois`,
+  },
+  'tip.benWithout': {
+    en: `Without your income`,
+    nl: `Zonder jouw inkomen`,
+    fr: `Sans votre revenu`,
+  },
+  'tip.benYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'tip.rent': {
+    en: (lo, mid, hi) => `Only for tenants. The State helps with the rent, up to a rent limit per m² that depends on the region: ${lo} in the cheapest ones (such as Pomurje, Koroška and Zasavje), ${mid} around Maribor (our average) and ${hi} around Ljubljana. The coast, Gorenjska and Goriška are at 7,50 €, Savinjska and the south-east at 6 €. It is off at the start because few tenants get it.`,
+    nl: (lo, mid, hi) => `Alleen voor huurders. De staat helpt met de huur, tot een huurgrens per m² die van de regio afhangt: ${lo} in de goedkoopste (zoals Pomurje, Koroška en Zasavje), ${mid} rond Maribor (ons gemiddelde) en ${hi} rond Ljubljana. De kust, Gorenjska en Goriška zitten op € 7,50, Savinjska en het zuidoosten op € 6. Dit staat eerst uit omdat weinig huurders het krijgen.`,
+    fr: (lo, mid, hi) => `Seulement pour les locataires. L'État aide à payer le loyer, jusqu'à un plafond au m² qui dépend de la région : ${lo} dans les moins chères (comme Pomurje, Koroška et Zasavje), ${mid} autour de Maribor (notre moyenne) et ${hi} autour de Ljubljana. La côte, Gorenjska et Goriška sont à 7,50 €, Savinjska et le sud-est à 6 €. C'est désactivé au départ, car peu de locataires reçoivent cette aide.`,
+  },
+  'tip.rentYours': {
+    en: (max, m2) => `For your household, at most ${m2} m² counts. We assume you pay at least ${max} a month, the most that counts here.`,
+    nl: (max, m2) => `Voor je gezin telt hoogstens ${m2} m². We nemen aan dat je minstens ${max} per maand betaalt, het hoogste bedrag dat hier telt.`,
+    fr: (max, m2) => `Pour votre foyer, au plus ${m2} m² comptent. Nous supposons que vous payez au moins ${max} par mois, le maximum pris en compte ici.`,
+  },
+  'tip.care': {
+    en: (price, top) => `Parents pay part of the kindergarten price, from 0% to ${top}, depending on income per person. We count one child aged 3 to 6 at the average price of ${price} a month. If two of your children attend, the younger one is free, so the total stays the same.`,
+    nl: (price, top) => `Ouders betalen een deel van de prijs van de kleuteropvang, van 0% tot ${top}, volgens het inkomen per persoon. We rekenen één kind van 3 tot 6 jaar aan de gemiddelde prijs van ${price} per maand. Gaan er twee kinderen, dan is het jongste gratis en blijft het totaal hetzelfde.`,
+    fr: (price, top) => `Les parents paient une partie du prix, de 0% à ${top}, selon le revenu par personne. Nous comptons un enfant de 3 à 6 ans au prix moyen de ${price} par mois. Si deux enfants y vont, le plus jeune est gratuit et le total ne change pas.`,
   },
   'tip.costs': {
     en: (share, lim, max) => `With the flat-rate scheme, ${share} of your turnover counts as costs without any proof, up to ${lim} a year. So at most ${max} comes off.`,
@@ -676,59 +806,76 @@ window.TAX_STRINGS = {
       `Huit paliers, sur le revenu du foyer par personne après impôt et cotisations. Pour le premier enfant : de <span class="num">147,69 €</span> par mois (jusqu'à 241,49 € par personne) à <span class="num">25,70 €</span> (jusqu'à <span class="num">1 328,28 €</span>). Les enfants suivants reçoivent plus.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `7 · Benefits for low incomes`, li: [
+      `Social assistance (denarna socialna pomoč) tops up income to a legal minimum. For someone who works more than 128 hours a month: <span class="num">766,22 €</span> alone, <span class="num">1 364,99 €</span> with 2 children, <span class="num">1 654,22 €</span> for a couple with 2 children and one job, <span class="num">1 786,15 €</span> with two jobs. Income after tax and contributions comes off in full. Child benefit does too, except <span class="num">29,54 €</span>.`,
+      `Rent subsidy = rent that counts + legal minimum without the work part + <span class="num">30%</span> of income − income. At most <span class="num">85%</span> of the rent that counts. That rent is <span class="num">5 €</span> to <span class="num">8 €</span> per m², for up to 30 m² (1 person), 45, 55 or 65 m² (4 people).`,
+      `Kindergarten: parents pay <span class="num">0%</span> to <span class="num">77%</span> of the price, in the same income steps as child benefit.`,
+    ] },
+    nl: { h: `7 · Steun voor lage inkomens`, li: [
+      `De bijstand (denarna socialna pomoč) vult het inkomen aan tot een wettelijk minimum. Voor wie meer dan 128 uur per maand werkt: <span class="num">€ 766,22</span> alleen, <span class="num">€ 1.364,99</span> met 2 kinderen, <span class="num">€ 1.654,22</span> voor een koppel met 2 kinderen en één job, <span class="num">€ 1.786,15</span> met twee jobs. Het inkomen na belasting en bijdragen gaat er volledig af. De kinderbijslag ook, op <span class="num">€ 29,54</span> na.`,
+      `Huursteun = huur die telt + wettelijk minimum zonder het werkdeel + <span class="num">30%</span> van het inkomen − inkomen. Hoogstens <span class="num">85%</span> van de huur die telt. Die huur is <span class="num">€ 5</span> tot <span class="num">€ 8</span> per m², voor hoogstens 30 m² (1 persoon), 45, 55 of 65 m² (4 personen).`,
+      `Kleuteropvang: ouders betalen <span class="num">0%</span> tot <span class="num">77%</span> van de prijs, in dezelfde inkomenstrappen als de kinderbijslag.`,
+    ] },
+    fr: { h: `7 · Aides aux bas revenus`, li: [
+      `L'aide sociale (denarna socialna pomoč) complète le revenu jusqu'à un minimum légal. Pour qui travaille plus de 128 heures par mois : <span class="num">766,22 €</span> seul, <span class="num">1 364,99 €</span> avec 2 enfants, <span class="num">1 654,22 €</span> pour un couple avec 2 enfants et un emploi, <span class="num">1 786,15 €</span> avec deux emplois. Le revenu après impôt et cotisations est déduit en entier. Les allocations familiales aussi, sauf <span class="num">29,54 €</span>.`,
+      `Aide au loyer = loyer pris en compte + minimum légal sans la part travail + <span class="num">30%</span> du revenu − revenu. Au plus <span class="num">85%</span> du loyer pris en compte. Ce loyer va de <span class="num">5 €</span> à <span class="num">8 €</span> par m², pour 30 m² au plus (1 personne), 45, 55 ou 65 m² (4 personnes).`,
+      `Crèche et maternelle : les parents paient <span class="num">0%</span> à <span class="num">77%</span> du prix, avec les mêmes paliers de revenu que les allocations familiales.`,
+    ] },
+  },
   'ref.bonus': {
-    en: { h: `7 · Holiday and winter bonus`, li: [
+    en: { h: `8 · Holiday and winter bonus`, li: [
       `Holiday bonus (regres) of at least the minimum wage, <span class="num">1 481,88 €</span>, paid by 1 July. No tax or contributions on it up to the average monthly wage.`,
       `Winter bonus of half the minimum wage, <span class="num">740,94 €</span>, paid with the November pay. No tax or contributions on it. We count both at the legal minimum unless you leave them out.`,
     ] },
-    nl: { h: `7 · Vakantie- en wintergeld`, li: [
+    nl: { h: `8 · Vakantie- en wintergeld`, li: [
       `Vakantiegeld (regres) van minstens het minimumloon, <span class="num">€ 1.481,88</span>, betaald tegen 1 juli. Geen belasting of bijdragen tot het gemiddelde maandloon.`,
       `Wintergeld van een half minimumloon, <span class="num">€ 740,94</span>, betaald met het loon van november. Geen belasting of bijdragen. We tellen beide aan het wettelijk minimum, tenzij je ze weglaat.`,
     ] },
-    fr: { h: `7 · Primes de vacances et d'hiver`, li: [
+    fr: { h: `8 · Primes de vacances et d'hiver`, li: [
       `Prime de vacances (regres) d'au moins le salaire minimum, <span class="num">1 481,88 €</span>, versée au plus tard le 1er juillet. Ni impôt ni cotisations jusqu'au salaire mensuel moyen.`,
       `Prime d'hiver d'un demi-salaire minimum, <span class="num">740,94 €</span>, versée avec la paie de novembre. Ni impôt ni cotisations. Nous comptons les deux au minimum légal, sauf si vous les retirez.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `8 · VAT on spending`, li: [
+    en: { h: `9 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">22%</span>, counted here as if you spent all your net pay. Lower rates: 9.5% and 5%. Move the slider to try other rates.`,
       `The VAT part of a price = price × r / (100 + r). At 22%, that's 22 / 122 = <span class="num">18.03%</span> of what you pay.`,
     ] },
-    nl: { h: `8 · Btw op uitgaven`, li: [
+    nl: { h: `9 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">22%</span>, hier gerekend alsof je je hele nettoloon uitgeeft. Lagere tarieven: 9,5% en 5%. Verschuif de schuifregelaar om andere tarieven te proberen.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 22% is dat 22 / 122 = <span class="num">18,03%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `8 · TVA sur les dépenses`, li: [
+    fr: { h: `9 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">22%</span>, compté ici comme si vous dépensiez tout votre salaire net. Taux réduits : 9,5% et 5%. Bougez le curseur pour essayer d'autres taux.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 22%, cela fait 22 / 122 = <span class="num">18,03%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Government and Parliament`, li: [
+    en: { h: `10 · Government and Parliament`, li: [
       `Basic salary per month from 1 June 2026: Prime Minister <span class="num">7 136 €</span>, ministers <span class="num">6 259 €</span> to <span class="num">6 712 €</span>, MPs <span class="num">4 971 €</span> to <span class="num">6 342 €</span>. More raises come on 1 December 2026, 1 July 2027 and 1 January 2028 (the Prime Minister will then earn about 8 900 €).`,
       `Taxed like a salary, with the same contributions and tax breaks as anyone.`,
     ] },
-    nl: { h: `9 · Regering en parlement`, li: [
+    nl: { h: `10 · Regering en parlement`, li: [
       `Basisloon per maand vanaf 1 juni 2026: premier <span class="num">€ 7.136</span>, ministers <span class="num">€ 6.259</span> tot <span class="num">€ 6.712</span>, parlementsleden <span class="num">€ 4.971</span> tot <span class="num">€ 6.342</span>. Er komen nog verhogingen op 1 december 2026, 1 juli 2027 en 1 januari 2028 (de premier verdient dan ongeveer € 8.900).`,
       `Belast als loon, met dezelfde bijdragen en belastingvoordelen als iedereen.`,
     ] },
-    fr: { h: `9 · Gouvernement et Parlement`, li: [
+    fr: { h: `10 · Gouvernement et Parlement`, li: [
       `Salaire de base mensuel depuis le 1er juin 2026 : Premier ministre <span class="num">7 136 €</span>, ministres <span class="num">6 259 €</span> à <span class="num">6 712 €</span>, députés <span class="num">4 971 €</span> à <span class="num">6 342 €</span>. D'autres hausses arrivent le 1er décembre 2026, le 1er juillet 2027 et le 1er janvier 2028 (le Premier ministre gagnera alors environ 8 900 €).`,
       `Imposés comme un salaire, avec les mêmes cotisations et avantages fiscaux que tout le monde.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Social assistance and other help that depends on what the household earns and owns (cheaper kindergarten, school meals, rent support); tax breaks for students, people over 70 and disabled people; voluntary pension savings; meal and travel money; extra pay for years of service; the tax break for new residents; profit bonuses.`,
+      `School meals: the snack is free up to 711,12 € of income per person a month, lunch is free up to 563,50 € and half price up to 711,12 €. Each school sets its own lunch price. State scholarships for older pupils and students, which stop at 1 328,28 € per person. One-off social assistance and the health contribution the State pays for people on social assistance. Tax breaks for students, people over 70 and disabled people; voluntary pension savings; meal and travel money; extra pay for years of service; the tax break for new residents; profit bonuses.`,
       `The amounts are the final tax for the whole year after the yearly tax return, with the same pay every month and a full year of work.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Bijstand en andere hulp die afhangt van wat het gezin verdient en bezit (goedkopere kinderopvang, schoolmaaltijden, huursteun); belastingvoordelen voor studenten, 70-plussers en mensen met een handicap; vrijwillig pensioensparen; maaltijd- en reisgeld; toeslag voor dienstjaren; het belastingvoordeel voor nieuwe inwoners; winstpremies.`,
+      `Schoolmaaltijden: de snack is gratis tot € 711,12 inkomen per persoon per maand, het middagmaal is gratis tot € 563,50 en aan halve prijs tot € 711,12. Elke school bepaalt zelf de prijs van het middagmaal. Staatsbeurzen voor oudere leerlingen en studenten, die stoppen bij € 1.328,28 per persoon. Eenmalige bijstand en de gezondheidsbijdrage die de staat betaalt voor mensen met bijstand. Belastingvoordelen voor studenten, 70-plussers en mensen met een handicap; vrijwillig pensioensparen; maaltijd- en reisgeld; toeslag voor dienstjaren; het belastingvoordeel voor nieuwe inwoners; winstpremies.`,
       `De bedragen zijn de uiteindelijke belasting voor het hele jaar na de jaarlijkse aangifte, met elke maand hetzelfde loon en een volledig werkjaar.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `L'aide sociale et les autres aides qui dépendent des revenus et du patrimoine du foyer (crèche moins chère, cantine, aide au loyer) ; les avantages fiscaux des étudiants, des plus de 70 ans et des personnes handicapées ; l'épargne retraite volontaire ; les indemnités de repas et de transport ; la prime d'ancienneté ; l'avantage des nouveaux résidents ; les primes de résultat.`,
+      `Les repas scolaires : la collation est gratuite jusqu'à 711,12 € de revenu par personne et par mois, le déjeuner est gratuit jusqu'à 563,50 € et à moitié prix jusqu'à 711,12 €. Chaque école fixe le prix du déjeuner. Les bourses d'État pour les élèves plus âgés et les étudiants, qui s'arrêtent à 1 328,28 € par personne. L'aide sociale exceptionnelle et la contribution santé que l'État paie pour les bénéficiaires de l'aide sociale. Les avantages fiscaux des étudiants, des plus de 70 ans et des personnes handicapées ; l'épargne retraite volontaire ; les indemnités de repas et de transport ; la prime d'ancienneté ; l'avantage des nouveaux résidents ; les primes de résultat.`,
       `Les montants sont l'impôt final de toute l'année après la déclaration annuelle, avec le même salaire chaque mois et une année complète de travail.`,
     ] },
   },
@@ -794,6 +941,13 @@ window.TAX_STRINGS = {
     nl: `Regering: kinderbijslag`,
     fr: `Gouvernement : allocations familiales`,
   },
+  'src.dsp': { en: `Government: social assistance`, nl: `Regering: bijstand`, fr: `Gouvernement : aide sociale` },
+  'src.dspLaw': { en: `Social assistance law (ZSVarPre), art. 26`, nl: `Bijstandswet (ZSVarPre), art. 26`, fr: `Loi sur l'aide sociale (ZSVarPre), art. 26` },
+  'src.means': { en: `Law on public benefits (ZUPJS), art. 12: income that counts`, nl: `Wet op publieke steun (ZUPJS), art. 12: inkomen dat telt`, fr: `Loi sur les aides publiques (ZUPJS), art. 12 : revenus pris en compte` },
+  'src.rentHelp': { en: `Government: rent subsidy`, nl: `Regering: huursteun`, fr: `Gouvernement : aide au loyer` },
+  'src.rentLaw': { en: `Housing law (SZ-1), art. 120a: rent subsidy`, nl: `Woningwet (SZ-1), art. 120a: huursteun`, fr: `Loi sur le logement (SZ-1), art. 120a : aide au loyer` },
+  'src.rentRates': { en: `Official Gazette 92/25: rent limits per m²`, nl: `Staatsblad 92/25: huurgrenzen per m²`, fr: `Journal officiel 92/25 : plafonds de loyer au m²` },
+  'src.care': { en: `Government: kindergarten fees`, nl: `Regering: prijs van de kleuteropvang`, fr: `Gouvernement : tarifs des crèches et maternelles` },
   'src.polPay': { en: `N1 / STA: officials' pay from June 2026`, nl: `N1 / STA: lonen van ambtsdragers vanaf juni 2026`, fr: `N1 / STA : salaires des élus depuis juin 2026` },
   'src.payLaw': { en: `Ministry of Public Administration: April 2026 pay adjustment`, nl: `Ministerie van Openbaar Bestuur: loonaanpassing april 2026`, fr: `Ministère de l'Administration publique : ajustement des salaires d'avril 2026` },
 
@@ -821,6 +975,41 @@ window.TAX_STRINGS = {
     en: `Child benefit uses the March 2026 amounts for a child in primary school or younger, all year. It normally looks at last year's income, and at what you own; we use this year's income only. The 30% extra for some single parents is left out, since it depends on the other parent. For a flat-rate s.p. we count profit after flat-rate costs, tax and contributions.`,
     nl: `De kinderbijslag gebruikt het hele jaar de bedragen van maart 2026 voor een kind in de basisschool of jonger. Normaal telt het inkomen van vorig jaar, en wat je bezit; wij nemen alleen het inkomen van dit jaar. De 30% extra voor sommige alleenstaande ouders telt niet mee, omdat die afhangt van de andere ouder. Voor een forfaitaire s.p. tellen we de winst na forfaitaire kosten, belasting en bijdragen.`,
     fr: `Les allocations familiales utilisent toute l'année les montants de mars 2026 pour un enfant en primaire ou plus jeune. Normalement, le revenu de l'année précédente et le patrimoine comptent ; nous prenons seulement le revenu de cette année. Les 30% en plus de certains parents seuls ne sont pas comptés, car ils dépendent de l'autre parent. Pour un s.p. au forfait, nous comptons le bénéfice après frais forfaitaires, impôt et cotisations.`,
+  },
+  'gap.benHours': {
+    en: `The social assistance limit depends on hours worked. We take a job as full time from the minimum wage up. Below it, we work out the hours at the minimum hourly wage. A business always counts as more than 128 hours a month.`,
+    nl: `De grens van de bijstand hangt af van de gewerkte uren. Vanaf het minimumloon nemen we een voltijdse job. Daaronder berekenen we de uren aan het minimumuurloon. Een eigen zaak telt altijd als meer dan 128 uur per maand.`,
+    fr: `Le plafond de l'aide sociale dépend des heures travaillées. À partir du salaire minimum, nous supposons un temps plein. En dessous, nous calculons les heures au salaire horaire minimum. Une activité indépendante compte toujours pour plus de 128 heures par mois.`,
+  },
+  'gap.benIncome': {
+    en: `Social assistance and the rent subsidy look at your pay in the 3 months before you apply. Child benefit and kindergarten look at last year. We use this year's pay for all of them, and the March 2026 amounts all year. The holiday and winter bonuses don't lower the benefits here. In reality they can, depending on when you apply.`,
+    nl: `De bijstand en de huursteun kijken naar je loon in de 3 maanden vóór je aanvraag. De kinderbijslag en de kleuteropvang kijken naar vorig jaar. Wij nemen overal het loon van dit jaar, en het hele jaar de bedragen van maart 2026. Vakantie- en wintergeld verlagen de steun hier niet. In werkelijkheid kan dat wel, afhankelijk van wanneer je de steun aanvraagt.`,
+    fr: `L'aide sociale et l'aide au loyer regardent votre salaire des 3 mois avant la demande. Les allocations familiales et le prix de garde regardent l'année précédente. Nous prenons partout le salaire de cette année, et les montants de mars 2026 toute l'année. Ici, les primes de vacances et d'hiver ne réduisent pas les aides. En réalité elles le peuvent, selon la date de la demande.`,
+  },
+  'gap.benSimple': {
+    en: `We assume you ask for all the help you can get and own little: savings up to 1 522,29 € for one person or 2 500 € for a family. A child whose other parent pays nothing raises the social assistance limit by 91,34 € a month. We don't count that, or any child support.`,
+    nl: `We nemen aan dat je alle steun aanvraagt waar je recht op hebt en weinig bezit: spaargeld tot € 1.522,29 voor één persoon of € 2.500 voor een gezin. Een kind van wie de andere ouder niets betaalt, verhoogt de grens van de bijstand met € 91,34 per maand. Dat tellen we niet mee, net als alimentatie.`,
+    fr: `Nous supposons que vous demandez toutes les aides possibles et possédez peu : une épargne jusqu'à 1 522,29 € pour une personne ou 2 500 € pour une famille. Un enfant dont l'autre parent ne paie rien relève le plafond de l'aide sociale de 91,34 € par mois. Nous ne le comptons pas, ni les pensions alimentaires.`,
+  },
+  'gap.benRent': {
+    en: `The rent subsidy assumes a private rental, a registered address there and a landlord who isn't family. The rents per m² come from the draft of the rules sent to parliament, and match a 2026 press article on the final text, which we could not open. Public housing has its own rents, usually lower.`,
+    nl: `De huursteun gaat uit van een private huurwoning, een geregistreerd adres daar en een verhuurder die geen familie is. De huurprijzen per m² komen uit het ontwerp van de regels voor het parlement, en kloppen met een persartikel uit 2026 over de definitieve tekst, die we niet konden openen. Sociale woningen hebben eigen huurprijzen, meestal lager.`,
+    fr: `L'aide au loyer suppose un logement privé, une adresse enregistrée sur place et un propriétaire qui n'est pas de la famille. Les loyers au m² viennent du projet de règles envoyé au parlement et correspondent à un article de presse de 2026 sur le texte final, que nous n'avons pas pu ouvrir. Les logements publics ont leurs propres loyers, souvent plus bas.`,
+  },
+  'gap.benCare': {
+    en: `Kindergarten prices differ by town. We use the national average of September 2026. For a child under 3 it is higher: 728,30 € a month. A third child in the family never pays. We only count the discount, not the fee itself.`,
+    nl: `De prijs van de kleuteropvang verschilt per gemeente. We nemen het nationale gemiddelde van september 2026. Voor een kind onder 3 jaar is die hoger: € 728,30 per maand. Een derde kind in het gezin betaalt nooit. We tellen alleen de korting, niet de prijs zelf.`,
+    fr: `Le prix varie selon la commune. Nous prenons la moyenne nationale de septembre 2026. Pour un enfant de moins de 3 ans, il est plus élevé : 728,30 € par mois. Un troisième enfant de la famille ne paie jamais. Nous comptons seulement la réduction, pas le prix lui-même.`,
+  },
+  'gap.benSp': {
+    en: `For a flat-rate s.p., the law takes the flat-rate costs off income. For social assistance and rent help we count the money you really keep. With no real costs it would pile up as savings, and the office can count what you spend.`,
+    nl: `Voor een forfaitaire s.p. trekt de wet de forfaitaire kosten van het inkomen af. Voor bijstand en huursteun tellen wij het geld dat je echt overhoudt. Zonder echte kosten zou dat spaargeld worden, en de dienst kan meetellen wat je uitgeeft.`,
+    fr: `Pour un s.p. au forfait, la loi déduit les frais forfaitaires du revenu. Pour l'aide sociale et l'aide au loyer, nous comptons l'argent que vous gardez vraiment. Sans frais réels, il deviendrait de l'épargne, et l'administration peut compter ce que vous dépensez.`,
+  },
+  'gap.benOut': {
+    en: `If nobody else at home has a pay, we don't count the help you would get without working as something your job takes away. The gain from starting to work is smaller than it looks here.`,
+    nl: `Als niemand anders in huis een loon heeft, tellen we de steun die je zonder werk zou krijgen niet als iets wat je job je afneemt. Beginnen werken levert dus minder op dan het hier lijkt.`,
+    fr: `Si personne d'autre au foyer n'a de salaire, nous ne comptons pas l'aide que vous auriez sans travailler comme une perte due à l'emploi. Commencer à travailler rapporte donc moins qu'il n'y paraît ici.`,
   },
   'gap.dep': {
     en: `A partner without pay counts as someone you support. We don't check their other income, which must stay under 2 995.83 € a year. We take their paid job or business as lasting the whole year.`,
@@ -853,8 +1042,8 @@ window.TAX_STRINGS = {
     fr: `Nous comptons l'avantage des moins de 29 ans sur une année entière. En réalité, il s'applique pour chaque mois travaillé avant 29 ans.`,
   },
   'gap.notIncl': {
-    en: `Social assistance, tax breaks for students and disabled people, extra pay for years of service, and meal and travel money are left out. See "What's not included" below.`,
-    nl: `Bijstand, belastingvoordelen voor studenten en mensen met een handicap, toeslag voor dienstjaren, en maaltijd- en reisgeld tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
-    fr: `L'aide sociale, les avantages des étudiants et des personnes handicapées, la prime d'ancienneté, et les indemnités de repas et de transport ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
+    en: `School meals, scholarships, tax breaks for students and disabled people, extra pay for years of service, and meal and travel money are left out. See "What's not included" below.`,
+    nl: `Schoolmaaltijden, studiebeurzen, belastingvoordelen voor studenten en mensen met een handicap, toeslag voor dienstjaren, en maaltijd- en reisgeld tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
+    fr: `Les repas scolaires, les bourses, les avantages des étudiants et des personnes handicapées, la prime d'ancienneté, et les indemnités de repas et de transport ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
 };

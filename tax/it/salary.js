@@ -18,8 +18,17 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ti: { amount: 1200, upTo: 15000, upTo2: 28000, slack: 75 },
     // INPS Gestione Separata, professionals with no other pension cover.
     gs: { rate: .2607, cap: 122295 },
+    // Child benefit (AUU), monthly per child: full up to the first ISEE, smallest from the second. third: extra from the third child on. both: extra when both parents work.
+    auu: { isee: [17468.51, 46582.71], child: [203.8, 58.3], third: [99.1, 17.4], both: [34.9, 0] },
+    // ISEE scale by household size (1 to 5, then per extra person) with the 2026 extras by number of children.
+    isee: { size: [1, 1.57, 2.04, 2.46, 2.85, .35], kids: [0, 0, .1, .25, .4, .55], work: .2, payCut: .2, payCutMax: 3000, rent: 7000, rentMore: 500 },
+    // Assegno di inclusione, yearly. Tenants get their rent on top, whole, up to a higher income limit.
+    adi: { base: 6500, tenant: 10140, rent: 3640, min: 480, isee: 10140, child: .15, more: .1, care: .4, max: 2.2 },
+    rent: { none: 0, low: 300, mid: 450, high: 650 },
     forf: { coef: .78, rate: .15, startRate: .05, max: 85000, out: 100000 },
   };
+
+  const RENTS = Object.keys(P.rent);
 
   // Regional addizionale 2026, from the MEF tables. b: brackets in %, applied progressively.
   const REG = {
@@ -90,6 +99,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     istat: 'https://www.istat.it/classificazione/codici-dei-comuni-delle-province-e-delle-regioni/',
     ses: 'https://ec.europa.eu/eurostat/databrowser/view/earn_ses22_28/default/table',
     fte: 'https://ec.europa.eu/eurostat/databrowser/view/nama_10_fte/default/table',
+    auu: 'https://www.informazionefiscale.it/IMG/pdf/16548_circolare-numero-7-del-30-01-2026.pdf',
+    auuTable: 'https://centrofiscale.com/tabella-assegno-unico/',
+    adi: 'https://www.inps.it/content/dam/inps-site/pdf/dati-analisi-bilanci/osservatori-statistici/osservatorio-adi-sfl/Report%20ADI_SFL_2026_01.pdf',
+    adiRent: 'https://brocardi.it/notizie-giuridiche/assegno-inclusione-2025-oggi-facile-ottenere-contributo-pagare-affitto/5220.html',
+    isee: 'https://www.informazionefiscale.it/ISEE-istruzioni-calcolo-documenti-inps',
     iva: 'https://www.agenziaentrate.gov.it/portale/web/guest/schede/agevolazioni/aliquote-iva',
     mpPay: DOC_MP,
     techPay: DOC_TECH,
@@ -211,6 +225,37 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       parts: { ee: kind === 'ord' ? 0 : ee.total, sf: kind === 'ord' ? ee.total : 0, sost: 0, ir: netta, reg: reg.tax, com: com.tax, bonus: -(somma + ti) } };
   }
 
+  // Child benefit above the smallest amount, which every family gets whatever it earns.
+  function childBenefit(isee, kids, both) {
+    const a = P.auu, f = Math.min(1, Math.max(0, (a.isee[1] - isee) / (a.isee[1] - a.isee[0])));
+    const extra = ([hi, lo]) => (hi - lo) * f;
+    return 12 * (kids * (extra(a.child) + (both ? extra(a.both) : 0)) + Math.max(0, kids - 2) * extra(a.third));
+  }
+  const adiScale = kids => Math.min(P.adi.max, 1 + P.adi.child * Math.min(kids, 2) + P.adi.more * Math.max(0, kids - 2) + (kids >= 3 ? P.adi.care : 0));
+  function inclusion(Y, isee, kids, rent) {
+    const a = P.adi, eq = adiScale(kids);
+    if (!kids || isee > a.isee || Y >= (rent ? a.tenant : a.base) * eq) return 0;
+    return Math.max(a.min, Math.max(0, a.base * eq - Y) + Math.min(rent, a.rent));
+  }
+  // people: those with pay, as { R: income after contributions, emp }.
+  function familyHelp(people, couple, kids, rentKey) {
+    const i = P.isee, rent = 12 * P.rent[rentKey], n = (couple ? 2 : 1) + kids, all = people.length === (couple ? 2 : 1);
+    const Y = people.reduce((tot, p) => tot + p.R, 0);
+    const counted = people.reduce((tot, p) => tot + p.R - (p.emp ? Math.min(i.payCutMax, i.payCut * p.R) : 0), 0);
+    const scale = i.size[Math.min(n, 5) - 1] + Math.max(0, n - 5) * i.size[5] + i.kids[Math.min(kids, 5)] + (all ? i.work : 0);
+    const isee = Math.max(0, counted - Math.min(rent, i.rent + i.rentMore * Math.max(0, kids - 2))) / scale;
+    const adi = inclusion(Y, isee, kids, rent), auu = childBenefit(isee, kids, couple && all);
+    return { Y, isee, adi, auu, total: adi + auu };
+  }
+  // Help for a household without any pay isn't counted as something the job takes away.
+  function benefitShare(me, partnerR, s) {
+    if (!s.pa || !s.children || me.kind === 'mp' || me.kind === 'tech') return null;
+    const couple = s.household === 'joint', partner = partnerR > 0 ? [{ R: partnerR, emp: true }] : [];
+    const now = familyHelp([{ R: me.R, emp: me.kind === 'emp' }, ...partner], couple, s.children, s.rent);
+    const without = partner.length ? familyHelp(partner, couple, s.children, s.rent) : { adi: 0, auu: 0, total: 0 };
+    return { ...now, without, share: now.total - without.total };
+  }
+
   const PKEYS = ['ee', 'sf', 'sost', 'ir', 'reg', 'com', 'bonus'];
   // Your share = the household with your pay − the household without it: your pay can cost your partner the spouse deduction.
   function household(kind, G, s, env) {
@@ -228,7 +273,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       partnerDelta.with = with_;
     }
     const parts = Object.fromEntries(PKEYS.map(k => [k, me.parts[k] + (partnerDelta ? partnerDelta[k] : 0)]));
-    return { me, partnerDelta, parts };
+    const ben = benefitShare(me, partnerR, s);
+    parts.ben = ben ? -ben.share : 0;
+    return { me, partnerDelta, parts, ben };
   }
 
   const vatOf = (s, net) => s.vat ? Math.max(0, net) * s.vatRate / (100 + s.vatRate) : 0;
@@ -259,12 +306,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { G, cost: G + er, net, u: h.me, h, ers, erGross: er, parts: { er, ...h.parts, vat } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'sf', 'sost', 'ir', 'reg', 'com', 'bonus', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', sost: 'var(--k-ir)', ir: 'var(--k-ir)', reg: 'var(--k-reg)', com: 'var(--k-com)', bonus: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'sf', 'sost', 'ir', 'reg', 'com', 'bonus', 'ben', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', sost: 'var(--k-ir)', ir: 'var(--k-ir)', reg: 'var(--k-reg)', com: 'var(--k-com)', bonus: 'var(--k-pa)', ben: 'var(--k-csg)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'sost', 'ir', 'reg', 'com', 'bonus', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'sost', 'ir', 'reg', 'com', 'bonus'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'reg', 'com', 'bonus'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'sost', 'ir', 'reg', 'com', 'bonus', 'ben', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'sost', 'ir', 'reg', 'com', 'bonus', 'ben'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'reg', 'com', 'bonus', 'ben'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -307,6 +354,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           <tr class="t"><td>${t('total')}</td><td>${eur(e.total)}</td></tr></table>` : ''}${sources('mpPay')}`;
       },
       bonus: () => `<h4>${t('comp.bonus')}</h4><p>${t('tip.minBonus')}</p>`,
+      ben: () => `<h4>${t('comp.ben')}</h4><p>${t('tip.minBonus')}</p>`,
     };
     const tipBuilders = {
       ministerRules: () => `<h4>${t('ministerOn')}</h4><p>${t('tip.ministerRules')}</p>${sources('mpPay', 'techPay')}`,
@@ -367,6 +415,17 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           <tr><td>${t('bd.ti')}</td><td>${eur(u.ti)}</td></tr>
           ${partnerRow(r, 'bonus')}</table>` : ''}<p class="m">${t('tip.bonusM')}</p>${sources('detLav', 'ti')}`;
       },
+      paToggle: () => `<h4>${t('includePa')}</h4><p>${t('tip.paToggle')}</p>${sources('auu', 'adi')}`,
+      rent: () => `<h4>${t('rentLevel')}</h4><p>${s.rent === 'none' ? t('tip.rentNone') : t('tip.rent', eur(P.rent[s.rent]))}</p>${sources('adiRent')}`,
+      ben: r => {
+        const b = r && r.h.ben;
+        return `<h4>${t('comp.ben')}</h4><p>${t('tip.ben')}</p>${b ? `<table>
+          <tr><td>${t('tip.benIncome')}</td><td>${eur(b.Y)}</td></tr>
+          <tr><td>ISEE</td><td>${eur(b.isee)}</td></tr>
+          ${['adi', 'auu'].filter(k => b[k] > .5).map(k => `<tr><td>+ ${t('ben.' + k)}</td><td>${eur(b[k])}</td></tr>`).join('')}
+          ${b.without.total > .5 ? `<tr><td>− ${t('tip.benWithout')}</td><td>−${eur(b.without.total)}</td></tr>` : ''}
+          <tr class="t"><td>${t('tip.yours')}</td><td>${eur(b.share)}</td></tr></table>` : ''}<p class="m">${t('tip.benM')}</p>${sources('auu', 'auuTable', 'adi', 'adiRent', 'isee')}`;
+      },
       partner: r => `<h4>${t('bd.partner')}</h4><p>${t('tip.partner', eur2(P.coniugeLimit))}</p>${r && r.h.partnerDelta ? `<p><b>${eur(r.h.partnerDelta.total)}</b>${t('aYear')}</p>` : ''}`,
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
@@ -399,6 +458,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   ];
   const partnerLine = d => d && Math.abs(d.total) > .5 ? [{ op: d.total > 0 ? '−' : '+', k: 'partner', label: t('bd.partner'), v: Math.abs(d.total), tax: d.total }] : [];
 
+  const benLines = b => !b ? [] : ['adi', 'auu'].map(k => [k, b[k] - b.without[k]]).filter(([, v]) => Math.abs(v) > .5)
+    .map(([k, v]) => ({ op: v > 0 ? '+' : '−', k: 'ben', label: t('ben.' + k), v: Math.abs(v), tax: -v }));
+
   function breakdownFreelance(r, x) {
     const p = r.parts, u = r.u, ord = u.kind === 'ord';
     return [
@@ -414,6 +476,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         ...localLines(u, x.s, x.commune()),
       ] : [{ op: '−', k: 'sost', label: t('comp.sost'), v: p.sost, tax: p.sost }]),
       ...partnerLine(r.h.partnerDelta),
+      ...benLines(r.h.ben),
       { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
     ];
   }
@@ -442,15 +505,33 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     );
     if (u.somma > .5) L.push({ op: '+', k: 'bonus', label: t('bd.somma'), v: u.somma, tax: -u.somma });
     if (u.ti > .5) L.push({ op: '+', k: 'bonus', label: t('bd.ti'), v: u.ti, tax: -u.ti });
-    L.push(...partnerLine(r.h.partnerDelta), { op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
+    L.push(...partnerLine(r.h.partnerDelta), ...benLines(r.h.ben), { op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
     return L;
+  }
+
+  function benefitZones(s, env, k, jump) {
+    const at = G => compute(G, s, env).h.ben, Z = [];
+    if (!at(1)) return Z;
+    // Yearly pay from which test stays true, or null when it is true from the start.
+    const from = test => { if (test(at(1))) return null; let lo = 1, hi = 1e6; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (test(at(mid))) hi = mid; else lo = mid; } return hi; };
+    const a = P.adi, kids = s.children, tenant = s.rent !== 'none', eq = adiScale(kids), two = at(1).without.total > 0 || env.partnerGross > 0;
+    const end = from(b => b.adi === 0), rentPart = Math.min(12 * P.rent[s.rent], a.rent);
+    if (end) {
+      const shrunk = from(b => b.adi <= Math.max(a.min, rentPart) + .01);
+      if (shrunk) Z.push({ k: 'adi', kind: 'trap', band: [0, shrunk * k], args: [eur(a.base * eq), tenant, two] });
+      const loss = at(end - 1).adi - at(end + 1).adi;
+      Z.push(jump('adiEnd', 'cliff', end, [eur((tenant ? a.tenant : a.base) * eq), eur(loss), eur(loss / 12), tenant]));
+    }
+    const [lo, hi] = P.auu.isee, stop = from(b => b.isee >= hi);
+    if (stop) Z.push({ k: 'auu', kind: 'trap', band: [(from(b => b.isee > lo) || 0) * k, stop * k], args: [kids, eur(lo), eur(hi), eur(P.auu.child[0]), eur(P.auu.child[1]), two] });
+    return Z;
   }
 
   function zones(x) {
     const s = x.s, env = x.env(), k = 1 / x.months(), kind = s.regime === 'freelance' ? s.fl : 'emp', emp = kind === 'emp', ord = kind === 'ord';
     // Yearly pay at which a rising quantity of the person reaches v.
     const payFor = (f, v) => { let lo = 0, hi = 1e6; for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (f(compute(mid, s, env).u) < v) lo = mid; else hi = mid; } return hi; };
-    const at = R => payFor(u => u.R, R), drop = G => compute(G - 1, s, env).net - compute(G + 1, s, env).net;
+    const at = R => payFor(u => u.R, R), bare = { ...s, pa: false }, drop = G => compute(G - 1, bare, env).net - compute(G + 1, bare, env).net;
     const point = (key, type, G, args) => ({ k: key, kind: type, band: [G * k, G * k], args });
     // A one-off loss shows on the chart over the last raise before the threshold.
     const jump = (key, type, G, args) => ({ k: key, kind: type, band: [Math.max(0, G * k - 100), G * k - .01], args });
@@ -460,7 +541,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       const G = payFor(u => u.T, P.coniugeLimit), loss = drop(G);
       if (loss > 100) Z.push(jump('spouse', 'cliff', G, [eur2(P.coniugeLimit), eur(loss)]));
     }
-    if (kind === 'forf') return Z;
+    Z.push(...benefitZones(s, env, k, jump));
+    if (kind === 'forf') return Z.filter(z => z.band[0] < P.forf.max * k);
 
     const c = COMM.get(s.commune), region = t('region.' + s.region), [b1, b2] = P.brackets.map(b => b[0]);
     // Owing any IRPEF makes both local taxes due on the whole income. A dependent partner can push that point past 15 000 €, where it happens twice.
@@ -510,11 +592,13 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   return {
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
+    benefits: ['bonus', 'ben'], rents: RENTS,
     regions: [], sizes: SIZES, minRoles: MIN_ROLES, factors: [12, 13, 14], factorDigits: 0, vatStandard: 22,
-    features: {},
+    features: { pa: true },
     // local stays at -1 until communes.js loads; compute reads it, so the page recomputes once the rates are known.
-    state: { salary: 2500, factor: 13, minRole: 'mp', commune: 'Roma|RM', region: 'laz', local: -1, vatRate: 22, size: 'mid' },
+    state: { salary: 2500, factor: 13, minRole: 'mp', commune: 'Roma|RM', region: 'laz', local: -1, vatRate: 22, size: 'mid', pa: true, rent: 'mid' },
     urlFields: {
+      benefits: ['pa', 'bool'], rent: ['rent', 'str', RENTS],
       months: ['factor', 'num', [12, 13, 14]], commune: ['commune', 'str'],
       size: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES],
     },
@@ -540,13 +624,13 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     },
     compute,
     own: (p, plain, env) => ({ net: computeMinister(p.lo, { ...plain, regime: 'minister' }, env, p.regime === 'tech' ? 'tech' : 'mp').net, allow: GOV.diaria }),
-    segLabels: { bonus: 'bonusLost' }, recvLabels: { bonus: 'bonusReceived' },
+    segLabels: { bonus: 'bonusLost', ben: 'benLost' }, recvLabels: { bonus: 'bonusReceived', ben: 'benReceived' },
     polNote: p => 'polNote.' + p.regime,
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'mpPay',
-    refKeys: ['er', 'ee', 'irpef', 'cuneo', 'reg', 'com', 'freelance', 'vat', 'minister', 'notIncl'],
-    GAPS: ['next', 'fl', 'forfOut', 'dependent', 'auu', 'mat', 'inail', 'sector', 'kids', 'comuni', 'tech', 'wages', 'sim', 'notIncl'],
+    refKeys: ['er', 'ee', 'irpef', 'cuneo', 'reg', 'com', 'ben', 'freelance', 'vat', 'minister', 'notIncl'],
+    GAPS: ['next', 'fl', 'forfOut', 'dependent', 'auu', 'benYear', 'adiWho', 'adiStart', 'benOut', 'flIsee', 'mamme', 'mat', 'inail', 'sector', 'kids', 'comuni', 'tech', 'wages', 'sim', 'notIncl'],
     tips, breakdown, zones,
     freelance: { taxKeys: ['sost'], kinds: ['forf', 'ord'], max: { forf: P.forf.max }, src: { forf: ['forf', 'gs'], ord: ['gs', 'detAut', 'lb2026'] } },
   };

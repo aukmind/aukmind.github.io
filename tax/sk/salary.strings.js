@@ -140,6 +140,34 @@ window.TAX_STRINGS = {
     nl: (z, n, top, cap, both) => `De kinderbonus mag niet hoger zijn dan ${cap} van ${both ? 'het belastbaar inkomen van jou en je partner samen' : 'je belastbaar inkomen'}. Onder dit punt verhoogt elke extra euro ook de bonus, wat een deel van je belastingen verbergt. Vanaf hier krijg je de volle ${top} per jaar voor ${n === 1 ? 'je kind' : 'je ' + n + ' kinderen'}, dus opslag brengt geen extra bonus meer op.`,
     fr: (z, n, top, cap, both) => `Le bonus pour enfants ne peut dépasser ${cap} ${both ? 'de vos revenus imposables à tous les deux' : 'de votre revenu imposable'}. Sous ce point, chaque euro en plus augmente aussi le bonus, ce qui cache une partie de vos impôts. À partir d'ici, vous avez les ${top} complets par an pour ${n === 1 ? 'votre enfant' : 'vos ' + n + ' enfants'} : une hausse n'y ajoute plus rien.`,
   },
+  'zone.helpLow': { en: `Part-time: help shrinks`, nl: `Deeltijds: bijstand krimpt`, fr: `Temps partiel : l'aide baisse` },
+  'zoneTitle.helpLow': { en: z => `Why do you keep so little of a raise up to ${z.to}?`, nl: z => `Waarom hou je zo weinig over van opslag tot ${z.to}?`, fr: z => `Pourquoi garde-t-on si peu d'une hausse jusqu'à ${z.to} ?` },
+  'zoneBody.helpLow': {
+    en: (z, share, most, two, gone) => `With pay this low, your household can get minimum income help. Each extra euro of net pay takes ${share} of a euro off that help, on top of insurance.${gone ? ` At ${z.to}${z.per} there is nothing left of it for a part-time job.` : ''}`,
+    nl: (z, share, most, two, gone) => `Met zo'n laag loon kan je gezin bijstand krijgen. Van elke extra netto euro gaat ${share} van die steun af, bovenop de verzekeringen.${gone ? ` Bij ${z.to}${z.per} blijft er voor een deeltijdse job niets van over.` : ''}`,
+    fr: (z, share, most, two, gone) => `Avec un salaire si bas, votre foyer peut toucher l'aide au revenu minimum. Chaque euro net en plus en retire ${share} d'un euro, en plus des assurances.${gone ? ` À ${z.to}${z.per}, il n'en reste rien pour un temps partiel.` : ''}`,
+  },
+  'zone.helpJob': { en: `Full-time extra`, nl: `Extra voor voltijds`, fr: `Supplément temps plein` },
+  'zoneTitle.helpJob': { en: z => `Why does a full minimum wage pay so much more?`, nl: z => `Waarom levert een vol minimumloon zoveel meer op?`, fr: z => `Pourquoi un salaire minimum complet rapporte-t-il bien plus ?` },
+  'zoneBody.helpJob': {
+    en: (z, rise, wage, job) => `From ${wage} a month, the full minimum wage, the minimum income help counts ${job} more for your job. Your household then gets ${rise} a month more from one euro to the next.`,
+    nl: (z, rise, wage, job) => `Vanaf ${wage} per maand, het volle minimumloon, telt de bijstand ${job} extra voor je job. Je gezin krijgt dan van de ene euro op de andere ${rise} per maand meer.`,
+    fr: (z, rise, wage, job) => `Dès ${wage} par mois, le salaire minimum complet, l'aide au revenu minimum compte ${job} de plus pour votre emploi. Votre foyer touche alors ${rise} de plus par mois d'un euro à l'autre.`,
+  },
+  'zone.help': { en: `Income help shrinks`, nl: `Bijstand krimpt`, fr: `L'aide baisse` },
+  'zoneTitle.help': { en: z => `Why does a raise bring so little up to ${z.to}?`, nl: z => `Waarom levert opslag zo weinig op tot ${z.to}?`, fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?` },
+  'zoneBody.help': {
+    en: (z, share, most, two) => `At the minimum wage, your household can get about ${most} a month of minimum income help. Each extra euro of net pay takes ${share} of a euro off it, on top of insurance and tax. At the worst point, a raise loses ${z.peak}.${two ? " Your partner's pay counts too." : ''} Past ${z.to}${z.per} the help is gone, and you keep a normal share of each raise again.`,
+    nl: (z, share, most, two) => `Met het minimumloon kan je gezin zo'n ${most} per maand bijstand krijgen. Van elke extra netto euro gaat ${share} van die steun af, bovenop verzekeringen en belasting. Op het ergste punt gaat ${z.peak} van een opslag verloren.${two ? ' Het loon van je partner telt ook mee.' : ''} Voorbij ${z.to}${z.per} is de steun weg, en hou je weer een normaal deel van elke opslag.`,
+    fr: (z, share, most, two) => `Au salaire minimum, votre foyer peut toucher environ ${most} par mois d'aide au revenu minimum. Chaque euro net en plus en retire ${share} d'un euro, en plus des assurances et de l'impôt. Au pire endroit, une hausse perd ${z.peak}.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Après ${z.to}${z.per}, l'aide a disparu, et vous gardez de nouveau une part normale de chaque hausse.`,
+  },
+  'zone.helpLimit': { en: `Help stops at once`, nl: `Bijstand stopt ineens`, fr: `L'aide s'arrête d'un coup` },
+  'zoneTitle.helpLimit': { en: z => `What is lost at ${z.from}?`, nl: z => `Wat valt weg bij ${z.from}?`, fr: z => `Que perd-on à ${z.from} ?` },
+  'zoneBody.helpLimit': {
+    en: (z, drop, share, living) => `Minimum income help is only for homes under the living minimum. Here ${share} of your net pay reaches that limit, ${living} a month for your household, and the last ${drop} a month of help goes at once.`,
+    nl: (z, drop, share, living) => `Bijstand is er alleen voor gezinnen onder het bestaansminimum. Hier bereikt ${share} van je nettoloon die grens, ${living} per maand voor jouw gezin, en valt de laatste ${drop} per maand in één keer weg.`,
+    fr: (z, drop, share, living) => `L'aide est réservée aux foyers sous le minimum vital. Ici, ${share} de votre net atteint cette limite, ${living} par mois pour votre foyer, et les derniers ${drop} par mois disparaissent d'un coup.`,
+  },
   'zone.taxStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
   'zoneTitle.taxStart': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
   'zoneBody.taxStart': {
@@ -292,6 +320,34 @@ window.TAX_STRINGS = {
   'comp.ee': { en: `Employee insurance`, nl: `Werknemersbijdragen`, fr: `Cotisations salariales` },
   'comp.ir': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
   'comp.pol': { en: `Special 10% tax on officials`, nl: `Bijzondere belasting van 10% voor ambtsdragers`, fr: `Impôt spécial de 10% des élus` },
+  'comp.help': { en: `Minimum income help`, nl: `Bijstand bij laag loon`, fr: `Aide au revenu minimum` },
+  helpReceived: { en: `+ Minimum income help, paid to the household`, nl: `+ Bijstand bij laag loon, betaald aan het gezin`, fr: `+ Aide au revenu minimum, versée au foyer` },
+  helpLost: { en: `Minimum income help your pay costs the household`, nl: `Bijstand die je loon het gezin kost`, fr: `Aide au revenu minimum que votre salaire fait perdre au foyer` },
+  'tip.help': {
+    en: (share, job) => `Pomoc v hmotnej núdzi tops up a household whose pay is too low. The law sets an amount for basics, housing and children, and adds ${job} for each adult with a job at the full minimum wage or more. Then ${share} of the household's net pay comes off, and the rest is paid. The child bonus and child benefit don't count as pay.`,
+    nl: (share, job) => `Pomoc v hmotnej núdzi vult aan als het loon van een gezin te laag is. De wet legt een bedrag vast voor basiskosten, wonen en kinderen, en telt er ${job} bij voor elke volwassene met een job aan minstens het volle minimumloon. Dan gaat ${share} van het nettoloon van het gezin eraf, en de rest wordt betaald. De kinderbonus en kinderbijslag tellen niet als loon.`,
+    fr: (share, job) => `La pomoc v hmotnej núdzi complète un foyer dont le salaire est trop bas. La loi fixe un montant pour les besoins de base, le logement et les enfants, et ajoute ${job} par adulte qui a un emploi au moins au salaire minimum complet. On retire ensuite ${share} du net du foyer, et le reste est versé. Le bonus pour enfants et les allocations familiales ne comptent pas.`,
+  },
+  'tip.helpM': {
+    en: `You have to apply, and have no savings or property you could live on. A partner without a job must do up to 32 hours a month of work for the town if asked.`,
+    nl: `Je moet het aanvragen, en geen spaargeld of eigendom hebben waarvan je kunt leven. Een partner zonder werk moet tot 32 uur per maand voor de gemeente werken als die dat vraagt.`,
+    fr: `Il faut la demander, et ne pas avoir d'épargne ni de biens dont vous pourriez vivre. Un partenaire sans emploi doit travailler jusqu'à 32 heures par mois pour la commune si elle le demande.`,
+  },
+  'tip.helpNeed': { en: `Basics, housing and children, per month`, nl: `Basiskosten, wonen en kinderen, per maand`, fr: `Besoins de base, logement et enfants, par mois` },
+  'tip.helpJob': { en: `Extra for a full minimum-wage job`, nl: `Extra voor een job aan het volle minimumloon`, fr: `Supplément pour un emploi au salaire minimum complet` },
+  'tip.helpCounted': { en: share => `${share} of the household's net pay`, nl: share => `${share} van het nettoloon van het gezin`, fr: share => `${share} du net du foyer` },
+  'tip.helpWithout': { en: `If you earned nothing, per month`, nl: `Als jij niets verdiende, per maand`, fr: `Sans vos revenus, par mois` },
+  'tip.helpMonth': { en: `Help per month`, nl: `Bijstand per maand`, fr: `Aide par mois` },
+  'tip.helpOver': {
+    en: v => `Nothing is paid: the pay that counts is above the household's living minimum of ${v} a month.`,
+    nl: v => `Er wordt niets betaald: het loon dat meetelt, ligt boven het bestaansminimum van het gezin van ${v} per maand.`,
+    fr: v => `Rien n'est versé : le salaire pris en compte dépasse le minimum vital du foyer, ${v} par mois.`,
+  },
+  'tip.paToggle': {
+    en: `Help for employees whose pay is too low for their household (pomoc v hmotnej núdzi). It isn't a tax, but it works like one in reverse: it shrinks when you earn more. Turn it off if you don't get it, for example because of savings or because you never applied. For freelancers it isn't counted.`,
+    nl: `Steun voor werknemers met een te laag loon voor hun gezin (pomoc v hmotnej núdzi). Het is geen belasting, maar werkt als een omgekeerde: ze krimpt als je meer verdient. Zet het uit als je ze niet krijgt, bijvoorbeeld door spaargeld of omdat je ze nooit aanvroeg. Voor zelfstandigen telt ze niet mee.`,
+    fr: `Une aide aux salariés dont la paie est trop basse pour leur foyer (pomoc v hmotnej núdzi). Ce n'est pas un impôt, mais elle agit comme un impôt à l'envers : elle baisse quand vous gagnez plus. Désactivez-la si vous ne la touchez pas, par exemple à cause de votre épargne ou faute de l'avoir demandée. Elle n'est pas comptée pour les indépendants.`,
+  },
   'comp.kids': { en: `Child tax bonus`, nl: `Kinderbonus`, fr: `Bonus fiscal pour enfants` },
   kidsReceived: { en: `+ Child tax bonus`, nl: `+ Kinderbonus`, fr: `+ Bonus fiscal pour enfants` },
   kidsLost: { en: `Child bonus your pay costs the household`, nl: `Kinderbonus die je loon het gezin kost`, fr: `Bonus pour enfants que votre salaire fait perdre au foyer` },
@@ -402,9 +458,9 @@ window.TAX_STRINGS = {
     fr: `Certains aliments, livres, médicaments et nuits d'hôtel ont une TVA plus basse (19% ou 5%), et certaines choses n'en ont pas. La TVA réelle que vous payez est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus insurance minus income tax, plus the child bonus.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min bijdragen min inkomstenbelasting, plus de kinderbonus.`,
-    fr: calc => `Ce qui arrive sur votre compte en banque sur l'année${calc}. Salaire brut moins cotisations moins impôt, plus le bonus pour enfants.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus insurance minus income tax, plus the child bonus and any minimum income help.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min bijdragen min inkomstenbelasting, plus de kinderbonus en eventuele bijstand.`,
+    fr: calc => `Ce qui arrive sur votre compte en banque sur l'année${calc}. Salaire brut moins cotisations moins impôt, plus le bonus pour enfants et l'éventuelle aide au revenu minimum.`,
   },
 
   // Rules used
@@ -462,62 +518,79 @@ window.TAX_STRINGS = {
       `Le bonus de chaque enfant baisse de 10 centimes par euro de revenu imposable au-delà de <span class="num">27 432 €</span> par an. L'ensemble des bonus est plafonné à 29% du revenu imposable pour un enfant, 36% pour deux, puis 43%, 50%, 57% et 64% pour six ou plus.`,
     ] },
   },
+  'ref.help': {
+    en: { h: `5 · Minimum income help`, li: [
+      `Basics: <span class="num">89.70 €</span> a month alone, <span class="num">170.60 €</span> with 1 to 4 children, <span class="num">155.90 €</span> for a couple, <span class="num">233.20 €</span> for a couple with 1 to 4 children. Plus <span class="num">25.10 €</span> per child, and <span class="num">100.60 €</span> to <span class="num">308.40 €</span> for housing (1 to 5 people).`,
+      `Plus <span class="num">183.30 €</span> per adult employed at <span class="num">915 €</span> a month or more. Minus <span class="num">75%</span> of net pay.`,
+      `Nothing once that 75% reaches the living minimum: <span class="num">295.22 €</span> for the first adult, <span class="num">205.96 €</span> for the second, <span class="num">134.80 €</span> per child (since July 2026).`,
+    ] },
+    nl: { h: `5 · Bijstand bij laag loon`, li: [
+      `Basis: <span class="num">€ 89,70</span> per maand alleen, <span class="num">€ 170,60</span> met 1 tot 4 kinderen, <span class="num">€ 155,90</span> voor een koppel, <span class="num">€ 233,20</span> voor een koppel met 1 tot 4 kinderen. Plus <span class="num">€ 25,10</span> per kind, en <span class="num">€ 100,60</span> tot <span class="num">€ 308,40</span> voor wonen (1 tot 5 personen).`,
+      `Plus <span class="num">€ 183,30</span> per volwassene in loondienst aan minstens <span class="num">€ 915</span> per maand. Min <span class="num">75%</span> van het nettoloon.`,
+      `Niets meer zodra die 75% het bestaansminimum bereikt: <span class="num">€ 295,22</span> voor de eerste volwassene, <span class="num">€ 205,96</span> voor de tweede, <span class="num">€ 134,80</span> per kind (sinds juli 2026).`,
+    ] },
+    fr: { h: `5 · Aide au revenu minimum`, li: [
+      `Base : <span class="num">89,70 €</span> par mois seul, <span class="num">170,60 €</span> avec 1 à 4 enfants, <span class="num">155,90 €</span> pour un couple, <span class="num">233,20 €</span> pour un couple avec 1 à 4 enfants. Plus <span class="num">25,10 €</span> par enfant, et <span class="num">100,60 €</span> à <span class="num">308,40 €</span> pour le logement (1 à 5 personnes).`,
+      `Plus <span class="num">183,30 €</span> par adulte salarié à au moins <span class="num">915 €</span> par mois. Moins <span class="num">75%</span> du net.`,
+      `Rien dès que ces 75% atteignent le minimum vital : <span class="num">295,22 €</span> pour le premier adulte, <span class="num">205,96 €</span> pour le deuxième, <span class="num">134,80 €</span> par enfant (depuis juillet 2026).`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `5 · VAT on spending`, li: [
+    en: { h: `6 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">23%</span> since 2025, counted here as if you spent all your net pay. Lower rates: 19% and 5%. Move the slider to try other rates.`,
       `The VAT part of a price = price × r / (100 + r). At 23%, that's 23 / 123 = <span class="num">18.70%</span> of what you pay.`,
     ] },
-    nl: { h: `5 · Btw op uitgaven`, li: [
+    nl: { h: `6 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">23%</span> sinds 2025, hier gerekend alsof je je hele nettoloon uitgeeft. Lagere tarieven: 19% en 5%. Verschuif de schuifregelaar om andere tarieven te proberen.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 23% is dat 23 / 123 = <span class="num">18,70%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `5 · TVA sur les dépenses`, li: [
+    fr: { h: `6 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">23%</span> depuis 2025, compté ici comme si vous dépensiez tout votre salaire net. Taux réduits : 19% et 5%. Bougez le curseur pour essayer d'autres taux.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 23%, cela fait 23 / 123 = <span class="num">18,70%</span> de ce que vous payez.`,
     ] },
   },
   'ref.fl': {
-    en: { h: `6 · Freelancers`, li: [
+    en: { h: `7 · Freelancers`, li: [
       `Flat expenses: 60% of turnover, up to <span class="num">20 000 €</span> a year, not for those registered for VAT all year. Income tax <span class="num">15%</span> up to 100 000 € of turnover, otherwise the rates above. Same tax-free amounts and child bonus.`,
       `Insurance is due on the profit before insurance ÷ 1.486. Social <span class="num">33.15%</span>, at least 303.11 € and at most 5 557.26 € a month. Health <span class="num">16%</span>, at least 121.92 €, no maximum.`,
       `Social insurance is a fixed <span class="num">131.34 €</span> a month if you invoiced 9 144 € or less last year, and nothing up to 2 876.90 €. New sole traders pay nothing for about 5 months, then 131.34 €.`,
     ] },
-    nl: { h: `6 · Zelfstandigen`, li: [
+    nl: { h: `7 · Zelfstandigen`, li: [
       `Forfaitaire kosten: 60% van de omzet, tot <span class="num">€ 20.000</span> per jaar, niet voor wie het hele jaar btw-plichtig is. Inkomstenbelasting <span class="num">15%</span> tot € 100.000 omzet, anders de tarieven hierboven. Zelfde belastingvrije bedragen en kinderbonus.`,
       `Verzekeringen betaal je op de winst vóór verzekeringen ÷ 1,486. Sociaal <span class="num">33,15%</span>, minstens € 303,11 en hoogstens € 5.557,26 per maand. Ziekte <span class="num">16%</span>, minstens € 121,92, geen maximum.`,
       `De sociale verzekering is een vast bedrag van <span class="num">€ 131,34</span> per maand als je vorig jaar € 9.144 of minder factureerde, en niets tot € 2.876,90. Nieuwe zelfstandigen betalen ongeveer 5 maanden niets, daarna € 131,34.`,
     ] },
-    fr: { h: `6 · Indépendants`, li: [
+    fr: { h: `7 · Indépendants`, li: [
       `Frais forfaitaires : 60% du chiffre d'affaires, jusqu'à <span class="num">20 000 €</span> par an, pas pour les assujettis à la TVA toute l'année. Impôt <span class="num">15%</span> jusqu'à 100 000 € de chiffre d'affaires, sinon les taux ci-dessus. Mêmes montants libres d'impôt et bonus pour enfants.`,
       `Les assurances sont dues sur le bénéfice avant assurances ÷ 1,486. Sociale <span class="num">33,15%</span>, au moins 303,11 € et au plus 5 557,26 € par mois. Maladie <span class="num">16%</span>, au moins 121,92 €, sans maximum.`,
       `L'assurance sociale est un montant fixe de <span class="num">131,34 €</span> par mois si vous avez facturé 9 144 € ou moins l'an dernier, et rien jusqu'à 2 876,90 €. Les nouveaux indépendants ne paient rien pendant environ 5 mois, puis 131,34 €.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Government and Parliament`, li: [
+    en: { h: `8 · Government and Parliament`, li: [
       `Monthly salary in 2026: MP <span class="num">4 115 €</span> (frozen at 2025), minister <span class="num">4 590 €</span> (frozen at 2021 by the debt brake), Prime Minister <span class="num">5 336.87 €</span>, President <span class="num">18 468 €</span>.`,
       `Taxed like a salary with insurance, plus an extra 10% tax on pay before tax. On top, a fixed untaxed sum for expenses: 2 744 € or 3 201 € for MPs, 1 327.76 € for the President, 5 022 € for ministers and 7 290 € for the Prime Minister.`,
     ] },
-    nl: { h: `7 · Regering en parlement`, li: [
+    nl: { h: `8 · Regering en parlement`, li: [
       `Maandloon in 2026: parlementslid <span class="num">€ 4.115</span> (bevroren op 2025), minister <span class="num">€ 4.590</span> (door de schuldenrem bevroren op 2021), premier <span class="num">€ 5.336,87</span>, president <span class="num">€ 18.468</span>.`,
       `Belast als loon met bijdragen, plus een extra belasting van 10% op het loon vóór belasting. Daarbovenop een vast onbelast bedrag voor onkosten: € 2.744 of € 3.201 voor parlementsleden, € 1.327,76 voor de president, € 5.022 voor ministers en € 7.290 voor de premier.`,
     ] },
-    fr: { h: `7 · Gouvernement et Parlement`, li: [
+    fr: { h: `8 · Gouvernement et Parlement`, li: [
       `Salaire mensuel en 2026 : député <span class="num">4 115 €</span> (gelé au niveau de 2025), ministre <span class="num">4 590 €</span> (gelé à 2021 par le frein à l'endettement), Premier ministre <span class="num">5 336,87 €</span>, président <span class="num">18 468 €</span>.`,
       `Imposés comme un salaire avec cotisations, plus un impôt supplémentaire de 10% sur la paie avant impôts. En plus, une somme fixe non imposée pour les frais : 2 744 € ou 3 201 € pour les députés, 1 327,76 € pour le président, 5 022 € pour les ministres et 7 290 € pour le Premier ministre.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Child benefit (prídavok na dieťa) and other benefits you get whatever you earn; the health insurance discount for part-timers earning under 570 € a month; lower rates for disabled employees; small work contracts outside a normal job (dohody); pension savings and other tax breaks; the bonus on mortgage interest.`,
+      `Child benefit (prídavok na dieťa) and other benefits you get whatever you earn; the energy price help; the health insurance discount for part-timers earning under 570 € a month; lower rates for disabled employees; small work contracts outside a normal job (dohody); pension savings and other tax breaks; the bonus on mortgage interest.`,
       `The amounts are the final tax for the whole year after the yearly tax settlement, with the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Kinderbijslag (prídavok na dieťa) en andere uitkeringen die je krijgt los van je loon; de korting op de ziekteverzekering voor deeltijders onder € 570 per maand; lagere tarieven voor werknemers met een handicap; kleine werkcontracten buiten een gewone baan (dohody); pensioensparen en andere belastingvoordelen; de bonus op hypotheekrente.`,
+      `Kinderbijslag (prídavok na dieťa) en andere uitkeringen die je krijgt los van je loon; de energiesteun; de korting op de ziekteverzekering voor deeltijders onder € 570 per maand; lagere tarieven voor werknemers met een handicap; kleine werkcontracten buiten een gewone baan (dohody); pensioensparen en andere belastingvoordelen; de bonus op hypotheekrente.`,
       `De bedragen zijn de uiteindelijke belasting voor het hele jaar na de jaarlijkse afrekening, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les allocations familiales (prídavok na dieťa) et autres aides reçues quel que soit le salaire ; la réduction d'assurance maladie des temps partiels sous 570 € par mois ; les taux réduits des salariés handicapés ; les petits contrats hors emploi normal (dohody) ; l'épargne retraite et autres avantages fiscaux ; le bonus sur les intérêts d'emprunt immobilier.`,
+      `Les allocations familiales (prídavok na dieťa) et autres aides reçues quel que soit le salaire ; l'aide énergie ; la réduction d'assurance maladie des temps partiels sous 570 € par mois ; les taux réduits des salariés handicapés ; les petits contrats hors emploi normal (dohody) ; l'épargne retraite et autres avantages fiscaux ; le bonus sur les intérêts d'emprunt immobilier.`,
       `Les montants sont l'impôt final de toute l'année après la régularisation annuelle, avec le même salaire chaque mois.`,
     ] },
   },
@@ -539,6 +612,9 @@ window.TAX_STRINGS = {
   'src.bonus': { en: `Financial Administration: child bonus 2026`, nl: `Belastingdienst: kinderbonus 2026`, fr: `Administration fiscale : bonus pour enfants 2026` },
   'src.official': { en: `Financial Administration: special tax on officials`, nl: `Belastingdienst: bijzondere belasting ambtsdragers`, fr: `Administration fiscale : impôt spécial des élus` },
   'src.wages': { en: `Podnikajte.sk: average wage 2025 (ŠÚ SR)`, nl: `Podnikajte.sk: gemiddeld loon 2025 (ŠÚ SR)`, fr: `Podnikajte.sk : salaire moyen 2025 (ŠÚ SR)` },
+  'src.helpLaw': { en: `Minimum income help act (417/2013)`, nl: `Wet op de bijstand (417/2013)`, fr: `Loi sur l'aide au revenu minimum (417/2013)` },
+  'src.helpSums': { en: `Amounts of the help in 2026 (365/2025)`, nl: `Bedragen van de bijstand in 2026 (365/2025)`, fr: `Montants de l'aide en 2026 (365/2025)` },
+  'src.energy': { en: `Energy price help 2026 (353/2025)`, nl: `Energiesteun 2026 (353/2025)`, fr: `Aide énergie 2026 (353/2025)` },
   'src.vat': { en: `Financial Administration: VAT`, nl: `Belastingdienst: btw`, fr: `Administration fiscale : TVA` },
   'src.polPay': { en: `Act 120/1993 on officials' pay`, nl: `Wet 120/1993 over de lonen van ambtsdragers`, fr: `Loi 120/1993 sur la rémunération des élus` },
   'src.mpPay': { en: `STVR: MPs' pay 2026`, nl: `STVR: lonen parlementsleden 2026`, fr: `STVR : salaires des députés 2026` },
@@ -599,6 +675,26 @@ window.TAX_STRINGS = {
     en: `Sick pay is not counted. Since 2026, the employer pays the first 14 days you're off sick.`,
     nl: `Ziekteloon telt niet mee. Sinds 2026 betaalt de werkgever de eerste 14 dagen dat je ziek bent.`,
     fr: `Les indemnités maladie ne sont pas comptées. Depuis 2026, l'employeur paie les 14 premiers jours d'arrêt maladie.`,
+  },
+  'gap.help': {
+    en: `Minimum income help: few working people claim it. We assume no usable savings or property, housing costs paid, children in school, and a job held for more than 6 months. In the first 6 months of a new job, less of the pay counts and the help is higher. The living minimum is the one since July 2026, applied to the whole year. Amounts aren't rounded to whole euros.`,
+    nl: `Bijstand bij laag loon: weinig werkenden vragen ze aan. We gaan uit van geen bruikbaar spaargeld of eigendom, betaalde woonkosten, schoolgaande kinderen en een job van meer dan 6 maanden. In de eerste 6 maanden van een nieuwe job telt minder van het loon mee en is de steun hoger. Het bestaansminimum is dat van juli 2026, toegepast op het hele jaar. De bedragen zijn niet afgerond op hele euro's.`,
+    fr: `Aide au revenu minimum : peu de travailleurs la demandent. Nous supposons ni épargne ni biens utilisables, des frais de logement payés, des enfants scolarisés et un emploi de plus de 6 mois. Les 6 premiers mois d'un nouvel emploi, une plus petite part du salaire compte et l'aide est plus élevée. Le minimum vital est celui de juillet 2026, appliqué à toute l'année. Les montants ne sont pas arrondis à l'euro.`,
+  },
+  'gap.helpSelf': {
+    en: `Minimum income help isn't calculated for freelancers, nor what a partner's low pay would bring next to them. We couldn't confirm how the office counts flat-rate expenses. The <span class="num">183.30 €</span> extra and the 25% of pay that is ignored are only for employees.`,
+    nl: `Bijstand wordt niet berekend voor zelfstandigen, ook niet wat het lage loon van een partner ernaast zou opleveren. We konden niet bevestigen hoe het bureau forfaitaire kosten telt. De extra <span class="num">€ 183,30</span> en de 25% van het loon die niet meetelt, gelden alleen voor werknemers.`,
+    fr: `L'aide au revenu minimum n'est pas calculée pour les indépendants, ni ce que donnerait le bas salaire d'un partenaire à leurs côtés. Nous n'avons pas pu confirmer comment le bureau compte les frais forfaitaires. Le supplément de <span class="num">183,30 €</span> et les 25% de salaire ignorés sont réservés aux salariés.`,
+  },
+  'gap.energy': {
+    en: `The 2026 energy price help (adresná energopomoc) isn't counted. It is all or nothing: the household's gross pay has to stay under about <span class="num">1 930 €</span> a month alone, or <span class="num">5 211 €</span> for a couple with two children under 14. What it is worth depends on how you heat, by press estimates about 10 to 40 € a month. It looks at pay from April to March of the year before.`,
+    nl: `De energiesteun van 2026 (adresná energopomoc) telt niet mee. Het is alles of niets: het brutoloon van het gezin moet onder ongeveer <span class="num">€ 1.930</span> per maand blijven voor wie alleen woont, of <span class="num">€ 5.211</span> voor een koppel met twee kinderen onder 14. Wat ze waard is, hangt af van je verwarming, volgens de pers zo'n € 10 tot € 40 per maand. Ze kijkt naar het loon van april tot maart van het jaar ervoor.`,
+    fr: `L'aide énergie 2026 (adresná energopomoc) n'est pas comptée. C'est tout ou rien : le brut du foyer doit rester sous environ <span class="num">1 930 €</span> par mois seul, ou <span class="num">5 211 €</span> pour un couple avec deux enfants de moins de 14 ans. Sa valeur dépend de votre chauffage, environ 10 à 40 € par mois selon la presse. Elle regarde les salaires d'avril à mars de l'année précédente.`,
+  },
+  'gap.benOut': {
+    en: `The help a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `De bijstand die een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `L'aide qu'un foyer toucherait si personne ne travaillait n'est pas comptée comme reprise par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
   'gap.notIncl': {
     en: `Child benefit, the part-time health discount, disability rates and other tax breaks are left out. See "What's not included" below.`,

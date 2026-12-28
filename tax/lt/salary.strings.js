@@ -20,9 +20,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   'coupleHint': {
-    en: `Lithuania taxes each partner alone, married or not. Your partner's pay only matters with 1 or 2 children: a low family income then brings extra child benefit.`,
-    nl: `Litouwen belast elke partner apart, getrouwd of niet. Het loon van je partner telt alleen met 1 of 2 kinderen: een laag gezinsinkomen geeft dan extra kinderbijslag.`,
-    fr: `La Lituanie impose chaque conjoint séparément, marié ou non. Le salaire de votre conjoint ne compte qu'avec 1 ou 2 enfants : un petit revenu familial donne alors un supplément d'allocation.`,
+    en: `Lithuania taxes each partner alone, married or not. Your partner's pay only matters for the benefits, which look at the income of the whole household.`,
+    nl: `Litouwen belast elke partner apart, getrouwd of niet. Het loon van je partner telt alleen voor de steun, die naar het inkomen van het hele gezin kijkt.`,
+    fr: `La Lituanie impose chaque conjoint séparément, marié ou non. Le salaire de votre conjoint ne compte que pour les aides, qui regardent le revenu de tout le foyer.`,
   },
   region: { en: `Private pension fund (second pillar)`, nl: `Privé-pensioenfonds (tweede pijler)`, fr: `Fonds de pension privé (deuxième pilier)` },
   'region.none': { en: `Not a member`, nl: `Geen lid`, fr: `Non affilié` },
@@ -97,6 +97,43 @@ window.TAX_STRINGS = {
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
 
   // Chart zones
+  rentLevel: { en: `Rent help`, nl: `Huursteun`, fr: `Aide au loyer` },
+  'rent.none': { en: `None`, nl: `Geen`, fr: `Aucune` },
+  'rent.low': { en: `Other towns`, nl: `Andere gemeenten`, fr: `Autres communes` },
+  'rent.high': { en: `Big cities`, nl: `Grote steden`, fr: `Grandes villes` },
+  'comp.ben': { en: `Social benefit and rent help`, nl: `Bijstand en huursteun`, fr: `Aide sociale et aide au loyer` },
+  benReceived: { en: `+ Social benefit and rent help, paid to the household`, nl: `+ Bijstand en huursteun, betaald aan het gezin`, fr: `+ Aide sociale et aide au loyer, versées au foyer` },
+  benLost: { en: `Social benefit and rent help your pay costs the household`, nl: `Bijstand en huursteun die je loon het gezin kost`, fr: `Aides sociales et au loyer que votre salaire fait perdre au foyer` },
+  'ben.social': { en: `Social benefit, per month`, nl: `Bijstand, per maand`, fr: `Aide sociale, par mois` },
+  'ben.rent': { en: `Rent help, per month`, nl: `Huursteun, per maand`, fr: `Aide au loyer, par mois` },
+  'zone.social': { en: `Social benefit shrinks`, nl: `Bijstand krimpt`, fr: `L'aide sociale baisse` },
+  'zoneTitle.social': { en: z => `Why keep so little of a raise up to ${z.to}?`, nl: z => `Waarom hou je zo weinig over van opslag tot ${z.to}?`, fr: z => `Pourquoi garde-t-on si peu d'une hausse jusqu'à ${z.to} ?` },
+  'zoneBody.social': {
+    en: (z, lim, n, taken, kids, two) => `The social benefit helps ${n > 1 ? `households with less than ${lim} a month per person` : `people with less than ${lim} a month`}. Part of your pay isn't counted, so 100 € more take-home pay takes about ${taken} off the benefit. You pay tax and contributions on the same raise.${two ? ' Your partner\'s pay counts too.' : ''} Past ${z.to}${z.per} the benefit is gone${kids === 1 || kids === 2 ? '. The extra child benefit goes on for longer' : ''}.`,
+    nl: (z, lim, n, taken, kids, two) => `De bijstand helpt ${n > 1 ? `gezinnen met minder dan ${lim} per maand per persoon` : `mensen met minder dan ${lim} per maand`}. Een deel van je loon telt niet mee, dus € 100 meer nettoloon haalt ongeveer ${taken} van de bijstand af. Op diezelfde opslag betaal je belasting en bijdragen.${two ? ' Het loon van je partner telt mee.' : ''} Voorbij ${z.to}${z.per} is de bijstand weg${kids === 1 || kids === 2 ? '. De extra kinderbijslag loopt langer door' : ''}.`,
+    fr: (z, lim, n, taken, kids, two) => `L'aide sociale soutient les ${n > 1 ? `foyers ayant moins de ${lim} par mois et par personne` : `personnes ayant moins de ${lim} par mois`}. Une part de votre paie n'est pas comptée : 100 € nets en plus retirent environ ${taken} de l'aide. Vous payez impôt et cotisations sur la même hausse.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Après ${z.to}${z.per}, l'aide a disparu${kids === 1 || kids === 2 ? '. Le supplément enfants dure plus longtemps' : ''}.`,
+  },
+  'zone.socialStart': { en: `Social benefit starts`, nl: `Bijstand begint`, fr: `Début de l'aide sociale` },
+  'zoneTitle.socialStart': { en: z => `Why the gain at ${z.to}?`, nl: z => `Waarom de winst bij ${z.to}?`, fr: z => `Pourquoi le gain à ${z.to} ?` },
+  'zoneBody.socialStart': {
+    en: (z, min, gain) => `A freelancer only gets the social benefit when the activity brings in at least the minimum wage, ${min} a month after the 30% for costs. From here your household gets about ${gain} a month.`,
+    nl: (z, min, gain) => `Een zelfstandige krijgt pas bijstand als de activiteit minstens het minimumloon opbrengt, ${min} per maand na de 30% voor kosten. Vanaf hier krijgt je gezin ongeveer ${gain} per maand.`,
+    fr: (z, min, gain) => `Un indépendant ne reçoit l'aide sociale que si son activité rapporte au moins le salaire minimum, ${min} par mois après les 30% de frais. À partir d'ici, votre foyer reçoit environ ${gain} par mois.`,
+  },
+  'zone.rentStart': { en: `Rent help starts`, nl: `Huursteun begint`, fr: `Début de l'aide au loyer` },
+  'zoneTitle.rentStart': { en: z => `Why the gain at ${z.to}?`, nl: z => `Waarom de winst bij ${z.to}?`, fr: z => `Pourquoi le gain à ${z.to} ?` },
+  'zoneBody.rentStart': {
+    en: (z, rent, help) => `You only get rent help if your rent isn't higher than your household's income after tax. With the ${rent} rent we assume, that is from here on. You then get ${help} a month.`,
+    nl: (z, rent, help) => `Je krijgt alleen huursteun als je huur niet hoger is dan het inkomen van je gezin na belasting. Met de huur van ${rent} die we aannemen, is dat vanaf hier. Je krijgt dan ${help} per maand.`,
+    fr: (z, rent, help) => `Vous n'avez l'aide au loyer que si votre loyer ne dépasse pas le revenu de votre foyer après impôt. Avec le loyer de ${rent} que nous supposons, c'est à partir d'ici. Vous recevez alors ${help} par mois.`,
+  },
+  'zone.rentEnd': { en: `Rent help lost`, nl: `Huursteun weg`, fr: `Aide au loyer perdue` },
+  'zoneTitle.rentEnd': { en: z => `Why the sudden loss at ${z.from}?`, nl: z => `Waarom het plotse verlies bij ${z.from}?`, fr: z => `Pourquoi la perte soudaine à ${z.from} ?` },
+  'zoneBody.rentEnd': {
+    en: (z, help, lim, skip, two) => `Rent help doesn't shrink step by step. It is ${help} a month until your household's counted income reaches ${lim} a year, then nothing. Counted income is pay after tax, minus ${skip}.${two ? ' Your partner\'s pay counts too.' : ''} If you already get the help, it only stops when you are more than 25% over the limit.`,
+    nl: (z, help, lim, skip, two) => `Huursteun krimpt niet stap voor stap. Ze bedraagt ${help} per maand tot het meegetelde inkomen van je gezin ${lim} per jaar bereikt, daarna niets. Het meegetelde inkomen is het loon na belasting, min ${skip}.${two ? ' Het loon van je partner telt mee.' : ''} Krijg je de steun al, dan stopt ze pas als je meer dan 25% boven de grens zit.`,
+    fr: (z, help, lim, skip, two) => `L'aide au loyer ne baisse pas peu à peu. Elle est de ${help} par mois jusqu'à ce que le revenu compté du foyer atteigne ${lim} par an, puis de rien. Le revenu compté est la paie après impôt, moins ${skip}.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Si vous la recevez déjà, elle ne s'arrête que si vous dépassez la limite de plus de 25%.`,
+  },
   'zone.taxStart': {
     en: `Income tax starts`,
     nl: `Inkomstenbelasting begint`,
@@ -420,6 +457,30 @@ window.TAX_STRINGS = {
     nl: (a, b) => `Sinds 2026: 20% op jaarinkomen tot ${a} (36 gemiddelde maandlonen), 25% tot ${b} (60 gemiddelde maandlonen), en 32% daarboven. Je werkgever houdt het elke maand van je loon af; de hogere tarieven worden geregeld in je jaarlijkse aangifte.`,
     fr: (a, b) => `Depuis 2026 : 20% sur le revenu annuel jusqu'à ${a} (36 salaires mensuels moyens), 25% jusqu'à ${b} (60 salaires mensuels moyens), et 32% au-delà. Votre employeur le prend sur votre paie chaque mois ; les taux plus élevés sont réglés dans votre déclaration annuelle.`,
   },
+  'tip.paToggle': {
+    en: `The social benefit, the extra child benefit and, if you choose it below, rent help. They aren't taxes, but they shrink or stop when you earn more, so they work like one. Turn this off if you don't get them, for example because of what you own.`,
+    nl: `De bijstand, de extra kinderbijslag en, als je dat hieronder kiest, huursteun. Het zijn geen belastingen, maar ze krimpen of stoppen als je meer verdient, dus ze werken wel zo. Zet dit uit als je ze niet krijgt, bijvoorbeeld door wat je bezit.`,
+    fr: `L'aide sociale, le supplément enfants et, si vous la choisissez ci-dessous, l'aide au loyer. Ce ne sont pas des impôts, mais elles baissent ou s'arrêtent quand vous gagnez plus et agissent donc de la même façon. Désactivez-les si vous n'y avez pas droit, par exemple à cause de vos biens.`,
+  },
+  'tip.rent': {
+    en: (rent, lim) => `The state pays part of the rent for people who own no home, if they ask for it. ${rent ? `We assume a rent of ${rent} a month. The help stops at a household income of about ${lim} a month after tax.` : `It is off at first, because you need a registered lease of at least a year.`} Big cities are Vilnius, Kaunas, Klaipėda (with the districts around them), Palanga and Neringa.`,
+    nl: (rent, lim) => `De staat betaalt een deel van de huur voor wie geen woning bezit en het aanvraagt. ${rent ? `We gaan uit van een huur van ${rent} per maand. De steun stopt bij een gezinsinkomen van ongeveer ${lim} per maand na belasting.` : `Ze staat eerst uit, omdat je een geregistreerd huurcontract van minstens een jaar nodig hebt.`} Grote steden zijn Vilnius, Kaunas, Klaipėda (met de districten errond), Palanga en Neringa.`,
+    fr: (rent, lim) => `L'État paie une partie du loyer de ceux qui ne possèdent pas de logement et la demandent. ${rent ? `Nous supposons un loyer de ${rent} par mois. L'aide s'arrête à un revenu du foyer d'environ ${lim} par mois après impôt.` : `Elle est désactivée au départ, car il faut un bail enregistré d'au moins un an.`} Les grandes villes sont Vilnius, Kaunas, Klaipėda (avec les districts autour), Palanga et Neringa.`,
+  },
+  'tip.ben': {
+    en: lim => `The social benefit pays part of the gap when your household has less than ${lim} a month per person. Rent help is a fixed amount until a yearly income limit. You ask your municipality for both.`,
+    nl: lim => `De bijstand betaalt een deel van het tekort als je gezin minder dan ${lim} per maand per persoon heeft. Huursteun is een vast bedrag tot een jaarlijkse inkomensgrens. Je vraagt beide aan bij je gemeente.`,
+    fr: lim => `L'aide sociale paie une partie du manque quand votre foyer a moins de ${lim} par mois et par personne. L'aide au loyer est un montant fixe jusqu'à une limite de revenu annuel. Vous demandez les deux à votre commune.`,
+  },
+  'tip.benM': {
+    en: `If nobody at home worked, you could get the social benefit too. We don't count that as a cost of your job.`,
+    nl: `Werkte niemand thuis, dan kon je de bijstand ook krijgen. Dat tellen we niet als een kost van je baan.`,
+    fr: `Si personne ne travaillait chez vous, vous pourriez aussi recevoir l'aide sociale. Nous ne comptons pas cela comme un coût de votre emploi.`,
+  },
+  'tip.benPerHead': { en: skip => `Counted income per person, per month (pay after tax minus ${skip})`, nl: skip => `Meegeteld inkomen per persoon, per maand (loon na belasting min ${skip})`, fr: skip => `Revenu compté par personne, par mois (paie après impôt moins ${skip})` },
+  'tip.benMonth': { en: `Together, per month`, nl: `Samen, per maand`, fr: `Ensemble, par mois` },
+  'tip.benWithout': { en: `What the household gets without your pay`, nl: `Wat het gezin zonder jouw loon krijgt`, fr: `Ce que le foyer reçoit sans votre salaire` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
   'tip.vatM': {
     en: `Medicines and books have 5% VAT; passenger transport, hotels and culture 12%. So the real VAT you pay is probably lower than this.`,
     nl: `Geneesmiddelen en boeken hebben 5% btw; personenvervoer, hotels en cultuur 12%. De echte btw die je betaalt, ligt dus waarschijnlijk lager.`,
@@ -505,17 +566,31 @@ window.TAX_STRINGS = {
       `Imposés comme tout salaire.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `10 · Benefits for low incomes`, li: [
+      `Social benefit: pays the gap up to <span class="num">256.30 €</span> a month per person, in full for the first person, 90% for the second and 70% for each next one. 20% of pay isn't counted without children, 25% for a couple with 1 or 2 children, 35% for a single parent, and 5 points more from 3 children.`,
+      `Rent help (off unless you choose it): 70% of the rent, at most <span class="num">233 €</span> a month for one person, 373 € for a family of 3 and 419 € for 4. It stops at a counted income of 14 446 € a year for one person in a big city, 28 426 € for 2 or 3 people and 8 155 € per person from 4.`,
+    ] },
+    nl: { h: `10 · Steun voor lage inkomens`, li: [
+      `Bijstand: betaalt het tekort tot <span class="num">€ 256,30</span> per maand per persoon, volledig voor de eerste persoon, 90% voor de tweede en 70% voor elke volgende. Zonder kinderen telt 20% van het loon niet mee, 25% voor een koppel met 1 of 2 kinderen, 35% voor een alleenstaande ouder, en 5 punten meer vanaf 3 kinderen.`,
+      `Huursteun (uit tenzij je ze kiest): 70% van de huur, hoogstens <span class="num">€ 233</span> per maand voor één persoon, € 373 voor een gezin van 3 en € 419 voor 4. Ze stopt bij een meegeteld inkomen van € 14.446 per jaar voor één persoon in een grote stad, € 28.426 voor 2 of 3 personen en € 8.155 per persoon vanaf 4.`,
+    ] },
+    fr: { h: `10 · Aides aux bas revenus`, li: [
+      `Aide sociale : paie le manque jusqu'à <span class="num">256,30 €</span> par mois et par personne, en entier pour la première, à 90% pour la deuxième et à 70% pour chaque suivante. Sans enfants, 20% de la paie n'est pas comptée, 25% pour un couple avec 1 ou 2 enfants, 35% pour un parent seul, et 5 points de plus dès 3 enfants.`,
+      `Aide au loyer (désactivée sauf si vous la choisissez) : 70% du loyer, au plus <span class="num">233 €</span> par mois pour une personne, 373 € pour une famille de 3 et 419 € pour 4. Elle s'arrête à un revenu compté de 14 446 € par an pour une personne dans une grande ville, 28 426 € pour 2 ou 3 personnes et 8 155 € par personne dès 4.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `The bigger tax-free amount for disabled people, income tax breaks for voluntary pension savings (third pillar) and life insurance, and the money the state adds to your private pension fund.`,
+      `Help with heating and water bills, free school meals and money for school supplies on a low income, the bigger tax-free amount for disabled people, income tax breaks for voluntary pension savings (third pillar) and life insurance, and the money the state adds to your private pension fund.`,
       `Other income (rent, a second activity) also counts toward the 25% and 32% limits; we only count this one. The amounts are the tax for the whole year, with the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Het grotere belastingvrije bedrag voor mensen met een handicap, belastingvoordelen voor vrijwillig pensioensparen (derde pijler) en levensverzekeringen, en het geld dat de staat aan je privé-pensioenfonds toevoegt.`,
+      `Steun voor verwarming en water, gratis schoolmaaltijden en geld voor schoolspullen bij een laag inkomen, het grotere belastingvrije bedrag voor mensen met een handicap, belastingvoordelen voor vrijwillig pensioensparen (derde pijler) en levensverzekeringen, en het geld dat de staat aan je privé-pensioenfonds toevoegt.`,
       `Ander inkomen (huur, een tweede activiteit) telt ook mee voor de grenzen van 25% en 32%; wij tellen alleen dit inkomen. De bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Le montant libre d'impôt plus grand pour les personnes handicapées, les avantages fiscaux pour l'épargne retraite volontaire (troisième pilier) et l'assurance vie, et l'argent que l'État ajoute à votre fonds de pension privé.`,
+      `L'aide pour le chauffage et l'eau, les repas scolaires gratuits et l'argent des fournitures pour bas revenus, le montant libre d'impôt plus grand pour les personnes handicapées, les avantages fiscaux pour l'épargne retraite volontaire (troisième pilier) et l'assurance vie, et l'argent que l'État ajoute à votre fonds de pension privé.`,
       `Les autres revenus (loyers, deuxième activité) comptent aussi pour les limites de 25% et 32% ; nous ne comptons que celui-ci. Les montants sont l'impôt de toute l'année, avec le même salaire chaque mois.`,
     ] },
   },
@@ -567,6 +642,7 @@ window.TAX_STRINGS = {
     nl: `Wet op het loon van staatspolitici`,
     fr: `Loi sur la paie des responsables politiques`,
   },
+  'src.rentLaw': { en: `Law on support to buy or rent a home, 2026 text`, nl: `Wet op steun om te kopen of te huren, tekst 2026`, fr: `Loi sur l'aide à l'achat ou à la location, texte 2026` },
   'src.fam': {
     en: `Law on benefits for children, 2026 text`,
     nl: `Wet op de uitkeringen voor kinderen, tekst 2026`,
@@ -623,10 +699,25 @@ window.TAX_STRINGS = {
     nl: `Onder het minimumloon gaan we ervan uit dat de werkgever bijdragen betaalt op het ontbrekende deel. Dat geldt niet als je jonger bent dan 24, een andere baan hebt, een pensioen of ouderschapsuitkering krijgt, of een zware handicap hebt.`,
     fr: `Sous le salaire minimum, nous supposons que l'employeur paie des cotisations sur la part manquante. Ce n'est pas le cas si vous avez moins de 24 ans, un autre emploi, une pension ou une allocation parentale, ou un handicap lourd.`,
   },
+  'gap.benSimple': {
+    en: `Social benefit: we assume you ask for it, that what you own stays under the limits, and that a partner without a job is registered as unemployed or cares for a child under 3. Someone living alone gets a bit more in the first 12 months; we show what comes after. A freelancer must earn at least the minimum wage. We test that on 70% of turnover, which is our reading of the law.`,
+    nl: `Bijstand: we gaan ervan uit dat je ze aanvraagt, dat je bezit onder de grenzen blijft, en dat een partner zonder baan als werkloos is ingeschreven of voor een kind jonger dan 3 zorgt. Wie alleen woont, krijgt de eerste 12 maanden iets meer; wij tonen wat daarna komt. Een zelfstandige moet minstens het minimumloon verdienen. Dat toetsen we op 70% van de omzet, dat is onze lezing van de wet.`,
+    fr: `Aide sociale : nous supposons que vous la demandez, que vos biens restent sous les limites, et qu'un partenaire sans emploi est inscrit au chômage ou garde un enfant de moins de 3 ans. Une personne seule reçoit un peu plus les 12 premiers mois ; nous montrons la suite. Un indépendant doit gagner au moins le salaire minimum. Nous le vérifions sur 70% du chiffre d'affaires : c'est notre lecture de la loi.`,
+  },
+  'gap.benRent': {
+    en: `Rent help needs a registered lease of at least a year and no home of your own. The rents we use are our estimates. One website says Vilnius stopped paying it at the end of 2025. The national law still has it and we couldn't confirm this, so ask the city.`,
+    nl: `Huursteun vraagt een geregistreerd huurcontract van minstens een jaar en geen eigen woning. De huren die we gebruiken zijn onze schattingen. Volgens één website betaalt Vilnius ze sinds eind 2025 niet meer. Ze staat nog in de nationale wet en we konden dit niet bevestigen, dus vraag het aan de stad.`,
+    fr: `L'aide au loyer demande un bail enregistré d'au moins un an et de ne pas posséder de logement. Les loyers utilisés sont nos estimations. Selon un site web, Vilnius ne la verse plus depuis fin 2025. La loi nationale la prévoit toujours et nous n'avons pas pu le confirmer : demandez à la ville.`,
+  },
+  'gap.benHeat': {
+    en: `Heating help isn't counted, as it depends on your building. In the heating season the state pays heating costs above 10% of the income you have over 466 € per person (699 € if you live alone). A raise there can cost up to 7.5% more in those months.`,
+    nl: `Steun voor verwarming telt niet mee, want die hangt af van je gebouw. In het stookseizoen betaalt de staat de verwarming boven 10% van het inkomen dat je hebt boven € 466 per persoon (€ 699 als je alleen woont). Opslag kan daar in die maanden tot 7,5% meer kosten.`,
+    fr: `L'aide au chauffage n'est pas comptée, car elle dépend de votre bâtiment. En saison de chauffe, l'État paie le chauffage au-delà de 10% du revenu qui dépasse 466 € par personne (699 € si vous vivez seul). Une hausse peut alors y coûter jusqu'à 7,5% de plus ces mois-là.`,
+  },
   'gap.fam': {
-    en: `The extra child benefit depends on your family's income over the last 12 months; we use this year's. For a freelancer we count 70% of turnover minus contributions and tax, which is our reading of the law. Other support for low incomes (social benefit, heating) is left out.`,
-    nl: `De extra kinderbijslag hangt af van het gezinsinkomen van de laatste 12 maanden; wij gebruiken dat van dit jaar. Voor een zelfstandige tellen we 70% van de omzet min bijdragen en belasting, dat is onze lezing van de wet. Andere steun bij lage inkomens (bijstand, verwarming) zit er niet in.`,
-    fr: `Le supplément enfants dépend du revenu de la famille sur les 12 derniers mois ; nous prenons celui de cette année. Pour un indépendant, nous comptons 70% du chiffre d'affaires moins cotisations et impôt : c'est notre lecture de la loi. Les autres aides aux bas revenus (aide sociale, chauffage) ne sont pas comptées.`,
+    en: `The extra child benefit depends on your family's income over the last 12 months; we use this year's. For a freelancer we count 70% of turnover minus contributions and tax, which is our reading of the law.`,
+    nl: `De extra kinderbijslag hangt af van het gezinsinkomen van de laatste 12 maanden; wij gebruiken dat van dit jaar. Voor een zelfstandige tellen we 70% van de omzet min bijdragen en belasting, dat is onze lezing van de wet.`,
+    fr: `Le supplément enfants dépend du revenu de la famille sur les 12 derniers mois ; nous prenons celui de cette année. Pour un indépendant, nous comptons 70% du chiffre d'affaires moins cotisations et impôt : c'est notre lecture de la loi.`,
   },
   'gap.wages': {
     en: `The average (2 628 €) is for April to June 2026, from the State Data Agency. The median (1 934 €: half of workers earn more, half less) is a Sodra figure for the end of 2025; we found no newer one. The two are not measured the same way.`,
@@ -634,8 +725,8 @@ window.TAX_STRINGS = {
     fr: `La moyenne (2 628 €) porte sur avril à juin 2026, selon l'agence des statistiques. La médiane (1 934 € : la moitié des salariés gagne plus, l'autre moitié moins) est un chiffre Sodra de fin 2025 ; nous n'en avons pas trouvé de plus récent. Les deux ne sont pas mesurées de la même façon.`,
   },
   'gap.notIncl': {
-    en: `The bigger tax-free amount for disability, tax breaks for voluntary pensions and life insurance, and other income are left out. See "What's not included" below.`,
-    nl: `Het grotere belastingvrije bedrag bij handicap, belastingvoordelen voor vrijwillige pensioenen en levensverzekering, en ander inkomen tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
-    fr: `Le montant libre d'impôt plus grand pour handicap, les avantages pour retraites volontaires et assurance vie, et les autres revenus ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
+    en: `Help with heating and school costs, the bigger tax-free amount for disability, tax breaks for voluntary pensions and life insurance, and other income are left out. See "What's not included" below.`,
+    nl: `Steun voor verwarming en schoolkosten, het grotere belastingvrije bedrag bij handicap, belastingvoordelen voor vrijwillige pensioenen en levensverzekering, en ander inkomen tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
+    fr: `L'aide pour le chauffage et l'école, le montant libre d'impôt plus grand pour handicap, les avantages pour retraites volontaires et assurance vie, et les autres revenus ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
 };

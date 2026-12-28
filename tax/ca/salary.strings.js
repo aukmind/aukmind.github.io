@@ -8,9 +8,9 @@ window.TAX_STRINGS = {
     fr: `Canada · année d'imposition 2026 · travailleur autonome`,
   },
   lead: {
-    en: `Every tax on a Canadian salary in 2026, from what your employer pays to what you can buy: CPP or QPP, Employment Insurance, federal income tax, your province's or territory's income tax, the Canada Workers Benefit and the Canada Child Benefit.`,
-    nl: `Alle belastingen op een Canadees loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen: CPP of QPP, Employment Insurance, federale inkomstenbelasting, de inkomstenbelasting van je provincie of territorium, de Canada Workers Benefit en de Canada Child Benefit.`,
-    fr: `Tous les prélèvements sur un salaire canadien en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : RPC ou RRQ, assurance-emploi, impôt fédéral, impôt de votre province ou territoire, Allocation canadienne pour les travailleurs et Allocation canadienne pour enfants.`,
+    en: `Every tax on a Canadian salary in 2026, from what your employer pays to what you can buy: CPP or QPP, Employment Insurance, federal income tax, your province's or territory's income tax, and the benefits that shrink when you earn more.`,
+    nl: `Alle belastingen op een Canadees loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen: CPP of QPP, Employment Insurance, federale inkomstenbelasting, de inkomstenbelasting van je provincie of territorium, en de uitkeringen die krimpen als je meer verdient.`,
+    fr: `Tous les prélèvements sur un salaire canadien en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : RPC ou RRQ, assurance-emploi, impôt fédéral, impôt de votre province ou territoire, et prestations qui baissent quand vous gagnez plus.`,
   },
 
   // Inputs panel
@@ -23,7 +23,6 @@ window.TAX_STRINGS = {
   under3: { en: `Of whom under 6`, nl: `Waarvan jonger dan 6`, fr: `Dont moins de 6 ans` },
   fewerUnder3: { en: `Fewer children under 6`, nl: `Minder kinderen onder 6`, fr: `Moins d'enfants de moins de 6 ans` },
   moreUnder3: { en: `More children under 6`, nl: `Meer kinderen onder 6`, fr: `Plus d'enfants de moins de 6 ans` },
-  includePa: { en: `Count the Canada Workers Benefit`, nl: `Canada Workers Benefit meetellen`, fr: `Compter l'Allocation canadienne pour les travailleurs` },
   commune: { en: `Province or territory`, nl: `Provincie of territorium`, fr: `Province ou territoire` },
   searchCommune: { en: `Search a province or territory`, nl: `Zoek een provincie of territorium`, fr: `Rechercher une province ou un territoire` },
   searchN: { en: n => `Search ${n} provinces and territories`, nl: n => `Zoek in ${n} provincies en territoria`, fr: n => `Rechercher parmi ${n} provinces et territoires` },
@@ -261,6 +260,116 @@ window.TAX_STRINGS = {
     nl: (z, p, on) => `${p} verlaagt de belasting van mensen met een laag inkomen${on ? ', met de Ontario tax reduction en het LIFT-krediet' : ''}. Tot ${z.from} dekt die verlaging het grootste deel of alles van je provinciale belasting. Daarna krimpt ze als je meer verdient: elke extra dollar wordt belast en kost je ook een stuk van de verlaging. Bij ${z.to} blijft er niets van over.`,
     fr: (z, p, on) => `Province : ${p}. L'impôt des bas revenus y est réduit${on ? ', avec la réduction d\'impôt de l\'Ontario et le crédit LIFT' : ''}. Jusqu'à ${z.from}, cette réduction couvre l'essentiel ou la totalité de votre impôt provincial. Ensuite, elle fond quand vous gagnez plus : chaque dollar en plus est imposé et vous coûte aussi un bout de la réduction. À ${z.to}, il n'en reste rien.`,
   },
+  'zone.cgeb': { en: `Groceries benefit shrinks`, nl: `Boodschappensteun krimpt`, fr: `L'aide à l'épicerie baisse` },
+  'zoneTitle.cgeb': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.cgeb': {
+    en: (z, cut, from, max) => `The Canada Groceries and Essentials Benefit (the GST/HST credit until June 2026) is up to ${max} a year for your household. Once the family's net income passes ${from} a year, you lose ${cut} of each extra dollar. At ${z.to} it is all gone.`,
+    nl: (z, cut, from, max) => `De Canada Groceries and Essentials Benefit (tot juni 2026 het GST/HST-krediet) is tot ${max} per jaar voor jouw gezin. Zodra het netto-inkomen van het gezin boven ${from} per jaar komt, verlies je ${cut} van elke extra dollar. Bij ${z.to} is alles weg.`,
+    fr: (z, cut, from, max) => `L'Allocation canadienne pour l'épicerie et les besoins essentiels (le crédit pour TPS/TVH jusqu'en juin 2026) va jusqu'à ${max} par an pour votre foyer. Dès que le revenu net familial dépasse ${from} par an, vous perdez ${cut} de chaque dollar en plus. À ${z.to}, il n'en reste rien.`,
+  },
+  'zone.child': { en: `Provincial child money shrinks`, nl: `Provinciale kindersteun krimpt`, fr: `L'aide provinciale enfants baisse` },
+  'zoneTitle.child': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.child': {
+    en: (z, name, cut, from, later) => `${name}: this money for your children is paid on top of the Canada Child Benefit. When the family's net income passes ${from} a year, it loses ${cut} of each extra dollar.${later ? ` A second part, for working parents, loses ${later[1]} from ${later[0]}.` : ''} Income tax, contributions and other shrinking benefits come on top.`,
+    nl: (z, name, cut, from, later) => `${name}: dit geld voor je kinderen komt boven op de Canada Child Benefit. Als het netto-inkomen van het gezin boven ${from} per jaar komt, gaat er ${cut} van elke extra dollar af.${later ? ` Een tweede deel, voor werkende ouders, verliest ${later[1]} vanaf ${later[0]}.` : ''} Inkomstenbelasting, bijdragen en andere krimpende uitkeringen komen daar nog bij.`,
+    fr: (z, name, cut, from, later) => `${name} : cet argent pour vos enfants s'ajoute à l'Allocation canadienne pour enfants. Quand le revenu net familial dépasse ${from} par an, il perd ${cut} de chaque dollar en plus.${later ? ` Une deuxième part, pour les parents qui travaillent, perd ${later[1]} à partir de ${later[0]}.` : ''} L'impôt, les cotisations et les autres prestations qui baissent s'y ajoutent.`,
+  },
+  'zone.childCliff': { en: `Child money drops at once`, nl: `Kindersteun valt ineens weg`, fr: `L'aide enfants chute d'un coup` },
+  'zoneTitle.childCliff': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perdez-vous à ${z.from} ?`,
+  },
+  'zoneBody.childCliff': {
+    en: (z, name, amt, at) => `${name}: this doesn't shrink bit by bit here. One dollar of family net income above ${at} a year costs your household ${amt} a year. A small raise that takes you past this line leaves you with less money than before.`,
+    nl: (z, name, amt, at) => `${name}: dit krimpt hier niet beetje bij beetje. Eén dollar netto gezinsinkomen boven ${at} per jaar kost je gezin ${amt} per jaar. Een kleine opslag die je over die grens brengt, laat je met minder geld achter dan ervoor.`,
+    fr: (z, name, amt, at) => `${name} : ici, l'aide ne baisse pas peu à peu. Un dollar de revenu net familial au-delà de ${at} par an coûte ${amt} par an à votre foyer. Une petite hausse qui vous fait passer cette limite vous laisse avec moins d'argent qu'avant.`,
+  },
+  'zone.credit': { en: `Provincial credit shrinks`, nl: `Provinciaal krediet krimpt`, fr: `Le crédit provincial baisse` },
+  'zoneTitle.credit': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.credit': {
+    en: (z, name, cut, from, on) => `${name}: money for homes with a low or middle income. When net income passes ${from} a year, you lose ${cut} of each extra dollar.${on ? ` It has two parts. At ${z.to} one of them is gone, and the other shrinks on more slowly.` : ` At ${z.to} it is gone.`}`,
+    nl: (z, name, cut, from, on) => `${name}: geld voor gezinnen met een laag of gemiddeld inkomen. Als het netto-inkomen boven ${from} per jaar komt, verlies je ${cut} van elke extra dollar.${on ? ` Het bestaat uit twee delen. Bij ${z.to} is één ervan op, en het andere krimpt trager verder.` : ` Bij ${z.to} is het op.`}`,
+    fr: (z, name, cut, from, on) => `${name} : de l'argent pour les foyers à revenu faible ou moyen. Quand le revenu net dépasse ${from} par an, vous perdez ${cut} de chaque dollar en plus.${on ? ` Il y a deux parts. À ${z.to}, l'une a disparu, et l'autre continue de baisser plus lentement.` : ` À ${z.to}, il n'en reste rien.`}`,
+  },
+  'zone.prime': { en: `Work premium shrinks`, nl: `Arbeidspremie krimpt`, fr: `La prime au travail baisse` },
+  'zoneTitle.prime': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.prime': {
+    en: (z, cut, max, from) => `Quebec's work premium adds up to ${max} a year to low pay. Once the family's net income passes ${from} a year, you lose ${cut} of each extra dollar. The federal Workers Benefit shrinks in part of the same stretch. At ${z.to} the premium is gone.`,
+    nl: (z, cut, max, from) => `De arbeidspremie van Quebec (prime au travail) geeft tot ${max} per jaar extra bij een laag loon. Zodra het netto-inkomen van het gezin boven ${from} per jaar komt, verlies je ${cut} van elke extra dollar. De federale Workers Benefit krimpt in een deel van hetzelfde stuk. Bij ${z.to} is de premie op.`,
+    fr: (z, cut, max, from) => `La prime au travail du Québec ajoute jusqu'à ${max} par an aux bas salaires. Dès que le revenu net familial dépasse ${from} par an, vous perdez ${cut} de chaque dollar en plus. L'allocation fédérale pour les travailleurs baisse aussi sur une partie de cette zone. À ${z.to}, la prime a disparu.`,
+  },
+  'zone.solid': { en: `Solidarity credit shrinks`, nl: `Solidariteitskrediet krimpt`, fr: `Le crédit solidarité baisse` },
+  'zoneTitle.solid': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.solid': {
+    en: (z, cut, from, max) => `Quebec's solidarity credit helps with sales tax and housing: up to ${max} a year for a home like yours. Above ${from} of family net income a year, you lose ${cut} of each extra dollar, until nothing is left at ${z.to}.`,
+    nl: (z, cut, from, max) => `Het solidariteitskrediet van Quebec helpt met omzetbelasting en wonen: tot ${max} per jaar voor een gezin als het jouwe. Boven ${from} netto gezinsinkomen per jaar verlies je ${cut} van elke extra dollar, tot er bij ${z.to} niets overblijft.`,
+    fr: (z, cut, from, max) => `Le crédit d'impôt pour solidarité du Québec aide pour les taxes et le logement : jusqu'à ${max} par an pour un foyer comme le vôtre. Au-delà de ${from} de revenu net familial par an, vous perdez ${cut} de chaque dollar en plus, jusqu'à ne plus rien avoir à ${z.to}.`,
+  },
+  'zone.assist': { en: `Rent Assist shrinks`, nl: `Rent Assist krimpt`, fr: `L'aide au loyer baisse` },
+  'zoneTitle.assist': {
+    en: z => `Why does a raise bring so little up to ${z.to}?`,
+    nl: z => `Waarom levert opslag zo weinig op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.assist': {
+    en: (z, cut, cap) => `Rent Assist, which you have to ask for, helps tenants in Manitoba. It covers the gap between ${cut} of your net income and a fair rent, so each extra dollar of net income takes ${cut} off it. It stops at a net income of ${cap} a year. Income tax and the shrinking Canada Child Benefit come on top: at the worst point a raise loses ${z.peak}.`,
+    nl: (z, cut, cap) => `Rent Assist, dat je zelf moet aanvragen, helpt huurders in Manitoba. Het past het verschil bij tussen ${cut} van je netto-inkomen en een redelijke huur, dus elke extra dollar netto-inkomen haalt er ${cut} af. Het stopt bij een netto-inkomen van ${cap} per jaar. Inkomstenbelasting en een krimpende Canada Child Benefit komen daar nog bij: op het ergste punt gaat ${z.peak} van een opslag verloren.`,
+    fr: (z, cut, cap) => `L'Aide au loyer du Manitoba (Rent Assist), à demander soi-même, aide les locataires. Elle couvre l'écart entre ${cut} de votre revenu net et un loyer raisonnable : chaque dollar de revenu net en plus en retire donc ${cut}. Elle s'arrête à un revenu net de ${cap} par an. L'impôt et la baisse de l'Allocation canadienne pour enfants s'y ajoutent : au pire endroit, une hausse perd ${z.peak}.`,
+  },
+  'zone.shelterStep': { en: `Shelter allowance steps down`, nl: `Huurtoelage zakt een trap`, fr: `L'allocation-logement descend` },
+  'zoneTitle.shelterStep': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perdez-vous à ${z.from} ?`,
+  },
+  'zoneBody.shelterStep': {
+    en: (z, share, amt, next) => `Quebec's shelter allowance depends on how much of your income goes to rent. Here the rent drops below ${share} of your family's net income. The allowance falls at once from ${amt} to ${next} a month.`,
+    nl: (z, share, amt, next) => `De huurtoelage van Quebec (allocation-logement) hangt af van welk deel van je inkomen naar de huur gaat. Hier zakt de huur onder ${share} van het netto gezinsinkomen. De toelage valt ineens van ${amt} naar ${next} per maand.`,
+    fr: (z, share, amt, next) => `L'allocation-logement du Québec dépend de la part du revenu qui va au loyer. Ici, le loyer passe sous ${share} du revenu net familial. L'allocation tombe d'un coup de ${amt} à ${next} par mois.`,
+  },
+  'zone.shelter': { en: `Shelter allowance runs out`, nl: `Huurtoelage loopt af`, fr: `L'allocation-logement s'éteint` },
+  'zoneTitle.shelter': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.shelter': {
+    en: (z, max, cap) => `Your family still gets ${max} a year of Quebec's shelter allowance when its net income reaches ${cap}. Above that, each extra dollar of net income takes a whole dollar off the allowance, until it is gone. You also pay tax on that dollar, so a raise that stays inside this stretch loses you money.`,
+    nl: (z, max, cap) => `Je gezin krijgt nog ${max} per jaar huurtoelage van Quebec als het netto-inkomen ${cap} bereikt. Daarboven haalt elke extra dollar netto-inkomen een hele dollar van de toelage af, tot ze op is. Op die dollar betaal je ook belasting, dus een opslag die binnen dit stuk blijft, kost je geld.`,
+    fr: (z, max, cap) => `Votre famille reçoit encore ${max} par an d'allocation-logement du Québec quand son revenu net atteint ${cap}. Au-delà, chaque dollar de revenu net en plus retire un dollar entier de l'allocation, jusqu'à épuisement. Vous payez aussi des impôts sur ce dollar : une hausse qui reste dans cette zone vous fait donc perdre de l'argent.`,
+  },
+  'zone.social': { en: `Social assistance shrinks`, nl: `Bijstand krimpt`, fr: `L'aide sociale baisse` },
+  'zoneTitle.social': {
+    en: z => `Why does so little stay up to ${z.to}?`,
+    nl: z => `Waarom blijft er zo weinig over tot ${z.to}?`,
+    fr: z => `Pourquoi reste-t-il si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.social': {
+    en: (z, name, cut, max, keep, drop, each) => `${name}: this tops up low pay for people with almost no savings, up to ${max} a month in total for your household. The first ${keep} of take-home pay a month${each ? ', for each of you,' : ''} doesn't count. After that, you lose ${cut} of each extra dollar you take home.${drop ? ` At ${z.to} the help stops, and the last ${drop} a month go all at once.` : ` At ${z.to} the help is gone.`}`,
+    nl: (z, name, cut, max, keep, drop, each) => `${name}: dit vult een laag loon aan voor mensen met bijna geen spaargeld, tot ${max} per maand in totaal voor jouw gezin. De eerste ${keep} nettoloon per maand${each ? ', voor elk van jullie,' : ''} telt niet mee. Daarna verlies je ${cut} van elke extra dollar die je netto overhoudt.${drop ? ` Bij ${z.to} stopt de steun, en de laatste ${drop} per maand vallen ineens weg.` : ` Bij ${z.to} is de steun op.`}`,
+    fr: (z, name, cut, max, keep, drop, each) => `${name} : cette aide complète un bas salaire pour les personnes presque sans épargne, jusqu'à ${max} par mois au total pour votre foyer. Les premiers ${keep} de salaire net par mois${each ? ', pour chacun de vous,' : ''} ne comptent pas. Ensuite, vous perdez ${cut} de chaque dollar net en plus.${drop ? ` À ${z.to}, l'aide s'arrête et les ${drop} restants par mois partent d'un coup.` : ` À ${z.to}, l'aide a disparu.`}`,
+  },
   'zone.ccb': { en: `Child benefit shrinks`, nl: `Kinderbijslag krimpt`, fr: `L'allocation enfants baisse` },
   'zoneTitle.ccb': {
     en: z => `Why so high between ${z.from} and ${z.to}?`,
@@ -451,8 +560,8 @@ window.TAX_STRINGS = {
   },
   'f.tip.net': {
     en: calc => `What you keep over the year${calc}: your turnover, minus the contributions you pay yourself, minus federal and provincial income tax, plus the Canada Workers Benefit, minus the Canada Child Benefit your income makes you lose.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}: je omzet, min de bijdragen die je zelf betaalt, min federale en provinciale inkomstenbelasting, plus de Canada Workers Benefit, min de Canada Child Benefit die je door je inkomen verliest.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc} : votre chiffre d'affaires, moins les cotisations que vous payez vous-même, moins les impôts fédéral et provincial, plus l'Allocation pour les travailleurs, moins l'Allocation canadienne pour enfants que votre revenu vous fait perdre.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}: je omzet, min de bijdragen die je zelf betaalt, min federale en provinciale inkomstenbelasting, plus de uitkeringen die je krijgt, min de Canada Child Benefit die je door je inkomen verliest.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc} : votre chiffre d'affaires, moins les cotisations que vous payez vous-même, moins les impôts fédéral et provincial, plus les prestations reçues, moins l'Allocation canadienne pour enfants que votre revenu vous fait perdre.`,
   },
   'f.grossSalary': { en: `Turnover (invoiced, without sales tax)`, nl: `Omzet (gefactureerd, zonder omzetbelasting)`, fr: `Chiffre d'affaires (facturé, hors taxe de vente)` },
   'f.basisTip.gross': { en: `What you invoice your clients, before sales tax. The page assumes you have no real business expenses: take them off first if you do.`, nl: `Wat je aan klanten factureert, zonder omzetbelasting. De pagina gaat ervan uit dat je geen echte beroepskosten hebt: trek ze er eerst af als je die wel hebt.`, fr: `Ce que vous facturez à vos clients, hors taxe de vente. La page suppose que vous n'avez pas de vrais frais professionnels : retirez-les d'abord si vous en avez.` },
@@ -485,6 +594,37 @@ window.TAX_STRINGS = {
   ccbLost: { en: `Canada Child Benefit your pay takes away`, nl: `Canada Child Benefit die je loon wegneemt`, fr: `Allocation canadienne pour enfants que votre salaire retire` },
   ccbLostShort: { en: `Canada Child Benefit lost`, nl: `Verloren Canada Child Benefit`, fr: `Allocation canadienne pour enfants perdue` },
   ccbGained: { en: `Canada Child Benefit gained`, nl: `Extra Canada Child Benefit`, fr: `Allocation canadienne pour enfants gagnée` },
+  'comp.ben': { en: `Credits and provincial benefits`, nl: `Kredieten en provinciale uitkeringen`, fr: `Crédits et prestations provinciales` },
+  benReceived: { en: `+ Credits and provincial benefits received`, nl: `+ Kredieten en provinciale uitkeringen ontvangen`, fr: `+ Crédits et prestations provinciales reçus` },
+  benLost: { en: `Credits and provincial benefits your pay costs the household`, nl: `Kredieten en provinciale uitkeringen die je loon het gezin kost`, fr: `Crédits et prestations provinciales que votre salaire fait perdre au foyer` },
+  benLostShort: { en: `Credits and provincial benefits lost`, nl: `Verloren kredieten en provinciale uitkeringen`, fr: `Crédits et prestations provinciales perdus` },
+  'ben.cgeb': { en: `Canada Groceries and Essentials Benefit`, nl: `Canada Groceries and Essentials Benefit`, fr: `Allocation canadienne pour l'épicerie et les besoins essentiels` },
+  'ben.child.ON': { en: `Ontario Child Benefit`, nl: `Ontario Child Benefit`, fr: `Prestation ontarienne pour enfants` },
+  'ben.child.AB': { en: `Alberta Child and Family Benefit`, nl: `Alberta Child and Family Benefit`, fr: `Allocation pour enfants et familles de l'Alberta` },
+  'ben.child.BC': { en: `BC Family Benefit`, nl: `BC Family Benefit`, fr: `Prestation familiale de la C.-B.` },
+  'ben.child.QC': { en: `Quebec Family Allowance`, nl: `Allocation famille (Quebec)`, fr: `Allocation famille du Québec` },
+  'ben.child.NS': { en: `Nova Scotia Child Benefit`, nl: `Nova Scotia Child Benefit`, fr: `Prestation pour enfants de la Nouvelle-Écosse` },
+  'ben.child.PE': { en: `Prince Edward Island Child Benefit`, nl: `Prince Edward Island Child Benefit`, fr: `Prestation pour enfants de l'Île-du-Prince-Édouard` },
+  'ben.child.NL': { en: `Newfoundland and Labrador Child Benefit`, nl: `Newfoundland and Labrador Child Benefit`, fr: `Prestation pour enfants de Terre-Neuve-et-Labrador` },
+  'ben.child.NB': { en: `New Brunswick Child Tax Benefit`, nl: `New Brunswick Child Tax Benefit`, fr: `Prestation fiscale pour enfants du Nouveau-Brunswick` },
+  'ben.child.YT': { en: `Yukon Child Benefit`, nl: `Yukon Child Benefit`, fr: `Prestation pour enfants du Yukon` },
+  'ben.child.NT': { en: `Northwest Territories Child Benefit`, nl: `Northwest Territories Child Benefit`, fr: `Prestation pour enfants des Territoires du Nord-Ouest` },
+  'ben.credit.ON': { en: `Ontario Trillium Benefit`, nl: `Ontario Trillium Benefit`, fr: `Prestation Trillium de l'Ontario` },
+  'ben.credit.SK': { en: `Saskatchewan Low-Income Tax Credit`, nl: `Saskatchewan Low-Income Tax Credit`, fr: `Crédit d'impôt pour faible revenu de la Saskatchewan` },
+  'ben.credit.NS': { en: `Nova Scotia Affordable Living Tax Credit`, nl: `Nova Scotia Affordable Living Tax Credit`, fr: `Crédit pour la vie abordable de la Nouvelle-Écosse` },
+  'ben.credit.NB': { en: `New Brunswick HST Credit`, nl: `New Brunswick HST Credit`, fr: `Crédit pour la TVH du Nouveau-Brunswick` },
+  'ben.credit.NL': { en: `Newfoundland and Labrador Income Supplement`, nl: `Newfoundland and Labrador Income Supplement`, fr: `Supplément au revenu de Terre-Neuve-et-Labrador` },
+  'ben.credit.PE': { en: `Prince Edward Island Essentials Benefit`, nl: `Prince Edward Island Essentials Benefit`, fr: `Prestation pour les besoins essentiels de l'Île-du-Prince-Édouard` },
+  'ben.credit.BC': { en: `BC Renter's Tax Credit`, nl: `BC Renter's Tax Credit`, fr: `Crédit d'impôt pour locataires de la C.-B.` },
+  'ben.prime': { en: `Quebec work premium`, nl: `Arbeidspremie van Quebec`, fr: `Prime au travail du Québec` },
+  'ben.solid': { en: `Quebec solidarity credit`, nl: `Solidariteitskrediet van Quebec`, fr: `Crédit d'impôt pour solidarité` },
+  'ben.shelter': { en: `Quebec shelter allowance`, nl: `Huurtoelage van Quebec`, fr: `Allocation-logement du Québec` },
+  'ben.assist': { en: `Manitoba Rent Assist`, nl: `Manitoba Rent Assist`, fr: `Aide au loyer du Manitoba` },
+  'ben.social.ON': { en: `Ontario Works`, nl: `Ontario Works`, fr: `Ontario au travail` },
+  'ben.social.BC': { en: `BC income assistance`, nl: `Bijstand van BC (income assistance)`, fr: `Aide au revenu de la C.-B.` },
+  'ben.social.QC': { en: `Quebec social assistance`, nl: `Bijstand van Quebec (aide sociale)`, fr: `Aide sociale du Québec` },
+  'opt.rentAsk': { en: `I get the rent help you have to ask for`, nl: `Ik krijg de huursteun die je zelf moet aanvragen`, fr: `Je reçois l'aide au loyer sur demande` },
+  'opt.social': { en: `I get social assistance while I work`, nl: `Ik krijg bijstand terwijl ik werk`, fr: `Je reçois l'aide sociale en travaillant` },
   'bd.cpp': { en: `CPP 5.95%`, nl: `CPP 5,95%`, fr: `RPC 5,95%` },
   'bd.cpp2': { en: `CPP2 4%`, nl: `CPP2 4%`, fr: `RPC2 4%` },
   'bd.qpp': { en: `QPP 6.3%`, nl: `QPP 6,3%`, fr: `RRQ 6,3%` },
@@ -528,12 +668,42 @@ window.TAX_STRINGS = {
     fr: `Le Canada impose chaque personne à part, mais le couple compte quand même. Si l'un des conjoints gagne peu, l'autre paie moins d'impôt fédéral et provincial (montant pour époux). Cet avantage fond avec chaque dollar gagné par ce conjoint : les premiers dollars d'un second revenu en coûtent donc une partie au foyer. Au Québec, le conjoint transfère la part du montant de base qu'il n'utilise pas. L'Allocation canadienne pour enfants, l'Allocation pour les travailleurs et certains allègements provinciaux regardent ce que vous gagnez ensemble. Ici, votre impôt est ce que paie le foyer moins ce qu'il paierait si vous ne gagniez rien. Un parent seul a un allègement semblable pour un enfant (montant pour personne à charge admissible), sauf dans l'impôt du Québec.`,
   },
 
-  'tip.paToggle': {
-    en: `Money from the federal government for people with low pay, paid even if you owe no tax. It grows with your first earnings, reaches a maximum, then shrinks as you earn more. Worked out for a worker aged 19 or more who isn't a full-time student. Couples and parents get more. Quebec, Alberta and Nunavut have their own amounts.`,
-    nl: `Geld van de federale overheid voor mensen met een laag loon, ook uitbetaald als je geen belasting verschuldigd bent. Het groeit met je eerste inkomsten, bereikt een maximum en krimpt daarna als je meer verdient. Berekend voor een werknemer van 19 jaar of ouder die geen voltijdse student is. Koppels en ouders krijgen meer. Quebec, Alberta en Nunavut hebben eigen bedragen.`,
-    fr: `De l'argent du fédéral pour les bas salaires, versé même si vous ne devez pas d'impôt. Il augmente avec vos premiers revenus, atteint un maximum, puis baisse quand vous gagnez plus. Calculé pour un travailleur de 19 ans ou plus qui n'est pas étudiant à temps plein. Les couples et les parents reçoivent plus. Le Québec, l'Alberta et le Nunavut ont leurs propres montants.`,
-  },
 
+  'tip.paToggle': {
+    en: `Payments that shrink as you earn more: the Canada Workers Benefit, the Canada Groceries and Essentials Benefit, and the child benefits and credits of your province. They work like a tax in reverse. Most come by themselves once you file your tax return. Worked out for a tenant aged 19 or more who isn't a full-time student. The Canada Child Benefit always counts, even with this off.`,
+    nl: `Uitkeringen die krimpen als je meer verdient: de Canada Workers Benefit, de Canada Groceries and Essentials Benefit, en de kinderbijslagen en kredieten van je provincie. Ze werken als een omgekeerde belasting. De meeste komen vanzelf zodra je je belastingaangifte indient. Berekend voor een huurder van 19 jaar of ouder die geen voltijdse student is. De Canada Child Benefit telt altijd mee, ook als dit uit staat.`,
+    fr: `Des versements qui baissent quand vous gagnez plus : l'Allocation canadienne pour les travailleurs, l'Allocation canadienne pour l'épicerie et les besoins essentiels, et les allocations pour enfants et crédits de votre province. Ils agissent comme un impôt à l'envers. La plupart arrivent d'office après votre déclaration de revenus. Calculé pour un locataire de 19 ans ou plus qui n'est pas étudiant à temps plein. L'Allocation canadienne pour enfants est toujours comptée, même sans cette option.`,
+  },
+  'tip.ben': {
+    en: `Tax-free money for low and middle incomes, from Ottawa and from your province: help with sales tax, for children, and in some places with rent. Each one shrinks at its own pace once your household's net income passes a limit. Several can shrink at the same time.`,
+    nl: `Belastingvrij geld voor lage en gemiddelde inkomens, van Ottawa en van je provincie: hulp voor omzetbelasting, voor kinderen, en op sommige plaatsen voor de huur. Elke uitkering krimpt in haar eigen tempo zodra het netto-inkomen van je gezin een grens passeert. Er kunnen er meerdere tegelijk krimpen.`,
+    fr: `De l'argent non imposable pour les revenus faibles et moyens, d'Ottawa et de votre province : aide pour les taxes de vente, pour les enfants, et parfois pour le loyer. Chaque aide baisse à son rythme dès que le revenu net du foyer dépasse une limite. Plusieurs peuvent baisser en même temps.`,
+  },
+  'tip.benM': {
+    en: `Amounts per year. For a home with no other pay, we show what you get. We don't count what you would get without working as taken away by your job. If your partner has pay too, we show what your pay adds or takes away.`,
+    nl: `Bedragen per jaar. Voor een gezin zonder ander loon tonen we wat je krijgt. Wat je zonder werk zou krijgen, tellen we niet als iets wat je baan wegneemt. Heeft je partner ook een loon, dan tonen we wat jouw loon toevoegt of wegneemt.`,
+    fr: `Montants par an. Pour un foyer sans autre salaire, nous montrons ce que vous recevez. Ce que vous auriez sans travailler n'est pas compté comme retiré par votre emploi. Si votre partenaire a aussi un salaire, nous montrons ce que le vôtre ajoute ou retire.`,
+  },
+  'tip.rent': {
+    en: rent => `We assume your home pays ${rent} a month. This only changes Ontario's Trillium Benefit and Quebec's shelter allowance. The other benefits here don't look at your real rent. Average is the average rent of a two-bedroom flat in Canada.`,
+    nl: rent => `We gaan uit van een huur van ${rent} per maand voor je gezin. Dat verandert alleen de Trillium Benefit van Ontario en de huurtoelage van Quebec. De andere uitkeringen hier kijken niet naar je echte huur. Gemiddeld is de gemiddelde huur van een appartement met twee slaapkamers in Canada.`,
+    fr: rent => `Nous supposons un loyer de ${rent} par mois pour votre foyer. Cela ne change que la Prestation Trillium de l'Ontario et l'allocation-logement du Québec. Les autres prestations ne regardent pas votre vrai loyer. Moyens correspond au loyer moyen d'un appartement de deux chambres au Canada.`,
+  },
+  'tip.rentAskMb': {
+    en: `Rent Assist is for tenants with a private landlord in Manitoba who aren't on social assistance. You have to apply for it, so it's off here. It takes 30% of each extra dollar of net income.`,
+    nl: `Rent Assist is er voor huurders bij een privéverhuurder in Manitoba die geen bijstand krijgen. Je moet het zelf aanvragen, dus staat het hier uit. Het verliest 30% van elke extra dollar netto-inkomen.`,
+    fr: `L'Aide au loyer (Rent Assist) s'adresse aux locataires d'un propriétaire privé au Manitoba qui ne touchent pas l'aide sociale. Il faut la demander, elle est donc désactivée ici. Elle perd 30% de chaque dollar de revenu net en plus.`,
+  },
+  'tip.rentAskQc': {
+    en: `The shelter allowance gives families with children 100 to 170 dollars a month when rent takes 30% or more of their income. You have to apply for it, so it's off here. You can't get it with more than 50,000 dollars of savings.`,
+    nl: `De huurtoelage (allocation-logement) geeft gezinnen met kinderen 100 tot 170 dollar per maand als de huur 30% of meer van hun inkomen opslokt. Je moet ze zelf aanvragen, dus staat ze hier uit. Met meer dan 50.000 dollar spaargeld krijg je ze niet.`,
+    fr: `L'allocation-logement verse aux familles avec enfants 100 à 170 dollars par mois quand le loyer prend 30% ou plus du revenu. Il faut la demander, elle est donc désactivée ici. On n'y a pas droit avec plus de 50 000 dollars d'épargne.`,
+  },
+  'tip.social': {
+    en: `Social assistance can top up a low or part-time wage. It's off here because you have to apply and you may have almost no savings. We use the full rate for a tenant, and the rules for someone who already gets the help. When you first apply, your pay often counts in full: for one month in BC, and three in Ontario.`,
+    nl: `Bijstand kan een laag of deeltijds loon aanvullen. Het staat hier uit, want je moet het aanvragen en je mag bijna geen spaargeld hebben. We gebruiken het volle bedrag voor een huurder, en de regels voor iemand die de steun al krijgt. Bij een eerste aanvraag telt je loon vaak volledig mee: één maand in BC, drie maanden in Ontario.`,
+    fr: `L'aide sociale peut compléter un salaire bas ou à temps partiel. Elle est désactivée ici, car il faut la demander et n'avoir presque pas d'épargne. Nous prenons le montant complet pour un locataire et les règles d'une personne qui touche déjà l'aide. Lors d'une première demande, le salaire compte souvent en entier : un mois en C.-B., trois en Ontario.`,
+  },
   'tip.costShort': { en: `Your gross salary plus what your employer pays on top: CPP, EI and taxes on wages.`, nl: `Je brutoloon plus wat je werkgever bovenop betaalt: CPP, EI en belastingen op lonen.`, fr: `Votre salaire brut plus ce que votre employeur paie en plus : RPC, AE et taxes sur les salaires.` },
   'tip.er': {
     en: `Your employer pays this on top of your gross: the same CPP or QPP pension amount as you, 1.4 times your EI, QPIP in Quebec, and the province's tax on wages where there is one.`,
@@ -636,17 +806,17 @@ window.TAX_STRINGS = {
   'tip.ccbWo': { en: `If you earned nothing`, nl: `Als jij niets verdiende`, fr: `Si vous ne gagniez rien` },
   'tip.ccbWith': { en: `With your pay`, nl: `Met jouw loon`, fr: `Avec votre salaire` },
   'tip.ccbM': {
-    en: `In real life the benefit is based on last year's income. Here we use this year's, as if it didn't change. Provincial child benefits (Ontario, Quebec, BC, Alberta and others) aren't counted.`,
-    nl: `In het echt hangt de uitkering af van het inkomen van vorig jaar. Hier gebruiken we dat van dit jaar, alsof het niet verandert. Provinciale kinderbijslagen (Ontario, Quebec, BC, Alberta en andere) tellen niet mee.`,
-    fr: `En réalité, l'allocation dépend du revenu de l'année précédente. Ici, on prend celui de cette année, comme s'il ne changeait pas. Les allocations provinciales pour enfants (Ontario, Québec, C.-B., Alberta et autres) ne sont pas comptées.`,
+    en: `In real life the benefit is based on last year's income. Here we use this year's, as if it didn't change. Provincial child benefits are counted apart.`,
+    nl: `In het echt hangt de uitkering af van het inkomen van vorig jaar. Hier gebruiken we dat van dit jaar, alsof het niet verandert. Provinciale kinderbijslagen tellen we apart.`,
+    fr: `En réalité, l'allocation dépend du revenu de l'année précédente. Ici, on prend celui de cette année, comme s'il ne changeait pas. Les allocations provinciales pour enfants sont comptées à part.`,
   },
   'tip.hhWith': { en: `Household`, nl: `Gezin`, fr: `Foyer` },
   'tip.hhWithout': { en: `Household if you earned nothing`, nl: `Gezin als jij niets verdiende`, fr: `Foyer sans vos revenus` },
   'tip.yours': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. That's your gross, minus CPP/QPP, EI and QPIP, minus federal and provincial income tax, plus the Canada Workers Benefit, minus the Canada Child Benefit your pay makes you lose.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Dat is je bruto, min CPP/QPP, EI en QPIP, min federale en provinciale inkomstenbelasting, plus de Canada Workers Benefit, min de Canada Child Benefit die je door je loon verliest.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est votre brut, moins RPC/RRQ, AE et RQAP, moins les impôts fédéral et provincial, plus l'Allocation pour les travailleurs, moins l'Allocation canadienne pour enfants que votre salaire vous fait perdre.`,
+    en: calc => `What lands in your bank account over the year${calc}. That's your gross, minus CPP/QPP, EI and QPIP, minus federal and provincial income tax, plus the benefits you get, minus the Canada Child Benefit your pay makes you lose.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Dat is je bruto, min CPP/QPP, EI en QPIP, min federale en provinciale inkomstenbelasting, plus de uitkeringen die je krijgt, min de Canada Child Benefit die je door je loon verliest.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est votre brut, moins RPC/RRQ, AE et RQAP, moins les impôts fédéral et provincial, plus les prestations reçues, moins l'Allocation canadienne pour enfants que votre salaire vous fait perdre.`,
   },
 
   // Rules used
@@ -768,45 +938,74 @@ window.TAX_STRINGS = {
       `Allocation canadienne pour enfants (juillet 2026 à juin 2027) : <span class="num">8 157 CA$</span> par enfant de moins de 6 ans, <span class="num">6 883 CA$</span> de 6 à 17 ans. Elle baisse dès que le revenu net familial dépasse 38 237 CA$, et plus vite au-delà de 82 847 CA$.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `8 · Credits and provincial benefits`, li: [
+      `Canada Groceries and Essentials Benefit: <span class="num">CA$445</span> per adult and <span class="num">CA$234</span> per child, minus 5% of net income above CA$46,432.`,
+      `Child benefits at their highest for one child: Ontario CA$1,760, Alberta CA$2,311, BC CA$1,750, Quebec CA$3,068, Nova Scotia CA$1,525, Newfoundland and Labrador CA$1,888, Prince Edward Island CA$410, New Brunswick CA$500, Yukon CA$966, Northwest Territories CA$815 (under 6).`,
+      `Quebec also has a work premium (up to CA$4,057 for a couple with children, minus 10% above CA$19,828) and a solidarity credit (minus 6% above CA$43,195).`,
+      `Ontario's Trillium Benefit: CA$378 per person, plus help with rent and energy. It loses 4% + 2% above CA$29,047 for a single person and CA$36,309 for others.`,
+      `Only if you turn them on: Manitoba's Rent Assist (minus 30% of net income), Quebec's shelter allowance (up to CA$170 a month) and social assistance in Ontario (you lose 50% of pay above CA$200 a month), BC (100% above CA$600, or CA$900 with children) and Quebec (75% above CA$200, or CA$300 for a couple).`,
+    ] },
+    nl: { h: `8 · Kredieten en provinciale uitkeringen`, li: [
+      `Canada Groceries and Essentials Benefit: <span class="num">CA$ 445</span> per volwassene en <span class="num">CA$ 234</span> per kind, min 5% van het netto-inkomen boven CA$ 46.432.`,
+      `Kinderbijslagen op hun hoogst voor één kind: Ontario CA$ 1.760, Alberta CA$ 2.311, BC CA$ 1.750, Quebec CA$ 3.068, Nova Scotia CA$ 1.525, Newfoundland en Labrador CA$ 1.888, Prins Edwardeiland CA$ 410, New Brunswick CA$ 500, Yukon CA$ 966, Northwest Territories CA$ 815 (onder 6).`,
+      `Quebec heeft ook een arbeidspremie (tot CA$ 4.057 voor een koppel met kinderen, min 10% boven CA$ 19.828) en een solidariteitskrediet (min 6% boven CA$ 43.195).`,
+      `De Trillium Benefit van Ontario: CA$ 378 per persoon, plus hulp voor huur en energie. Er gaat 4% + 2% af boven CA$ 29.047 voor een alleenstaande en CA$ 36.309 voor anderen.`,
+      `Alleen als je ze aanzet: Rent Assist in Manitoba (min 30% van het netto-inkomen), de huurtoelage van Quebec (tot CA$ 170 per maand) en bijstand in Ontario (je verliest 50% van het loon boven CA$ 200 per maand), BC (100% boven CA$ 600, of CA$ 900 met kinderen) en Quebec (75% boven CA$ 200, of CA$ 300 voor een koppel).`,
+    ] },
+    fr: { h: `8 · Crédits et prestations provinciales`, li: [
+      `Allocation canadienne pour l'épicerie et les besoins essentiels : <span class="num">445 CA$</span> par adulte et <span class="num">234 CA$</span> par enfant, moins 5% du revenu net au-delà de 46 432 CA$.`,
+      `Allocations pour enfants, au maximum pour un enfant : Ontario 1 760 CA$, Alberta 2 311 CA$, C.-B. 1 750 CA$, Québec 3 068 CA$, Nouvelle-Écosse 1 525 CA$, Terre-Neuve-et-Labrador 1 888 CA$, Île-du-Prince-Édouard 410 CA$, Nouveau-Brunswick 500 CA$, Yukon 966 CA$, Territoires du Nord-Ouest 815 CA$ (moins de 6 ans).`,
+      `Le Québec a aussi une prime au travail (jusqu'à 4 057 CA$ pour un couple avec enfants, moins 10% au-delà de 19 828 CA$) et un crédit d'impôt pour solidarité (moins 6% au-delà de 43 195 CA$).`,
+      `Prestation Trillium de l'Ontario : 378 CA$ par personne, plus une aide pour le loyer et l'énergie. Elle perd 4% + 2% au-delà de 29 047 CA$ pour une personne seule et de 36 309 CA$ pour les autres.`,
+      `Seulement si vous les activez : l'Aide au loyer du Manitoba (moins 30% du revenu net), l'allocation-logement du Québec (jusqu'à 170 CA$ par mois) et l'aide sociale en Ontario (vous perdez 50% du salaire au-delà de 200 CA$ par mois), en C.-B. (100% au-delà de 600 CA$, ou 900 CA$ avec enfants) et au Québec (75% au-delà de 200 CA$, ou 300 CA$ pour un couple).`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `8 · Sales tax on spending`, li: [
+    en: { h: `9 · Sales tax on spending`, li: [
       `GST 5% everywhere. HST (GST and provincial tax combined) 13% in Ontario, 14% in Nova Scotia, 15% in New Brunswick, Newfoundland and Labrador and PEI. GST + PST 12% in BC and Manitoba, 11% in Saskatchewan. GST + QST 14.975% in Quebec.`,
       `How much of a price is tax: price × r / (100 + r). We count it on all your take-home pay, as if you spent it all.`,
     ] },
-    nl: { h: `8 · Omzetbelasting op uitgaven`, li: [
+    nl: { h: `9 · Omzetbelasting op uitgaven`, li: [
       `GST 5% overal. HST (GST en provinciale belasting samen) 13% in Ontario, 14% in Nova Scotia, 15% in New Brunswick, Newfoundland en Labrador en PEI. GST + PST 12% in BC en Manitoba, 11% in Saskatchewan. GST + QST 14,975% in Quebec.`,
       `Hoeveel van een prijs belasting is: prijs × r / (100 + r). We rekenen het op je hele nettoloon, alsof je alles uitgeeft.`,
     ] },
-    fr: { h: `8 · Taxe de vente sur les dépenses`, li: [
+    fr: { h: `9 · Taxe de vente sur les dépenses`, li: [
       `TPS 5% partout. TVH (TPS et taxe provinciale réunies) 13% en Ontario, 14% en Nouvelle-Écosse, 15% au Nouveau-Brunswick, à Terre-Neuve-et-Labrador et à l'Î.-P.-É. TPS + TVP 12% en C.-B. et au Manitoba, 11% en Saskatchewan. TPS + TVQ 14,975% au Québec.`,
       `La part de taxe dans un prix : prix × r / (100 + r). On l'applique à tout votre salaire net, comme si vous dépensiez tout.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Parliament and Cabinet`, li: [
+    en: { h: `10 · Parliament and Cabinet`, li: [
       `From 1 April 2026: MP <span class="num">CA$217,700</span>, Secretary of State <span class="num">CA$295,200</span>, Cabinet Minister <span class="num">CA$321,300</span>, Prime Minister <span class="num">CA$435,400</span>.`,
       `Taxed like a wage, with CPP or QPP, but no EI. The MP pension plan isn't counted.`,
     ] },
-    nl: { h: `9 · Parlement en regering`, li: [
+    nl: { h: `10 · Parlement en regering`, li: [
       `Vanaf 1 april 2026: parlementslid <span class="num">CA$ 217.700</span>, staatssecretaris <span class="num">CA$ 295.200</span>, minister <span class="num">CA$ 321.300</span>, premier <span class="num">CA$ 435.400</span>.`,
       `Belast als loon, met CPP of QPP, maar zonder EI. Het pensioenplan voor parlementsleden telt niet mee.`,
     ] },
-    fr: { h: `9 · Parlement et Cabinet`, li: [
+    fr: { h: `10 · Parlement et Cabinet`, li: [
       `Depuis le 1er avril 2026 : député <span class="num">217 700 CA$</span>, secrétaire d'État <span class="num">295 200 CA$</span>, ministre <span class="num">321 300 CA$</span>, premier ministre <span class="num">435 400 CA$</span>.`,
       `Imposés comme un salaire, avec RPC ou RRQ, mais sans AE. Le régime de retraite des députés n'est pas compté.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Money you put in a retirement savings account (RRSP) or workplace pension, union dues, insurance for accidents at work, the GST/HST credit (Canada Groceries and Essentials Benefit), provincial child and family benefits, and Quebec's solidarity credit, work premium and credit for people living alone.`,
+      `Money you put in a retirement savings account (RRSP) or workplace pension, union dues, insurance for accidents at work, and Quebec's credit for people living alone.`,
+      `Help that depends on your pay but that we can't work out: childcare subsidies (Ontario takes 10% to 30% of the income above CA$20,000, BC stops at CA$111,000), the Canadian Dental Care Plan (you pay part from CA$70,000 of family income, nothing is covered from CA$90,000), BC's rental assistance for working families, the Nunavut and Manitoba child benefits, and the BC sales tax credit (up to CA$75 per adult).`,
+      `Social assistance outside Ontario, BC and Quebec. It works the same way there: you keep a first part of your pay, then lose 50 to 100 cents of help per extra dollar.`,
       `The extra Canada Workers Benefit for people with a disability; property tax and city taxes.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Geld dat je op een pensioenspaarrekening (RRSP) of in een bedrijfspensioen stort, vakbondsbijdragen, de verzekering voor arbeidsongevallen, het GST/HST-krediet (Canada Groceries and Essentials Benefit), provinciale kinder- en gezinsbijslagen, en het solidariteitskrediet, de arbeidspremie en het krediet voor alleenwonenden van Quebec.`,
+      `Geld dat je op een pensioenspaarrekening (RRSP) of in een bedrijfspensioen stort, vakbondsbijdragen, de verzekering voor arbeidsongevallen, en het krediet voor alleenwonenden van Quebec.`,
+      `Steun die van je loon afhangt maar die we niet kunnen berekenen: subsidies voor kinderopvang (Ontario rekent 10% tot 30% van het inkomen boven CA$ 20.000, BC stopt bij CA$ 111.000), het Canadian Dental Care Plan (je betaalt een deel vanaf CA$ 70.000 gezinsinkomen, en alles vanaf CA$ 90.000), de huursteun van BC voor werkende gezinnen, de kinderbijslagen van Nunavut en Manitoba, en het omzetbelastingkrediet van BC (tot CA$ 75 per volwassene).`,
+      `Bijstand buiten Ontario, BC en Quebec. Die werkt daar op dezelfde manier: je houdt een eerste deel van je loon, daarna verlies je 50 tot 100 cent steun per extra dollar.`,
       `Het extra bedrag van de Canada Workers Benefit voor mensen met een handicap; onroerendgoedbelasting en gemeentebelastingen.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `L'argent placé dans un compte d'épargne-retraite (REER) ou un régime de retraite d'entreprise, les cotisations syndicales, l'assurance contre les accidents du travail, le crédit pour TPS/TVH (Allocation canadienne pour l'épicerie et les besoins essentiels), les allocations familiales provinciales, et le crédit pour solidarité, la prime au travail et le montant pour personne vivant seule du Québec.`,
+      `L'argent placé dans un compte d'épargne-retraite (REER) ou un régime de retraite d'entreprise, les cotisations syndicales, l'assurance contre les accidents du travail, et le montant pour personne vivant seule du Québec.`,
+      `Les aides qui dépendent du salaire mais que nous ne pouvons pas calculer : subventions pour la garde d'enfants (l'Ontario demande 10% à 30% du revenu au-delà de 20 000 CA$, la C.-B. s'arrête à 111 000 CA$), le Régime canadien de soins dentaires (vous payez une part dès 70 000 CA$ de revenu familial, et tout dès 90 000 CA$), l'aide au loyer de la C.-B. pour les familles qui travaillent, les allocations pour enfants du Nunavut et du Manitoba, et le crédit pour taxe de vente de la C.-B. (jusqu'à 75 CA$ par adulte).`,
+      `L'aide sociale hors de l'Ontario, de la C.-B. et du Québec. Elle y fonctionne de la même façon : une première part du salaire est à vous, puis chaque dollar en plus retire 50 à 100 cents d'aide.`,
       `Le supplément de l'Allocation pour les travailleurs pour les personnes handicapées ; taxes foncières et municipales.`,
     ] },
   },
@@ -833,6 +1032,16 @@ window.TAX_STRINGS = {
   'src.qcParam': { en: `Quebec Finance: income tax parameters 2026`, nl: `Quebec Financiën: parameters inkomstenbelasting 2026`, fr: `Finances Québec : paramètres de l'impôt 2026` },
   'src.cwbProv': { en: `TaxTips: Workers Benefit in Alberta and Nunavut, 2025`, nl: `TaxTips: Workers Benefit in Alberta en Nunavut, 2025`, fr: `TaxTips : Allocation pour les travailleurs, Alberta et Nunavut, 2025` },
   'src.line22200': { en: `CRA: deduction for CPP on self-employment income`, nl: `CRA: aftrek voor CPP op zelfstandig inkomen`, fr: `ARC : déduction du RPC sur un revenu de travail autonome` },
+  'src.cgeb': { en: `CRA: Groceries and Essentials Benefit, July 2026`, nl: `CRA: Groceries and Essentials Benefit, juli 2026`, fr: `ARC : allocation pour l'épicerie, juillet 2026` },
+  'src.provBen': { en: `CRA: provincial and territorial benefits`, nl: `CRA: provinciale en territoriale uitkeringen`, fr: `ARC : prestations provinciales et territoriales` },
+  'src.qcBen': { en: `Université de Sherbrooke: Quebec work premium`, nl: `Université de Sherbrooke: arbeidspremie van Quebec`, fr: `Université de Sherbrooke : prime au travail` },
+  'src.qcShelter': { en: `Revenu Québec: shelter allowance`, nl: `Revenu Québec: huurtoelage`, fr: `Revenu Québec : allocation-logement` },
+  'src.mbAssist': { en: `Manitoba: Rent Assist`, nl: `Manitoba: Rent Assist`, fr: `Manitoba : Aide au loyer` },
+  'src.bcRent': { en: `BC: renter's tax credit`, nl: `BC: krediet voor huurders`, fr: `C.-B. : crédit d'impôt pour locataires` },
+  'src.socialON': { en: `Ontario: Ontario Works and earnings`, nl: `Ontario: Ontario Works en loon`, fr: `Ontario : Ontario au travail et salaire` },
+  'src.socialBC': { en: `BC: income assistance rates`, nl: `BC: bedragen van de bijstand`, fr: `C.-B. : montants de l'aide au revenu` },
+  'src.socialQC': { en: `Quebec: social assistance amounts`, nl: `Quebec: bedragen van de bijstand`, fr: `Québec : montants de l'aide sociale` },
+  'src.rents': { en: `CMHC: average rents`, nl: `CMHC: gemiddelde huren`, fr: `SCHL : loyers moyens` },
   'src.pay': { en: `House of Commons: allowance and salaries 2026`, nl: `Lagerhuis: vergoeding en lonen 2026`, fr: `Chambre des communes : indemnité et traitements 2026` },
   'src.minWage': { en: `Government of Canada: federal minimum wage`, nl: `Canadese overheid: federaal minimumloon`, fr: `Gouvernement du Canada : salaire minimum fédéral` },
   'src.lfs': { en: `Statistics Canada: Labour Force Survey, November 2026`, nl: `Statistics Canada: Labour Force Survey, november 2026`, fr: `Statistique Canada : Enquête sur la population active, novembre 2026` },
@@ -872,15 +1081,40 @@ window.TAX_STRINGS = {
   },
 
   'gap.ccbYear': {
-    en: `We show the Canada Child Benefit as if this year's pay decided it. In real life it's based on the family's net income from last year, so a raise only lowers it from the next July.`,
-    nl: `We tonen de Canada Child Benefit alsof het loon van dit jaar hem bepaalt. In het echt hangt hij af van het netto gezinsinkomen van vorig jaar, dus een loonsverhoging verlaagt hem pas vanaf juli van het jaar erna.`,
-    fr: `Nous montrons l'Allocation canadienne pour enfants comme si le salaire de cette année la fixait. En réalité, elle dépend du revenu net familial de l'année précédente : une hausse de salaire ne la réduit donc qu'à partir du mois de juillet suivant.`,
+    en: `We show the Canada Child Benefit and the other benefits based on income as if this year's pay decided them. In real life they're based on the family's net income from last year, so a raise only lowers them from the next July.`,
+    nl: `We tonen de Canada Child Benefit en de andere uitkeringen op basis van inkomen alsof het loon van dit jaar ze bepaalt. In het echt hangen ze af van het netto gezinsinkomen van vorig jaar, dus een loonsverhoging verlaagt ze pas vanaf juli van het jaar erna.`,
+    fr: `Nous montrons l'Allocation canadienne pour enfants et les autres prestations selon le revenu comme si le salaire de cette année les fixait. En réalité, elles dépendent du revenu net familial de l'année précédente : une hausse de salaire ne les réduit donc qu'à partir du mois de juillet suivant.`,
   },  'gap.next': {
     en: `Not counted, because it starts in 2027: the CPP rate drops to 5.75%, and federal amounts rise by 2.6%. A bigger Workers Benefit is planned but not voted yet.`,
     nl: `Niet meegeteld, want pas vanaf 2027: het CPP-tarief daalt naar 5,75% en de federale bedragen stijgen met 2,6%. Een hogere Workers Benefit is gepland maar nog niet gestemd.`,
     fr: `Non compté, car à partir de 2027 : le taux du RPC baisse à 5,75% et les montants fédéraux montent de 2,6%. Une Allocation pour les travailleurs plus élevée est prévue mais pas encore votée.`,
   },
 
+  'gap.benSimple': {
+    en: `Benefits are worked out for a tenant, not for owners, older people or people with a disability. Children marked under 6 count as under 5 where a province uses that age (Newfoundland and Labrador), and the others as old enough for school.`,
+    nl: `De uitkeringen zijn berekend voor een huurder, niet voor eigenaars, ouderen of mensen met een handicap. Kinderen onder 6 tellen als jonger dan 5 waar een provincie die leeftijd gebruikt (Newfoundland en Labrador), en de andere als schoolgaand.`,
+    fr: `Les prestations sont calculées pour un locataire, pas pour les propriétaires, les personnes âgées ou handicapées. Les enfants de moins de 6 ans comptent comme ayant moins de 5 ans là où une province utilise cet âge (Terre-Neuve-et-Labrador), et les autres comme allant à l'école.`,
+  },
+  'gap.benAmounts': {
+    en: `The amounts and income limits come from official pages. Some rates at which benefits shrink don't: the 8% of the Ontario Child Benefit, the 2.5% or 5% in New Brunswick and the 2.5% for one child in Yukon come from other sites. For Saskatchewan and for the child benefit of Newfoundland and Labrador, we worked the rate out from the official start and end. In the Northwest Territories we assume a straight line to zero at CA$80,000. For a single parent in Quebec, we leave out the CA$172 for people living alone, as we couldn't confirm that they get it.`,
+    nl: `De bedragen en inkomensgrenzen komen van officiële pagina's. Enkele percentages waarmee uitkeringen krimpen niet: de 8% van de Ontario Child Benefit, de 2,5% of 5% in New Brunswick en de 2,5% voor één kind in Yukon komen van andere sites. Voor Saskatchewan en de kinderbijslag van Newfoundland en Labrador berekenden we het percentage uit het officiële begin en einde. In de Northwest Territories gaan we uit van een rechte lijn naar nul bij CA$ 80.000. Voor een alleenstaande ouder in Quebec laten we de CA$ 172 voor alleenwonenden weg, want we konden niet bevestigen dat die er recht op heeft.`,
+    fr: `Les montants et les limites de revenu viennent de pages officielles. Certains taux de baisse, non : les 8% de la Prestation ontarienne pour enfants, les 2,5% ou 5% du Nouveau-Brunswick et les 2,5% pour un enfant au Yukon viennent d'autres sites. Pour la Saskatchewan et l'allocation pour enfants de Terre-Neuve-et-Labrador, nous avons calculé le taux à partir du début et de la fin officiels. Aux Territoires du Nord-Ouest, nous supposons une baisse en ligne droite jusqu'à zéro à 80 000 CA$. Pour un parent seul au Québec, nous ne comptons pas les 172 CA$ pour personne vivant seule, faute d'avoir pu confirmer qu'il y a droit.`,
+  },
+  'gap.benRent': {
+    en: `The rents are our assumption: CA$1,100, CA$1,550 (the average two-bedroom rent in late 2025) or CA$2,000 a month, whatever the size of the household or the province.`,
+    nl: `De huren zijn onze aanname: CA$ 1.100, CA$ 1.550 (de gemiddelde huur met twee slaapkamers eind 2025) of CA$ 2.000 per maand, los van de grootte van het gezin of de provincie.`,
+    fr: `Les loyers sont une hypothèse : 1 100, 1 550 (le loyer moyen d'un deux-chambres fin 2025) ou 2 000 CA$ par mois, quelle que soit la taille du foyer ou la province.`,
+  },
+  'gap.benAsk': {
+    en: `Help you have to ask for is off at first. For Manitoba's Rent Assist, the official page with the income limits has no date. For Quebec's shelter allowance from October 2026, we saw the official limit for larger families only in a search result (CA$46,800), and the one for smaller families (CA$40,600) only in the press. Social assistance uses the standard rates, without extras, and assumes you already get it.`,
+    nl: `Steun die je zelf moet aanvragen, staat eerst uit. Bij Rent Assist in Manitoba heeft de officiële pagina met de inkomensgrenzen geen datum. Voor de huurtoelage van Quebec vanaf oktober 2026 zagen we de officiële grens voor grotere gezinnen alleen in een zoekresultaat (CA$ 46.800), en die voor kleinere gezinnen (CA$ 40.600) alleen in de pers. Voor de bijstand nemen we de standaardbedragen, zonder extra's, en gaan we ervan uit dat je ze al krijgt.`,
+    fr: `Les aides à demander sont désactivées au départ. Pour l'Aide au loyer du Manitoba, la page officielle avec les limites de revenu n'a pas de date. Pour l'allocation-logement du Québec à partir d'octobre 2026, nous n'avons vu la limite officielle des grandes familles que dans un résultat de recherche (46 800 CA$), et celle des plus petites (40 600 CA$) que dans la presse. L'aide sociale suit les montants de base, sans supplément, et suppose que vous la touchez déjà.`,
+  },
+  'gap.benOut': {
+    en: `Not counted: the Nunavut child benefit (CA$696 a year per child, shrinking above CA$22,065), because we found no rule for how fast it shrinks.`,
+    nl: `Niet meegeteld: de kinderbijslag van Nunavut (CA$ 696 per jaar per kind, krimpt boven CA$ 22.065), want we vonden geen regel voor hoe snel hij krimpt.`,
+    fr: `Non comptée : l'allocation pour enfants du Nunavut (696 CA$ par an et par enfant, en baisse au-delà de 22 065 CA$), car nous n'avons trouvé aucune règle sur la vitesse de cette baisse.`,
+  },
   'gap.minWage': {
     en: `The minimum wage line is the federal CA$18.15 an hour, at 40 hours a week. Most workers fall under their own province's minimum wage, which is different.`,
     nl: `De lijn van het minimumloon is het federale CA$ 18,15 per uur, bij 40 uur per week. De meeste werknemers vallen onder het minimumloon van hun eigen provincie, dat anders is.`,
@@ -897,9 +1131,9 @@ window.TAX_STRINGS = {
     fr: `Les députés et ministres cotisent au régime de retraite des parlementaires. Nous ne le retirons pas : leur net est donc ici plus élevé que sur leur vrai bulletin de paie.`,
   },
   'gap.notIncl': {
-    en: `Left out: retirement savings (RRSP), union dues, and provincial benefits and credits. See "What's not included".`,
-    nl: `Niet meegerekend: pensioensparen (RRSP), vakbondsbijdragen, en provinciale uitkeringen en kredieten. Zie "Wat niet is meegerekend".`,
-    fr: `Non comptés : l'épargne-retraite (REER), les cotisations syndicales, et les prestations et crédits provinciaux. Voir « Ce qui n'est pas inclus ».`,
+    en: `Left out: retirement savings (RRSP), union dues, childcare subsidies, and social assistance outside Ontario, BC and Quebec. See "What's not included".`,
+    nl: `Niet meegerekend: pensioensparen (RRSP), vakbondsbijdragen, subsidies voor kinderopvang, en bijstand buiten Ontario, BC en Quebec. Zie "Wat niet is meegerekend".`,
+    fr: `Non comptés : l'épargne-retraite (REER), les cotisations syndicales, les subventions de garde d'enfants, et l'aide sociale hors de l'Ontario, de la C.-B. et du Québec. Voir « Ce qui n'est pas inclus ».`,
   },
 
 };

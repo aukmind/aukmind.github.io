@@ -24,7 +24,8 @@ window.TAX_STRINGS = {
   'region.cit': { en: `Citizen or PR (3rd year on)`, nl: `Burger of PR (vanaf 3e jaar)`, fr: `Citoyen ou RP (dès la 3e année)` },
   'region.for': { en: `Foreigner (work pass)`, nl: `Buitenlander (werkvergunning)`, fr: `Étranger (permis de travail)` },
   employerSize: { en: `Your age`, nl: `Je leeftijd`, fr: `Votre âge` },
-  'size.a34': { en: `Under 35`, nl: `Onder 35`, fr: `Moins de 35` },
+  'size.a29': { en: `Under 30`, nl: `Onder 30`, fr: `Moins de 30` },
+  'size.a34': { en: `30-34`, nl: `30-34`, fr: `30-34` },
   'size.a44': { en: `35-44`, nl: `35-44`, fr: `35-44` },
   'size.a49': { en: `45-49`, nl: `45-49`, fr: `45-49` },
   'size.a55': { en: `50-55`, nl: `50-55`, fr: `50-55` },
@@ -35,6 +36,7 @@ window.TAX_STRINGS = {
   'f.region.cit': { en: `Citizen or PR`, nl: `Burger of PR`, fr: `Citoyen ou RP` },
   'f.region.for': { en: `Foreigner`, nl: `Buitenlander`, fr: `Étranger` },
   vatStandard: { en: `(Singapore's GST is 9%)`, nl: `(de Singaporese GST bedraagt 9%)`, fr: `(la GST de Singapour est de 9%)` },
+  'opt.care': { en: `Children in full-day childcare`, nl: `Kinderen in voltijdse opvang`, fr: `Enfants en crèche à temps plein` },
 
   // Minister mode
   ministerOn: { en: `💼 I AM A MINISTER`, nl: `💼 IK BEN MINISTER`, fr: `💼 JE SUIS MINISTRE` },
@@ -127,9 +129,38 @@ window.TAX_STRINGS = {
   'zone.cpfStart': { en: `CPF builds up`, nl: `CPF bouwt op`, fr: `Le CPF monte` },
   'zoneTitle.cpfStart': { en: z => `Why does a raise cost so much between ${z.from} and ${z.to}?`, nl: z => `Waarom kost opslag zo veel tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi une hausse coûte-t-elle autant entre ${z.from} et ${z.to} ?` },
   'zoneBody.cpfStart': {
-    en: (z, fast, full) => `Below ${z.from} only your employer pays CPF. From there your own part starts, and it has to catch up: ${fast} of every extra dollar until ${z.to}. Past that point you pay ${full} on your whole wage. There is no income tax yet, and Workfare (a top-up for citizens aged 30 or over with a low wage) is not counted here.`,
-    nl: (z, fast, full) => `Onder ${z.from} betaalt alleen je werkgever CPF. Vanaf daar begint jouw deel, en dat moet inhalen: ${fast} van elke extra dollar tot ${z.to}. Voorbij dat punt betaal je ${full} op je hele loon. Inkomstenbelasting is er nog niet, en Workfare (een aanvulling voor burgers vanaf 30 met een laag loon) telt hier niet mee.`,
-    fr: (z, fast, full) => `Sous ${z.from}, seul votre employeur paie le CPF. À partir de là, votre part commence et doit rattraper son retard : ${fast} de chaque dollar en plus jusqu'à ${z.to}. Ensuite, vous payez ${full} sur tout le salaire. Il n'y a pas encore d'impôt, et Workfare (un complément pour les citoyens de 30 ans et plus à bas salaire) n'est pas compté ici.`,
+    en: (z, fast, full) => `Below ${z.from} only your employer pays CPF. From there your own part starts, and it has to catch up: ${fast} of every extra dollar until ${z.to}. Past that point you pay ${full} on your whole wage. There is no income tax yet.`,
+    nl: (z, fast, full) => `Onder ${z.from} betaalt alleen je werkgever CPF. Vanaf daar begint jouw deel, en dat moet inhalen: ${fast} van elke extra dollar tot ${z.to}. Voorbij dat punt betaal je ${full} op je hele loon. Inkomstenbelasting is er nog niet.`,
+    fr: (z, fast, full) => `Sous ${z.from}, seul votre employeur paie le CPF. À partir de là, votre part commence et doit rattraper son retard : ${fast} de chaque dollar en plus jusqu'à ${z.to}. Ensuite, vous payez ${full} sur tout le salaire. Il n'y a pas encore d'impôt.`,
+  },
+  'zone.wis': { en: `Workfare shrinks`, nl: `Workfare krimpt`, fr: `Workfare diminue` },
+  'zoneTitle.wis': {
+    en: z => `Why does a raise cost more between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom kost opslag meer tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.wis': {
+    en: (z, max, share, last) => `Workfare is a top-up for citizens aged 30 or over with a low wage. Up to ${z.from} you get the full ${max} a month in cash. After that it shrinks with every raise. At ${z.to} the last ${last} disappear at once. Only the cash part is counted here: it is ${share} of the top-up, and the rest goes into your CPF.`,
+    nl: (z, max, share, last) => `Workfare is een aanvulling voor burgers vanaf 30 met een laag loon. Tot ${z.from} krijg je de volle ${max} per maand in cash. Daarna krimpt ze bij elke opslag. Bij ${z.to} verdwijnt de laatste ${last} in één keer. Alleen het cashdeel telt hier: dat is ${share} van de aanvulling, de rest gaat naar je CPF.`,
+    fr: (z, max, share, last) => `Workfare est un complément pour les citoyens de 30 ans et plus à bas salaire. Jusqu'à ${z.from}, vous touchez les ${max} par mois en espèces. Ensuite, il baisse à chaque hausse. À ${z.to}, les derniers ${last} disparaissent d'un coup. Seule la part en espèces est comptée ici : c'est ${share} du complément, le reste va sur votre CPF.`,
+  },
+  'zone.gstv': { en: `GST Voucher lost`, nl: `GST Voucher weg`, fr: `GST Voucher perdu` },
+  'zoneTitle.gstv': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.gstv': {
+    en: (z, limit, cash) => `Up to ${limit} of income a year, citizens get ${cash} in cash each August, the GST Voucher. Earn one dollar more and it is gone. A small raise that crosses this point can cost more than half of what it brings in.`,
+    nl: (z, limit, cash) => `Tot ${limit} inkomen per jaar krijgen burgers elke augustus ${cash} in cash, de GST Voucher. Verdien je één dollar meer, dan is die weg. Een kleine opslag die dit punt overschrijdt, kan meer dan de helft kosten van wat hij opbrengt.`,
+    fr: (z, limit, cash) => `Jusqu'à ${limit} de revenu par an, les citoyens touchent ${cash} en espèces chaque mois d'août, le GST Voucher. Un dollar de plus et il disparaît. Une petite hausse qui franchit ce point peut coûter plus de la moitié de ce qu'elle rapporte.`,
+  },
+  'zone.care': { en: `Childcare gets dearer`, nl: `Opvang wordt duurder`, fr: `La crèche coûte plus` },
+  'zoneTitle.care': {
+    en: z => `Why does the line jump up and down until ${z.to}?`,
+    nl: z => `Waarom springt de lijn op en neer tot ${z.to}?`,
+    fr: z => `Pourquoi la ligne fait-elle des bonds jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.care': {
+    en: (z, worst, at, n, two) => `The state pays part of your childcare fee, and the part depends on household pay before tax. It drops ${n > 1 ? `in ${n} steps` : 'in one step'}, all at once each time you pass a limit. The biggest step is at about ${at} a month, where childcare costs your household ${worst} a month more. A small raise that crosses a limit can leave you with less money than before.${two ? ' Your partner\'s pay counts too, so you reach each limit sooner.' : ''} Past ${z.to}${z.per} only the basic subsidy is left, and that one never shrinks.`,
+    nl: (z, worst, at, n, two) => `De staat betaalt een deel van je opvang, en dat deel hangt af van het gezinsloon vóór belasting. Het daalt ${n > 1 ? `in ${n} stappen` : 'in één stap'}, telkens in één keer als je een grens passeert. De grootste stap ligt bij ongeveer ${at} per maand: daar kost de opvang je gezin ${worst} per maand meer. Na een kleine opslag over een grens kun je minder overhouden dan ervoor.${two ? ' Het loon van je partner telt ook mee, dus je bereikt elke grens sneller.' : ''} Voorbij ${z.to}${z.per} blijft alleen de basissubsidie over, en die krimpt nooit.`,
+    fr: (z, worst, at, n, two) => `L'État paie une partie de la crèche, selon la paie brute du foyer. Cette partie baisse ${n > 1 ? `en ${n} paliers` : 'en un palier'}, d'un coup à chaque plafond franchi. Le plus grand palier est vers ${at} par mois : la crèche y coûte ${worst} de plus par mois à votre foyer. Une petite hausse qui franchit un plafond peut vous laisser avec moins d'argent qu'avant.${two ? ' La paie de votre partenaire compte aussi : vous atteignez chaque plafond plus tôt.' : ''} Au-delà de ${z.to}${z.per}, il ne reste que l'aide de base, qui ne baisse jamais.`,
   },
   'zone.cpfTop': { en: `CPF ceiling`, nl: `CPF-plafond`, fr: `Plafond du CPF` },
   'zoneTitle.cpfTop': { en: z => `Why does tax on a raise drop at ${z.from}?`, nl: z => `Waarom daalt de belasting op opslag bij ${z.from}?`, fr: z => `Pourquoi une hausse est-elle moins taxée à partir de ${z.from} ?` },
@@ -263,9 +294,9 @@ window.TAX_STRINGS = {
     fr: `Votre revenu d'activité moins les montants exonérés, qui ne peuvent pas dépasser 80 000 SG$ au total. Les taux d'impôt s'appliquent à ce qui reste.`,
   },
   'f.tip.net': {
-    en: `Turnover minus MediSave and income tax. Nothing is set aside for retirement: that is up to you.`,
-    nl: `Omzet min MediSave en inkomstenbelasting. Er gaat niets naar je pensioen: dat moet je zelf regelen.`,
-    fr: `Chiffre d'affaires moins MediSave et l'impôt. Rien n'est mis de côté pour la retraite : c'est à vous de le faire.`,
+    en: `Turnover minus MediSave and income tax, plus the benefits if you count them. Nothing is set aside for retirement: that is up to you.`,
+    nl: `Omzet min MediSave en inkomstenbelasting, plus de steun als je die meetelt. Er gaat niets naar je pensioen: dat moet je zelf regelen.`,
+    fr: `Chiffre d'affaires moins MediSave et l'impôt, plus les aides si vous les comptez. Rien n'est mis de côté pour la retraite : c'est à vous de le faire.`,
   },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
@@ -275,6 +306,12 @@ window.TAX_STRINGS = {
   'comp.sdl': { en: `Training levy (SDL)`, nl: `Opleidingsheffing (SDL)`, fr: `Taxe de formation (SDL)` },
   'comp.ee': { en: `CPF, your share`, nl: `CPF, jouw deel`, fr: `CPF, votre part` },
   'comp.ir': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  'comp.care': { en: `Extra childcare subsidy`, nl: `Extra subsidie voor kinderopvang`, fr: `Aide supplémentaire à la crèche` },
+  benReceived: { en: `+ Workfare and GST Voucher, in cash`, nl: `+ Workfare en GST Voucher, in cash`, fr: `+ Workfare et GST Voucher, en espèces` },
+  benLost: { en: `GST Voucher lost because of your pay`, nl: `GST Voucher die je door je loon verliest`, fr: `GST Voucher perdu à cause de votre paie` },
+  careReceived: { en: `+ Extra childcare subsidy`, nl: `+ Extra subsidie voor kinderopvang`, fr: `+ Aide supplémentaire à la crèche` },
+  careLost: { en: `Childcare subsidy your pay costs the household`, nl: `Opvangsubsidie die je loon het gezin kost`, fr: `Aide à la crèche que votre paie fait perdre au foyer` },
   'bd.eir': { en: `Tax-free amount for working`, nl: `Belastingvrij bedrag voor werkenden`, fr: `Montant exonéré pour le travail` },
   'bd.cpfRel': { en: `Your CPF (not taxed)`, nl: `Jouw CPF (niet belast)`, fr: `Votre CPF (non imposé)` },
   'bd.spouse': { en: `Tax-free amount for a spouse`, nl: `Belastingvrij bedrag voor een partner`, fr: `Montant exonéré pour conjoint` },
@@ -307,6 +344,38 @@ window.TAX_STRINGS = {
     en: `Singapore citizens and permanent residents (PRs) must pay into the Central Provident Fund (CPF), a compulsory savings scheme. New PRs pay lower rates in their first two years; that is not counted here. Foreigners with a work pass pay no CPF, and neither does their employer. Anyone living in Singapore 183 days a year or more pays the same income tax as citizens.`,
     nl: `Singaporese burgers en permanente inwoners (PR's) moeten betalen aan het Central Provident Fund (CPF), een verplicht spaarstelsel. Nieuwe PR's betalen de eerste twee jaar lagere tarieven; dat telt hier niet mee. Buitenlanders met een werkvergunning betalen geen CPF, en hun werkgever ook niet. Wie 183 dagen per jaar of meer in Singapore woont, betaalt dezelfde inkomstenbelasting als burgers.`,
     fr: `Les citoyens et résidents permanents (RP) de Singapour doivent cotiser au Central Provident Fund (CPF), une épargne obligatoire. Les nouveaux RP paient des taux plus bas les deux premières années ; ce n'est pas compté ici. Les étrangers avec un permis de travail ne paient pas de CPF, leur employeur non plus. Toute personne vivant à Singapour 183 jours par an ou plus paie le même impôt que les citoyens.`,
+  },
+  'tip.paToggle': {
+    en: `Two payments that citizens get without asking. Workfare tops up low wages from age 30. The GST Voucher is cash for people with an income up to SG$39,000 a year. They aren't taxes, but you lose them as you earn more. The page assumes a home with an annual value of SG$21,000 or less, which covers most public flats, and no second home. Turn it off if you are a permanent resident (PR): these are for citizens only.`,
+    nl: `Twee betalingen die burgers krijgen zonder erom te vragen. Workfare vult lage lonen aan vanaf 30 jaar. De GST Voucher is cash voor wie hoogstens SG$ 39.000 per jaar verdient. Het zijn geen belastingen, maar je verliest ze als je meer verdient. De pagina gaat uit van een woning met een jaarwaarde tot SG$ 21.000, zoals de meeste sociale flats, en geen tweede woning. Zet dit uit als je permanente inwoner (PR) bent: enkel burgers krijgen dit.`,
+    fr: `Deux aides que les citoyens reçoivent sans rien demander. Workfare complète les bas salaires dès 30 ans. Le GST Voucher est une somme en espèces pour ceux qui gagnent jusqu'à 39 000 SG$ par an. Ce ne sont pas des impôts, mais vous les perdez quand vous gagnez plus. La page suppose un logement d'une valeur annuelle de 21 000 SG$ au plus, comme la plupart des logements publics, et pas de second logement. Désactivez si vous êtes résident permanent (RP) : seuls les citoyens y ont droit.`,
+  },
+  'tip.ben': {
+    en: `Workfare tops up a low wage, for citizens aged 30 or over who earn SG$500 to SG$3,000 a month. The GST Voucher is SG$850 a year for citizens with an income up to SG$39,000. With a partner who earns, you would get the voucher without your pay too, so it only shows up here once your pay makes you lose it.`,
+    nl: `Workfare vult een laag loon aan, voor burgers vanaf 30 die SG$ 500 tot SG$ 3.000 per maand verdienen. De GST Voucher is SG$ 850 per jaar voor burgers met een inkomen tot SG$ 39.000. Met een partner die verdient, zou je de voucher ook zonder jouw loon krijgen. Dan zie je hem hier pas als je hem door je loon verliest.`,
+    fr: `Workfare complète un bas salaire, pour les citoyens de 30 ans et plus qui gagnent 500 à 3 000 SG$ par mois. Le GST Voucher vaut 850 SG$ par an pour les citoyens dont le revenu ne dépasse pas 39 000 SG$. Avec un partenaire qui gagne sa vie, vous le toucheriez aussi sans votre paie : il n'apparaît donc ici que lorsque votre paie vous le fait perdre.`,
+  },
+  'tip.wis': { en: `Workfare, cash part`, nl: `Workfare, cashdeel`, fr: `Workfare, part en espèces` },
+  'tip.gstv': { en: `GST Voucher`, nl: `GST Voucher`, fr: `GST Voucher` },
+  'tip.gstvLost': { en: `GST Voucher lost`, nl: `GST Voucher verloren`, fr: `GST Voucher perdu` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.wisCpf': {
+    en: (rest, self) => `Workfare also puts ${rest} a year into your ${self ? 'MediSave account' : 'CPF'}. You can't spend that now, so it isn't counted.`,
+    nl: (rest, self) => `Workfare stort ook ${rest} per jaar op je ${self ? 'MediSave-rekening' : 'CPF'}. Dat kun je nu niet uitgeven, dus het telt niet mee.`,
+    fr: (rest, self) => `Workfare verse aussi ${rest} par an sur votre ${self ? 'compte MediSave' : 'CPF'}. Vous ne pouvez pas le dépenser maintenant : ce n'est pas compté.`,
+  },
+  'tip.care': {
+    en: (fee, basic) => `The Additional Subsidy for full-day childcare. A place costs ${fee} a month with GST at the large subsidised centres. Every citizen child gets a basic ${basic} off, whatever you earn, so that isn't counted here. This extra part depends on household pay before tax and stops above SG$12,000 a month. We assume the mother or single parent works or is looking for work, and that your children are 18 months to 6 years old. Babies cost more and get more.`,
+    nl: (fee, basic) => `De Additional Subsidy voor voltijdse opvang. Een plaats kost ${fee} per maand met GST in de grote gesubsidieerde centra. Elk kind met de nationaliteit krijgt ${basic} basiskorting, wat je ook verdient, dus die telt hier niet mee. Dit extra deel hangt af van het gezinsloon vóór belasting en stopt boven SG$ 12.000 per maand. We nemen aan dat de moeder of alleenstaande ouder werkt of werk zoekt, en dat je kinderen 18 maanden tot 6 jaar zijn. Voor baby's kost het meer en krijg je meer.`,
+    fr: (fee, basic) => `L'Additional Subsidy pour la crèche à temps plein. Une place coûte ${fee} par mois, GST comprise, dans les grands centres subventionnés. Chaque enfant citoyen a ${basic} de réduction de base, quel que soit votre revenu : ce n'est donc pas compté ici. Cette partie en plus dépend de la paie brute du foyer et s'arrête au-dessus de 12 000 SG$ par mois. On suppose que la mère ou le parent seul travaille ou cherche du travail, et que vos enfants ont de 18 mois à 6 ans. Pour les bébés, la place coûte plus et l'aide est plus élevée.`,
+  },
+  'tip.carePay': { en: `Household pay per month, before tax`, nl: `Gezinsloon per maand, vóór belasting`, fr: `Paie brute du foyer, par mois` },
+  'tip.carePer': { en: `Extra subsidy per child and month`, nl: `Extra subsidie per kind en maand`, fr: `Aide en plus par enfant et par mois` },
+  'tip.careWithout': { en: `Same, without your pay`, nl: `Zelfde, zonder jouw loon`, fr: `Idem, sans votre paie` },
+  'tip.careYear': {
+    en: n => `Your share per year, ${n} ${n > 1 ? 'children' : 'child'}`,
+    nl: n => `Jouw deel per jaar, ${n} ${n > 1 ? 'kinderen' : 'kind'}`,
+    fr: n => `Votre part par an, ${n} ${n > 1 ? 'enfants' : 'enfant'}`,
   },
   'tip.size': {
     en: `CPF rates go down with age: 37% at 55 or under (17% from your employer, 20% from you), down to 12.5% above 70. Rates from 1 January 2026. The tax-free amount for working goes up to SG$6,000 from age 55 and SG$8,000 from 60; here each age group uses the amount that fits most of its ages.`,
@@ -381,9 +450,9 @@ window.TAX_STRINGS = {
     fr: `Taux des résidents depuis 2024, toujours les mêmes pour les revenus 2026 : 0% sur les premiers 20 000 SG$ de revenu imposable, puis tranche par tranche jusqu'à 24% au-delà de 1 million SG$. Vous le payez l'année suivante, à réception de l'avis d'impôt. Aucune remise n'est annoncée pour cette année fiscale (YA2027), et il n'y en avait pas l'année d'avant ; YA2025 avait 60% de remise, au plus 200 SG$.`,
   },
   'ref.fl': {
-    en: { h: `5 · Self-employed`, li: [`MediSave on yearly trade income above SG$6,000: <span class="num">8%</span> under 35, <span class="num">9%</span> from 35, <span class="num">10%</span> from 45, <span class="num">10.5%</span> from 50. Half of that up to SG$12,000, rising to the full rate at SG$18,000. At most SG$7,680, SG$8,640, SG$9,600 or SG$10,080 a year. Not for foreigners.`, `Up to SG$50,000 of turnover, <span class="num">20%</span> counts as expenses without proof (new for 2026 income). Same income tax rates and tax-free amounts as employees.`] },
-    nl: { h: `5 · Zelfstandigen`, li: [`MediSave op bedrijfsinkomen boven SG$ 6.000 per jaar: <span class="num">8%</span> onder 35, <span class="num">9%</span> vanaf 35, <span class="num">10%</span> vanaf 45, <span class="num">10,5%</span> vanaf 50. De helft daarvan tot SG$ 12.000, oplopend tot het volle tarief bij SG$ 18.000. Hoogstens SG$ 7.680, SG$ 8.640, SG$ 9.600 of SG$ 10.080 per jaar. Niet voor buitenlanders.`, `Tot SG$ 50.000 omzet telt <span class="num">20%</span> zonder bewijs als kosten (nieuw voor inkomen 2026). Zelfde belastingtarieven en belastingvrije bedragen als werknemers.`] },
-    fr: { h: `5 · Indépendants`, li: [`MediSave sur le revenu d'activité au-delà de 6 000 SG$ par an : <span class="num">8%</span> avant 35 ans, <span class="num">9%</span> dès 35, <span class="num">10%</span> dès 45, <span class="num">10,5%</span> dès 50. La moitié jusqu'à 12 000 SG$, puis montée jusqu'au taux plein à 18 000 SG$. Au plus 7 680, 8 640, 9 600 ou 10 080 SG$ par an. Pas pour les étrangers.`, `Jusqu'à 50 000 SG$ de chiffre d'affaires, <span class="num">20%</span> comptent comme frais sans justificatif (nouveau pour les revenus 2026). Mêmes taux d'impôt et montants exonérés que les salariés.`] },
+    en: { h: `6 · Self-employed`, li: [`MediSave on yearly trade income above SG$6,000: <span class="num">8%</span> under 35, <span class="num">9%</span> from 35, <span class="num">10%</span> from 45, <span class="num">10.5%</span> from 50. Half of that up to SG$12,000, rising to the full rate at SG$18,000. At most SG$7,680, SG$8,640, SG$9,600 or SG$10,080 a year. Not for foreigners.`, `Up to SG$50,000 of turnover, <span class="num">20%</span> counts as expenses without proof (new for 2026 income). Same income tax rates and tax-free amounts as employees.`] },
+    nl: { h: `6 · Zelfstandigen`, li: [`MediSave op bedrijfsinkomen boven SG$ 6.000 per jaar: <span class="num">8%</span> onder 35, <span class="num">9%</span> vanaf 35, <span class="num">10%</span> vanaf 45, <span class="num">10,5%</span> vanaf 50. De helft daarvan tot SG$ 12.000, oplopend tot het volle tarief bij SG$ 18.000. Hoogstens SG$ 7.680, SG$ 8.640, SG$ 9.600 of SG$ 10.080 per jaar. Niet voor buitenlanders.`, `Tot SG$ 50.000 omzet telt <span class="num">20%</span> zonder bewijs als kosten (nieuw voor inkomen 2026). Zelfde belastingtarieven en belastingvrije bedragen als werknemers.`] },
+    fr: { h: `6 · Indépendants`, li: [`MediSave sur le revenu d'activité au-delà de 6 000 SG$ par an : <span class="num">8%</span> avant 35 ans, <span class="num">9%</span> dès 35, <span class="num">10%</span> dès 45, <span class="num">10,5%</span> dès 50. La moitié jusqu'à 12 000 SG$, puis montée jusqu'au taux plein à 18 000 SG$. Au plus 7 680, 8 640, 9 600 ou 10 080 SG$ par an. Pas pour les étrangers.`, `Jusqu'à 50 000 SG$ de chiffre d'affaires, <span class="num">20%</span> comptent comme frais sans justificatif (nouveau pour les revenus 2026). Mêmes taux d'impôt et montants exonérés que les salariés.`] },
   },
   'tip.yourReturn': { en: `Income tax on your return`, nl: `Inkomstenbelasting op je aangifte`, fr: `Impôt sur votre déclaration` },
   'tip.partnerWith': { en: `Partner's tax with your income`, nl: `Belasting partner met jouw inkomen`, fr: `Impôt du partenaire avec votre revenu` },
@@ -400,9 +469,9 @@ window.TAX_STRINGS = {
     fr: `La GST (la taxe sur vos achats) est de 9% sur presque tout depuis janvier 2024. Le loyer d'un logement, la plupart des services financiers et les ventes de logements n'en ont pas. On l'applique quand même à toutes vos dépenses : c'est donc un maximum.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus your CPF part, minus income tax. Your CPF savings grow by both parts, but that money is not counted as spendable.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min jouw CPF-deel, min inkomstenbelasting. Je CPF-spaargeld groeit met beide delen, maar dat geld telt niet als besteedbaar.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins votre part CPF, moins l'impôt. Votre épargne CPF grossit des deux parts, mais cet argent n'est pas compté comme dépensable.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus your CPF part, minus income tax, plus the benefits if you count them. Your CPF savings grow by both parts, but that money is not counted as spendable.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min jouw CPF-deel, min inkomstenbelasting, plus de steun als je die meetelt. Je CPF-spaargeld groeit met beide delen, maar dat geld telt niet als besteedbaar.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins votre part CPF, moins l'impôt, plus les aides si vous les comptez. Votre épargne CPF grossit des deux parts, mais cet argent n'est pas compté comme dépensable.`,
   },
 
   // Rules used
@@ -427,45 +496,65 @@ window.TAX_STRINGS = {
     nl: { h: `4 · Belastingvrije bedragen`, li: [`Voor werkenden SG$ 1.000 (SG$ 6.000 vanaf 55, SG$ 8.000 vanaf 60), je CPF, SG$ 2.000 voor een partner met weinig inkomen, SG$ 4.000 per kind.`, `Samen niet meer dan SG$ 80.000.`] },
     fr: { h: `4 · Montants exonérés`, li: [`Pour le travail 1 000 SG$ (6 000 SG$ dès 55 ans, 8 000 SG$ dès 60), votre CPF, 2 000 SG$ pour un conjoint à faible revenu, 4 000 SG$ par enfant.`, `Au total, pas plus de 80 000 SG$.`] },
   },
+  'ref.ben': {
+    en: { h: `5 · Benefits that shrink with pay (citizens)`, li: [
+      `Workfare, from age 30: up to <span class="num">SG$2,450</span> a year at 30 to 34, <span class="num">SG$3,500</span> at 35 to 44, <span class="num">SG$4,200</span> at 45 to 59, <span class="num">SG$4,900</span> from 60. The full amount is for pay of SG$1,700 to SG$2,300 a month, nothing above SG$3,000. 40% is cash, 60% goes into CPF. Self-employed: two thirds, with 10% in cash.`,
+      `GST Voucher: <span class="num">SG$850</span> in cash a year with an income up to <span class="num">SG$39,000</span>.`,
+      `Full-day childcare, extra subsidy per child and month by household pay: up to SG$3,000 <span class="num">SG$467</span>, SG$4,500 <span class="num">SG$440</span>, SG$6,000 <span class="num">SG$340</span>, SG$7,500 <span class="num">SG$260</span>, SG$9,000 <span class="num">SG$190</span>, SG$10,500 <span class="num">SG$130</span>, SG$12,000 <span class="num">SG$80</span>. You always pay at least SG$3 to SG$315 of the fee yourself.`,
+    ] },
+    nl: { h: `5 · Steun die krimpt met je loon (burgers)`, li: [
+      `Workfare, vanaf 30 jaar: tot <span class="num">SG$ 2.450</span> per jaar van 30 tot 34, <span class="num">SG$ 3.500</span> van 35 tot 44, <span class="num">SG$ 4.200</span> van 45 tot 59, <span class="num">SG$ 4.900</span> vanaf 60. Het volle bedrag geldt voor een loon van SG$ 1.700 tot SG$ 2.300 per maand, boven SG$ 3.000 krijg je niets. 40% is cash, 60% gaat naar CPF. Zelfstandigen: twee derde, waarvan 10% cash.`,
+      `GST Voucher: <span class="num">SG$ 850</span> cash per jaar bij een inkomen tot <span class="num">SG$ 39.000</span>.`,
+      `Voltijdse opvang, extra subsidie per kind en maand volgens gezinsloon: tot SG$ 3.000 <span class="num">SG$ 467</span>, SG$ 4.500 <span class="num">SG$ 440</span>, SG$ 6.000 <span class="num">SG$ 340</span>, SG$ 7.500 <span class="num">SG$ 260</span>, SG$ 9.000 <span class="num">SG$ 190</span>, SG$ 10.500 <span class="num">SG$ 130</span>, SG$ 12.000 <span class="num">SG$ 80</span>. Je betaalt altijd minstens SG$ 3 tot SG$ 315 van de prijs zelf.`,
+    ] },
+    fr: { h: `5 · Aides qui baissent avec la paie (citoyens)`, li: [
+      `Workfare, dès 30 ans : jusqu'à <span class="num">2 450 SG$</span> par an de 30 à 34 ans, <span class="num">3 500 SG$</span> de 35 à 44, <span class="num">4 200 SG$</span> de 45 à 59, <span class="num">4 900 SG$</span> dès 60. Le montant plein vaut pour une paie de 1 700 à 2 300 SG$ par mois, rien au-dessus de 3 000 SG$. 40% en espèces, 60% sur le CPF. Indépendants : deux tiers, dont 10% en espèces.`,
+      `GST Voucher : <span class="num">850 SG$</span> en espèces par an pour un revenu jusqu'à <span class="num">39 000 SG$</span>.`,
+      `Crèche à temps plein, aide en plus par enfant et par mois selon la paie du foyer : jusqu'à 3 000 SG$ <span class="num">467 SG$</span>, 4 500 SG$ <span class="num">440 SG$</span>, 6 000 SG$ <span class="num">340 SG$</span>, 7 500 SG$ <span class="num">260 SG$</span>, 9 000 SG$ <span class="num">190 SG$</span>, 10 500 SG$ <span class="num">130 SG$</span>, 12 000 SG$ <span class="num">80 SG$</span>. Vous payez toujours au moins 3 à 315 SG$ du prix vous-même.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `6 · GST on spending`, li: [
+    en: { h: `7 · GST on spending`, li: [
       `Standard rate <span class="num">9%</span> since January 2024, applied to all of your net pay as if you spent all of it.`,
       `The GST hidden in a price = price × r / (100 + r). At 9% that is 9 / 109 = <span class="num">8.26%</span> of what you pay.`,
     ] },
-    nl: { h: `6 · GST op uitgaven`, li: [
+    nl: { h: `7 · GST op uitgaven`, li: [
       `Normaal tarief <span class="num">9%</span> sinds januari 2024, toegepast op je hele nettoloon alsof je het helemaal uitgeeft.`,
       `De GST verstopt in een prijs = prijs × r / (100 + r). Bij 9% is dat 9 / 109 = <span class="num">8,26%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `6 · GST sur les dépenses`, li: [
+    fr: { h: `7 · GST sur les dépenses`, li: [
       `Taux normal <span class="num">9%</span> depuis janvier 2024, appliqué à tout votre salaire net comme si vous le dépensiez entièrement.`,
       `La GST cachée dans un prix = prix × r / (100 + r). À 9%, cela fait 9 / 109 = <span class="num">8,26%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · State and parliament`, li: [
+    en: { h: `8 · State and parliament`, li: [
       `Since 15 October 2026: Prime Minister <span class="num">SG$3.6 million</span>, President <span class="num">SG$2.52 million</span>, MPs <span class="num">SG$259,000</span> a year. The reference for a minister at the entry grade is <span class="num">SG$1.8 million</span>, but those already in office get about <span class="num">SG$1.2 million</span>.`,
       `Ministers pay CPF and income tax. For the President and MPs only income tax is counted.`,
     ] },
-    nl: { h: `7 · Staat en parlement`, li: [
+    nl: { h: `8 · Staat en parlement`, li: [
       `Sinds 15 oktober 2026: premier <span class="num">SG$ 3,6 miljoen</span>, president <span class="num">SG$ 2,52 miljoen</span>, parlementsleden <span class="num">SG$ 259.000</span> per jaar. De referentie voor een minister in de instapgraad is <span class="num">SG$ 1,8 miljoen</span>, maar wie al in functie was, krijgt ongeveer <span class="num">SG$ 1,2 miljoen</span>.`,
       `Ministers betalen CPF en inkomstenbelasting. Voor de president en parlementsleden telt enkel inkomstenbelasting.`,
     ] },
-    fr: { h: `7 · État et parlement`, li: [
+    fr: { h: `8 · État et parlement`, li: [
       `Depuis le 15 octobre 2026 : Premier ministre <span class="num">3,6 millions SG$</span>, Président <span class="num">2,52 millions SG$</span>, députés <span class="num">259 000 SG$</span> par an. La référence d'un ministre au grade d'entrée est de <span class="num">1,8 million SG$</span>, mais ceux déjà en poste reçoivent environ <span class="num">1,2 million SG$</span>.`,
       `Les ministres paient le CPF et l'impôt. Pour le Président et les députés, seul l'impôt est compté.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Workfare top-ups (citizens 30+ earning SG$500 to SG$3,000 a month, up to SG$4,900 a year for employees), small monthly gifts to community self-help groups (CDAC, SINDA, MBMF, ECF), lower CPF rates for new PRs, the extra amount for working mothers, the one-off tax credit for a new baby, tax-free amounts for parents and others, voluntary CPF, and non-residents (who pay a flat 15% or the resident rates, whichever is higher).`,
+      `Help that also depends on income: ComCare cash aid, rents in public rental flats, housing grants, school, kindergarten and after-school care aid, cheaper doctor visits (CHAS).`,
+      `Small monthly gifts to community self-help groups (CDAC, SINDA, MBMF, ECF), lower CPF rates for new PRs, the extra amount for working mothers, the one-off tax credit for a new baby, tax-free amounts for parents and others, voluntary CPF, and non-residents (who pay a flat 15% or the resident rates, whichever is higher).`,
       `The median wage (June 2025) and the average wage (2025) are official figures without the employer's CPF, bonuses included. Singapore has no legal minimum wage.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Workfare-aanvullingen (burgers vanaf 30 die SG$ 500 tot SG$ 3.000 per maand verdienen, tot SG$ 4.900 per jaar voor werknemers), kleine maandelijkse bijdragen aan zelfhulpgroepen (CDAC, SINDA, MBMF, ECF), lagere CPF-tarieven voor nieuwe PR's, het extra bedrag voor werkende moeders, de eenmalige belastingkorting voor een nieuwe baby, belastingvrije bedragen voor ouders en andere, vrijwillige CPF, en niet-inwoners (die vlak 15% betalen of de tarieven voor inwoners, het hoogste van beide).`,
+      `Hulp die ook van je inkomen afhangt: ComCare-steun, huur van sociale huurflats, woonpremies, hulp voor school, kleuterschool en naschoolse opvang, goedkopere doktersbezoeken (CHAS).`,
+      `Kleine maandelijkse bijdragen aan zelfhulpgroepen (CDAC, SINDA, MBMF, ECF), lagere CPF-tarieven voor nieuwe PR's, het extra bedrag voor werkende moeders, de eenmalige belastingkorting voor een nieuwe baby, belastingvrije bedragen voor ouders en andere, vrijwillige CPF, en niet-inwoners (die vlak 15% betalen of de tarieven voor inwoners, het hoogste van beide).`,
       `Het mediaanloon (juni 2025) en het gemiddelde loon (2025) zijn officiële cijfers zonder de CPF van de werkgever, bonussen inbegrepen. Singapore heeft geen wettelijk minimumloon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les compléments Workfare (citoyens de 30 ans et plus gagnant 500 à 3 000 SG$ par mois, jusqu'à 4 900 SG$ par an pour un salarié), les petits dons mensuels aux associations d'entraide (CDAC, SINDA, MBMF, ECF), les taux CPF plus bas des nouveaux RP, le montant en plus pour les mères qui travaillent, le crédit d'impôt unique pour un nouveau bébé, les montants exonérés pour les parents et autres, le CPF volontaire, et les non-résidents (qui paient 15% forfaitaires ou les taux des résidents, le plus élevé des deux).`,
+      `Les aides qui dépendent aussi du revenu : ComCare, loyers des logements publics locatifs, primes au logement, aides pour l'école, la maternelle et la garde après l'école, consultations moins chères (CHAS).`,
+      `Les petits dons mensuels aux associations d'entraide (CDAC, SINDA, MBMF, ECF), les taux CPF plus bas des nouveaux RP, le montant en plus pour les mères qui travaillent, le crédit d'impôt unique pour un nouveau bébé, les montants exonérés pour les parents et autres, le CPF volontaire, et les non-résidents (qui paient 15% forfaitaires ou les taux des résidents, le plus élevé des deux).`,
       `Le salaire médian (juin 2025) et le salaire moyen (2025) sont des chiffres officiels hors CPF de l'employeur, primes comprises. Singapour n'a pas de salaire minimum légal.`,
     ] },
   },
@@ -491,6 +580,20 @@ window.TAX_STRINGS = {
   'src.cpf': { en: `CPF Board: contribution rates from 2026`, nl: `CPF Board: bijdragetarieven vanaf 2026`, fr: `CPF Board : taux de cotisation depuis 2026` },
   'src.other': { en: `PwC: Singapore, CPF ceilings, SDL, GST`, nl: `PwC: Singapore, CPF-plafonds, SDL, GST`, fr: `PwC : Singapour, plafonds CPF, SDL, GST` },
   'src.wis': { en: `CPF Board: Workfare Income Supplement`, nl: `CPF Board: Workfare Income Supplement`, fr: `CPF Board : Workfare Income Supplement` },
+  'src.wisPay': {
+    en: `MoneyBees: Workfare amounts by pay and age, 2026`,
+    nl: `MoneyBees: Workfare-bedragen volgens loon en leeftijd, 2026`,
+    fr: `MoneyBees : montants Workfare selon paie et âge, 2026`,
+  },
+  'src.wisSplit': {
+    en: `Ministry of Manpower: Workfare in cash and CPF (2026)`,
+    nl: `Ministerie van Arbeid: Workfare in cash en CPF (2026)`,
+    fr: `Ministère du Travail : Workfare en espèces et CPF (2026)`,
+  },
+  'src.gstv': { en: `Ministry of Finance: GST Voucher, August 2026`, nl: `Ministerie van Financiën: GST Voucher, augustus 2026`, fr: `Ministère des Finances : GST Voucher, août 2026` },
+  'src.gstvLimit': { en: `SmartCalculator: GST Voucher limits 2026`, nl: `SmartCalculator: grenzen GST Voucher 2026`, fr: `SmartCalculator : plafonds du GST Voucher 2026` },
+  'src.care': { en: `ECDA: childcare subsidies 2026 and 2027`, nl: `ECDA: opvangsubsidies 2026 en 2027`, fr: `ECDA : aides à la crèche 2026 et 2027` },
+  'src.careFee': { en: `PCF Sparkletots: childcare fees 2026`, nl: `PCF Sparkletots: prijzen opvang 2026`, fr: `PCF Sparkletots : tarifs de crèche 2026` },
   'src.wages': { en: `MOM: median income from work, 2025`, nl: `MOM: mediaan arbeidsinkomen, 2025`, fr: `MOM : revenu médian du travail, 2025` },
   'src.avgWage': { en: `SingStat: average monthly earnings, 2025`, nl: `SingStat: gemiddeld maandloon, 2025`, fr: `SingStat : salaire mensuel moyen, 2025` },
   'src.pay': { en: `Prime Minister's Office: political salaries, 2026 review`, nl: `Kabinet van de premier: politieke lonen, herziening 2026`, fr: `Bureau du Premier ministre : rémunérations politiques, révision 2026` },
@@ -541,9 +644,19 @@ window.TAX_STRINGS = {
     fr: `Dès le 1er janvier 2027, le CPF augmente pour les salariés plus âgés : 35,5% au total de 56 à 60 ans (34% aujourd'hui) et 26% de 61 à 65 ans (25% aujourd'hui). Non compté ici.`,
   },
   'gap.workfare': {
-    en: `Workfare top-ups for citizens aged 30 or over with a low income are not counted: up to SG$4,900 a year for employees (60% of it into CPF) and SG$3,267 for the self-employed (90% into MediSave). Those are the 2025 amounts, the latest we found.`,
-    nl: `Workfare-aanvullingen voor burgers vanaf 30 met een laag inkomen tellen niet mee: tot SG$ 4.900 per jaar voor werknemers (60% ervan op CPF) en SG$ 3.267 voor zelfstandigen (90% op MediSave). Dat zijn de bedragen van 2025, de laatste die we vonden.`,
-    fr: `Les compléments Workfare pour les citoyens de 30 ans et plus à bas revenu ne sont pas comptés : jusqu'à 4 900 SG$ par an pour un salarié (60% versés au CPF) et 3 267 SG$ pour un indépendant (90% sur MediSave). Ce sont les montants de 2025, les derniers trouvés.`,
+    en: `Workfare is worked out on your average month, bonus included, for a citizen. Only the cash is counted: 40% for employees, 10% for the self-employed. The self-employed amount follows the 2025 rule (two thirds of an employee's), the latest one published. In a couple, your partner may earn at most SG$70,000 a year; your partner's own Workfare isn't shown. The 56-60 group uses the amounts for 45 to 59. CPF Board's own pages refuse automatic reading, so the amounts come from a calculator site. It lists them by pay for ages 35 to 44 only. For other ages we know the yearly maximum and assume the same pattern, so at low pay they can be a little off.`,
+    nl: `Workfare is berekend op je gemiddelde maand, bonus inbegrepen, voor een burger. Alleen de cash telt: 40% voor werknemers, 10% voor zelfstandigen. Het bedrag voor zelfstandigen volgt de regel van 2025 (twee derde van dat van een werknemer), de laatste die gepubliceerd is. In een koppel mag je partner hoogstens SG$ 70.000 per jaar verdienen; de eigen Workfare van je partner staat er niet bij. De groep 56-60 gebruikt de bedragen voor 45 tot 59. De pagina's van CPF Board zelf weigeren automatisch lezen, dus de bedragen komen van een rekensite. Die geeft ze alleen voor 35 tot 44 jaar per loon. Voor andere leeftijden kennen we het jaarmaximum en nemen we hetzelfde verloop aan, dus bij een laag loon kunnen ze wat afwijken.`,
+    fr: `Workfare est calculé sur votre mois moyen, primes comprises, pour un citoyen. Seules les espèces comptent : 40% pour un salarié, 10% pour un indépendant. Le montant des indépendants suit la règle de 2025 (deux tiers de celui d'un salarié), la dernière publiée. En couple, votre partenaire peut gagner au plus 70 000 SG$ par an ; son propre Workfare n'est pas affiché. Le groupe 56-60 prend les montants de 45 à 59 ans. Les pages du CPF Board refusent la lecture automatique : les montants viennent donc d'un site de calcul. Il les donne selon la paie pour les 35 à 44 ans seulement. Pour les autres âges, on connaît le maximum annuel et on suppose la même courbe : à bas salaire, ils peuvent être un peu faux.`,
+  },
+  'gap.gstv': {
+    en: `The GST Voucher really looks at your income of two years before. The page uses this year's. The SG$850 is official; the SG$39,000 income limit comes from a calculator site, not from the ministry. A dearer home (annual value SG$21,001 to SG$31,000) gives SG$450.`,
+    nl: `De GST Voucher kijkt eigenlijk naar je inkomen van twee jaar eerder. De pagina neemt dat van dit jaar. De SG$ 850 is officieel; de inkomensgrens van SG$ 39.000 komt van een rekensite, niet van het ministerie. Een duurdere woning (jaarwaarde SG$ 21.001 tot SG$ 31.000) geeft SG$ 450.`,
+    fr: `Le GST Voucher regarde en fait votre revenu d'il y a deux ans. La page prend celui de cette année. Les 850 SG$ sont officiels ; le plafond de revenu de 39 000 SG$ vient d'un site de calcul, pas du ministère. Un logement plus cher (valeur annuelle de 21 001 à 31 000 SG$) donne 450 SG$.`,
+  },
+  'gap.care': {
+    en: `The childcare switch is off by default. It uses the 2026 table and the capped fee of Anchor Operator centres; dearer centres get the full subsidy, which makes most steps larger. From 1 January 2027 the income limits rise, from SG$3,000 to SG$3,500 for the first step and from SG$12,000 to SG$15,000 for the last. Homes of five or more use the pay per person when that gives more.`,
+    nl: `De schakelaar voor opvang staat standaard uit. Hij gebruikt de tabel van 2026 en de begrensde prijs van Anchor Operator-centra; in duurdere centra krijg je de volle subsidie, wat de meeste stappen groter maakt. Vanaf 1 januari 2027 stijgen de inkomensgrenzen, van SG$ 3.000 naar SG$ 3.500 voor de eerste stap en van SG$ 12.000 naar SG$ 15.000 voor de laatste. Gezinnen van vijf of meer gebruiken het loon per persoon als dat meer oplevert.`,
+    fr: `L'option crèche est désactivée par défaut. Elle prend le barème 2026 et le tarif plafonné des centres Anchor Operator ; les centres plus chers donnent droit à l'aide entière, ce qui agrandit la plupart des paliers. Dès le 1er janvier 2027, les plafonds montent, de 3 000 à 3 500 SG$ pour le premier palier et de 12 000 à 15 000 SG$ pour le dernier. Les foyers de cinq personnes ou plus prennent la paie par personne si c'est plus avantageux.`,
   },
   'gap.partner': {
     en: `For a couple, your partner is an employee aged 55 or under, with the same status (citizen or foreigner) as you, and you are married.`,

@@ -15,9 +15,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Married or civil partners. Each of you pays your own tax. Your two gross incomes together decide whether you both get the child and housing deductions.`,
-    nl: `Getrouwd of geregistreerd partner. Elk van jullie betaalt zijn eigen belasting. Jullie twee bruto-inkomens samen bepalen of jullie allebei de aftrek voor kinderen en wonen krijgen.`,
-    fr: `Mariés ou partenaires civils. Chacun paie son propre impôt. Vos deux revenus bruts réunis décident si vous avez tous les deux droit aux déductions pour enfants et logement.`,
+    en: `Married or civil partners. Each of you pays your own tax. Your two gross incomes together decide whether you both get the child and housing deductions, and how much child benefit you receive.`,
+    nl: `Getrouwd of geregistreerd partner. Elk van jullie betaalt zijn eigen belasting. Jullie twee bruto-inkomens samen bepalen of jullie allebei de aftrek voor kinderen en wonen krijgen, en hoeveel kinderbijslag jullie ontvangen.`,
+    fr: `Mariés ou partenaires civils. Chacun paie son propre impôt. Vos deux revenus bruts réunis décident si vous avez tous les deux droit aux déductions pour enfants et logement, et le montant de vos allocations familiales.`,
   },
   employerSize: {
     en: `Your home`,
@@ -152,6 +152,28 @@ window.TAX_STRINGS = {
   'src.pol.mp': { en: `Sigmalive: MPs' pay 2026`, nl: `Sigmalive: lonen van parlementsleden 2026`, fr: `Sigmalive : rémunération des députés 2026` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
+  rentLevel: { en: `Your district`, nl: `Je district`, fr: `Votre district` },
+  'rent.low': { en: `Paphos`, nl: `Paphos`, fr: `Paphos` },
+  'rent.mid': { en: `Larnaca`, nl: `Larnaca`, fr: `Larnaca` },
+  'rent.high': { en: `Nicosia`, nl: `Nicosia`, fr: `Nicosie` },
+  'rent.top': { en: `Limassol`, nl: `Limassol`, fr: `Limassol` },
+  'comp.ben': { en: `Child benefit and minimum income`, nl: `Kinderbijslag en minimuminkomen`, fr: `Allocations familiales et revenu minimum` },
+  benReceived: { en: `+ Child benefit and minimum income, paid to the household`, nl: `+ Kinderbijslag en minimuminkomen, betaald aan het gezin`, fr: `+ Allocations familiales et revenu minimum, versés au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'ben.child': { en: `Child benefit, per year`, nl: `Kinderbijslag, per jaar`, fr: `Allocations familiales, par an` },
+  'ben.lone': { en: `Single-parent allowance, per year`, nl: `Toelage voor alleenstaande ouders, per jaar`, fr: `Allocation de parent seul, par an` },
+  'ben.need': { en: `What the household needs, per month`, nl: `Wat het gezin nodig heeft, per maand`, fr: `Besoins du foyer, par mois` },
+  'ben.counted': { en: `Counted pay and child money, per month`, nl: `Meegeteld loon en kindergeld, per maand`, fr: `Salaire compté et aides pour enfants, par mois` },
+  'ben.gmi': { en: `Guaranteed minimum income, per year`, nl: `Gewaarborgd minimuminkomen, per jaar`, fr: `Revenu minimum garanti, par an` },
+  'ben.year': { en: `Together, per year`, nl: `Samen, per jaar`, fr: `Ensemble, par an` },
+  'ben.without': { en: `What the household gets without your pay`, nl: `Wat het gezin zonder jouw loon krijgt`, fr: `Ce que le foyer reçoit sans votre salaire` },
+  'zone.gmi': { en: `Minimum income shrinks`, nl: `Minimuminkomen krimpt`, fr: `Le revenu minimum baisse` },
+  'zoneTitle.gmi': { en: z => `Why does a raise bring so little up to ${z.to}?`, nl: z => `Waarom levert opslag zo weinig op tot ${z.to}?`, fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?` },
+  'zoneBody.gmi': {
+    en: (z, need, keep, two, home, kids) => `The guaranteed minimum income tops up your household to ${need} a month. ${keep ? `${keep} of ${two ? 'each of your salaries' : 'your pay'} isn't counted once it is over €500 a month. After that, each extra euro of pay before tax takes one euro off the top-up. You still pay social insurance and GeSY on that euro, so a raise leaves you with less.` : 'Only a small part of your pay isn\'t counted, so most of each extra euro comes off the top-up. You also pay social insurance and GeSY on that euro.'}${kids ? ' Child benefit counts as income too.' : ''}${home ? '' : ' If you pay rent or a home loan, the top-up is higher and the zone longer: pick that under "Your home".'}`,
+    nl: (z, need, keep, two, home, kids) => `Het gewaarborgd minimuminkomen vult je gezin aan tot ${need} per maand. ${keep ? `${keep} van ${two ? 'elk van jullie lonen' : 'je loon'} telt niet mee zodra het boven € 500 per maand ligt. Daarna haalt elke extra euro brutoloon één euro van de aanvulling af. Je betaalt op die euro nog sociale verzekering en GeSY, dus met opslag hou je minder over.` : 'Maar een klein deel van je loon telt niet mee, dus het grootste deel van elke extra euro gaat van de aanvulling af. Je betaalt op die euro ook sociale verzekering en GeSY.'}${kids ? ' Kinderbijslag telt ook als inkomen.' : ''}${home ? '' : ' Betaal je huur of een woonlening, dan is de aanvulling hoger en de zone langer: kies dat bij "Je woning".'}`,
+    fr: (z, need, keep, two, home, kids) => `Le revenu minimum garanti complète les revenus du foyer jusqu'à ${need} par mois. ${keep ? `${keep} de ${two ? 'chacun de vos salaires' : 'votre salaire'} ne comptent pas dès qu'il dépasse 500 € par mois. Ensuite, chaque euro brut en plus retire un euro du complément. Vous payez encore l'assurance sociale et la GeSY sur cet euro : une hausse vous laisse donc avec moins.` : 'Seule une petite part de votre salaire n\'est pas comptée : l\'essentiel de chaque euro en plus est retiré du complément. Vous payez aussi l\'assurance sociale et la GeSY sur cet euro.'}${kids ? ' Les allocations familiales comptent aussi comme revenu.' : ''}${home ? '' : ' Si vous payez un loyer ou un prêt, le complément est plus élevé et la zone plus longue : choisissez-le sous « Votre logement ».'}`,
+  },
   'zone.taxStart': {
     en: `Income tax starts`,
     nl: `Inkomstenbelasting begint`,
@@ -565,6 +587,26 @@ window.TAX_STRINGS = {
     nl: lim => `Je bruto gezinsinkomen ligt boven ${lim}, dus deze aftrek valt weg.`,
     fr: lim => `Votre revenu familial brut dépasse ${lim} : ces déductions sont perdues.`,
   },
+  'tip.paToggle': {
+    en: `Child benefit, the single-parent allowance and the guaranteed minimum income. They aren't taxes, but they shrink or stop when you earn more, so they work like one. Turn this off if you don't get them.`,
+    nl: `Kinderbijslag, de toelage voor alleenstaande ouders en het gewaarborgd minimuminkomen. Het zijn geen belastingen, maar ze krimpen of stoppen als je meer verdient, dus ze werken wel zo. Zet dit uit als je ze niet krijgt.`,
+    fr: `Les allocations familiales, l'allocation de parent seul et le revenu minimum garanti. Ce ne sont pas des impôts, mais ils baissent ou s'arrêtent quand vous gagnez plus et agissent donc de la même façon. Désactivez-les si vous n'y avez pas droit.`,
+  },
+  'tip.rent': {
+    en: (v, on) => `Only used for the guaranteed minimum income, which includes help with rent or home loan interest. The most it counts for your household here is ${v} a month, and we assume you pay at least that. ${on ? '' : 'It is not counted now: pick "Rent or home loan" under "Your home" to add it. '}Famagusta has the same amounts as Paphos.`,
+    nl: (v, on) => `Alleen gebruikt voor het gewaarborgd minimuminkomen, dat hulp voor huur of rente op een woonlening bevat. Voor jouw gezin telt hier hoogstens ${v} per maand mee, en we gaan ervan uit dat je minstens zoveel betaalt. ${on ? '' : 'Nu telt het niet mee: kies "Huur of woonlening" bij "Je woning" om het toe te voegen. '}Famagusta heeft dezelfde bedragen als Paphos.`,
+    fr: (v, on) => `Utilisé seulement pour le revenu minimum garanti, qui comprend une aide pour le loyer ou les intérêts d'un prêt. Pour votre foyer, il compte ici au plus ${v} par mois, et nous supposons que vous payez au moins cela. ${on ? '' : 'Ce n\'est pas compté pour l\'instant : choisissez « Loyer ou prêt » sous « Votre logement » pour l\'ajouter. '}Famagouste a les mêmes montants que Paphos.`,
+  },
+  'tip.ben': {
+    en: `Child benefit and the single-parent allowance drop in steps as the family's gross income rises, and stop at a limit. The guaranteed minimum income fills the gap when a household has too little to live on.`,
+    nl: `Kinderbijslag en de toelage voor alleenstaande ouders dalen in stappen als het bruto gezinsinkomen stijgt, en stoppen bij een grens. Het gewaarborgd minimuminkomen vult aan wat een gezin te weinig heeft om van te leven.`,
+    fr: `Les allocations familiales et l'allocation de parent seul baissent par paliers quand le revenu brut de la famille monte, et s'arrêtent à une limite. Le revenu minimum garanti comble le manque quand un foyer a trop peu pour vivre.`,
+  },
+  'tip.benM': {
+    en: `If nobody at home worked, you could get this help too. We don't count that as a cost of your job.`,
+    nl: `Werkte niemand thuis, dan kon je deze steun ook krijgen. Dat tellen we niet als een kost van je baan.`,
+    fr: `Si personne ne travaillait chez vous, vous pourriez aussi recevoir ces aides. Nous ne comptons pas cela comme un coût de votre emploi.`,
+  },
   'tip.vatM': {
     en: `Some things have lower VAT: 9% for restaurants, hotels and some services, and 5%, 3% or 0% for food, medicines, books and many basics. So the real VAT you pay is likely lower than this.`,
     nl: `Sommige dingen hebben minder btw: 9% voor restaurants, hotels en sommige diensten, en 5%, 3% of 0% voor voeding, geneesmiddelen, boeken en veel basisproducten. De btw die je echt betaalt ligt dus waarschijnlijk lager.`,
@@ -679,17 +721,34 @@ window.TAX_STRINGS = {
       `Ils paient l'assurance sociale, la GeSY et l'impôt normal, comme tout salarié.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `8 · Benefits for families and low incomes`, li: [
+      `Child benefit for 2 children: about <span class="num">€1 438</span> a year up to €19 500 of gross family income, then €1 312, then €959 from €39 000 and €870 from €49 000. It stops at <span class="num">€49 000</span> for 1 child, €59 000 for 2, €64 000 for 3 and €69 000 for 4. There is no limit from 5 children.`,
+      `Single-parent allowance: about <span class="num">€216</span> a month per child up to €39 000 a year, €192 up to €49 000, then nothing.`,
+      `Guaranteed minimum income: tops you up to <span class="num">€480</span> a month, plus €240 for a partner, €144 for each child under 14 and help with rent. Savings must stay under €5 000, plus €1 000 for each other person at home.`,
+    ] },
+    nl: { h: `8 · Steun voor gezinnen en lage inkomens`, li: [
+      `Kinderbijslag voor 2 kinderen: ongeveer <span class="num">€ 1.438</span> per jaar tot € 19.500 bruto gezinsinkomen, dan € 1.312, dan € 959 vanaf € 39.000 en € 870 vanaf € 49.000. Ze stopt bij <span class="num">€ 49.000</span> voor 1 kind, € 59.000 voor 2, € 64.000 voor 3 en € 69.000 voor 4. Vanaf 5 kinderen is er geen grens.`,
+      `Toelage voor alleenstaande ouders: ongeveer <span class="num">€ 216</span> per maand per kind tot € 39.000 per jaar, € 192 tot € 49.000, daarna niets.`,
+      `Gewaarborgd minimuminkomen: vult je aan tot <span class="num">€ 480</span> per maand, plus € 240 voor een partner, € 144 voor elk kind onder 14 en hulp voor de huur. Je spaargeld moet onder € 5.000 blijven, plus € 1.000 voor elke andere persoon thuis.`,
+    ] },
+    fr: { h: `8 · Aides aux familles et aux bas revenus`, li: [
+      `Allocations familiales pour 2 enfants : environ <span class="num">1 438 €</span> par an jusqu'à 19 500 € de revenu familial brut, puis 1 312 €, puis 959 € dès 39 000 € et 870 € dès 49 000 €. Elles s'arrêtent à <span class="num">49 000 €</span> pour 1 enfant, 59 000 € pour 2, 64 000 € pour 3 et 69 000 € pour 4. Aucune limite à partir de 5 enfants.`,
+      `Allocation de parent seul : environ <span class="num">216 €</span> par mois et par enfant jusqu'à 39 000 € par an, 192 € jusqu'à 49 000 €, puis rien.`,
+      `Revenu minimum garanti : vous complète jusqu'à <span class="num">480 €</span> par mois, plus 240 € pour un partenaire, 144 € pour chaque enfant de moins de 14 ans et une aide au loyer. L'épargne doit rester sous 5 000 €, plus 1 000 € pour chaque autre personne du foyer.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Child benefit (it depends on the family's income the year before, and a 2027 reform is coming). The single-parent allowance and the guaranteed minimum income, which also depend on what you own and your housing. The deductions for green home works or an electric car (up to €1 000) and for home insurance (up to €500). The 8% holiday fund, which only a few employers still pay. Provident funds (work savings plans). The 20% and 50% tax breaks for people who start their first job in Cyprus after living abroad.`,
+      `The nursery subsidy for children under 4. The deductions for green home works or an electric car (up to €1 000) and for home insurance (up to €500). The 8% holiday fund, which only a few employers still pay. Provident funds (work savings plans). The 20% and 50% tax breaks for people who start their first job in Cyprus after living abroad.`,
       `The amounts are the tax for the whole year, as settled in the yearly tax return, with the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Kinderbijslag (die hangt af van het gezinsinkomen van het jaar ervoor, en er komt een hervorming in 2027). De toelage voor alleenstaande ouders en het gewaarborgd minimuminkomen, die ook afhangen van wat je bezit en hoe je woont. De aftrek voor groene verbouwingen of een elektrische auto (tot € 1.000) en voor een woningverzekering (tot € 500). Het vakantiefonds van 8%, dat nog maar weinig werkgevers betalen. Voorzorgsfondsen (spaarplannen via het werk). De belastingvoordelen van 20% en 50% voor wie na een verblijf in het buitenland een eerste job in Cyprus begint.`,
+      `De subsidie voor kinderopvang onder 4 jaar. De aftrek voor groene verbouwingen of een elektrische auto (tot € 1.000) en voor een woningverzekering (tot € 500). Het vakantiefonds van 8%, dat nog maar weinig werkgevers betalen. Voorzorgsfondsen (spaarplannen via het werk). De belastingvoordelen van 20% en 50% voor wie na een verblijf in het buitenland een eerste job in Cyprus begint.`,
       `De bedragen zijn de belasting voor het hele jaar, zoals afgerekend in de jaarlijkse aangifte, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les allocations familiales (elles dépendent du revenu du foyer de l'année précédente, et une réforme arrive en 2027). L'allocation de parent seul et le revenu minimum garanti, qui dépendent aussi de ce que vous possédez et de votre logement. Les déductions pour travaux écologiques ou voiture électrique (jusqu'à 1 000 €) et pour l'assurance du logement (jusqu'à 500 €). Le fonds de congés de 8%, que peu d'employeurs paient encore. Les caisses de prévoyance (épargne d'entreprise). Les avantages fiscaux de 20% et 50% pour un premier emploi à Chypre après avoir vécu à l'étranger.`,
+      `L'aide à la crèche pour les enfants de moins de 4 ans. Les déductions pour travaux écologiques ou voiture électrique (jusqu'à 1 000 €) et pour l'assurance du logement (jusqu'à 500 €). Le fonds de congés de 8%, que peu d'employeurs paient encore. Les caisses de prévoyance (épargne d'entreprise). Les avantages fiscaux de 20% et 50% pour un premier emploi à Chypre après avoir vécu à l'étranger.`,
       `Les montants sont l'impôt de toute l'année, tel que réglé dans la déclaration annuelle, avec le même salaire chaque mois.`,
     ] },
   },
@@ -705,6 +764,9 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation indicative. Seuls votre fiche de paie et l'administration fiscale (Tax Department) font foi.`,
   },
 
+  'src.gmi': { en: `OECD: taxes and benefits in Cyprus, 2024 rules`, nl: `OESO: belastingen en uitkeringen in Cyprus, regels 2024`, fr: `OCDE : impôts et aides à Chypre, règles 2024` },
+  'src.child': { en: `Politis: child benefit before and after the reform`, nl: `Politis: kinderbijslag voor en na de hervorming`, fr: `Politis : allocations familiales avant et après la réforme` },
+  'src.child27': { en: `Cyprus Mail: child benefit law of December 2026`, nl: `Cyprus Mail: wet op de kinderbijslag van december 2026`, fr: `Cyprus Mail : loi de décembre 2026 sur les allocations` },
   'src.scale': { en: `Business in Cyprus: income tax scale 2026`, nl: `Business in Cyprus: belastingschaal 2026`, fr: `Business in Cyprus : barème 2026` },
   'src.reform': { en: `Grant Thornton: Cyprus tax reform 2026`, nl: `Grant Thornton: Cypriotische belastinghervorming 2026`, fr: `Grant Thornton : réforme fiscale chypriote 2026` },
   'src.faq': {
@@ -771,6 +833,26 @@ window.TAX_STRINGS = {
     nl: `Elk kind dat je invoert telt mee, op welke leeftijd ook. Voor wonen tellen we de volle € 2.000 per persoon, dus een koppel moet minstens € 4.000 huur of rente per jaar betalen. We behandelen elk koppel als getrouwd.`,
     fr: `Chaque enfant saisi compte, quel que soit son âge. Pour le logement, nous comptons les 2 000 € complets par personne : un couple doit donc payer au moins 4 000 € de loyer ou d'intérêts par an. Tout couple est traité comme marié.`,
   },
+  'gap.benAmounts': {
+    en: `We didn't find the official 2026 amounts for child benefit and the single-parent allowance. We take the 2024 amounts plus 2%, which matches the totals for 1, 2, 3 and 4 children in the press. For the single-parent allowance, that 2% is our guess.`,
+    nl: `We vonden de officiële bedragen van 2026 voor kinderbijslag en de toelage voor alleenstaande ouders niet. We nemen die van 2024 plus 2%, wat klopt met de totalen voor 1, 2, 3 en 4 kinderen in de pers. Voor de toelage voor alleenstaande ouders is die 2% onze schatting.`,
+    fr: `Nous n'avons pas trouvé les montants officiels 2026 des allocations familiales et de l'allocation de parent seul. Nous prenons ceux de 2024 plus 2%, ce qui correspond aux totaux pour 1, 2, 3 et 4 enfants dans la presse. Pour l'allocation de parent seul, ces 2% sont notre estimation.`,
+  },
+  'gap.benGmi': {
+    en: `Guaranteed minimum income: we assume you ask for it, have savings and property under the limits, that children are under 14, and that a partner without a job is registered as unemployed. If you are single without children, you must be at least 28. The part of pay that isn't counted and the rent per square metre are 2024 figures. Few working families get it, so turn benefits off if you don't.`,
+    nl: `Gewaarborgd minimuminkomen: we gaan ervan uit dat je het aanvraagt, dat je spaargeld en bezit onder de grenzen blijven, dat kinderen jonger dan 14 zijn, en dat een partner zonder baan als werkloos is ingeschreven. Ben je alleen zonder kinderen, dan moet je minstens 28 zijn. Het deel van het loon dat niet meetelt en de huur per vierkante meter zijn cijfers van 2024. Weinig werkende gezinnen krijgen het, dus zet de steun uit als dat voor jou niet geldt.`,
+    fr: `Revenu minimum garanti : nous supposons que vous le demandez, que votre épargne et vos biens restent sous les limites, que les enfants ont moins de 14 ans et qu'un partenaire sans emploi est inscrit au chômage. Seul et sans enfant, il faut avoir au moins 28 ans. La part du salaire non comptée et le loyer au mètre carré sont des chiffres de 2024. Peu de familles qui travaillent le reçoivent : désactivez les aides si ce n'est pas votre cas.`,
+  },
+  'gap.benYear': {
+    en: `Child benefit and the single-parent allowance look at last year's family income. We use this year's, so a raise really changes them a year later. You must have lived in Cyprus for five years and own less than €1.2 million.`,
+    nl: `Kinderbijslag en de toelage voor alleenstaande ouders kijken naar het gezinsinkomen van vorig jaar. Wij gebruiken dat van dit jaar, dus opslag verandert ze in werkelijkheid een jaar later. Je moet vijf jaar in Cyprus wonen en minder dan € 1,2 miljoen bezitten.`,
+    fr: `Les allocations familiales et l'allocation de parent seul regardent le revenu familial de l'an dernier. Nous prenons celui de cette année : une hausse les change donc en réalité un an plus tard. Il faut vivre à Chypre depuis cinq ans et posséder moins de 1,2 million d'euros.`,
+  },
+  'gap.nursery': {
+    en: `The nursery subsidy for children under 4 isn't counted, as it depends on the child's age and the fees. It pays up to 80% of the fees, at most €350 a month per child. That maximum drops by €25 at each income step of the child benefit and at €30 000, and the subsidy ends with the child benefit.`,
+    nl: `De subsidie voor kinderopvang onder 4 jaar telt niet mee, want die hangt af van de leeftijd van het kind en de kosten. Ze betaalt tot 80% van de kosten, hoogstens € 350 per maand per kind. Dat maximum daalt met € 25 bij elke inkomensstap van de kinderbijslag en bij € 30.000, en de subsidie stopt samen met de kinderbijslag.`,
+    fr: `L'aide à la crèche pour les enfants de moins de 4 ans n'est pas comptée, car elle dépend de l'âge de l'enfant et des frais. Elle paie jusqu'à 80% des frais, au plus 350 € par mois et par enfant. Ce maximum baisse de 25 € à chaque palier de revenu des allocations familiales et à 30 000 €, et l'aide s'arrête avec elles.`,
+  },
   'gap.familyIncome': {
     en: `The income limit covers all income of the family, such as rent, interest and dividends. We only count the pay you enter, or your turnover as a freelancer.`,
     nl: `De inkomensgrens geldt voor alle inkomsten van het gezin, zoals huur, rente en dividend. We tellen alleen het loon dat je invoert, of je omzet als zelfstandige.`,
@@ -792,9 +874,9 @@ window.TAX_STRINGS = {
     fr: `La société est un cas simple : un salaire de 22 000 €, tout le bénéfice versé la même année, un propriétaire installé durablement à Chypre pour le fisc, pas de frais de comptabilité. Un propriétaire « non-dom » ne paie pas les 5% sur les dividendes.`,
   },
   'gap.next': {
-    en: `In December 2026 the press reported a new social insurance ceiling of €1 404 a week (€6 084 a month). We take it as the one for 2027, but found no official notice. This page uses the official 2026 ceiling: €1 325 a week.`,
-    nl: `In december 2026 meldde de pers een nieuw plafond voor de sociale verzekering: € 1.404 per week (€ 6.084 per maand). We gaan ervan uit dat het voor 2027 geldt, maar vonden geen officieel bericht. Deze pagina gebruikt het officiële plafond van 2026: € 1.325 per week.`,
-    fr: `En décembre 2026, la presse a annoncé un nouveau plafond d'assurance sociale : 1 404 € par semaine (6 084 € par mois). Nous pensons qu'il vaut pour 2027, mais n'avons trouvé aucun avis officiel. Cette page utilise le plafond officiel de 2026 : 1 325 € par semaine.`,
+    en: `In December 2026 the press reported a new social insurance ceiling of €1 404 a week (€6 084 a month). We take it as the one for 2027, but found no official notice. This page uses the official 2026 ceiling: €1 325 a week. A law passed in December 2026 also raises child benefit: the income limits go to €69 000, €74 000, €90 000 and €100 000 for 1 to 4 children.`,
+    nl: `In december 2026 meldde de pers een nieuw plafond voor de sociale verzekering: € 1.404 per week (€ 6.084 per maand). We gaan ervan uit dat het voor 2027 geldt, maar vonden geen officieel bericht. Deze pagina gebruikt het officiële plafond van 2026: € 1.325 per week. Een wet van december 2026 verhoogt ook de kinderbijslag: de inkomensgrenzen gaan naar € 69.000, € 74.000, € 90.000 en € 100.000 voor 1 tot 4 kinderen.`,
+    fr: `En décembre 2026, la presse a annoncé un nouveau plafond d'assurance sociale : 1 404 € par semaine (6 084 € par mois). Nous pensons qu'il vaut pour 2027, mais n'avons trouvé aucun avis officiel. Cette page utilise le plafond officiel de 2026 : 1 325 € par semaine. Une loi de décembre 2026 relève aussi les allocations familiales : les limites de revenu passent à 69 000 €, 74 000 €, 90 000 € et 100 000 € pour 1 à 4 enfants.`,
   },
   'gap.minWage': {
     en: `The minimum wage line is €1 088. It is owed after six months with the same employer. In the first six months, you can be paid €979.`,
@@ -812,8 +894,19 @@ window.TAX_STRINGS = {
     fr: `Notre net pour les responsables publics est d'environ 200 € à 600 € par mois plus haut que le net publié par le Trésor. Ils cotisent en plus à un régime de pension ou de prestations (3% pour les députés, inconnu pour les autres), que nous ne comptons pas.`,
   },
   'gap.notIncl': {
-    en: `Benefits, the holiday fund, provident funds and the first-job tax breaks are left out. See "What's not included".`,
-    nl: `Uitkeringen, het vakantiefonds, voorzorgsfondsen en de belastingvoordelen voor een eerste job zijn weggelaten. Zie "Wat niet is meegerekend".`,
-    fr: `Les aides, le fonds de congés, les caisses de prévoyance et les avantages fiscaux du premier emploi sont laissés de côté. Voir « Ce qui n'est pas inclus ».`,
+    en: `The nursery subsidy, the holiday fund, provident funds and the first-job tax breaks are left out. See "What's not included".`,
+    nl: `De opvangsubsidie, het vakantiefonds, voorzorgsfondsen en de belastingvoordelen voor een eerste job zijn weggelaten. Zie "Wat niet is meegerekend".`,
+    fr: `L'aide à la crèche, le fonds de congés, les caisses de prévoyance et les avantages fiscaux du premier emploi sont laissés de côté. Voir « Ce qui n'est pas inclus ».`,
   },
 };
+
+// The steps of the child benefit share their text.
+for (const k of ['child0', 'child1', 'child2', 'childEnd']) Object.assign(window.TAX_STRINGS, {
+  ['zone.' + k]: k === 'childEnd' ? { en: `Child benefit ends`, nl: `Kinderbijslag stopt`, fr: `Fin des allocations` } : { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocations en baisse` },
+  ['zoneTitle.' + k]: { en: z => `Why the sudden loss at ${z.from}?`, nl: z => `Waarom het plotse verlies bij ${z.from}?`, fr: z => `Pourquoi la perte soudaine à ${z.from} ?` },
+  ['zoneBody.' + k]: {
+    en: (z, lim, cost, lone, more, two) => `Child benefit${lone ? ' and the single-parent allowance' : ''} depend${lone ? '' : 's'} on the family's gross income${two ? ', yours and your partner\'s together' : ''}. One euro above ${lim} a year, your household loses ${cost} a year at once. ${more ? 'Child benefit goes on at a lower amount.' : 'Nothing is left after that.'}${lone === 'end' ? ' The single-parent allowance stops completely here.' : ''}`,
+    nl: (z, lim, cost, lone, more, two) => `Kinderbijslag${lone ? ' en de toelage voor alleenstaande ouders hangen' : ' hangt'} af van het bruto gezinsinkomen${two ? ', dat van jou en je partner samen' : ''}. Eén euro boven ${lim} per jaar verliest je gezin in één keer ${cost} per jaar. ${more ? 'De kinderbijslag loopt door met een lager bedrag.' : 'Daarna blijft er niets over.'}${lone === 'end' ? ' De toelage voor alleenstaande ouders stopt hier helemaal.' : ''}`,
+    fr: (z, lim, cost, lone, more, two) => `Les allocations familiales${lone ? ' et l\'allocation de parent seul' : ''} dépendent du revenu brut de la famille${two ? ', le vôtre et celui de votre partenaire réunis' : ''}. Un euro au-dessus de ${lim} par an, et votre foyer perd d'un coup ${cost} par an. ${more ? 'Les allocations familiales continuent, à un montant plus bas.' : 'Il ne reste rien ensuite.'}${lone === 'end' ? ' L\'allocation de parent seul s\'arrête ici complètement.' : ''}`,
+  },
+});

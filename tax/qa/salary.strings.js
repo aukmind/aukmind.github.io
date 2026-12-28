@@ -461,4 +461,9 @@ window.TAX_STRINGS = {
     nl: `Niet meegeteld: het bedrag ineens dat expats krijgen als hun job stopt (minstens drie weken basisloon per gewerkt jaar, dus zo'n 5,8% van het basisloon), de stelsels van andere Golfburgers, en de andere punten onder "Wat niet is meegerekend".`,
     fr: `Laissés de côté : la somme versée aux expatriés à la fin du contrat (au moins trois semaines de salaire de base par année travaillée, soit environ 5,8% du salaire de base), les régimes des citoyens des autres pays du Golfe, et les autres points de « Ce qui n'est pas inclus ».`,
   },
+  'gap.noBen': {
+    en: `No benefit is counted, because we found none that shrinks as your pay goes up. Social security pays Qataris who can't work or have lost their support, such as the elderly, disabled people, widows and orphans. It isn't for people with a job. We found no pay limit for housing, water and power for citizens, but no source rules one out either.`,
+    nl: `Er wordt geen steun meegeteld, omdat we er geen vonden die krimpt als je loon stijgt. De sociale bijstand is voor Qatarezen die niet kunnen werken of hun steun verloren, zoals ouderen, mensen met een handicap, weduwen en wezen. Ze is niet voor wie een job heeft. Voor huisvesting, water en stroom voor burgers vonden we geen loongrens, maar ook geen bron die er een uitsluit.`,
+    fr: `Aucune aide n'est comptée, car nous n'en avons trouvé aucune qui baisse quand votre salaire monte. L'aide sociale est pour les Qatariens qui ne peuvent pas travailler ou ont perdu leur soutien, comme les personnes âgées ou handicapées, les veuves et les orphelins. Elle n'est pas pour ceux qui ont un emploi. Pour le logement, l'eau et l'électricité des citoyens, nous n'avons trouvé aucun plafond de salaire, mais aucune source ne l'exclut non plus.`,
+  },
 };

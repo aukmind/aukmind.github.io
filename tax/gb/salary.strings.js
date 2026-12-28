@@ -11,12 +11,15 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Married or civil partners. Each of you pays your own income tax, but part of an unused tax-free amount can move to the other (Marriage Allowance). Universal Credit and the Child Benefit charge look at the couple.`,
-    nl: `Gehuwd of geregistreerd partner. Elk betaalt zijn eigen inkomstenbelasting, maar een deel van een ongebruikte belastingvrije som kan naar de ander (Marriage Allowance). Universal Credit en de heffing op kinderbijslag kijken naar het koppel.`,
-    fr: `Mariés ou partenaires civils. Chacun paie son propre impôt, mais une partie d'une part sans impôt inutilisée peut passer à l'autre (Marriage Allowance). L'Universal Credit et la taxe sur les allocations familiales regardent le couple.`,
+    en: `Married or civil partners. Each of you pays your own income tax, but part of an unused tax-free amount can move to the other (Marriage Allowance). Universal Credit, daycare help and the Child Benefit charge look at the couple.`,
+    nl: `Gehuwd of geregistreerd partner. Elk betaalt zijn eigen inkomstenbelasting, maar een deel van een ongebruikte belastingvrije som kan naar de ander (Marriage Allowance). Universal Credit, steun voor opvang en de heffing op kinderbijslag kijken naar het koppel.`,
+    fr: `Mariés ou partenaires civils. Chacun paie son propre impôt, mais une partie d'une part sans impôt inutilisée peut passer à l'autre (Marriage Allowance). L'Universal Credit, les aides à la garde et la taxe sur les allocations familiales regardent le couple.`,
   },
-  includePa: { en: `Count Universal Credit`, nl: `Universal Credit meetellen`, fr: `Compter l'Universal Credit` },
-  region: { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
+  region: {
+    en: `Where you live`,
+    nl: `Waar je woont`,
+    fr: `Où vous habitez`,
+  },
   'region.ruk': { en: `England, Wales, NI`, nl: `Engeland, Wales, N-Ierland`, fr: `Angleterre, Galles, Irl. du Nord` },
   'region.scot': { en: `Scotland`, nl: `Schotland`, fr: `Écosse` },
   vatStandard: { en: `(UK standard rate is 20%)`, nl: `(het Britse normale tarief is 20%)`, fr: `(le taux normal britannique est de 20%)` },
@@ -152,9 +155,39 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi si élevé jusqu'à ${z.to} ?`,
   },
   'zoneBody.uc': {
-    en: (z, kids, floor, scp) => `Universal Credit adds money to a low income. For each extra pound you take home, you lose 55p of it. Once you also pay income tax and National Insurance, the two add up.${floor ? ` Below ${z.from}, Universal Credit counts you as earning at least ${floor} a month before tax (35 hours at the minimum wage), so there a better month doesn't cost you any of it.` : kids > 0 ? ` With children, a first £710 a month of take-home pay costs you nothing.` : ''} At ${z.to} nothing is left of it, and the rate falls back.${scp ? ` The Scottish Child Payment, ${scp} a year for your children, stops all at once at that same point. A small raise there leaves you with less money, which is why the rate shoots past 100%.` : ''}`,
-    nl: (z, kids, floor, scp) => `Universal Credit vult een laag inkomen aan. Per extra pond dat je netto overhoudt, verlies je er 55 pence van. Betaal je ook inkomstenbelasting en National Insurance, dan komt dat er nog bij.${floor ? ` Onder ${z.from} rekent Universal Credit alsof je minstens ${floor} per maand voor belastingen verdient (35 uur aan het minimumloon). Een betere maand kost je daar dus niets.` : kids > 0 ? ` Met kinderen kost de eerste £ 710 netto per maand je niets.` : ''} Bij ${z.to} blijft er niets van over en zakt het tarief weer.${scp ? ` De Scottish Child Payment, ${scp} per jaar voor je kinderen, valt op dat punt in één keer weg. Een kleine opslag laat je daar met minder geld achter, en daarom schiet het tarief boven 100%.` : ''}`,
-    fr: (z, kids, floor, scp) => `L'Universal Credit complète un faible revenu. Pour chaque livre nette en plus, vous en perdez 55 pence. Quand vous payez aussi l'impôt et la National Insurance, tout s'additionne.${floor ? ` Sous ${z.from}, l'Universal Credit fait comme si vous gagniez au moins ${floor} par mois avant impôts (35 heures au salaire minimum) : un meilleur mois ne vous y coûte donc rien.` : kids > 0 ? ` Avec des enfants, les 710 premières livres nettes par mois ne vous coûtent rien.` : ''} À ${z.to}, il n'en reste rien et le taux redescend.${scp ? ` Le Scottish Child Payment, ${scp} par an pour vos enfants, s'arrête d'un coup à ce même point. Une petite hausse vous y laisse avec moins d'argent, d'où un taux au-delà de 100%.` : ''}`,
+    en: (z, kids, floor, scp, rent, keep, scot, topUp) => `Universal Credit adds money to a low income${rent ? ` and helps with the rent, here up to ${rent} a month` : ''}. For each extra pound you take home, you lose 55p of it. Once you also pay income tax and National Insurance, it all adds up: at the worst point, a raise loses ${z.peak}.${floor ? ` Below ${z.from}, Universal Credit counts you as earning at least ${floor} a month before tax (35 hours at the minimum wage), so there a better month doesn't cost you any of it.` : kids > 0 ? ` With children, a first ${keep} a month of take-home pay costs you nothing${rent ? '. Without help with the rent, that would be £710' : ''}.` : ''}${rent ? ` The higher the rent, the further this zone goes.` : ''}${topUp ? ` At ${z.to}, Tax-Free Childcare starts to pay more than Universal Credit. You can't have both, so we switch you over there.` : ` At ${z.to} nothing is left of it, and the rate falls back.`}${scp ? ` The Scottish Child Payment, ${scp} a year for your children, stops all at once at that same point. A small raise there leaves you with less money, which is why the rate shoots past 100%.` : ''}`,
+    nl: (z, kids, floor, scp, rent, keep, scot, topUp) => `Universal Credit vult een laag inkomen aan${rent ? ` en helpt met de huur, hier tot ${rent} per maand` : ''}. Per extra pond dat je netto overhoudt, verlies je er 55 pence van. Betaal je ook inkomstenbelasting en National Insurance, dan komt alles samen: op het ergste punt gaat ${z.peak} van een opslag verloren.${floor ? ` Onder ${z.from} rekent Universal Credit alsof je minstens ${floor} per maand voor belastingen verdient (35 uur aan het minimumloon). Een betere maand kost je daar dus niets.` : kids > 0 ? ` Met kinderen kost de eerste ${keep} netto per maand je niets${rent ? '. Zonder huursteun zou dat £ 710 zijn' : ''}.` : ''}${rent ? ` Hoe hoger de huur, hoe verder deze zone loopt.` : ''}${topUp ? ` Bij ${z.to} levert Tax-Free Childcare meer op dan Universal Credit. Je kunt ze niet allebei krijgen, dus stappen we daar over.` : ` Bij ${z.to} blijft er niets van over en zakt het tarief weer.`}${scp ? ` De Scottish Child Payment, ${scp} per jaar voor je kinderen, valt op dat punt in één keer weg. Een kleine opslag laat je daar met minder geld achter, en daarom schiet het tarief boven 100%.` : ''}`,
+    fr: (z, kids, floor, scp, rent, keep, scot, topUp) => `L'Universal Credit complète un faible revenu${rent ? ` et aide à payer le loyer, ici jusqu'à ${rent} par mois` : ''}. Pour chaque livre nette en plus, vous en perdez 55 pence. Quand vous payez aussi l'impôt et la National Insurance, tout s'additionne : au pire endroit, une hausse perd ${z.peak}.${floor ? ` Sous ${z.from}, l'Universal Credit fait comme si vous gagniez au moins ${floor} par mois avant impôts (35 heures au salaire minimum) : un meilleur mois ne vous y coûte donc rien.` : kids > 0 ? ` Avec des enfants, les premiers ${keep} nets par mois ne vous coûtent rien${rent ? '. Sans aide au loyer, ce serait 710 £' : ''}.` : ''}${rent ? ` Plus le loyer est élevé, plus cette zone va loin.` : ''}${topUp ? ` À ${z.to}, le Tax-Free Childcare rapporte plus que l'Universal Credit. On ne peut pas avoir les deux : nous passons donc de l'un à l'autre à cet endroit.` : ` À ${z.to}, il n'en reste rien et le taux redescend.`}${scp ? ` Le Scottish Child Payment, ${scp} par an pour vos enfants, s'arrête d'un coup à ce même point. Une petite hausse vous y laisse avec moins d'argent, d'où un taux au-delà de 100%.` : ''}`,
+  },
+  'zone.ctr': {
+    en: `Council Tax help shrinks`,
+    nl: `Steun lokale belasting krimpt`,
+    fr: `Aide à la taxe locale en baisse`,
+  },
+  'zoneTitle.ctr': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.ctr': {
+    en: (z, bill, uc) => `Scotland pays the Council Tax, the local tax on homes, for people on a low income. We count a bill of ${bill} a year. In this zone you take over the bill bit by bit: 20p for each extra pound of income.${uc ? ` That comes on top of the Universal Credit you lose, so a raise loses up to ${z.peak}.` : ''} From ${z.to} you pay all of it yourself.`,
+    nl: (z, bill, uc) => `Schotland betaalt de Council Tax, de lokale belasting op woningen, voor wie weinig verdient. We rekenen met ${bill} per jaar. In deze zone neem je die rekening stukje bij beetje zelf over: 20 pence per extra pond inkomen.${uc ? ` Dat komt boven op de Universal Credit die je verliest, dus van een opslag gaat tot ${z.peak} verloren.` : ''} Vanaf ${z.to} betaal je alles zelf.`,
+    fr: (z, bill, uc) => `L'Écosse paie la Council Tax, l'impôt local sur le logement, pour les petits revenus. Nous comptons ${bill} par an. Dans cette zone, vous reprenez la facture peu à peu : 20 pence pour chaque livre de revenu en plus.${uc ? ` Cela s'ajoute à l'Universal Credit perdu : une hausse perd jusqu'à ${z.peak}.` : ''} À partir de ${z.to}, vous payez tout vous-même.`,
+  },
+  'zone.care': {
+    en: `Childcare help stops`,
+    nl: `Steun opvang valt weg`,
+    fr: `Fin des aides à la garde`,
+  },
+  'zoneTitle.care': {
+    en: z => `Why the huge spike at ${z.from}?`,
+    nl: z => `Waarom de enorme piek bij ${z.from}?`,
+    fr: z => `Pourquoi ce pic énorme à ${z.from} ?`,
+  },
+  'zoneBody.care': {
+    en: (z, lost, back, scot, kind, ucBack) => `One pound of ${kind === 'ltd' ? 'income (salary + dividends)' : kind === 'sole' ? 'profit' : 'pay'} above £100,000 a year ends ${scot ? 'Tax-Free Childcare' : 'Tax-Free Childcare and most of the free daycare hours for working parents'}. Your household loses ${lost} a year at once.${back ? ` You only have as much left again from about ${back}.` : ''} ${ucBack ? `With much higher fees, you can even get some Universal Credit again. ` : ''}The limit is per person: two parents on £99,000 each keep everything. Many people here pay more into their pension or work fewer hours to stay below it.`,
+    nl: (z, lost, back, scot, kind, ucBack) => `Eén pond ${kind === 'ltd' ? 'inkomen (loon + dividenden)' : kind === 'sole' ? 'winst' : 'loon'} boven £ 100.000 per jaar en je verliest ${scot ? 'Tax-Free Childcare' : 'Tax-Free Childcare en de meeste gratis opvanguren voor werkende ouders'}. Je gezin verliest in één keer ${lost} per jaar.${back ? ` Pas vanaf ongeveer ${back} hou je weer evenveel over.` : ''} ${ucBack ? `Door de veel hogere kosten kun je zelfs weer wat Universal Credit krijgen. ` : ''}De grens geldt per persoon: twee ouders met elk £ 99.000 houden alles. Veel mensen storten hier meer in hun pensioen of werken minder uren om eronder te blijven.`,
+    fr: (z, lost, back, scot, kind, ucBack) => `Une livre ${kind === 'ltd' ? 'de revenu (salaire + dividendes)' : kind === 'sole' ? 'de bénéfice' : 'de salaire'} au-delà de 100 000 £ par an met fin ${scot ? 'au Tax-Free Childcare' : 'au Tax-Free Childcare et à la plupart des heures de garde gratuites pour parents qui travaillent'}. Votre foyer perd ${lost} par an d'un coup.${back ? ` Il ne vous en reste autant qu'à partir d'environ ${back}.` : ''} ${ucBack ? `Avec des frais bien plus élevés, vous pouvez même retoucher un peu d'Universal Credit. ` : ''}La limite vaut par personne : deux parents à 99 000 £ chacun gardent tout. Beaucoup versent ici plus à leur retraite ou travaillent moins pour rester en dessous.`,
   },
   'zone.start': {
     en: `Tax starts`,
@@ -257,9 +290,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?`,
   },
   'zoneBody.cb': {
-    en: (z, cb, kids, kind, late) => `Your household gets ${cb} a year of Child Benefit. The higher earner pays it back bit by bit once their income${kind === 'ltd' ? ' (salary + dividends)' : ''} passes £60,000, and all of it from £80,000. That comes on top of the normal tax. The more children, the higher the rate here.${late ? ` Your partner earns more than £60,000, so for you it only starts once you earn more than they do.` : ''}`,
-    nl: (z, cb, kids, kind, late) => `Je gezin krijgt ${cb} kinderbijslag per jaar. Wie het meest verdient, betaalt die stukje bij beetje terug zodra het inkomen${kind === 'ltd' ? ' (loon + dividenden)' : ''} boven £ 60.000 komt, en helemaal vanaf £ 80.000. Dat komt boven op de gewone belasting. Hoe meer kinderen, hoe hoger het tarief hier.${late ? ` Je partner verdient meer dan £ 60.000, dus voor jou begint het pas als je meer verdient dan je partner.` : ''}`,
-    fr: (z, cb, kids, kind, late) => `Votre foyer reçoit ${cb} d'allocations familiales par an. Le plus gros revenu les rembourse peu à peu dès que ce revenu${kind === 'ltd' ? ' (salaire + dividendes)' : ''} dépasse 60 000 £, et en entier à partir de 80 000 £. Cela s'ajoute à l'impôt normal. Plus il y a d'enfants, plus le taux est élevé ici.${late ? ` Votre conjoint gagne plus de 60 000 £ : pour vous, cela ne commence donc que quand vous gagnez plus que lui ou elle.` : ''}`,
+    en: (z, cb, kids, kind, late, uc) => `Your household gets ${cb} a year of Child Benefit. The higher earner pays it back bit by bit once their income${kind === 'ltd' ? ' (salary + dividends)' : ''} passes £60,000, and all of it from £80,000. That comes on top of the normal tax. The more children, the higher the rate here.${late ? ` Your partner earns more than £60,000, so for you it only starts once you earn more than they do.` : ''}${uc ? ` At the start of this zone you also still lose Universal Credit${uc === 'scp' ? ', and where it ends, the Scottish Child Payment' : ''}. Together they take up to ${z.peak} of a raise.` : ''}`,
+    nl: (z, cb, kids, kind, late, uc) => `Je gezin krijgt ${cb} kinderbijslag per jaar. Wie het meest verdient, betaalt die stukje bij beetje terug zodra het inkomen${kind === 'ltd' ? ' (loon + dividenden)' : ''} boven £ 60.000 komt, en helemaal vanaf £ 80.000. Dat komt boven op de gewone belasting. Hoe meer kinderen, hoe hoger het tarief hier.${late ? ` Je partner verdient meer dan £ 60.000, dus voor jou begint het pas als je meer verdient dan je partner.` : ''}${uc ? ` In het begin van deze zone verlies je ook nog Universal Credit${uc === 'scp' ? ', en waar die eindigt ook de Scottish Child Payment' : ''}. Samen nemen ze tot ${z.peak} van een opslag.` : ''}`,
+    fr: (z, cb, kids, kind, late, uc) => `Votre foyer reçoit ${cb} d'allocations familiales par an. Le plus gros revenu les rembourse peu à peu dès que ce revenu${kind === 'ltd' ? ' (salaire + dividendes)' : ''} dépasse 60 000 £, et en entier à partir de 80 000 £. Cela s'ajoute à l'impôt normal. Plus il y a d'enfants, plus le taux est élevé ici.${late ? ` Votre conjoint gagne plus de 60 000 £ : pour vous, cela ne commence donc que quand vous gagnez plus que lui ou elle.` : ''}${uc ? ` Au début de cette zone, vous perdez aussi encore de l'Universal Credit${uc === 'scp' ? " et, là où il s'arrête, le Scottish Child Payment" : ''}. Ensemble, ils prennent jusqu'à ${z.peak} d'une hausse.` : ''}`,
   },
   'zone.adv': {
     en: `Scottish 45%`,
@@ -287,9 +320,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi la bosse entre ${z.from} et ${z.to} ?`,
   },
   'zoneBody.pa': {
-    en: (z, kind, kids) => `Once your ${kind === 'ltd' ? 'salary and dividends pass' : kind === 'sole' ? 'profit passes' : 'pay passes'} £100,000 a year, you lose £1 of your tax-free amount for every £2 you earn. So each extra pound is taxed, and 50p that used to be tax-free is taxed too. At £125,140 the tax-free amount is gone. From there you pay the top rate, but the rate on a raise still falls.${kids > 0 ? ` Not in the graph: with young children, passing £100,000 also ends Tax-Free Childcare and most of the free childcare hours in England.` : ''}`,
-    nl: (z, kind, kids) => `Zodra je ${kind === 'ltd' ? 'loon en dividenden' : kind === 'sole' ? 'winst' : 'loon'} boven £ 100.000 per jaar komt, verlies je £ 1 van je belastingvrije som per £ 2 die je verdient. Elk extra pond wordt dus belast, en 50 pence die eerst belastingvrij was ook. Bij £ 125.140 is de belastingvrije som op. Vanaf daar betaal je het toptarief, maar de belasting op opslag daalt toch.${kids > 0 ? ` Niet in de grafiek: met jonge kinderen verlies je boven £ 100.000 ook Tax-Free Childcare en de meeste gratis opvanguren in Engeland.` : ''}`,
-    fr: (z, kind, kids) => `Dès que ${kind === 'ltd' ? 'votre salaire et vos dividendes dépassent' : kind === 'sole' ? 'votre bénéfice dépasse' : 'votre salaire dépasse'} 100 000 £ par an, vous perdez 1 £ de part sans impôt pour chaque 2 £ gagnées. Chaque livre en plus est donc taxée, et 50 pence qui étaient sans impôt le sont aussi. À 125 140 £, il ne reste rien de cette part. Vous payez ensuite le taux maximal, mais le taux sur une hausse redescend quand même.${kids > 0 ? ` Pas dans le graphique : avec de jeunes enfants, dépasser 100 000 £ fait aussi perdre le Tax-Free Childcare et la plupart des heures de garde gratuites en Angleterre.` : ''}`,
+    en: (z, kind, kids, care) => `Once your ${kind === 'ltd' ? 'salary and dividends pass' : kind === 'sole' ? 'profit passes' : 'pay passes'} £100,000 a year, you lose £1 of your tax-free amount for every £2 you earn. So each extra pound is taxed, and 50p that used to be tax-free is taxed too. At £125,140 the tax-free amount is gone. From there you pay the top rate, but the rate on a raise still falls.${kids > 0 && !care ? ` Not in the graph unless you switch on paid daycare: with young children, passing £100,000 also ends Tax-Free Childcare and most of the free childcare hours in England.` : ''}`,
+    nl: (z, kind, kids, care) => `Zodra je ${kind === 'ltd' ? 'loon en dividenden' : kind === 'sole' ? 'winst' : 'loon'} boven £ 100.000 per jaar komt, verlies je £ 1 van je belastingvrije som per £ 2 die je verdient. Elk extra pond wordt dus belast, en 50 pence die eerst belastingvrij was ook. Bij £ 125.140 is de belastingvrije som op. Vanaf daar betaal je het toptarief, maar de belasting op opslag daalt toch.${kids > 0 && !care ? ` Niet in de grafiek, tenzij je betaalde opvang aanzet: met jonge kinderen verlies je boven £ 100.000 ook Tax-Free Childcare en de meeste gratis opvanguren in Engeland.` : ''}`,
+    fr: (z, kind, kids, care) => `Dès que ${kind === 'ltd' ? 'votre salaire et vos dividendes dépassent' : kind === 'sole' ? 'votre bénéfice dépasse' : 'votre salaire dépasse'} 100 000 £ par an, vous perdez 1 £ de part sans impôt pour chaque 2 £ gagnées. Chaque livre en plus est donc taxée, et 50 pence qui étaient sans impôt le sont aussi. À 125 140 £, il ne reste rien de cette part. Vous payez ensuite le taux maximal, mais le taux sur une hausse redescend quand même.${kids > 0 && !care ? ` Pas dans le graphique, sauf si vous activez la garde payante : avec de jeunes enfants, dépasser 100 000 £ fait aussi perdre le Tax-Free Childcare et la plupart des heures de garde gratuites en Angleterre.` : ''}`,
   },
 
   // Tax components
@@ -297,9 +330,36 @@ window.TAX_STRINGS = {
   'comp.ee': { en: `Employee National Insurance`, nl: `Werknemers-National Insurance`, fr: `National Insurance salariale` },
   'comp.ir': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
   'comp.cb': { en: `Child Benefit charge`, nl: `Heffing op kinderbijslag`, fr: `Taxe sur les allocations familiales` },
-  'comp.uc': { en: `Universal Credit`, nl: `Universal Credit`, fr: `Universal Credit` },
-  ucReceived: { en: `+ Universal Credit, paid by DWP`, nl: `+ Universal Credit, betaald door DWP`, fr: `+ Universal Credit, versé par le DWP` },
-  ucLost: { en: `Universal Credit your pay costs the household`, nl: `Universal Credit die je loon het gezin kost`, fr: `Universal Credit que votre salaire fait perdre au foyer` },
+  'comp.uc': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  'comp.care': {
+    en: `Help with daycare`,
+    nl: `Steun voor kinderopvang`,
+    fr: `Aides à la garde d'enfants`,
+  },
+  ucReceived: {
+    en: `+ Universal Credit and other help for low incomes`,
+    nl: `+ Universal Credit en andere steun voor lage inkomens`,
+    fr: `+ Universal Credit et autres aides aux bas revenus`,
+  },
+  ucLost: {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  careReceived: {
+    en: `+ Free daycare hours and Tax-Free Childcare`,
+    nl: `+ Gratis opvanguren en Tax-Free Childcare`,
+    fr: `+ Heures de garde gratuites et Tax-Free Childcare`,
+  },
+  careLost: {
+    en: `Daycare help your pay costs the household`,
+    nl: `Steun voor opvang die je loon het gezin kost`,
+    fr: `Aides à la garde que votre salaire fait perdre au foyer`,
+  },
   'bd.ea': { en: `Employer's NI discount (Employment Allowance)`, nl: `NI-korting voor de werkgever (Employment Allowance)`, fr: `Remise NI de l'employeur (Employment Allowance)` },
   'bd.levy': { en: `Training levy (Apprenticeship Levy)`, nl: `Opleidingsheffing (Apprenticeship Levy)`, fr: `Taxe formation (Apprenticeship Levy)` },
   'bd.persAllow': { en: `Tax-free amount (personal allowance)`, nl: `Belastingvrije som (personal allowance)`, fr: `Part sans impôt (personal allowance)` },
@@ -412,14 +472,14 @@ window.TAX_STRINGS = {
     fr: `Les dividendes s'ajoutent à votre salaire. Les 500 premières livres sont libres, puis 10,75% jusqu'à ce que votre revenu atteigne 50 270 £, 35,75% jusqu'à 125 140 £ et 39,35% au-delà. Pareil partout au Royaume-Uni, Écosse comprise.`,
   },
   'tip.netSole': {
-    en: calc => `What you keep over the year${calc}. Turnover − National Insurance − income tax − Child Benefit charge, + Universal Credit if you count it.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − National Insurance − inkomstenbelasting − heffing op kinderbijslag, + Universal Credit als je die meetelt.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − National Insurance − impôt − taxe sur les allocations familiales, + Universal Credit si vous le comptez.`,
+    en: calc => `What you keep over the year${calc}. Turnover − National Insurance − income tax − Child Benefit charge, + benefits if you count them.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − National Insurance − inkomstenbelasting − heffing op kinderbijslag, + steun als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − National Insurance − impôt − taxe sur les allocations familiales, + les aides si vous les comptez.`,
   },
   'tip.netLtd': {
-    en: calc => `What you keep over the year${calc}: your salary + dividends, minus income tax, dividend tax and the Child Benefit charge, + Universal Credit if you count it.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}: je loon + dividenden, min inkomstenbelasting, dividendbelasting en de heffing op kinderbijslag, + Universal Credit als je die meetelt.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc} : votre salaire + vos dividendes, moins l'impôt sur le revenu, l'impôt sur les dividendes et la taxe sur les allocations familiales, + Universal Credit si vous le comptez.`,
+    en: calc => `What you keep over the year${calc}: your salary + dividends, minus income tax, dividend tax and the Child Benefit charge, + benefits if you count them.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}: je loon + dividenden, min inkomstenbelasting, dividendbelasting en de heffing op kinderbijslag, + steun als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc} : votre salaire + vos dividendes, moins l'impôt sur le revenu, l'impôt sur les dividendes et la taxe sur les allocations familiales, + les aides si vous les comptez.`,
   },
   'tip.flYours': {
     en: `What you keep of your turnover.`,
@@ -455,14 +515,44 @@ window.TAX_STRINGS = {
     fr: `Au Royaume-Uni, chacun est imposé séparément. Un couple marié peut transférer 1 260 £ de part sans impôt d'un conjoint qui ne paie pas d'impôt vers un conjoint qui gagne jusqu'à 50 270 £, ou 43 662 £ en Écosse (jusqu'à 252 £ d'impôt en moins). L'Universal Credit et la taxe sur les allocations familiales regardent le foyer. Ici, votre impôt = les impôts du foyer − ce qu'il paierait si vous ne gagniez rien.`,
   },
   'tip.paToggle': {
-    en: `A monthly payment for households with low income, working or not. It isn't a tax, but it works like a tax in reverse: you lose 55p of it for each extra pound you take home. Calculated for adults aged 25+, no housing costs, no savings, children born after April 2017.`,
-    nl: `Een maandelijkse uitkering voor gezinnen met een laag inkomen, met of zonder werk. Het is geen belasting, maar het werkt als een omgekeerde belasting: je verliest er 55 pence van per extra pond dat je netto overhoudt. Berekend voor volwassenen vanaf 25, zonder woonkosten, zonder spaargeld, kinderen geboren na april 2017.`,
-    fr: `Une aide mensuelle pour les foyers à faible revenu, avec ou sans emploi. Ce n'est pas un impôt, mais ça agit comme un impôt à l'envers : vous en perdez 55 pence pour chaque livre nette en plus. Calculé pour des adultes de 25 ans ou plus, sans frais de logement ni épargne, enfants nés après avril 2017.`,
+    en: `Counts the help you get because your income is low. Universal Credit is a monthly payment, working or not. You lose 55p of it for each extra pound you take home, so it works like a tax in reverse. In Scotland we add the Scottish Child Payment and help with the Council Tax. With paid daycare switched on, that help counts too. We assume you ask for all of it, are 25 or older and have almost no savings.`,
+    nl: `Telt de steun mee die je krijgt omdat je inkomen laag is. Universal Credit is een maandelijkse uitkering, met of zonder werk. Je verliest er 55 pence van per extra pond dat je netto overhoudt, dus het werkt als een omgekeerde belasting. In Schotland komen de Scottish Child Payment en steun voor de Council Tax erbij. Zet je betaalde opvang aan, dan telt ook die steun mee. We gaan ervan uit dat je alles aanvraagt, 25 of ouder bent en bijna geen spaargeld hebt.`,
+    fr: `Compte les aides que vous recevez parce que votre revenu est bas. L'Universal Credit est versé chaque mois, avec ou sans emploi. Vous en perdez 55 pence pour chaque livre nette en plus : il agit comme un impôt à l'envers. En Écosse s'ajoutent le Scottish Child Payment et l'aide pour la Council Tax. Si vous activez la garde payante, ces aides comptent aussi. Nous supposons que vous demandez tout, que vous avez 25 ans ou plus et presque pas d'épargne.`,
+  },
+  'tip.rent': {
+    en: (amt, beds) => amt ? `Only used for Universal Credit. It pays a private tenant's rent up to a local limit (Local Housing Allowance). We assume your rent is right at that limit: ${amt} a month for ${beds} bedroom${beds > 1 ? 's' : ''}. Low, average and high are a cheap area, a middle one and an expensive one. A tenant with children can keep less pay before the benefit shrinks: £427 a month instead of £710.` : `No help with the rent, for example because you own your home. With children, you can then keep £710 of take-home pay a month before Universal Credit shrinks, instead of £427.`,
+    nl: (amt, beds) => amt ? `Alleen gebruikt voor Universal Credit. Die betaalt de huur van een privéhuurder tot een plaatselijke grens (Local Housing Allowance). We gaan uit van een huur precies op die grens: ${amt} per maand voor ${beds} slaapkamer${beds > 1 ? 's' : ''}. Laag, gemiddeld en hoog zijn een goedkope, een gewone en een dure streek. Een huurder met kinderen mag minder verdienen voor de steun krimpt: £ 427 per maand in plaats van £ 710.` : `Geen steun voor de huur, bijvoorbeeld omdat je je woning bezit. Met kinderen mag je dan £ 710 netto per maand houden voor Universal Credit krimpt, in plaats van £ 427.`,
+    fr: (amt, beds) => amt ? `Utilisé seulement pour l'Universal Credit. Il paie le loyer d'un locataire du privé jusqu'à une limite locale (Local Housing Allowance). Nous supposons un loyer juste à cette limite : ${amt} par mois pour ${beds} chambre${beds > 1 ? 's' : ''}. Bas, moyens et élevés correspondent à une zone bon marché, une zone moyenne et une zone chère. Un locataire avec enfants garde moins de salaire avant que l'aide baisse : 427 £ par mois au lieu de 710 £.` : `Pas d'aide au loyer, par exemple parce que vous êtes propriétaire. Avec des enfants, vous gardez alors 710 £ nets par mois avant que l'Universal Credit baisse, au lieu de 427 £.`,
+  },
+  'tip.care': {
+    en: (scot, home) => `${home ? `With one parent at home, there is no help with daycare, so this changes nothing. Give your partner a salary to see it.` : `We assume your youngest is under 3 and a second child is 3 or 4, both 50 hours a week in a nursery at average prices. Other children are at school.`} ${scot ? `In Scotland every child of 3 or 4 gets 1,140 free hours a year, whatever you earn, so we don't count those.` : `In England, working parents get 1,140 free hours a year per child from 9 months. For a child of 3 or 4, half of that is free for everyone, so we only count the other half. Wales and Northern Ireland have other rules.`} Tax-Free Childcare pays 20% of the rest, up to £2,000 a year per child. For both, each parent must earn at least £10,575 and at most £100,000 a year. On Universal Credit you get 85% of the fees back instead of Tax-Free Childcare. The fees you pay yourself are not taken off your net pay.`,
+    nl: (scot, home) => `${home ? `Met één ouder thuis is er geen steun voor opvang, dus dit verandert niets. Geef je partner een loon om het te zien.` : `We gaan ervan uit dat je jongste onder 3 is en een tweede kind 3 of 4, allebei 50 uur per week in een crèche aan gemiddelde prijzen. Andere kinderen zitten op school.`} ${scot ? `In Schotland krijgt elk kind van 3 of 4 jaar 1.140 gratis uren per jaar, wat je ook verdient. Die tellen we dus niet.` : `In Engeland krijgen werkende ouders vanaf 9 maanden 1.140 gratis uren per jaar per kind. Voor een kind van 3 of 4 is de helft daarvan voor iedereen gratis, dus tellen we alleen de andere helft. Wales en Noord-Ierland hebben andere regels.`} Tax-Free Childcare betaalt 20% van de rest, tot £ 2.000 per jaar per kind. Voor beide moet elke ouder minstens £ 10.575 en hoogstens £ 100.000 per jaar verdienen. Met Universal Credit krijg je 85% van de kosten terug in plaats van Tax-Free Childcare. Wat je zelf aan opvang betaalt, gaat niet van je nettoloon af.`,
+    fr: (scot, home) => `${home ? `Avec un parent au foyer, il n'y a pas d'aide à la garde : cela ne change donc rien. Donnez un salaire à votre conjoint pour voir l'effet.` : `Nous supposons que le plus jeune a moins de 3 ans et un deuxième enfant 3 ou 4 ans, tous deux 50 heures par semaine en crèche au prix moyen. Les autres enfants sont à l'école.`} ${scot ? `En Écosse, chaque enfant de 3 ou 4 ans a 1 140 heures gratuites par an, quel que soit votre revenu : nous ne les comptons donc pas.` : `En Angleterre, les parents qui travaillent ont 1 140 heures gratuites par an et par enfant dès 9 mois. À 3 ou 4 ans, la moitié est gratuite pour tous : nous ne comptons donc que l'autre moitié. Le pays de Galles et l'Irlande du Nord ont d'autres règles.`} Le Tax-Free Childcare paie 20% du reste, jusqu'à 2 000 £ par an et par enfant. Pour les deux, chaque parent doit gagner entre 10 575 £ et 100 000 £ par an. Avec l'Universal Credit, on vous rend 85% des frais à la place du Tax-Free Childcare. Les frais que vous payez vous-même ne sont pas retirés de votre net.`,
+  },
+  'tip.careFree': {
+    en: `Free daycare hours, at the average price`,
+    nl: `Gratis opvanguren, aan de gemiddelde prijs`,
+    fr: `Heures de garde gratuites, au prix moyen`,
+  },
+  'tip.careMonth': {
+    en: `Help with daycare per month`,
+    nl: `Steun voor opvang per maand`,
+    fr: `Aides à la garde par mois`,
+  },
+  'tip.careWithout': {
+    en: `Help if you earned nothing`,
+    nl: `Steun als jij niets verdiende`,
+    fr: `Aides sans vos revenus`,
+  },
+  'tip.careInUc': {
+    en: v => `Your Universal Credit also includes up to ${v} a month for the daycare fees.`,
+    nl: v => `In je Universal Credit zit ook tot ${v} per maand voor de kosten van de opvang.`,
+    fr: v => `Votre Universal Credit comprend aussi jusqu'à ${v} par mois pour les frais de garde.`,
   },
   'tip.reg': {
-    en: `Scotland sets its own income tax rates on pay: six rates from 19% to 48%. England, Wales and Northern Ireland use 20%, 40% and 45%. National Insurance and the tax on dividends are the same everywhere.`,
-    nl: `Schotland bepaalt zelf de tarieven van de inkomstenbelasting op lonen: zes tarieven van 19% tot 48%. Engeland, Wales en Noord-Ierland gebruiken 20%, 40% en 45%. National Insurance en de belasting op dividenden zijn overal gelijk.`,
-    fr: `L'Écosse fixe ses propres taux d'impôt sur les salaires : six taux de 19% à 48%. L'Angleterre, le pays de Galles et l'Irlande du Nord appliquent 20%, 40% et 45%. La National Insurance et l'impôt sur les dividendes sont les mêmes partout.`,
+    en: `Scotland sets its own income tax rates on pay: six rates from 19% to 48%. England, Wales and Northern Ireland use 20%, 40% and 45%. National Insurance and the tax on dividends are the same everywhere. Scotland also has its own help for low incomes: the Scottish Child Payment and one national scheme for the Council Tax.`,
+    nl: `Schotland bepaalt zelf de tarieven van de inkomstenbelasting op lonen: zes tarieven van 19% tot 48%. Engeland, Wales en Noord-Ierland gebruiken 20%, 40% en 45%. National Insurance en de belasting op dividenden zijn overal gelijk. Schotland heeft ook eigen steun voor lage inkomens: de Scottish Child Payment en één nationale regeling voor de Council Tax.`,
+    fr: `L'Écosse fixe ses propres taux d'impôt sur les salaires : six taux de 19% à 48%. L'Angleterre, le pays de Galles et l'Irlande du Nord appliquent 20%, 40% et 45%. La National Insurance et l'impôt sur les dividendes sont les mêmes partout. L'Écosse a aussi ses propres aides aux bas revenus : le Scottish Child Payment et un régime national pour la Council Tax.`,
   },
   'tip.size': {
     en: ea => `Small: your employer gets up to ${ea} a year off its National Insurance (Employment Allowance), enough to cover what it owes on your pay. Medium: that discount is already used for other staff, or not available. Large: total pay over £3 million, so it also pays a 0.5% training levy (Apprenticeship Levy).`,
@@ -532,19 +622,38 @@ window.TAX_STRINGS = {
   'tip.cbWith': { en: `Charge for the household`, nl: `Heffing voor het gezin`, fr: `Taxe du foyer` },
   'tip.cbWithout': { en: `Charge if you earned nothing`, nl: `Heffing als jij niets verdiende`, fr: `Taxe sans vos revenus` },
   'tip.uc': {
-    en: `Paid each month to households with low income: a basic amount + an amount per child, minus 55% of your take-home pay above a first slice you can keep (£710 a month with children and no help with rent, nothing without children).`,
-    nl: `Elke maand betaald aan gezinnen met een laag inkomen: een basisbedrag + een bedrag per kind, min 55% van je nettoloon boven een eerste stuk dat je mag houden (£ 710 per maand met kinderen en zonder huursteun, niets zonder kinderen).`,
-    fr: `Versé chaque mois aux foyers à faible revenu : un montant de base + un montant par enfant, moins 55% de votre salaire net au-delà d'une première part que vous gardez (710 £ par mois avec enfants et sans aide au loyer, rien sans enfant).`,
+    en: `Universal Credit is paid each month to households with low income: a basic amount + an amount per child + the rent up to a local limit, minus 55% of your take-home pay above a first slice you can keep. With children that slice is £427 a month, or £710 without help with the rent. Without children there is none.`,
+    nl: `Universal Credit wordt elke maand betaald aan gezinnen met een laag inkomen: een basisbedrag + een bedrag per kind + de huur tot een plaatselijke grens, min 55% van je nettoloon boven een eerste stuk dat je mag houden. Met kinderen is dat £ 427 per maand, of £ 710 zonder huursteun. Zonder kinderen is er geen.`,
+    fr: `L'Universal Credit est versé chaque mois aux foyers à faible revenu : un montant de base + un montant par enfant + le loyer jusqu'à une limite locale, moins 55% de votre salaire net au-delà d'une première part que vous gardez. Avec enfants, c'est 427 £ par mois, ou 710 £ sans aide au loyer. Sans enfant, il n'y en a pas.`,
   },
   'tip.ucMax': { en: `Maximum award per month`, nl: `Maximumbedrag per maand`, fr: `Montant maximal par mois` },
+  'tip.ucRent': {
+    en: `of which rent`,
+    nl: `waarvan huur`,
+    fr: `dont loyer`,
+  },
+  'tip.ucCare': {
+    en: `of which daycare`,
+    nl: `waarvan opvang`,
+    fr: `dont garde`,
+  },
   'tip.ucMonth': { en: `Universal Credit per month`, nl: `Universal Credit per maand`, fr: `Universal Credit par mois` },
   'tip.scp': { en: `Scottish Child Payment`, nl: `Scottish Child Payment`, fr: `Scottish Child Payment` },
-  'tip.ucWithout': { en: `Award if you earned nothing`, nl: `Bedrag als jij niets verdiende`, fr: `Montant sans vos revenus` },
+  'tip.ctr': {
+    en: `Council Tax Reduction`,
+    nl: `Council Tax Reduction`,
+    fr: `Council Tax Reduction`,
+  },
+  'tip.ucWithout': {
+    en: `Benefits if you earned nothing`,
+    nl: `Steun als jij niets verdiende`,
+    fr: `Aides sans vos revenus`,
+  },
   'tip.ucYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
   'tip.ucM': {
-    en: `Amounts from April 2026: £424.90 single, £666.97 couple, £303.94 per child (the limit of two children is gone). In Scotland, a household on Universal Credit also gets £28.20 a week per child under 16. Housing costs, savings and the maximum total of benefits are left out.`,
-    nl: `Bedragen vanaf april 2026: £ 424,90 alleenstaande, £ 666,97 koppel, £ 303,94 per kind (de grens van twee kinderen is weg). In Schotland krijgt een gezin met Universal Credit ook £ 28,20 per week per kind onder 16. Woonkosten, spaargeld en het maximum aan uitkeringen zijn niet meegerekend.`,
-    fr: `Montants depuis avril 2026 : 424,90 £ seul, 666,97 £ en couple, 303,94 £ par enfant (la limite à deux enfants a disparu). En Écosse, un foyer à l'Universal Credit reçoit aussi 28,20 £ par semaine et par enfant de moins de 16 ans. Logement, épargne et plafond total des aides ne sont pas pris en compte.`,
+    en: `Amounts from April 2026: £424.90 single, £666.97 couple, £303.94 per child (the limit of two children is gone). In Scotland, a household on Universal Credit also gets £28.20 a week per child under 16, and Council Tax Reduction pays all or part of the local tax on your home. Savings and the maximum total of benefits are left out.`,
+    nl: `Bedragen vanaf april 2026: £ 424,90 alleenstaande, £ 666,97 koppel, £ 303,94 per kind (de grens van twee kinderen is weg). In Schotland krijgt een gezin met Universal Credit ook £ 28,20 per week per kind onder 16, en betaalt de Council Tax Reduction de lokale belasting op je woning helemaal of deels. Spaargeld en het maximum aan uitkeringen zijn niet meegerekend.`,
+    fr: `Montants depuis avril 2026 : 424,90 £ seul, 666,97 £ en couple, 303,94 £ par enfant (la limite à deux enfants a disparu). En Écosse, un foyer à l'Universal Credit reçoit aussi 28,20 £ par semaine et par enfant de moins de 16 ans, et la Council Tax Reduction paie tout ou partie de l'impôt local sur votre logement. L'épargne et le plafond total des aides ne sont pas pris en compte.`,
   },
   'tip.vatM': {
     en: `Most food, children's clothes and books have no VAT, and rent has none. Gas has 5%, and so did electricity: since October 2026 it is 0% in Great Britain for a while. We ignore that here, so the real VAT you pay is probably lower.`,
@@ -552,9 +661,9 @@ window.TAX_STRINGS = {
     fr: `La plupart des aliments, les vêtements pour enfants, les livres et le loyer n'ont pas de TVA. Le gaz a 5%, comme l'électricité avant : depuis octobre 2026, elle est à 0% en Grande-Bretagne pour un temps. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross − National Insurance − income tax − Child Benefit charge, + Universal Credit if you count it.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − National Insurance − inkomstenbelasting − heffing op kinderbijslag, + Universal Credit als je die meetelt.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − National Insurance − impôt − taxe sur les allocations familiales, + Universal Credit si vous le comptez.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross − National Insurance − income tax − Child Benefit charge, + benefits if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − National Insurance − inkomstenbelasting − heffing op kinderbijslag, + steun als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − National Insurance − impôt − taxe sur les allocations familiales, + les aides si vous les comptez.`,
   },
 
   // Rules used
@@ -634,20 +743,26 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.uc': {
-    en: { h: `6 · Universal Credit`, li: [
-      `Basic amount <span class="num">£424.90</span> a month (single, 25+) or <span class="num">£666.97</span> (couple), + <span class="num">£303.94</span> per child.`,
-      `Minus <span class="num">55%</span> of the household's take-home pay above a first slice you keep: <span class="num">£710</span> a month with children and no help with rent, nothing without children.`,
-      `Scotland: + Scottish Child Payment <span class="num">£28.20</span> a week per child under 16, as long as Universal Credit is paid.`,
+    en: { h: `6 · Benefits for low incomes and daycare`, li: [
+      `Universal Credit, basic amount: <span class="num">£424.90</span> a month (single, 25+) or <span class="num">£666.97</span> (couple), + <span class="num">£303.94</span> per child, + the rent up to a local limit.`,
+      `Minus <span class="num">55%</span> of the household's take-home pay above a first slice you keep: with children <span class="num">£427</span> a month, or <span class="num">£710</span> without help with the rent. Nothing without children.`,
+      `With paid daycare, Universal Credit adds <span class="num">85%</span> of the fees, up to <span class="num">£1,071.09</span> a month for one child and <span class="num">£1,836.16</span> for two or more.`,
+      `Without Universal Credit: Tax-Free Childcare pays <span class="num">20%</span> of the fees, up to <span class="num">£2,000</span> a year per child. In England, working parents also get <span class="num">30</span> free hours a week, 38 weeks a year. Both stop once a parent earns over <span class="num">£100,000</span>.`,
+      `Scotland: + Scottish Child Payment <span class="num">£28.20</span> a week per child under 16, as long as Universal Credit is paid. Council Tax Reduction: the bill minus <span class="num">20%</span> of the weekly income above <span class="num">£95.55</span> (single) or <span class="num">£150.15</span> (couple) + <span class="num">£109.85</span> per child.`,
     ] },
-    nl: { h: `6 · Universal Credit`, li: [
-      `Basisbedrag <span class="num">£ 424,90</span> per maand (alleenstaand, 25+) of <span class="num">£ 666,97</span> (koppel), + <span class="num">£ 303,94</span> per kind.`,
-      `Min <span class="num">55%</span> van het nettoloon van het gezin boven een eerste stuk dat je houdt: <span class="num">£ 710</span> per maand met kinderen en zonder huursteun, niets zonder kinderen.`,
-      `Schotland: + Scottish Child Payment <span class="num">£ 28,20</span> per week per kind onder 16, zolang er Universal Credit betaald wordt.`,
+    nl: { h: `6 · Steun voor lage inkomens en opvang`, li: [
+      `Universal Credit, basisbedrag: <span class="num">£ 424,90</span> per maand (alleenstaand, 25+) of <span class="num">£ 666,97</span> (koppel), + <span class="num">£ 303,94</span> per kind, + de huur tot een plaatselijke grens.`,
+      `Min <span class="num">55%</span> van het nettoloon van het gezin boven een eerste stuk dat je houdt: met kinderen <span class="num">£ 427</span> per maand, of <span class="num">£ 710</span> zonder huursteun. Niets zonder kinderen.`,
+      `Met betaalde opvang geeft Universal Credit <span class="num">85%</span> van de kosten extra, tot <span class="num">£ 1.071,09</span> per maand voor één kind en <span class="num">£ 1.836,16</span> voor twee of meer.`,
+      `Zonder Universal Credit: Tax-Free Childcare betaalt <span class="num">20%</span> van de kosten, tot <span class="num">£ 2.000</span> per jaar per kind. In Engeland krijgen werkende ouders ook <span class="num">30</span> gratis uren per week, 38 weken per jaar. Beide stoppen zodra een ouder meer dan <span class="num">£ 100.000</span> verdient.`,
+      `Schotland: + Scottish Child Payment <span class="num">£ 28,20</span> per week per kind onder 16, zolang er Universal Credit betaald wordt. Council Tax Reduction: de rekening min <span class="num">20%</span> van het weekinkomen boven <span class="num">£ 95,55</span> (alleenstaand) of <span class="num">£ 150,15</span> (koppel) + <span class="num">£ 109,85</span> per kind.`,
     ] },
-    fr: { h: `6 · Universal Credit`, li: [
-      `Montant de base <span class="num">424,90 £</span> par mois (seul, 25 ans et plus) ou <span class="num">666,97 £</span> (couple), + <span class="num">303,94 £</span> par enfant.`,
-      `Moins <span class="num">55%</span> du salaire net du foyer au-delà d'une première part gardée : <span class="num">710 £</span> par mois avec enfants et sans aide au loyer, rien sans enfant.`,
-      `Écosse : + Scottish Child Payment de <span class="num">28,20 £</span> par semaine et par enfant de moins de 16 ans, tant que l'Universal Credit est versé.`,
+    fr: { h: `6 · Aides aux bas revenus et à la garde`, li: [
+      `Universal Credit, montant de base : <span class="num">424,90 £</span> par mois (seul, 25 ans et plus) ou <span class="num">666,97 £</span> (couple), + <span class="num">303,94 £</span> par enfant, + le loyer jusqu'à une limite locale.`,
+      `Moins <span class="num">55%</span> du salaire net du foyer au-delà d'une première part gardée : avec enfants <span class="num">427 £</span> par mois, ou <span class="num">710 £</span> sans aide au loyer. Rien sans enfant.`,
+      `Avec une garde payante, l'Universal Credit ajoute <span class="num">85%</span> des frais, jusqu'à <span class="num">1 071,09 £</span> par mois pour un enfant et <span class="num">1 836,16 £</span> pour deux ou plus.`,
+      `Sans Universal Credit : le Tax-Free Childcare paie <span class="num">20%</span> des frais, jusqu'à <span class="num">2 000 £</span> par an et par enfant. En Angleterre, les parents qui travaillent ont aussi <span class="num">30</span> heures gratuites par semaine, 38 semaines par an. Tout s'arrête dès qu'un parent gagne plus de <span class="num">100 000 £</span>.`,
+      `Écosse : + Scottish Child Payment de <span class="num">28,20 £</span> par semaine et par enfant de moins de 16 ans, tant que l'Universal Credit est versé. Council Tax Reduction : la facture moins <span class="num">20%</span> du revenu hebdomadaire au-delà de <span class="num">95,55 £</span> (seul) ou <span class="num">150,15 £</span> (couple) + <span class="num">109,85 £</span> par enfant.`,
     ] },
   },
   'ref.vat': {
@@ -701,15 +816,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Work pension payments (automatic pension savings are savings, not tax), giving up salary for perks (salary sacrifice), student loan repayments, perks from your employer, and tax codes other than the usual 1257L.`,
-      `Universal Credit help with rent, savings and the maximum total of benefits; Council Tax (a local tax on homes). The figures are the year's final tax, with the same pay every month.`,
+      `The effect of savings and the maximum total of benefits; Council Tax itself (a local tax on homes) and, outside Scotland, the help councils give with it; free school meals. The figures are the year's final tax, with the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Stortingen voor een bedrijfspensioen (automatisch pensioensparen is sparen, geen belasting), loon inruilen voor extraatjes (salary sacrifice), terugbetaling van studieleningen, extraatjes van je werkgever, en andere belastingcodes dan de gewone 1257L.`,
-      `Huursteun via Universal Credit, spaargeld en het maximum aan uitkeringen; Council Tax (een lokale belasting op woningen). De bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon.`,
+      `Het effect van spaargeld en het maximum aan uitkeringen; de Council Tax zelf (een lokale belasting op woningen) en, buiten Schotland, de steun die gemeenten daarvoor geven; gratis schoolmaaltijden. De bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Versements de retraite d'entreprise (l'épargne retraite automatique est une épargne, pas un impôt), renoncer à du salaire contre des avantages (salary sacrifice), remboursements de prêt étudiant, avantages de l'employeur, et codes fiscaux autres que le 1257L habituel.`,
-      `Aide au loyer de l'Universal Credit, épargne et plafond total des aides ; Council Tax (impôt local sur le logement). Les montants sont l'impôt de l'année, avec le même salaire chaque mois.`,
+      `L'effet de l'épargne et le plafond total des aides ; la Council Tax elle-même (impôt local sur le logement) et, hors d'Écosse, l'aide des communes pour la payer ; les repas scolaires gratuits. Les montants sont l'impôt de l'année, avec le même salaire chaque mois.`,
     ] },
   },
 
@@ -735,6 +850,51 @@ window.TAX_STRINGS = {
   'src.hicbc': { en: `GOV.UK: Child Benefit charge`, nl: `GOV.UK: heffing op kinderbijslag`, fr: `GOV.UK : taxe sur les allocations familiales` },
   'src.uc': { en: `GOV.UK: Universal Credit`, nl: `GOV.UK: Universal Credit`, fr: `GOV.UK : Universal Credit` },
   'src.ucWages': { en: `GOV.UK: how wages affect Universal Credit`, nl: `GOV.UK: invloed van loon op Universal Credit`, fr: `GOV.UK : effet du salaire sur l'Universal Credit` },
+  'src.cap': {
+    en: `GOV.UK: benefit cap`,
+    nl: `GOV.UK: maximum aan uitkeringen`,
+    fr: `GOV.UK : plafond des aides`,
+  },
+  'src.ctBill': {
+    en: `Scottish Government: average Council Tax`,
+    nl: `Schotse regering: gemiddelde Council Tax`,
+    fr: `Gouvernement écossais : Council Tax moyenne`,
+  },
+  'src.ctr': {
+    en: `Council Tax Reduction (Scotland) Regulations`,
+    nl: `Council Tax Reduction (Scotland) Regulations`,
+    fr: `Council Tax Reduction (Scotland) Regulations`,
+  },
+  'src.coram': {
+    en: `Coram: childcare prices 2026`,
+    nl: `Coram: prijzen van opvang 2026`,
+    fr: `Coram : prix de la garde 2026`,
+  },
+  'src.tfc': {
+    en: `GOV.UK: Tax-Free Childcare`,
+    nl: `GOV.UK: Tax-Free Childcare`,
+    fr: `GOV.UK : Tax-Free Childcare`,
+  },
+  'src.free30': {
+    en: `GOV.UK: free childcare for working parents`,
+    nl: `GOV.UK: gratis opvang voor werkende ouders`,
+    fr: `GOV.UK : garde gratuite pour parents qui travaillent`,
+  },
+  'src.ucCare': {
+    en: `GOV.UK: Universal Credit and childcare`,
+    nl: `GOV.UK: Universal Credit en kinderopvang`,
+    fr: `GOV.UK : Universal Credit et garde d'enfants`,
+  },
+  'src.ucRates': {
+    en: `GOV.UK: benefit rates 2026/27`,
+    nl: `GOV.UK: uitkeringsbedragen 2026/27`,
+    fr: `GOV.UK : montants des aides 2026/27`,
+  },
+  'src.lha': {
+    en: `GOV.UK: rent limits by area 2026/27`,
+    nl: `GOV.UK: huurgrenzen per streek 2026/27`,
+    fr: `GOV.UK : limites de loyer par zone 2026/27`,
+  },
   'src.scp': { en: `Social Security Scotland: Scottish Child Payment`, nl: `Social Security Scotland: Scottish Child Payment`, fr: `Social Security Scotland : Scottish Child Payment` },
   'src.nlw': { en: `GOV.UK: minimum wage rates`, nl: `GOV.UK: minimumlonen`, fr: `GOV.UK : salaires minimums` },
   'src.ashe': { en: `ONS: earnings 2026 (ASHE)`, nl: `ONS: lonen 2026 (ASHE)`, fr: `ONS : salaires 2026 (ASHE)` },
@@ -770,10 +930,20 @@ window.TAX_STRINGS = {
     nl: `Universal Credit voor zelfstandigen: we gebruiken de minimum income floor van 35 uur aan £ 12,71. Die geldt niet in de eerste 12 maanden en kan lager zijn als je voor een jong kind zorgt. Een vennootschapseigenaar wordt gelijk behandeld.`,
     fr: `Universal Credit des indépendants : nous utilisons le minimum income floor de 35 heures à 12,71 £. Il ne s'applique pas les 12 premiers mois et peut être plus bas si vous gardez un jeune enfant. Le propriétaire d'une société est traité de la même façon.`,
   },
+  'gap.ctr': {
+    en: `Council Tax Reduction, Scotland: we count one bill, the 2026/27 average for a band C home (£1,469 a year, 25% less with one adult). Yours depends on your council and home. We assume enough hours of work for the full allowance. Water charges are not covered. In England each council has its own scheme, often in steps, and we did not check Wales and Northern Ireland, so there this help is missing: a raise can cost you more than the graph shows.`,
+    nl: `Council Tax Reduction, Schotland: we rekenen met één bedrag, het gemiddelde van 2026/27 voor een woning in schijf C (£ 1.469 per jaar, 25% minder met één volwassene). Dat van jou hangt af van je gemeente en woning. We gaan uit van genoeg werkuren voor de volle vrijstelling. Water valt er niet onder. In Engeland heeft elke gemeente haar eigen regeling, vaak met trappen, en Wales en Noord-Ierland hebben we niet nagekeken. Daar ontbreekt deze steun dus: een opslag kan je meer kosten dan de grafiek toont.`,
+    fr: `Council Tax Reduction, Écosse : nous comptons une seule facture, la moyenne 2026/27 d'un logement en tranche C (1 469 £ par an, 25% de moins avec un seul adulte). La vôtre dépend de la commune et du logement. Nous supposons assez d'heures de travail pour l'abattement complet. L'eau n'est pas couverte. En Angleterre, chaque commune a son régime, souvent par paliers, et nous n'avons pas vérifié le pays de Galles et l'Irlande du Nord. Cette aide y manque donc : une hausse peut vous coûter plus que ne le montre le graphique.`,
+  },
   'gap.childcare': {
-    en: `Tax-Free Childcare and free childcare hours are left out. A parent who earns over £100,000 loses them, a real loss that the graph doesn't show.`,
-    nl: `Tax-Free Childcare en gratis opvanguren zijn weggelaten. Een ouder die meer dan £ 100.000 verdient, verliest ze: een echt verlies dat de grafiek niet toont.`,
-    fr: `Le Tax-Free Childcare et les heures de garde gratuites sont laissés de côté. Un parent qui gagne plus de 100 000 £ les perd : une vraie perte que le graphique ne montre pas.`,
+    en: `Daycare is off by default. When on: youngest child under 3, the second 3 or 4, 50 hours a week all year at Coram's 2026 average nursery prices. The value of the free hours is therefore an estimate. Rules for England are used in Wales and Northern Ireland too, which is not right for them. After-school care is not counted.`,
+    nl: `Opvang staat standaard uit. Staat ze aan: jongste kind onder 3, tweede kind 3 of 4, 50 uur per week, het hele jaar, aan de gemiddelde crècheprijzen van Coram voor 2026. De waarde van de gratis uren is dus een schatting. De regels van Engeland gelden hier ook voor Wales en Noord-Ierland, wat voor hen niet klopt. Naschoolse opvang telt niet mee.`,
+    fr: `La garde est désactivée par défaut. Activée : le plus jeune a moins de 3 ans, le deuxième 3 ou 4 ans, 50 heures par semaine toute l'année, aux prix moyens des crèches de Coram pour 2026. La valeur des heures gratuites est donc une estimation. Les règles d'Angleterre servent aussi pour le pays de Galles et l'Irlande du Nord, ce qui n'est pas exact pour eux. La garde après l'école n'est pas comptée.`,
+  },
+  'gap.otherHelp': {
+    en: `Left out: the benefit cap (£1,835 a month for families outside London, £2,110.25 in London). It cuts the help of families with a high rent as long as they take home less than £881 a month, so for them the graph shows too much help at very low pay, and a jump up is missing at £881. Also left out: free school meals in England, for every child in a home on Universal Credit since September 2026. They end when Universal Credit ends, which adds a small loss there.`,
+    nl: `Weggelaten: het maximum aan uitkeringen (benefit cap, £ 1.835 per maand voor gezinnen buiten Londen, £ 2.110,25 in Londen). Dat verlaagt de steun van gezinnen met een hoge huur zolang ze minder dan £ 881 netto per maand verdienen. Voor hen toont de grafiek dus te veel steun bij een heel laag loon, en ontbreekt een sprong omhoog bij £ 881. Ook weggelaten: gratis schoolmaaltijden in Engeland, sinds september 2026 voor elk kind in een gezin met Universal Credit. Die stoppen als Universal Credit stopt, wat daar een klein verlies toevoegt.`,
+    fr: `Laissés de côté : le plafond des aides (benefit cap, 1 835 £ par mois pour les familles hors de Londres, 2 110,25 £ à Londres). Il réduit l'aide des familles à loyer élevé tant qu'elles gagnent moins de 881 £ nets par mois. Pour elles, le graphique montre donc trop d'aide à très bas salaire, et il manque un saut à 881 £. Aussi laissés de côté : les repas scolaires gratuits en Angleterre, depuis septembre 2026 pour chaque enfant d'un foyer à l'Universal Credit. Ils s'arrêtent avec lui, ce qui y ajoute une petite perte.`,
   },
   'gap.ma': {
     en: `Couples: we assume you are married or civil partners and claim the Marriage Allowance when it helps. Without it, you pay up to £252 a year more. The Married Couple's Allowance for people born before April 1935 is left out.`,
@@ -792,8 +962,21 @@ window.TAX_STRINGS = {
   },
   'gap.exchequerPension': { en: `What the State pays for MPs' and ministers' pensions: 12.9%, from the 2014 review. What the Treasury paid in 2023/24 suggests about 12.6%; the 2026 rate isn't published.`, nl: `Wat de staat betaalt voor de pensioenen van parlementsleden en ministers: 12,9%, uit de doorlichting van 2014. Wat de schatkist in 2023/24 betaalde, wijst eerder op 12,6%; het tarief voor 2026 is niet gepubliceerd.`, fr: `Ce que l'État paie pour la retraite des députés et ministres : 12,9%, d'après l'évaluation de 2014. Les versements du Trésor en 2023/24 suggèrent plutôt 12,6% ; le taux 2026 n'est pas publié.` },
   'gap.ministerClaimed': { en: `Ministers are shown with the salary they really take (frozen since 2008), not the higher amount they have a right to. Someone who takes it all pays more tax.`, nl: `Ministers staan erin met het loon dat ze echt opnemen (bevroren sinds 2008), niet het hogere bedrag waar ze recht op hebben. Wie alles opneemt, betaalt meer belasting.`, fr: `Les ministres sont comptés avec le salaire qu'ils prennent vraiment (gelé depuis 2008), pas le montant plus élevé auquel ils ont droit. Qui le prend en entier paie plus d'impôt.` },
-  'gap.ucOutOfWork': { en: `Universal Credit that a single person or a couple with no other income would get without your job is not counted as taken away by your pay. Only the difference between two working situations is.`, nl: `De Universal Credit die een alleenstaande of een koppel zonder ander inkomen zou krijgen zonder jouw job, telt niet als iets wat je loon afneemt. Alleen het verschil tussen twee werksituaties telt.`, fr: `L'Universal Credit qu'une personne seule ou un couple sans autre revenu toucherait sans votre emploi n'est pas compté comme repris par votre salaire. Seul l'écart entre deux situations de travail l'est.` },
-  'gap.ucSimple': { en: `Universal Credit assumes adults aged 25 or over, no housing costs, no savings and no extra for health. The extra £47.94 a month for a first child born before 6 April 2017 is ignored.`, nl: `Universal Credit gaat uit van volwassenen van 25 of ouder, zonder woonkosten, spaargeld of extra voor gezondheid. De extra £ 47,94 per maand voor een eerste kind geboren voor 6 april 2017 is genegeerd.`, fr: `L'Universal Credit suppose des adultes de 25 ans ou plus, sans frais de logement, sans épargne ni supplément santé. Les 47,94 £ de plus par mois pour un premier enfant né avant le 6 avril 2017 sont ignorés.` },
+  'gap.ucOutOfWork': {
+    en: `What a single person or a couple with no other income would get without your job is not counted as taken away by your pay. Only the difference between two working situations is.`,
+    nl: `Wat een alleenstaande of een koppel zonder ander inkomen zou krijgen zonder jouw job, telt niet als iets wat je loon afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'une personne seule ou un couple sans autre revenu toucherait sans votre emploi n'est pas compté comme repris par votre salaire. Seul l'écart entre deux situations de travail l'est.`,
+  },
+  'gap.ucSimple': {
+    en: `Universal Credit assumes you ask for it, that every adult is 25 or older, savings under £6,000 and no extra for health. The extra £47.94 a month for a first child born before 6 April 2017 is ignored.`,
+    nl: `Universal Credit gaat ervan uit dat je het aanvraagt, dat elke volwassene 25 of ouder is, met minder dan £ 6.000 spaargeld en zonder extra voor gezondheid. De extra £ 47,94 per maand voor een eerste kind geboren voor 6 april 2017 is genegeerd.`,
+    fr: `L'Universal Credit suppose que vous le demandez, que chaque adulte a 25 ans ou plus, moins de 6 000 £ d'épargne et pas de supplément santé. Les 47,94 £ de plus par mois pour un premier enfant né avant le 6 avril 2017 sont ignorés.`,
+  },
+  'gap.ucRent': {
+    en: `Rent: we use the local limits for England (10th, middle and 90th of 100 areas), one bedroom for the adults and one per two children, also in the other nations. A single person under 35 usually only gets the price of a room in a shared home, which is less. If your rent is higher than the limit, you pay the rest yourself. If it is lower, the zone is shorter.`,
+    nl: `Huur: we gebruiken de plaatselijke grenzen voor Engeland (10de, middelste en 90ste van 100 streken), één slaapkamer voor de volwassenen en één per twee kinderen, ook voor de andere landsdelen. Een alleenstaande onder 35 krijgt meestal alleen de prijs van een kamer in een gedeelde woning, en dat is minder. Is je huur hoger dan de grens, dan betaal je de rest zelf. Is ze lager, dan is de zone korter.`,
+    fr: `Loyer : nous utilisons les limites locales d'Angleterre (10e, milieu et 90e zone sur 100), une chambre pour les adultes et une pour deux enfants, aussi pour les autres nations. Une personne seule de moins de 35 ans n'a en général que le prix d'une chambre en colocation, donc moins. Si votre loyer dépasse la limite, vous payez le reste. S'il est plus bas, la zone est plus courte.`,
+  },
   'gap.employer': { en: `Employer size has three choices: its National Insurance discount (Employment Allowance) all used on your pay, already used up, or a large employer paying the 0.5% training levy on all of your pay (its first £15,000 without levy is ignored).`, nl: `De grootte van de werkgever heeft drie keuzes: zijn korting op National Insurance (Employment Allowance) helemaal gebruikt op jouw loon, al opgebruikt, of een grote werkgever die de opleidingsheffing van 0,5% op je hele loon betaalt (de eerste £ 15.000 zonder heffing is genegeerd).`, fr: `La taille de l'employeur a trois choix : sa remise de National Insurance (Employment Allowance) utilisée entièrement sur votre salaire, déjà épuisée, ou grande entreprise payant la taxe formation de 0,5% sur tout votre salaire (ses premiers 15 000 £ sans taxe sont ignorés).` },
   'gap.nlwHours': { en: `Minimum wage line: £12.71 an hour for 37.5 hours a week. The law doesn't set weekly hours.`, nl: `Lijn van het minimumloon: £ 12,71 per uur voor 37,5 uur per week. De wet legt geen uren per week vast.`, fr: `Ligne du salaire minimum : 12,71 £ de l'heure pour 37,5 heures par semaine. La loi ne fixe pas d'heures par semaine.` },
   'gap.ashe': {

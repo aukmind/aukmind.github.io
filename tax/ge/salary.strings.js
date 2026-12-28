@@ -522,4 +522,9 @@ window.TAX_STRINGS = {
     nl: `Belastingvoordelen voor bergdorpen, bijstand en de andere punten onder "Wat niet is meegerekend" blijven buiten beschouwing.`,
     fr: `Les avantages pour les villages de montagne, l'aide sociale et les autres points de « Ce qui n'est pas inclus » sont laissés de côté.`,
   },
+  'gap.noBen': {
+    en: `No benefit is counted. Help for poor families (₾30 to ₾60 a month per person, ₾200 per child under 16) follows a score given after a home visit, not your pay alone, so we can't work it out. One pay limit exists: a family on the register is taken off it when its taxed pay reaches ₾1,250 a month per person over three months. A family of four then loses that help at ₾5,000 a month. State health cover also stops above an income of ₾40,000 a year. That has no cash amount here.`,
+    nl: `Er wordt geen steun meegeteld. Hulp voor arme gezinnen (₾ 30 tot ₾ 60 per maand per persoon, ₾ 200 per kind jonger dan 16) volgt een score na een huisbezoek, niet enkel je loon, dus we kunnen ze niet berekenen. Er is één loongrens: een ingeschreven gezin wordt geschrapt als het belaste loon over drie maanden ₾ 1.250 per maand per persoon bereikt. Een gezin van vier verliest die hulp dus bij ₾ 5.000 per maand. Ook de staatsdekking voor gezondheidszorg stopt boven een inkomen van ₾ 40.000 per jaar. Daar staat hier geen bedrag tegenover.`,
+    fr: `Aucune aide n'est comptée. L'aide aux familles pauvres (30 à 60 ₾ par mois et par personne, 200 ₾ par enfant de moins de 16 ans) suit un score donné après une visite à domicile, pas seulement votre salaire : nous ne pouvons donc pas la calculer. Il existe un plafond de salaire : une famille inscrite est radiée quand son salaire imposable atteint 1 250 ₾ par mois et par personne sur trois mois. Une famille de quatre perd donc cette aide à 5 000 ₾ par mois. La couverture santé de l'État s'arrête aussi au-delà d'un revenu de 40 000 ₾ par an. Elle n'a pas de montant ici.`,
+  },
 };

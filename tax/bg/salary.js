@@ -20,6 +20,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     caps: [[7, 2111.64], [5, 2300]],
     // Child relief, a yearly tax-base reduction: 6,000 / 12,000 / 18,000 lev.
     kids: [0, 3067.75, 6135.50, 9203.25],
+    // Monthly child benefit for the whole family by number of children, on gross income per person; limits since 1 August.
+    child: { amount: [0, 25.57, 56.25, 84.37, 89.48], more: 10.23, full: 415, part: 466, cut: .8 },
+    // Social aid tops income up to a share of the base for each person; heating aid is all or nothing at a higher limit.
+    aid: { base: 117.19, single: 1.65, partner: 1, lone: 1.2, child: 1 },
+    heat: { single: 1.85, partner: 1.72, lone: 1.8, child: 1.3, month: 64.39, months: 5 },
     brackets: [[Infinity, .10]],
   };
   const capYear = P.caps.reduce((a, [n, c]) => a + n * c, 0);
@@ -57,6 +62,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     next: 'https://kik-info.com/novini/novini-i-akcenti/2027-Osigurovki-MRZ-MOD-TZPB-bolnichni-oblekcheniya.209049.php',
     minWage: 'https://bntnews.bg/news/minimum-wage-in-bulgaria-will-be-%E2%82%AC62020-from-1-january-2026-1364952news.html',
     nsi: 'https://www.nsi.bg/press-release/naeti-lica-i-sredna-rabotna-zaplata-9213',
+    child: 'https://kik-info.com/normativna-baza/darzhaven-vestnik/2026/69',
+    childLaw: 'https://kik-info.com/normativna-baza/zakoni/0X2135441920/',
+    aid: 'https://kik-info.com/normativna-baza/pravilnici/0X-13038592/',
+    heat: 'https://www.mlsp.government.bg/uploads/41/pkhurvsp/za-otoplenie-ot-31072026-g.pdf',
     vat: 'https://nra.bg/wps/portal/nra/taxes/dds',
     govPay: DOC_GOV,
     mpPay: DOC_MP,
@@ -80,6 +89,26 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { value, used, usedWo, mine: used - usedWo };
   }
 
+  const limitFor = (g, couple, kids) => P.aid.base * ((couple ? 2 * g.partner : kids ? g.lone : g.single) + kids * g.child);
+
+  // gross: the home's monthly pay before anything comes off. taxed: the same after a freelancer's flat expenses.
+  function benefits(gross, taxed, couple, kids) {
+    const c = P.child, people = (couple ? 2 : 1) + kids, per = taxed / people;
+    const all = kids ? c.amount[Math.min(kids, 4)] + c.more * Math.max(0, kids - 4) : 0;
+    const child = per <= c.full ? all : per <= c.part ? c.cut * all : 0;
+    const limit = limitFor(P.aid, couple, kids), heatLimit = limitFor(P.heat, couple, kids), income = gross + child;
+    const aid = Math.max(0, limit - income), heat = income <= heatLimit ? P.heat.month * P.heat.months : 0;
+    return { gross, per, people, all, child, aid, heat, limit, heatLimit, total: 12 * (child + aid) + heat };
+  }
+
+  // What a home without any pay would get isn't counted as something your job takes away.
+  function benefitShare(G, taxed, s, env) {
+    if (!s.pa || s.regime === 'minister') return { ben: 0, on: null, wo: null };
+    const couple = s.household === 'joint', p = couple ? env.partner.G / 12 : 0;
+    const on = benefits(G / 12 + p, taxed / 12 + p, couple, s.children), wo = p > 0 ? benefits(p, p, couple, s.children) : null;
+    return { ben: on.total - (wo ? wo.total : 0), on, wo };
+  }
+
   // Registered freelancer: 25% flat expenses, contributions on the rest between the floor and the ceiling.
   function computeFreelance(G, s, env) {
     const kind = SELF_FUNDS[s.fl] ? s.fl : 'basic';
@@ -89,9 +118,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const base = Math.max(0, inc - sf), tax = P.tax * base;
     const u = { G, m: G / 12, kind, exp, inc, ins, sf, base, tax };
     const fam = family(u, s.household === 'joint' ? env.partner : null, s.children);
-    const net = G - sf - tax + fam.mine, vatShare = s.vatRate / (100 + s.vatRate);
-    return { G, cost: G, net, u, fam, vatShare, regime: 'freelance',
-      parts: { er: 0, ee: 0, sf, ir: tax, fam: -fam.mine, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
+    const b = benefitShare(G, inc, s, env), net = G - sf - tax + fam.mine + b.ben, vatShare = s.vatRate / (100 + s.vatRate);
+    return { G, cost: G, net, u, fam, b, vatShare, regime: 'freelance',
+      parts: { er: 0, ee: 0, sf, ir: tax, fam: -fam.mine, ben: -b.ben, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
   }
 
   function compute(G, s, env) {
@@ -102,19 +131,19 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const fam = family(u, partner, s.children);
     const tz = TZPB[s.size] || TZPB.z04;
     const er = P.er * u.ins + tz * u.ins;
-    const net = G - u.ee - u.tax + fam.mine;
+    const b = benefitShare(G, G, s, env), net = G - u.ee - u.tax + fam.mine + b.ben;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
-    return { G, cost: G + er, net, u, fam, er, tz, vatShare,
-      parts: { er, ee: u.ee, sf: 0, ir: u.tax, fam: -fam.mine, vat } };
+    return { G, cost: G + er, net, u, fam, b, er, tz, vatShare,
+      parts: { er, ee: u.ee, sf: 0, ir: u.tax, fam: -fam.mine, ben: -b.ben, vat } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'sf', 'ir', 'fam', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', ir: 'var(--k-ir)', fam: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'sf', 'ir', 'fam', 'ben', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', ir: 'var(--k-ir)', fam: 'var(--k-pa)', ben: 'var(--k-reg)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'ir', 'fam', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'ir', 'fam'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'fam'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'ir', 'fam', 'ben', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'ir', 'fam', 'ben'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'fam', 'ben'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
   const p2 = v => pct(v, 2);
@@ -148,6 +177,16 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           ${f.usedWo ? row('− ' + t('tip.famWithout'), -f.usedWo) : ''}
           ${tot(t('tip.famYours'), f.mine)}</table>` : ''}<p class="m">${t('tip.famM')}</p>${sources('famLaw', 'famShare')}`;
       },
+      paToggle: () => `<h4>${t('comp.ben')}</h4><p>${t('tip.paToggle')}</p>${sources('child', 'aid', 'heat')}`,
+      ben: r => {
+        const b = r && r.b, on = b && b.on;
+        return `<h4>${t('comp.ben')}</h4><p>${t('tip.ben')}</p>${on ? `<table>
+          ${row(t('tip.benGross'), 12 * on.gross)}
+          ${['child', 'aid'].filter(k => on[k] > .04).map(k => row('+ ' + t('ben.' + k), 12 * on[k])).join('')}
+          ${on.heat ? row('+ ' + t('ben.heat'), on.heat) : ''}
+          ${tot(t('tip.benHome'), on.total)}
+          ${b.wo ? row('− ' + t('tip.benWithout'), -b.wo.total) + tot(t('tip.famYours'), b.ben) : ''}</table>` : ''}<p class="m">${t('tip.benM')}</p>${sources('child', 'childLaw', 'aid', 'heat')}`;
+      },
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(1000), eur(1000 + s.vatRate * 10), eur(s.vatRate * 10))}</p>
         <p>${t('tip.vat2', vr(s.vatRate), vr(100 + s.vatRate), pct(x.vatShare(), 2))}</p>
@@ -173,6 +212,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   function breakdown(r) {
     const p = r.parts;
+    const ben = Math.abs(p.ben) > .5 ? [{ op: p.ben < 0 ? '+' : '−', k: 'ben', label: t('comp.ben'), v: Math.abs(p.ben), tax: p.ben }] : [];
     if (r.regime === 'freelance') return [
       { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
       { op: '', k: 'flat', label: t('bd.flat'), v: r.u.exp, cls: 'sub' },
@@ -181,6 +221,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       { op: '', k: 'taxable', label: t('bd.taxableBg'), v: r.u.base, cls: 'sub' },
       { op: '−', k: 'ir', label: t('comp.ir'), v: p.ir, tax: p.ir },
       ...(Math.abs(p.fam) > .5 ? [{ op: '+', k: 'fam', label: t('comp.fam'), v: -p.fam, tax: p.fam }] : []),
+      ...ben,
       { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
     ];
     const L = [
@@ -196,7 +237,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       { op: '−', k: 'ir', label: t('comp.ir'), v: p.ir, tax: p.ir },
     );
     if (Math.abs(p.fam) > .5) L.push({ op: '+', k: 'fam', label: t('comp.fam'), v: -p.fam, tax: p.fam });
-    L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
+    L.push(...ben, { op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
 
@@ -215,29 +256,51 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       start && { k: 'taxStart', kind: 'step', band: [start, start], args: [left > .5 ? eur(left / 12) : null, fl] },
       fl && { k: 'floor', kind: 'step', band: P.floors.map(f => at(f[1])), args: [eur(P.floors[0][1]), eur(P.floors[1][1]), pct(rate, 1)] },
       { k: 'ceiling', kind: 'relief', band: P.caps.map(c => at(c[1])), args: [eur(P.caps[0][1]), eur(P.caps[1][1]), fl] },
+      ...(s.pa ? benefitZones(x) : []),
     ];
   }
 
+  function benefitZones(x) {
+    const s = x.s, env = x.env(), kids = s.children, run = m => compute(m * x.months(), s, env), on = m => run(m).b.on, first = on(.01), out = [];
+    const two = s.household === 'joint' && env.partner.G > 0, fl = s.regime === 'freelance';
+    if (first.aid) { const end = x.firstMonthly(m => !on(m).aid); if (end > 20) out.push({ k: 'topup', kind: 'trap', band: [0, end], args: [eur(first.limit), kids > 0, two] }); }
+    const push = (k, gone, args) => {
+      if (gone(first)) return;
+      const m = x.firstMonthly(v => gone(on(v))), kept = run(m - .1).net;
+      let back = m;
+      while (back < 3 * m && run(back += 1).net < kept) ;
+      out.push({ k, kind: 'cliff', band: [m, m], args: [x.fmtM(back, 5) + x.perUnit(), two, ...args] });
+    };
+    push('heat', b => !b.heat, [eur(P.heat.month * P.heat.months), eur(P.heat.month), kids > 0]);
+    if (kids) {
+      const c = P.child, all = first.all;
+      push('childCut', b => b.per > c.full, [eur2((1 - c.cut) * all), eur2(all), eur(c.full), eur(c.full * first.people), fl]);
+      push('childEnd', b => b.per > c.part, [eur2(c.cut * all), eur(c.part), eur(c.part * first.people), fl]);
+    }
+    return out;
+  }
+
   return {
-    GAPS: ['next', 'polPay', 'polIns', 'wages', 'ceiling', 'tzpb', 'flKinds', 'flFinal', 'eood', 'notIncl'],
+    GAPS: ['next', 'polPay', 'polIns', 'wages', 'ceiling', 'benClaim', 'benYear', 'benHeat', 'benSelf', 'benOut', 'tzpb', 'flKinds', 'flFinal', 'eood', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,
     regions: [], sizes: SIZES, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 20,
-    features: {},
+    benefits: ['ben'],
+    features: { pa: true },
     communes: false,
     local: null,
-    state: { salary: 1438, factor: 12, minRole: 'pm', commune: '', region: '', local: 0, vatRate: 20, size: 'z04' },
-    urlFields: { tzpb: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES] },
+    state: { salary: 1438, factor: 12, minRole: 'pm', commune: '', region: '', local: 0, vatRate: 20, size: 'z04', pa: true },
+    urlFields: { tzpb: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES], benefits: ['pa', 'bool'] },
     minSalary: role => GOV[role],
     env: s => ({ partner: person(Math.max(0, Number(s.partnerGross) || 0)) }),
     compute,
     own: (p, plain, env) => ({ net: compute(p.lo, plain, env).net, allow: 0 }),
-    segLabels: { fam: 'famLost' }, recvLabels: { fam: 'famReceived' },
+    segLabels: { fam: 'famLost', ben: 'benLost' }, recvLabels: { fam: 'famReceived', ben: 'benReceived' },
     polNote: () => 'polNote.stat',
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'govPay',
-    refKeys: ['er', 'ee', 'ir', 'free', 'fam', 'vat', 'minister', 'notIncl'],
+    refKeys: ['er', 'ee', 'ir', 'free', 'fam', 'ben', 'vat', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['basic', 'sick'], src: { basic: ['self', 'famLaw'], sick: ['self', 'famLaw'] } },
   };

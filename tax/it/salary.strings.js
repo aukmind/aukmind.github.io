@@ -11,14 +11,14 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Married or in a civil union. In Italy each person is taxed on their own income. Being a couple only matters if one of you earns almost nothing: then the other pays up to 800 € less income tax a year.`,
-    nl: `Getrouwd of geregistreerd partnerschap. In Italië betaalt ieder belasting op het eigen inkomen. Een koppel zijn telt alleen als een van jullie bijna niets verdient: dan betaalt de andere tot 800 € per jaar minder inkomstenbelasting.`,
-    fr: `Mariés ou unis civilement. En Italie, chacun est imposé sur son propre revenu. Être en couple ne compte que si l'un de vous ne gagne presque rien : l'autre paie alors jusqu'à 800 € d'impôt en moins par an.`,
+    en: `Married or in a civil union. In Italy each person is taxed on their own income. For tax, being a couple only matters if one of you earns almost nothing: then the other pays up to 800 € less a year. Help for families with children looks at both incomes.`,
+    nl: `Getrouwd of geregistreerd partnerschap. In Italië betaalt ieder belasting op het eigen inkomen. Voor de belasting telt een koppel zijn alleen als een van jullie bijna niets verdient: dan betaalt de andere tot 800 € per jaar minder. Steun voor gezinnen met kinderen kijkt naar beide inkomens.`,
+    fr: `Mariés ou unis civilement. En Italie, chacun est imposé sur son propre revenu. Pour l'impôt, être en couple ne compte que si l'un de vous ne gagne presque rien : l'autre paie alors jusqu'à 800 € de moins par an. Les aides aux familles avec enfants regardent les deux revenus.`,
   },
   partsHint: {
-    en: `Children under 21 no longer lower your income tax: a monthly child payment (assegno unico) replaced that. Some regions still take a little off their tax per child.`,
-    nl: `Kinderen onder 21 verlagen je inkomstenbelasting niet meer: een maandelijkse kinderbijslag (assegno unico) kwam daarvoor in de plaats. Sommige regio's geven nog een kleine korting per kind op hun belasting.`,
-    fr: `Les enfants de moins de 21 ans ne réduisent plus l'impôt sur le revenu : une allocation mensuelle (assegno unico) l'a remplacé. Certaines régions retirent encore un peu de leur impôt par enfant.`,
+    en: `Children under 21 no longer lower your income tax: a monthly child benefit (assegno unico) replaced that. The part of it that shrinks with pay is counted below. Some regions still take a little off their tax per child.`,
+    nl: `Kinderen onder 21 verlagen je inkomstenbelasting niet meer: een maandelijkse kinderbijslag (assegno unico) kwam daarvoor in de plaats. Het deel dat krimpt met het loon telt hieronder mee. Sommige regio's geven nog een kleine korting per kind op hun belasting.`,
+    fr: `Les enfants de moins de 21 ans ne réduisent plus l'impôt sur le revenu : une allocation mensuelle (assegno unico) l'a remplacé. La part qui baisse avec le salaire est comptée ci-dessous. Certaines régions retirent encore un peu de leur impôt par enfant.`,
   },
   communesError: {
     en: `Couldn't load the list of comuni (communes.js next to this page), so the comune's tax is left out.`,
@@ -263,6 +263,51 @@ window.TAX_STRINGS = {
     nl: (z, cap, rate) => `Je INPS-bijdrage van ${rate} stopt bij ${cap} inkomen per jaar. Daarboven betaal je meer inkomstenbelasting, omdat er geen bijdrage meer vooraf afgaat. Maar het totaal daalt toch. Het extra inkomen levert geen extra staatspensioen op.`,
     fr: (z, cap, rate) => `Votre cotisation INPS de ${rate} s'arrête à ${cap} de revenu par an. Au-delà, vous payez plus d'impôt, car il n'y a plus de cotisation à déduire. Mais le total baisse quand même. Ce revenu en plus ne donne pas plus de retraite publique.`,
   },
+  'zone.adi': {
+    en: `Income support shrinks`,
+    nl: `Inkomenssteun krimpt`,
+    fr: `Le revenu garanti baisse`,
+  },
+  'zoneTitle.adi': {
+    en: z => `Why does earning more bring almost nothing up to ${z.to}?`,
+    nl: z => `Waarom levert meer verdienen bijna niets op tot ${z.to}?`,
+    fr: z => `Pourquoi gagner plus ne rapporte-t-il presque rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.adi': {
+    en: (z, base, tenant, two) => `Families with children on a very low income get the assegno di inclusione. It fills your household's income up to ${base} a year. So each extra euro you earn after contributions takes a whole euro off it. At the worst point, a raise loses ${z.peak}.${tenant ? ` Past ${z.to}${z.per} only the help with your rent is left, and it doesn't shrink for now.` : ` Past ${z.to}${z.per} only its smallest amount is left.`}${two ? ` Your partner's pay counts too, so this ends at a lower pay for you.` : ''}`,
+    nl: (z, base, tenant, two) => `Gezinnen met kinderen en een heel laag inkomen krijgen de assegno di inclusione. Die vult het inkomen van je gezin aan tot ${base} per jaar. Elke extra euro die je na bijdragen verdient, haalt er dus een hele euro af. Op het ergste punt gaat ${z.peak} van een opslag verloren.${tenant ? ` Voorbij ${z.to}${z.per} blijft alleen de hulp voor je huur over, en die krimpt voorlopig niet.` : ` Voorbij ${z.to}${z.per} blijft alleen het kleinste bedrag over.`}${two ? ` Het loon van je partner telt mee, dus dit stopt voor jou bij een lager loon.` : ''}`,
+    fr: (z, base, tenant, two) => `Les familles avec enfants à très faible revenu touchent l'assegno di inclusione. Il complète le revenu de votre foyer jusqu'à ${base} par an. Chaque euro gagné en plus après cotisations en retire donc un euro entier. Au pire endroit, une hausse perd ${z.peak}.${tenant ? ` Après ${z.to}${z.per}, il ne reste que l'aide pour votre loyer, qui ne baisse pas pour l'instant.` : ` Après ${z.to}${z.per}, il ne reste que son montant minimum.`}${two ? ` Le salaire de votre conjoint compte aussi : cela s'arrête donc plus tôt pour vous.` : ''}`,
+  },
+  'zone.adiEnd': {
+    en: `Income support stops`,
+    nl: `Inkomenssteun stopt`,
+    fr: `Fin du revenu garanti`,
+  },
+  'zoneTitle.adiEnd': {
+    en: z => `Why does one euro more cost so much just before ${z.to}?`,
+    nl: z => `Waarom kost één euro meer zoveel net voor ${z.to}?`,
+    fr: z => `Pourquoi un euro de plus coûte-t-il si cher juste avant ${z.to} ?`,
+  },
+  'zoneBody.adiEnd': {
+    en: (z, limit, loss, m, tenant) => `The assegno di inclusione stops when your household earns ${limit} a year after contributions.${tenant ? ` Until then it still paid your rent, up to a maximum, whatever you earned.` : ''} One euro more and it is all gone: ${loss} a year, or ${m} a month. The child benefit (assegno unico) goes on.`,
+    nl: (z, limit, loss, m, tenant) => `De assegno di inclusione stopt als je gezin ${limit} per jaar verdient na bijdragen.${tenant ? ` Tot dan betaalde ze nog je huur, tot een maximum, wat je ook verdiende.` : ''} Eén euro meer en alles is weg: ${loss} per jaar, of ${m} per maand. De kinderbijslag (assegno unico) loopt door.`,
+    fr: (z, limit, loss, m, tenant) => `L'assegno di inclusione s'arrête quand votre foyer gagne ${limit} par an après cotisations.${tenant ? ` Jusque-là, il payait encore votre loyer, jusqu'à un maximum, quel que soit votre salaire.` : ''} Un euro de plus et tout disparaît : ${loss} par an, soit ${m} par mois. L'allocation pour enfants (assegno unico) continue.`,
+  },
+  'zone.auu': {
+    en: `Child benefit shrinks`,
+    nl: `Kinderbijslag krimpt`,
+    fr: `L'allocation enfants baisse`,
+  },
+  'zoneTitle.auu': {
+    en: z => `What else shrinks up to ${z.to}?`,
+    nl: z => `Wat krimpt er nog tot ${z.to}?`,
+    fr: z => `Qu'est-ce qui baisse encore jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.auu': {
+    en: (z, kids, lo, hi, max, min, two) => `The assegno unico goes from ${max} a month per child down to ${min} as your family's ISEE rises from ${lo} to ${hi}. The ISEE is your family's income divided by its size.${kids > 2 ? ` The extra for the third child shrinks with it.` : ''} You lose only a few cents of each extra euro, but over a very long stretch, on top of the usual taxes.${two ? ` Your partner's pay counts too, so it starts at a lower pay for you.` : ''} Past ${z.to}${z.per}, every family gets the same small amount.`,
+    nl: (z, kids, lo, hi, max, min, two) => `De assegno unico daalt van ${max} per maand per kind naar ${min} als de ISEE van je gezin stijgt van ${lo} naar ${hi}. De ISEE is het gezinsinkomen gedeeld door de grootte van het gezin.${kids > 2 ? ` De toeslag voor het derde kind krimpt mee.` : ''} Je verliest maar enkele centen per extra euro, maar over een heel lang stuk, boven op de gewone belastingen.${two ? ` Het loon van je partner telt mee, dus het begint voor jou bij een lager loon.` : ''} Voorbij ${z.to}${z.per} krijgt elk gezin hetzelfde kleine bedrag.`,
+    fr: (z, kids, lo, hi, max, min, two) => `L'assegno unico passe de ${max} par mois et par enfant à ${min} quand l'ISEE de votre famille monte de ${lo} à ${hi}. L'ISEE est le revenu de la famille divisé par sa taille.${kids > 2 ? ` Le supplément du troisième enfant baisse avec lui.` : ''} Vous ne perdez que quelques centimes par euro en plus, mais sur une très longue distance, en plus des prélèvements habituels.${two ? ` Le salaire de votre conjoint compte aussi : cela commence donc plus tôt pour vous.` : ''} Après ${z.to}${z.per}, toutes les familles touchent le même petit montant.`,
+  },
 
   // Freelance
   'fl.forf': { en: `Flat tax (forfettario)`, nl: `Vlaktaks (forfettario)`, fr: `Impôt fixe (forfettario)` },
@@ -323,11 +368,11 @@ window.TAX_STRINGS = {
     nl: `1 265 € tot 5 500 € inkomen. Daarna daalt ze tot 500 € bij 28 000 € en tot nul bij 50 000 €, met 50 € extra tussen 11 000 en 17 000 €. Hier telt het inkomen vóór je INPS-bijdrage.`,
     fr: `1 265 € jusqu'à 5 500 € de revenu. Elle baisse ensuite à 500 € à 28 000 € et à zéro à 50 000 €, avec 50 € de plus entre 11 000 et 17 000 €. Le revenu pris en compte est celui d'avant votre cotisation INPS.`,
   },
-  'tip.netForf': { en: `What stays with you over the year: turnover − INPS contribution − flat tax.`, nl: `Wat je over het jaar overhoudt: omzet − INPS-bijdrage − vlaktaks.`, fr: `Ce qui vous reste sur l'année : chiffre d'affaires − cotisation INPS − impôt fixe.` },
+  'tip.netForf': { en: `What stays with you over the year: turnover − INPS contribution − flat tax, plus family benefits if you count them.`, nl: `Wat je over het jaar overhoudt: omzet − INPS-bijdrage − vlaktaks, plus gezinssteun als je die meetelt.`, fr: `Ce qui vous reste sur l'année : chiffre d'affaires − cotisation INPS − impôt fixe, plus les aides aux familles si vous les comptez.` },
   'tip.netOrd': {
-    en: `What stays with you over the year: turnover − INPS contribution − income tax − region and comune taxes.`,
-    nl: `Wat je over het jaar overhoudt: omzet − INPS-bijdrage − inkomstenbelasting − belastingen van regio en comune.`,
-    fr: `Ce qui vous reste sur l'année : chiffre d'affaires − cotisation INPS − impôt sur le revenu − impôts de la région et de la comune.`,
+    en: `What stays with you over the year: turnover − INPS contribution − income tax − region and comune taxes, plus family benefits if you count them.`,
+    nl: `Wat je over het jaar overhoudt: omzet − INPS-bijdrage − inkomstenbelasting − belastingen van regio en comune, plus gezinssteun als je die meetelt.`,
+    fr: `Ce qui vous reste sur l'année : chiffre d'affaires − cotisation INPS − impôt sur le revenu − impôts de la région et de la comune, plus les aides aux familles si vous les comptez.`,
   },
 
   // Tax components
@@ -339,6 +384,31 @@ window.TAX_STRINGS = {
   'comp.bonus': { en: `Payslip bonuses (cuneo, integrativo)`, nl: `Premies op de loonstrook (cuneo, integrativo)`, fr: `Primes sur la fiche de paie (cuneo, integrativo)` },
   bonusReceived: { en: `+ Payslip bonuses for low pay`, nl: `+ Premies op de loonstrook voor lage lonen`, fr: `+ Primes sur la fiche de paie pour bas salaires` },
   bonusLost: { en: `Payslip bonuses your pay costs the household`, nl: `Premies die je loon het gezin kost`, fr: `Primes que votre salaire fait perdre au foyer` },
+  'comp.ben': {
+    en: `Child benefit and income support`,
+    nl: `Kinderbijslag en inkomenssteun`,
+    fr: `Allocation enfants et revenu garanti`,
+  },
+  benReceived: {
+    en: `+ Child benefit and income support, paid to the household`,
+    nl: `+ Kinderbijslag en inkomenssteun, betaald aan het gezin`,
+    fr: `+ Allocation enfants et revenu garanti, versés au foyer`,
+  },
+  benLost: {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  'ben.adi': {
+    en: `Assegno di inclusione`,
+    nl: `Assegno di inclusione`,
+    fr: `Assegno di inclusione`,
+  },
+  'ben.auu': {
+    en: `Assegno unico, part that depends on pay`,
+    nl: `Assegno unico, deel dat van het loon afhangt`,
+    fr: `Assegno unico, part liée au salaire`,
+  },
   'er.ivs': { en: `Pension (IVS)`, nl: `Pensioen (IVS)`, fr: `Retraite (IVS)` },
   'er.naspi': { en: `Unemployment (NASpI)`, nl: `Werkloosheid (NASpI)`, fr: `Chômage (NASpI)` },
   'er.cuaf': { en: `Family benefits (CUAF)`, nl: `Gezinsbijslagen (CUAF)`, fr: `Prestations familiales (CUAF)` },
@@ -453,9 +523,59 @@ window.TAX_STRINGS = {
     fr: `Deux coups de pouce sur la fiche de paie pour les bas salaires. La prime cuneo, exonérée : 7,1% du revenu jusqu'à 8 500 €, 5,3% jusqu'à 15 000 €, 4,8% jusqu'à 20 000 €. Le complément (trattamento integrativo) : 1 200 € par an jusqu'à 15 000 € de revenu, si votre impôt dépasse la réduction des salariés moins 75 €. Entre 15 000 et 28 000 €, seulement si vos réductions dépassent votre impôt.`,
   },
   'tip.bonusM': {
-    en: `Both act like taxes in reverse, and both stop suddenly at a limit. The monthly child payment (assegno unico) depends on the family's ISEE, a score based on income from two years before and on savings and property. So it isn't calculated.`,
-    nl: `Beide werken als belasting in omgekeerde richting, en beide stoppen plots aan een grens. De maandelijkse kinderbijslag (assegno unico) hangt af van de ISEE van het gezin, een score op basis van het inkomen van twee jaar eerder en van spaargeld en bezit. Die is dus niet berekend.`,
-    fr: `Les deux agissent comme un impôt à l'envers, et s'arrêtent d'un coup à un seuil. L'allocation mensuelle pour enfants (assegno unico) dépend de l'ISEE du foyer, un indicateur basé sur les revenus d'il y a deux ans, l'épargne et les biens. Elle n'est donc pas calculée.`,
+    en: `Both act like taxes in reverse, and both stop suddenly at a limit.`,
+    nl: `Beide werken als belasting in omgekeerde richting, en beide stoppen plots aan een grens.`,
+    fr: `Les deux agissent comme un impôt à l'envers, et s'arrêtent d'un coup à un seuil.`,
+  },
+  'tip.ben': {
+    en: `Two kinds of help for families with children under 18. The assegno unico goes to every family: 203.80 € a month per child on a low income, down to 58.30 € on a high one, plus up to 34.90 € per child when both parents work. That last 58.30 € is paid whatever you earn, so only the part above it is counted here. The assegno di inclusione tops up a very low income and helps with the rent.`,
+    nl: `Twee soorten steun voor gezinnen met kinderen onder 18. De assegno unico gaat naar elk gezin: 203,80 € per maand per kind bij een laag inkomen, dalend tot 58,30 € bij een hoog, plus tot 34,90 € per kind als beide ouders werken. Die laatste 58,30 € krijg je wat je ook verdient, dus hier telt alleen het deel erboven. De assegno di inclusione vult een heel laag inkomen aan en helpt met de huur.`,
+    fr: `Deux aides pour les familles avec enfants de moins de 18 ans. L'assegno unico va à toutes les familles : 203,80 € par mois et par enfant avec un faible revenu, jusqu'à 58,30 € avec un revenu élevé, plus 34,90 € au maximum par enfant quand les deux parents travaillent. Ces derniers 58,30 € sont versés quel que soit votre salaire : seule la part au-dessus est comptée ici. L'assegno di inclusione complète un très faible revenu et aide à payer le loyer.`,
+  },
+  'tip.benM': {
+    en: `Counted without savings, with children aged 3 to 17, and as if this year's income had always been the same. You have to apply for both.`,
+    nl: `Berekend zonder spaargeld, met kinderen van 3 tot 17 jaar, en alsof het inkomen van dit jaar altijd hetzelfde was. Je moet beide aanvragen.`,
+    fr: `Calculé sans épargne, avec des enfants de 3 à 17 ans, et comme si le revenu de cette année avait toujours été le même. Il faut demander les deux.`,
+  },
+  'tip.benIncome': {
+    en: `Household income after contributions`,
+    nl: `Gezinsinkomen na bijdragen`,
+    fr: `Revenu du foyer après cotisations`,
+  },
+  'tip.benWithout': {
+    en: `Paid if you earned nothing`,
+    nl: `Betaald als jij niets verdiende`,
+    fr: `Versé si vous ne gagniez rien`,
+  },
+  includePa: {
+    en: `Count family benefits (assegno unico, inclusione)`,
+    nl: `Gezinssteun meetellen (assegno unico, inclusione)`,
+    fr: `Compter les aides aux familles (assegno unico, inclusione)`,
+  },
+  'tip.paToggle': {
+    en: `Two benefits for families with children: the assegno unico and, for very low incomes, the assegno di inclusione. They aren't taxes, but they work like a tax in reverse: they shrink when you earn more. Without children, nothing is counted. The payslip bonuses for low pay are always counted. Turn this off if you don't get them, for example because of your savings.`,
+    nl: `Twee soorten steun voor gezinnen met kinderen: de assegno unico en, voor heel lage inkomens, de assegno di inclusione. Het zijn geen belastingen, maar ze werken als een omgekeerde belasting: ze krimpen als je meer verdient. Zonder kinderen telt er niets mee. De premies op de loonstrook voor lage lonen tellen altijd mee. Zet dit uit als je ze niet krijgt, bijvoorbeeld door je spaargeld.`,
+    fr: `Deux aides pour les familles avec enfants : l'assegno unico et, pour les très faibles revenus, l'assegno di inclusione. Ce ne sont pas des impôts, mais elles agissent comme un impôt à l'envers : elles baissent quand vous gagnez plus. Sans enfant, rien n'est compté. Les primes sur la fiche de paie pour bas salaires sont toujours comptées. Désactivez-les si vous n'y avez pas droit, par exemple à cause de votre épargne.`,
+  },
+  rentLevel: {
+    en: `Your rent (families with children)`,
+    nl: `Je huur (gezinnen met kinderen)`,
+    fr: `Votre loyer (familles avec enfants)`,
+  },
+  'rent.none': {
+    en: `I own my home`,
+    nl: `Eigen woning`,
+    fr: `Propriétaire`,
+  },
+  'tip.rent': {
+    en: rent => `Counted with a registered rent of ${rent} a month. Rent matters twice for a family with children: it lowers the ISEE that sets the child benefit, and the assegno di inclusione pays up to 303 € a month of it when income is very low.`,
+    nl: rent => `Berekend met een geregistreerde huur van ${rent} per maand. Voor een gezin met kinderen telt de huur twee keer: ze verlaagt de ISEE die de kinderbijslag bepaalt, en de assegno di inclusione betaalt er tot 303 € per maand van bij een heel laag inkomen.`,
+    fr: rent => `Calculé avec un loyer enregistré de ${rent} par mois. Pour une famille avec enfants, le loyer compte deux fois : il baisse l'ISEE qui fixe l'allocation pour enfants, et l'assegno di inclusione en paie jusqu'à 303 € par mois quand le revenu est très faible.`,
+  },
+  'tip.rentNone': {
+    en: `No rent, in a home of your own that is too modest to count as wealth (tax value up to 91 500 €, or 120 000 € in the largest cities). The assegno di inclusione then stops at a lower income, as there is no rent to help with.`,
+    nl: `Geen huur, in een eigen woning die te bescheiden is om als vermogen te tellen (fiscale waarde tot 91 500 €, of 120 000 € in de grootste steden). De assegno di inclusione stopt dan bij een lager inkomen, want er is geen huur om bij te helpen.`,
+    fr: `Pas de loyer, dans un logement à vous trop modeste pour compter comme patrimoine (valeur fiscale jusqu'à 91 500 €, ou 120 000 € dans les plus grandes villes). L'assegno di inclusione s'arrête alors à un revenu plus bas, puisqu'il n'y a pas de loyer à aider.`,
   },
   'tip.partner': {
     en: lim => `If you earn more than ${lim} a year, your partner loses the dependent-partner discount. That loss counts as tax you pay.`,
@@ -468,9 +588,9 @@ window.TAX_STRINGS = {
     fr: `Les taux réduits de 10%, 5% et 4% (alimentation, énergie, livres, restaurants) et les dépenses sans TVA, comme le loyer, ne sont pas pris en compte. Le montant réel est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. Gross − social security (INPS) − income tax (IRPEF) − regional and comune taxes + payslip bonuses. The regional and comune taxes are really taken the next year. Here they are shown with this year's income.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − sociale zekerheid (INPS) − inkomstenbelasting (IRPEF) − belastingen van regio en comune + premies op de loonstrook. De belastingen van regio en comune worden eigenlijk het jaar erna afgehouden. Hier staan ze bij het inkomen van dit jaar.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − sécurité sociale (INPS) − impôt sur le revenu (IRPEF) − impôts de la région et de la comune + primes sur la fiche de paie. Les impôts de la région et de la comune sont en fait retenus l'année suivante. Ici, ils sont rattachés aux revenus de l'année.`,
+    en: calc => `What lands in your bank account over the year${calc}. Gross − social security (INPS) − income tax (IRPEF) − regional and comune taxes + payslip bonuses + family benefits, if you count them. The regional and comune taxes are really taken the next year. Here they are shown with this year's income.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − sociale zekerheid (INPS) − inkomstenbelasting (IRPEF) − belastingen van regio en comune + premies op de loonstrook + gezinssteun, als je die meetelt. De belastingen van regio en comune worden eigenlijk het jaar erna afgehouden. Hier staan ze bij het inkomen van dit jaar.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − sécurité sociale (INPS) − impôt sur le revenu (IRPEF) − impôts de la région et de la comune + primes sur la fiche de paie + aides aux familles, si vous les comptez. Les impôts de la région et de la comune sont en fait retenus l'année suivante. Ici, ils sont rattachés aux revenus de l'année.`,
   },
   'regNote.abr': { en: `Rates follow the same income slices as the national income tax of 2024.`, nl: `De tarieven volgen dezelfde inkomensschijven als de nationale inkomstenbelasting van 2024.`, fr: `Les taux suivent les mêmes tranches de revenu que l'impôt national de 2024.` },
   'regNote.bas': { en: `One rate for all: 1.23%, the national minimum.`, nl: `Eén tarief voor iedereen: 1,23%, het nationale minimum.`, fr: `Un seul taux pour tous : 1,23%, le minimum national.` },
@@ -596,62 +716,79 @@ window.TAX_STRINGS = {
       `Souvent <span class="num">0,8%</span>. Rome 0,9% au-delà de 14 000 €, Milan 0,8% au-delà de 23 000 €, Naples 1%, Turin jusqu'à 1,2%. Environ 960 comuni ne prélèvent rien.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `7 · Family benefits`, li: [
+      `Assegno unico, a month per child under 18: <span class="num">203.80 €</span> up to an ISEE of 17 468.51 €, then in a straight line down to <span class="num">58.30 €</span> from 46 582.71 €. From the third child, <span class="num">99.10 €</span> to <span class="num">17.40 €</span> more. Both parents working: up to <span class="num">34.90 €</span> more per child.`,
+      `ISEE = (pay after contributions − <span class="num">20%</span> of it for employees, at most 3 000 € each − rent, at most 7 000 €) / scale. Scale: 1.57 for two people, 2.04, 2.46, 2.85, plus 0.10 / 0.25 / 0.40 / 0.55 for 2 / 3 / 4 / 5 children, plus 0.20 when all the parents at home work.`,
+      `Assegno di inclusione, a year: <span class="num">6 500 €</span> × scale − household income after contributions, + rent up to <span class="num">3 640 €</span>, at least <span class="num">480 €</span>. Scale: 1, + 0.15 for each of the first two children, + 0.10 for each other one, + 0.40 for a parent with three or more. Income limit <span class="num">6 500 €</span> × scale, or <span class="num">10 140 €</span> × scale for tenants. ISEE up to 10 140 €.`,
+    ] },
+    nl: { h: `7 · Gezinssteun`, li: [
+      `Assegno unico, per maand per kind onder 18: <span class="num">203,80 €</span> tot een ISEE van 17 468,51 €, daarna in een rechte lijn dalend tot <span class="num">58,30 €</span> vanaf 46 582,71 €. Vanaf het derde kind <span class="num">99,10 €</span> tot <span class="num">17,40 €</span> extra. Beide ouders werken: tot <span class="num">34,90 €</span> extra per kind.`,
+      `ISEE = (loon na bijdragen − <span class="num">20%</span> ervan voor werknemers, hoogstens 3 000 € per persoon − huur, hoogstens 7 000 €) / schaal. Schaal: 1,57 voor twee personen, 2,04, 2,46, 2,85, plus 0,10 / 0,25 / 0,40 / 0,55 voor 2 / 3 / 4 / 5 kinderen, plus 0,20 als alle ouders in huis werken.`,
+      `Assegno di inclusione, per jaar: <span class="num">6 500 €</span> × schaal − gezinsinkomen na bijdragen, + huur tot <span class="num">3 640 €</span>, minstens <span class="num">480 €</span>. Schaal: 1, + 0,15 voor elk van de eerste twee kinderen, + 0,10 voor elk volgend kind, + 0,40 voor een ouder met drie of meer. Inkomensgrens <span class="num">6 500 €</span> × schaal, of <span class="num">10 140 €</span> × schaal voor huurders. ISEE tot 10 140 €.`,
+    ] },
+    fr: { h: `7 · Aides aux familles`, li: [
+      `Assegno unico, par mois et par enfant de moins de 18 ans : <span class="num">203,80 €</span> jusqu'à un ISEE de 17 468,51 €, puis en ligne droite jusqu'à <span class="num">58,30 €</span> à partir de 46 582,71 €. Dès le troisième enfant, <span class="num">99,10 €</span> à <span class="num">17,40 €</span> de plus. Si les deux parents travaillent : jusqu'à <span class="num">34,90 €</span> de plus par enfant.`,
+      `ISEE = (salaire après cotisations − <span class="num">20%</span> pour les salariés, au plus 3 000 € chacun − loyer, au plus 7 000 €) / échelle. Échelle : 1,57 pour deux personnes, 2,04, 2,46, 2,85, plus 0,10 / 0,25 / 0,40 / 0,55 pour 2 / 3 / 4 / 5 enfants, plus 0,20 quand tous les parents du foyer travaillent.`,
+      `Assegno di inclusione, par an : <span class="num">6 500 €</span> × échelle − revenu du foyer après cotisations, + loyer jusqu'à <span class="num">3 640 €</span>, au moins <span class="num">480 €</span>. Échelle : 1, + 0,15 pour chacun des deux premiers enfants, + 0,10 pour chaque autre, + 0,40 pour un parent de trois enfants ou plus. Plafond de revenu <span class="num">6 500 €</span> × échelle, ou <span class="num">10 140 €</span> × échelle pour les locataires. ISEE jusqu'à 10 140 €.`,
+    ] },
+  },
   'ref.freelance': {
-    en: { h: `7 · Freelancers`, li: [
+    en: { h: `8 · Freelancers`, li: [
       `Flat-tax scheme (regime forfettario), up to <span class="num">85 000 €</span> of turnover: 78% of it counts as income. After INPS, the tax is <span class="num">15%</span> (5% in the first five years of a new business).`,
       `INPS Gestione Separata: <span class="num">26.07%</span> of income up to 122 295 €, for professions without their own pension fund (INPS circular 8/2026).`,
       `Ordinary regime: normal income tax, region and comune taxes. Discount of <span class="num">1 265 €</span> up to 5 500 € of income, 500 € at 28 000 €, zero at 50 000 €.`,
     ] },
-    nl: { h: `7 · Zelfstandigen`, li: [
+    nl: { h: `8 · Zelfstandigen`, li: [
       `Vlaktaks (regime forfettario), tot <span class="num">85 000 €</span> omzet: 78% ervan telt als inkomen. Na INPS is de belasting <span class="num">15%</span> (5% in de eerste vijf jaar van een nieuwe zaak).`,
       `INPS Gestione Separata: <span class="num">26,07%</span> van het inkomen tot 122 295 €, voor beroepen zonder eigen pensioenkas (INPS-omzendbrief 8/2026).`,
       `Gewoon stelsel: gewone inkomstenbelasting, belastingen van regio en comune. Korting van <span class="num">1 265 €</span> tot 5 500 € inkomen, 500 € bij 28 000 €, nul bij 50 000 €.`,
     ] },
-    fr: { h: `7 · Indépendants`, li: [
+    fr: { h: `8 · Indépendants`, li: [
       `Régime à impôt fixe (regime forfettario), jusqu'à <span class="num">85 000 €</span> de chiffre d'affaires : 78% comptent comme revenu. Après l'INPS, l'impôt est de <span class="num">15%</span> (5% les cinq premières années d'une nouvelle activité).`,
       `Gestione Separata de l'INPS : <span class="num">26,07%</span> du revenu jusqu'à 122 295 €, pour les métiers sans caisse de retraite propre (circulaire INPS 8/2026).`,
       `Régime ordinaire : impôt sur le revenu normal, impôts de la région et de la comune. Réduction de <span class="num">1 265 €</span> jusqu'à 5 500 € de revenu, 500 € à 28 000 €, zéro à 50 000 €.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `8 · VAT on spending`, li: [
+    en: { h: `9 · VAT on spending`, li: [
       `Standard rate <span class="num">22%</span>, applied to all your net pay as if you spent all of it. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 22% that's 22 / 122 = <span class="num">18.03%</span> of what you pay.`,
     ] },
-    nl: { h: `8 · Btw op uitgaven`, li: [
+    nl: { h: `9 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">22%</span>, toegepast op je hele nettoloon alsof je alles uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw in een prijs = prijs × r / (100 + r). Bij 22% is dat 22 / 122 = <span class="num">18,03%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `8 · TVA sur les dépenses`, li: [
+    fr: { h: `9 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">22%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 22%, cela fait 22 / 122 = <span class="num">18,03%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Government and parliament`, li: [
+    en: { h: `10 · Government and parliament`, li: [
       `MP <span class="num">10 435 €</span>/month gross, 12 months, about 5 000 € net after all taxes (the Chamber's own figure). Ministers who are also MPs get nothing more.`,
       `Minister from outside parliament <span class="num">9 203.54 €</span>/month. Tax-free on top: a daily allowance (diaria) of 3 503.11 €/month, and 3 690 €/month for MPs' work expenses.`,
     ] },
-    nl: { h: `9 · Regering en parlement`, li: [
+    nl: { h: `10 · Regering en parlement`, li: [
       `Parlementslid <span class="num">10 435 €</span>/maand bruto, 12 maanden, ongeveer 5 000 € netto na alle belastingen (cijfer van de Kamer). Ministers die ook parlementslid zijn, krijgen niets extra.`,
       `Minister van buiten het parlement <span class="num">9 203,54 €</span>/maand. Belastingvrij erbovenop: een dagvergoeding (diaria) van 3 503,11 €/maand, en 3 690 €/maand voor de werkkosten van parlementsleden.`,
     ] },
-    fr: { h: `9 · Gouvernement et Parlement`, li: [
+    fr: { h: `10 · Gouvernement et Parlement`, li: [
       `Député <span class="num">10 435 €</span>/mois brut, 12 mois, environ 5 000 € net après tous les impôts (chiffre de la Chambre). Les ministres qui sont aussi députés ne touchent rien de plus.`,
       `Ministre extérieur au Parlement <span class="num">9 203,54 €</span>/mois. En plus, exonérés : une indemnité de séjour (diaria) de 3 503,11 €/mois, et 3 690 €/mois pour les frais de travail des députés.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `The monthly child payment (assegno unico), the leaving bonus (TFR), extra pension and health plans, meal vouchers, overtime and productivity bonuses taxed at a fixed rate, the 5% tax on 2026 pay rises from sector agreements, and tax-deductible expenses.`,
+      `Smaller help for families: the bonus for working mothers, help with nursery fees, the discount on energy bills, the food card (Carta Dedicata a Te), tax discounts on rent and local rent funds. Also the leaving bonus (TFR), extra pension and health plans, meal vouchers, overtime and productivity bonuses taxed at a fixed rate, the 5% tax on 2026 pay rises from sector agreements, and tax-deductible expenses.`,
       `Regional rules only for disabled people. Workers who started before 1996 have no pension ceiling. Regional and comune taxes are taken the year after; here they are shown with this year's income.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `De maandelijkse kinderbijslag (assegno unico), de vertrekpremie (TFR), aanvullende pensioen- en zorgplannen, maaltijdcheques, overuren en productiviteitspremies met een vast tarief, de belasting van 5% op loonsverhogingen van 2026 uit cao's, en aftrekbare uitgaven.`,
+      `Kleinere steun voor gezinnen: de premie voor werkende moeders, hulp voor de crèche, de korting op de energierekening, de voedselkaart (Carta Dedicata a Te), belastingkortingen op huur en lokale huurfondsen. Ook de vertrekpremie (TFR), aanvullende pensioen- en zorgplannen, maaltijdcheques, overuren en productiviteitspremies met een vast tarief, de belasting van 5% op loonsverhogingen van 2026 uit cao's, en aftrekbare uitgaven.`,
       `Regionale regels alleen voor mensen met een handicap. Wie vóór 1996 begon te werken, heeft geen pensioenplafond. Belastingen van regio en comune worden het jaar erna afgehouden; hier staan ze bij het inkomen van dit jaar.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `L'allocation mensuelle pour enfants (assegno unico), l'indemnité de départ (TFR), la retraite et la santé complémentaires, les titres-restaurant, les heures supplémentaires et primes de productivité imposées à taux fixe, l'impôt de 5% sur les hausses de salaire 2026 des conventions collectives, et les dépenses déductibles.`,
+      `Les petites aides aux familles : la prime des mères qui travaillent, l'aide pour la crèche, la réduction sur les factures d'énergie, la carte alimentaire (Carta Dedicata a Te), les réductions d'impôt sur le loyer et les fonds locaux pour le loyer. Aussi l'indemnité de départ (TFR), la retraite et la santé complémentaires, les titres-restaurant, les heures supplémentaires et primes de productivité imposées à taux fixe, l'impôt de 5% sur les hausses de salaire 2026 des conventions collectives, et les dépenses déductibles.`,
       `Les règles régionales réservées aux personnes handicapées. Ceux qui ont commencé avant 1996 n'ont pas de plafond retraite. Les impôts de la région et de la comune sont retenus l'année suivante ; ici, ils sont rattachés aux revenus de l'année.`,
     ] },
   },
@@ -685,6 +822,31 @@ window.TAX_STRINGS = {
   'src.iva': { en: `Agenzia delle Entrate: VAT rates`, nl: `Agenzia delle Entrate: btw-tarieven`, fr: `Agenzia delle Entrate : taux de TVA` },
   'src.mpPay': { en: `the Chamber of Deputies' pay page`, nl: `de looninfo van de Kamer van Afgevaardigden`, fr: `la page de la Chambre sur le traitement des députés` },
   'src.techPay': { en: `Pagella Politica: ministers' pay`, nl: `Pagella Politica: loon van ministers`, fr: `Pagella Politica : paie des ministres` },
+  'src.auu': {
+    en: `INPS circular 7/2026: assegno unico`,
+    nl: `INPS-omzendbrief 7/2026: assegno unico`,
+    fr: `Circulaire INPS 7/2026 : assegno unico`,
+  },
+  'src.auuTable': {
+    en: `Centro Fiscale: assegno unico table 2026`,
+    nl: `Centro Fiscale: tabel assegno unico 2026`,
+    fr: `Centro Fiscale : barème de l'assegno unico 2026`,
+  },
+  'src.adi': {
+    en: `INPS: report on the assegno di inclusione, 2026`,
+    nl: `INPS: rapport over de assegno di inclusione, 2026`,
+    fr: `INPS : rapport sur l'assegno di inclusione, 2026`,
+  },
+  'src.adiRent': {
+    en: `Brocardi: assegno di inclusione and rent, worked examples`,
+    nl: `Brocardi: assegno di inclusione en huur, uitgewerkte voorbeelden`,
+    fr: `Brocardi : assegno di inclusione et loyer, exemples chiffrés`,
+  },
+  'src.isee': {
+    en: `Informazione Fiscale: the 2026 ISEE for families`,
+    nl: `Informazione Fiscale: de ISEE 2026 voor gezinnen`,
+    fr: `Informazione Fiscale : l'ISEE 2026 des familles`,
+  },
   // Known gaps
   'gap.next': {
     en: `The 2027 budget was still in the Senate on 25 December 2026, so none of it is counted. The text passed by the Chamber would, for 2027, stretch the 33% rate to 55 000 € and raise the flat-tax limit to 100 000 € of turnover.`,
@@ -707,9 +869,39 @@ window.TAX_STRINGS = {
     fr: `Pour savoir si un indépendant est à la charge de son conjoint (seuil de 2 840,51 €), la page prend le revenu avant la cotisation INPS. Pour l'impôt fixe, les experts ne s'accordent pas : avant ou après.`,
   },
   'gap.auu': {
-    en: `The monthly child payment (assegno unico) isn't in the figures. In 2026 it goes from about 58 to 204 € a month per child under 18. The amount depends on the ISEE, which uses income from two years before, savings and property. Earning more can lower it later.`,
-    nl: `De maandelijkse kinderbijslag (assegno unico) zit niet in de cijfers. In 2026 gaat ze van ongeveer 58 tot 204 € per maand per kind onder 18. Het bedrag hangt af van de ISEE, die kijkt naar het inkomen van twee jaar eerder, spaargeld en vastgoed. Meer verdienen kan ze later verlagen.`,
-    fr: `L'allocation mensuelle pour enfants (assegno unico) n'est pas dans les chiffres. En 2026, elle va d'environ 58 à 204 € par mois et par enfant de moins de 18 ans. Le montant dépend de l'ISEE, basé sur les revenus d'il y a deux ans, l'épargne et les biens. Gagner plus peut la réduire plus tard.`,
+    en: `Every family gets at least 58.30 € a month per child of assegno unico (17.40 € more from the third child, 150 € more per family from the fourth). No raise takes that away, so it isn't added to your net pay here. Your household really has that much more. Babies under 1, children aged 1 to 3 in large families, disabled children and mothers under 21 get extra, which isn't counted. From 18 to 20 the benefit is about half.`,
+    nl: `Elk gezin krijgt minstens 58,30 € per maand per kind aan assegno unico (17,40 € meer vanaf het derde kind, 150 € meer per gezin vanaf het vierde). Geen opslag neemt dat weg, dus het zit hier niet in je nettoloon. Je gezin heeft in het echt zoveel meer. Voor baby's onder 1 jaar, kinderen van 1 tot 3 in grote gezinnen, kinderen met een handicap en moeders onder 21 is er extra steun, die niet meetelt. Van 18 tot 20 jaar is de bijslag ongeveer de helft.`,
+    fr: `Chaque famille touche au moins 58,30 € par mois et par enfant d'assegno unico (17,40 € de plus dès le troisième enfant, 150 € de plus par famille dès le quatrième). Aucune hausse ne les retire : ils ne sont donc pas ajoutés à votre net ici. Votre foyer a en réalité cette somme en plus. Les bébés de moins d'un an, les enfants de 1 à 3 ans des familles nombreuses, les enfants handicapés et les mères de moins de 21 ans donnent droit à un supplément, non compté. De 18 à 20 ans, l'allocation est d'environ la moitié.`,
+  },
+  'gap.benYear': {
+    en: `Both family benefits look at the ISEE, which uses income from two years before. Here we use this year's pay, as if it had not changed, and no savings or other property. So a raise usually cuts the child benefit later, not at once. We draw the child benefit as a straight line; the official table has small steps, up to 1 € a month apart.`,
+    nl: `Beide vormen van gezinssteun kijken naar de ISEE, die het inkomen van twee jaar eerder gebruikt. Hier nemen we het loon van dit jaar, alsof het niet veranderd is, en geen spaargeld of ander bezit. Een opslag verlaagt de kinderbijslag dus meestal later, niet meteen. We tekenen de kinderbijslag als een rechte lijn; de officiële tabel heeft kleine stappen, tot 1 € per maand uit elkaar.`,
+    fr: `Les deux aides aux familles regardent l'ISEE, basé sur les revenus d'il y a deux ans. Ici, nous prenons le salaire de cette année, comme s'il n'avait pas changé, sans épargne ni autre bien. Une hausse réduit donc souvent l'allocation plus tard, pas tout de suite. Nous traçons l'allocation en ligne droite ; le barème officiel a de petites marches, d'au plus 1 € par mois.`,
+  },
+  'gap.adiWho': {
+    en: `The assegno di inclusione has more conditions: five years of residence in Italy, savings under about 10 000 € for a family, no large recent car, and a plan agreed with the social services. An adult who can work must accept a suitable job offer. With a child under 3 you get up to 2 600 € a year more. If you don't meet the conditions, turn the benefits off or ignore the lowest incomes on the chart.`,
+    nl: `De assegno di inclusione heeft meer voorwaarden: vijf jaar in Italië wonen, minder dan ongeveer 10 000 € spaargeld voor een gezin, geen grote recente auto, en een plan met de sociale dienst. Een volwassene die kan werken, moet een passend jobaanbod aannemen. Met een kind onder 3 krijg je tot 2 600 € per jaar meer. Voldoe je niet, zet de steun dan uit of kijk niet naar de laagste inkomens in de grafiek.`,
+    fr: `L'assegno di inclusione a d'autres conditions : cinq ans de résidence en Italie, moins d'environ 10 000 € d'épargne pour une famille, pas de grosse voiture récente, et un parcours convenu avec les services sociaux. Un adulte qui peut travailler doit accepter une offre d'emploi convenable. Avec un enfant de moins de 3 ans, vous touchez jusqu'à 2 600 € par an de plus. Si vous ne remplissez pas ces conditions, désactivez les aides ou ignorez les revenus les plus bas du graphique.`,
+  },
+  'gap.adiStart': {
+    en: `When someone who already gets the assegno di inclusione starts a job, the first 3 000 € of gross pay a year don't count until the next ISEE. We show what is left after that. The rent part follows INPS worked examples: it stays whole up to the income limit. An OECD guide describes it as shrinking euro for euro instead.`,
+    nl: `Als iemand die de assegno di inclusione al krijgt aan een job begint, telt de eerste 3 000 € brutoloon per jaar niet mee tot de volgende ISEE. Wij tonen wat er daarna overblijft. Het huurdeel volgt uitgewerkte voorbeelden van INPS: het blijft volledig tot de inkomensgrens. Een gids van de OESO zegt dat het euro voor euro krimpt.`,
+    fr: `Quand une personne qui touche déjà l'assegno di inclusione commence un emploi, les 3 000 premiers euros bruts par an ne comptent pas jusqu'au prochain ISEE. Nous montrons ce qui reste ensuite. La part loyer suit des exemples chiffrés de l'INPS : elle reste entière jusqu'au plafond de revenu. Un guide de l'OCDE la décrit comme baissant euro pour euro.`,
+  },
+  'gap.benOut': {
+    en: `The help a family would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `De steun die een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `L'aide qu'une famille toucherait si personne ne travaillait n'est pas comptée comme reprise par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
+  },
+  'gap.flIsee': {
+    en: `Freelancers: for the family benefits we use income after the INPS contribution, and for the flat tax that is 78% of turnover minus INPS. Accountants don't all agree on this. The 20% taken off an employee's pay in the ISEE doesn't exist for a freelancer.`,
+    nl: `Zelfstandigen: voor de gezinssteun nemen we het inkomen na de INPS-bijdrage, en bij de vlaktaks is dat 78% van de omzet min INPS. Niet alle boekhouders zijn het daarover eens. De 20% die in de ISEE van een werknemersloon afgaat, bestaat niet voor een zelfstandige.`,
+    fr: `Indépendants : pour les aides aux familles, nous prenons le revenu après la cotisation INPS, soit 78% du chiffre d'affaires moins l'INPS pour l'impôt fixe. Les comptables ne sont pas tous d'accord. Les 20% retirés du salaire dans l'ISEE d'un salarié n'existent pas pour un indépendant.`,
+  },
+  'gap.mamme': {
+    en: `Help for working mothers isn't counted, because it depends on which parent earns the pay. With two children, the youngest under 10, a mother gets 720 € a year if her work income is 40 000 € or less, and nothing above. With three or more and a permanent contract, she pays no pension contribution (up to 3 000 € a year) until the end of 2026. Nursery help also drops by up to 2 100 € a year at an ISEE of 40 000 €.`,
+    nl: `Steun voor werkende moeders telt niet mee, omdat die afhangt van welke ouder het loon verdient. Met twee kinderen, het jongste onder 10, krijgt een moeder 720 € per jaar als haar inkomen uit werk 40 000 € of minder is, en niets daarboven. Met drie of meer kinderen en een vast contract betaalt ze geen pensioenbijdrage (tot 3 000 € per jaar) tot eind 2026. Ook de hulp voor de crèche daalt met tot 2 100 € per jaar bij een ISEE van 40 000 €.`,
+    fr: `L'aide aux mères qui travaillent n'est pas comptée, car elle dépend du parent qui touche le salaire. Avec deux enfants, le plus jeune de moins de 10 ans, une mère reçoit 720 € par an si son revenu du travail est de 40 000 € ou moins, et rien au-delà. Avec trois enfants ou plus et un contrat permanent, elle ne paie pas de cotisation retraite (jusqu'à 3 000 € par an) jusqu'à fin 2026. L'aide pour la crèche baisse aussi de 2 100 € par an au plus à un ISEE de 40 000 €.`,
   },
   'gap.mat': {
     en: `The employer's 0.46% for maternity was worked out from published totals. We didn't find it in an INPS circular.`,
@@ -727,9 +919,9 @@ window.TAX_STRINGS = {
     fr: `Les taux patronaux sont ceux d'un employé de bureau dans l'industrie. Le commerce, l'artisanat, l'agriculture, les banques et les emplois manuels ont d'autres taux.`,
   },
   'gap.kids': {
-    en: `Children only change the regional tax, split half and half between the parents of a couple. Not counted: the 950 € income tax discount for dependent children aged 21 or more, and for other relatives you support.`,
-    nl: `Kinderen veranderen alleen de regionale belasting, bij een koppel half om half tussen de ouders. Niet meegeteld: de korting van 950 € op de inkomstenbelasting voor kinderen ten laste van 21 jaar of ouder, en voor andere verwanten die je onderhoudt.`,
-    fr: `Les enfants ne changent que l'impôt régional, partagé moitié-moitié entre les parents d'un couple. Non comptée : la réduction de 950 € d'impôt pour enfant à charge de 21 ans ou plus, et pour les autres proches que vous aidez.`,
+    en: `In taxes, children only change the regional one, split half and half between the parents of a couple. Not counted: the 950 € income tax discount for dependent children aged 21 or more, and for other relatives you support.`,
+    nl: `Bij de belastingen veranderen kinderen alleen de regionale, bij een koppel half om half tussen de ouders. Niet meegeteld: de korting van 950 € op de inkomstenbelasting voor kinderen ten laste van 21 jaar of ouder, en voor andere verwanten die je onderhoudt.`,
+    fr: `Côté impôts, les enfants ne changent que l'impôt régional, partagé moitié-moitié entre les parents d'un couple. Non comptée : la réduction de 950 € d'impôt pour enfant à charge de 21 ans ou plus, et pour les autres proches que vous aidez.`,
   },
   'gap.comuni': {
     en: `Rates of the comuni come from the Ministry's list of December 2026. Castegnero Nanto, just merged, has two rates (0.65% and 0.75%): the higher one is used. Exemptions for only some kinds of income are ignored.`,
@@ -752,8 +944,8 @@ window.TAX_STRINGS = {
     fr: `Aucun net n'a été vérifié avec un simulateur officiel. Les résultats des salariés et de l'impôt fixe ont été comparés à des exemples chiffrés de sites de paie et de fiscalité. Le net d'un député correspond à la fiche de paie publiée par la Chambre.`,
   },
   'gap.notIncl': {
-    en: `The monthly child payment (assegno unico), bonuses taxed at a fixed rate, tax-deductible expenses and more are left out: see "What's not included" above.`,
-    nl: `De maandelijkse kinderbijslag (assegno unico), premies met een vast tarief, aftrekbare uitgaven en meer zijn weggelaten: zie "Wat niet is meegerekend" hierboven.`,
-    fr: `L'allocation mensuelle pour enfants (assegno unico), les primes à taux fixe, les dépenses déductibles et d'autres éléments sont omis : voir « Ce qui n'est pas inclus » plus haut.`,
+    en: `Smaller family benefits, bonuses taxed at a fixed rate, tax-deductible expenses and more are left out: see "What's not included" above.`,
+    nl: `Kleinere gezinssteun, premies met een vast tarief, aftrekbare uitgaven en meer zijn weggelaten: zie "Wat niet is meegerekend" hierboven.`,
+    fr: `Les petites aides aux familles, les primes à taux fixe, les dépenses déductibles et d'autres éléments sont omis : voir « Ce qui n'est pas inclus » plus haut.`,
   },
 };

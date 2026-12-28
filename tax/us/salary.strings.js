@@ -14,7 +14,6 @@ window.TAX_STRINGS = {
     nl: `Gehuwd, met één gezamenlijke belastingaangifte: één federale en één aangifte voor de staat voor jullie beiden. Social Security en Medicare betaalt elk nog apart, op het eigen inkomen.`,
     fr: `Mariés, avec une seule déclaration d'impôt commune : une déclaration fédérale et une pour l'État, pour vous deux. Social Security et Medicare restent payés par chacun sur ses propres revenus.`,
   },
-  includePa: { en: `Count the Earned Income Tax Credit`, nl: `Earned Income Tax Credit meetellen`, fr: `Compter l'Earned Income Tax Credit` },
   commune: { en: `State or city`, nl: `Staat of stad`, fr: `État ou ville` },
   searchCommune: { en: `Search a state, county or city`, nl: `Zoek een staat, county of stad`, fr: `Rechercher un État, un comté ou une ville` },
   searchN: { en: n => `Search ${n} states and local taxes`, nl: n => `Zoek in ${n} staten en lokale belastingen`, fr: n => `Rechercher parmi ${n} États et impôts locaux` },
@@ -263,9 +262,219 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
   },
   'zoneBody.eitc': {
-    en: (z, max, rate, fl) => `The Earned Income Tax Credit is extra money for people with low pay, up to ${max} a year for your household. In this zone, each extra dollar takes away ${rate} of a dollar from it, on top of ${fl ? 'self-employment tax' : 'Social Security and Medicare'} and any income tax. At ${z.to} the credit is gone and the rate drops back to ${z.after}.`,
-    nl: (z, max, rate, fl) => `De Earned Income Tax Credit is extra geld voor mensen met een laag loon, tot ${max} per jaar voor jouw gezin. In deze zone kost elke extra dollar je ${rate} van dat krediet, bovenop ${fl ? 'de zelfstandigenbijdrage' : 'Social Security en Medicare'} en eventuele inkomstenbelasting. Bij ${z.to} is het krediet weg en zakt het tarief terug naar ${z.after}.`,
-    fr: (z, max, rate, fl) => `L'Earned Income Tax Credit est un complément pour les bas revenus, jusqu'à ${max} par an pour votre foyer. Dans cette zone, chaque dollar en plus en retire ${rate}, en plus de ${fl ? 'la cotisation d\'indépendant' : 'Social Security et Medicare'} et de l'impôt éventuel. À ${z.to}, le crédit a disparu et le taux redescend à ${z.after}.`,
+    en: (z, max, rate, fl, st, more) => `The Earned Income Tax Credit is extra money for people with low pay, up to ${max} a year for your household. In this zone, each extra dollar takes away ${rate} of a dollar from it, on top of ${fl ? 'self-employment tax' : 'Social Security and Medicare'} and any income tax. ${st ? `${st} adds a credit of its own that shrinks with it, up to ${more} more. ` : ''}At ${z.to} the credit is gone and the rate drops back to ${z.after}.`,
+    nl: (z, max, rate, fl, st, more) => `De Earned Income Tax Credit is extra geld voor mensen met een laag loon, tot ${max} per jaar voor jouw gezin. In deze zone kost elke extra dollar je ${rate} van dat krediet, bovenop ${fl ? 'de zelfstandigenbijdrage' : 'Social Security en Medicare'} en eventuele inkomstenbelasting. ${st ? `${st} geeft een eigen krediet dat mee krimpt, tot ${more} extra. ` : ''}Bij ${z.to} is het krediet weg en zakt het tarief terug naar ${z.after}.`,
+    fr: (z, max, rate, fl, st, more) => `L'Earned Income Tax Credit est un complément pour les bas revenus, jusqu'à ${max} par an pour votre foyer. Dans cette zone, chaque dollar en plus en retire ${rate}, en plus de ${fl ? 'la cotisation d\'indépendant' : 'Social Security et Medicare'} et de l'impôt éventuel. ${st ? `Cet État (${st}) ajoute son propre crédit, qui baisse en même temps, jusqu'à ${more} de plus. ` : ''}À ${z.to}, le crédit a disparu et le taux redescend à ${z.after}.`,
+  },
+  'zone.snap': {
+    en: `SNAP taken back`,
+    nl: `SNAP valt weg`,
+    fr: `SNAP retiré`,
+  },
+  'zoneTitle.snap': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.snap': {
+    en: (z, max, lo, hi) => `SNAP (food stamps) pays part of your groceries, up to ${max} a month for your household. In this zone each extra dollar of pay takes away ${lo} to ${hi} cents of it. That comes on top of the taxes and of any tax credit that shrinks at the same time, so a raise leaves you little. At its worst here, ${z.peak} of a raise is lost.`,
+    nl: (z, max, lo, hi) => `SNAP (voedselbonnen) betaalt een deel van je boodschappen, tot ${max} per maand voor je gezin. In deze zone kost elke extra dollar loon je er ${lo} tot ${hi} cent van. Dat komt bovenop de belastingen en de belastingkredieten die tegelijk krimpen, dus een opslag levert je weinig op. Op het ergste punt hier ben je ${z.peak} van een opslag kwijt.`,
+    fr: (z, max, lo, hi) => `SNAP (aide alimentaire) paie une partie de vos courses, jusqu'à ${max} par mois pour votre foyer. Dans cette zone, chaque dollar de salaire en plus en retire ${lo} à ${hi} cents. Cela s'ajoute aux impôts et aux crédits d'impôt qui baissent en même temps : une augmentation vous rapporte donc peu. Au pire ici, ${z.peak} d'une augmentation est perdu.`,
+  },
+  'zone.snapRent': {
+    en: `SNAP shrinks faster`,
+    nl: `SNAP daalt sneller`,
+    fr: `SNAP baisse plus vite`,
+  },
+  'zoneTitle.snapRent': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.snapRent': {
+    en: (z, lo, hi) => `SNAP helps with rent and utilities that cost more than half of your counted pay. Up to here that help was at its maximum. From here on it shrinks when you earn more, so each extra dollar costs ${hi} cents of SNAP instead of ${lo}.`,
+    nl: (z, lo, hi) => `SNAP helpt met huur en energie die meer kosten dan de helft van je meegetelde loon. Tot hier zat die hulp aan haar maximum. Vanaf hier krimpt ze als je meer verdient, dus elke extra dollar kost je ${hi} cent SNAP in plaats van ${lo}.`,
+    fr: (z, lo, hi) => `SNAP aide pour le loyer et l'énergie qui dépassent la moitié de votre salaire pris en compte. Jusqu'ici, cette aide était à son maximum. À partir d'ici, elle baisse quand vous gagnez plus : chaque dollar en plus coûte ${hi} cents de SNAP au lieu de ${lo}.`,
+  },
+  'zone.snapEnd': {
+    en: `SNAP pay limit`,
+    nl: `Loongrens van SNAP`,
+    fr: `Limite de SNAP`,
+  },
+  'zoneTitle.snapEnd': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.snapEnd': {
+    en: (z, loss, lim, fpl, st) => `In ${st}, SNAP stops when the household earns more than ${lim} a year (${fpl} of the poverty line). One dollar more and you lose the rest at once: ${loss} a year.`,
+    nl: (z, loss, lim, fpl, st) => `In ${st} stopt SNAP als het gezin meer dan ${lim} per jaar verdient (${fpl} van de armoedegrens). Eén dollar meer en je verliest de rest in één keer: ${loss} per jaar.`,
+    fr: (z, loss, lim, fpl, st) => `Dans cet État (${st}), SNAP s'arrête quand le foyer gagne plus de ${lim} par an (${fpl} du seuil de pauvreté). Un dollar de plus et vous perdez le reste d'un coup : ${loss} par an.`,
+  },
+  'zone.stCr': {
+    en: `State credit taken back`,
+    nl: `Staatskrediet valt weg`,
+    fr: `Crédit de l'État retiré`,
+  },
+  'zoneTitle.stCr': {
+    en: z => `What shrinks between ${z.from} and ${z.to}?`,
+    nl: z => `Wat krimpt er tussen ${z.from} en ${z.to}?`,
+    fr: z => `Qu'est-ce qui baisse entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.stCr': {
+    en: (z, st, max, rate) => `${st} pays its own tax credit to households with low pay, up to ${max} a year for yours. In this zone it shrinks by ${rate} of each extra dollar.`,
+    nl: (z, st, max, rate) => `${st} betaalt een eigen belastingkrediet aan gezinnen met een laag loon, tot ${max} per jaar voor dat van jou. In deze zone krimpt het met ${rate} van elke extra dollar.`,
+    fr: (z, st, max, rate) => `Cet État (${st}) verse son propre crédit d'impôt aux foyers à bas salaire, jusqu'à ${max} par an pour le vôtre. Dans cette zone, il baisse de ${rate} de chaque dollar en plus.`,
+  },
+  'zone.stCut': {
+    en: `State credit drops`,
+    nl: `Staatskrediet daalt`,
+    fr: `Crédit de l'État en baisse`,
+  },
+  'zoneTitle.stCut': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.stCut': {
+    en: (z, loss, st, lim) => `${st} pays its own credits to families. Once your household passes ${lim} a year, ${loss} a year of that is gone at once.`,
+    nl: (z, loss, st, lim) => `${st} betaalt eigen kredieten aan gezinnen. Zodra je gezin boven ${lim} per jaar komt, valt daar in één keer ${loss} per jaar van weg.`,
+    fr: (z, loss, st, lim) => `Cet État (${st}) verse ses propres crédits aux familles. Dès que votre foyer dépasse ${lim} par an, ${loss} par an disparaissent d'un coup.`,
+  },
+  'zone.hcFree': {
+    en: `Free cover ends`,
+    nl: `Gratis dekking stopt`,
+    fr: `Fin de la couverture gratuite`,
+  },
+  'zoneTitle.hcFree': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.hcFree': {
+    en: (z, loss, lim, st, gap) => `In ${st}, adults in your household get free health cover up to ${lim} a year. One dollar more and it ends. ${gap ? `Help with buying your own plan only starts at ${gap} a year, so in between you pay the full price` : 'You then have to pay part of the premium yourself'}: about ${loss} a year.`,
+    nl: (z, loss, lim, st, gap) => `In ${st} zijn de volwassenen in je gezin gratis verzekerd tot ${lim} per jaar. Eén dollar meer en dat stopt. ${gap ? `Steun om zelf een verzekering te kopen begint pas bij ${gap} per jaar, dus daartussen betaal je de volle prijs` : 'Je moet dan een deel van de premie zelf betalen'}: ongeveer ${loss} per jaar.`,
+    fr: (z, loss, lim, st, gap) => `Dans cet État (${st}), les adultes de votre foyer sont couverts gratuitement jusqu'à ${lim} par an. Un dollar de plus et c'est fini. ${gap ? `L'aide pour acheter une assurance ne commence qu'à ${gap} par an : entre les deux, vous payez le prix entier` : 'Vous devez alors payer une partie de la prime'}, environ ${loss} par an.`,
+  },
+  'zone.hcStart': {
+    en: `Premium credit starts`,
+    nl: `Premiekrediet begint`,
+    fr: `Début du crédit de prime`,
+  },
+  'zoneTitle.hcStart': {
+    en: z => `Why does the rate dip at ${z.from}?`,
+    nl: z => `Waarom zakt het tarief bij ${z.from}?`,
+    fr: z => `Pourquoi le taux chute-t-il à ${z.from} ?`,
+  },
+  'zoneBody.hcStart': {
+    en: (z, gain, lim, st) => `${st} doesn't give free cover to most working adults, and below the poverty line the federal credit isn't paid either. Once your household earns ${lim} a year, the credit pays most of the premium. Passing this point brings you about ${gain} a year.`,
+    nl: (z, gain, lim, st) => `${st} geeft de meeste werkende volwassenen geen gratis dekking, en onder de armoedegrens krijg je ook het federale krediet niet. Zodra je gezin ${lim} per jaar verdient, betaalt het krediet het grootste deel van de premie. Voorbij dit punt win je ongeveer ${gain} per jaar.`,
+    fr: (z, gain, lim, st) => `Cet État (${st}) ne couvre pas gratuitement la plupart des adultes qui travaillent, et sous le seuil de pauvreté le crédit fédéral n'est pas versé non plus. Dès que votre foyer gagne ${lim} par an, le crédit paie la plus grande partie de la prime. Passer ce point vous rapporte environ ${gain} par an.`,
+  },
+  'zone.hc': {
+    en: `Premium credit shrinks`,
+    nl: `Premiekrediet krimpt`,
+    fr: `Crédit de prime en baisse`,
+  },
+  'zoneTitle.hc': {
+    en: z => `Why so high between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom zo hoog tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi si élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.hc': {
+    en: (z, lo, hi, st, code) => `${code === 'MN' ? 'Adults first pay a small monthly premium to MinnesotaCare. Then you' : 'You'} buy your own health insurance here, and a federal credit pays part of the premium. The more you earn, the more you pay yourself: from ${lo} of your income to ${hi}. ${code === 'NM' ? 'New Mexico adds money of its own, so you pay less than elsewhere. ' : ''}Each raise therefore makes your insurance dearer too.`,
+    nl: (z, lo, hi, st, code) => `${code === 'MN' ? 'Volwassenen betalen eerst een kleine maandpremie aan MinnesotaCare. Daarna koop je' : 'Je koopt'} hier zelf je ziekteverzekering, en een federaal krediet betaalt een deel van de premie. Hoe meer je verdient, hoe meer je zelf betaalt: van ${lo} van je inkomen tot ${hi}. ${code === 'NM' ? 'New Mexico legt zelf geld bij, dus je betaalt minder dan elders. ' : ''}Elke opslag maakt je verzekering dus ook duurder.`,
+    fr: (z, lo, hi, st, code) => `${code === 'MN' ? 'Les adultes paient d\'abord une petite prime mensuelle à MinnesotaCare. Ensuite, vous' : 'Vous'} achetez ici vous-même votre assurance santé, et un crédit fédéral paie une partie de la prime. Plus vous gagnez, plus vous payez : de ${lo} de votre revenu à ${hi}. ${code === 'NM' ? 'Le Nouveau-Mexique ajoute son propre argent, vous payez donc moins qu\'ailleurs. ' : ''}Chaque augmentation rend donc aussi votre assurance plus chère.`,
+  },
+  'zone.hcFlat': {
+    en: `Your premium share levels off`,
+    nl: `Je premiedeel stijgt niet meer`,
+    fr: `Votre part de prime se stabilise`,
+  },
+  'zoneTitle.hcFlat': {
+    en: z => `Why does the rate drop at ${z.from}?`,
+    nl: z => `Waarom daalt het tarief bij ${z.from}?`,
+    fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.hcFlat': {
+    en: (z, share, nm) => `Up to here, a raise made you pay a bigger share of your whole income for health insurance. ${nm ? `From here on (3 times the poverty line, ${share} of your income) that share grows more slowly.` : `From here on (3 times the poverty line) that share stays at ${share}, so a raise costs you less.`}`,
+    nl: (z, share, nm) => `Tot hier betaalde je na een opslag een groter deel van je hele inkomen aan ziekteverzekering. ${nm ? `Vanaf hier (3 keer de armoedegrens, ${share} van je inkomen) groeit dat deel trager.` : `Vanaf hier (3 keer de armoedegrens) blijft dat deel op ${share}, dus een opslag kost je minder.`}`,
+    fr: (z, share, nm) => `Jusqu'ici, une augmentation vous faisait payer une plus grande part de tout votre revenu pour l'assurance santé. ${nm ? `À partir d'ici (3 fois le seuil de pauvreté, ${share} de votre revenu), cette part grandit moins vite.` : `À partir d'ici (3 fois le seuil de pauvreté), cette part reste à ${share} : une augmentation vous coûte donc moins.`}`,
+  },
+  'zone.hcMn': {
+    en: `MinnesotaCare ends`,
+    nl: `MinnesotaCare stopt`,
+    fr: `Fin de MinnesotaCare`,
+  },
+  'zoneTitle.hcMn': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.hcMn': {
+    en: (z, loss, lim) => `Adults can stay on MinnesotaCare, with its small premium, up to ${lim} of household income a year. Above that you buy a plan on the Marketplace. Even with the federal credit, that costs you about ${loss} a year more.`,
+    nl: (z, loss, lim) => `Volwassenen kunnen bij MinnesotaCare blijven, met zijn kleine premie, tot ${lim} gezinsinkomen per jaar. Daarboven koop je een verzekering op de Marketplace. Zelfs met het federale krediet kost dat je ongeveer ${loss} per jaar extra.`,
+    fr: (z, loss, lim) => `Les adultes peuvent rester à MinnesotaCare, avec sa petite prime, jusqu'à ${lim} de revenus du foyer par an. Au-dessus, vous achetez une assurance sur la Marketplace. Même avec le crédit fédéral, cela vous coûte environ ${loss} de plus par an.`,
+  },
+  'zone.hcOwn': {
+    en: `Premium share jumps`,
+    nl: `Je premiedeel springt omhoog`,
+    fr: `Votre part de prime bondit`,
+  },
+  'zoneTitle.hcOwn': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.hcOwn': {
+    en: (z, loss, lim, a, b) => `Above ${lim} a year (133% of the poverty line for your household), you must pay ${b} of your whole income for health insurance instead of ${a}. One dollar more costs you about ${loss} a year.`,
+    nl: (z, loss, lim, a, b) => `Boven ${lim} per jaar (133% van de armoedegrens voor jouw gezin) moet je ${b} van je hele inkomen aan ziekteverzekering betalen in plaats van ${a}. Eén dollar meer kost je ongeveer ${loss} per jaar.`,
+    fr: (z, loss, lim, a, b) => `Au-dessus de ${lim} par an (133% du seuil de pauvreté pour votre foyer), vous devez payer ${b} de tout votre revenu pour l'assurance santé au lieu de ${a}. Un dollar de plus vous coûte environ ${loss} par an.`,
+  },
+  'zone.hcFull': {
+    en: `Credit gone for adults`,
+    nl: `Krediet weg voor volwassenen`,
+    fr: `Crédit fini pour les adultes`,
+  },
+  'zoneTitle.hcFull': {
+    en: z => `Why does the rate drop at ${z.from}?`,
+    nl: z => `Waarom daalt het tarief bij ${z.from}?`,
+    fr: z => `Pourquoi le taux baisse-t-il à ${z.from} ?`,
+  },
+  'zoneBody.hcFull': {
+    en: (z, prem, st) => `From here on the adults in your household pay their full premium themselves, about ${prem} a year, so a raise can't take away more of the credit. In ${st}, the children still have free or almost free cover.`,
+    nl: (z, prem, st) => `Vanaf hier betalen de volwassenen in je gezin hun volle premie zelf, ongeveer ${prem} per jaar. Een opslag kan dus niet nog meer krediet wegnemen. In ${st} zijn de kinderen nog gratis of bijna gratis verzekerd.`,
+    fr: (z, prem, st) => `À partir d'ici, les adultes de votre foyer paient eux-mêmes leur prime entière, environ ${prem} par an : une augmentation ne peut plus réduire le crédit. Dans cet État (${st}), les enfants sont encore couverts gratuitement ou presque.`,
+  },
+  'zone.hcEnd': {
+    en: `Premium credit lost`,
+    nl: `Premiekrediet weg`,
+    fr: `Crédit de prime perdu`,
+  },
+  'zoneTitle.hcEnd': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.hcEnd': {
+    en: (z, loss, lim) => `Above ${lim} a year (4 times the poverty line for your household), the federal credit for health insurance stops at once. You pay the full premium, so one dollar more costs you about ${loss} a year. From 2021 to 2025 this limit was lifted, but that ended.`,
+    nl: (z, loss, lim) => `Boven ${lim} per jaar (4 keer de armoedegrens voor jouw gezin) stopt het federale krediet voor ziekteverzekering in één keer. Je betaalt de volle premie, dus één dollar meer kost je ongeveer ${loss} per jaar. Van 2021 tot 2025 gold deze grens niet, maar dat is voorbij.`,
+    fr: (z, loss, lim) => `Au-dessus de ${lim} par an (4 fois le seuil de pauvreté pour votre foyer), le crédit fédéral pour l'assurance santé s'arrête d'un coup. Vous payez la prime entière : un dollar de plus vous coûte environ ${loss} par an. De 2021 à 2025, cette limite était levée, mais c'est terminé.`,
+  },
+  'zone.hcKids': {
+    en: `Children's cover ends`,
+    nl: `Dekking kinderen stopt`,
+    fr: `Fin de la couverture enfants`,
+  },
+  'zoneTitle.hcKids': {
+    en: z => `Why the peak at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.hcKids': {
+    en: (z, loss, lim, st) => `In ${st}, children are covered by Medicaid or CHIP up to ${lim} of household income a year. Above that they join your own plan, which costs you about ${loss} a year more.`,
+    nl: (z, loss, lim, st) => `In ${st} zijn kinderen verzekerd via Medicaid of CHIP tot ${lim} gezinsinkomen per jaar. Daarboven komen ze op je eigen verzekering, en dat kost je ongeveer ${loss} per jaar extra.`,
+    fr: (z, loss, lim, st) => `Dans cet État (${st}), Medicaid ou CHIP couvre les enfants jusqu'à ${lim} de revenus du foyer par an. Au-dessus, ils passent sur votre propre assurance, ce qui vous coûte environ ${loss} de plus par an.`,
   },
   'zone.actcMax': { en: `Child credit paid in full`, nl: `Kinderkrediet volledig`, fr: `Crédit enfants complet` },
   'zoneTitle.actcMax': {
@@ -434,9 +643,9 @@ window.TAX_STRINGS = {
     fr: `Votre bénéfice moins la moitié de la cotisation d'indépendant, moins la déduction forfaitaire, moins 20% du bénéfice. Pour un couple marié, le salaire du partenaire s'ajoute.`,
   },
   'f.tip.net': {
-    en: calc => `What you keep over the year${calc}: your turnover, minus self-employment tax, minus federal, state and local income tax, plus the credits paid to you. Health insurance still has to come out of it.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}: je omzet, min de zelfstandigenbijdrage, min de federale, staats- en lokale inkomstenbelasting, plus de kredieten die je uitbetaald krijgt. Je ziekteverzekering moet je er nog van betalen.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc} : votre chiffre d'affaires, moins la cotisation d'indépendant, moins les impôts fédéral, d'État et local, plus les crédits qui vous sont versés. L'assurance santé reste à payer avec.`,
+    en: calc => `What you keep over the year${calc}: your turnover, minus self-employment tax, minus federal, state and local income tax, plus the tax credits, SNAP and help with health insurance you get. That last one goes to the insurer. The full price of the insurance still has to come out of this amount.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}: je omzet, min de zelfstandigenbijdrage, min de federale, staats- en lokale inkomstenbelasting, plus de belastingkredieten, SNAP en steun voor ziekteverzekering die je krijgt. Die laatste gaat naar de verzekeraar. De volle prijs van de verzekering moet nog van dit bedrag af.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc} : votre chiffre d'affaires, moins la cotisation d'indépendant, moins les impôts fédéral, d'État et local, plus les crédits d'impôt, SNAP et l'aide à l'assurance santé que vous recevez. Cette dernière va à l'assureur. Le prix entier de l'assurance reste à payer avec ce montant.`,
   },
   'f.tip.yoursVat': {
     en: `What you keep, minus the sales tax on everything you buy with it.`,
@@ -466,9 +675,53 @@ window.TAX_STRINGS = {
   'comp.eitc': { en: `Earned Income Tax Credit`, nl: `Earned Income Tax Credit`, fr: `Earned Income Tax Credit` },
   'comp.st': { en: `State income tax`, nl: `Inkomstenbelasting van de staat`, fr: `Impôt de l'État` },
   'comp.loc': { en: `Local income tax`, nl: `Lokale inkomstenbelasting`, fr: `Impôt local sur le revenu` },
-  crReceived: { en: `+ Refundable credits, paid by the IRS`, nl: `+ Terugbetaalbare kredieten, betaald door de IRS`, fr: `+ Crédits remboursables, versés par l'IRS` },
+  crReceived: {
+    en: `+ Tax credits paid out to you`,
+    nl: `+ Belastingkredieten die je uitbetaald krijgt`,
+    fr: `+ Crédits d'impôt qui vous sont versés`,
+  },
   crLost: { en: `Refundable credits your pay costs the household`, nl: `Kredieten die je loon het gezin kost`, fr: `Crédits que votre salaire fait perdre au foyer` },
   crLostShort: { en: `Refundable credits lost`, nl: `Verloren kredieten`, fr: `Crédits perdus` },
+  'comp.snap': {
+    en: `SNAP (food stamps)`,
+    nl: `SNAP (voedselbonnen)`,
+    fr: `SNAP (aide alimentaire)`,
+  },
+  'comp.hc': {
+    en: `Help with health insurance`,
+    nl: `Steun voor ziekteverzekering`,
+    fr: `Aide à l'assurance santé`,
+  },
+  snapReceived: {
+    en: `+ SNAP (food stamps)`,
+    nl: `+ SNAP (voedselbonnen)`,
+    fr: `+ SNAP (aide alimentaire)`,
+  },
+  snapLost: {
+    en: `SNAP your pay costs the household`,
+    nl: `SNAP die je loon het gezin kost`,
+    fr: `SNAP que votre salaire fait perdre au foyer`,
+  },
+  hcReceived: {
+    en: `+ Help with health insurance`,
+    nl: `+ Steun voor ziekteverzekering`,
+    fr: `+ Aide à l'assurance santé`,
+  },
+  hcLost: {
+    en: `Health insurance help your pay costs the household`,
+    nl: `Steun voor ziekteverzekering die je loon het gezin kost`,
+    fr: `Aide à l'assurance santé que votre salaire fait perdre au foyer`,
+  },
+  'opt.ownPlan': {
+    en: `I buy my own health insurance`,
+    nl: `Ik koop zelf mijn ziekteverzekering`,
+    fr: `J'achète moi-même mon assurance santé`,
+  },
+  'opt.noPlan': {
+    en: `No health plan from an employer`,
+    nl: `Geen ziekteverzekering via een werkgever`,
+    fr: `Pas d'assurance santé par un employeur`,
+  },
   'bd.futa': { en: `Federal unemployment tax (FUTA)`, nl: `Federale werkloosheidsbijdrage (FUTA)`, fr: `Taxe fédérale chômage (FUTA)` },
   'bd.addl': { en: `Additional Medicare tax`, nl: `Extra Medicare-belasting`, fr: `Medicare supplémentaire` },
   'bd.sd': { en: `Standard deduction`, nl: `Standaardaftrek`, fr: `Déduction forfaitaire` },
@@ -496,9 +749,9 @@ window.TAX_STRINGS = {
     fr: `Un couple marié fait une seule déclaration d'impôt commune. La déduction forfaitaire et presque toutes les tranches sont deux fois plus grandes, et les crédits pour enfants et l'EITC regardent le revenu total du couple. Avec un seul revenu, l'impôt baisse beaucoup. Avec deux, votre premier dollar est imposé par-dessus le salaire de votre partenaire. Ici, votre impôt est ce que paie le foyer moins ce qu'il paierait si vous ne gagniez rien. Un parent non marié qui élève seul ses enfants déclare comme « head of household », avec ses propres montants.`,
   },
   'tip.paToggle': {
-    en: `Extra money from the federal government for people with low or middle pay, paid with the tax refund. It grows with each dollar you earn, up to a maximum. Above a certain income, it shrinks by 7.65% to 21.06% of each extra dollar. Calculated for someone who works and qualifies (aged 25 to 64 if no children) and has no income from savings or investments.`,
-    nl: `Extra geld van de federale overheid voor mensen met een laag of middelhoog loon, uitbetaald met de belastingteruggave. Het groeit met elke dollar die je verdient, tot een maximum. Boven een bepaald inkomen krimpt het met 7,65% tot 21,06% van elke extra dollar. Berekend voor wie werkt en er recht op heeft (25 tot 64 jaar als er geen kinderen zijn) en geen inkomen uit spaargeld of beleggingen heeft.`,
-    fr: `Un complément versé par l'État fédéral aux revenus modestes et moyens, payé avec le remboursement d'impôt. Il grandit avec chaque dollar gagné, jusqu'à un maximum. Au-delà d'un certain revenu, il diminue de 7,65% à 21,06% de chaque dollar en plus. Calculé pour une personne qui travaille et y a droit (25 à 64 ans sans enfant) et sans revenus d'épargne ou de placements.`,
+    en: `Counts the help that shrinks as pay grows: the Earned Income Tax Credit (EITC), the credits your state adds to it, SNAP (food stamps) and, if you buy your own health insurance, help with the premium. Calculated for a tenant who is a citizen, works, is aged 25 to 59, has little savings and children aged 6 to 11. You have to apply for SNAP and health help. The credits come with your tax return.`,
+    nl: `Telt de steun mee die krimpt als het loon stijgt: de Earned Income Tax Credit (EITC), de kredieten die je staat daarbij doet, SNAP (voedselbonnen) en, als je zelf je ziekteverzekering koopt, steun voor de premie. Berekend voor een huurder die staatsburger is, werkt, 25 tot 59 jaar oud is, weinig spaargeld heeft en kinderen van 6 tot 11 jaar. SNAP en steun voor de ziekteverzekering moet je aanvragen. De kredieten komen met je belastingaangifte.`,
+    fr: `Compte les aides qui baissent quand le salaire monte : l'Earned Income Tax Credit (EITC), les crédits que votre État y ajoute, SNAP (aide alimentaire) et, si vous achetez vous-même votre assurance santé, l'aide pour la prime. Calculé pour un locataire de nationalité américaine, qui travaille, a de 25 à 59 ans, peu d'épargne et des enfants de 6 à 11 ans. SNAP et l'aide santé se demandent. Les crédits viennent avec la déclaration d'impôt.`,
   },
   'tip.costShort': { en: `What your employer pays in total: your gross salary plus its own share of Social Security, Medicare and the federal unemployment tax (FUTA).`, nl: `Wat je werkgever in totaal betaalt: je brutoloon plus zijn eigen deel van Social Security, Medicare en de federale werkloosheidsbijdrage (FUTA).`, fr: `Ce que votre employeur paie au total : votre salaire brut plus sa propre part de Social Security, Medicare et taxe fédérale chômage (FUTA).` },
   'tip.er': {
@@ -565,11 +818,100 @@ window.TAX_STRINGS = {
     fr: `Vous les recevez même sans impôt à payer. Le crédit pour enfants est de 2 200 $ par enfant de moins de 17 ans. S'il dépasse votre impôt, jusqu'à 1 700 $ par enfant vous sont versés, calculés à 15% de votre salaire au-delà de 2 500 $. Il baisse de 50 $ pour chaque tranche de 1 000 $ de revenu au-delà de 200 000 $ (400 000 $ pour un couple marié). L'Earned Income Tax Credit ajoute jusqu'à 664 $ sans enfant, et jusqu'à 8 231 $ avec trois.`,
   },
   'tip.actc': { en: `Refundable child tax credit`, nl: `Terugbetaalbaar kinderkrediet`, fr: `Crédit pour enfants remboursable` },
-  'tip.refund': { en: `Paid by the IRS`, nl: `Betaald door de IRS`, fr: `Versé par l'IRS` },
+  'tip.refund': {
+    en: `Paid with your tax refund`,
+    nl: `Betaald met je belastingteruggave`,
+    fr: `Versé avec le remboursement d'impôt`,
+  },
   'tip.crM': {
-    en: `We assume every child is under 17 and has a Social Security number. The $500 credit for other people you support and the states' own EITCs are not counted.`,
-    nl: `We gaan ervan uit dat elk kind jonger is dan 17 en een Social Security-nummer heeft. Het krediet van $ 500 voor andere personen die je onderhoudt en de eigen EITC's van de staten tellen niet mee.`,
-    fr: `Nous supposons que chaque enfant a moins de 17 ans et un numéro de Social Security. Le crédit de 500 $ pour les autres personnes à votre charge et les EITC propres aux États ne sont pas comptés.`,
+    en: `We assume every child is aged 6 to 11 and has a Social Security number. The $500 credit for other people you support is not counted.`,
+    nl: `We gaan ervan uit dat elk kind 6 tot 11 jaar oud is en een Social Security-nummer heeft. Het krediet van $ 500 voor andere personen die je onderhoudt telt niet mee.`,
+    fr: `Nous supposons que chaque enfant a de 6 à 11 ans et un numéro de Social Security. Le crédit de 500 $ pour les autres personnes à votre charge n'est pas compté.`,
+  },
+  'tip.scRefund': {
+    en: (st) => `${st}: EITC and child credits`,
+    nl: (st) => `${st}: EITC en kinderkredieten`,
+    fr: (st) => `${st} : EITC et crédits pour enfants`,
+  },
+  'tip.scOff': {
+    en: `State EITC and child credits`,
+    nl: `EITC en kinderkredieten van de staat`,
+    fr: `EITC et crédits pour enfants de l'État`,
+  },
+  'tip.benYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'tip.snap': {
+    en: `Money for groceries on a payment card, for households with low income. It starts from a maximum for your household size. SNAP takes 20% off your pay, then a fixed amount, then part of your rent and utilities. For each dollar left, the benefit drops by 30 cents. Above your state's pay limit you get nothing.`,
+    nl: `Geld voor boodschappen op een betaalkaart, voor gezinnen met een laag inkomen. Het vertrekt van een maximum voor de grootte van je gezin. SNAP haalt 20% van je loon af, dan een vast bedrag, dan een deel van je huur en energie. Per dollar die overblijft daalt de steun met 30 cent. Boven de loongrens van je staat krijg je niets.`,
+    fr: `De l'argent pour les courses sur une carte de paiement, pour les foyers à faible revenu. On part d'un maximum selon la taille du foyer. SNAP retire 20% de votre salaire, puis un montant fixe, puis une partie du loyer et de l'énergie. Pour chaque dollar qui reste, l'aide baisse de 30 cents. Au-dessus de la limite de salaire de votre État, vous ne touchez rien.`,
+  },
+  'tip.snapM': {
+    en: `Amounts in force from October 2026. We count SNAP as money, because it pays for groceries you would buy anyway. About 88% of the people who qualified got it in 2022.`,
+    nl: `Bedragen vanaf oktober 2026. We tellen SNAP als geld, omdat het boodschappen betaalt die je anders ook zou kopen. Ongeveer 88% van wie er recht op had, kreeg het in 2022.`,
+    fr: `Montants en vigueur depuis octobre 2026. Nous comptons SNAP comme de l'argent, car il paie des courses que vous feriez de toute façon. Environ 88% des personnes qui y avaient droit l'ont reçu en 2022.`,
+  },
+  'tip.snapMax': {
+    en: `Maximum for your household, per month`,
+    nl: `Maximum voor je gezin, per maand`,
+    fr: `Maximum pour votre foyer, par mois`,
+  },
+  'tip.snapNet': {
+    en: `Pay that counts, per month`,
+    nl: `Loon dat meetelt, per maand`,
+    fr: `Salaire pris en compte, par mois`,
+  },
+  'tip.snapLimit': {
+    en: `Gross pay limit in your state, per month`,
+    nl: `Brutoloongrens in je staat, per maand`,
+    fr: `Limite de salaire brut dans votre État, par mois`,
+  },
+  'tip.snapMonth': {
+    en: `SNAP per month`,
+    nl: `SNAP per maand`,
+    fr: `SNAP par mois`,
+  },
+  'tip.hc': {
+    en: `Adults with very low income get free cover from Medicaid in most states, and children up to a higher income (Medicaid or CHIP). Above that, you buy a plan on the Marketplace and a federal tax credit pays part of the premium. You pay 2.1% to 9.96% of your income, and the credit pays the rest of a standard plan. Above 4 times the poverty line the credit is gone.`,
+    nl: `Volwassenen met een heel laag inkomen zijn in de meeste staten gratis verzekerd via Medicaid, kinderen tot een hoger inkomen (Medicaid of CHIP). Daarboven koop je een verzekering op de Marketplace en betaalt een federaal belastingkrediet een deel van de premie. Jij betaalt 2,1% tot 9,96% van je inkomen, het krediet betaalt de rest van een standaardpolis. Boven 4 keer de armoedegrens is het krediet weg.`,
+    fr: `Les adultes à très faible revenu sont couverts gratuitement par Medicaid dans la plupart des États, et les enfants jusqu'à un revenu plus élevé (Medicaid ou CHIP). Au-dessus, vous achetez une assurance sur la Marketplace et un crédit d'impôt fédéral paie une partie de la prime. Vous payez de 2,1% à 9,96% de votre revenu, le crédit paie le reste d'un contrat standard. Au-delà de 4 fois le seuil de pauvreté, le crédit disparaît.`,
+  },
+  'tip.hcM': {
+    en: `This help goes to the insurer, not to your bank account. For free cover, we count what a standard plan would have cost you. We use your state's average premium for adults aged 40.`,
+    nl: `Deze steun gaat naar de verzekeraar, niet naar je rekening. Bij gratis dekking tellen we wat een standaardpolis je gekost zou hebben. We gebruiken de gemiddelde premie van je staat voor volwassenen van 40 jaar.`,
+    fr: `Cette aide va à l'assureur, pas sur votre compte. Pour une couverture gratuite, nous comptons ce qu'un contrat standard vous aurait coûté. Nous utilisons la prime moyenne de votre État pour des adultes de 40 ans.`,
+  },
+  'tip.hcFull': {
+    en: `Full price of a standard plan, per year`,
+    nl: `Volle prijs van een standaardpolis, per jaar`,
+    fr: `Prix entier d'un contrat standard, par an`,
+  },
+  'tip.hcPays': {
+    en: `What the household pays itself`,
+    nl: `Wat het gezin zelf betaalt`,
+    fr: `Ce que le foyer paie lui-même`,
+  },
+  'tip.hcHelp': {
+    en: `Paid for you, per year`,
+    nl: `Voor jou betaald, per jaar`,
+    fr: `Payé pour vous, par an`,
+  },
+  'tip.rent': {
+    en: (rent, util, cap) => `We assume a rent of ${rent} a month without utilities, for a household of your size. SNAP adds ${util} for energy and other utilities, a fixed amount set by your state. The part of this that is more than half of your counted pay raises your SNAP, up to ${cap} a month.`,
+    nl: (rent, util, cap) => `We rekenen met een huur van ${rent} per maand zonder energie, voor een gezin van jouw grootte. SNAP telt daar ${util} bij voor energie en andere vaste kosten, een vast bedrag van je staat. Het deel boven de helft van je meegetelde loon verhoogt je SNAP, tot ${cap} per maand.`,
+    fr: (rent, util, cap) => `Nous comptons un loyer de ${rent} par mois hors charges, pour un foyer de votre taille. SNAP y ajoute ${util} pour l'énergie et les autres charges, un montant fixé par votre État. La part qui dépasse la moitié de votre salaire pris en compte augmente votre SNAP, jusqu'à ${cap} par mois.`,
+  },
+  'tip.ownPlan': {
+    en: `Freelancers have no employer to insure them. With this on, we count Medicaid and the federal credit that pays part of the premium. Turn it off if your partner's employer covers your family.`,
+    nl: `Zelfstandigen hebben geen werkgever die hen verzekert. Staat dit aan, dan tellen we Medicaid mee en het federale krediet dat een deel van de premie betaalt. Zet het uit als de werkgever van je partner je gezin verzekert.`,
+    fr: `Un indépendant n'a pas d'employeur pour l'assurer. Si c'est activé, nous comptons Medicaid et le crédit fédéral qui paie une partie de la prime. Désactivez-le si l'employeur de votre partenaire assure votre famille.`,
+  },
+  'tip.noPlan': {
+    en: `Tick this if neither your employer nor your partner's offers a health plan you can afford. We then count Medicaid and the federal credit that pays part of the premium. With an affordable plan at work, you can't get the credit.`,
+    nl: `Vink dit aan als noch jouw werkgever, noch die van je partner een betaalbare ziekteverzekering aanbiedt. We tellen dan Medicaid mee en het federale krediet dat een deel van de premie betaalt. Met een betaalbare verzekering via het werk krijg je dat krediet niet.`,
+    fr: `Cochez si ni votre employeur ni celui de votre partenaire ne propose une assurance santé abordable. Nous comptons alors Medicaid et le crédit fédéral qui paie une partie de la prime. Avec une assurance abordable au travail, vous n'avez pas droit à ce crédit.`,
   },
   'tip.stShort': {
     en: `Your state's own income tax, with its 2026 rules: its tax rates, the part of income it never taxes, and the amounts it takes off per person or from the tax bill.`,
@@ -589,9 +931,9 @@ window.TAX_STRINGS = {
   'tip.stCr': { en: `Personal credits`, nl: `Persoonlijke kredieten`, fr: `Crédits personnels` },
   'tip.stTax': { en: `State income tax`, nl: `Inkomstenbelasting van de staat`, fr: `Impôt de l'État` },
   'tip.stM': {
-    en: `A single parent (head of household) is taxed here with the rates for single people. Not counted: the states' own EITCs and child credits; New York and Connecticut taking back the lower rates from high earners; Connecticut's credit for lower incomes; Missouri and Oregon letting you deduct part of your federal tax.`,
-    nl: `Een alleenstaande ouder (head of household) wordt hier belast met de tarieven voor alleenstaanden. Niet meegeteld: de eigen EITC's en kinderkredieten van de staten; New York en Connecticut die de lagere tarieven terugnemen bij hoge inkomens; het krediet voor lagere inkomens in Connecticut; Missouri en Oregon die je een deel van je federale belasting laten aftrekken.`,
-    fr: `Un parent seul (head of household) est imposé ici avec les taux des personnes seules. Non compris : les EITC et crédits pour enfants propres aux États ; New York et le Connecticut qui reprennent les taux bas aux hauts revenus ; le crédit du Connecticut pour les revenus modestes ; le Missouri et l'Oregon qui laissent déduire une partie de l'impôt fédéral.`,
+    en: `A single parent (head of household) is taxed here with the rates for single people. Not counted: New York and Connecticut taking back the lower rates from high earners; Connecticut's credit for lower incomes; Missouri and Oregon letting you deduct part of your federal tax.`,
+    nl: `Een alleenstaande ouder (head of household) wordt hier belast met de tarieven voor alleenstaanden. Niet meegeteld: New York en Connecticut die de lagere tarieven terugnemen bij hoge inkomens; het krediet voor lagere inkomens in Connecticut; Missouri en Oregon die je een deel van je federale belasting laten aftrekken.`,
+    fr: `Un parent seul (head of household) est imposé ici avec les taux des personnes seules. Non compris : New York et le Connecticut qui reprennent les taux bas aux hauts revenus ; le crédit du Connecticut pour les revenus modestes ; le Missouri et l'Oregon qui laissent déduire une partie de l'impôt fédéral.`,
   },
   'tip.loc': {
     en: `Some cities and counties also tax the income of the people who live there: New York City, Yonkers, Philadelphia, Pittsburgh, Detroit, Ohio cities, Kansas City, St. Louis, every Maryland county, Indiana counties, and Portland's Metro and preschool taxes. Pick yours in the list.`,
@@ -609,9 +951,9 @@ window.TAX_STRINGS = {
     fr: `Aux États-Unis, la taxe de vente s'ajoute en caisse. La plupart des États ne taxent pas l'alimentation, les loyers et beaucoup de services : le vrai montant est donc souvent plus bas qu'ici. Le taux est celui de l'État plus le taux local moyen, pondéré par le nombre d'habitants de chaque endroit.`,
   },
   'tip.net': {
-    en: calc => `The money that reaches your bank account over the year${calc}. It is your gross pay, minus Social Security and Medicare, minus state payroll deductions, minus federal, state and local income tax, plus the credits paid to you.`,
-    nl: calc => `Het geld dat over het jaar op je rekening komt${calc}. Het is je brutoloon, min Social Security en Medicare, min de inhoudingen van de staat, min de federale, staats- en lokale inkomstenbelasting, plus de kredieten die je uitbetaald krijgt.`,
-    fr: calc => `L'argent qui arrive sur votre compte sur l'année${calc}. C'est votre salaire brut, moins Social Security et Medicare, moins les retenues de l'État, moins les impôts fédéral, d'État et local, plus les crédits qui vous sont versés.`,
+    en: calc => `The money that reaches your bank account over the year${calc}. It is your gross pay, minus Social Security and Medicare, minus state payroll deductions, minus federal, state and local income tax, plus the tax credits and SNAP you get. If you ticked that no employer gives you a health plan, help with that insurance is in it too, and that money goes to the insurer.`,
+    nl: calc => `Het geld dat over het jaar op je rekening komt${calc}. Het is je brutoloon, min Social Security en Medicare, min de inhoudingen van de staat, min de federale, staats- en lokale inkomstenbelasting, plus de belastingkredieten en SNAP die je krijgt. Heb je aangevinkt dat geen werkgever je verzekert, dan zit ook de steun voor die verzekering erin, en dat geld gaat naar de verzekeraar.`,
+    fr: calc => `L'argent qui arrive sur votre compte sur l'année${calc}. C'est votre salaire brut, moins Social Security et Medicare, moins les retenues de l'État, moins les impôts fédéral, d'État et local, plus les crédits d'impôt et SNAP que vous recevez. Si vous avez coché qu'aucun employeur ne vous assure, l'aide pour cette assurance y est aussi, et cet argent va à l'assureur.`,
   },
 
   // Rules used
@@ -683,85 +1025,108 @@ window.TAX_STRINGS = {
     en: { h: `5 · Credits`, li: [
       `Child tax credit <span class="num">$2,200</span> per child under 17. Up to <span class="num">$1,700</span> of it is paid even with no tax due, worked out as 15% of pay above $2,500. It drops $50 for every $1,000 above $200,000 ($400,000 married).`,
       `Earned Income Tax Credit, at most <span class="num">$664 / $4,427 / $7,316 / $8,231</span> for 0 / 1 / 2 / 3+ children. It starts shrinking at $10,860 / $23,890 ($18,140 / $31,160 married) and is gone at $19,540 / $51,593 / $58,629 / $62,974.`,
+      `States with their own EITC pay a share of the federal one, for example Illinois 20% (28% with a child under 12), New York 30%, New Jersey 40%, Colorado 25%. California, Minnesota and Washington have their own formula. Child credits are counted in Minnesota (<span class="num">$1,800</span> per child), New Mexico (up to $656), New York ($500), Maine ($325) and Oklahoma ($115).`,
     ] },
     nl: { h: `5 · Kredieten`, li: [
       `Kinderkrediet <span class="num">$ 2.200</span> per kind onder 17. Tot <span class="num">$ 1.700</span> daarvan wordt ook zonder verschuldigde belasting uitbetaald, berekend als 15% van het loon boven $ 2.500. Het daalt met $ 50 voor elke $ 1.000 boven $ 200.000 ($ 400.000 gehuwd).`,
       `Earned Income Tax Credit, maximaal <span class="num">$ 664 / $ 4.427 / $ 7.316 / $ 8.231</span> voor 0 / 1 / 2 / 3+ kinderen. Het begint te krimpen vanaf $ 10.860 / $ 23.890 ($ 18.140 / $ 31.160 gehuwd) en is weg bij $ 19.540 / $ 51.593 / $ 58.629 / $ 62.974.`,
+      `Staten met een eigen EITC betalen een deel van het federale bedrag, bijvoorbeeld Illinois 20% (28% met een kind onder 12), New York 30%, New Jersey 40%, Colorado 25%. Californië, Minnesota en Washington hebben een eigen formule. Kinderkredieten tellen mee in Minnesota (<span class="num">$ 1.800</span> per kind), New Mexico (tot $ 656), New York ($ 500), Maine ($ 325) en Oklahoma ($ 115).`,
     ] },
     fr: { h: `5 · Crédits`, li: [
       `Crédit pour enfants <span class="num">2 200 $</span> par enfant de moins de 17 ans. Jusqu'à <span class="num">1 700 $</span> sont versés même sans impôt à payer, calculés à 15% du salaire au-delà de 2 500 $. Il baisse de 50 $ par tranche de 1 000 $ au-delà de 200 000 $ (400 000 $ mariés).`,
       `Earned Income Tax Credit, au plus <span class="num">664 / 4 427 / 7 316 / 8 231 $</span> pour 0 / 1 / 2 / 3+ enfants. Il commence à baisser à 10 860 / 23 890 $ (18 140 / 31 160 $ mariés) et disparaît à 19 540 / 51 593 / 58 629 / 62 974 $.`,
+      `Les États qui ont leur propre EITC versent une part du montant fédéral, par exemple l'Illinois 20% (28% avec un enfant de moins de 12 ans), New York 30%, le New Jersey 40%, le Colorado 25%. La Californie, le Minnesota et l'État de Washington ont leur propre formule. Les crédits pour enfants sont comptés dans le Minnesota (<span class="num">1 800 $</span> par enfant), au Nouveau-Mexique (jusqu'à 656 $), à New York (500 $), dans le Maine (325 $) et en Oklahoma (115 $).`,
+    ] },
+  },
+  'ref.ben': {
+    en: { h: `6 · Food and health benefits`, li: [
+      `SNAP, per month for 1 to 4 people: at most <span class="num">$306 / $562 / $808 / $1,023</span>. It drops by 30% of what is left of your pay after 20%, a fixed <span class="num">$217</span> ($229 for 4) and up to <span class="num">$769</span> of rent and utilities. Households of 1 or 2 get at least $25. Alaska and Hawaii have higher amounts.`,
+      `SNAP stops above a gross pay limit set by the state: from <span class="num">130%</span> to <span class="num">200%</span> of the poverty line ($15,960 a year for one person, $5,680 more for each extra one).`,
+      `Health cover: Medicaid is free up to <span class="num">138%</span> of the poverty line. It goes up to 200% in New York, Oregon and DC. Ten states have a lower limit, and Texas or Florida give nothing to adults without children. Children are covered up to 190% to 405%, depending on the state.`,
+      `Above that, the federal credit pays what a standard plan costs beyond <span class="num">2.1% to 9.96%</span> of your income. It ends at <span class="num">4 times</span> the 2025 poverty line: $62,600 for one person, $128,600 for four.`,
+    ] },
+    nl: { h: `6 · Steun voor voeding en gezondheid`, li: [
+      `SNAP, per maand voor 1 tot 4 personen: hoogstens <span class="num">$ 306 / $ 562 / $ 808 / $ 1.023</span>. Het daalt met 30% van wat er van je loon overblijft na 20%, een vast bedrag van <span class="num">$ 217</span> ($ 229 voor 4) en tot <span class="num">$ 769</span> aan huur en energie. Gezinnen van 1 of 2 krijgen minstens $ 25. Alaska en Hawaï hebben hogere bedragen.`,
+      `SNAP stopt boven een brutoloongrens van de staat: van <span class="num">130%</span> tot <span class="num">200%</span> van de armoedegrens ($ 15.960 per jaar voor één persoon, $ 5.680 meer per extra persoon).`,
+      `Ziekteverzekering: Medicaid is gratis tot <span class="num">138%</span> van de armoedegrens. In New York, Oregon en DC is dat tot 200%. Tien staten hebben een lagere grens, en Texas of Florida geven niets aan volwassenen zonder kinderen. Kinderen zijn gedekt tot 190% à 405%, afhankelijk van de staat.`,
+      `Daarboven betaalt het federale krediet wat een standaardpolis meer kost dan <span class="num">2,1% tot 9,96%</span> van je inkomen. Het stopt bij <span class="num">4 keer</span> de armoedegrens van 2025: $ 62.600 voor één persoon, $ 128.600 voor vier.`,
+    ] },
+    fr: { h: `6 · Aides à l'alimentation et à la santé`, li: [
+      `SNAP, par mois pour 1 à 4 personnes : au plus <span class="num">306 / 562 / 808 / 1 023 $</span>. Il baisse de 30% de ce qui reste du salaire après 20%, un montant fixe de <span class="num">217 $</span> (229 $ pour 4) et jusqu'à <span class="num">769 $</span> de loyer et d'énergie. Les foyers de 1 ou 2 reçoivent au moins 25 $. L'Alaska et Hawaï ont des montants plus élevés.`,
+      `SNAP s'arrête au-dessus d'une limite de salaire brut fixée par l'État : de <span class="num">130%</span> à <span class="num">200%</span> du seuil de pauvreté (15 960 $ par an pour une personne, 5 680 $ de plus par personne en plus).`,
+      `Assurance santé : Medicaid est gratuit jusqu'à <span class="num">138%</span> du seuil de pauvreté. À New York, en Oregon et à DC, c'est jusqu'à 200%. Dix États ont une limite plus basse, et le Texas ou la Floride ne donnent rien aux adultes sans enfant. Les enfants sont couverts jusqu'à 190% à 405%, selon l'État.`,
+      `Au-dessus, le crédit fédéral paie ce qu'un contrat standard coûte au-delà de <span class="num">2,1% à 9,96%</span> de votre revenu. Il s'arrête à <span class="num">4 fois</span> le seuil de pauvreté 2025 : 62 600 $ pour une personne, 128 600 $ pour quatre.`,
     ] },
   },
   'ref.st': {
-    en: { h: `6 · State income tax`, li: [
+    en: { h: `7 · State income tax`, li: [
       `Each state's 2026 tax rates, standard deduction, per-person exemptions and credits, from the Tax Foundation table, plus the laws passed later in 2026 and the new indexed amounts. Arkansas (3.7%), Georgia (4.99%), South Carolina (5.21%), Utah (4.45%) and West Virginia (4.58%) cut their top rate from 1 January 2026. Maine added 2% above $1 million. Reductions that shrink at higher incomes are counted.`,
       `Nine states don't tax wages. California has the highest top rate: 13.3% above $1 million (plus 1.3% for disability insurance, taken from wages).`,
     ] },
-    nl: { h: `6 · Inkomstenbelasting van de staat`, li: [
+    nl: { h: `7 · Inkomstenbelasting van de staat`, li: [
       `Tarieven, standaardaftrek, vrijstellingen per persoon en kredieten van elke staat voor 2026, uit de tabel van de Tax Foundation, plus de wetten die later in 2026 kwamen en de nieuwe geïndexeerde bedragen. Arkansas (3,7%), Georgia (4,99%), South Carolina (5,21%), Utah (4,45%) en West Virginia (4,58%) verlaagden hun toptarief vanaf 1 januari 2026. Maine voegde 2% toe boven $ 1 miljoen. Verminderingen die krimpen bij hogere inkomens zijn meegeteld.`,
       `Negen staten belasten geen lonen. Californië heeft het hoogste toptarief: 13,3% boven $ 1 miljoen (plus 1,3% arbeidsongeschiktheidsverzekering, ingehouden op het loon).`,
     ] },
-    fr: { h: `6 · Impôt de l'État`, li: [
+    fr: { h: `7 · Impôt de l'État`, li: [
       `Taux, déduction forfaitaire, exemptions par personne et crédits 2026 de chaque État, d'après le tableau de la Tax Foundation, plus les lois votées ensuite en 2026 et les nouveaux montants indexés. L'Arkansas (3,7%), la Géorgie (4,99%), la Caroline du Sud (5,21%), l'Utah (4,45%) et la Virginie-Occidentale (4,58%) ont baissé leur taux le plus haut dès le 1er janvier 2026. Le Maine a ajouté 2% au-delà d'un million. Les réductions qui diminuent aux revenus plus élevés sont comptées.`,
       `Neuf États n'imposent pas les salaires. La Californie a le taux le plus haut : 13,3% au-delà d'un million (plus 1,3% d'assurance invalidité, retenus sur le salaire).`,
     ] },
   },
   'ref.loc': {
-    en: { h: `7 · Local income tax`, li: [
+    en: { h: `8 · Local income tax`, li: [
       `New York City <span class="num">3.078% to 3.876%</span> of the income New York State taxes. Yonkers adds <span class="num">16.75%</span> of the state tax.`,
       `On wages: Philadelphia <span class="num">3.735%</span>, Pittsburgh 3%, Columbus, Cleveland and Toledo 2.5%, Cincinnati 1.8%, Kansas City and St. Louis 1%, Birmingham 1%, Wilmington 1.25%. Detroit 2.4% and Grand Rapids 1.5%, after the first $600 per person.`,
       `Maryland counties <span class="num">2.25% to 3.3%</span> of the income Maryland taxes (Allegany 3.2% and Kent 3.3% from 2026). Indianapolis 2.02%. Portland: Metro and Multnomah preschool taxes, 2.5% above $125,000 ($200,000 for a couple), 4% above $250,000 ($400,000).`,
     ] },
-    nl: { h: `7 · Lokale inkomstenbelasting`, li: [
+    nl: { h: `8 · Lokale inkomstenbelasting`, li: [
       `New York City <span class="num">3,078% tot 3,876%</span> van het inkomen dat de staat New York belast. Yonkers voegt <span class="num">16,75%</span> van de staatsbelasting toe.`,
       `Op het loon: Philadelphia <span class="num">3,735%</span>, Pittsburgh 3%, Columbus, Cleveland en Toledo 2,5%, Cincinnati 1,8%, Kansas City en St. Louis 1%, Birmingham 1%, Wilmington 1,25%. Detroit 2,4% en Grand Rapids 1,5%, na de eerste $ 600 per persoon.`,
       `County's in Maryland <span class="num">2,25% tot 3,3%</span> van het inkomen dat Maryland belast (Allegany 3,2% en Kent 3,3% vanaf 2026). Indianapolis 2,02%. Portland: Metro- en kleuterbelasting van Multnomah, 2,5% boven $ 125.000 ($ 200.000 voor een koppel), 4% boven $ 250.000 ($ 400.000).`,
     ] },
-    fr: { h: `7 · Impôt local sur le revenu`, li: [
+    fr: { h: `8 · Impôt local sur le revenu`, li: [
       `New York City <span class="num">3,078% à 3,876%</span> du revenu imposé par l'État de New York. Yonkers ajoute <span class="num">16,75%</span> de l'impôt de l'État.`,
       `Sur les salaires : Philadelphie <span class="num">3,735%</span>, Pittsburgh 3%, Columbus, Cleveland et Toledo 2,5%, Cincinnati 1,8%, Kansas City et Saint-Louis 1%, Birmingham 1%, Wilmington 1,25%. Detroit 2,4% et Grand Rapids 1,5%, après les 600 premiers dollars par personne.`,
       `Comtés du Maryland <span class="num">2,25% à 3,3%</span> du revenu imposé par le Maryland (Allegany 3,2% et Kent 3,3% dès 2026). Indianapolis 2,02%. Portland : taxes Metro et maternelle de Multnomah, 2,5% au-delà de 125 000 $ (200 000 $ pour un couple), 4% au-delà de 250 000 $ (400 000 $).`,
     ] },
   },
   'ref.sp': {
-    en: { h: `8 · State payroll deductions`, li: [
+    en: { h: `9 · State payroll deductions`, li: [
       `California disability insurance (SDI) <span class="num">1.3%</span>, no cap. New York disability 0.5% (at most $31.20) and Paid Family Leave 0.432% (at most $411.91). New Jersey: 0.425% for unemployment on pay up to $44,800, plus 0.19% disability and 0.23% family leave on pay up to $171,100.`,
       `Paid leave, worker's share: Washington 0.81% + WA Cares (long-term care) 0.58%, Massachusetts 0.46%, Oregon 0.6%, Colorado and Minnesota 0.44%, Connecticut and Maine 0.5%, Delaware 0.4%. Rhode Island disability 1.1%. Oregon also takes 0.1% for public transport. Unemployment: Pennsylvania 0.07% and Alaska 0.5%.`,
     ] },
-    nl: { h: `8 · Inhoudingen van de staat`, li: [
+    nl: { h: `9 · Inhoudingen van de staat`, li: [
       `Arbeidsongeschiktheidsverzekering van Californië (SDI) <span class="num">1,3%</span>, zonder plafond. New York arbeidsongeschiktheid 0,5% (hoogstens $ 31,20) en Paid Family Leave 0,432% (hoogstens $ 411,91). New Jersey: 0,425% voor werkloosheid op het loon tot $ 44.800, plus 0,19% arbeidsongeschiktheid en 0,23% familieverlof op het loon tot $ 171.100.`,
       `Betaald verlof, deel van de werknemer: Washington 0,81% + WA Cares (langdurige zorg) 0,58%, Massachusetts 0,46%, Oregon 0,6%, Colorado en Minnesota 0,44%, Connecticut en Maine 0,5%, Delaware 0,4%. Rhode Island arbeidsongeschiktheid 1,1%. Oregon houdt ook 0,1% in voor openbaar vervoer. Werkloosheid: Pennsylvania 0,07% en Alaska 0,5%.`,
     ] },
-    fr: { h: `8 · Retenues des États`, li: [
+    fr: { h: `9 · Retenues des États`, li: [
       `Assurance invalidité de Californie (SDI) <span class="num">1,3%</span>, sans plafond. New York invalidité 0,5% (au plus 31,20 $) et Paid Family Leave 0,432% (au plus 411,91 $). New Jersey : 0,425% pour le chômage sur le salaire jusqu'à 44 800 $, plus 0,19% invalidité et 0,23% congé familial sur le salaire jusqu'à 171 100 $.`,
       `Congés payés, part du salarié : Washington 0,81% + WA Cares (dépendance) 0,58%, Massachusetts 0,46%, Oregon 0,6%, Colorado et Minnesota 0,44%, Connecticut et Maine 0,5%, Delaware 0,4%. Rhode Island invalidité 1,1%. L'Oregon retient aussi 0,1% pour les transports publics. Chômage : Pennsylvanie 0,07% et Alaska 0,5%.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `9 · Sales tax on spending`, li: [
+    en: { h: `10 · Sales tax on spending`, li: [
       `State rate plus the average local rate, weighted by population, July 2026: from 0% (Delaware, Montana, New Hampshire, Oregon) to over 10% (Louisiana).`,
       `The tax hidden in what you spend = price × r / (100 + r). We apply it to all your net pay, as if you spent all of it.`,
     ] },
-    nl: { h: `9 · Sales tax op uitgaven`, li: [
+    nl: { h: `10 · Sales tax op uitgaven`, li: [
       `Tarief van de staat plus het gemiddelde lokale tarief, gewogen naar bevolking, juli 2026: van 0% (Delaware, Montana, New Hampshire, Oregon) tot meer dan 10% (Louisiana).`,
       `De belasting die in je uitgaven zit = prijs × r / (100 + r). We passen ze toe op je hele nettoloon, alsof je alles uitgeeft.`,
     ] },
-    fr: { h: `9 · Taxe de vente sur les dépenses`, li: [
+    fr: { h: `10 · Taxe de vente sur les dépenses`, li: [
       `Taux de l'État plus le taux local moyen, pondéré par la population, juillet 2026 : de 0% (Delaware, Montana, New Hampshire, Oregon) à plus de 10% (Louisiane).`,
       `La taxe cachée dans vos dépenses = prix × r / (100 + r). Nous l'appliquons à tout votre salaire net, comme si vous le dépensiez entièrement.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `10 · Federal officials`, li: [
+    en: { h: `11 · Federal officials`, li: [
       `President <span class="num">$400,000</span>, Vice President <span class="num">$284,600</span>, Cabinet Secretary <span class="num">$246,400</span> (pay frozen at 2024 levels), Member of Congress <span class="num">$174,000</span>.`,
       `Taxed like a salary, with Social Security and Medicare. Pension (FERS): Members and Secretaries pay 4.4%, which does not lower their income tax, and the government adds 15.9%.`,
     ] },
-    nl: { h: `10 · Federale ambtsdragers`, li: [
+    nl: { h: `11 · Federale ambtsdragers`, li: [
       `President <span class="num">$ 400.000</span>, vicepresident <span class="num">$ 284.600</span>, minister <span class="num">$ 246.400</span> (loon bevroren op het niveau van 2024), congreslid <span class="num">$ 174.000</span>.`,
       `Belast als een loon, met Social Security en Medicare. Pensioen (FERS): congresleden en ministers betalen 4,4%, wat hun inkomstenbelasting niet verlaagt, en de overheid legt 15,9% bij.`,
     ] },
-    fr: { h: `10 · Élus et ministres fédéraux`, li: [
+    fr: { h: `11 · Élus et ministres fédéraux`, li: [
       `Président <span class="num">400 000 $</span>, vice-président <span class="num">284 600 $</span>, secrétaire <span class="num">246 400 $</span> (salaires gelés au niveau de 2024), membre du Congrès <span class="num">174 000 $</span>.`,
       `Imposés comme un salaire, avec Social Security et Medicare. Retraite (FERS) : les membres et secrétaires versent 4,4%, qui ne réduisent pas leur impôt, et l'administration ajoute 15,9%.`,
     ] },
@@ -769,15 +1134,18 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `401(k) retirement savings and other money taken from pay before tax, health insurance premiums (often taken before tax by the employer, paid in full by a freelancer), listing real costs instead of the standard deduction, the new deductions for tips, overtime and seniors, and the $500 credit for other people you support.`,
-      `The employer's state unemployment tax (SUTA), the states' own EITCs and child credits, local taxes not in the list (most towns in Ohio, Pennsylvania and Kentucky, and Indiana counties other than Marion), property taxes.`,
+      `The employer's state unemployment tax (SUTA), state credits for children under 6, local taxes not in the list (most towns in Ohio, Pennsylvania and Kentucky, and Indiana counties other than Marion), property taxes.`,
+      `Rent help (Section 8 vouchers), cash welfare (TANF), childcare subsidies, free or cheaper school meals, help with energy bills (LIHEAP) and food for young children (WIC).`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `401(k)-pensioensparen en ander geld dat vóór belasting van het loon gaat, ziekteverzekeringspremies (vaak vóór belasting ingehouden door de werkgever, volledig zelf betaald door een zelfstandige), het opgeven van echte kosten in plaats van de standaardaftrek, de nieuwe aftrek voor fooien, overuren en senioren, en het krediet van $ 500 voor andere personen die je onderhoudt.`,
-      `De werkloosheidsbijdrage van de staat voor de werkgever (SUTA), de eigen EITC's en kinderkredieten van de staten, lokale belastingen die niet in de lijst staan (de meeste gemeenten in Ohio, Pennsylvania en Kentucky, en county's in Indiana buiten Marion), vastgoedbelasting.`,
+      `De werkloosheidsbijdrage van de staat voor de werkgever (SUTA), staatskredieten voor kinderen onder 6, lokale belastingen die niet in de lijst staan (de meeste gemeenten in Ohio, Pennsylvania en Kentucky, en county's in Indiana buiten Marion), vastgoedbelasting.`,
+      `Huursteun (Section 8-vouchers), bijstand (TANF), steun voor kinderopvang, gratis of goedkopere schoolmaaltijden, hulp met de energierekening (LIHEAP) en voeding voor jonge kinderen (WIC).`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `L'épargne retraite 401(k) et les autres sommes retenues avant impôt, les primes d'assurance santé (souvent retenues avant impôt par l'employeur, payées en entier par un indépendant), la déclaration des vrais frais à la place de la déduction forfaitaire, les nouvelles déductions pour pourboires, heures supplémentaires et seniors, et le crédit de 500 $ pour les autres personnes à charge.`,
-      `La taxe chômage d'État payée par l'employeur (SUTA), les EITC et crédits pour enfants propres aux États, les impôts locaux absents de la liste (la plupart des communes de l'Ohio, de Pennsylvanie et du Kentucky, et les comtés de l'Indiana autres que Marion), les taxes foncières.`,
+      `La taxe chômage d'État payée par l'employeur (SUTA), les crédits d'État pour les enfants de moins de 6 ans, les impôts locaux absents de la liste (la plupart des communes de l'Ohio, de Pennsylvanie et du Kentucky, et les comtés de l'Indiana autres que Marion), les taxes foncières.`,
+      `L'aide au loyer (bons Section 8), l'aide sociale en argent (TANF), les aides à la garde d'enfants, les repas scolaires gratuits ou moins chers, l'aide pour l'énergie (LIHEAP) et l'aide alimentaire pour les jeunes enfants (WIC).`,
     ] },
   },
 
@@ -819,6 +1187,23 @@ window.TAX_STRINGS = {
   'src.ex': { en: `OPM: Executive Schedule 2026`, nl: `OPM: Executive Schedule 2026`, fr: `OPM : Executive Schedule 2026` },
   'src.crs': { en: `CRS: salaries of Members of Congress`, nl: `CRS: lonen van congresleden`, fr: `CRS : salaires des membres du Congrès` },
   'src.pres': { en: `3 U.S.C. 102: President's pay`, nl: `3 U.S.C. 102: loon van de president`, fr: `3 U.S.C. 102 : salaire du président` },
+  'src.snapRules': { en: `Maryland SNAP manual: rules and amounts, October 2026`, nl: `SNAP-handboek van Maryland: regels en bedragen, oktober 2026`, fr: `Manuel SNAP du Maryland : règles et montants, octobre 2026` },
+  'src.snapMax': { en: `MLRI: SNAP worksheet, October 2026`, nl: `MLRI: SNAP-rekenblad, oktober 2026`, fr: `MLRI : feuille de calcul SNAP, octobre 2026` },
+  'src.bbce': { en: `FRAC: SNAP pay limits by state, June 2026`, nl: `FRAC: SNAP-loongrenzen per staat, juni 2026`, fr: `FRAC : limites de salaire SNAP par État, juin 2026` },
+  'src.util': { en: `PolicyEngine: SNAP utility amounts by state`, nl: `PolicyEngine: SNAP-energiebedragen per staat`, fr: `PolicyEngine : montants SNAP pour l'énergie par État` },
+  'src.fpl': { en: `HHS: poverty guidelines 2026`, nl: `HHS: armoedegrenzen 2026`, fr: `HHS : seuils de pauvreté 2026` },
+  'src.ptc': { en: `IRS: Rev. Proc. 2025-25 (premium tax credit 2026)`, nl: `IRS: Rev. Proc. 2025-25 (premiekrediet 2026)`, fr: `IRS : Rev. Proc. 2025-25 (crédit de prime 2026)` },
+  'src.premiums': { en: `KFF: benchmark premiums by state 2026`, nl: `KFF: standaardpremies per staat 2026`, fr: `KFF : primes de référence par État 2026` },
+  'src.medicaid': { en: `KFF: Medicaid limits for adults 2026`, nl: `KFF: Medicaid-grenzen voor volwassenen 2026`, fr: `KFF : limites Medicaid des adultes 2026` },
+  'src.chip': { en: `KFF: Medicaid and CHIP limits for children 2026`, nl: `KFF: Medicaid- en CHIP-grenzen voor kinderen 2026`, fr: `KFF : limites Medicaid et CHIP des enfants 2026` },
+  'src.stEitc': { en: `ITEP: state EITCs`, nl: `ITEP: EITC per staat`, fr: `ITEP : EITC des États` },
+  'src.stKids': { en: `ITEP: state child tax credits`, nl: `ITEP: kinderkredieten per staat`, fr: `ITEP : crédits pour enfants des États` },
+  'src.caEitc': { en: `California FTB: CalEITC amounts`, nl: `FTB Californië: bedragen CalEITC`, fr: `FTB Californie : montants CalEITC` },
+  'src.mnCredit': { en: `Minnesota Revenue: 2026 credits`, nl: `Minnesota Revenue: kredieten 2026`, fr: `Minnesota Revenue : crédits 2026` },
+  'src.mnCare': { en: `Minnesota DHS: MinnesotaCare premiums 2026`, nl: `Minnesota DHS: MinnesotaCare-premies 2026`, fr: `Minnesota DHS : primes MinnesotaCare 2026` },
+  'src.waCredit': { en: `Washington: Working Families Tax Credit law`, nl: `Washington: wet op de Working Families Tax Credit`, fr: `Washington : loi sur le Working Families Tax Credit` },
+  'src.nmKid': { en: `New Mexico: child tax credit 2026`, nl: `New Mexico: kinderkrediet 2026`, fr: `Nouveau-Mexique : crédit pour enfants 2026` },
+  'src.nyKid': { en: `New York: Empire State child credit 2026`, nl: `New York: Empire State-kinderkrediet 2026`, fr: `New York : crédit pour enfants Empire State 2026` },
   'src.fers': { en: `OPM: FERS contribution rates`, nl: `OPM: FERS-bijdragen`, fr: `OPM : taux de cotisation FERS` },
 
   // Known gaps and caveats
@@ -828,9 +1213,9 @@ window.TAX_STRINGS = {
     fr: `Les retenues salariales des États viennent d'un résumé d'EY de janvier 2026, pas des pages de chaque État. Les petits employeurs paient parfois moins, ce que nous ne montrons pas. Les 0,4% du Delaware sont le maximum qu'un employeur peut retenir.`,
   },
   'gap.stateRules': {
-    en: `Most state rates, deductions and credits come from the Tax Foundation's 2026 summary, not from each state's own tax forms. Other rules that cut them at higher incomes, and state credits not listed, are not applied. Connecticut's tax on lower pay is too high here because of that.`,
-    nl: `De meeste tarieven, aftrekposten en kredieten van de staten komen uit het overzicht 2026 van de Tax Foundation, niet uit de eigen belastingformulieren van elke staat. Andere regels die ze verminderen bij hogere inkomens, en staatskredieten die niet vermeld zijn, worden niet toegepast. De belasting van Connecticut op lagere lonen is hier daardoor te hoog.`,
-    fr: `La plupart des taux, déductions et crédits des États viennent du résumé 2026 de la Tax Foundation, pas des formulaires de chaque État. Les autres règles qui les réduisent aux revenus plus élevés, et les crédits d'État non listés, ne sont pas appliqués. L'impôt du Connecticut sur les bas salaires est donc trop haut ici.`,
+    en: `Most state rates, deductions and credits come from the Tax Foundation's 2026 summary, not from each state's own tax forms. Other rules that cut them at higher incomes are not applied. Connecticut's tax on lower pay is too high here because of that.`,
+    nl: `De meeste tarieven, aftrekposten en kredieten van de staten komen uit het overzicht 2026 van de Tax Foundation, niet uit de eigen belastingformulieren van elke staat. Andere regels die ze verminderen bij hogere inkomens worden niet toegepast. De belasting van Connecticut op lagere lonen is hier daardoor te hoog.`,
+    fr: `La plupart des taux, déductions et crédits des États viennent du résumé 2026 de la Tax Foundation, pas des formulaires de chaque État. Les autres règles qui les réduisent aux revenus plus élevés ne sont pas appliqués. L'impôt du Connecticut sur les bas salaires est donc trop haut ici.`,
   },
   'gap.localTax': {
     en: `Local income tax rates come from a 2023 Tax Foundation study. Only Philadelphia, Indianapolis and Maryland were checked again for 2026, the others may have changed. Most towns in Ohio, Pennsylvania and Kentucky are missing.`,
@@ -838,9 +1223,24 @@ window.TAX_STRINGS = {
     fr: `Les taux d'impôt local viennent d'une étude de la Tax Foundation de 2023. Seuls Philadelphie, Indianapolis et le Maryland ont été revérifiés pour 2026, les autres ont pu changer. La plupart des communes de l'Ohio, de Pennsylvanie et du Kentucky manquent.`,
   },
   'gap.health': {
-    en: `Health insurance is not in these figures, and it is a big cost in the US. Employees usually pay part of the premium from their pay, and the employer pays the rest on top. A freelancer pays all of it, and can deduct it from income tax.`,
-    nl: `Ziekteverzekering zit niet in deze cijfers, en in de VS is dat een grote kost. Werknemers betalen meestal een deel van de premie uit hun loon, de werkgever legt de rest erbij. Een zelfstandige betaalt alles zelf en mag het aftrekken voor de inkomstenbelasting.`,
-    fr: `L'assurance santé n'est pas dans ces chiffres, et c'est une grosse dépense aux États-Unis. Un salarié paie en général une part de la prime sur son salaire, l'employeur ajoute le reste. Un indépendant paie tout, et peut le déduire de l'impôt sur le revenu.`,
+    en: `Health insurance is a big cost in the US, and the premium itself is not taken off here. An employee usually pays part of it from their pay and the employer pays the rest on top. A freelancer pays all of it. The page only counts the help you get with it, and not that a freelancer can deduct what they pay from income tax.`,
+    nl: `Ziekteverzekering is een grote kost in de VS, en de premie zelf gaat er hier niet af. Een werknemer betaalt meestal een deel uit zijn loon en de werkgever legt de rest erbij. Een zelfstandige betaalt alles zelf. De pagina telt alleen de steun die je ervoor krijgt, en niet dat een zelfstandige zijn deel van de belasting mag aftrekken.`,
+    fr: `L'assurance santé est une grosse dépense aux États-Unis, et la prime elle-même n'est pas retirée ici. Un salarié en paie en général une part sur son salaire et l'employeur ajoute le reste. Un indépendant paie tout. La page compte seulement l'aide reçue, et pas le fait qu'un indépendant peut déduire ce qu'il paie de l'impôt.`,
+  },
+  'gap.snap': {
+    en: `SNAP uses the amounts valid from October 2026 for the whole year. Until September they were about 3% lower. We work with even pay, no savings, no childcare or medical costs. Arkansas, Idaho, Indiana, Nebraska, Texas and the seven states with only the federal rules refuse people with too much savings. Adults without children must work about 20 hours a week to keep it. For Alaska, we use the Anchorage area, and amounts for 3 or more than 4 people are last year's raised by 1.6%. The federal pages with the new Alaska and Hawaii amounts could not be read, so those come from secondary sources.`,
+    nl: `SNAP gebruikt voor het hele jaar de bedragen die sinds oktober 2026 gelden. Tot september lagen ze ongeveer 3% lager. We rekenen met een gelijkmatig loon, geen spaargeld en geen kosten voor opvang of zorg. Arkansas, Idaho, Indiana, Nebraska, Texas en de zeven staten met alleen de federale regels weigeren mensen met te veel spaargeld. Volwassenen zonder kinderen moeten ongeveer 20 uur per week werken om het te houden. Voor Alaska nemen we de regio Anchorage, en de bedragen voor 3 of meer dan 4 personen zijn die van vorig jaar plus 1,6%. De federale pagina's met de nieuwe bedragen voor Alaska en Hawaï waren niet te lezen, dus die komen uit andere bronnen.`,
+    fr: `SNAP utilise pour toute l'année les montants en vigueur depuis octobre 2026. Jusqu'en septembre, ils étaient environ 3% plus bas. Nous comptons un salaire régulier, pas d'épargne, pas de frais de garde ni de santé. L'Arkansas, l'Idaho, l'Indiana, le Nebraska, le Texas et les sept États aux seules règles fédérales refusent les personnes qui ont trop d'épargne. Les adultes sans enfant doivent travailler environ 20 heures par semaine pour le garder. Pour l'Alaska, nous prenons la région d'Anchorage, et les montants pour 3 ou plus de 4 personnes sont ceux de l'an dernier plus 1,6%. Les pages fédérales avec les nouveaux montants de l'Alaska et d'Hawaï n'ont pas pu être lues : ces montants viennent d'autres sources.`,
+  },
+  'gap.snapUtil': {
+    en: `The fixed amounts for utilities come from the open PolicyEngine database, because the federal list could not be opened. For about 17 states they are from October 2025. A few states change them with household size and we use one amount. Hawaii's (<span class="num">$500</span>) is our own guess. Tenants whose heating is in the rent get less SNAP.`,
+    nl: `De vaste bedragen voor energie komen uit de open databank van PolicyEngine, omdat de federale lijst niet te openen was. Voor ongeveer 17 staten zijn ze van oktober 2025. In enkele staten hangen ze af van de grootte van het gezin, wij gebruiken één bedrag. Dat van Hawaï (<span class="num">$ 500</span>) is onze eigen schatting. Huurders met verwarming in de huurprijs krijgen minder SNAP.`,
+    fr: `Les montants fixes pour l'énergie viennent de la base ouverte PolicyEngine, car la liste fédérale n'a pas pu être ouverte. Pour environ 17 États, ils datent d'octobre 2025. Dans quelques États, ils changent avec la taille du foyer et nous utilisons un seul montant. Celui d'Hawaï (<span class="num">500 $</span>) est notre estimation. Un locataire dont le chauffage est compris dans le loyer reçoit moins de SNAP.`,
+  },
+  'gap.rent': {
+    en: `The three rent levels are our own choice, around the national median of <span class="num">$1,487</span> a month with utilities (2024). They only change SNAP.`,
+    nl: `De drie huurniveaus kozen we zelf, rond de nationale mediaan van <span class="num">$ 1.487</span> per maand met energie (2024). Ze veranderen alleen SNAP.`,
+    fr: `Les trois niveaux de loyer sont notre choix, autour de la médiane nationale de <span class="num">1 487 $</span> par mois charges comprises (2024). Ils ne changent que SNAP.`,
   },
   'gap.fl': {
     en: `Freelance: we assume you sell your own expertise (consulting, law, health, finance and similar), with no staff, no business costs and no retirement saving. Many people switch to an S corporation once profits are high, to pay less self-employment tax. That is not calculated.`,
@@ -856,6 +1256,31 @@ window.TAX_STRINGS = {
     en: `Not fully confirmed for 2026: DC's standard deduction ($16,100, disputed between DC and Congress), Arizona's ($16,100, the new base raised with inflation), Maryland's for a couple ($6,800, twice the single amount) and Arkansas's thresholds after its rate cut of May 2026.`,
     nl: `Niet helemaal bevestigd voor 2026: de standaardaftrek van DC ($ 16.100, betwist tussen DC en het Congres), die van Arizona ($ 16.100, het nieuwe basisbedrag plus inflatie), die van Maryland voor een koppel ($ 6.800, het dubbele van een alleenstaande) en de drempels van Arkansas na de tariefverlaging van mei 2026.`,
     fr: `Pas entièrement confirmé pour 2026 : la déduction forfaitaire de DC (16 100 $, contestée entre DC et le Congrès), celle de l'Arizona (16 100 $, le nouveau montant de base plus l'inflation), celle du Maryland pour un couple (6 800 $, le double d'une personne seule) et les seuils de l'Arkansas après sa baisse de taux de mai 2026.`,
+  },
+  'gap.hcCredit': {
+    en: `Help with health insurance uses the state's average premium for adults aged 40. Older people get much more help, younger people less, and prices differ by town. A child is counted at 60% of a 40-year-old (at most 3 children), and a few states and DC do it differently. The House voted in January 2026 to bring back the higher credits, but we found no law that did. The real limit looks at the whole year's income: if you pass it, you pay the credit back.`,
+    nl: `De steun voor ziekteverzekering gebruikt de gemiddelde premie van de staat voor volwassenen van 40 jaar. Ouderen krijgen veel meer steun, jongeren minder, en prijzen verschillen per plaats. Een kind telt voor 60% van iemand van 40 (hoogstens 3 kinderen), en enkele staten en DC doen dat anders. Het Huis stemde in januari 2026 om de hogere kredieten terug te brengen, maar we vonden geen wet die dat deed. De echte grens kijkt naar het inkomen van het hele jaar: ga je erover, dan betaal je het krediet terug.`,
+    fr: `L'aide à l'assurance santé utilise la prime moyenne de l'État pour des adultes de 40 ans. Les plus âgés reçoivent bien plus, les plus jeunes moins, et les prix varient selon le lieu. Un enfant compte pour 60% d'une personne de 40 ans (3 enfants au plus), et quelques États et DC font autrement. La Chambre a voté en janvier 2026 le retour des crédits plus élevés, mais nous n'avons trouvé aucune loi qui l'ait fait. La vraie limite porte sur le revenu de toute l'année : si vous la dépassez, vous remboursez le crédit.`,
+  },
+  'gap.hcState': {
+    en: `Extra health help from states is only counted in New Mexico, New York, Oregon, Minnesota and DC. California, Colorado, Connecticut, Maryland, Massachusetts, Washington and others add smaller amounts that are missing here. Small premiums some states ask for children's cover are left out. For an employee we don't count that children can get Medicaid or CHIP when the parent is insured through work.`,
+    nl: `Extra gezondheidssteun van staten telt alleen mee in New Mexico, New York, Oregon, Minnesota en DC. Californië, Colorado, Connecticut, Maryland, Massachusetts, Washington en andere geven kleinere bedragen die hier ontbreken. Kleine premies die sommige staten vragen voor de dekking van kinderen zijn weggelaten. Voor een werknemer tellen we niet mee dat kinderen Medicaid of CHIP kunnen krijgen als de ouder via het werk verzekerd is.`,
+    fr: `L'aide santé en plus des États n'est comptée qu'au Nouveau-Mexique, à New York, en Oregon, dans le Minnesota et à DC. La Californie, le Colorado, le Connecticut, le Maryland, le Massachusetts, l'État de Washington et d'autres ajoutent des montants plus petits qui manquent ici. Les petites primes demandées par certains États pour les enfants sont omises. Pour un salarié, nous ne comptons pas que les enfants peuvent avoir Medicaid ou CHIP quand le parent est assuré par son travail.`,
+  },
+  'gap.stCredits': {
+    en: `State EITC shares come from the ITEP overview, not from each state's forms. California's follows the shape of the 2025 table, raised to the 2026 maximums. For Washington, the amounts for one and two children (<span class="num">$700</span> and <span class="num">$1,050</span>) are our estimate. New York City's own EITC and those of Maryland counties are left out.`,
+    nl: `De EITC-percentages van de staten komen uit het overzicht van ITEP, niet uit de formulieren van elke staat. Die van Californië volgt de vorm van de tabel van 2025, verhoogd naar de maxima van 2026. Voor Washington zijn de bedragen voor één en twee kinderen (<span class="num">$ 700</span> en <span class="num">$ 1.050</span>) onze schatting. De eigen EITC van New York City en die van county's in Maryland ontbreken.`,
+    fr: `Les parts d'EITC des États viennent du tableau d'ITEP, pas des formulaires de chaque État. Celle de la Californie suit la forme du barème 2025, relevée aux maximums 2026. Pour l'État de Washington, les montants pour un et deux enfants (<span class="num">700 $</span> et <span class="num">1 050 $</span>) sont notre estimation. L'EITC propre à New York City et ceux des comtés du Maryland sont omis.`,
+  },
+  'gap.stKids': {
+    en: `State credits for children under 6 are left out, because we assume children aged 6 to 11: California ($1,229), Colorado ($1,200), New Jersey ($1,250), Oregon ($1,200), Vermont, Utah, Maryland and Georgia. In Oregon, that credit is gone within $5,000 of extra pay. Massachusetts pays $440 per child at any income, so your pay doesn't change it and it isn't counted. Rhode Island's new child credit starts in 2027. Colorado's Family Affordability credit isn't paid for 2026.`,
+    nl: `Staatskredieten voor kinderen onder 6 zijn weggelaten, omdat we uitgaan van kinderen van 6 tot 11 jaar: Californië ($ 1.229), Colorado ($ 1.200), New Jersey ($ 1.250), Oregon ($ 1.200), Vermont, Utah, Maryland en Georgia. In Oregon is dat krediet weg na $ 5.000 extra loon. Massachusetts betaalt $ 440 per kind bij elk inkomen, dus je loon verandert daar niets aan en het telt niet mee. Het nieuwe kinderkrediet van Rhode Island begint in 2027. Het Family Affordability-krediet van Colorado wordt voor 2026 niet betaald.`,
+    fr: `Les crédits d'État pour les enfants de moins de 6 ans sont omis, car nous supposons des enfants de 6 à 11 ans : Californie (1 229 $), Colorado (1 200 $), New Jersey (1 250 $), Oregon (1 200 $), Vermont, Utah, Maryland et Géorgie. En Oregon, ce crédit disparaît en 5 000 $ de salaire en plus. Le Massachusetts verse 440 $ par enfant à tout revenu : votre salaire n'y change rien et il n'est pas compté. Le nouveau crédit pour enfants de Rhode Island commence en 2027. Le crédit Family Affordability du Colorado n'est pas versé pour 2026.`,
+  },
+  'gap.benOut': {
+    en: `Rent vouchers (Section 8) take 30 cents of each extra dollar from the tenants who have one, but only about 1 in 4 families who qualify get one, after years of waiting. Cash welfare (TANF) reaches fewer than 21% of poor families, and childcare help about 16% of the children who qualify. Losing childcare help can cost more than a raise brings in. SNAP and free health cover for a home without any pay are not counted as something your job takes away.`,
+    nl: `Huurvouchers (Section 8) kosten huurders die er een hebben 30 cent van elke extra dollar, maar slechts ongeveer 1 op 4 gezinnen die er recht op hebben krijgt er een, na jaren wachten. Bijstand (TANF) bereikt minder dan 21% van de arme gezinnen, en steun voor kinderopvang ongeveer 16% van de kinderen die er recht op hebben. Die steun verliezen kan meer kosten dan een opslag opbrengt. SNAP en gratis zorgdekking voor een gezin zonder enig loon tellen we niet als iets wat je job wegneemt.`,
+    fr: `Les bons de loyer (Section 8) prennent 30 cents de chaque dollar en plus aux locataires qui en ont un, mais seule environ 1 famille sur 4 qui y a droit en reçoit un, après des années d'attente. L'aide sociale en argent (TANF) touche moins de 21% des familles pauvres, et l'aide à la garde environ 16% des enfants qui y ont droit. Perdre l'aide à la garde peut coûter plus que ne rapporte une augmentation. SNAP et la couverture santé gratuite d'un foyer sans aucun salaire ne sont pas comptés comme retirés par votre emploi.`,
   },
   'gap.next': {
     en: `Already decided for 2027, not in the figures: the Social Security cap rises to $192,300, and several states change their rates (Indiana, Mississippi, Montana and Nebraska go down, Hawaii and Rhode Island add a tax above $1 million).`,
@@ -893,8 +1318,8 @@ window.TAX_STRINGS = {
     fr: `On ne sait pas si le gel des salaires des nominations politiques vise le président de la Réserve fédérale. Kevin Warsh est donc présenté en fourchette (246 400 $ à 253 100 $).`,
   },
   'gap.notIncl': {
-    en: `Left out: money taken from pay before tax, listing real costs instead of the standard deduction, the new tips and overtime deductions, the employer's state unemployment tax (SUTA) and state credits. See "What's not included".`,
-    nl: `Niet meegerekend: geld dat vóór belasting van het loon gaat, echte kosten opgeven in plaats van de standaardaftrek, de nieuwe aftrek voor fooien en overuren, de werkloosheidsbijdrage van de staat voor de werkgever (SUTA) en staatskredieten. Zie "Wat niet is meegerekend".`,
-    fr: `Omis : les sommes retenues avant impôt, la déclaration des vrais frais à la place de la déduction forfaitaire, les nouvelles déductions pour pourboires et heures supplémentaires, la taxe chômage d'État de l'employeur (SUTA) et les crédits des États. Voir « Ce qui n'est pas inclus ».`,
+    en: `Left out: money taken from pay before tax, listing real costs instead of the standard deduction, the new tips and overtime deductions, the employer's state unemployment tax (SUTA), and rent, childcare and cash welfare help. See "What's not included".`,
+    nl: `Niet meegerekend: geld dat vóór belasting van het loon gaat, echte kosten opgeven in plaats van de standaardaftrek, de nieuwe aftrek voor fooien en overuren, de werkloosheidsbijdrage van de staat voor de werkgever (SUTA), en steun voor huur, kinderopvang en bijstand. Zie "Wat niet is meegerekend".`,
+    fr: `Omis : les sommes retenues avant impôt, la déclaration des vrais frais à la place de la déduction forfaitaire, les nouvelles déductions pour pourboires et heures supplémentaires, la taxe chômage d'État de l'employeur (SUTA), et les aides au loyer, à la garde d'enfants et l'aide sociale en argent. Voir « Ce qui n'est pas inclus ».`,
   },
 };

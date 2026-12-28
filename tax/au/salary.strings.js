@@ -10,19 +10,19 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Married or living together. Each partner pays their own income tax. The Medicare levy, its surcharge and Family Tax Benefit look at what the whole family earns.`,
-    nl: `Getrouwd of samenwonend. Elke partner betaalt zijn eigen inkomstenbelasting. De Medicare levy, de toeslag en Family Tax Benefit kijken naar wat het hele gezin verdient.`,
-    fr: `Mariés ou en couple. Chacun paie son propre impôt sur le revenu. Le Medicare levy, sa surtaxe et le Family Tax Benefit regardent ce que gagne toute la famille.`,
+    en: `Married or living together. Each partner pays their own income tax. The Medicare levy, its surcharge and the benefits look at what the whole family earns.`,
+    nl: `Getrouwd of samenwonend. Elke partner betaalt zijn eigen inkomstenbelasting. De Medicare levy, de toeslag en de uitkeringen kijken naar wat het hele gezin verdient.`,
+    fr: `Mariés ou en couple. Chacun paie son propre impôt sur le revenu. Le Medicare levy, sa surtaxe et les aides regardent ce que gagne toute la famille.`,
   },
   'partsHint.single': {
-    en: `There is no tax cut for children, but there is a payment, Family Tax Benefit. It shrinks as you earn more: what your pay takes away counts here as a tax. Children also raise the income at which the Medicare levy starts.`,
-    nl: `Er is geen belastingkorting voor kinderen, wel een uitkering: Family Tax Benefit. Die krimpt als je meer verdient: wat je loon ervan wegneemt, telt hier als belasting. Met kinderen begint ook de Medicare levy pas bij een hoger inkomen.`,
-    fr: `Pas de réduction d'impôt pour enfant, mais une allocation, le Family Tax Benefit. Elle fond quand vous gagnez plus : ce que votre salaire vous en retire compte ici comme un impôt. Avec des enfants, le Medicare levy commence aussi plus haut.`,
+    en: `There is no tax cut for children, but there are payments: Family Tax Benefit, and Parenting Payment when your pay is low. Both shrink as you earn more. Children also raise the income at which the Medicare levy starts.`,
+    nl: `Er is geen belastingkorting voor kinderen, wel uitkeringen: Family Tax Benefit, en Parenting Payment als je loon laag is. Beide krimpen als je meer verdient. Met kinderen begint ook de Medicare levy pas bij een hoger inkomen.`,
+    fr: `Pas de réduction d'impôt pour enfant, mais des allocations : le Family Tax Benefit, et le Parenting Payment si votre paie est basse. Les deux fondent quand vous gagnez plus. Avec des enfants, le Medicare levy commence aussi plus haut.`,
   },
   'partsHint.couple': {
-    en: `Family Tax Benefit is paid for children and shrinks as the family earns more: what your pay takes away counts here as a tax. Children also raise the income at which the Medicare levy starts.`,
-    nl: `Family Tax Benefit is een uitkering voor kinderen die krimpt als het gezin meer verdient: wat je loon ervan wegneemt, telt hier als belasting. Met kinderen begint ook de Medicare levy pas bij een hoger inkomen.`,
-    fr: `Le Family Tax Benefit est versé pour les enfants et fond quand la famille gagne plus : ce que votre salaire vous en retire compte ici comme un impôt. Avec des enfants, le Medicare levy commence aussi plus haut.`,
+    en: `Family Tax Benefit is paid for children and shrinks as the family earns more. Children also raise the income at which the Medicare levy starts.`,
+    nl: `Family Tax Benefit is een uitkering voor kinderen die krimpt als het gezin meer verdient. Met kinderen begint ook de Medicare levy pas bij een hoger inkomen.`,
+    fr: `Le Family Tax Benefit est versé pour les enfants et fond quand la famille gagne plus. Avec des enfants, le Medicare levy commence aussi plus haut.`,
   },
   cadre: { en: `No private hospital cover (pay the surcharge)`, nl: `Geen private hospitaalverzekering (toeslag betalen)`, fr: `Sans assurance hospitalière privée (surtaxe due)` },
   region: { en: `State (payroll tax)`, nl: `Staat (loonsomheffing)`, fr: `État (taxe sur les salaires)` },
@@ -156,9 +156,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Partners each file their own tax return, and your income tax never depends on your partner. Three things look at the family. The Medicare levy starts only above AU$47,238 for the family, plus AU$4,338 per child. Its surcharge has a family limit. And Family Tax Benefit, if you have children, shrinks with what you both earn. Here, your part is what the couple pays or loses minus what it would pay or lose if you earned nothing.`,
-    nl: `Partners doen elk hun eigen aangifte, en je inkomstenbelasting hangt nooit af van je partner. Drie dingen kijken wel naar het gezin. De Medicare levy begint pas boven AU$ 47.238 voor het gezin, plus AU$ 4.338 per kind. De toeslag heeft een gezinsgrens. En Family Tax Benefit, als je kinderen hebt, krimpt met wat jullie samen verdienen. Jouw deel is hier wat het koppel betaalt of verliest, min wat het zou betalen of verliezen als jij niets verdiende.`,
-    fr: `Chaque partenaire fait sa propre déclaration, et votre impôt sur le revenu ne dépend jamais de l'autre. Trois choses regardent la famille. Le Medicare levy ne commence qu'au-delà de 47 238 AU$ pour la famille, plus 4 338 AU$ par enfant. Sa surtaxe a un seuil familial. Et le Family Tax Benefit, si vous avez des enfants, fond avec ce que vous gagnez à deux. Ici, votre part est ce que le couple paie ou perd, moins ce qu'il paierait ou perdrait si vous ne gagniez rien.`,
+    en: `Partners each file their own tax return, and your income tax never depends on your partner. Three things look at the family. The Medicare levy starts only above AU$47,238 for the family, plus AU$4,338 per child. Its surcharge has a family limit. And the benefits shrink with what you both earn: income support for a partner without work, and Family Tax Benefit if you have children. If your partner has a pay, your part is what the couple pays or gets minus what it would pay or get if you earned nothing.`,
+    nl: `Partners doen elk hun eigen aangifte, en je inkomstenbelasting hangt nooit af van je partner. Drie dingen kijken wel naar het gezin. De Medicare levy begint pas boven AU$ 47.238 voor het gezin, plus AU$ 4.338 per kind. De toeslag heeft een gezinsgrens. En de uitkeringen krimpen met wat jullie samen verdienen: de steun voor een partner zonder werk, en Family Tax Benefit als je kinderen hebt. Heeft je partner een loon, dan is jouw deel wat het koppel betaalt of krijgt, min wat het zou betalen of krijgen als jij niets verdiende.`,
+    fr: `Chaque partenaire fait sa propre déclaration, et votre impôt sur le revenu ne dépend jamais de l'autre. Trois choses regardent la famille. Le Medicare levy ne commence qu'au-delà de 47 238 AU$ pour la famille, plus 4 338 AU$ par enfant. Sa surtaxe a un seuil familial. Et les aides fondent avec ce que vous gagnez à deux : l'allocation d'un partenaire sans travail, et le Family Tax Benefit si vous avez des enfants. Si votre partenaire a une paie, votre part est ce que le couple paie ou reçoit, moins ce qu'il paierait ou recevrait si vous ne gagniez rien.`,
   },
   'tip.reg': {
     en: `Income tax is national and the same everywhere. Your state only changes one thing: the payroll tax your employer pays on the wages it pays out.`,
@@ -244,9 +244,9 @@ window.TAX_STRINGS = {
     fr: `Certaines dépenses n'ont pas de GST : la plupart des aliments frais, la santé, l'enseignement, la garde d'enfants et le loyer. On l'applique quand même à toutes vos dépenses : c'est donc un maximum.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus income tax, minus the Medicare levy, minus the surcharge if you pay it. With children, the Family Tax Benefit your pay takes away also comes off. The super your employer adds goes to your retirement fund on top.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min inkomstenbelasting, min Medicare levy, min de toeslag als je die betaalt. Met kinderen gaat ook de Family Tax Benefit die je loon wegneemt eraf. De super van je werkgever gaat er bovenop naar je pensioenfonds.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins l'impôt sur le revenu, moins le Medicare levy, moins la surtaxe si vous la payez. Avec des enfants, le Family Tax Benefit que votre salaire retire est aussi déduit. La super de l'employeur va en plus sur votre fonds de retraite.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus income tax, minus the Medicare levy, minus the surcharge if you pay it, plus the benefits your household gets if you count them. The super your employer adds goes to your retirement fund on top.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min inkomstenbelasting, min Medicare levy, min de toeslag als je die betaalt, plus de uitkeringen van je gezin als je die meetelt. De super van je werkgever gaat er bovenop naar je pensioenfonds.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins l'impôt sur le revenu, moins le Medicare levy, moins la surtaxe si vous la payez, plus les aides de votre foyer si vous les comptez. La super de l'employeur va en plus sur votre fonds de retraite.`,
   },
 
   refEyebrow: { en: `Rules used · income year 2026-27`, nl: `Gebruikte regels · inkomstenjaar 2026-27`, fr: `Règles utilisées · année fiscale 2026-27` },
@@ -327,35 +327,35 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.vat': {
-    en: { h: `8 · GST`, li: [`A <span class="num">10%</span> tax included in the price of what you buy. Applied here to all of your net pay, so it is the most it could be.`] },
-    nl: { h: `8 · GST`, li: [`Een belasting van <span class="num">10%</span> in de prijs van wat je koopt. Hier toegepast op je hele nettoloon, dus het maximum.`] },
-    fr: { h: `8 · GST`, li: [`Une taxe de <span class="num">10%</span> comprise dans le prix de ce que vous achetez. Appliquée ici à tout votre net : c'est donc un maximum.`] },
+    en: { h: `10 · GST`, li: [`A <span class="num">10%</span> tax included in the price of what you buy. Applied here to all of your net pay, so it is the most it could be.`] },
+    nl: { h: `10 · GST`, li: [`Een belasting van <span class="num">10%</span> in de prijs van wat je koopt. Hier toegepast op je hele nettoloon, dus het maximum.`] },
+    fr: { h: `10 · GST`, li: [`Une taxe de <span class="num">10%</span> comprise dans le prix de ce que vous achetez. Appliquée ici à tout votre net : c'est donc un maximum.`] },
   },
   'ref.minister': {
-    en: { h: `9 · Minister mode`, li: [
+    en: { h: `11 · Minister mode`, li: [
       `Base pay AU$239,270 plus an extra for the job: Prime Minister 160%, cabinet minister 72.5%, outer minister 57.5%, assistant minister 25%.`,
       `Income tax and Medicare levy as for anyone; 15.4% paid into a retirement fund; no payroll tax.`,
     ] },
-    nl: { h: `9 · Ministermodus`, li: [
+    nl: { h: `11 · Ministermodus`, li: [
       `Basisloon AU$ 239.270 plus een toeslag voor de functie: premier 160%, kabinetsminister 72,5%, minister buiten het kabinet 57,5%, assistent-minister 25%.`,
       `Inkomstenbelasting en Medicare levy zoals voor iedereen; 15,4% in een pensioenfonds; geen loonsomheffing.`,
     ] },
-    fr: { h: `9 · Mode ministre`, li: [
+    fr: { h: `11 · Mode ministre`, li: [
       `Salaire de base 239 270 AU$ plus un supplément de fonction : Premier ministre 160%, ministre du cabinet 72,5%, ministre hors cabinet 57,5%, ministre adjoint 25%.`,
       `Impôt sur le revenu et Medicare levy comme pour tous ; 15,4% versés sur un fonds de retraite ; pas de taxe sur les salaires.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Student loan repayments (HELP), childcare subsidy, Rent Assistance and other government payments, private health insurance and its rebate, pay swapped for extra super or perks (salary sacrifice, fringe benefits), work costs above AU$1,000, and workplace injury insurance.`,
+      `Student loan repayments (HELP), health care cards, one-off and disability payments, private health insurance and its rebate, pay swapped for extra super or perks (salary sacrifice, fringe benefits), work costs above AU$1,000, and workplace injury insurance.`,
       `The figures are your final tax for the year, not the amount held back from each payslip (PAYG).`,
     ] },
     nl: { h: `Wat niet meegerekend is`, li: [
-      `Terugbetaling van studieleningen (HELP), kinderopvangtoeslag, Rent Assistance en andere overheidsuitkeringen, private ziekteverzekering en de terugbetaling ervan, loon geruild voor extra super of voordelen (salary sacrifice, voordelen in natura), werkkosten boven AU$ 1.000, en de verzekering tegen arbeidsongevallen.`,
+      `Terugbetaling van studieleningen (HELP), zorgkaarten, eenmalige uitkeringen en steun bij een handicap, private ziekteverzekering en de terugbetaling ervan, loon geruild voor extra super of voordelen (salary sacrifice, voordelen in natura), werkkosten boven AU$ 1.000, en de verzekering tegen arbeidsongevallen.`,
       `De bedragen zijn je uiteindelijke belasting voor het jaar, niet wat van elke loonstrook wordt ingehouden (PAYG).`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Remboursements de prêts étudiants (HELP), aide à la garde d'enfants, Rent Assistance et autres aides publiques, assurance santé privée et son remboursement, salaire échangé contre plus de super ou des avantages (salary sacrifice, avantages en nature), frais de travail au-delà de 1 000 AU$, et l'assurance accidents du travail.`,
+      `Remboursements de prêts étudiants (HELP), cartes de santé, aides ponctuelles et aides au handicap, assurance santé privée et son remboursement, salaire échangé contre plus de super ou des avantages (salary sacrifice, avantages en nature), frais de travail au-delà de 1 000 AU$, et l'assurance accidents du travail.`,
       `Les montants sont votre impôt final de l'année, pas la retenue faite sur chaque fiche de paie (PAYG).`,
     ] },
   },
@@ -444,34 +444,32 @@ window.TAX_STRINGS = {
     fr: (rate, max) => `Si votre entreprise fait moins de 5 millions AU$ de chiffre d'affaires, ${rate} de l'impôt sur son bénéfice est retiré, jusqu'à ${max} par an.`,
   },
   'f.tip.net': {
-    en: `Your turnover minus income tax and the Medicare levy, plus the surcharge and lost Family Tax Benefit if they apply. Your own retirement savings still have to come out of it.`,
-    nl: `Je omzet min inkomstenbelasting en Medicare levy, en min de toeslag en verloren Family Tax Benefit als die gelden. Je eigen pensioensparen moet er nog af.`,
-    fr: `Votre chiffre d'affaires moins l'impôt sur le revenu et le Medicare levy, et moins la surtaxe et le Family Tax Benefit perdu s'il y en a. Votre épargne retraite reste à prendre dessus.`,
+    en: `Your turnover minus income tax and the Medicare levy, minus the surcharge if you pay it, plus the benefits your household gets if you count them. Your own retirement savings still have to come out of it.`,
+    nl: `Je omzet min inkomstenbelasting en Medicare levy, min de toeslag als je die betaalt, plus de uitkeringen van je gezin als je die meetelt. Je eigen pensioensparen moet er nog af.`,
+    fr: `Votre chiffre d'affaires moins l'impôt sur le revenu et le Medicare levy, moins la surtaxe si vous la payez, plus les aides de votre foyer si vous les comptez. Votre épargne retraite reste à prendre dessus.`,
   },
   // Family Tax Benefit
-  'comp.ftb': { en: `Family Tax Benefit lost`, nl: `Verloren Family Tax Benefit`, fr: `Family Tax Benefit perdu` },
+  'comp.ftb': { en: `Family Tax Benefit`, nl: `Family Tax Benefit`, fr: `Family Tax Benefit` },
   ftbLost: { en: `Family Tax Benefit your pay takes away`, nl: `Family Tax Benefit die je loon wegneemt`, fr: `Family Tax Benefit que votre salaire retire` },
   'tip.ftb': {
-    en: `A payment for families with children, in two parts. Part A is paid per child and shrinks as the family earns more. Part B is one amount per family, for single parents and for couples where one partner earns little. What is shown here is what the household would get without your pay, minus what it gets with it: money you lose by earning it.`,
-    nl: `Een uitkering voor gezinnen met kinderen, in twee delen. Deel A wordt per kind betaald en krimpt als het gezin meer verdient. Deel B is één bedrag per gezin, voor alleenstaande ouders en voor koppels waar één partner weinig verdient. Hier zie je wat het gezin zou krijgen zonder jouw loon, min wat het met jouw loon krijgt: geld dat je verliest door te verdienen.`,
-    fr: `Une allocation pour les familles avec enfants, en deux parties. La partie A est versée par enfant et fond quand la famille gagne plus. La partie B est un montant par famille, pour les parents seuls et les couples où l'un gagne peu. Est montré ici ce que le foyer toucherait sans votre paie, moins ce qu'il touche avec : de l'argent perdu en travaillant.`,
+    en: `A payment for families with children, in two parts. Part A is paid per child and shrinks as the family earns more. If you rent privately, it also holds Rent Assistance. Part B is one amount per family, for single parents and for couples where one partner earns little.`,
+    nl: `Een uitkering voor gezinnen met kinderen, in twee delen. Deel A wordt per kind betaald en krimpt als het gezin meer verdient. Huur je op de private markt, dan zit er ook Rent Assistance (huursteun) in. Deel B is één bedrag per gezin, voor alleenstaande ouders en voor koppels waar één partner weinig verdient.`,
+    fr: `Une allocation pour les familles avec enfants, en deux parties. La partie A est versée par enfant et fond quand la famille gagne plus. Si vous louez dans le privé, elle contient aussi la Rent Assistance (aide au loyer). La partie B est un montant par famille, pour les parents seuls et les couples où l'un gagne peu.`,
   },
-  'tip.ftbWoA': { en: `Part A without your pay`, nl: `Deel A zonder jouw loon`, fr: `Partie A sans votre paie` },
-  'tip.ftbWoB': { en: `Part B without your pay`, nl: `Deel B zonder jouw loon`, fr: `Partie B sans votre paie` },
-  'tip.ftbA': { en: `− Part A with your pay`, nl: `− Deel A met jouw loon`, fr: `− Partie A avec votre paie` },
-  'tip.ftbB': { en: `− Part B with your pay`, nl: `− Deel B met jouw loon`, fr: `− Partie B avec votre paie` },
+  'tip.ftbA': { en: `Part A`, nl: `Deel A`, fr: `Partie A` },
+  'tip.ftbB': { en: `Part B`, nl: `Deel B`, fr: `Partie B` },
   'tip.ftbM': {
-    en: `Yearly amounts, year-end supplements included. Children are taken as 5 to 12 years old, except those you mark as under 5. The benefit you still receive is not added to your net pay.`,
-    nl: `Bedragen per jaar, eindejaarssupplementen inbegrepen. Kinderen tellen als 5 tot 12 jaar, behalve wie je als jonger dan 5 opgeeft. De uitkering die je nog krijgt, komt niet bij je nettoloon.`,
-    fr: `Montants annuels, suppléments de fin d'année compris. Les enfants sont comptés comme ayant 5 à 12 ans, sauf ceux indiqués comme ayant moins de 5 ans. L'allocation encore touchée n'est pas ajoutée à votre net.`,
+    en: `Yearly amounts, year-end supplements included. Children are taken as 5 to 12 years old, except those you mark as under 5. While a parent gets JobSeeker or Parenting Payment, Part A is paid in full whatever the family earns.`,
+    nl: `Bedragen per jaar, eindejaarssupplementen inbegrepen. Kinderen tellen als 5 tot 12 jaar, behalve wie je als jonger dan 5 opgeeft. Zolang een ouder JobSeeker of Parenting Payment krijgt, wordt deel A volledig betaald, wat het gezin ook verdient.`,
+    fr: `Montants annuels, suppléments de fin d'année compris. Les enfants sont comptés comme ayant 5 à 12 ans, sauf ceux indiqués comme ayant moins de 5 ans. Tant qu'un parent touche JobSeeker ou Parenting Payment, la partie A est versée en entier, quel que soit le revenu de la famille.`,
   },
   // Chart zones
   'zone.taxStart': { en: `Income tax starts`, nl: `Belasting begint`, fr: `L'impôt commence` },
   'zoneTitle.taxStart': { en: z => `Why does tax start at ${z.from}?`, nl: z => `Waarom begint de belasting bij ${z.from}?`, fr: z => `Pourquoi l'impôt commence-t-il à ${z.from} ?` },
   'zoneBody.taxStart': {
-    en: (z, free, r, lito, fl) => `The first ${free} of taxable income a year is tax-free. Above that the rate is ${r}, but a discount of up to ${lito} for low earners ${fl ? 'and the small business offset cancel' : 'cancels'} the first stretch. From ${z.from} the discount is used up and each extra dollar is really taxed.`,
-    nl: (z, free, r, lito, fl) => `De eerste ${free} belastbaar inkomen per jaar is belastingvrij. Daarboven is het tarief ${r}, maar een korting tot ${lito} voor lage inkomens ${fl ? 'en de korting voor kleine bedrijven wissen' : 'wist'} het eerste stuk uit. Vanaf ${z.from} is die op en wordt elke extra dollar echt belast.`,
-    fr: (z, free, r, lito, fl) => `Les premiers ${free} de revenu imposable par an sont exonérés. Au-delà, le taux est de ${r}, mais une réduction de ${lito} au plus pour bas revenus ${fl ? 'et celle des petites entreprises effacent' : 'efface'} le début. À partir de ${z.from}, elle est épuisée et chaque dollar en plus est vraiment imposé.`,
+    en: (z, free, r, lito, fl, sup) => `The first ${free} of taxable income a year is tax-free. Above that the rate is ${r}, but a discount of up to ${lito} for low earners ${fl ? 'and the small business offset cancel' : 'cancels'} the first stretch${sup ? '. Your income support is taxed too, and has its own discount' : ''}. From ${z.from} the discounts are used up and each extra dollar is really taxed.`,
+    nl: (z, free, r, lito, fl, sup) => `De eerste ${free} belastbaar inkomen per jaar is belastingvrij. Daarboven is het tarief ${r}, maar een korting tot ${lito} voor lage inkomens ${fl ? 'en de korting voor kleine bedrijven wissen' : 'wist'} het eerste stuk uit${sup ? '. Ook je inkomenssteun wordt belast, met een eigen korting' : ''}. Vanaf ${z.from} zijn de kortingen op en wordt elke extra dollar echt belast.`,
+    fr: (z, free, r, lito, fl, sup) => `Les premiers ${free} de revenu imposable par an sont exonérés. Au-delà, le taux est de ${r}, mais une réduction de ${lito} au plus pour bas revenus ${fl ? 'et celle des petites entreprises effacent' : 'efface'} le début${sup ? '. Votre revenu de soutien est imposé aussi, avec sa propre réduction' : ''}. À partir de ${z.from}, les réductions sont épuisées et chaque dollar en plus est vraiment imposé.`,
   },
   'zone.ml': { en: `Medicare catch-up`, nl: `Medicare-inhaalzone`, fr: `Rattrapage Medicare` },
   'zoneTitle.ml': { en: z => `Why the bump between ${z.from} and ${z.to}?`, nl: z => `Waarom die bult tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi cette bosse entre ${z.from} et ${z.to} ?` },
@@ -574,9 +572,9 @@ window.TAX_STRINGS = {
   'zone.ftbA': { en: `Family benefit A shrinks`, nl: `Gezinsuitkering A krimpt`, fr: `L'allocation A fond` },
   'zoneTitle.ftbA': { en: z => `Why so high up to ${z.to}?`, nl: z => `Waarom zo hoog tot ${z.to}?`, fr: z => `Pourquoi si élevé jusqu'à ${z.to} ?` },
   'zoneBody.ftbA': {
-    en: (z, lim, r, two) => `Family Tax Benefit Part A is paid in full up to ${lim} of family income a year${two ? ', both partners together' : ''}. Above that you lose ${r} of each extra dollar, on top of income tax. At ${z.to} this first reduction stops.`,
-    nl: (z, lim, r, two) => `Family Tax Benefit deel A wordt volledig betaald tot ${lim} gezinsinkomen per jaar${two ? ', beide partners samen' : ''}. Daarboven verlies je ${r} van elke extra dollar, bovenop de inkomstenbelasting. Bij ${z.to} stopt deze eerste vermindering.`,
-    fr: (z, lim, r, two) => `La partie A du Family Tax Benefit est versée en entier jusqu'à ${lim} de revenu familial par an${two ? ', les deux partenaires ensemble' : ''}. Au-delà, vous perdez ${r} de chaque dollar en plus, en plus de l'impôt. À ${z.to}, cette première baisse s'arrête.`,
+    en: (z, lim, r, two, exempt) => `${exempt ? `Family Tax Benefit Part A is paid in full as long as someone at home gets income support. That has just ended. Now, above ${lim} of family income a year` : `Family Tax Benefit Part A is paid in full up to ${lim} of family income a year`}${two ? ', both partners together' : ''}${exempt ? ', you' : '. Above that you'} lose ${r} of each extra dollar, on top of income tax. At ${z.to} this first reduction stops.`,
+    nl: (z, lim, r, two, exempt) => `${exempt ? `Family Tax Benefit deel A wordt volledig betaald zolang iemand thuis inkomenssteun krijgt. Dat is net gestopt. Boven ${lim} gezinsinkomen per jaar` : `Family Tax Benefit deel A wordt volledig betaald tot ${lim} gezinsinkomen per jaar`}${two ? ', beide partners samen' : ''}${exempt ? (two ? ',' : '') : '. Daarboven'} verlies je ${r} van elke extra dollar, bovenop de inkomstenbelasting. Bij ${z.to} stopt deze eerste vermindering.`,
+    fr: (z, lim, r, two, exempt) => `${exempt ? `La partie A du Family Tax Benefit est versée en entier tant que quelqu'un au foyer touche un revenu de soutien. Cela vient de s'arrêter. Au-delà de ${lim} de revenu familial par an` : `La partie A du Family Tax Benefit est versée en entier jusqu'à ${lim} de revenu familial par an`}${two ? ', les deux partenaires ensemble' : ''}${exempt ? ',' : '. Au-delà,'} vous perdez ${r} de chaque dollar en plus, en plus de l'impôt. À ${z.to}, cette première baisse s'arrête.`,
   },
   'zone.ftbSupp': { en: `Child supplement lost`, nl: `Kindersupplement weg`, fr: `Supplément enfant perdu` },
   'zoneTitle.ftbSupp': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom die piek bij ${z.from}?`, fr: z => `Pourquoi ce pic à ${z.from} ?` },
@@ -607,34 +605,37 @@ window.TAX_STRINGS = {
     fr: (z, lim, r) => `La partie B du Family Tax Benefit vise les couples où l'un gagne peu. Celui qui gagne le moins peut toucher ${lim} par an. Au-delà, la famille perd ${r} de chaque dollar en plus, jusqu'à ${z.to}.`,
   },
   'ref.ftb': {
-    en: { h: `6 · Family Tax Benefit`, li: [
+    en: { h: `7 · Family Tax Benefit`, li: [
       `Part A, per child under 13: AU$235.48 every two weeks, plus a year-end supplement of AU$970.90 if the family earns AU$80,000 or less. It shrinks by 20 cents per dollar above AU$69,131 of family income, down to a base of AU$75.60. Above AU$123,078 it shrinks by 30 cents per dollar until nothing is left.`,
+      `Private renters get up to AU$263.06 more every two weeks inside Part A (AU$297.36 with 3 or more children). It shrinks with the rest, so Part A lasts to a higher income.`,
+      `No income check on Part A while a parent gets JobSeeker or Parenting Payment.`,
       `Part B, per family: AU$200.34 every two weeks with a child under 5, otherwise AU$139.86, plus AU$478.15 at year-end. Nothing if the higher earner is above AU$124,327. In a couple it shrinks by 20 cents per dollar the lower earner makes above AU$7,154.`,
-      `What your pay takes away from the household counts as a tax.`,
     ] },
-    nl: { h: `6 · Family Tax Benefit`, li: [
+    nl: { h: `7 · Family Tax Benefit`, li: [
       `Deel A, per kind jonger dan 13: AU$ 235,48 om de twee weken, plus een eindejaarssupplement van AU$ 970,90 als het gezin AU$ 80.000 of minder verdient. Het krimpt met 20 cent per dollar boven AU$ 69.131 gezinsinkomen, tot een basis van AU$ 75,60. Boven AU$ 123.078 krimpt het met 30 cent per dollar tot er niets overblijft.`,
+      `Wie privaat huurt, krijgt binnen deel A tot AU$ 263,06 extra om de twee weken (AU$ 297,36 met 3 of meer kinderen). Dat krimpt mee, dus deel A loopt door tot een hoger inkomen.`,
+      `Geen inkomenscontrole op deel A zolang een ouder JobSeeker of Parenting Payment krijgt.`,
       `Deel B, per gezin: AU$ 200,34 om de twee weken met een kind jonger dan 5, anders AU$ 139,86, plus AU$ 478,15 op het einde van het jaar. Niets als wie het meest verdient boven AU$ 124.327 zit. Bij een koppel krimpt het met 20 cent per dollar die de laagste verdiener boven AU$ 7.154 verdient.`,
-      `Wat jouw loon het gezin ontneemt, telt als belasting.`,
     ] },
-    fr: { h: `6 · Family Tax Benefit`, li: [
+    fr: { h: `7 · Family Tax Benefit`, li: [
       `Partie A, par enfant de moins de 13 ans : 235,48 AU$ toutes les deux semaines, plus un supplément de fin d'année de 970,90 AU$ si la famille gagne 80 000 AU$ ou moins. Elle fond de 20 cents par dollar au-delà de 69 131 AU$ de revenu familial, jusqu'à une base de 75,60 AU$. Au-delà de 123 078 AU$, elle fond de 30 cents par dollar jusqu'à zéro.`,
+      `Les locataires du privé ont jusqu'à 263,06 AU$ de plus toutes les deux semaines dans la partie A (297,36 AU$ avec 3 enfants ou plus). Ce montant fond avec le reste, et la partie A dure donc jusqu'à un revenu plus élevé.`,
+      `Pas de contrôle du revenu pour la partie A tant qu'un parent touche JobSeeker ou Parenting Payment.`,
       `Partie B, par famille : 200,34 AU$ toutes les deux semaines avec un enfant de moins de 5 ans, sinon 139,86 AU$, plus 478,15 AU$ en fin d'année. Rien si la personne qui gagne le plus dépasse 124 327 AU$. En couple, elle fond de 20 cents par dollar que gagne le plus petit revenu au-delà de 7 154 AU$.`,
-      `Ce que votre paie retire au foyer compte comme un impôt.`,
     ] },
   },
   'ref.fl': {
-    en: { h: `7 · Sole trader`, li: [
+    en: { h: `9 · Sole trader`, li: [
       `Profit is taxed at the same rates as a salary, with the same Medicare levy. No AU$1,000 work deduction.`,
       `The small business offset takes off <span class="num">16%</span> of the tax on the profit, AU$1,000 a year at most, below AU$5 million of turnover.`,
       `No social contributions, no payroll tax and no compulsory super. GST registration is required from AU$75,000 of turnover a year; amounts here are without GST.`,
     ] },
-    nl: { h: `7 · Zelfstandige (sole trader)`, li: [
+    nl: { h: `9 · Zelfstandige (sole trader)`, li: [
       `De winst wordt belast aan dezelfde tarieven als een loon, met dezelfde Medicare levy. Geen werkaftrek van AU$ 1.000.`,
       `De korting voor kleine bedrijven haalt <span class="num">16%</span> van de belasting op de winst af, hoogstens AU$ 1.000 per jaar, onder AU$ 5 miljoen omzet.`,
       `Geen sociale bijdragen, geen loonsomheffing en geen verplichte super. Registratie voor de GST is verplicht vanaf AU$ 75.000 omzet per jaar; de bedragen hier zijn zonder GST.`,
     ] },
-    fr: { h: `7 · Indépendant (sole trader)`, li: [
+    fr: { h: `9 · Indépendant (sole trader)`, li: [
       `Le bénéfice est imposé aux mêmes taux qu'un salaire, avec le même Medicare levy. Pas de déduction de travail de 1 000 AU$.`,
       `La réduction pour petite entreprise retire <span class="num">16%</span> de l'impôt sur le bénéfice, 1 000 AU$ par an au plus, sous 5 millions AU$ de chiffre d'affaires.`,
       `Pas de cotisations sociales, pas de taxe sur les salaires, pas de super obligatoire. L'enregistrement à la GST est obligatoire dès 75 000 AU$ de chiffre d'affaires par an ; les montants ici sont hors GST.`,
@@ -668,21 +669,21 @@ window.TAX_STRINGS = {
     fr: `Si vous vendez surtout votre propre travail à un seul client, le fisc peut appliquer les règles du « personal services income ». Vous perdez alors la réduction pour petite entreprise et payez jusqu'à 1 000 AU$ de plus qu'ici.`,
   },
   'gap.ftb': {
-    en: `Family Tax Benefit assumes full care of the children, the usual conditions met (vaccines, child support) and no child over 12. Teenagers get a higher Part A, and couples get no Part B once the youngest is 13. Rent Assistance, the energy supplement and the newborn payment are left out.`,
-    nl: `Family Tax Benefit gaat uit van volledige zorg voor de kinderen, vervulde voorwaarden (vaccins, onderhoudsgeld) en geen kind ouder dan 12. Tieners krijgen een hoger deel A, en koppels krijgen geen deel B meer zodra de jongste 13 is. Rent Assistance, de energietoeslag en de geboortepremie zijn weggelaten.`,
-    fr: `Le Family Tax Benefit suppose la garde complète des enfants, les conditions remplies (vaccins, pension alimentaire) et aucun enfant de plus de 12 ans. Les adolescents ont une partie A plus élevée, et les couples n'ont plus de partie B quand le plus jeune a 13 ans. Rent Assistance, supplément énergie et prime de naissance sont laissés de côté.`,
+    en: `Family Tax Benefit assumes full care of the children, the usual conditions met (vaccines, child support) and no child over 12. Teenagers get a higher Part A, and couples get no Part B once the youngest is 13. This year's income is used, as the tax office does after the year. The energy supplement and the newborn payment are left out.`,
+    nl: `Family Tax Benefit gaat uit van volledige zorg voor de kinderen, vervulde voorwaarden (vaccins, onderhoudsgeld) en geen kind ouder dan 12. Tieners krijgen een hoger deel A, en koppels krijgen geen deel B meer zodra de jongste 13 is. We nemen het inkomen van dit jaar, zoals bij de afrekening na het jaar. De energietoeslag en de geboortepremie zijn weggelaten.`,
+    fr: `Le Family Tax Benefit suppose la garde complète des enfants, les conditions remplies (vaccins, pension alimentaire) et aucun enfant de plus de 12 ans. Les adolescents ont une partie A plus élevée, et les couples n'ont plus de partie B quand le plus jeune a 13 ans. Nous prenons le revenu de cette année, comme au décompte de fin d'année. Le supplément énergie et la prime de naissance sont laissés de côté.`,
   },
   'gap.ftbShare': {
-    en: `For a family, your part of the Medicare levy, its surcharge and lost Family Tax Benefit is the household with your pay minus the household without it. The split of the levy discount between partners follows the law as we know it; the tax office's own worksheet could not be read.`,
-    nl: `Voor een gezin is jouw deel van de Medicare levy, de toeslag en de verloren Family Tax Benefit het gezin met jouw loon min het gezin zonder. De verdeling van de levy-vermindering tussen partners volgt de wet zoals wij die kennen; het rekenblad van de belastingdienst was niet leesbaar.`,
-    fr: `Pour une famille, votre part du Medicare levy, de sa surtaxe et du Family Tax Benefit perdu est le foyer avec votre paie moins le foyer sans elle. Le partage de la réduction du levy entre partenaires suit la loi telle que nous la connaissons ; la fiche de calcul du fisc n'a pas pu être lue.`,
+    en: `If your partner has a pay, your part of the Medicare levy, its surcharge and the benefits is the household with your pay minus the household without it. If nobody else at home is paid, the benefits are simply added to your pay. The split of the levy discount between partners follows the law as we know it; the tax office's own worksheet could not be read.`,
+    nl: `Heeft je partner een loon, dan is jouw deel van de Medicare levy, de toeslag en de uitkeringen het gezin met jouw loon min het gezin zonder. Verdient niemand anders thuis iets, dan komen de uitkeringen gewoon bij je loon. De verdeling van de levy-vermindering tussen partners volgt de wet zoals wij die kennen; het rekenblad van de belastingdienst was niet leesbaar.`,
+    fr: `Si votre partenaire a une paie, votre part du Medicare levy, de sa surtaxe et des aides est le foyer avec votre paie moins le foyer sans elle. Si personne d'autre n'est payé au foyer, les aides s'ajoutent simplement à votre paie. Le partage de la réduction du levy entre partenaires suit la loi telle que nous la connaissons ; la fiche de calcul du fisc n'a pas pu être lue.`,
   },
 
   // Known gaps and caveats
   'gap.noCheck': {
-    en: `Most official sites (ATO, DSS, Remuneration Tribunal) block automated reading. Their figures were seen in search extracts and compared with other sites, not read in the documents themselves. Net pay was compared with private calculators, not with the tax office's own.`,
-    nl: `De meeste officiële sites (ATO, DSS, Remuneration Tribunal) blokkeren automatisch lezen. Hun cijfers zijn gezien in zoekresultaten en vergeleken met andere sites, niet gelezen in de documenten zelf. Nettolonen zijn vergeleken met private rekentools, niet met die van de belastingdienst.`,
-    fr: `La plupart des sites officiels (ATO, DSS, Remuneration Tribunal) bloquent la lecture automatique. Leurs chiffres ont été vus dans des extraits de recherche et comparés à d'autres sites, pas lus dans les documents. Les nets ont été comparés à des simulateurs privés, pas à celui du fisc.`,
+    en: `Most official sites (ATO, DSS, Services Australia, Department of Education, Remuneration Tribunal) block automated reading. Their figures were seen in search extracts and compared with other sites, not read in the documents themselves. Net pay was compared with private calculators, not with the tax office's own.`,
+    nl: `De meeste officiële sites (ATO, DSS, Services Australia, het ministerie van Onderwijs, Remuneration Tribunal) blokkeren automatisch lezen. Hun cijfers zijn gezien in zoekresultaten en vergeleken met andere sites, niet gelezen in de documenten zelf. Nettolonen zijn vergeleken met private rekentools, niet met die van de belastingdienst.`,
+    fr: `La plupart des sites officiels (ATO, DSS, Services Australia, ministère de l'Éducation, Remuneration Tribunal) bloquent la lecture automatique. Leurs chiffres ont été vus dans des extraits de recherche et comparés à d'autres sites, pas lus dans les documents. Les nets ont été comparés à des simulateurs privés, pas à celui du fisc.`,
   },
   'gap.ml': {
     en: `The incomes below which you pay no Medicare levy (AU$28,011 alone, AU$47,238 for a family plus AU$4,338 per child) were set in June 2026 for 2025-26 and later years. The May 2027 budget will probably raise them for 2026-27.`,
@@ -725,8 +726,190 @@ window.TAX_STRINGS = {
     fr: `Le salaire médian (la moitié des salariés gagne plus, l'autre moitié moins) date d'août 2025 (1 425 AU$ par semaine, ABS). Aucun chiffre d'août 2026 n'a été trouvé.`,
   },
   'gap.notIncl': {
-    en: `Student loan repayments (HELP), childcare subsidy and the rest of "What's not included" are left out, so your real result can be different.`,
-    nl: `Terugbetaling van studieleningen (HELP), kinderopvangtoeslag en de rest van "Wat niet meegerekend is" ontbreken, dus je echte resultaat kan verschillen.`,
-    fr: `Les remboursements de prêts étudiants (HELP), l'aide à la garde d'enfants et le reste de « Ce qui n'est pas inclus » sont laissés de côté : votre vrai résultat peut donc différer.`,
+    en: `Student loan repayments (HELP) and the rest of "What's not included" are left out, so your real result can be different.`,
+    nl: `Terugbetaling van studieleningen (HELP) en de rest van "Wat niet meegerekend is" ontbreken, dus je echte resultaat kan verschillen.`,
+    fr: `Les remboursements de prêts étudiants (HELP) et le reste de « Ce qui n'est pas inclus » sont laissés de côté : votre vrai résultat peut donc différer.`,
   },
+
+  // Benefits that shrink with pay
+  ftbReceived: { en: `+ Family Tax Benefit, paid to the household`, nl: `+ Family Tax Benefit, betaald aan het gezin`, fr: `+ Family Tax Benefit, versé au foyer` },
+  'comp.ben': { en: `Income support, after tax`, nl: `Inkomenssteun, na belasting`, fr: `Revenu de soutien, après impôt` },
+  benReceived: { en: `+ Income support, paid to the household`, nl: `+ Inkomenssteun, betaald aan het gezin`, fr: `+ Revenu de soutien, versé au foyer` },
+  benLost: { en: `Income support your pay takes away`, nl: `Inkomenssteun die je loon wegneemt`, fr: `Revenu de soutien que votre salaire retire` },
+  'comp.care': { en: `Daycare help lost`, nl: `Verloren opvangtoeslag`, fr: `Aide à la garde perdue` },
+  careLost: { en: `Daycare help your pay takes away`, nl: `Opvangtoeslag die je loon wegneemt`, fr: `Aide à la garde que votre salaire retire` },
+  'opt.renter': { en: `Renting from a private landlord`, nl: `Huurt van een private verhuurder`, fr: `Locataire dans le privé` },
+  'tip.withPay': { en: `Household with your pay`, nl: `Gezin met jouw loon`, fr: `Foyer avec votre paie` },
+  'tip.withoutPay': { en: `Household without your pay`, nl: `Gezin zonder jouw loon`, fr: `Foyer sans votre paie` },
+  'tip.yourShare': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
+  'tip.paToggle': {
+    en: `Counts the payments that shrink when you earn more: JobSeeker and Parenting Payment for people with little or no pay, Family Tax Benefit for children, and Rent Assistance if you rent. We assume few savings, and that you claim what you can get. If your partner has a pay, only the difference your own pay makes is counted.`,
+    nl: `Telt de uitkeringen mee die krimpen als je meer verdient: JobSeeker en Parenting Payment voor wie weinig of niets verdient, Family Tax Benefit voor kinderen, en Rent Assistance als je huurt. We gaan uit van weinig spaargeld, en dat je alles aanvraagt waar je recht op hebt. Heeft je partner een loon, dan telt alleen het verschil dat jouw loon maakt.`,
+    fr: `Compte les aides qui fondent quand vous gagnez plus : JobSeeker et Parenting Payment pour ceux qui ont peu ou pas de paie, le Family Tax Benefit pour les enfants, et la Rent Assistance si vous êtes locataire. On suppose peu d'épargne, et que vous demandez tout ce à quoi vous avez droit. Si votre partenaire a une paie, seule compte la différence que fait la vôtre.`,
+  },
+  'tip.renter': {
+    en: rent => `Private renters who get one of the benefits also get Rent Assistance. We use the highest amount, which you get once the rent is ${rent} a month or more. Most rents are above that. Turn this off if you own your home or live in public housing.`,
+    nl: rent => `Wie privaat huurt en een van de uitkeringen krijgt, krijgt ook Rent Assistance. We rekenen met het hoogste bedrag, dat je krijgt vanaf een huur van ${rent} per maand. De meeste huren liggen daarboven. Zet dit uit als je eigenaar bent of in een sociale woning woont.`,
+    fr: rent => `Les locataires du privé qui touchent une des aides ont aussi la Rent Assistance. Nous prenons le montant maximal, versé dès ${rent} de loyer par mois. La plupart des loyers sont au-dessus. Désactivez si vous êtes propriétaire ou en logement social.`,
+  },
+  'tip.care': {
+    en: (cap, h) => `The government pays part of your daycare bill (Child Care Subsidy), and a smaller part as the family earns more. We count only the help you lose that way. Your children under 5 are taken to be at a daycare centre, ${h} hours a week all year, at ${cap} an hour, the highest price it helps with. The part of the bill every family pays is not taken off here.`,
+    nl: (cap, h) => `De overheid betaalt een deel van je opvangrekening (Child Care Subsidy), en een kleiner deel als het gezin meer verdient. We tellen alleen de toeslag die je zo verliest. Je kinderen jonger dan 5 gaan naar een opvangcentrum, ${h} uur per week het hele jaar, aan ${cap} per uur, de hoogste prijs die meetelt. Het deel van de rekening dat elk gezin betaalt, gaat hier niet af.`,
+    fr: (cap, h) => `L'État paie une part de votre facture de garde (Child Care Subsidy), et une part plus petite quand la famille gagne plus. Nous comptons seulement l'aide ainsi perdue. Vos enfants de moins de 5 ans sont supposés en crèche, ${h} heures par semaine toute l'année, à ${cap} l'heure, le prix maximal pris en compte. La part de la facture que paie toute famille n'est pas retirée ici.`,
+  },
+  'tip.careFirst': { en: `Share paid, eldest under 5`, nl: `Betaald deel, oudste onder 5`, fr: `Part payée, aîné de moins de 5 ans` },
+  'tip.careNext': { en: `Share paid, younger ones`, nl: `Betaald deel, de jongere`, fr: `Part payée, les plus jeunes` },
+  'tip.ben': {
+    en: `Money for adults with little or no pay. JobSeeker is for people looking for work, or for more hours. Parenting Payment is for a single parent, or for one parent in a couple with a small child. Your payment shrinks as your own pay rises. In a couple it also shrinks once the partner earns more than about AU$3,120 a month.`,
+    nl: `Geld voor volwassenen met weinig of geen loon. JobSeeker is voor wie werk zoekt, of meer uren. Parenting Payment is voor een alleenstaande ouder, of voor één ouder in een koppel met een klein kind. Je uitkering krimpt als je eigen loon stijgt. Bij een koppel krimpt ze ook zodra de partner meer dan ongeveer AU$ 3.120 per maand verdient.`,
+    fr: `De l'argent pour les adultes avec peu ou pas de paie. JobSeeker s'adresse à ceux qui cherchent du travail, ou plus d'heures. Parenting Payment s'adresse à un parent seul, ou à un des parents d'un couple avec un petit enfant. Votre allocation fond quand votre propre paie monte. En couple, elle fond aussi dès que le partenaire gagne plus d'environ 3 120 AU$ par mois.`,
+  },
+  'tip.benJsp': { en: `JobSeeker, with rent help if any`, nl: `JobSeeker, met eventuele huursteun`, fr: `JobSeeker, aide au loyer comprise` },
+  'tip.benPps': { en: `Parenting Payment`, nl: `Parenting Payment`, fr: `Parenting Payment` },
+  'tip.benYou': { en: `Paid to you`, nl: `Betaald aan jou`, fr: `Versé à vous` },
+  'tip.benThem': { en: `Paid to your partner`, nl: `Betaald aan je partner`, fr: `Versé à votre partenaire` },
+  'tip.benTax': { en: `Extra income tax and Medicare levy on it`, nl: `Extra inkomstenbelasting en Medicare levy erop`, fr: `Impôt et Medicare levy en plus` },
+  'tip.benM': {
+    en: `Yearly amounts, at the rates in force since 20 September 2026. A partner without pay counts as getting JobSeeker, which means looking for work, or Parenting Payment if a child is under 6. The amount is the same.`,
+    nl: `Bedragen per jaar, aan de tarieven die gelden sinds 20 september 2026. Een partner zonder loon telt als iemand met JobSeeker, en moet dan werk zoeken, of met Parenting Payment als er een kind jonger dan 6 is. Het bedrag is hetzelfde.`,
+    fr: `Montants annuels, aux taux en vigueur depuis le 20 septembre 2026. Un partenaire sans paie est compté comme touchant JobSeeker, ce qui oblige à chercher du travail, ou Parenting Payment si un enfant a moins de 6 ans. Le montant est le même.`,
+  },
+  'zone.jsp': { en: `JobSeeker shrinks`, nl: `JobSeeker krimpt`, fr: `JobSeeker fond` },
+  'zoneTitle.jsp': { en: z => `Why so high up to ${z.to}?`, nl: z => `Waarom zo hoog tot ${z.to}?`, fr: z => `Pourquoi si élevé jusqu'à ${z.to} ?` },
+  'zoneBody.jsp': {
+    en: (z, max, ra, free, r1, r2, mid) => `With a small job you can still get JobSeeker, up to ${max} every two weeks${/[1-9]/.test(ra) ? `, plus ${ra} for the rent` : ''}. The first ${free} a month you earn changes nothing. Then each extra dollar takes ${r1} off the payment, and ${r2} above ${mid}. Income tax comes on top, so at the worst point a raise loses ${z.peak}. At ${z.to} the payment is gone.`,
+    nl: (z, max, ra, free, r1, r2, mid) => `Met een kleine job kun je nog JobSeeker krijgen, tot ${max} om de twee weken${/[1-9]/.test(ra) ? `, plus ${ra} voor de huur` : ''}. De eerste ${free} per maand die je verdient, verandert niets. Daarna kost elke extra dollar ${r1} van de uitkering, en ${r2} boven ${mid}. Inkomstenbelasting komt erbovenop, dus op het ergste punt verlies je ${z.peak} van een opslag. Bij ${z.to} is de uitkering weg.`,
+    fr: (z, max, ra, free, r1, r2, mid) => `Avec un petit emploi, vous pouvez encore toucher JobSeeker, jusqu'à ${max} toutes les deux semaines${/[1-9]/.test(ra) ? `, plus ${ra} pour le loyer` : ''}. Les premiers ${free} gagnés par mois ne changent rien. Ensuite, chaque dollar en plus retire ${r1} de l'allocation, et ${r2} au-delà de ${mid}. L'impôt s'ajoute : au pire, une hausse perd ${z.peak}. À ${z.to}, il ne reste rien de l'allocation.`,
+  },
+  'zone.pps': { en: `Parenting Payment shrinks`, nl: `Parenting Payment krimpt`, fr: `Parenting Payment fond` },
+  'zoneTitle.pps': { en: z => `Why so high up to ${z.to}?`, nl: z => `Waarom zo hoog tot ${z.to}?`, fr: z => `Pourquoi si élevé jusqu'à ${z.to} ?` },
+  'zoneBody.pps': {
+    en: (z, max, r, free) => `A single parent whose youngest child is under 14 gets up to ${max} every two weeks. The first ${free} a month you earn changes nothing. Then each extra dollar takes ${r} off the payment, and income tax takes its part too. The payment only ends at ${z.to}, well above a full-time minimum wage.`,
+    nl: (z, max, r, free) => `Een alleenstaande ouder met een jongste kind onder 14 krijgt tot ${max} om de twee weken. De eerste ${free} per maand die je verdient, verandert niets. Daarna kost elke extra dollar ${r} van de uitkering, en ook de inkomstenbelasting neemt haar deel. De uitkering stopt pas bij ${z.to}, een stuk boven een voltijds minimumloon.`,
+    fr: (z, max, r, free) => `Un parent seul dont le plus jeune enfant a moins de 14 ans touche jusqu'à ${max} toutes les deux semaines. Les premiers ${free} gagnés par mois ne changent rien. Ensuite, chaque dollar en plus retire ${r} de l'allocation, et l'impôt prend aussi sa part. L'allocation ne s'arrête qu'à ${z.to}, bien au-dessus d'un salaire minimum à temps plein.`,
+  },
+  'zone.jspYou': { en: `Your support shrinks`, nl: `Jouw steun krimpt`, fr: `Votre allocation fond` },
+  'zoneTitle.jspYou': { en: z => `Why so high up to ${z.to}?`, nl: z => `Waarom zo hoog tot ${z.to}?`, fr: z => `Pourquoi si élevé jusqu'à ${z.to} ?` },
+  'zoneBody.jspYou': {
+    en: (z, max, r, mid) => `With little or no pay you can get JobSeeker or Parenting Payment yourself, here up to ${max} every two weeks. It shrinks as you earn: above ${mid} a month, each extra dollar takes ${r} off it. At ${z.to} it is gone.`,
+    nl: (z, max, r, mid) => `Met weinig of geen loon kun je zelf JobSeeker of Parenting Payment krijgen, hier tot ${max} om de twee weken. Dat krimpt als je verdient: boven ${mid} per maand kost elke extra dollar ${r}. Bij ${z.to} is het weg.`,
+    fr: (z, max, r, mid) => `Avec peu ou pas de paie, vous pouvez toucher vous-même JobSeeker ou Parenting Payment, ici jusqu'à ${max} toutes les deux semaines. L'allocation fond quand vous gagnez : au-delà de ${mid} par mois, chaque dollar en plus en retire ${r}. À ${z.to}, il n'en reste rien.`,
+  },
+  'zone.jspThem': { en: `Partner's support shrinks`, nl: `Steun van je partner krimpt`, fr: `L'allocation du partenaire fond` },
+  'zoneTitle.jspThem': { en: z => `Why do you keep so little between ${z.from} and ${z.to}?`, nl: z => `Waarom hou je zo weinig over tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi garde-t-on si peu entre ${z.from} et ${z.to} ?` },
+  'zoneBody.jspThem': {
+    en: (z, max, r, paid) => `Your partner ${paid ? 'earns little enough to get' : 'has no pay and gets'} JobSeeker or Parenting Payment, here up to ${max} every two weeks. From ${z.from}, your pay counts against it: each extra dollar you earn takes ${r} off your partner's payment. You also pay income tax on that same dollar, and nobody caps the total. At the worst point, a raise loses ${z.peak}. Your partner's payment is gone at ${z.to}.`,
+    nl: (z, max, r, paid) => `Je partner ${paid ? 'verdient weinig genoeg om' : 'heeft geen loon en krijgt'} JobSeeker of Parenting Payment${paid ? ' te krijgen' : ''}, hier tot ${max} om de twee weken. Vanaf ${z.from} telt jouw loon mee: elke extra dollar die jij verdient, kost je partner ${r}. Op diezelfde dollar betaal je ook inkomstenbelasting, en niemand begrenst het totaal. Op het ergste punt verlies je ${z.peak} van een opslag. Bij ${z.to} is de uitkering van je partner weg.`,
+    fr: (z, max, r, paid) => `Votre partenaire ${paid ? 'gagne assez peu pour toucher' : 'est sans paie et touche'} JobSeeker ou Parenting Payment, ici jusqu'à ${max} toutes les deux semaines. À partir de ${z.from}, votre paie compte : chaque dollar que vous gagnez en plus retire ${r} à votre partenaire. Vous payez aussi l'impôt sur ce même dollar, et personne ne plafonne le total. Au pire, une hausse perd ${z.peak}. À ${z.to}, l'allocation de votre partenaire a disparu.`,
+  },
+  'zone.payEnd': { en: `Family benefit test starts`, nl: `Gezinsuitkering wordt getoetst`, fr: `Le Family Tax Benefit baisse d'un coup` },
+  'zoneTitle.payEnd': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom die piek bij ${z.from}?`, fr: z => `Pourquoi ce pic à ${z.from} ?` },
+  'zoneBody.payEnd': {
+    en: (z, lim, amt) => `Your income support ends here. As long as you got even one dollar of it, Family Tax Benefit Part A was paid in full. Now your income is checked, and it is already above the ${lim} limit. The household loses ${amt} a year at once.`,
+    nl: (z, lim, amt) => `Hier stopt je inkomenssteun. Zolang je er ook maar één dollar van kreeg, werd Family Tax Benefit deel A volledig betaald. Nu wordt je inkomen wel bekeken, en dat ligt al boven de grens van ${lim}. Het gezin verliest in één keer ${amt} per jaar.`,
+    fr: (z, lim, amt) => `Votre revenu de soutien s'arrête ici. Tant que vous en touchiez ne serait-ce qu'un dollar, la partie A du Family Tax Benefit était versée en entier. Maintenant votre revenu est examiné, et il dépasse déjà la limite de ${lim}. Le foyer perd d'un coup ${amt} par an.`,
+  },
+  'zone.care': { en: `Daycare help shrinks`, nl: `Opvangtoeslag krimpt`, fr: `L'aide à la garde fond` },
+  'zoneTitle.care': { en: z => `Why a bit more from ${z.from} on?`, nl: z => `Waarom iets meer vanaf ${z.from}?`, fr: z => `Pourquoi un peu plus à partir de ${z.from} ?` },
+  'zoneBody.care': {
+    en: (z, from, top, step) => `Child Care Subsidy pays ${top} of the daycare bill up to ${from} of family income a year. Above that it pays 1 point less for every ${step}. It takes until ${z.to} to disappear, so it costs a little of nearly every raise.`,
+    nl: (z, from, top, step) => `Child Care Subsidy betaalt ${top} van de opvangrekening tot ${from} gezinsinkomen per jaar. Daarboven betaalt ze 1 punt minder per ${step}. Pas bij ${z.to} is ze weg, dus ze kost een beetje van bijna elke opslag.`,
+    fr: (z, from, top, step) => `Le Child Care Subsidy paie ${top} de la facture de garde jusqu'à ${from} de revenu familial par an. Au-delà, il paie 1 point de moins par tranche de ${step}. Il ne disparaît qu'à ${z.to} : il coûte donc un peu sur presque chaque hausse.`,
+  },
+  'zone.careMore': { en: `Younger child's help shrinks`, nl: `Toeslag jongere kind krimpt`, fr: `L'aide du plus jeune fond` },
+  'zoneTitle.careMore': { en: z => `Why higher between ${z.from} and ${z.to}?`, nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?` },
+  'zoneBody.careMore': {
+    en: (z, from, top, mid, step) => `With two or more small children in daycare, the younger ones get a better rate: ${top} up to ${from} of family income. Above that it loses 1 point for every ${step}, until ${mid} at ${z.to}. Then it holds for a while.`,
+    nl: (z, from, top, mid, step) => `Met twee of meer kleine kinderen in de opvang krijgen de jongere een beter tarief: ${top} tot ${from} gezinsinkomen. Daarboven gaat er 1 punt af per ${step}, tot ${mid} bij ${z.to}. Daarna blijft het een tijd gelijk.`,
+    fr: (z, from, top, mid, step) => `Avec deux petits enfants ou plus en crèche, les plus jeunes ont un meilleur taux : ${top} jusqu'à ${from} de revenu familial. Au-delà, il perd 1 point par tranche de ${step}, jusqu'à ${mid} à ${z.to}. Ensuite il reste stable un moment.`,
+  },
+  'zone.careEnd': { en: `Better daycare rate ends`, nl: `Beter opvangtarief stopt`, fr: `Fin du meilleur taux de garde` },
+  'zoneTitle.careEnd': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom die piek bij ${z.from}?`, fr: z => `Pourquoi ce pic à ${z.from} ?` },
+  'zoneBody.careEnd': {
+    en: (z, lim, amt) => `From ${lim} of family income, younger children lose their better daycare rate and get the same as the eldest. That costs ${amt} a year at once.`,
+    nl: (z, lim, amt) => `Vanaf ${lim} gezinsinkomen verliezen de jongere kinderen hun betere opvangtarief en krijgen ze hetzelfde als de oudste. Dat kost in één keer ${amt} per jaar.`,
+    fr: (z, lim, amt) => `Dès ${lim} de revenu familial, les plus jeunes perdent leur meilleur taux de garde et ont le même que l'aîné. Cela coûte d'un coup ${amt} par an.`,
+  },
+  'ref.ben': {
+    en: { h: `6 · Income support`, li: [
+      `JobSeeker: AU$833.70 every two weeks alone, AU$763 for each partner. You lose 50 cents per dollar you earn above AU$150 every two weeks, then 60 cents above AU$256. It ends at AU$1,557.17 alone and AU$1,439.34 for a partner, before rent help.`,
+      `Your partner's pay counts too: 60 cents per dollar above AU$1,440 every two weeks. A partner without pay gets nothing once you earn AU$2,711.67.`,
+      `Parenting Payment for a single parent: AU$1,087.20 every two weeks. It loses 40 cents per dollar above AU$232.60, plus AU$24.60 per extra child.`,
+      `Rent Assistance without children: up to AU$223.80 every two weeks alone, AU$211 for a couple. Paid only with one of these payments, and tax-free.`,
+      `The payments are taxed, but a tax offset cancels most of it. For JobSeeker it is 15% of the amount above AU$6,000. For single parents it is AU$2,230, shrinking above AU$36,033 of income.`,
+    ] },
+    nl: { h: `6 · Inkomenssteun`, li: [
+      `JobSeeker: AU$ 833,70 om de twee weken alleen, AU$ 763 per partner. Je verliest 50 cent per dollar die je verdient boven AU$ 150 om de twee weken, en 60 cent boven AU$ 256. Het stopt bij AU$ 1.557,17 alleen en AU$ 1.439,34 voor een partner, zonder huursteun.`,
+      `Het loon van je partner telt ook: 60 cent per dollar boven AU$ 1.440 om de twee weken. Een partner zonder loon krijgt niets meer zodra jij AU$ 2.711,67 verdient.`,
+      `Parenting Payment voor een alleenstaande ouder: AU$ 1.087,20 om de twee weken. Er gaat 40 cent af per dollar boven AU$ 232,60, plus AU$ 24,60 per extra kind.`,
+      `Rent Assistance zonder kinderen: tot AU$ 223,80 om de twee weken alleen, AU$ 211 voor een koppel. Alleen samen met een van deze uitkeringen, en belastingvrij.`,
+      `De uitkeringen worden belast, maar een korting wist het meeste uit. Voor JobSeeker is dat 15% van het bedrag boven AU$ 6.000. Voor alleenstaande ouders is het AU$ 2.230, krimpend boven AU$ 36.033 inkomen.`,
+    ] },
+    fr: { h: `6 · Revenu de soutien`, li: [
+      `JobSeeker : 833,70 AU$ toutes les deux semaines pour une personne seule, 763 AU$ par partenaire. Vous perdez 50 cents par dollar gagné au-delà de 150 AU$ toutes les deux semaines, puis 60 cents au-delà de 256 AU$. Fin à 1 557,17 AU$ seul et 1 439,34 AU$ pour un partenaire, hors aide au loyer.`,
+      `La paie du partenaire compte aussi : 60 cents par dollar au-delà de 1 440 AU$ toutes les deux semaines. Un partenaire sans paie ne touche plus rien dès que vous gagnez 2 711,67 AU$.`,
+      `Parenting Payment pour un parent seul : 1 087,20 AU$ toutes les deux semaines. Il perd 40 cents par dollar au-delà de 232,60 AU$, plus 24,60 AU$ par enfant supplémentaire.`,
+      `Rent Assistance sans enfant : jusqu'à 223,80 AU$ toutes les deux semaines seul, 211 AU$ pour un couple. Seulement avec une de ces allocations, et non imposable.`,
+      `Ces allocations sont imposées, mais une réduction d'impôt en efface l'essentiel. Pour JobSeeker, c'est 15% du montant au-delà de 6 000 AU$. Pour les parents seuls, 2 230 AU$, qui fondent au-delà de 36 033 AU$ de revenu.`,
+    ] },
+  },
+  'ref.care': {
+    en: { h: `8 · Child Care Subsidy`, li: [
+      `Pays 90% of the daycare bill up to AU$88,520 of family income, then 1 point less per AU$5,000. Counted up to AU$15.19 an hour at a centre.`,
+      `Younger children under 6 get 95% up to AU$146,437, falling to 80% at AU$191,437 and 50% at AU$360,727. From AU$370,727 they get the same as the eldest.`,
+      `Only counted if you switch it on.`,
+    ] },
+    nl: { h: `8 · Child Care Subsidy`, li: [
+      `Betaalt 90% van de opvangrekening tot AU$ 88.520 gezinsinkomen, daarna 1 punt minder per AU$ 5.000. Telt tot AU$ 15,19 per uur in een centrum.`,
+      `Jongere kinderen onder 6 krijgen 95% tot AU$ 146.437, dalend tot 80% bij AU$ 191.437 en 50% bij AU$ 360.727. Vanaf AU$ 370.727 krijgen ze hetzelfde als de oudste.`,
+      `Telt alleen mee als je het aanzet.`,
+    ] },
+    fr: { h: `8 · Child Care Subsidy`, li: [
+      `Paie 90% de la facture de garde jusqu'à 88 520 AU$ de revenu familial, puis 1 point de moins par tranche de 5 000 AU$. Compté jusqu'à 15,19 AU$ l'heure en crèche.`,
+      `Les plus jeunes de moins de 6 ans ont 95% jusqu'à 146 437 AU$, puis de moins en moins : 80% à 191 437 AU$ et 50% à 360 727 AU$. Dès 370 727 AU$, ils ont le même taux que l'aîné.`,
+      `Compté seulement si vous l'activez.`,
+    ] },
+  },
+  'gap.ben': {
+    en: `JobSeeker and Parenting Payment are counted for anyone whose pay is low enough. In real life you must claim them, look for work (unless you have small children) and own little: under AU$600,000 alone or AU$766,000 as a couple for renters. Tenants pay enough rent for the full rent help and don't share the home with other adults. Single parents count as having a child under 14. We assume the same pay every two weeks and leave out waiting periods and the credit you can build up in weeks without work.`,
+    nl: `JobSeeker en Parenting Payment tellen voor iedereen met een laag genoeg loon. In het echt moet je ze aanvragen, werk zoeken (tenzij je kleine kinderen hebt) en weinig bezitten: als huurder minder dan AU$ 600.000 alleen of AU$ 766.000 als koppel. Huurders betalen genoeg huur voor de volledige huursteun en delen hun woning niet met andere volwassenen. Alleenstaande ouders tellen als iemand met een kind onder 14. We nemen elke twee weken hetzelfde loon en laten wachttijden weg, net als het tegoed dat je opbouwt in weken zonder werk.`,
+    fr: `JobSeeker et Parenting Payment sont comptés pour toute personne dont la paie est assez basse. En vrai, il faut les demander, chercher du travail (sauf avec de petits enfants) et posséder peu : pour un locataire, moins de 600 000 AU$ seul ou 766 000 AU$ en couple. Les locataires paient assez de loyer pour l'aide maximale et ne partagent pas leur logement avec d'autres adultes. Les parents seuls sont supposés avoir un enfant de moins de 14 ans. Nous prenons la même paie toutes les deux semaines, sans délais d'attente ni le crédit accumulé les semaines sans travail.`,
+  },
+  'gap.benTax': {
+    en: `The rates of 20 September 2026 are used for the whole year. They go up again in March 2027. The tax offset on JobSeeker (15% above AU$6,000) comes from a private site that explains the rule, not from the tax office itself. Income support can also reduce the super refund for low earners, which is not counted.`,
+    nl: `De bedragen van 20 september 2026 gelden hier voor het hele jaar. In maart 2027 stijgen ze weer. De belastingkorting op JobSeeker (15% boven AU$ 6.000) komt van een private site die de regel uitlegt, niet van de belastingdienst zelf. Inkomenssteun kan ook de superteruggave voor lage inkomens verkleinen; dat is niet meegeteld.`,
+    fr: `Les montants du 20 septembre 2026 servent pour toute l'année. Ils remontent en mars 2027. La réduction d'impôt sur JobSeeker (15% au-delà de 6 000 AU$) vient d'un site privé qui explique la règle, pas du fisc lui-même. Le revenu de soutien peut aussi réduire le remboursement de super des bas revenus ; ce n'est pas compté.`,
+  },
+  'gap.care': {
+    en: `Child Care Subsidy is off unless you switch it on. It then assumes 3 days of 10 hours a week, all year, at the highest hourly price that counts. A cheaper centre gets less help, and longer hours lose more with each raise. The 5% held back until year-end is included. After-school care is not counted. We let the rate fall smoothly between the income limits. The official pages could not be read to check whether it falls in whole points instead.`,
+    nl: `Child Care Subsidy telt pas mee als je het aanzet. Dan gaan we uit van 3 dagen van 10 uur per week, het hele jaar, aan de hoogste uurprijs die meetelt. Een goedkoper centrum krijgt minder toeslag, en bij meer uren verlies je meer per opslag. De 5% die tot het einde van het jaar wordt ingehouden, zit erin. Naschoolse opvang telt niet mee. We laten het tarief geleidelijk dalen tussen de inkomensgrenzen. De officiële pagina's waren niet leesbaar om na te gaan of het in hele punten daalt.`,
+    fr: `Le Child Care Subsidy n'est compté que si vous l'activez. On suppose alors 3 jours de 10 heures par semaine, toute l'année, au prix horaire maximal pris en compte. Une crèche moins chère reçoit moins d'aide, et plus d'heures font perdre davantage à chaque hausse. Les 5% retenus jusqu'à la fin de l'année sont inclus. La garde après l'école n'est pas comptée. Nous faisons baisser le taux en continu entre les seuils de revenu. Les pages officielles n'ont pas pu être lues pour vérifier s'il baisse plutôt par points entiers.`,
+  },
+  'gap.cards': {
+    en: `The Low Income Health Care Card is not counted, as its value depends on how much you use it: cheaper medicines and state discounts. A new card needs pay under AU$826 a week alone, or AU$1,410 for a couple or with one child, plus AU$34 per further child. You keep it up to 25% above that.`,
+    nl: `De Low Income Health Care Card telt niet mee, want de waarde hangt af van hoeveel je ze gebruikt: goedkopere medicijnen en kortingen van de staten. Voor een nieuwe kaart moet je onder AU$ 826 per week blijven als je alleen bent, of AU$ 1.410 als koppel of met één kind, plus AU$ 34 per extra kind. Je behoudt ze tot 25% daarboven.`,
+    fr: `La Low Income Health Care Card n'est pas comptée, car sa valeur dépend de l'usage : médicaments moins chers et réductions des États. Pour l'obtenir, il faut gagner moins de 826 AU$ par semaine seul, ou 1 410 AU$ en couple ou avec un enfant, plus 34 AU$ par enfant suivant. On la garde jusqu'à 25% au-dessus.`,
+  },
+  'src.is': { en: `CFS FirstTech: JobSeeker rates and income tests`, nl: `CFS FirstTech: JobSeeker, bedragen en inkomenstests`, fr: `CFS FirstTech : JobSeeker, montants et plafonds` },
+  'src.pps': { en: `Services Australia: Parenting Payment income test`, nl: `Services Australia: inkomenstest Parenting Payment`, fr: `Services Australia : plafonds du Parenting Payment` },
+  'src.isRates': { en: `DSS: benefit rates from 20 September 2026`, nl: `DSS: uitkeringen vanaf 20 september 2026`, fr: `DSS : montants des allocations au 20 septembre 2026` },
+  'src.rentAssist': { en: `Services Australia: Rent Assistance`, nl: `Services Australia: Rent Assistance`, fr: `Services Australia : Rent Assistance` },
+  'src.ftbExempt': { en: `DSS guide: no income test while on income support`, nl: `DSS-gids: geen inkomenstest bij inkomenssteun`, fr: `Guide DSS : pas de plafond avec un revenu de soutien` },
+  'src.ccs': { en: `DSS guide: Child Care Subsidy rates`, nl: `DSS-gids: tarieven Child Care Subsidy`, fr: `Guide DSS : taux du Child Care Subsidy` },
+  'src.lihcc': { en: `CFS FirstTech: health care cards`, nl: `CFS FirstTech: zorgkaarten`, fr: `CFS FirstTech : cartes de santé` },
+  'zone.bFull': { en: `Part B stops growing`, nl: `Deel B groeit niet meer`, fr: `La partie B ne monte plus` },
+  'zoneTitle.bFull': { en: z => `Why more from ${z.from}?`, nl: z => `Waarom meer vanaf ${z.from}?`, fr: z => `Pourquoi plus à partir de ${z.from} ?` },
+  'zoneBody.bFull': {
+    en: (z, lim, r) => `Your partner's income support counts as income for Family Tax Benefit Part B. While it was shrinking, Part B grew by ${r} of what was lost, which softened the blow. Once your partner's income is under ${lim} a year, Part B is at its highest and nothing softens the loss any more.`,
+    nl: (z, lim, r) => `De steun van je partner telt als inkomen voor Family Tax Benefit deel B. Terwijl die steun kromp, groeide deel B met ${r} van wat wegviel, en dat verzachtte de klap. Zodra het inkomen van je partner onder ${lim} per jaar ligt, zit deel B op zijn hoogst en verzacht niets het verlies nog.`,
+    fr: (z, lim, r) => `L'allocation de votre partenaire compte comme un revenu pour la partie B du Family Tax Benefit. Pendant qu'elle fondait, la partie B montait de ${r} de ce qui était perdu, ce qui amortissait le choc. Une fois le revenu de votre partenaire sous ${lim} par an, la partie B est au maximum et plus rien n'amortit la perte.`,
+  },
+  'zone.careLow': { en: `Younger child's help shrinks again`, nl: `Toeslag jongere kind krimpt verder`, fr: `L'aide du plus jeune fond encore` },
+  'zoneTitle.careLow': { en: z => `Why higher between ${z.from} and ${z.to}?`, nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?` },
+  'zoneBody.careLow': {
+    en: (z, from, top, low, step) => `Above ${from} of family income, the daycare rate for the younger children falls a second time: from ${top} to ${low}, 1 point for every ${step}. This adds to the slow loss for the eldest.`,
+    nl: (z, from, top, low, step) => `Boven ${from} gezinsinkomen daalt het opvangtarief voor de jongere kinderen een tweede keer: van ${top} naar ${low}, 1 punt per ${step}. Dat komt boven op het trage verlies voor de oudste.`,
+    fr: (z, from, top, low, step) => `Au-delà de ${from} de revenu familial, le taux de garde des plus jeunes baisse une deuxième fois : de ${top} à ${low}, 1 point par tranche de ${step}. Cela s'ajoute à la perte lente pour l'aîné.`,
+  },
+  'tip.careLost': { en: `Help lost, compared with the full rate`, nl: `Verloren toeslag, tegenover het volle tarief`, fr: `Aide perdue, par rapport au taux plein` },
 };

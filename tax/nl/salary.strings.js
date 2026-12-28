@@ -15,7 +15,6 @@ window.TAX_STRINGS = {
     nl: `Jullie wonen samen en zijn partners voor de belasting en de toeslagen. Ieder betaalt belasting op het eigen inkomen. Met kinderen krijgt de ouder die minder verdient een extra korting. De toeslagen kijken naar wat jullie samen verdienen.`,
     fr: `Vous vivez ensemble et êtes partenaires pour l'impôt et les allocations. Chacun est imposé sur son propre revenu. Avec des enfants, le parent qui gagne le moins reçoit un crédit en plus. Les allocations regardent ce que vous gagnez à deux.`,
   },
-  includePa: { en: `Count health-care allowance and child budget`, nl: `Zorgtoeslag en kindgebonden budget meetellen`, fr: `Compter l'allocation santé et le budget enfant` },
   vatStandard: { en: `(Dutch standard rate is 21%)`, nl: `(het Nederlandse normale tarief is 21%)`, fr: `(le taux normal néerlandais est de 21%)` },
   'size.small': { en: `Small (low disability premium)`, nl: `Klein (lage Aof-premie)`, fr: `Petite (cotisation invalidité basse)` },
   'size.big': { en: `Mid-size or large`, nl: `Middelgroot of groot`, fr: `Moyenne ou grande` },
@@ -365,7 +364,11 @@ window.TAX_STRINGS = {
   'comp.vv': { en: `National insurance premiums`, nl: `Premies volksverzekeringen`, fr: `Cotisations nationales` },
   'comp.ir': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
   'comp.tsl': { en: `Allowances`, nl: `Toeslagen`, fr: `Allocations` },
-  tslReceived: { en: `+ Health-care allowance and child budget`, nl: `+ Zorgtoeslag en kindgebonden budget`, fr: `+ Allocation santé et budget enfant` },
+  tslReceived: {
+    en: `+ Allowances (health care, child budget, rent)`,
+    nl: `+ Toeslagen (zorg, kindgebonden budget, huur)`,
+    fr: `+ Allocations (santé, budget enfant, loyer)`,
+  },
   tslLost: { en: `Allowances your pay costs the household`, nl: `Toeslagen die je loon het gezin kost`, fr: `Allocations que votre salaire fait perdre au foyer` },
   'bd.awf': { en: `Unemployment fund (AWf)`, nl: `Premie AWf`, fr: `Fonds chômage (AWf)` },
   'bd.aof': { en: `Disability fund (Aof)`, nl: `Premie Aof`, fr: `Fonds invalidité (Aof)` },
@@ -395,14 +398,14 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In the Netherlands each person is taxed on their own income. There is no joint return that lowers the rate, and unused credits are lost (only partners born before 1963 can still be paid the general credit). With children, the partner who earns less gets the working parents' credit. The health-care allowance and child budget look at what the couple earns together. Here, your tax is the household's tax minus what it would pay if you earned nothing. The allowances are worked out the same way.`,
-    nl: `In Nederland betaalt ieder belasting op het eigen inkomen. Samen aangifte doen verlaagt het tarief niet, en kortingen die je niet kunt gebruiken gaan verloren (alleen partners geboren vóór 1963 kunnen de algemene korting nog uitbetaald krijgen). Met kinderen krijgt de partner die minder verdient de combinatiekorting. Zorgtoeslag en kindgebonden budget kijken naar wat jullie samen verdienen. Hier is jouw belasting die van het gezin min wat het zou betalen als jij niets verdiende. De toeslagen worden op dezelfde manier berekend.`,
-    fr: `Aux Pays-Bas, chacun est imposé sur son propre revenu. Déclarer à deux ne baisse pas le taux, et les crédits inutilisés sont perdus (seuls les partenaires nés avant 1963 peuvent encore se faire verser le crédit général). Avec des enfants, le partenaire qui gagne le moins reçoit le crédit pour parents qui travaillent. L'allocation santé et le budget enfant regardent ce que le couple gagne à deux. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien. Les allocations sont calculées de la même façon.`,
+    en: `In the Netherlands each person is taxed on their own income. There is no joint return that lowers the rate, and unused credits are lost (only partners born before 1963 can still be paid the general credit). With children, the partner who earns less gets the working parents' credit. The allowances and bijstand look at what the couple earns together. Here, your tax is the household's tax minus what it would pay if you earned nothing. The allowances are worked out the same way.`,
+    nl: `In Nederland betaalt ieder belasting op het eigen inkomen. Samen aangifte doen verlaagt het tarief niet, en kortingen die je niet kunt gebruiken gaan verloren (alleen partners geboren vóór 1963 kunnen de algemene korting nog uitbetaald krijgen). Met kinderen krijgt de partner die minder verdient de combinatiekorting. De toeslagen en de bijstand kijken naar wat jullie samen verdienen. Hier is jouw belasting die van het gezin min wat het zou betalen als jij niets verdiende. De toeslagen worden op dezelfde manier berekend.`,
+    fr: `Aux Pays-Bas, chacun est imposé sur son propre revenu. Déclarer à deux ne baisse pas le taux, et les crédits inutilisés sont perdus (seuls les partenaires nés avant 1963 peuvent encore se faire verser le crédit général). Avec des enfants, le partenaire qui gagne le moins reçoit le crédit pour parents qui travaillent. Les allocations et la bijstand regardent ce que le couple gagne à deux. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien. Les allocations sont calculées de la même façon.`,
   },
   'tip.paToggle': {
-    en: `Two payments that depend on your income. The health-care allowance (zorgtoeslag) helps pay for the health insurance everyone must have. The child budget (kindgebonden budget) comes on top of child benefit. They are not taxes, but they act like taxes in reverse: the more you earn, the less you get. Worked out with no savings and all children under 12.`,
-    nl: `Twee toeslagen die van je inkomen afhangen. De zorgtoeslag helpt de verplichte zorgverzekering betalen. Het kindgebonden budget komt bovenop de kinderbijslag. Het zijn geen belastingen, maar ze werken als belasting in omgekeerde richting: hoe meer je verdient, hoe minder je krijgt. Berekend zonder spaargeld en met alle kinderen jonger dan 12.`,
-    fr: `Deux aides qui dépendent de votre revenu. L'allocation santé (zorgtoeslag) aide à payer l'assurance maladie obligatoire. Le budget enfant (kindgebonden budget) s'ajoute aux allocations familiales. Ce ne sont pas des impôts, mais elles agissent comme un impôt à l'envers : plus vous gagnez, moins vous recevez. Calculé sans épargne et avec tous les enfants de moins de 12 ans.`,
+    en: `Bijstand tops up homes whose pay is too low to live on. Three allowances (toeslagen) come on top: for health insurance (zorgtoeslag), for children (kindgebonden budget) and for rent (huurtoeslag). They aren't taxes, but they act like taxes in reverse: the more you earn, the less you get. Worked out for a tenant with few savings and all children under 12. Turn it off if you don't get them.`,
+    nl: `Bijstand vult het inkomen aan van gezinnen met te weinig loon om van te leven. Daar komen drie toeslagen bij: zorgtoeslag, kindgebonden budget en huurtoeslag. Het zijn geen belastingen, maar ze werken als omgekeerde belastingen: hoe meer je verdient, hoe minder je krijgt. Berekend voor een huurder met weinig spaargeld en alle kinderen jonger dan 12. Zet dit uit als je ze niet krijgt.`,
+    fr: `La bijstand complète les revenus des foyers dont le salaire ne suffit pas pour vivre. Trois allocations (toeslagen) s'y ajoutent : pour l'assurance santé (zorgtoeslag), pour les enfants (kindgebonden budget) et pour le loyer (huurtoeslag). Ce ne sont pas des impôts, mais elles agissent comme un impôt à l'envers : plus vous gagnez, moins vous recevez. Calculé pour un locataire avec peu d'épargne et tous les enfants de moins de 12 ans. Désactivez si vous ne les touchez pas.`,
   },
   'tip.size': {
     en: `Small: an employer whose total wages in 2024 were up to €1 082 500 pays the low disability premium, 6.27%. Mid-size and large employers pay 7.63%. Both pay 0.50% for childcare on top. The return-to-work premium (Whk) also depends on the sector and on how many of the firm's staff claimed benefits. The average, 1.52%, is used here.`,
@@ -490,18 +493,18 @@ window.TAX_STRINGS = {
   'tip.irWithout': { en: `Household tax if you earned nothing`, nl: `Belasting als jij niets verdiende`, fr: `Impôt du foyer sans vos revenus` },
   'tip.irYours': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
   'tip.tsl': {
-    en: `Health-care allowance: up to €1 548 a year alone or €2 952 as a couple. You lose 13.73 cents of it for each euro of income above €29 736. Child budget: €2 580 per child, + €3 416 for a single parent. You lose 7.6 cents of it for each euro above €29 736 (single) or €39 141 (couple).`,
-    nl: `Zorgtoeslag: tot € 1.548 per jaar alleen of € 2.952 samen. Je verliest er 13,73 cent van per euro inkomen boven € 29.736. Kindgebonden budget: € 2.580 per kind, + € 3.416 voor een alleenstaande ouder. Je verliest er 7,6 cent van per euro boven € 29.736 (alleen) of € 39.141 (samen).`,
-    fr: `Allocation santé : jusqu'à 1 548 € par an seul ou 2 952 € en couple. Vous en perdez 13,73 centimes par euro de revenu au-delà de 29 736 €. Budget enfant : 2 580 € par enfant, + 3 416 € pour un parent seul. Vous en perdez 7,6 centimes par euro au-delà de 29 736 € (seul) ou 39 141 € (couple).`,
+    en: `Health-care allowance: up to €1 548 a year alone or €2 952 as a couple. You lose 13.73 cents of it for each euro of income above €29 736. Child budget: €2 580 per child, + €3 416 for a single parent. You lose 7.6 cents of it for each euro above €29 736 (single) or €39 141 (couple). Rent allowance: depends on your rent. You lose 27 cents of it for each euro above €23 425 (living alone) or 22 cents above €31 500 (2 people or more).`,
+    nl: `Zorgtoeslag: tot € 1.548 per jaar alleen of € 2.952 samen. Je verliest er 13,73 cent van per euro inkomen boven € 29.736. Kindgebonden budget: € 2.580 per kind, + € 3.416 voor een alleenstaande ouder. Je verliest er 7,6 cent van per euro boven € 29.736 (alleen) of € 39.141 (samen). Huurtoeslag: hangt af van je huur. Je verliest er 27 cent van per euro boven € 23.425 (alleen wonend) of 22 cent boven € 31.500 (2 of meer personen).`,
+    fr: `Allocation santé : jusqu'à 1 548 € par an seul ou 2 952 € en couple. Vous en perdez 13,73 centimes par euro de revenu au-delà de 29 736 €. Budget enfant : 2 580 € par enfant, + 3 416 € pour un parent seul. Vous en perdez 7,6 centimes par euro au-delà de 29 736 € (seul) ou 39 141 € (couple). Allocation loyer : elle dépend de votre loyer. Vous en perdez 27 centimes par euro au-delà de 23 425 € (si vous vivez seul) ou 22 centimes au-delà de 31 500 € (2 personnes ou plus).`,
   },
   'tip.zt': { en: `Health-care allowance, per year`, nl: `Zorgtoeslag per jaar`, fr: `Allocation santé, par an` },
   'tip.kgb': { en: `Child budget, per year`, nl: `Kindgebonden budget per jaar`, fr: `Budget enfant, par an` },
   'tip.tslWithout': { en: `What you'd get if you earned nothing`, nl: `Wat je zou krijgen als jij niets verdiende`, fr: `Ce que vous recevriez sans vos revenus` },
   'tip.tslYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
   'tip.tslM': {
-    en: `Not counted: rent allowance, childcare allowance and child benefit (which doesn't depend on income). Children aged 12 and over bring €724 or €964 more child budget.`,
-    nl: `Niet meegerekend: huurtoeslag, kinderopvangtoeslag en kinderbijslag (die niet van je inkomen afhangt). Kinderen vanaf 12 jaar geven € 724 of € 964 meer kindgebonden budget.`,
-    fr: `Non comptés : l'allocation logement, l'allocation de garde et les allocations familiales (qui ne dépendent pas du revenu). Un enfant de 12 ans ou plus rapporte 724 € ou 964 € de budget enfant en plus.`,
+    en: `Not counted: child benefit, which doesn't depend on income. Children aged 12 and over bring €724 or €964 more child budget.`,
+    nl: `Niet meegerekend: kinderbijslag, die niet van je inkomen afhangt. Kinderen vanaf 12 jaar geven € 724 of € 964 meer kindgebonden budget.`,
+    fr: `Non comptées : les allocations familiales, qui ne dépendent pas du revenu. Un enfant de 12 ans ou plus rapporte 724 € ou 964 € de budget enfant en plus.`,
   },
   'tip.vatM': {
     en: `Food, books and medicines are taxed at 9% and rent has no VAT. So the real amount is lower than this.`,
@@ -509,9 +512,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation, les livres et les médicaments sont à 9% et les loyers n'ont pas de TVA. Le montant réel est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. Gross pay − national insurance premiums − income tax after tax credits, + allowances if you count them.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon − premies volksverzekeringen − inkomstenbelasting na heffingskortingen, + toeslagen als je die meetelt.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut − cotisations nationales − impôt après crédits d'impôt, + allocations si vous les comptez.`,
+    en: calc => `What lands in your bank account over the year${calc}. Gross pay − national insurance premiums − income tax after tax credits, + bijstand and allowances if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon − premies volksverzekeringen − inkomstenbelasting na heffingskortingen, + bijstand en toeslagen als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut − cotisations nationales − impôt après crédits d'impôt, + bijstand et allocations si vous les comptez.`,
   },
 
   // Rules used
@@ -572,60 +575,66 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.tsl': {
-    en: { h: `4 · Allowances`, li: [
+    en: { h: `5 · Allowances`, li: [
       `Health-care allowance: <span class="num">€129</span> a month alone, <span class="num">€246</span> as a couple, minus 13.73 cents per euro of income above €29 736.`,
       `Child budget: <span class="num">€2 580</span> a year per child, + <span class="num">€3 416</span> for a single parent, minus 7.6 cents per euro above €29 736 (single) or €39 141 (couple).`,
+      `Rent allowance: rent between €202.52 (€200.71 with 2 people or more) and €498.20 is paid in full, then <span class="num">65%</span> up to €713.02 (€764.14 with 3 or more) and <span class="num">40%</span> up to €932.93. Minus <span class="num">27%</span> of income above €23 425 when living alone, or <span class="num">22%</span> above €31 500 with 2 or more.`,
+      `Childcare allowance (only if you switch it on): <span class="num">96%</span> of the fee up to €56 412 of joint income, then less in steps: down to 36.5% for the first child at €165 658, and 68.2% for the others at €235 698.`,
     ] },
-    nl: { h: `4 · Toeslagen`, li: [
+    nl: { h: `5 · Toeslagen`, li: [
       `Zorgtoeslag: <span class="num">€ 129</span> per maand alleen, <span class="num">€ 246</span> samen, min 13,73 cent per euro inkomen boven € 29.736.`,
       `Kindgebonden budget: <span class="num">€ 2.580</span> per jaar per kind, + <span class="num">€ 3.416</span> voor een alleenstaande ouder, min 7,6 cent per euro boven € 29.736 (alleen) of € 39.141 (samen).`,
+      `Huurtoeslag: de huur tussen € 202,52 (€ 200,71 met 2 of meer personen) en € 498,20 wordt volledig betaald, daarna <span class="num">65%</span> tot € 713,02 (€ 764,14 met 3 of meer) en <span class="num">40%</span> tot € 932,93. Min <span class="num">27%</span> van het inkomen boven € 23.425 als je alleen woont, of <span class="num">22%</span> boven € 31.500 met 2 of meer.`,
+      `Kinderopvangtoeslag (alleen als je die aanzet): <span class="num">96%</span> van de kosten tot € 56.412 gezamenlijk inkomen, daarna minder in stappen: tot 36,5% voor het eerste kind bij € 165.658 en 68,2% voor de andere bij € 235.698.`,
     ] },
-    fr: { h: `4 · Allocations`, li: [
+    fr: { h: `5 · Allocations`, li: [
       `Allocation santé : <span class="num">129 €</span> par mois seul, <span class="num">246 €</span> en couple, moins 13,73 centimes par euro de revenu au-delà de 29 736 €.`,
       `Budget enfant : <span class="num">2 580 €</span> par an et par enfant, + <span class="num">3 416 €</span> pour un parent seul, moins 7,6 centimes par euro au-delà de 29 736 € (seul) ou 39 141 € (couple).`,
+      `Allocation loyer : le loyer entre 202,52 € (200,71 € à 2 personnes ou plus) et 498,20 € est payé en entier, puis <span class="num">65%</span> jusqu'à 713,02 € (764,14 € à 3 ou plus) et <span class="num">40%</span> jusqu'à 932,93 €. Moins <span class="num">27%</span> du revenu au-delà de 23 425 € si vous vivez seul, ou <span class="num">22%</span> au-delà de 31 500 € à 2 ou plus.`,
+      `Allocation de garde (seulement si vous l'activez) : <span class="num">96%</span> des frais jusqu'à 56 412 € de revenu commun, puis moins par paliers : jusqu'à 36,5% pour le premier enfant à 165 658 €, et 68,2% pour les autres à 235 698 €.`,
     ] },
   },
   'ref.fl': {
-    en: { h: `5 · Freelance (zzp, eenmanszaak)`, li: [
+    en: { h: `6 · Freelance (zzp, eenmanszaak)`, li: [
       `Turnover, minus <span class="num">€1 200</span> self-employed deduction (starters <span class="num">€2 123</span> more), minus <span class="num">12.7%</span> profit exemption = taxable profit. The deductions need at least 1 225 hours a year in your business. The exemption does not.`,
       `Health contribution (Zvw): <span class="num">4.85%</span> of taxable profit, up to €79 409. Then the same income tax, premiums and credits as an employee. The labour credit looks at profit before deductions.`,
       `Above €78 426, business deductions save at most <span class="num">37.56%</span>.`,
     ] },
-    nl: { h: `5 · Zelfstandig (zzp, eenmanszaak)`, li: [
+    nl: { h: `6 · Zelfstandig (zzp, eenmanszaak)`, li: [
       `Omzet, min <span class="num">€ 1.200</span> zelfstandigenaftrek (starters <span class="num">€ 2.123</span> extra), min <span class="num">12,7%</span> mkb-winstvrijstelling = belastbare winst. Voor de aftrek moet je minstens 1.225 uur per jaar in je onderneming werken. Voor de vrijstelling niet.`,
       `Bijdrage Zvw: <span class="num">4,85%</span> van de belastbare winst, tot € 79.409. Daarna dezelfde belasting, premies en kortingen als een werknemer. De arbeidskorting kijkt naar de winst vóór aftrek.`,
       `Boven € 78.426 leveren de aftrekposten hoogstens <span class="num">37,56%</span> op.`,
     ] },
-    fr: { h: `5 · Indépendant (zzp, eenmanszaak)`, li: [
+    fr: { h: `6 · Indépendant (zzp, eenmanszaak)`, li: [
       `Chiffre d'affaires, moins <span class="num">1 200 €</span> de déduction pour indépendants (débutants : <span class="num">2 123 €</span> de plus), moins <span class="num">12,7%</span> d'exonération = bénéfice imposable. La déduction demande au moins 1 225 heures par an dans votre entreprise. L'exonération, non.`,
       `Cotisation santé (Zvw) : <span class="num">4,85%</span> du bénéfice imposable, jusqu'à 79 409 €. Ensuite, le même impôt, les mêmes cotisations et crédits qu'un salarié. Le crédit travail regarde le bénéfice avant déductions.`,
       `Au-delà de 78 426 €, les déductions rapportent au plus <span class="num">37,56%</span>.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `6 · VAT on spending`, li: [
+    en: { h: `7 · VAT on spending`, li: [
       `Standard rate <span class="num">21%</span>, applied to all your net pay as if you spent all of it. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 21% that's 21 / 121 = <span class="num">17.36%</span> of what you pay.`,
     ] },
-    nl: { h: `6 · Btw op uitgaven`, li: [
+    nl: { h: `7 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">21%</span>, toegepast op je hele nettoloon alsof je alles uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw in een prijs = prijs × r / (100 + r). Bij 21% is dat 21 / 121 = <span class="num">17,36%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `6 · TVA sur les dépenses`, li: [
+    fr: { h: `7 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">21%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 21%, cela fait 21 / 121 = <span class="num">17,36%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Government and Parliament`, li: [
+    en: { h: `8 · Government and Parliament`, li: [
       `Prime Minister and ministers <span class="num">€211 552</span>, State Secretaries <span class="num">€197 608</span>, members of the House <span class="num">€145 248</span> a year, all with holiday pay and year-end bonus.`,
       `They pay income tax and national insurance premiums with the usual credits, but nothing for job-loss or disability insurance.`,
     ] },
-    nl: { h: `7 · Regering en parlement`, li: [
+    nl: { h: `8 · Regering en parlement`, li: [
       `Minister-president en ministers <span class="num">€ 211.552</span>, staatssecretarissen <span class="num">€ 197.608</span>, Tweede Kamerleden <span class="num">€ 145.248</span> per jaar, telkens met vakantie- en eindejaarsuitkering.`,
       `Ze betalen loonheffing en premies volksverzekeringen met de gewone kortingen, maar niets voor WW of arbeidsongeschiktheid.`,
     ] },
-    fr: { h: `7 · Gouvernement et Parlement`, li: [
+    fr: { h: `8 · Gouvernement et Parlement`, li: [
       `Premier ministre et ministres <span class="num">211 552 €</span>, secrétaires d'État <span class="num">197 608 €</span>, députés <span class="num">145 248 €</span> par an, pécule de vacances et prime de fin d'année compris.`,
       `Ils paient l'impôt et les cotisations nationales avec les crédits habituels, mais rien pour le chômage ni l'invalidité.`,
     ] },
@@ -633,15 +642,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Pension contributions (they are savings, though they lower the pay you're taxed on). Your own health insurance (about €150 a month) and the part of care costs you pay yourself (eigen risico). The 30% tax break for people hired from abroad. Perks like a company car, and travel allowances.`,
-      `Rent and childcare allowances, child benefit, other income and deductions such as mortgage interest. People who reached state pension age don't pay the AOW premium. The tax shown is for the full year, assuming the same pay every month.`,
+      `Child benefit, other income and deductions such as mortgage interest. People who reached state pension age don't pay the AOW premium. The tax shown is for the full year, assuming the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Pensioenpremies (dat is sparen, al verlagen ze het loon waarover je belasting betaalt). Je eigen zorgpremie (zo'n € 150 per maand) en het eigen risico. De 30%-regeling voor mensen die uit het buitenland worden aangeworven. Voordelen zoals een auto van de zaak, en reiskostenvergoedingen.`,
-      `Huur- en kinderopvangtoeslag, kinderbijslag, ander inkomen en aftrekposten zoals hypotheekrente. Wie de AOW-leeftijd heeft, betaalt geen AOW-premie. De getoonde belasting is voor het hele jaar, met elke maand hetzelfde loon.`,
+      `Kinderbijslag, ander inkomen en aftrekposten zoals hypotheekrente. Wie de AOW-leeftijd heeft, betaalt geen AOW-premie. De getoonde belasting is voor het hele jaar, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Les cotisations de retraite (c'est de l'épargne, même si elles réduisent le salaire imposé). Votre propre assurance santé (environ 150 € par mois) et la part des soins à votre charge (eigen risico). L'avantage fiscal de 30% pour les personnes recrutées à l'étranger. Les avantages comme une voiture de société, et les indemnités de déplacement.`,
-      `Allocation logement, allocation de garde, allocations familiales, autres revenus et déductions comme les intérêts d'emprunt immobilier. Les personnes qui ont l'âge de la pension d'État ne paient pas la cotisation AOW. L'impôt montré est celui de l'année entière, avec le même salaire chaque mois.`,
+      `Allocations familiales, autres revenus et déductions comme les intérêts d'emprunt immobilier. Les personnes qui ont l'âge de la pension d'État ne paient pas la cotisation AOW. L'impôt montré est celui de l'année entière, avec le même salaire chaque mois.`,
     ] },
   },
 
@@ -689,9 +698,9 @@ window.TAX_STRINGS = {
     fr: `Un partenaire sans revenu né avant 1963 peut encore se faire verser le crédit général (jusqu'à 3 115 €). Ce n'est pas calculé.`,
   },
   'gap.next2027': {
-    en: `Decided for 2027, not used here: income tax of 35.84% up to €39 337 and 38.02% up to €80 819, a self-employed deduction of €900, and a minimum wage of €15.29 an hour.`,
-    nl: `Beslist voor 2027, hier niet gebruikt: inkomstenbelasting van 35,84% tot € 39.337 en 38,02% tot € 80.819, een zelfstandigenaftrek van € 900 en een minimumloon van € 15,29 per uur.`,
-    fr: `Décidé pour 2027, pas utilisé ici : un impôt de 35,84% jusqu'à 39 337 € et de 38,02% jusqu'à 80 819 €, une déduction pour indépendants de 900 € et un salaire minimum de 15,29 € de l'heure.`,
+    en: `Decided for 2027, not used here: income tax of 35.84% up to €39 337 and 38.02% up to €80 819, a self-employed deduction of €900, and a minimum wage of €15.29 an hour. Bijstand goes to €1 448.05 a month (single) and €2 068.63 (couple). Councils can then let you keep 15% of your take-home pay for 12 months on top of bijstand. Rent allowance starts to shrink at €24 150 (living alone) and €32 475 (2 people or more).`,
+    nl: `Beslist voor 2027, hier niet gebruikt: inkomstenbelasting van 35,84% tot € 39.337 en 38,02% tot € 80.819, een zelfstandigenaftrek van € 900 en een minimumloon van € 15,29 per uur. De bijstand gaat naar € 1.448,05 per maand (alleen) en € 2.068,63 (samen). Gemeenten kunnen je dan 12 maanden lang 15% van je nettoloon laten houden bovenop de bijstand. Huurtoeslag daalt vanaf € 24.150 (alleen wonend) en € 32.475 (2 of meer personen).`,
+    fr: `Décidé pour 2027, pas utilisé ici : un impôt de 35,84% jusqu'à 39 337 € et de 38,02% jusqu'à 80 819 €, une déduction pour indépendants de 900 € et un salaire minimum de 15,29 € de l'heure. La bijstand passe à 1 448,05 € par mois (seul) et 2 068,63 € (couple). Les communes peuvent alors vous laisser 15% de votre salaire net pendant 12 mois en plus de la bijstand. L'allocation loyer baisse à partir de 24 150 € (si vous vivez seul) et 32 475 € (2 personnes ou plus).`,
   },
   'gap.kidsUnder12': {
     en: `Every child counts as under 12. So the extra child budget from age 12 (€724) and 16 (€964) is not added. And the working parents' credit is always given, though in reality it needs a child under 12.`,
@@ -699,9 +708,9 @@ window.TAX_STRINGS = {
     fr: `Chaque enfant compte comme ayant moins de 12 ans. Le budget enfant en plus à partir de 12 ans (724 €) et 16 ans (964 €) n'est donc pas ajouté. Et le crédit pour parents qui travaillent est toujours accordé, alors qu'en réalité il faut un enfant de moins de 12 ans.`,
   },
   'gap.toeslagenTest': {
-    en: `The health-care allowance and child budget are worked out on gross pay (or taxable profit) for a full year. Not taken into account: the limit on savings, pension contributions that lower the income they look at, and getting them for only part of the year.`,
-    nl: `Zorgtoeslag en kindgebonden budget worden berekend op het brutoloon (of de belastbare winst) voor een volledig jaar. Niet meegenomen: de grens voor spaargeld, pensioenpremies die het inkomen verlagen waar ze naar kijken, en recht voor maar een deel van het jaar.`,
-    fr: `L'allocation santé et le budget enfant sont calculés sur le salaire brut (ou le bénéfice imposable) d'une année entière. Pas pris en compte : la limite d'épargne, les cotisations de pension qui réduisent le revenu regardé, et le droit sur une partie de l'année seulement.`,
+    en: `The allowances are worked out on gross pay (or taxable profit) for a full year. Not taken into account: the limit on savings, pension contributions that lower the income they look at, and getting them for only part of the year.`,
+    nl: `De toeslagen worden berekend op het brutoloon (of de belastbare winst) voor een volledig jaar. Niet meegenomen: de grens voor spaargeld, pensioenpremies die het inkomen verlagen waar ze naar kijken, en recht voor maar een deel van het jaar.`,
+    fr: `Les allocations sont calculées sur le salaire brut (ou le bénéfice imposable) d'une année entière. Pas pris en compte : la limite d'épargne, les cotisations de pension qui réduisent le revenu regardé, et le droit sur une partie de l'année seulement.`,
   },
   'gap.whkAverage': {
     en: `The return-to-work premium (Whk) uses one average rate, 1.52% (0.96% for partial disability WGA plus 0.56% for sickness). In reality each employer gets its own rate, based on its sector or on how many of its staff claimed benefits.`,
@@ -739,8 +748,232 @@ window.TAX_STRINGS = {
     fr: `La rémunération du président de la banque centrale est celle du second semestre 2025, doublée. Le montant 2026 n'est pas encore publié.`,
   },
   'gap.notIncl': {
-    en: `Not counted: pension contributions, your own health insurance, the 30% tax break for people hired from abroad, rent and childcare allowances and child benefit (see "What's not included").`,
-    nl: `Niet meegerekend: pensioenpremies, je eigen zorgpremie, de 30%-regeling voor wie uit het buitenland wordt aangeworven, huur- en kinderopvangtoeslag en kinderbijslag (zie "Wat niet is meegerekend").`,
-    fr: `Non comptés : les cotisations de pension, votre propre assurance santé, l'avantage fiscal de 30% pour les personnes recrutées à l'étranger, les allocations logement et de garde et les allocations familiales (voir « Ce qui n'est pas inclus »).`,
+    en: `Not counted: pension contributions, your own health insurance, the 30% tax break for people hired from abroad, council help and child benefit (see "What's not included").`,
+    nl: `Niet meegerekend: pensioenpremies, je eigen zorgpremie, de 30%-regeling voor wie uit het buitenland wordt aangeworven, hulp van de gemeente en kinderbijslag (zie "Wat niet is meegerekend").`,
+    fr: `Non comptés : les cotisations de pension, votre propre assurance santé, l'avantage fiscal de 30% pour les personnes recrutées à l'étranger, les aides de la commune et les allocations familiales (voir « Ce qui n'est pas inclus »).`,
+  },
+  'tip.paToggleH': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  'ref.bij': {
+    en: { h: `4 · Bijstand`, li: [
+      `Tops take-home pay up to <span class="num">€1 419.46</span> a month for a single person or single parent, and <span class="num">€2 027.79</span> for a couple (since July 2026, holiday pay included; €1 401.50 and €2 002.13 before). Every euro you take home comes off it.`,
+      `Only with few savings, and you must look for more work. Not for the self-employed.`,
+    ] },
+    nl: { h: `4 · Bijstand`, li: [
+      `Vult het nettoloon aan tot <span class="num">€ 1.419,46</span> per maand voor een alleenstaande (ouder) en <span class="num">€ 2.027,79</span> voor een koppel (sinds juli 2026, vakantiegeld inbegrepen; daarvoor € 1.401,50 en € 2.002,13). Elke euro die je netto verdient, gaat eraf.`,
+      `Alleen met weinig spaargeld, en je moet meer werk zoeken. Niet voor zelfstandigen.`,
+    ] },
+    fr: { h: `4 · Bijstand (minimum social)`, li: [
+      `Complète le salaire net jusqu'à <span class="num">1 419,46 €</span> par mois pour une personne ou un parent seul, et <span class="num">2 027,79 €</span> pour un couple (depuis juillet 2026, pécule de vacances compris ; 1 401,50 € et 2 002,13 € avant). Chaque euro net gagné est déduit.`,
+      `Seulement avec peu d'épargne, et il faut chercher plus de travail. Pas pour les indépendants.`,
+    ] },
+  },
+  'comp.bij': {
+    en: `Bijstand (tops up low pay)`,
+    nl: `Bijstand (aanvulling bij laag loon)`,
+    fr: `Bijstand (complément aux bas salaires)`,
+  },
+  bijReceived: {
+    en: `+ Bijstand, paid to the household`,
+    nl: `+ Bijstand, betaald aan het gezin`,
+    fr: `+ Bijstand, versée au foyer`,
+  },
+  bijLost: {
+    en: `Bijstand your pay costs the household`,
+    nl: `Bijstand die je loon het gezin kost`,
+    fr: `Bijstand que votre salaire fait perdre au foyer`,
+  },
+  'comp.kot': {
+    en: `Childcare allowance you lose`,
+    nl: `Kinderopvangtoeslag die je verliest`,
+    fr: `Allocation de garde que vous perdez`,
+  },
+  rentLevel: {
+    en: `Your rent, for the rent allowance`,
+    nl: `Je huur, voor de huurtoeslag`,
+    fr: `Votre loyer, pour l'allocation loyer`,
+  },
+  'rent.none': {
+    en: `None`,
+    nl: `Geen`,
+    fr: `Aucun`,
+  },
+  'rent.low': {
+    en: `€500`,
+    nl: `€ 500`,
+    fr: `500 €`,
+  },
+  'rent.mid': {
+    en: `€643`,
+    nl: `€ 643`,
+    fr: `643 €`,
+  },
+  'rent.high': {
+    en: `€933+`,
+    nl: `€ 933+`,
+    fr: `933 €+`,
+  },
+  'tip.rent': {
+    en: (avg, max) => `Your monthly rent without service costs. ${avg} is the average for a housing association home. Above ${max}, the rest of the rent brings no extra allowance. Pick "None" if you own your home or rent only a room.`,
+    nl: (avg, max) => `Je maandhuur zonder servicekosten. ${avg} is het gemiddelde voor een woning van een corporatie. Boven ${max} levert de rest van de huur geen extra toeslag op. Kies "Geen" als je een eigen woning hebt of alleen een kamer huurt.`,
+    fr: (avg, max) => `Votre loyer mensuel sans les frais de service. ${avg} est la moyenne d'un logement social. Au-delà de ${max}, le reste du loyer ne donne pas plus d'allocation. Choisissez « Aucun » si vous êtes propriétaire ou louez seulement une chambre.`,
+  },
+  'tip.care': {
+    en: (h, price) => `The State pays part of the daycare fee (kinderopvangtoeslag) when every parent works. The part it pays gets smaller as the household earns more. We count ${h} hours a month for each child, about two and a half days a week, at ${price} an hour, the highest price it looks at. Only what your pay makes you lose is counted, not the rest of the fee.`,
+    nl: (h, price) => `De overheid betaalt een deel van de kinderopvang (kinderopvangtoeslag) als alle ouders werken. Dat deel wordt kleiner als het gezin meer verdient. We rekenen ${h} uur per maand voor elk kind, zo'n tweeënhalve dag per week, aan ${price} per uur, de hoogste prijs die meetelt. Alleen wat je door je loon verliest telt mee, niet de rest van de kosten.`,
+    fr: (h, price) => `L'État paie une partie de la garde (kinderopvangtoeslag) quand tous les parents travaillent. Cette partie diminue quand le foyer gagne plus. Nous comptons ${h} heures par mois et par enfant, environ deux jours et demi par semaine, à ${price} de l'heure, le prix maximal pris en compte. Seul ce que votre salaire vous fait perdre est compté, pas le reste des frais.`,
+  },
+  'tip.kot': {
+    en: `The State pays 96% of the daycare fee for households with low and middle pay, and less above that. This is the part you lose because of your pay, on top of the 4% everyone pays. For a couple, it is what your pay adds to the loss your partner's pay already causes.`,
+    nl: `De overheid betaalt 96% van de kinderopvang voor gezinnen met een laag of gemiddeld inkomen, en daarboven minder. Dit is het deel dat je door je loon verliest, bovenop de 4% die iedereen betaalt. Bij een koppel is het wat jouw loon toevoegt aan het verlies door het loon van je partner.`,
+    fr: `L'État paie 96% des frais de garde des foyers à revenu bas ou moyen, et moins au-delà. Voici la part que votre salaire vous fait perdre, en plus des 4% que tout le monde paie. En couple, c'est ce que votre salaire ajoute à la perte déjà due à celui de votre partenaire.`,
+  },
+  'tip.kotMax': {
+    en: `Highest allowance, per year`,
+    nl: `Hoogste toeslag, per jaar`,
+    fr: `Allocation maximale, par an`,
+  },
+  'tip.kotNow': {
+    en: `What you get at this pay`,
+    nl: `Wat je krijgt bij dit loon`,
+    fr: `Ce que vous recevez à ce salaire`,
+  },
+  'tip.kotYours': {
+    en: `Lost because of your pay`,
+    nl: `Verloren door jouw loon`,
+    fr: `Perdu à cause de votre salaire`,
+  },
+  'tip.ht': {
+    en: `Rent allowance, per year`,
+    nl: `Huurtoeslag per jaar`,
+    fr: `Allocation loyer, par an`,
+  },
+  'tip.bij': {
+    en: `If the household takes home less than the social minimum, the council pays the rest. Every extra euro you take home is a euro less bijstand, so a raise brings nothing until your pay alone passes the minimum.`,
+    nl: `Houdt het gezin netto minder over dan het sociaal minimum, dan betaalt de gemeente de rest. Elke extra euro netto is een euro minder bijstand. Een opslag levert dus niets op tot je loon alleen boven het minimum ligt.`,
+    fr: `Si le foyer touche moins que le minimum social, la commune paie le reste. Chaque euro net en plus, c'est un euro de bijstand en moins : une hausse ne rapporte rien tant que votre salaire seul ne dépasse pas le minimum.`,
+  },
+  'tip.bijM': {
+    en: `You have to ask for it, have few savings and look for more work. The average of the 2026 amounts before and after July.`,
+    nl: `Je moet ze aanvragen, weinig spaargeld hebben en meer werk zoeken. Het gemiddelde van de bedragen van 2026 voor en na juli.`,
+    fr: `Il faut la demander, avoir peu d'épargne et chercher plus de travail. Moyenne des montants 2026 avant et après juillet.`,
+  },
+  'tip.bijNorm': {
+    en: `Social minimum, per month`,
+    nl: `Sociaal minimum, per maand`,
+    fr: `Minimum social, par mois`,
+  },
+  'tip.bijPay': {
+    en: `The household's take-home pay`,
+    nl: `Nettoloon van het gezin`,
+    fr: `Salaire net du foyer`,
+  },
+  'tip.bijMonth': {
+    en: `Bijstand, per month`,
+    nl: `Bijstand, per maand`,
+    fr: `Bijstand, par mois`,
+  },
+  'zone.bijstand': {
+    en: `Raises bring nothing`,
+    nl: `Opslag levert niets op`,
+    fr: `Une hausse ne rapporte rien`,
+  },
+  'zoneTitle.bijstand': {
+    en: z => `Why do you keep nothing of a raise up to ${z.to}?`,
+    nl: z => `Waarom hou je niets over van een opslag tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse ne rapporte-t-elle rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.bijstand': {
+    en: (z, norm, two, rent) => `If your household takes home less than ${norm} a month, the council pays the difference (bijstand). Each extra euro of take-home pay cuts it by a full euro, so you end up with the same money${two ? ', your partner\'s pay included' : ''}. The allowances for care${rent ? ', rent' : ''} and children are paid on top and stay the same here. Past ${z.to}${z.per} you no longer get bijstand and a raise is yours again.`,
+    nl: (z, norm, two, rent) => `Houdt je gezin minder dan ${norm} per maand over, dan betaalt de gemeente het verschil (bijstand). Elke extra euro netto haalt er een volle euro af, dus je houdt evenveel geld over${two ? ', het loon van je partner meegerekend' : ''}. De toeslagen voor zorg${rent ? ', huur' : ''} en kinderen komen erbovenop en blijven hier gelijk. Voorbij ${z.to}${z.per} krijg je geen bijstand meer en is een opslag weer voor jou.`,
+    fr: (z, norm, two, rent) => `Si votre foyer touche moins de ${norm} net par mois, la commune paie la différence (bijstand). Chaque euro net en plus la réduit d'un euro entier : il vous reste donc autant d'argent${two ? ', salaire de votre partenaire compris' : ''}. Les allocations santé${rent ? ', loyer' : ''} et enfants s'ajoutent et ne bougent pas ici. Après ${z.to}${z.per}, plus de bijstand, et une hausse est de nouveau pour vous.`,
+  },
+  'zone.rent': {
+    en: `Rent allowance shrinks`,
+    nl: `Huurtoeslag daalt`,
+    fr: `L'allocation loyer baisse`,
+  },
+  'zoneTitle.rent': {
+    en: z => `Why does a raise bring so little up to ${z.to}?`,
+    nl: z => `Waarom levert een opslag zo weinig op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.rent': {
+    en: (z, max, thr, rate, couple, two) => `With this rent you get up to ${max} a month of rent allowance. It drops by ${rate} of every euro of ${couple ? 'joint ' : ''}taxable income above ${thr} a year${two ? ', your partner\'s pay included' : ''}. Income tax and the other allowances take their part of that same euro, and nobody caps the total: at the worst point, a raise loses ${z.peak}. A higher rent means a larger allowance, so this lasts longer. At ${z.to}${z.per} it is gone.`,
+    nl: (z, max, thr, rate, couple, two) => `Met deze huur krijg je tot ${max} per maand huurtoeslag. Daar gaat ${rate} af van elke euro ${couple ? 'gezamenlijk ' : ''}belastbaar inkomen boven ${thr} per jaar${two ? ', het loon van je partner meegerekend' : ''}. De inkomstenbelasting en de andere toeslagen nemen hun deel van diezelfde euro, en niemand begrenst het totaal: op het ergste punt gaat ${z.peak} van een opslag verloren. Een hogere huur geeft meer toeslag, dus dan duurt dit langer. Bij ${z.to}${z.per} is ze weg.`,
+    fr: (z, max, thr, rate, couple, two) => `Avec ce loyer, vous recevez jusqu'à ${max} par mois d'allocation loyer. Elle baisse de ${rate} de chaque euro de revenu imposable ${couple ? 'commun ' : ''}au-delà de ${thr} par an${two ? ', salaire de votre partenaire compris' : ''}. L'impôt et les autres allocations prennent leur part de ce même euro, et personne ne plafonne le total : au pire point, une hausse perd ${z.peak}. Un loyer plus élevé donne une allocation plus grande, la zone dure donc plus longtemps. À ${z.to}${z.per}, elle a disparu.`,
+  },
+  'zone.kot': {
+    en: `Childcare allowance drops`,
+    nl: `Kinderopvangtoeslag daalt`,
+    fr: `L'allocation de garde baisse`,
+  },
+  'zoneTitle.kot': {
+    en: z => `Why does the line jump up and down until ${z.to}?`,
+    nl: z => `Waarom springt de lijn op en neer tot ${z.to}?`,
+    fr: z => `Pourquoi la ligne fait-elle des bonds jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.kot': {
+    en: (z, thr, hours, lost, couple) => `The State pays 96% of the daycare fee up to ${thr} of ${couple ? 'joint ' : ''}yearly income. Above that, its share drops in small steps. A raise that crosses a step costs you all of it at once, and the next raise costs nothing extra. With ${hours} hours a month per child, your pay can take away up to ${lost} a month in all.`,
+    nl: (z, thr, hours, lost, couple) => `De overheid betaalt 96% van de opvang tot ${thr} ${couple ? 'gezamenlijk ' : ''}inkomen per jaar. Daarboven daalt haar deel in kleine stappen. Een opslag die over een stap gaat, kost je die in één keer, en de volgende opslag kost niets extra. Met ${hours} uur per maand per kind kan je loon in totaal tot ${lost} per maand wegnemen.`,
+    fr: (z, thr, hours, lost, couple) => `L'État paie 96% des frais de garde jusqu'à ${thr} de revenu ${couple ? 'commun ' : ''}par an. Au-delà, sa part baisse par petits paliers. Une hausse qui passe un palier vous le coûte d'un coup, et la suivante ne coûte rien de plus. Avec ${hours} heures par mois et par enfant, votre salaire peut faire perdre jusqu'à ${lost} par mois en tout.`,
+  },
+  'src.ht': {
+    en: `Rijksoverheid: rent allowance amounts 2026`,
+    nl: `Rijksoverheid: bedragen huurtoeslag 2026`,
+    fr: `Rijksoverheid : montants de l'allocation loyer 2026`,
+  },
+  'src.htLaw': {
+    en: `Rent allowance law, art. 21`,
+    nl: `Wet op de huurtoeslag, art. 21`,
+    fr: `Loi sur l'allocation loyer, art. 21`,
+  },
+  'src.aedes': {
+    en: `Aedes: average rents`,
+    nl: `Aedes: gemiddelde huren`,
+    fr: `Aedes : loyers moyens`,
+  },
+  'src.bij': {
+    en: `Rijksoverheid: bijstand amounts`,
+    nl: `Rijksoverheid: hoogte van de bijstand`,
+    fr: `Rijksoverheid : montants de la bijstand`,
+  },
+  'src.bbz': {
+    en: `Rijksoverheid: help for the self-employed (Bbz)`,
+    nl: `Rijksoverheid: bijstand voor zelfstandigen (Bbz)`,
+    fr: `Rijksoverheid : aide aux indépendants (Bbz)`,
+  },
+  'src.kot': {
+    en: `Rijksoverheid: childcare allowance table 2026`,
+    nl: `Rijksoverheid: kinderopvangtoeslagtabel 2026`,
+    fr: `Rijksoverheid : barème de l'allocation de garde 2026`,
+  },
+  'gap.bijstand': {
+    en: `Bijstand: we assume few savings and every adult aged 21 or more. Councils may let you keep part of your pay for a limited time: <span class="num">25%</span> for up to 6 months, or <span class="num">12.5%</span> for up to 30 months for a single parent. We leave that out because it ends. A household without any pay gets bijstand too, and we don't count that as something your job takes away. The working parents' credit counts as take-home pay here; we didn't confirm that every council does so.`,
+    nl: `Bijstand: we gaan uit van weinig spaargeld en volwassenen van minstens 21 jaar. Gemeenten kunnen je tijdelijk een deel van je loon laten houden: <span class="num">25%</span> voor hoogstens 6 maanden, of <span class="num">12,5%</span> voor hoogstens 30 maanden voor een alleenstaande ouder. Dat laten we weg omdat het stopt. Een gezin zonder loon krijgt ook bijstand, en dat tellen we niet als iets wat je baan je afneemt. De combinatiekorting telt hier als nettoloon; we konden niet bevestigen dat elke gemeente dat doet.`,
+    fr: `Bijstand : nous supposons peu d'épargne et des adultes de 21 ans ou plus. Les communes peuvent vous laisser une partie du salaire pour un temps limité : <span class="num">25%</span> pendant 6 mois au plus, ou <span class="num">12,5%</span> pendant 30 mois au plus pour un parent seul. Nous ne le comptons pas, car cela s'arrête. Un foyer sans salaire touche aussi la bijstand, et nous ne la comptons pas comme retirée par votre emploi. Le crédit pour parents qui travaillent compte ici comme du salaire net ; nous n'avons pas pu confirmer que chaque commune le fait.`,
+  },
+  'gap.bijSelf': {
+    en: `Freelance: normal bijstand is not counted. The self-employed have their own scheme (Bbz): a loan for at most 12 months as a rule, decided case by case by the council. It only becomes a gift if your profit turns out too low.`,
+    nl: `Zelfstandigen: gewone bijstand is niet meegerekend. Zij hebben een eigen regeling (Bbz): in principe een lening voor hoogstens 12 maanden, waarover de gemeente per geval beslist. Het wordt pas een gift als je winst te laag blijkt.`,
+    fr: `Indépendants : la bijstand normale n'est pas comptée. Ils ont leur propre régime (Bbz) : en principe un prêt de 12 mois au plus, décidé au cas par cas par la commune. Il ne devient un don que si votre bénéfice s'avère trop bas.`,
+  },
+  'gap.rent': {
+    en: `Rent allowance: the rent you pick is used for every household size. We assume a home with its own front door, kitchen and toilet, everyone aged 21 or more or a child, and savings under <span class="num">€38 479</span> (<span class="num">€76 958</span> as a couple). Amounts aren't rounded.`,
+    nl: `Huurtoeslag: de gekozen huur geldt voor elke gezinsgrootte. We gaan uit van een woning met eigen voordeur, keuken en toilet, bewoners van minstens 21 jaar of kinderen, en spaargeld onder <span class="num">€ 38.479</span> (<span class="num">€ 76.958</span> als koppel). Bedragen zijn niet afgerond.`,
+    fr: `Allocation loyer : le loyer choisi sert pour toutes les tailles de foyer. Nous supposons un logement avec sa propre entrée, cuisine et toilettes, des adultes de 21 ans ou plus ou des enfants, et une épargne sous <span class="num">38 479 €</span> (<span class="num">76 958 €</span> en couple). Les montants ne sont pas arrondis.`,
+  },
+  'gap.care': {
+    en: `Childcare allowance is off until you switch it on. Then every child goes to daycare <span class="num">110</span> hours a month at the highest price the State looks at, <span class="num">€11.23</span> an hour. After-school care has a lower limit (€9.98) and fewer hours, so you would lose less. For a couple, we only show it when both work, as the law asks.`,
+    nl: `De kinderopvangtoeslag staat uit tot je ze aanzet. Dan gaat elk kind <span class="num">110</span> uur per maand naar de opvang aan de hoogste prijs die meetelt, <span class="num">€ 11,23</span> per uur. Buitenschoolse opvang heeft een lagere grens (€ 9,98) en minder uren, dus dan verlies je minder. Bij een koppel tonen we ze alleen als allebei werken, zoals de wet vraagt.`,
+    fr: `L'allocation de garde est désactivée au départ. Une fois activée, chaque enfant est gardé <span class="num">110</span> heures par mois au prix maximal pris en compte, <span class="num">11,23 €</span> de l'heure. La garde après l'école a une limite plus basse (9,98 €) et moins d'heures : vous perdriez moins. En couple, elle n'apparaît que si les deux travaillent, comme le veut la loi.`,
+  },
+  'gap.council': {
+    en: `Help from your council isn't counted, as each one sets its own rules: a yearly bonus for people on a long-term low income, no local taxes to pay, a city pass. Many stop at a fixed income, so a small raise can cost some hundreds of euros a year.`,
+    nl: `Hulp van je gemeente is niet meegerekend, want elke gemeente heeft eigen regels: een jaarlijkse toeslag voor wie lang een laag inkomen heeft, kwijtschelding van lokale belastingen, een stadspas. Vaak stopt die bij een vast inkomen, dus een kleine opslag kan je enkele honderden euro's per jaar kosten.`,
+    fr: `Les aides de votre commune ne sont pas comptées, car chacune fixe ses règles : une prime annuelle pour les bas revenus de longue durée, l'exonération des taxes locales, un pass ville. Beaucoup s'arrêtent à un revenu fixe : une petite hausse peut vous coûter quelques centaines d'euros par an.`,
   },
 };

@@ -11,9 +11,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Married. Each spouse pays their own tax, but one can take money off their taxed income while the other earns little. A freelancer with a spouse who earns nothing also pays that spouse's pension and health insurance.`,
-    nl: `Gehuwd. Elke echtgenoot betaalt eigen belasting, maar de ene mag een bedrag van zijn belaste inkomen aftrekken zolang de andere weinig verdient. Een zelfstandige met een echtgenoot zonder inkomen betaalt ook diens pensioen en ziekteverzekering.`,
-    fr: `Marié(e). Chaque conjoint paie son propre impôt, mais l'un peut retirer un montant de son revenu imposé tant que l'autre gagne peu. Un indépendant dont le conjoint n'a pas de revenu paie aussi la retraite et l'assurance maladie de ce conjoint.`,
+    en: `Married. Each spouse pays their own tax, but one can take money off their taxed income while the other earns little. A freelancer with a spouse who earns nothing also pays that spouse's pension and health insurance. Under ¥1,300,000 a year, you are insured for free through a partner with a job.`,
+    nl: `Gehuwd. Elke echtgenoot betaalt eigen belasting, maar de ene mag een bedrag van zijn belaste inkomen aftrekken zolang de andere weinig verdient. Een zelfstandige met een echtgenoot zonder inkomen betaalt ook diens pensioen en ziekteverzekering. Onder ¥ 1.300.000 per jaar ben je gratis verzekerd via een partner met een job.`,
+    fr: `Marié(e). Chaque conjoint paie son propre impôt, mais l'un peut retirer un montant de son revenu imposé tant que l'autre gagne peu. Un indépendant dont le conjoint n'a pas de revenu paie aussi la retraite et l'assurance maladie de ce conjoint. Sous 1 300 000 ¥ par an, vous êtes assuré(e) gratuitement grâce à un conjoint salarié.`,
   },
   commune: { en: `Prefecture (health insurance rate)`, nl: `Prefectuur (ziekteverzekeringstarief)`, fr: `Préfecture (taux d'assurance maladie)` },
   searchCommune: { en: `Search a prefecture`, nl: `Zoek een prefectuur`, fr: `Rechercher une préfecture` },
@@ -280,9 +280,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In Japan each spouse pays their own tax. If your spouse earns up to ¥1,360,000 in salary, you can take ¥380,000 off your taxed income (¥330,000 for resident tax). The full amount stays until their salary reaches ¥1,690,000. It then gets smaller and is gone above ¥2,070,000. You can only do this if your own income is ¥10 million or less. Here the household picks whichever way saves the most. An employee's spouse without income is covered for pension and health insurance at no extra cost. A freelancer's spouse is not: the household pays for two. Your share = the household's taxes with your pay minus the taxes without it.`,
-    nl: `In Japan betaalt elke echtgenoot eigen belasting. Verdient je partner tot ¥ 1.360.000 loon, dan mag je ¥ 380.000 van je belaste inkomen aftrekken (¥ 330.000 voor de inwonersbelasting). Het volle bedrag blijft tot een loon van ¥ 1.690.000. Daarna wordt het kleiner, en boven ¥ 2.070.000 is het weg. Dat mag alleen als je eigen inkomen hoogstens ¥ 10 miljoen is. Hier kiest het gezin de manier die het meest bespaart. De echtgenoot zonder inkomen van een werknemer is zonder extra kost verzekerd voor pensioen en ziekte. Die van een zelfstandige niet: het gezin betaalt voor twee. Jouw deel = de belastingen van het gezin met jouw loon min die zonder.`,
-    fr: `Au Japon, chaque conjoint paie son propre impôt. Si votre conjoint gagne jusqu'à 1 360 000 ¥ de salaire, vous pouvez retirer 380 000 ¥ de votre revenu imposé (330 000 ¥ pour la taxe de résidence). Le montant reste entier jusqu'à un salaire de 1 690 000 ¥. Il diminue ensuite, et disparaît au-delà de 2 070 000 ¥. Ce n'est possible que si votre propre revenu ne dépasse pas 10 millions ¥. Ici, le foyer choisit l'option qui fait le plus économiser. Le conjoint sans revenu d'un salarié est couvert pour la retraite et la maladie sans rien payer de plus. Celui d'un indépendant ne l'est pas : le foyer paie pour deux. Votre part = les impôts du foyer avec votre salaire moins ceux sans.`,
+    en: `In Japan each spouse pays their own tax. If your spouse earns up to ¥1,360,000 in salary, you can take ¥380,000 off your taxed income (¥330,000 for resident tax). The full amount stays until their salary reaches ¥1,690,000. It then gets smaller and is gone above ¥2,070,000. You can only do this if your own income is ¥10 million or less. Here the household picks whichever way saves the most. If one of you has a job that pays ¥1,300,000 a year or more, the other is covered for pension and health insurance at no cost while earning less than that. A freelancer's spouse without income is not: the household pays for two. Your share = the household's taxes with your pay minus the taxes without it.`,
+    nl: `In Japan betaalt elke echtgenoot eigen belasting. Verdient je partner tot ¥ 1.360.000 loon, dan mag je ¥ 380.000 van je belaste inkomen aftrekken (¥ 330.000 voor de inwonersbelasting). Het volle bedrag blijft tot een loon van ¥ 1.690.000. Daarna wordt het kleiner, en boven ¥ 2.070.000 is het weg. Dat mag alleen als je eigen inkomen hoogstens ¥ 10 miljoen is. Hier kiest het gezin de manier die het meest bespaart. Heeft een van jullie een job van ¥ 1.300.000 per jaar of meer, dan is de ander gratis verzekerd voor pensioen en ziekte zolang die minder verdient. De echtgenoot zonder inkomen van een zelfstandige niet: het gezin betaalt voor twee. Jouw deel = de belastingen van het gezin met jouw loon min die zonder.`,
+    fr: `Au Japon, chaque conjoint paie son propre impôt. Si votre conjoint gagne jusqu'à 1 360 000 ¥ de salaire, vous pouvez retirer 380 000 ¥ de votre revenu imposé (330 000 ¥ pour la taxe de résidence). Le montant reste entier jusqu'à un salaire de 1 690 000 ¥. Il diminue ensuite, et disparaît au-delà de 2 070 000 ¥. Ce n'est possible que si votre propre revenu ne dépasse pas 10 millions ¥. Ici, le foyer choisit l'option qui fait le plus économiser. Si l'un de vous a un emploi payé 1 300 000 ¥ par an ou plus, l'autre est couvert pour la retraite et la maladie sans rien payer tant qu'il gagne moins que cela. Le conjoint sans revenu d'un indépendant ne l'est pas : le foyer paie pour deux. Votre part = les impôts du foyer avec votre salaire moins ceux sans.`,
   },
   'tip.claim': {
     en: who => who === 'me' ? `You claim your partner as a spouse.` : `Your partner claims you as a spouse.`,
@@ -519,39 +519,39 @@ window.TAX_STRINGS = {
     fr: { h: `5 · Taxe de résidence`, li: [`<span class="num">10%</span> du revenu imposé. Avant cela, on retire un montant de base non imposé de 430 000 ¥ et la déduction pour le travail (au moins 740 000 ¥). Puis une petite réduction d'au moins 2 500 ¥ est retirée, et un montant fixe de <span class="num">5 000 ¥</span> par personne s'ajoute.`, `Une personne seule ne paie rien jusqu'à 450 000 ¥ de revenu (environ 1 190 000 ¥ de salaire).`] },
   },
   'ref.couple': {
-    en: { h: `6 · Spouse`, li: [`If your spouse's income is ¥620,000 or less, you take <span class="num">¥380,000</span> off your taxed income (¥330,000 for resident tax). Above that a smaller amount applies, falling to zero at ¥1,330,000 of their income. You get less once your own income passes ¥9 million, and nothing above ¥10 million.`] },
-    nl: { h: `6 · Echtgenoot`, li: [`Is het inkomen van je partner ¥ 620.000 of minder, dan trek je <span class="num">¥ 380.000</span> af van je belast inkomen (¥ 330.000 voor de inwonersbelasting). Daarboven geldt een kleiner bedrag, dat daalt tot nul bij ¥ 1.330.000 inkomen van je partner. Je krijgt minder zodra je eigen inkomen boven ¥ 9 miljoen komt, en niets boven ¥ 10 miljoen.`] },
-    fr: { h: `6 · Conjoint`, li: [`Si le revenu de votre conjoint est de 620 000 ¥ ou moins, vous retirez <span class="num">380 000 ¥</span> de votre revenu imposé (330 000 ¥ pour la taxe de résidence). Au-delà, un montant plus petit s'applique, qui tombe à zéro à 1 330 000 ¥ de revenu du conjoint. Vous recevez moins dès que votre propre revenu dépasse 9 millions ¥, et rien au-delà de 10 millions.`] },
+    en: { h: `6 · Spouse`, li: [`If your spouse's income is ¥620,000 or less, you take <span class="num">¥380,000</span> off your taxed income (¥330,000 for resident tax). Above that a smaller amount applies, falling to zero at ¥1,330,000 of their income. You get less once your own income passes ¥9 million, and nothing above ¥10 million.`, `Earning less than <span class="num">¥1,300,000</span> a year with a spouse in a job that pays more than that: no pension or health contributions. From 20 hours a week in a company with 51 or more staff, you pay your own whatever you earn. The old limit of ¥88,000 a month ended in October 2026.`] },
+    nl: { h: `6 · Echtgenoot`, li: [`Is het inkomen van je partner ¥ 620.000 of minder, dan trek je <span class="num">¥ 380.000</span> af van je belast inkomen (¥ 330.000 voor de inwonersbelasting). Daarboven geldt een kleiner bedrag, dat daalt tot nul bij ¥ 1.330.000 inkomen van je partner. Je krijgt minder zodra je eigen inkomen boven ¥ 9 miljoen komt, en niets boven ¥ 10 miljoen.`, `Verdien je minder dan <span class="num">¥ 1.300.000</span> per jaar en heeft je echtgenoot een job die meer betaalt: geen bijdragen voor pensioen of ziekte. Vanaf 20 uur per week in een bedrijf met 51 of meer mensen betaal je ze zelf, wat je ook verdient. De oude grens van ¥ 88.000 per maand verdween in oktober 2026.`] },
+    fr: { h: `6 · Conjoint`, li: [`Si le revenu de votre conjoint est de 620 000 ¥ ou moins, vous retirez <span class="num">380 000 ¥</span> de votre revenu imposé (330 000 ¥ pour la taxe de résidence). Au-delà, un montant plus petit s'applique, qui tombe à zéro à 1 330 000 ¥ de revenu du conjoint. Vous recevez moins dès que votre propre revenu dépasse 9 millions ¥, et rien au-delà de 10 millions.`, `Si vous gagnez moins de <span class="num">1 300 000 ¥</span> par an et que votre conjoint a un emploi payé plus que cela : aucune cotisation retraite ou maladie. Dès 20 heures par semaine dans une entreprise de 51 personnes ou plus, vous payez les vôtres, quel que soit le salaire. L'ancienne limite de 88 000 ¥ par mois a disparu en octobre 2026.`] },
   },
   'ref.fl': {
-    en: { h: `7 · Freelancers`, li: [`National Pension: <span class="num">¥17,920</span> a month per adult without employee insurance.`, `National Health Insurance (Tokyo wards): medical <span class="num">7.51%</span> + ¥47,600 per person, support for the over-75s <span class="num">2.80%</span> + ¥17,600, child support <span class="num">0.27%</span> + ¥1,873 per adult, and from 40 to 64 long-term care <span class="num">2.43%</span> + ¥17,800. Yearly maximums: ¥670,000, ¥260,000, ¥30,000 and ¥170,000.`, `Business tax: <span class="num">5%</span> of the profit above ¥2,900,000. Blue return deduction: <span class="num">¥650,000</span>.`] },
-    nl: { h: `7 · Zelfstandigen`, li: [`National Pension: <span class="num">¥ 17.920</span> per maand per volwassene zonder werknemersverzekering.`, `National Health Insurance (wijken van Tokio): medisch <span class="num">7,51%</span> + ¥ 47.600 per persoon, steun voor 75-plussers <span class="num">2,80%</span> + ¥ 17.600, kinderheffing <span class="num">0,27%</span> + ¥ 1.873 per volwassene, en van 40 tot 64 langdurige zorg <span class="num">2,43%</span> + ¥ 17.800. Jaarmaxima: ¥ 670.000, ¥ 260.000, ¥ 30.000 en ¥ 170.000.`, `Bedrijfsbelasting: <span class="num">5%</span> van de winst boven ¥ 2.900.000. Blauwe-aangifteaftrek: <span class="num">¥ 650.000</span>.`] },
-    fr: { h: `7 · Indépendants`, li: [`National Pension : <span class="num">17 920 ¥</span> par mois et par adulte sans assurance de salarié.`, `National Health Insurance (arrondissements de Tokyo) : soins <span class="num">7,51%</span> + 47 600 ¥ par personne, soutien aux plus de 75 ans <span class="num">2,80%</span> + 17 600 ¥, contribution enfance <span class="num">0,27%</span> + 1 873 ¥ par adulte, et de 40 à 64 ans dépendance <span class="num">2,43%</span> + 17 800 ¥. Maximums annuels : 670 000 ¥, 260 000 ¥, 30 000 ¥ et 170 000 ¥.`, `Taxe d'activité : <span class="num">5%</span> du bénéfice au-delà de 2 900 000 ¥. Déduction bleue : <span class="num">650 000 ¥</span>.`] },
+    en: { h: `8 · Freelancers`, li: [`National Pension: <span class="num">¥17,920</span> a month per adult without employee insurance.`, `National Health Insurance (Tokyo wards): medical <span class="num">7.51%</span> + ¥47,600 per person, support for the over-75s <span class="num">2.80%</span> + ¥17,600, child support <span class="num">0.27%</span> + ¥1,873 per adult, and from 40 to 64 long-term care <span class="num">2.43%</span> + ¥17,800. Yearly maximums: ¥670,000, ¥260,000, ¥30,000 and ¥170,000.`, `Business tax: <span class="num">5%</span> of the profit above ¥2,900,000. Blue return deduction: <span class="num">¥650,000</span>.`] },
+    nl: { h: `8 · Zelfstandigen`, li: [`National Pension: <span class="num">¥ 17.920</span> per maand per volwassene zonder werknemersverzekering.`, `National Health Insurance (wijken van Tokio): medisch <span class="num">7,51%</span> + ¥ 47.600 per persoon, steun voor 75-plussers <span class="num">2,80%</span> + ¥ 17.600, kinderheffing <span class="num">0,27%</span> + ¥ 1.873 per volwassene, en van 40 tot 64 langdurige zorg <span class="num">2,43%</span> + ¥ 17.800. Jaarmaxima: ¥ 670.000, ¥ 260.000, ¥ 30.000 en ¥ 170.000.`, `Bedrijfsbelasting: <span class="num">5%</span> van de winst boven ¥ 2.900.000. Blauwe-aangifteaftrek: <span class="num">¥ 650.000</span>.`] },
+    fr: { h: `8 · Indépendants`, li: [`National Pension : <span class="num">17 920 ¥</span> par mois et par adulte sans assurance de salarié.`, `National Health Insurance (arrondissements de Tokyo) : soins <span class="num">7,51%</span> + 47 600 ¥ par personne, soutien aux plus de 75 ans <span class="num">2,80%</span> + 17 600 ¥, contribution enfance <span class="num">0,27%</span> + 1 873 ¥ par adulte, et de 40 à 64 ans dépendance <span class="num">2,43%</span> + 17 800 ¥. Maximums annuels : 670 000 ¥, 260 000 ¥, 30 000 ¥ et 170 000 ¥.`, `Taxe d'activité : <span class="num">5%</span> du bénéfice au-delà de 2 900 000 ¥. Déduction bleue : <span class="num">650 000 ¥</span>.`] },
   },
   'ref.vat': {
-    en: { h: `8 · Consumption tax`, li: [
+    en: { h: `9 · Consumption tax`, li: [
       `Usual rate <span class="num">10%</span> (7.8% to the state, 2.2% local). We count it on all your take-home pay, as if you spent it all.`,
       `How much of a price is tax: price × r / (100 + r). At 10% that's 10 / 110 = <span class="num">9.09%</span> of what you pay.`,
     ] },
-    nl: { h: `8 · Verbruiksbelasting`, li: [
+    nl: { h: `9 · Verbruiksbelasting`, li: [
       `Gewoon tarief <span class="num">10%</span> (7,8% voor de staat, 2,2% lokaal). We rekenen het op je hele nettoloon, alsof je alles uitgeeft.`,
       `Hoeveel van een prijs belasting is: prijs × r / (100 + r). Bij 10% is dat 10 / 110 = <span class="num">9,09%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `8 · Taxe sur la consommation`, li: [
+    fr: { h: `9 · Taxe sur la consommation`, li: [
       `Taux habituel <span class="num">10%</span> (7,8% pour l'État, 2,2% local). On l'applique à tout votre salaire net, comme si vous dépensiez tout.`,
       `La part de taxe dans un prix : prix × r / (100 + r). À 10%, cela fait 10 / 110 = <span class="num">9,09%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Diet and government`, li: [
+    en: { h: `10 · Diet and government`, li: [
       `Diet members: <span class="num">¥1,294,000</span> a month plus two bonuses a year, about ¥21.9 million a year, and ¥1,000,000 a month tax-free. Since December 2025, Diet members in government get no extra minister's pay.`,
       `Pay set by law: Prime Minister ¥2,158,000 a month, minister ¥1,574,000, senior vice-minister ¥1,510,000, parliamentary vice-minister ¥1,288,000.`,
     ] },
-    nl: { h: `9 · Diète en regering`, li: [
+    nl: { h: `10 · Diète en regering`, li: [
       `Parlementsleden: <span class="num">¥ 1.294.000</span> per maand plus twee bonussen per jaar, ongeveer ¥ 21,9 miljoen per jaar, en ¥ 1.000.000 per maand belastingvrij. Sinds december 2025 krijgen parlementsleden in de regering geen extra ministersloon.`,
       `Loon volgens de wet: premier ¥ 2.158.000 per maand, minister ¥ 1.574.000, viceminister ¥ 1.510.000, parlementair viceminister ¥ 1.288.000.`,
     ] },
-    fr: { h: `9 · Diète et gouvernement`, li: [
+    fr: { h: `10 · Diète et gouvernement`, li: [
       `Parlementaires : <span class="num">1 294 000 ¥</span> par mois plus deux primes par an, environ 21,9 millions ¥ par an, et 1 000 000 ¥ par mois sans impôt. Depuis décembre 2025, les parlementaires au gouvernement ne touchent plus de supplément de ministre.`,
       `Paie fixée par la loi : Premier ministre 2 158 000 ¥ par mois, ministre 1 574 000 ¥, vice-ministre 1 510 000 ¥, vice-ministre parlementaire 1 288 000 ¥.`,
     ] },
@@ -559,14 +559,17 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Child allowance (paid whatever you earn), tax breaks for family members aged 16 or more, life insurance, medical costs, iDeCo (private pension savings) and furusato nozei (donations to a hometown that lower your tax), and company health funds with their own rates.`,
+      `Help we can't put a price on: free daycare for children under 3, cheaper hospital bills and one-off payments for homes that pay no resident tax; medical costs paid for single parents; school costs and student grants. Most end at once at an income limit, so a raise can cost more than shown.`,
       `The rounding of pay into fixed bands on payslips, and the one-year delay of resident tax. The 2027 changes (rebuilding extra down to 1.1%, plus a new 1% for defence) aren't applied.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Kinderbijslag (betaald wat je ook verdient), belastingvoordelen voor gezinsleden van 16 of ouder, levensverzekering, medische kosten, iDeCo (privé-pensioensparen) en furusato nozei (giften aan een thuisgemeente die je belasting verlagen), en bedrijfsziekenfondsen met eigen tarieven.`,
+      `Steun zonder vast bedrag: gratis opvang voor kinderen onder 3, lagere ziekenhuisrekeningen en eenmalige uitkeringen voor gezinnen die geen inwonersbelasting betalen; medische kosten die voor alleenstaande ouders worden betaald; schoolkosten en studiebeurzen. De meeste stoppen in één keer bij een inkomensgrens, dus opslag kan meer kosten dan getoond.`,
       `De afronding van het loon naar vaste klassen op loonstroken, en de vertraging van een jaar bij de inwonersbelasting. De wijzigingen van 2027 (wederopbouwtoeslag naar 1,1%, plus een nieuwe 1% voor defensie) zijn niet toegepast.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Les allocations familiales (versées quel que soit le salaire), les avantages fiscaux pour les proches à charge de 16 ans ou plus, l'assurance vie, les frais médicaux, iDeCo (épargne retraite privée) et furusato nozei (dons à une commune qui réduisent l'impôt), et les caisses maladie d'entreprise à leurs propres taux.`,
+      `Les aides sans montant fixe : crèche gratuite avant 3 ans, frais d'hôpital réduits et versements ponctuels pour les foyers qui ne paient pas la taxe de résidence ; soins payés pour les parents seuls ; frais scolaires et bourses. La plupart s'arrêtent d'un coup à une limite de revenu : une hausse peut donc coûter plus qu'affiché.`,
       `L'arrondi du salaire à des classes fixes sur les fiches de paie, et le décalage d'un an de la taxe de résidence. Les changements de 2027 (supplément de reconstruction ramené à 1,1%, plus un nouveau 1% pour la défense) ne sont pas appliqués.`,
     ] },
   },
@@ -623,9 +626,9 @@ window.TAX_STRINGS = {
     fr: `Indépendants : l'assurance maladie suit les taux communs à 20 des 23 arrondissements de Tokyo (Meguro, Nakano et Edogawa diffèrent un peu). D'autres villes peuvent être très différentes. Les enfants paient ici le montant entier par personne ; il est réduit de moitié avant l'école primaire. Certains métiers ont leur propre caisse, souvent moins chère.`,
   },
   'gap.flNp': {
-    en: `Freelancers: we always count the full National Pension. With a low income you can ask to pay less or nothing.`,
-    nl: `Zelfstandigen: we rekenen altijd het volle National Pension. Met een laag inkomen kun je vragen om minder of niets te betalen.`,
-    fr: `Indépendants : nous comptons toujours le National Pension entier. Avec un petit revenu, vous pouvez demander à payer moins ou rien.`,
+    en: `Freelancers: we always count the full National Pension. With a low income you can ask to pay less or nothing. The exception is a freelancer with less than ¥1,300,000 a year whose partner has a job: the partner's insurance covers them.`,
+    nl: `Zelfstandigen: we rekenen altijd het volle National Pension. Met een laag inkomen kun je vragen om minder of niets te betalen. De uitzondering is een zelfstandige met minder dan ¥ 1.300.000 per jaar en een partner met een job: die is via de partner verzekerd.`,
+    fr: `Indépendants : nous comptons toujours le National Pension entier. Avec un petit revenu, vous pouvez demander à payer moins ou rien. L'exception : un indépendant sous 1 300 000 ¥ par an dont le conjoint est salarié est couvert par l'assurance de ce conjoint.`,
   },
   'gap.flBiz': {
     en: `Freelancers: we count the 5% business tax for everyone, and take it off your income as a cost in the same year. In real life it is billed the year after, and some jobs don't pay it.`,
@@ -691,5 +694,128 @@ window.TAX_STRINGS = {
     en: `Left out: child allowance, other tax breaks, company health funds, payslip rounding, the one-year delay of resident tax and the 2027 changes to the extra taxes. See "What's not included".`,
     nl: `Niet meegerekend: kinderbijslag, andere belastingvoordelen, bedrijfsziekenfondsen, afronding op de loonstrook, de vertraging van een jaar bij de inwonersbelasting en de wijzigingen van de toeslagen in 2027. Zie "Wat niet is meegerekend".`,
     fr: `Non comptés : les allocations familiales, les autres avantages fiscaux, les caisses maladie d'entreprise, l'arrondi des fiches de paie, le décalage d'un an de la taxe de résidence et les changements de surtaxe de 2027. Voir « Ce qui n'est pas inclus ».`,
+  },
+
+  // Benefits
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'ben.cra': { en: `Child-rearing allowance`, nl: `Opvoedingstoelage`, fr: `Allocation parent seul` },
+  'ben.sh': { en: `Public assistance`, nl: `Bijstand`, fr: `Aide sociale` },
+  'opt.sh': { en: `Public assistance (seikatsu hogo)`, nl: `Bijstand (seikatsu hogo)`, fr: `Aide sociale (seikatsu hogo)` },
+  'tip.paToggle': {
+    en: `Counts the child-rearing allowance for single parents (児童扶養手当): up to ¥48,050 a month for one child. It isn't a tax, but it shrinks when you earn more, so it works like one. You have to apply for it. Public assistance has its own switch below. Turn this off if you get neither.`,
+    nl: `Telt de opvoedingstoelage voor alleenstaande ouders (児童扶養手当): tot ¥ 48.050 per maand voor één kind. Het is geen belasting, maar ze krimpt als je meer verdient en werkt dus als een belasting. Je moet ze aanvragen. Bijstand heeft hieronder een eigen schakelaar. Zet dit uit als je geen van beide krijgt.`,
+    fr: `Compte l'allocation pour parents seuls (児童扶養手当) : jusqu'à 48 050 ¥ par mois pour un enfant. Ce n'est pas un impôt, mais elle baisse quand vous gagnez plus : elle agit donc comme un impôt. Il faut la demander. L'aide sociale a son propre interrupteur ci-dessous. Désactivez si vous ne touchez ni l'une ni l'autre.`,
+  },
+  'tip.sh': {
+    en: (keep, rate) => `Tops up what a household lives on to a minimum. Of your pay, the first ${keep} a month and ${rate} of the rest don't count; everything else is taken off the help. Off by default, because the checks are strict: almost no savings, normally no car, and your family is asked to help first. We use the amounts for Tokyo's 23 wards from October 2026, for a tenant at the rent limit with children aged 6 to 11.`,
+    nl: (keep, rate) => `Vult aan wat een gezin heeft om van te leven, tot een minimum. Van je loon tellen de eerste ${keep} per maand en ${rate} van de rest niet mee; al het andere gaat van de steun af. Staat standaard uit, want de controle is streng: bijna geen spaargeld, normaal geen auto, en eerst wordt je familie om hulp gevraagd. We gebruiken de bedragen voor de 23 wijken van Tokio vanaf oktober 2026, voor een huurder met een huur op de grens en kinderen van 6 tot 11 jaar.`,
+    fr: (keep, rate) => `Complète ce dont un foyer dispose pour vivre, jusqu'à un minimum. Sur votre salaire, les premiers ${keep} par mois et ${rate} du reste ne comptent pas ; tout le reste est retiré de l'aide. Désactivée par défaut, car le contrôle est strict : presque pas d'épargne, en principe pas de voiture, et la famille est sollicitée d'abord. Nous prenons les montants des 23 arrondissements de Tokyo depuis octobre 2026, pour un locataire au plafond de loyer avec des enfants de 6 à 11 ans.`,
+  },
+  'tip.shLiving': { en: `Living costs`, nl: `Levensonderhoud`, fr: `Dépenses courantes` },
+  'tip.shKids': { en: `Extra for children and school`, nl: `Extra voor kinderen en school`, fr: `Supplément enfants et école` },
+  'tip.shRent': { en: `Rent, at most`, nl: `Huur, hoogstens`, fr: `Loyer, au plus` },
+  'tip.shNeed': { en: `What the household needs a month`, nl: `Wat het gezin per maand nodig heeft`, fr: `Besoins du foyer par mois` },
+  'tip.shCounted': { en: `pay that counts, after tax and insurance`, nl: `loon dat meetelt, na belasting en verzekering`, fr: `salaire compté, après impôts et assurances` },
+  'tip.shAllow': { en: `child allowance`, nl: `kinderbijslag`, fr: `allocations familiales` },
+  'tip.ben': {
+    en: `Not a tax, but it shrinks when you earn more. The child-rearing allowance goes to single parents and is judged on your income after the deduction for employees. Public assistance fills the gap between what a household has and what it needs, and only counts here if you switch it on.`,
+    nl: `Geen belasting, maar de steun krimpt als je meer verdient. De opvoedingstoelage is voor alleenstaande ouders en kijkt naar je inkomen na de aftrek voor werknemers. Bijstand vult het verschil aan tussen wat een gezin heeft en wat het nodig heeft, en telt hier alleen mee als je die aanzet.`,
+    fr: `Ce n'est pas un impôt, mais l'aide baisse quand vous gagnez plus. L'allocation parent seul dépend de votre revenu après l'abattement des salariés. L'aide sociale comble l'écart entre ce que le foyer a et ce dont il a besoin, et n'est comptée ici que si vous l'activez.`,
+  },
+  'tip.benMonth': { en: `Help a month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.benYear': { en: `Because of your pay, a year`, nl: `Door jouw loon, per jaar`, fr: `Du fait de votre salaire, par an` },
+  'tip.benM': {
+    en: `For a couple with two incomes, we count what the household gets with your pay, minus what it would get without it. The plain child allowance isn't here: every family gets it.`,
+    nl: `Voor een koppel met twee inkomens tellen we wat het gezin krijgt met jouw loon, min wat het zonder zou krijgen. De gewone kinderbijslag staat hier niet bij: elk gezin krijgt die.`,
+    fr: `Pour un couple à deux revenus, on compte ce que reçoit le foyer avec votre salaire, moins ce qu'il recevrait sans. Les allocations familiales ordinaires n'y sont pas : toutes les familles les touchent.`,
+  },
+  'tip.dep': {
+    en: limit => `Nothing to pay here: you earn less than ${limit} a year, so your partner's job covers you.`,
+    nl: limit => `Hier betaal je niets: je verdient minder dan ${limit} per jaar, dus de job van je partner verzekert je.`,
+    fr: limit => `Rien à payer ici : vous gagnez moins de ${limit} par an, l'emploi de votre conjoint vous couvre.`,
+  },
+  'zone.wall': { en: `The ¥1.3 million wall`, nl: `De muur van ¥ 1,3 miljoen`, fr: `Le mur de 1,3 million ¥` },
+  'zoneTitle.wall': { en: z => `Why does take-home pay drop at ${z.from}?`, nl: z => `Waarom zakt het nettoloon bij ${z.from}?`, fr: z => `Pourquoi le net baisse-t-il à ${z.from} ?` },
+  'zoneBody.wall': {
+    en: (z, limit, loss, back, hours) => `Below ${limit} a year, your partner's job covers your pension and health insurance for free. From that line you pay for your own, on all your pay. You lose ${loss} a month at once, and only at about ${back} do you take home as much as before. In return you build up a bigger pension. Hours count too: in a company with 51 or more staff, you pay from 20 hours a week. At minimum wage that is about ${hours} a month, so the drop can come earlier.`,
+    nl: (z, limit, loss, back, hours) => `Onder ${limit} per jaar verzekert de job van je partner je gratis voor pensioen en ziekte. Vanaf die grens betaal je zelf, op je hele loon. Je verliest in één keer ${loss} per maand, en pas bij ongeveer ${back} hou je weer evenveel over als daarvoor. In ruil bouw je een hoger pensioen op. Ook je uren tellen: in een bedrijf met 51 of meer mensen betaal je vanaf 20 uur per week. Aan het minimumloon is dat ongeveer ${hours} per maand, dus de val kan vroeger komen.`,
+    fr: (z, limit, loss, back, hours) => `Sous ${limit} par an, l'emploi de votre conjoint vous couvre gratuitement pour la retraite et la maladie. À partir de cette ligne, vous payez vos propres cotisations, sur tout le salaire. Vous perdez ${loss} par mois d'un coup, et il faut environ ${back} pour retrouver le même net. En échange, votre retraite sera plus élevée. Les heures comptent aussi : dans une entreprise de 51 personnes ou plus, vous payez dès 20 heures par semaine. Au salaire minimum, cela fait environ ${hours} par mois : la chute peut donc arriver plus tôt.`,
+  },
+  'zone.wallFl': { en: `The ¥1.3 million wall`, nl: `De muur van ¥ 1,3 miljoen`, fr: `Le mur de 1,3 million ¥` },
+  'zoneTitle.wallFl': { en: z => `Why do you keep less from ${z.from}?`, nl: z => `Waarom hou je minder over vanaf ${z.from}?`, fr: z => `Pourquoi garde-t-on moins à partir de ${z.from} ?` },
+  'zoneBody.wallFl': {
+    en: (z, limit, loss, back) => `Below ${limit} a year, your partner's job covers your pension and health insurance for free. From that line you pay the National Pension and National Health Insurance yourself. You lose ${loss} a month at once, and only at about ${back} do you keep as much as before.`,
+    nl: (z, limit, loss, back) => `Onder ${limit} per jaar verzekert de job van je partner je gratis voor pensioen en ziekte. Vanaf die grens betaal je zelf het National Pension en de National Health Insurance. Je verliest in één keer ${loss} per maand, en pas bij ongeveer ${back} hou je weer evenveel over als daarvoor.`,
+    fr: (z, limit, loss, back) => `Sous ${limit} par an, l'emploi de votre conjoint vous couvre gratuitement pour la retraite et la maladie. À partir de cette ligne, vous payez vous-même le National Pension et la National Health Insurance. Vous perdez ${loss} par mois d'un coup, et il faut environ ${back} pour garder autant qu'avant.`,
+  },
+  'zone.cra': { en: `Single-parent help fades`, nl: `Steun alleenstaande krimpt`, fr: `Aide parent seul en baisse` },
+  'zoneTitle.cra': { en: z => `Why does a raise bring less from ${z.from} to ${z.to}?`, nl: z => `Waarom levert opslag minder op van ${z.from} tot ${z.to}?`, fr: z => `Pourquoi une hausse rapporte-t-elle moins de ${z.from} à ${z.to} ?` },
+  'zoneBody.cra': {
+    en: (z, full, kids) => `As a single parent you get the child-rearing allowance: ${full} a month for ${kids === 1 ? 'one child' : `${kids} children`} while your income is low. In this zone it shrinks with every raise, on top of tax and insurance. At the worst point, a raise loses ${z.peak}.`,
+    nl: (z, full, kids) => `Als alleenstaande ouder krijg je de opvoedingstoelage: ${full} per maand voor ${kids === 1 ? 'één kind' : `${kids} kinderen`} zolang je inkomen laag is. In deze zone krimpt ze bij elke opslag, bovenop belasting en verzekeringen. Op het ergste punt gaat ${z.peak} van een opslag verloren.`,
+    fr: (z, full, kids) => `En tant que parent seul, vous touchez l'allocation 児童扶養手当 : ${full} par mois pour ${kids === 1 ? 'un enfant' : `${kids} enfants`} tant que votre revenu est bas. Dans cette zone, elle baisse à chaque hausse, en plus de l'impôt et des assurances. Au pire endroit, une hausse perd ${z.peak}.`,
+  },
+  'zone.craEnd': { en: `Single-parent help ends`, nl: `Einde steun alleenstaande`, fr: `Fin de l'aide parent seul` },
+  'zoneTitle.craEnd': { en: z => `What happens at ${z.from}?`, nl: z => `Wat gebeurt er bij ${z.from}?`, fr: z => `Que se passe-t-il à ${z.from} ?` },
+  'zoneBody.craEnd': {
+    en: (z, lost, kids) => `The child-rearing allowance doesn't shrink to zero: the last ${lost} a month stops in one go here. In Tokyo and most cities, the help that pays ${kids === 1 ? "your and your child's" : "your and your children's"} medical bills ends at the same income. We can't count that one, so the real loss is bigger.`,
+    nl: (z, lost, kids) => `De opvoedingstoelage krimpt niet tot nul: de laatste ${lost} per maand valt hier in één keer weg. In Tokio en de meeste steden stopt bij hetzelfde inkomen ook de steun die de medische kosten van jou en je ${kids === 1 ? 'kind' : 'kinderen'} betaalt. Die kunnen we niet meetellen, dus het echte verlies is groter.`,
+    fr: (z, lost, kids) => `L'allocation ne baisse pas jusqu'à zéro : les derniers ${lost} par mois s'arrêtent d'un coup ici. À Tokyo et dans la plupart des villes, l'aide qui paie vos soins et ceux de ${kids === 1 ? 'votre enfant' : 'vos enfants'} s'arrête au même revenu. Nous ne pouvons pas la compter : la perte réelle est donc plus grande.`,
+  },
+  'zone.sh': { en: `Public assistance shrinks`, nl: `Bijstand krimpt`, fr: `Aide sociale en baisse` },
+  'zoneTitle.sh': { en: z => `Why do you keep so little up to ${z.to}?`, nl: z => `Waarom hou je zo weinig over tot ${z.to}?`, fr: z => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?` },
+  'zoneBody.sh': {
+    en: (z, keep, rate, two) => `Below ${z.to}${z.per}, ${two ? 'your pay and your partner\'s together are' : 'the pay is'} under what the state says your household needs, so public assistance pays the rest. The first ${keep} a month you earn are yours. After that you keep about ${rate} of what you earn, and the rest comes off the help. Past this zone you keep a normal share of each raise again.`,
+    nl: (z, keep, rate, two) => `Onder ${z.to}${z.per} ${two ? 'liggen jullie lonen samen' : 'ligt het loon'} lager dan wat je gezin volgens de staat nodig heeft, dus betaalt de bijstand de rest. De eerste ${keep} per maand die je verdient, zijn voor jou. Daarna hou je ongeveer ${rate} over van wat je verdient, en de rest gaat van de steun af. Voorbij deze zone hou je weer een normaal deel van elke opslag.`,
+    fr: (z, keep, rate, two) => `Sous ${z.to}${z.per}, ${two ? 'vos deux salaires réunis sont inférieurs' : 'le salaire est inférieur'} à ce que l'État estime nécessaire à votre foyer, et l'aide sociale paie le reste. Les premiers ${keep} gagnés par mois sont à vous. Ensuite, vous gardez environ ${rate} de ce que vous gagnez, et le reste est retiré de l'aide. Après cette zone, vous gardez de nouveau une part normale de chaque hausse.`,
+  },
+  'ref.ben': {
+    en: { h: `7 · Benefits for low incomes`, li: [
+      `Child-rearing allowance for single parents: <span class="num">¥48,050</span> a month for one child and ¥11,350 for each other child. With two children it starts to shrink at about ¥2,440,000 of pay a year and stops at ¥4,325,000.`,
+      `Public assistance (off unless you switch it on): in Tokyo, at most <span class="num">¥77,240</span> a month for a single person aged 50 to live on, plus rent up to ¥53,700 and winter heating. You keep the first ¥15,000 a month you earn and 10% of the rest.`,
+    ] },
+    nl: { h: `7 · Steun voor lage inkomens`, li: [
+      `Opvoedingstoelage voor alleenstaande ouders: <span class="num">¥ 48.050</span> per maand voor één kind en ¥ 11.350 voor elk ander kind. Met twee kinderen begint ze te krimpen bij ongeveer ¥ 2.440.000 loon per jaar en stopt ze bij ¥ 4.325.000.`,
+      `Bijstand (uit tenzij je die aanzet): in Tokio hoogstens <span class="num">¥ 77.240</span> per maand levensonderhoud voor een alleenstaande van 50, plus huur tot ¥ 53.700 en verwarming in de winter. Je houdt de eerste ¥ 15.000 per maand die je verdient en 10% van de rest.`,
+    ] },
+    fr: { h: `7 · Aides aux bas revenus`, li: [
+      `Allocation pour parents seuls : <span class="num">48 050 ¥</span> par mois pour un enfant et 11 350 ¥ par enfant suivant. Avec deux enfants, elle commence à baisser vers 2 440 000 ¥ de salaire par an et s'arrête à 4 325 000 ¥.`,
+      `Aide sociale (désactivée par défaut) : à Tokyo, au plus <span class="num">77 240 ¥</span> par mois pour vivre pour une personne seule de 50 ans, plus un loyer jusqu'à 53 700 ¥ et le chauffage d'hiver. Vous gardez les 15 000 premiers yens gagnés par mois et 10% du reste.`,
+    ] },
+  },
+  'src.wall': { en: `Health ministry: the income walls`, nl: `Ministerie van Gezondheid: de inkomensmuren`, fr: `Ministère de la Santé : les murs de revenu` },
+  'src.hours': { en: `Health ministry: insurance from 20 hours a week`, nl: `Ministerie van Gezondheid: verzekering vanaf 20 uur per week`, fr: `Ministère de la Santé : assurance dès 20 heures par semaine` },
+  'src.cra': { en: `Saga City: child-rearing allowance 2026`, nl: `Saga: opvoedingstoelage 2026`, fr: `Saga : allocation parent seul 2026` },
+  'src.craLimit': { en: `Koto City: income limits from August 2026`, nl: `Koto: inkomensgrenzen vanaf augustus 2026`, fr: `Koto : limites de revenu depuis août 2026` },
+  'src.sh': { en: `Health ministry: public assistance from October 2026`, nl: `Ministerie van Gezondheid: bijstand vanaf oktober 2026`, fr: `Ministère de la Santé : aide sociale depuis octobre 2026` },
+  'src.shNeed': { en: `Health ministry: how the amount is worked out`, nl: `Ministerie van Gezondheid: hoe het bedrag berekend wordt`, fr: `Ministère de la Santé : calcul du montant` },
+  'src.shKeep': { en: `Health ministry: pay that doesn't count`, nl: `Ministerie van Gezondheid: loon dat niet meetelt`, fr: `Ministère de la Santé : salaire non compté` },
+  'src.shRent': { en: `Tokyo: rent limits for public assistance`, nl: `Tokio: huurgrenzen voor bijstand`, fr: `Tokyo : plafonds de loyer de l'aide sociale` },
+  'gap.wall': {
+    en: `Couples: we put the start of your own insurance at ¥1,300,000 a year, because we don't ask for your hours. From 20 hours a week in a company with 51 or more staff it starts earlier. A short peak above the line can be forgiven twice in a row if your employer confirms it. Someone who isn't covered by a partner pays employee insurance from the first yen here; in reality, with few hours, they would pay the National Pension and National Health Insurance.`,
+    nl: `Koppels: we laten je eigen verzekering beginnen bij ¥ 1.300.000 per jaar, want we vragen je uren niet. Vanaf 20 uur per week in een bedrijf met 51 of meer mensen begint ze vroeger. Een korte piek boven de grens mag twee keer na elkaar als je werkgever die bevestigt. Wie niet via een partner verzekerd is, betaalt hier werknemersverzekering vanaf de eerste yen; in het echt zou die bij weinig uren het National Pension en de National Health Insurance betalen.`,
+    fr: `Couples : nous faisons commencer votre propre assurance à 1 300 000 ¥ par an, car nous ne demandons pas vos heures. Dès 20 heures par semaine dans une entreprise de 51 personnes ou plus, elle commence plus tôt. Un dépassement passager est toléré deux fois de suite si l'employeur le confirme. Une personne non couverte par un conjoint paie ici les assurances de salarié dès le premier yen ; en réalité, avec peu d'heures, elle paierait le National Pension et la National Health Insurance.`,
+  },
+  'gap.cra': {
+    en: `The child-rearing allowance uses the amounts from April 2026 for the whole year. It really follows the income of an earlier year; we use this year's. We assume no child support: 80% of what you receive would count as income. After five years it can be cut by up to half for a parent who doesn't work and has no good reason.`,
+    nl: `De opvoedingstoelage gebruikt de bedragen vanaf april 2026 voor het hele jaar. In het echt volgt ze het inkomen van een eerder jaar; wij nemen dat van dit jaar. We gaan uit van geen alimentatie: 80% van wat je krijgt, zou als inkomen tellen. Na vijf jaar kan ze tot de helft dalen voor een ouder die niet werkt zonder goede reden.`,
+    fr: `L'allocation parent seul prend les montants d'avril 2026 pour toute l'année. En réalité elle suit le revenu d'une année antérieure ; nous prenons celui de cette année. Nous supposons qu'il n'y a pas de pension alimentaire : 80% de ce que vous recevez compterait comme revenu. Après cinq ans, elle peut baisser jusqu'à la moitié pour un parent qui ne travaille pas sans raison valable.`,
+  },
+  'gap.sh': {
+    en: `Public assistance is for Tokyo's 23 wards; elsewhere the amounts are lower. The rent limits for six people or more come from a 2015 notice, and we found no newer table. The rule that a second earner keeps 85% of the deduction comes from older ministry tables. Winter heating is spread over the year. Extra money for December and school lunches is left out, as are travel costs to work. People on this help pay no resident tax and no National Health Insurance; here those bills are shown and the help is higher by the same amount.`,
+    nl: `De bijstand geldt voor de 23 wijken van Tokio; elders zijn de bedragen lager. De huurgrenzen vanaf zes personen komen uit een bericht van 2015; een nieuwere tabel vonden we niet. De regel dat een tweede verdiener 85% van de aftrek krijgt, komt uit oudere tabellen van het ministerie. Verwarming in de winter is over het jaar gespreid. Extra geld voor december en schoolmaaltijden is weggelaten, net als reiskosten naar het werk. Wie deze steun krijgt, betaalt geen inwonersbelasting en geen National Health Insurance; hier staan die rekeningen er wel, en is de steun evenveel hoger.`,
+    fr: `L'aide sociale vaut pour les 23 arrondissements de Tokyo ; ailleurs, les montants sont plus bas. Les plafonds de loyer à partir de six personnes viennent d'un avis de 2015 ; nous n'avons pas trouvé de tableau plus récent. La règle qui laisse au second salaire 85% de l'abattement vient d'anciens tableaux du ministère. Le chauffage d'hiver est étalé sur l'année. Les suppléments pour décembre et la cantine sont laissés de côté, comme les frais de trajet. Les bénéficiaires ne paient ni taxe de résidence ni National Health Insurance ; ici ces factures apparaissent, et l'aide est plus haute d'autant.`,
+  },
+  'gap.shOut': {
+    en: `What a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
+  },
+  'gap.nursery': {
+    en: `Daycare for children under 3 isn't counted: each city sets its own fees, in steps that follow your city tax. It is free for homes that pay no resident tax, and from age 3 it is free for everyone.`,
+    nl: `Opvang voor kinderen onder 3 is niet meegeteld: elke stad bepaalt haar eigen tarieven, in stappen die je gemeentebelasting volgen. Ze is gratis voor gezinnen die geen inwonersbelasting betalen, en vanaf 3 jaar voor iedereen.`,
+    fr: `La crèche avant 3 ans n'est pas comptée : chaque ville fixe ses tarifs, par paliers qui suivent votre taxe locale. Elle est gratuite pour les foyers qui ne paient pas la taxe de résidence, et pour tous dès 3 ans.`,
   },
 };

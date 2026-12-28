@@ -171,9 +171,9 @@ window.TAX_STRINGS = {
     fr: (z, c, a, b, flat) => flat ? `Pourquoi la marche à ${z.from} ?` : `Pourquoi ça monte si vite à partir de ${z.from} ?`,
   },
   'zoneBody.climb': {
-    en: (z, c, a, b, flat, ab) => `${ab ? `Up to ${z.from}, your income is covered by the ${ab} allowance for couples who both work and your other deductions. Then each euro is taxed on top of your partner's income. ` : `Income tax starts here: in ${c}, the first ${a} of taxable income is free. `}${flat ? `Your partner's income already fills the low brackets, so you start at the top rates.` : `The brackets are very narrow, so almost every raise lands in a higher one, up to 39% at ${b} of taxable income${ab ? ' for the couple' : ''}. After that the rate hardly moves: 40%, 41%, then 42%.`}`,
-    nl: (z, c, a, b, flat, ab) => `${ab ? `Tot ${z.from} dekken de aftrek van ${ab} voor koppels die allebei werken en je andere aftrekken je inkomen. Daarna wordt elke euro belast bovenop het inkomen van je partner. ` : `Hier begint de inkomstenbelasting: in ${c} is de eerste ${a} belastbaar inkomen vrij. `}${flat ? `Het inkomen van je partner vult de lage schijven al, dus je begint bij de hoogste tarieven.` : `De schijven zijn heel smal, dus bijna elke opslag valt in een hogere schijf, tot 39% bij ${b} belastbaar inkomen${ab ? ' voor het koppel' : ''}. Daarna beweegt het tarief nauwelijks: 40%, 41% en dan 42%.`}`,
-    fr: (z, c, a, b, flat, ab) => `${ab ? `Jusqu'à ${z.from}, l'abattement de ${ab} des couples où les deux travaillent et vos autres déductions couvrent votre revenu. Ensuite, chaque euro est taxé par-dessus le revenu de votre partenaire. ` : `L'impôt commence ici : en ${c}, les premiers ${a} de revenu imposable sont libres d'impôt. `}${flat ? `Le revenu de votre partenaire remplit déjà les tranches basses : vous commencez donc aux taux les plus hauts.` : `Les tranches sont très étroites : presque chaque hausse tombe dans une tranche plus haute, jusqu'à 39% à ${b} de revenu imposable${ab ? ' pour le couple' : ''}. Ensuite le taux ne bouge presque plus : 40%, 41%, puis 42%.`}`,
+    en: (z, c, a, b, flat, ab, mix) => `${ab ? `Up to ${z.from}, your income is covered by the ${ab} allowance for couples who both work and your other deductions. Then each euro is taxed on top of your partner's income. ` : `Income tax starts here: in ${c}, the first ${a} of taxable income is free. `}${flat ? `Your partner's income already fills the low brackets, so you start at the top rates.` : `The brackets are very narrow, so almost every raise lands in a higher one, up to 39% at ${b} of taxable income${ab ? ' for the couple' : ''}. After that the rate hardly moves: 40%, 41%, then 42%.`}${mix}`,
+    nl: (z, c, a, b, flat, ab, mix) => `${ab ? `Tot ${z.from} dekken de aftrek van ${ab} voor koppels die allebei werken en je andere aftrekken je inkomen. Daarna wordt elke euro belast bovenop het inkomen van je partner. ` : `Hier begint de inkomstenbelasting: in ${c} is de eerste ${a} belastbaar inkomen vrij. `}${flat ? `Het inkomen van je partner vult de lage schijven al, dus je begint bij de hoogste tarieven.` : `De schijven zijn heel smal, dus bijna elke opslag valt in een hogere schijf, tot 39% bij ${b} belastbaar inkomen${ab ? ' voor het koppel' : ''}. Daarna beweegt het tarief nauwelijks: 40%, 41% en dan 42%.`}${mix}`,
+    fr: (z, c, a, b, flat, ab, mix) => `${ab ? `Jusqu'à ${z.from}, l'abattement de ${ab} des couples où les deux travaillent et vos autres déductions couvrent votre revenu. Ensuite, chaque euro est taxé par-dessus le revenu de votre partenaire. ` : `L'impôt commence ici : en ${c}, les premiers ${a} de revenu imposable sont libres d'impôt. `}${flat ? `Le revenu de votre partenaire remplit déjà les tranches basses : vous commencez donc aux taux les plus hauts.` : `Les tranches sont très étroites : presque chaque hausse tombe dans une tranche plus haute, jusqu'à 39% à ${b} de revenu imposable${ab ? ' pour le couple' : ''}. Ensuite le taux ne bouge presque plus : 40%, 41%, puis 42%.`}${mix}`,
   },
   'zone.cissm': {
     en: `Low-pay credit fades`,
@@ -186,9 +186,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi la bosse entre ${z.from} et ${z.to} ?`,
   },
   'zoneBody.cissm': {
-    en: (z, max, rate) => `The minimum-wage credit (CISSM) is worth ${max} a month. In this range it shrinks to zero, so you lose ${rate} of each extra euro of gross pay, on top of the normal tax. Past ${z.to} it is gone and the rate drops back.`,
-    nl: (z, max, rate) => `Het minimumloonkrediet (CISSM) is ${max} per maand waard. In dit stuk daalt het tot nul, dus verlies je ${rate} van elke extra euro bruto, bovenop de gewone belasting. Voorbij ${z.to} is het weg en zakt het tarief weer.`,
-    fr: (z, max, rate) => `Le crédit salaire social minimum (CISSM) vaut ${max} par mois. Dans cette zone il descend à zéro : vous perdez ${rate} de chaque euro brut en plus, en plus de l'impôt normal. Après ${z.to}, il a disparu et le taux redescend.`,
+    en: (z, max, rate, mix) => `The minimum-wage credit (CISSM) is worth ${max} a month. In this range it shrinks to zero, so you lose ${rate} of each extra euro of gross pay, on top of the normal tax. Past ${z.to} it is gone and the rate drops back.${mix}`,
+    nl: (z, max, rate, mix) => `Het minimumloonkrediet (CISSM) is ${max} per maand waard. In dit stuk daalt het tot nul, dus verlies je ${rate} van elke extra euro bruto, bovenop de gewone belasting. Voorbij ${z.to} is het weg en zakt het tarief weer.${mix}`,
+    fr: (z, max, rate, mix) => `Le crédit salaire social minimum (CISSM) vaut ${max} par mois. Dans cette zone il descend à zéro : vous perdez ${rate} de chaque euro brut en plus, en plus de l'impôt normal. Après ${z.to}, il a disparu et le taux redescend.${mix}`,
   },
   'zone.cis': {
     en: `Work credits fade`,
@@ -201,9 +201,9 @@ window.TAX_STRINGS = {
     fr: z => `Que perdez-vous entre ${z.from} et ${z.to} ?`,
   },
   'zoneBody.cis': {
-    en: (z, max, lo, hi, rate, fl) => `The ${fl ? 'self-employed credit (CII)' : 'employee credit (CIS)'} and the CO2 credit are worth ${max} a year together. They shrink from ${lo} to ${hi} of ${fl ? 'yearly profit' : 'yearly gross pay'}: ${rate} of each extra euro. At ${hi} nothing is left, so the rate dips a little.`,
-    nl: (z, max, lo, hi, rate, fl) => `Het ${fl ? 'zelfstandigenkrediet (CII)' : 'werknemerskrediet (CIS)'} en het CO2-krediet zijn samen ${max} per jaar waard. Ze dalen van ${lo} tot ${hi} ${fl ? 'jaarwinst' : 'bruto per jaar'}: ${rate} van elke extra euro. Bij ${hi} blijft er niets over en zakt het tarief een beetje.`,
-    fr: (z, max, lo, hi, rate, fl) => `Le ${fl ? 'crédit indépendant (CII)' : 'crédit salarié (CIS)'} et le crédit CO2 valent ensemble ${max} par an. Ils baissent de ${lo} à ${hi} de ${fl ? 'bénéfice annuel' : 'brut annuel'} : ${rate} de chaque euro en plus. À ${hi}, il n'en reste rien et le taux baisse un peu.`,
+    en: (z, max, lo, hi, rate, fl, mix) => `The ${fl ? 'self-employed credit (CII)' : 'employee credit (CIS)'} and the CO2 credit are worth ${max} a year together. They shrink from ${lo} to ${hi} of ${fl ? 'yearly profit' : 'yearly gross pay'}: ${rate} of each extra euro. At ${hi} nothing is left, so the rate dips a little.${mix}`,
+    nl: (z, max, lo, hi, rate, fl, mix) => `Het ${fl ? 'zelfstandigenkrediet (CII)' : 'werknemerskrediet (CIS)'} en het CO2-krediet zijn samen ${max} per jaar waard. Ze dalen van ${lo} tot ${hi} ${fl ? 'jaarwinst' : 'bruto per jaar'}: ${rate} van elke extra euro. Bij ${hi} blijft er niets over en zakt het tarief een beetje.${mix}`,
+    fr: (z, max, lo, hi, rate, fl, mix) => `Le ${fl ? 'crédit indépendant (CII)' : 'crédit salarié (CIS)'} et le crédit CO2 valent ensemble ${max} par an. Ils baissent de ${lo} à ${hi} de ${fl ? 'bénéfice annuel' : 'brut annuel'} : ${rate} de chaque euro en plus. À ${hi}, il n'en reste rien et le taux baisse un peu.${mix}`,
   },
   'zone.cim': {
     en: `Single-parent credit fades`,
@@ -216,9 +216,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi plus haut entre ${z.from} et ${z.to} ?`,
   },
   'zoneBody.cim': {
-    en: (z, max, min, lo, hi, rate) => `The single-parent credit (CIM) drops from ${max} to ${min} a year while your taxable income goes from ${lo} to ${hi}. That costs ${rate} of each extra euro of taxable income, on top of the tax. Past that you keep the ${min}.`,
-    nl: (z, max, min, lo, hi, rate) => `Het krediet voor alleenstaande ouders (CIM) daalt van ${max} tot ${min} per jaar terwijl je belastbaar inkomen van ${lo} naar ${hi} gaat. Dat kost ${rate} van elke extra euro belastbaar inkomen, bovenop de belasting. Daarna behoud je die ${min}.`,
-    fr: (z, max, min, lo, hi, rate) => `Le crédit monoparental (CIM) passe de ${max} à ${min} par an quand votre revenu imposable va de ${lo} à ${hi}. Cela coûte ${rate} de chaque euro imposable en plus, en plus de l'impôt. Ensuite, vous gardez les ${min}.`,
+    en: (z, max, min, lo, hi, rate, mix) => `The single-parent credit (CIM) drops from ${max} to ${min} a year while your taxable income goes from ${lo} to ${hi}. That costs ${rate} of each extra euro of taxable income, on top of the tax. Past that you keep the ${min}.${mix}`,
+    nl: (z, max, min, lo, hi, rate, mix) => `Het krediet voor alleenstaande ouders (CIM) daalt van ${max} tot ${min} per jaar terwijl je belastbaar inkomen van ${lo} naar ${hi} gaat. Dat kost ${rate} van elke extra euro belastbaar inkomen, bovenop de belasting. Daarna behoud je die ${min}.${mix}`,
+    fr: (z, max, min, lo, hi, rate, mix) => `Le crédit monoparental (CIM) passe de ${max} à ${min} par an quand votre revenu imposable va de ${lo} à ${hi}. Cela coûte ${rate} de chaque euro imposable en plus, en plus de l'impôt. Ensuite, vous gardez les ${min}.${mix}`,
   },
   'zone.ceiling': {
     en: `Contributions stop`,
@@ -291,9 +291,9 @@ window.TAX_STRINGS = {
     fr: `De l'argent versé même sans impôt à payer. CII : jusqu'à 600 € par an, qui descend à zéro entre 40 000 € et 80 000 € de bénéfice. Crédit CO2 : 216 €, qui baisse sur la même plage. Crédit conjoncture (CIC) : jusqu'à 190 €, seulement de juin à décembre 2026. CIM : jusqu'à 3 504 € pour un parent seul. Ils sont réglés avec votre déclaration d'impôt. Le crédit salaire minimum est réservé aux salariés.`,
   },
   'tip.netInd': {
-    en: calc => `What you keep over the year${calc}. Turnover − contributions − long-term care − income tax and employment fund extra + tax credits.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − bijdragen − zorgverzekering − inkomstenbelasting en extra voor het werkgelegenheidsfonds + belastingkredieten.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − cotisations − dépendance − impôt et contribution au fonds pour l'emploi + crédits d'impôt.`,
+    en: calc => `What you keep over the year${calc}. Turnover − contributions − long-term care − income tax and employment fund extra + tax credits, + benefits if you count them.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − bijdragen − zorgverzekering − inkomstenbelasting en extra voor het werkgelegenheidsfonds + belastingkredieten, + steun als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − cotisations − dépendance − impôt et contribution au fonds pour l'emploi + crédits d'impôt, + aides si vous les comptez.`,
   },
   'tip.cii': {
     en: `Self-employed credit (CII)`,
@@ -449,9 +449,9 @@ window.TAX_STRINGS = {
     fr: `Certaines choses ont une TVA plus basse : 14%, 8% ou 3% (certains vins, énergie, alimentation, livres, médicaments). Le loyer n'en a pas. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross − contributions − long-term care − income tax and employment fund extra + tax credits.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − bijdragen − zorgverzekering − inkomstenbelasting en extra voor het werkgelegenheidsfonds + belastingkredieten.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − dépendance − impôt et contribution au fonds pour l'emploi + crédits d'impôt.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross − contributions − long-term care − income tax and employment fund extra + tax credits, + benefits if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − bijdragen − zorgverzekering − inkomstenbelasting en extra voor het werkgelegenheidsfonds + belastingkredieten, + steun als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − dépendance − impôt et contribution au fonds pour l'emploi + crédits d'impôt, + aides si vous les comptez.`,
   },
 
   // Rules used
@@ -540,61 +540,64 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.freelance': {
-    en: { h: `6 · Freelancers`, li: [
+    en: { h: `7 · Freelancers`, li: [
       `You pay both shares: health <span class="num">6.1%</span>, pension <span class="num">17%</span>, accident <span class="num">0.65%</span>, on your profit, between <span class="num">€32 918</span> (the minimum wage) and <span class="num">€164 590</span> a year. All of it comes off your taxable income.`,
       `Long-term care <span class="num">1.4%</span> of the whole profit. You still pay income tax on it.`,
       `Same tax classes and brackets as an employee, but no €540 for work costs and no minimum-wage credit.`,
     ] },
-    nl: { h: `6 · Zelfstandigen`, li: [
+    nl: { h: `7 · Zelfstandigen`, li: [
       `Je betaalt beide delen: ziekte <span class="num">6,1%</span>, pensioen <span class="num">17%</span>, ongevallen <span class="num">0,65%</span>, op je winst, tussen <span class="num">€ 32.918</span> (het minimumloon) en <span class="num">€ 164.590</span> per jaar. Dat gaat allemaal van je belastbaar inkomen af.`,
       `Zorgverzekering <span class="num">1,4%</span> van de hele winst. Je betaalt er toch inkomstenbelasting op.`,
       `Dezelfde belastingklassen en schijven als een werknemer, maar geen € 540 voor beroepskosten en geen minimumloonkrediet.`,
     ] },
-    fr: { h: `6 · Indépendants`, li: [
+    fr: { h: `7 · Indépendants`, li: [
       `Vous payez les deux parts : maladie <span class="num">6,1%</span>, pension <span class="num">17%</span>, accident <span class="num">0,65%</span>, sur votre bénéfice, entre <span class="num">32 918 €</span> (le salaire minimum) et <span class="num">164 590 €</span> par an. Le tout est déduit du revenu imposable.`,
       `Dépendance <span class="num">1,4%</span> de tout le bénéfice. Vous payez quand même l'impôt dessus.`,
       `Mêmes classes et mêmes tranches qu'un salarié, mais sans les 540 € de frais de travail ni le crédit salaire minimum.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `VAT is the tax included in shop prices. Normal rate <span class="num">17%</span>. We act as if you spend all your net pay. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 17% that's 17 / 117 = <span class="num">14.53%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">17%</span>. We doen alsof je je hele nettoloon uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 17% is dat 17 / 117 = <span class="num">14,53%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `La TVA est l'impôt compris dans les prix en magasin. Taux normal <span class="num">17%</span>. Nous faisons comme si vous dépensiez tout votre salaire net. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 17%, cela fait 17 / 117 = <span class="num">14,53%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Government and parliament`, li: [
+    en: { h: `9 · Government and parliament`, li: [
       `Prime Minister <span class="num">940</span> index points a month, minister <span class="num">805</span>, MP <span class="num">375</span>, at <span class="num">€25.07</span> a point.`,
       `Money for official expenses, with no tax: 400 points for the Prime Minister, 150 for a minister. Half of an MP's pay counts as expenses: no tax and no pension contributions on it.`,
     ] },
-    nl: { h: `8 · Regering en parlement`, li: [
+    nl: { h: `9 · Regering en parlement`, li: [
       `Premier <span class="num">940</span> indexpunten per maand, minister <span class="num">805</span>, parlementslid <span class="num">375</span>, aan <span class="num">€ 25,07</span> per punt.`,
       `Geld voor representatiekosten, zonder belasting: 400 punten voor de premier, 150 voor een minister. De helft van het loon van een parlementslid telt als onkosten: daarop geen belasting en geen pensioenbijdragen.`,
     ] },
-    fr: { h: `8 · Gouvernement et Chambre`, li: [
+    fr: { h: `9 · Gouvernement et Chambre`, li: [
       `Premier ministre <span class="num">940</span> points indiciaires par mois, ministre <span class="num">805</span>, député <span class="num">375</span>, à <span class="num">25,07 €</span> le point.`,
       `De l'argent pour les frais de représentation, sans impôt : 400 points pour le Premier ministre, 150 pour un ministre. La moitié de l'indemnité d'un député compte comme frais : ni impôt ni cotisation pension dessus.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Travel-to-work deduction, real work costs, child benefits (not linked to pay), the cost-of-living allowance (allocation de vie chère), meal vouchers, overtime, extra company pensions.`,
+      `Travel-to-work deduction, real work costs, child benefits (not linked to pay), meal vouchers, overtime, extra company pensions.`,
+      `Childcare fees (chèque-service accueil): the hourly price goes up in steps with the household's pay, from 1.5 to 4.5 times the minimum wage. It is free for school children during term. Also left out: the yearly school subsidy for low-income pupils, which has its own income limits.`,
       `People who live abroad and work in Luxembourg: they are taxed under other rules. The figures are your final tax for the year, not the tax taken from your pay each month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Aftrek voor woon-werkverkeer, echte beroepskosten, kinderbijslag (niet aan het loon gekoppeld), de koopkrachttoelage (allocation de vie chère), maaltijdcheques, overuren, aanvullende bedrijfspensioenen.`,
+      `Aftrek voor woon-werkverkeer, echte beroepskosten, kinderbijslag (niet aan het loon gekoppeld), maaltijdcheques, overuren, aanvullende bedrijfspensioenen.`,
+      `Kosten van kinderopvang (chèque-service accueil): de uurprijs stijgt in stappen met het loon van het gezin, van 1,5 tot 4,5 keer het minimumloon. Voor schoolkinderen is de opvang gratis tijdens het schooljaar. Ook niet meegerekend: de jaarlijkse schoolsubsidie voor leerlingen uit gezinnen met een laag inkomen, die eigen inkomensgrenzen heeft.`,
       `Mensen die in het buitenland wonen en in Luxemburg werken: zij worden volgens andere regels belast. De bedragen zijn je uiteindelijke belasting voor het jaar, niet de belasting die elke maand van je loon gaat.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Déduction des trajets domicile-travail, frais réels, allocations familiales (non liées au salaire), allocation de vie chère, chèques-repas, heures supplémentaires, pensions complémentaires d'entreprise.`,
+      `Déduction des trajets domicile-travail, frais réels, allocations familiales (non liées au salaire), chèques-repas, heures supplémentaires, pensions complémentaires d'entreprise.`,
+      `Frais de garde (chèque-service accueil) : le tarif horaire monte par paliers avec le salaire du foyer, de 1,5 à 4,5 fois le salaire minimum. La garde est gratuite pour les écoliers en période scolaire. Pas compté non plus : la subvention annuelle pour élèves de foyers à faible revenu, qui a ses propres limites.`,
       `Les frontaliers, qui vivent à l'étranger et travaillent au Luxembourg : ils sont imposés selon d'autres règles. Les montants sont votre impôt final de l'année, pas la retenue de chaque mois.`,
     ] },
   },
@@ -693,11 +696,11 @@ window.TAX_STRINGS = {
     nl: `Gangbare lonen: het middelste loon komt van STATEC voor 2022, premies inbegrepen (€ 4.844 per maand), en is niet aangepast aan de prijsstijgingen sindsdien. Het gemiddelde (€ 7.134) komt van Eurostat voor 2025 en gebruikt een andere methode, dus de twee zijn niet precies vergelijkbaar.`,
     fr: `Salaires courants : le salaire médian vient du STATEC pour 2022, primes comprises (4 844 € par mois), sans ajustement aux prix depuis. La moyenne (7 134 €) vient d'Eurostat pour 2025 avec une autre méthode : les deux ne se comparent pas exactement.`,
   },
-  'gap.notIncl': { en: `Travel-to-work deduction, the cost-of-living allowance and people living abroad are left out: see What's not included below.`, nl: `Aftrek voor woon-werkverkeer, de koopkrachttoelage en mensen die in het buitenland wonen zijn niet meegerekend: zie Wat niet is meegerekend hieronder.`, fr: `Déduction des trajets, allocation de vie chère et frontaliers ne sont pas inclus : voir Ce qui n'est pas inclus plus bas.` },
+  'gap.notIncl': { en: `Travel-to-work deduction, childcare fees that rise with pay and people living abroad are left out: see What's not included below.`, nl: `Aftrek voor woon-werkverkeer, kosten van kinderopvang die met het loon stijgen en mensen die in het buitenland wonen zijn niet meegerekend: zie Wat niet is meegerekend hieronder.`, fr: `Déduction des trajets, frais de garde qui montent avec le salaire et frontaliers ne sont pas inclus : voir Ce qui n'est pas inclus plus bas.` },
   'gap.next': {
-    en: `From 1 January 2027 (voted): tax brackets go up by 2.5% (no tax up to €13 565 in class 1), the CO2 credit to €240, the minimum wage to €2 876.60, and the minimum-wage credit to €179 a month, then €200 from July. The crisis credit ends.`,
-    nl: `Vanaf 1 januari 2027 (gestemd): de belastingschijven stijgen met 2,5% (geen belasting tot € 13.565 in klasse 1), het CO2-krediet naar € 240, het minimumloon naar € 2.876,60 en het minimumloonkrediet naar € 179 per maand, dan € 200 vanaf juli. Het crisiskrediet stopt.`,
-    fr: `Dès le 1er janvier 2027 (voté) : les tranches d'impôt montent de 2,5% (pas d'impôt jusqu'à 13 565 € en classe 1), le crédit CO2 passe à 240 €, le salaire minimum à 2 876,60 € et le crédit salaire minimum à 179 € par mois, puis 200 € en juillet. Le crédit conjoncture s'arrête.`,
+    en: `From 1 January 2027 (voted): tax brackets go up by 2.5% (no tax up to €13 565 in class 1), the CO2 credit to €240, the minimum wage to €2 876.60, and the minimum-wage credit to €179 a month, then €200 from July. The crisis credit ends. One new allowance (complément vie chère) replaces the cost-of-living and energy allowances. It fades slowly up to 1.4 times the pay limit, instead of vanishing over a few hundred euros.`,
+    nl: `Vanaf 1 januari 2027 (gestemd): de belastingschijven stijgen met 2,5% (geen belasting tot € 13.565 in klasse 1), het CO2-krediet naar € 240, het minimumloon naar € 2.876,60 en het minimumloonkrediet naar € 179 per maand, dan € 200 vanaf juli. Het crisiskrediet stopt. Eén nieuwe toelage (complément vie chère) vervangt de toelage voor levensduurte en de energiepremie. Ze daalt langzaam tot 1,4 keer de loongrens, in plaats van over een paar honderd euro te verdwijnen.`,
+    fr: `Dès le 1er janvier 2027 (voté) : les tranches d'impôt montent de 2,5% (pas d'impôt jusqu'à 13 565 € en classe 1), le crédit CO2 passe à 240 €, le salaire minimum à 2 876,60 € et le crédit salaire minimum à 179 € par mois, puis 200 € en juillet. Le crédit conjoncture s'arrête. Un nouveau complément vie chère remplace l'allocation de vie chère et la prime énergie. Il baisse lentement jusqu'à 1,4 fois la limite de salaire, au lieu de disparaître en quelques centaines d'euros.`,
   },
   'gap.reform': {
     en: `From 2028 (voted on 28 October 2026): one single tax class replaces classes 1, 1a and 2, and each partner is taxed alone. Couples taxed together before then can keep class 2 for 25 years.`,
@@ -733,5 +736,250 @@ window.TAX_STRINGS = {
     en: `Announced on 1 December 2026, not voted: an optional flat deduction of 25% of turnover (at most €12 500) for freelancers with up to €100 000 of turnover.`,
     nl: `Aangekondigd op 1 december 2026, niet gestemd: een vrijwillige vaste aftrek van 25% van de omzet (hoogstens € 12.500) voor zelfstandigen met een omzet tot € 100.000.`,
     fr: `Annoncé le 1er décembre 2026, pas voté : une déduction forfaitaire au choix de 25% du chiffre d'affaires (12 500 € au plus) pour les indépendants jusqu'à 100 000 € de chiffre d'affaires.`,
+  },
+  'comp.ben': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  benReceived: {
+    en: `+ Benefits for low incomes, paid to the household`,
+    nl: `+ Steun voor lage inkomens, betaald aan het gezin`,
+    fr: `+ Aides aux bas revenus, versées au foyer`,
+  },
+  benLost: {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  'ben.revis': {
+    en: `REVIS (minimum income)`,
+    nl: `REVIS (minimuminkomen)`,
+    fr: `REVIS (allocation d'inclusion)`,
+  },
+  'ben.avc': {
+    en: `Cost-of-living allowance`,
+    nl: `Toelage levensduurte`,
+    fr: `Allocation de vie chère`,
+  },
+  'ben.energy': {
+    en: `Energy allowance`,
+    nl: `Energiepremie`,
+    fr: `Prime énergie`,
+  },
+  'ben.sl': {
+    en: `Rent subsidy`,
+    nl: `Huursubsidie`,
+    fr: `Subvention de loyer`,
+  },
+  rentLevel: {
+    en: `Your rent, for the rent subsidy`,
+    nl: `Je huur, voor de huursubsidie`,
+    fr: `Votre loyer, pour la subvention de loyer`,
+  },
+  'rent.none': {
+    en: `No subsidy`,
+    nl: `Geen subsidie`,
+    fr: `Sans subvention`,
+  },
+  'rent.low': {
+    en: `€1 200`,
+    nl: `€ 1.200`,
+    fr: `1 200 €`,
+  },
+  'rent.mid': {
+    en: `€1 800`,
+    nl: `€ 1.800`,
+    fr: `1 800 €`,
+  },
+  'rent.high': {
+    en: `€2 500`,
+    nl: `€ 2.500`,
+    fr: `2 500 €`,
+  },
+  'tip.paToggle': {
+    en: `REVIS tops up homes with little or no pay. The cost-of-living and energy allowances are paid once a year, up to a higher pay. They aren't taxes, but they work like a tax in reverse: they shrink when you earn more. Turn it off if you don't get them, for example because of your savings.`,
+    nl: `REVIS vult het inkomen aan van gezinnen met weinig of geen loon. De toelage voor levensduurte en de energiepremie krijg je één keer per jaar, tot een hoger loon. Het zijn geen belastingen, maar ze werken als een omgekeerde belasting: ze krimpen als je meer verdient. Zet dit uit als je ze niet krijgt, bijvoorbeeld door je spaargeld.`,
+    fr: `Le REVIS complète les revenus des foyers avec peu ou pas de salaire. L'allocation de vie chère et la prime énergie sont versées une fois par an, jusqu'à un salaire plus élevé. Ce ne sont pas des impôts, mais elles agissent comme un impôt à l'envers : elles baissent quand vous gagnez plus. Désactivez si vous ne les touchez pas, par exemple à cause de votre épargne.`,
+  },
+  'tip.rent': {
+    en: `Your monthly rent without charges. The State pays part of it (subvention de loyer) if you rent on the private market, own no home, and the rent takes more than 25% of your household's net income. Only about one in four homes that could get it ask for it, so it is off by default.`,
+    nl: `Je maandhuur zonder kosten. De staat betaalt er een deel van (subvention de loyer) als je op de privémarkt huurt, geen woning bezit en de huur meer dan 25% van het netto-inkomen van je gezin opslorpt. Slechts ongeveer een op de vier gezinnen die er recht op hebben, vraagt ze aan. Daarom staat dit standaard uit.`,
+    fr: `Votre loyer mensuel sans les charges. L'État en paie une partie (subvention de loyer) si vous louez sur le marché privé, ne possédez pas de logement et que le loyer dépasse 25% du revenu net de votre foyer. Environ un foyer sur quatre qui y a droit la demande : elle est donc désactivée par défaut.`,
+  },
+  'tip.ben': {
+    en: `REVIS fills up low incomes and counts 75% of the household's gross pay. The cost-of-living allowance and the energy allowance come on top, and last up to a higher pay. If you pick a rent, the rent subsidy is added.`,
+    nl: `REVIS vult lage inkomens aan en telt 75% van het brutoloon van het gezin mee. De toelage voor levensduurte en de energiepremie komen erbovenop, en lopen door tot een hoger loon. Kies je een huur, dan komt de huursubsidie erbij.`,
+    fr: `Le REVIS complète les bas revenus et compte 75% du salaire brut du foyer. L'allocation de vie chère et la prime énergie s'y ajoutent, jusqu'à un salaire plus élevé. Si vous choisissez un loyer, la subvention de loyer s'ajoute.`,
+  },
+  'tip.benM': {
+    en: `Worked out for a tenant without savings, aged 25 or more or raising a child. The yearly allowances are spread over 12 months. You have to apply, but with REVIS the two allowances come on their own.`,
+    nl: `Berekend voor een huurder zonder spaargeld, van minstens 25 jaar of met een kind. De jaarlijkse toelagen zijn over 12 maanden verdeeld. Je moet ze aanvragen, maar met REVIS komen de twee toelagen vanzelf.`,
+    fr: `Calculé pour un locataire sans épargne, âgé de 25 ans ou plus ou avec un enfant. Les allocations annuelles sont réparties sur 12 mois. Il faut en faire la demande, mais avec le REVIS les deux allocations sont automatiques.`,
+  },
+  'tip.benMonth': {
+    en: `Benefits per month`,
+    nl: `Steun per maand`,
+    fr: `Aides par mois`,
+  },
+  'tip.benWithout': {
+    en: `What you'd get if you earned nothing`,
+    nl: `Wat je zou krijgen als jij niets verdiende`,
+    fr: `Ce que vous recevriez sans vos revenus`,
+  },
+  'tip.benYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'zone.revis': {
+    en: `REVIS shrinks`,
+    nl: `REVIS krimpt`,
+    fr: `Le REVIS baisse`,
+  },
+  'zoneTitle.revis': {
+    en: z => `Why do you keep so little up to ${z.to}?`,
+    nl: z => `Waarom hou je zo weinig over tot ${z.to}?`,
+    fr: z => `Pourquoi gardez-vous si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.revis': {
+    en: (z, max, share, two, fl) => `REVIS is up to ${max} a month for your household. It counts ${share} of ${two ? 'your joint' : 'your'} ${fl && !two ? 'profit' : 'gross pay'}, so most of each extra euro comes off the benefit. You pay contributions on that same euro, and income tax too once it starts. Nobody caps the total: at the worst point, a raise loses ${z.peak}.${two ? ' Your partner\'s pay has already used up part of the benefit, so this ends at a lower pay for you.' : ''} Past ${z.to}${z.per} the REVIS is gone.`,
+    nl: (z, max, share, two, fl) => `REVIS is hoogstens ${max} per maand voor je gezin. Het telt ${share} van ${two ? 'jullie samen verdiende brutoloon' : fl ? 'je winst' : 'je brutoloon'} mee, dus het grootste deel van elke extra euro gaat van de steun af. Op diezelfde euro betaal je ook bijdragen, en inkomstenbelasting zodra die begint. Niemand begrenst het totaal: op het ergste punt gaat ${z.peak} van een opslag verloren.${two ? ' Het loon van je partner heeft al een deel van de steun opgebruikt, dus dit stopt voor jou bij een lager loon.' : ''} Voorbij ${z.to}${z.per} is de REVIS weg.`,
+    fr: (z, max, share, two, fl) => `Le REVIS atteint au plus ${max} par mois pour votre foyer. Il compte ${share} de ${two ? 'vos deux salaires bruts' : fl ? 'votre bénéfice' : 'votre salaire brut'} : la plus grande partie de chaque euro en plus est donc retirée de l'aide. Vous payez des cotisations sur ce même euro, et l'impôt dès qu'il commence. Personne ne plafonne le total : au pire point, une hausse perd ${z.peak}.${two ? ' Le salaire de votre partenaire a déjà réduit l\'aide, la zone s\'arrête donc plus tôt pour vous.' : ''} Après ${z.to}${z.per}, il n'y a plus de REVIS.`,
+  },
+  'zone.avc': {
+    en: `Allowance taken back`,
+    nl: `Toelage weg`,
+    fr: `L'allocation est reprise`,
+  },
+  'zoneTitle.avc': {
+    en: z => `Why does a raise bring nothing around ${z.to}?`,
+    nl: z => `Waarom levert een opslag niets op rond ${z.to}?`,
+    fr: z => `Pourquoi une hausse ne rapporte-t-elle rien vers ${z.to} ?`,
+  },
+  'zoneBody.avc': {
+    en: (z, max, limit, two) => `The cost-of-living allowance is ${max} a year for your household, as long as you earn at most ${limit} a month before tax${two ? ' together' : ''}. Every euro above that takes a full euro off the allowance, and you still pay tax and contributions on it. So your net pay goes down here. At ${z.to}${z.per} the allowance is gone and raises pay off again.`,
+    nl: (z, max, limit, two) => `De toelage voor levensduurte is ${max} per jaar voor je gezin, zolang ${two ? 'jullie samen' : 'je'} hoogstens ${limit} bruto per maand ${two ? 'verdienen' : 'verdient'}. Elke euro daarboven haalt een volle euro van de toelage af, en je betaalt er nog belasting en bijdragen op. Daardoor daalt je netto hier. Bij ${z.to}${z.per} is de toelage weg en loont een opslag weer.`,
+    fr: (z, max, limit, two) => `L'allocation de vie chère vaut ${max} par an pour votre foyer, tant que vous gagnez${two ? ' ensemble' : ''} au plus ${limit} brut par mois. Chaque euro au-delà retire un euro entier de l'allocation, et vous payez encore l'impôt et les cotisations dessus. Votre net baisse donc ici. À ${z.to}${z.per}, l'allocation a disparu et les hausses rapportent à nouveau.`,
+  },
+  'zone.energy': {
+    en: `Energy allowance stops`,
+    nl: `Energiepremie stopt`,
+    fr: `Fin de la prime énergie`,
+  },
+  'zoneTitle.energy': {
+    en: z => `What do you lose at ${z.to}?`,
+    nl: z => `Wat verlies je bij ${z.to}?`,
+    fr: z => `Que perdez-vous à ${z.to} ?`,
+  },
+  'zoneBody.energy': {
+    en: (z, full, half, both) => both ? `Your household gets an energy allowance of ${full} a year. At ${z.from}${z.per} it is cut in half at once, and at ${z.to}${z.per} the other half goes too. A small raise that crosses one of these points costs you ${half} a year.` : `Your partner's pay already cut the energy allowance to ${half} a year. At ${z.to}${z.per} that half goes too, all at once.`,
+    nl: (z, full, half, both) => both ? `Je gezin krijgt een energiepremie van ${full} per jaar. Bij ${z.from}${z.per} wordt die in één keer gehalveerd, en bij ${z.to}${z.per} valt ook de andere helft weg. Een kleine opslag over een van die punten kost je ${half} per jaar.` : `Het loon van je partner heeft de energiepremie al tot ${half} per jaar verlaagd. Bij ${z.to}${z.per} valt ook die helft in één keer weg.`,
+    fr: (z, full, half, both) => both ? `Votre foyer reçoit une prime énergie de ${full} par an. À ${z.from}${z.per}, elle est coupée en deux d'un coup, et à ${z.to}${z.per} l'autre moitié disparaît aussi. Une petite hausse qui passe un de ces points vous coûte ${half} par an.` : `Le salaire de votre partenaire a déjà réduit la prime énergie à ${half} par an. À ${z.to}${z.per}, cette moitié disparaît aussi, d'un coup.`,
+  },
+  'zone.rent': {
+    en: `Rent subsidy shrinks`,
+    nl: `Huursubsidie krimpt`,
+    fr: `La subvention baisse`,
+  },
+  'zoneTitle.rent': {
+    en: z => `Why a bit higher from ${z.from}?`,
+    nl: z => `Waarom iets hoger vanaf ${z.from}?`,
+    fr: z => `Pourquoi un peu plus haut dès ${z.from} ?`,
+  },
+  'zoneBody.rent': {
+    en: (z, max, two) => `The rent subsidy is up to ${max} a month. From here it shrinks a little with each euro ${two ? 'the two of you take' : 'you take'} home. Past ${z.to}${z.per} you get none.`,
+    nl: (z, max, two) => `De huursubsidie is hoogstens ${max} per maand. Vanaf hier krimpt ze een beetje met elke euro die ${two ? 'jullie samen' : 'je'} netto ${two ? 'overhouden' : 'overhoudt'}. Voorbij ${z.to}${z.per} krijg je niets meer.`,
+    fr: (z, max, two) => `La subvention de loyer atteint au plus ${max} par mois. À partir d'ici, elle baisse un peu avec chaque euro net que vous gagnez${two ? ' ensemble' : ''}. Après ${z.to}${z.per}, vous ne recevez plus rien.`,
+  },
+  'zone.rentEnd': {
+    en: `Rent subsidy stops`,
+    nl: `Huursubsidie stopt`,
+    fr: `Fin de la subvention`,
+  },
+  'zoneTitle.rentEnd': {
+    en: (z, loss) => `Why do you lose ${loss} a month at ${z.from}?`,
+    nl: (z, loss) => `Waarom verlies je ${loss} per maand bij ${z.from}?`,
+    fr: (z, loss) => `Pourquoi perdez-vous ${loss} par mois à ${z.from} ?`,
+  },
+  'zoneBody.rentEnd': {
+    en: (z, loss, rent, net) => `You only get the rent subsidy while your rent is more than a quarter of the household's net income. With a rent of ${rent}, that ends at ${net} net a month. One euro more and the last ${loss} a month stops at once.`,
+    nl: (z, loss, rent, net) => `Je krijgt de huursubsidie alleen zolang je huur meer dan een kwart van het netto-inkomen van je gezin is. Met een huur van ${rent} stopt dat bij ${net} netto per maand. Eén euro meer en de laatste ${loss} per maand vallen in één keer weg.`,
+    fr: (z, loss, rent, net) => `Vous ne recevez la subvention que si le loyer dépasse un quart du revenu net du foyer. Avec un loyer de ${rent}, cela s'arrête à ${net} net par mois. Un euro de plus et les derniers ${loss} par mois disparaissent d'un coup.`,
+  },
+  'ref.ben': {
+    en: { h: `6 · Benefits for low incomes`, li: [
+      `REVIS, a month since June 2026: <span class="num">€972.20</span> per adult, <span class="num">€301.84</span> per child (<span class="num">€391.05</span> for a single parent) and <span class="num">€972.20</span> for the home (<span class="num">€1 118.06</span> with children), minus <span class="num">75%</span> of gross pay. 4.2% health and care contributions come off.`,
+      `Cost-of-living allowance: <span class="num">€1 817</span> a year for 1 person, + €455 for each extra person up to 5. Full up to a gross pay of <span class="num">€2 778.28</span> a month, + €1 389.13 for the second person and + €833.48 for each next one. Above that, minus one euro per euro.`,
+      `Energy allowance: <span class="num">€600</span> a year for 1 person, + €150 for each extra person up to 5. Full up to 1.25 times that pay limit, half up to 1.3 times.`,
+      `Rent subsidy (only if you pick a rent): up to <span class="num">€200</span> a month alone, <span class="num">€280</span> as a couple, <span class="num">€360</span> to <span class="num">€520</span> with 1 to 3 children. It needs a rent above <span class="num">25%</span> of net income.`,
+    ] },
+    nl: { h: `6 · Steun voor lage inkomens`, li: [
+      `REVIS, per maand sinds juni 2026: <span class="num">€ 972,20</span> per volwassene, <span class="num">€ 301,84</span> per kind (<span class="num">€ 391,05</span> voor een alleenstaande ouder) en <span class="num">€ 972,20</span> voor het huishouden (<span class="num">€ 1.118,06</span> met kinderen), min <span class="num">75%</span> van het brutoloon. Er gaat 4,2% bijdragen voor ziekte en zorg af.`,
+      `Toelage voor levensduurte: <span class="num">€ 1.817</span> per jaar voor 1 persoon, + € 455 per extra persoon tot 5. Volledig tot een brutoloon van <span class="num">€ 2.778,28</span> per maand, + € 1.389,13 voor de tweede persoon en + € 833,48 voor elke volgende. Daarboven min één euro per euro.`,
+      `Energiepremie: <span class="num">€ 600</span> per jaar voor 1 persoon, + € 150 per extra persoon tot 5. Volledig tot 1,25 keer die loongrens, de helft tot 1,3 keer.`,
+      `Huursubsidie (alleen als je een huur kiest): tot <span class="num">€ 200</span> per maand alleen, <span class="num">€ 280</span> als koppel, <span class="num">€ 360</span> tot <span class="num">€ 520</span> met 1 tot 3 kinderen. De huur moet boven <span class="num">25%</span> van het netto-inkomen liggen.`,
+    ] },
+    fr: { h: `6 · Aides aux bas revenus`, li: [
+      `REVIS, par mois depuis juin 2026 : <span class="num">972,20 €</span> par adulte, <span class="num">301,84 €</span> par enfant (<span class="num">391,05 €</span> pour un parent seul) et <span class="num">972,20 €</span> pour le ménage (<span class="num">1 118,06 €</span> avec enfants), moins <span class="num">75%</span> du salaire brut. 4,2% de cotisations maladie et dépendance sont retirés.`,
+      `Allocation de vie chère : <span class="num">1 817 €</span> par an pour 1 personne, + 455 € par personne en plus jusqu'à 5. Complète jusqu'à un brut de <span class="num">2 778,28 €</span> par mois, + 1 389,13 € pour la deuxième personne et + 833,48 € pour chaque suivante. Au-delà, moins un euro par euro.`,
+      `Prime énergie : <span class="num">600 €</span> par an pour 1 personne, + 150 € par personne en plus jusqu'à 5. Complète jusqu'à 1,25 fois cette limite, la moitié jusqu'à 1,3 fois.`,
+      `Subvention de loyer (seulement si vous choisissez un loyer) : jusqu'à <span class="num">200 €</span> par mois seul, <span class="num">280 €</span> en couple, <span class="num">360 €</span> à <span class="num">520 €</span> avec 1 à 3 enfants. Le loyer doit dépasser <span class="num">25%</span> du revenu net.`,
+    ] },
+  },
+  'src.revis': {
+    en: `FNS: REVIS amounts, June 2026`,
+    nl: `FNS: bedragen REVIS, juni 2026`,
+    fr: `FNS : barème REVIS, juin 2026`,
+  },
+  'src.revisRules': {
+    en: `Guichet.lu: REVIS`,
+    nl: `Guichet.lu: REVIS`,
+    fr: `Guichet.lu : REVIS`,
+  },
+  'src.avc': {
+    en: `IGSS: social amounts, June 2026`,
+    nl: `IGSS: sociale bedragen, juni 2026`,
+    fr: `IGSS : paramètres sociaux, juin 2026`,
+  },
+  'src.rent': {
+    en: `Housing aid law, March 2026 text`,
+    nl: `Wet woonsteun, tekst van maart 2026`,
+    fr: `Loi sur les aides au logement, texte de mars 2026`,
+  },
+  'src.childcare': {
+    en: `Guichet.lu: childcare fees 2026`,
+    nl: `Guichet.lu: tarieven kinderopvang 2026`,
+    fr: `Guichet.lu : barème chèque-service 2026`,
+  },
+  'gap.benSimple': {
+    en: `Benefits assume you apply for everything, have no savings that count, own no home and have children under 18. Below a full-time job, REVIS also means being registered as a job seeker (ADEM), and it is refused if you cut your hours yourself. Freelancers earning less than the minimum wage only get a job-search exemption for 6 months, renewable once.`,
+    nl: `De steun gaat ervan uit dat je alles aanvraagt, geen spaargeld hebt dat meetelt, geen woning bezit en kinderen jonger dan 18 hebt. Werk je niet voltijds, dan moet je voor REVIS ook als werkzoekende ingeschreven zijn (ADEM), en je krijgt het niet als je zelf minder bent gaan werken. Zelfstandigen onder het minimumloon zijn maar 6 maanden vrijgesteld van werk zoeken, één keer verlengbaar.`,
+    fr: `Les aides supposent que vous demandez tout, sans épargne qui compte, sans logement à vous, avec des enfants de moins de 18 ans. Sans temps plein, le REVIS demande aussi d'être inscrit à l'ADEM, et il est refusé si vous avez réduit vous-même vos heures. Les indépendants sous le salaire minimum ne sont dispensés de chercher un emploi que 6 mois, renouvelables une fois.`,
+  },
+  'gap.benIndex': {
+    en: `REVIS and the pay limits went up 2.5% on 1 June 2026. We use the average over the year, so a benefit ends at a slightly lower pay on the chart than in the official tables: for a couple with 2 children, REVIS stops at <span class="num">€4 838</span> here and at <span class="num">€4 888</span> in the June table.`,
+    nl: `REVIS en de loongrenzen stegen op 1 juni 2026 met 2,5%. We nemen het gemiddelde over het jaar, dus op de grafiek stopt de steun bij een iets lager loon dan in de officiële tabellen: voor een koppel met 2 kinderen stopt REVIS hier bij <span class="num">€ 4.838</span> en in de tabel van juni bij <span class="num">€ 4.888</span>.`,
+    fr: `Le REVIS et les limites de salaire ont monté de 2,5% le 1er juin 2026. Nous prenons la moyenne de l'année : sur le graphique, une aide s'arrête donc à un salaire un peu plus bas que dans les tableaux officiels. Pour un couple avec 2 enfants, le REVIS s'arrête ici à <span class="num">4 838 €</span>, et à <span class="num">4 888 €</span> dans le barème de juin.`,
+  },
+  'gap.benRevis': {
+    en: `REVIS: health and care contributions come off it by law. We found no table with the rate for REVIS, so we use the general ones: <span class="num">2.8%</span> and <span class="num">1.4%</span>. A 13th month is spread over the year, though REVIS looks at each month. The cost-of-living allowance really looks at the two lowest of the three months before you apply.`,
+    nl: `REVIS: volgens de wet gaan er bijdragen voor ziekte en zorg af. We vonden geen tabel met het tarief voor REVIS, dus gebruiken we de algemene: <span class="num">2,8%</span> en <span class="num">1,4%</span>. Een dertiende maand is over het jaar verdeeld, al kijkt REVIS naar elke maand apart. De toelage voor levensduurte kijkt eigenlijk naar de twee laagste van de drie maanden voor je aanvraag.`,
+    fr: `REVIS : la loi retire des cotisations maladie et dépendance. Nous n'avons pas trouvé de tableau avec le taux propre au REVIS et utilisons les taux généraux : <span class="num">2,8%</span> et <span class="num">1,4%</span>. Un treizième mois est réparti sur l'année, alors que le REVIS regarde chaque mois. L'allocation de vie chère regarde en réalité les deux mois les plus bas des trois qui précèdent la demande.`,
+  },
+  'gap.benRent': {
+    en: `Rent subsidy: it is based on last year's net income. We use this year's, REVIS included. The same rent is used for every household size, and the subsidy never exceeds it.`,
+    nl: `Huursubsidie: die kijkt naar het netto-inkomen van vorig jaar. We nemen dat van dit jaar, REVIS inbegrepen. We rekenen met dezelfde huur voor elke gezinsgrootte, en de subsidie is nooit hoger dan de huur.`,
+    fr: `Subvention de loyer : elle dépend du revenu net de l'année passée. Nous prenons celui de cette année, REVIS compris. Le même loyer sert pour toutes les tailles de foyer, et la subvention ne le dépasse jamais.`,
+  },
+  'gap.benNoPay': {
+    en: `A household where nobody works gets REVIS too. We don't count that as something your job takes away. So at low pay you see benefits as money received, and only the part lost with each raise shows as a cost.`,
+    nl: `Een gezin waar niemand werkt, krijgt ook REVIS. We tellen dat niet als iets wat je baan je afneemt. Bij een laag loon zie je de steun dus als ontvangen geld, en alleen het deel dat je met elke opslag verliest als kost.`,
+    fr: `Un foyer où personne ne travaille touche aussi le REVIS. Nous ne le comptons pas comme retiré par votre emploi. À bas salaire, l'aide apparaît donc comme de l'argent reçu, et seule la part perdue à chaque hausse compte comme un coût.`,
+  },
+  zoneMix: {
+    en: ` The peak here also counts benefits you lose on the same raise.`,
+    nl: ` In de piek hier zit ook steun die je bij dezelfde opslag verliest.`,
+    fr: ` Le pic compte aussi des aides que vous perdez sur la même hausse.`,
   },
 };

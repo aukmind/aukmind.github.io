@@ -2,6 +2,7 @@
 window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) => {
   const INF = Infinity;
   const REGIONS = ['b', 'k', 'noe', 'ooe', 's', 'st', 't', 'v', 'w'];
+  const RENTS = ['low', 'mid', 'high'];
   const MIN_ROLES = ['ss', 'minister', 'vice', 'chancellor'];
 
   const P = {
@@ -23,6 +24,45 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     gfb: [.15, 33000],
     bv: .0153, db: .037, ks: .03,
     dz: { b: .0040, k: .0037, noe: .0033, ooe: .0031, s: .0035, st: .0034, t: .0039, v: .0033, w: .0036 },
+    // Kinderzuschlag: the amount paid in 2026, and the limit for 2026 income.
+    kz: { month: 61.6, limit: 27317.90 },
+    // Gross rent per m² with running costs (the middle one is the 2026 average), of which running costs; heating and power on top.
+    home: { rent: { low: 7.5, mid: 10.5, high: 14 }, run: 2.8, energy: 1.7, vat: .1 },
+    // Social assistance per Land, as shares of `base` a month. `kid`: per child, by number of children.
+    // `house`: share meant for housing, share it can reach, whether the children's part counts, and the ceiling by number of people.
+    soc: {
+      base: 1229.89, couple: .7,
+      b: { kid: [.23], lone: [0], house: [.4, .4, false] },
+      k: { kid: [.21], lone: [.12, .09, .06, .03], house: [.25, .25, true], avg: true },
+      noe: { kid: [.25, .2, .15, .125, .12], lone: [.12, .09, .06, .03], house: [.4, .4, false], avg: true },
+      ooe: { kid: [.25, .2, .15, .125, .12], lone: [.12, .09, .06, .03], house: [.4, .4, true], avg: true },
+      s: { kid: [.25], lone: [.12, .09, .06, .03], house: [.4, .7, true, [660, 780, 960, 1080, 1200, 1320]], free: 221.38 },
+      st: { base: 1168.40, kid: [.25, .2, .15, .125, .12], lone: [.09, .06, .03], house: [.4, .55, false], avg: true },
+      t: { kid: [.3, .25, .21, .17, .14, .12], lone: [.1, .075, .05, .03], house: [.4, .7, true, [825]], avg: true, loneFree: [.35, .35 * 1229.89] },
+      // From the fourth child on, each child counts for less.
+      v: { kid: [.32], more: [[3, .22], [6, .17]], lone: [.03], house: [.4, .7, true, [650, 800, 875, 960, 1100, 1240]], avg: true },
+      w: { kid: [.27], lone: [0], house: [.25], rentCap: { single: [667.78, 776.06, 875.68, 975.30, 1074.92, 1174.54, 1274.16, 1373.78, 1473.41, 1562.15, 1648.85], couple: [899.31, 986.01, 1072.71, 1159.41, 1246.11, 1332.81, 1419.51, 1506.21, 1592.91, 1679.61, 1766.31] } },
+    },
+    // Rent help per Land. Lower Austria and Tyrol only have one for subsidised flats.
+    aid: {
+      b: { m2: [50, 70, 10, 100], rent: 6.15, perM2: 5, max: 250, min: 10, from: 1230, step: 36, big: .3, over: .2, perExtra: 73,
+        table: [
+          [3, 4, 6, 9, 14, 20, 28, 38, 50, 65, 82, 103, 126, 153, 183, 218],
+          [0, 0, 3, 4, 6, 10, 15, 22, 30, 41, 55, 71, 90, 111, 137, 165, 198, 234],
+          [0, 0, 0, 0, 2, 4, 6, 10, 16, 23, 33, 45, 59, 76, 96, 120, 147, 177, 211, 250],
+          [0, 0, 0, 0, 0, 0, 2, 3, 6, 10, 16, 24, 35, 47, 63, 81, 103, 128, 156, 189, 225, 265],
+          [0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 5, 10, 16, 25, 36, 50, 67, 86, 109, 136, 166, 200, 238, 281],
+          [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 4, 9, 16, 26, 38, 52, 70, 91, 115, 143, 175, 211, 251, 296],
+        ] },
+      k: { m2: [50, 10], rent: 4, run: 2.5, max: 500, kid: 200, steps: [[1000, 0], [1200, .3], [1400, .4], [1600, .5], [1800, .6], [INF, .7]] },
+      ooe: { m2: [45, 15], rent: 3.7, max: 300, min: 7, base: 580, weight: [2.44, 3.84, .8], plus: 100 },
+      // Bearable share of income by number of people: [free up to, income where the steps get smaller].
+      s: { m2: [55, 65, 80, 90, 10], min: 5, step: 45.9, rise: [.0075, .005], from: [[805.8, 3789.3], [943.5, 2825.4], [1035.3, 2320.5], [1127.1, 2182.8], [1081.2, 1953.3], [1035.3, 1907.4]], extra: .01, kid: .04, many: .01, lone: .03, top: .25 },
+      st: { max: [196.91, 246.13, 265.82, 285.52, 295.36, 305.20, 315.04, 324.89], lim: [1308.39, 1680], weight: [.5, .5, .3], kidOff: [130, 175, 220], fb: 148, sibling: [0, 8.6, 21.1, 32.1, 38.9, 43.4, 63.1] },
+      v: { m2: [50, 70, 10], rent: 11.5, min: 7, base: 1243, person: 260, step: 22, off: { lone: 5, many: 10, both: 15 }, top: .35 },
+      // Standard rent for Vienna since April 2026, plus the 2 € for running costs raised by the same share.
+      w: { m2: [60, 15, 10], rent: 6.74 + 2 * 6.74 / 6.67, min: 5, zero: [.75, .375, .27], steps: [.5, .7, .9], band: .225, floor: [1, 1.4, .27], over: .21 },
+    },
     brackets: [[13539, 0], [21992, .2], [36458, .3], [70365, .4], [104859, .48], [1e6, .5], [INF, .55]],
   };
 
@@ -42,6 +82,13 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     pol('president', '🏛️'), pol('chancellor', '⭐'), pol('vice', '🥈'), pol('nrp', '🔔'), pol('minister', '💼'), pol('ss', '📎'), pol('mp', '🗳️'),
   ];
 
+  const ris = (land, nr) => `https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=${land}&Gesetzesnummer=${nr}`;
+  // What each Land calls its social assistance and its rent help.
+  const NAMES = {
+    b: ['Sozialunterstützung', 'Wohnbeihilfe'], k: ['Sozialhilfe', 'Wohnbeihilfe'], noe: ['Sozialhilfe', ''], ooe: ['Sozialhilfe', 'Wohnbeihilfe'], s: ['Sozialunterstützung', 'Wohnbeihilfe'],
+    st: ['Sozialunterstützung', 'Wohnunterstützung'], t: ['Mindestsicherung', ''], v: ['Sozialhilfe', 'Wohnbeihilfe'], w: ['Mindestsicherung', 'Wohnbeihilfe'],
+  };
+  const landSrc = region => { const L = region[0].toUpperCase() + region.slice(1); return ['soc' + L, 'aid' + L].filter(k => SRC[k]); };
   const SRC = {
     tariff: 'https://www.wko.at/steuern/einkommen-koerperschaftsteuer-2026',
     estg33: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=33',
@@ -60,6 +107,13 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polPension: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10001475&Paragraf=12',
     polHealth: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008215&Paragraf=22',
     vat: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004873&Paragraf=10',
+    kz: 'https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10004570&Paragraf=104',
+    rents: 'https://www.statistik.at/fileadmin/announcement/2026/09/20260908Wohnen2026Q2.pdf',
+    socB: ris('LrBgld', 20001464), socK: ris('LrK', 20000380), socNoe: ris('LrNO', 20001274), socOoe: ris('LrOO', 20001049), socS: ris('LrSbg', 20001585),
+    socSt: ris('LrStmk', 20001656), socT: ris('LrT', 20000455), socV: ris('LrVbg', 20001618), socW: ris('LrW', 20000740),
+    aidB: 'https://www.burgenland.at/fileadmin/user_upload/Downloads/Sozial-_und_Klimafonds/Richtlinie_fuer_die_Gewaehrung_von_Wohnbeihilfen.pdf',
+    aidK: ris('LrK', 20000951), aidOoe: 'https://www.land-oberoesterreich.gv.at/wohnbeihilfe.htm', aidS: 'https://www.salzburg.gv.at/hilfe-wbh',
+    aidSt: ris('LrStmk', 20001326), aidV: 'https://vorarlberg.at/wohnbeihilfe', aidW: ris('LrW', 20000697),
     bbezg: DOC_BBEZG,
     polPay: DOC_PAY,
     freeze: 'https://orf.at/stories/3413369/',
@@ -175,13 +229,125 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { hh, wo, ir: hh.total - (wo ? wo.total : 0) };
   }
 
+  // Monthly take-home pay as the Länder count it, before family credits and the yearly refund:
+  // without the 13th and 14th months, with them, and with them but before every tax credit.
+  function takeHome(u) {
+    if (!u.G) return { pay: 0, all: 0, raw: 0 };
+    const T = tariff(u.E), ee = u.sf || 0;
+    if (!u.wage) { const v = Math.max(0, (u.G - ee - T) / 12); return { pay: v, all: v, raw: v }; }
+    const pay = (u.R - u.eeR - Math.max(0, T - P.vab)) / 12;
+    return { pay, all: pay + (u.szNet - u.szTax) / 12, raw: (u.G - u.ee - u.szTax - T) / 12 };
+  }
+  const nth = (list, i) => list[Math.min(i, list.length - 1)];
+  const sumOf = (n, f) => { let v = 0; for (let i = 0; i < n; i++) v += f(i); return v; };
+  const areaOf = n => n === 1 ? 50 : 70 + 10 * (n - 2);
+  const rentOf = (n, rent) => areaOf(n) * P.home.rent[rent];
+
+  // What the household needs a month according to its Land.
+  function needOf(region, couple, kids, rent) {
+    const c = P.soc[region], base = c.base || P.soc.base, n = (couple ? 2 : 1) + kids;
+    const adults = base * (couple ? 2 * P.soc.couple : 1);
+    const lone = couple ? 0 : base * sumOf(kids, i => nth(c.lone, i));
+    const children = base * sumOf(kids, i => c.more && i >= c.more[0][0] ? (i >= c.more[1][0] ? c.more[1][1] : c.more[0][1]) : nth(c.kid, kids - 1));
+    const [share, reach, withKids, cap] = c.house, gross = rentOf(n, rent);
+    if (c.rentCap) return adults + children + Math.max(0, Math.min(gross, nth(c.rentCap[couple ? 'couple' : 'single'], kids)) - share * (adults + children));
+    const part = adults + (withKids ? children + (region === 'v' ? lone : 0) : 0);
+    // Tyrol's own ceiling is for people living alone; elsewhere it depends on the number of people.
+    const top = !cap || (cap.length === 1 && n > 1) ? INF : nth(cap, n - 1);
+    return adults + children + lone - share * part + Math.min(gross + areaOf(n) * P.home.energy, reach * part, Math.max(top, share * part));
+  }
+
+  // Rent help a month in the Länder that pay it for any rented home.
+  const RENT_HELP = {
+    b(a, h) {
+      const area = Math.min(a.m2[3], (h.couple ? a.m2[1] : a.m2[0]) + a.m2[2] * h.kids), row = Math.min(h.n, 6) - 1;
+      const inc = h.all - a.perExtra * Math.max(0, h.n - 6), at = Math.floor((inc - a.from) / a.step), list = a.table[row];
+      const own = (at < 0 ? 0 : at < list.length ? list[at] : a.over * inc) * (h.kids >= 3 ? 1 - a.big : 1);
+      const v = Math.min(a.max, a.perM2 * area, Math.min(h.netRent, a.rent) * area - own);
+      return v > a.min ? v : 0;
+    },
+    k(a, h) {
+      const area = a.m2[0] + a.m2[1] * (h.n - 1), up = a.kid * h.kids;
+      let own = 0, lo = 0;
+      for (const [hi, r] of a.steps) { own += r * Math.max(0, Math.min(h.all, hi + up) - lo); lo = hi + up; }
+      return Math.max(0, Math.min(a.max, (Math.min(h.netRent * (1 + P.home.vat), a.rent) + a.run) * area - own));
+    },
+    ooe(a, h) {
+      const free = a.base * (h.n === 1 ? a.weight[0] : a.weight[1] + a.weight[2] * (h.n - 2)) + a.plus;
+      const v = Math.min(a.max, a.rent * (a.m2[0] + a.m2[1] * (h.n - 1)) - Math.max(0, h.all - free));
+      return v >= a.min ? v : 0;
+    },
+    s(a, h) {
+      const [free, bend] = nth(a.from, h.n - 1), steps = v => Math.ceil(Math.max(0, v) / a.step - 1e-6);
+      const area = h.kids ? (h.couple ? a.m2[3] + a.m2[4] * Math.max(0, h.kids - 2) : a.m2[2] + a.m2[4] * (h.kids - 1)) : a.m2[h.n - 1];
+      const share = steps(Math.min(h.all, bend) - free) * a.rise[0] + steps(h.all - Math.max(bend, free)) * a.rise[1]
+        - a.extra * Math.max(0, h.n - 6) - a.kid * h.kids - (h.kids >= 3 ? a.many : 0) - (h.kids && !h.couple ? a.lone : 0);
+      const v = h.netRent * Math.min(area, h.area) - Math.min(a.top, Math.max(0, share)) * h.all;
+      return v >= a.min ? v : 0;
+    },
+    st(a, h) {
+      const child = h.kids ? a.fb + nth(a.sibling, h.kids - 1) : 0;
+      const inc = h.raw + sumOf(h.kids, i => child - nth(a.kidOff, i));
+      const eq = inc / (a.weight[0] + a.weight[1] * (h.couple ? 2 : 1) + a.weight[2] * h.kids);
+      return nth(a.max, h.n - 1) * Math.max(0, Math.min(1, 1 - (eq - a.lim[0]) / (a.lim[1] - a.lim[0])));
+    },
+    v(a, h) {
+      const many = h.kids >= 3, lone = h.kids > 0 && !h.couple, off = many && lone ? a.off.both : many ? a.off.many : lone ? a.off.lone : 0;
+      const share = Math.max(1, Math.ceil((h.all - a.base - a.person * (h.n - 1)) / a.step) - off) / 100;
+      if (share > a.top) return 0;
+      const v = Math.min(h.gross, a.rent) * h.area - share * h.all;
+      return v >= a.min ? v : 0;
+    },
+    w(a, h) {
+      const B = P.soc.base, zero = B * (a.zero[0] + (h.n > 1 ? a.zero[1] : 0) + a.zero[2] * Math.max(0, h.n - 2));
+      const cap = a.rent * (a.m2[0] + (h.n > 1 ? a.m2[1] : 0) + a.m2[2] * Math.max(0, h.n - 2)), band = Math.ceil(a.band * B);
+      // Someone living mainly from self-employment needs no minimum income.
+      const least = h.self ? 0 : B * ((h.couple ? a.floor[1] : a.floor[0]) + a.floor[2] * h.kids);
+      if (h.pay < least || h.pay > zero + a.over * B + cap) return 0;
+      let left = Math.max(0, h.pay - zero), own = 0;
+      for (const r of a.steps) { own += r * Math.min(left, band); left = Math.max(0, left - band); }
+      const v = Math.min(h.gross * h.area, cap) - own - left;
+      return v > a.min ? v : 0;
+    },
+  };
+
+  // Monthly benefits of the Land for everyone in the home.
+  function landBenefits(people, s) {
+    const region = s.region, c = P.soc[region], couple = s.household === 'joint', kids = s.children, n = (couple ? 2 : 1) + kids;
+    const inc = people.map(takeHome), sum = k => inc.reduce((a, x) => a + x[k], 0), gross = P.home.rent[s.rent];
+    const free = inc.reduce((a, x) => a + (c.free ? Math.min(c.free, x.pay) : c.loneFree && kids && !couple ? Math.min(c.loneFree[0] * x.all, c.loneFree[1]) : 0), 0);
+    const need = needOf(region, couple, kids, s.rent), counted = sum(c.avg ? 'all' : 'pay') - free;
+    const h = { couple, kids, n, area: areaOf(n), gross, netRent: (gross - P.home.run) / (1 + P.home.vat), pay: sum('pay'), all: sum('all'), raw: sum('raw'), self: !couple && people.some(u => u.G && !u.wage) };
+    const gap = Math.max(0, need - counted), aid = P.aid[region] ? RENT_HELP[region](P.aid[region], h) : 0;
+    // Burgenland and Styria pay no rent help to anyone who can get social assistance. Vienna pays one or the other; the rest take one off the other.
+    const useGap = gap > 0 && (region === 'b' || region === 'st' || gap >= aid);
+    return { need, counted, soc: useGap ? gap : 0, aid: useGap ? 0 : aid };
+  }
+
+  function kinderzuschlag(hh, you, partner, kids) {
+    const who = hh.you.avab ? you : hh.partner && hh.partner.avab ? partner : null;
+    return who && who.E + Math.max(0, (who.szNet || 0) - P.sz.free) <= P.kz.limit ? P.kz.month * kids : 0;
+  }
+
+  // Help for a home without any pay isn't counted as something your job takes away.
+  function benefits(u, s, env, tax) {
+    if (!s.pa || s.regime === 'minister') return { ben: 0 };
+    const p = s.household === 'joint' ? env.partner : null, paid = p && p.G > 0;
+    const make = (people, kz) => { const d = landBenefits(people, s); return { ...d, kz, total: d.soc + d.aid + kz }; };
+    const none = { soc: 0, aid: 0, kz: 0, total: 0 };
+    const benDet = u.G > 0 || paid ? make(p ? [u, p] : [u], kinderzuschlag(tax.hh, u, p, s.children)) : none;
+    const benWo = paid ? make([p], kinderzuschlag(tax.wo, u, p, s.children)) : none;
+    return { ben: 12 * (benDet.total - benWo.total), benDet, benWo };
+  }
+
   function finish(G, u, s, env, extra) {
     const tax = incomeTax(u, s, env);
-    const net = G - u.ee - u.szTax - tax.ir;
+    Object.assign(tax, benefits(u, s, env, tax));
+    const net = G - u.ee - u.szTax - tax.ir + tax.ben;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
     return { G, cost: G + u.erTot + u.pay, net, u, tax, vatShare, ...extra,
-      parts: { er: u.erTot, pay: u.pay, sf: 0, ee: u.ee, ir: tax.ir, sz: u.szTax, vat } };
+      parts: { er: u.erTot, pay: u.pay, sf: 0, ee: u.ee, ir: tax.ir, sz: u.szTax, ben: -tax.ben, vat } };
   }
 
   function computeMinister(G, s, env, role = s.minRole) {
@@ -189,10 +355,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   function computeFreelance(G, s, env) {
-    const u = selfEmployed(G, s.fl), tax = incomeTax(u, s, env), net = G - u.sf - tax.ir;
+    const u = selfEmployed(G, s.fl), tax = incomeTax(u, s, env);
+    Object.assign(tax, benefits(u, s, env, tax));
+    const net = G - u.sf - tax.ir + tax.ben;
     const vatShare = s.vatRate / (100 + s.vatRate);
     return { G, cost: G, net, u, tax, vatShare, regime: 'freelance',
-      parts: { er: 0, pay: 0, sf: u.sf, ee: 0, ir: tax.ir, sz: 0, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
+      parts: { er: 0, pay: 0, sf: u.sf, ee: 0, ir: tax.ir, sz: 0, ben: -tax.ben, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
   }
 
   function compute(G, s, env) {
@@ -201,12 +369,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return finish(G, person(G, s.factor, s.region, false), s, env, {});
   }
 
-  const COMP_KEYS = ['er', 'pay', 'sf', 'ee', 'ir', 'sz', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', pay: 'var(--k-vm)', sf: 'var(--k-ee)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', sz: 'var(--k-csg)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'pay', 'sf', 'ee', 'ir', 'sz', 'ben', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', pay: 'var(--k-vm)', sf: 'var(--k-ee)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', sz: 'var(--k-csg)', ben: 'var(--k-pa)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'pay', 'sf', 'ee', 'ir', 'sz', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'pay', 'sf', 'ee', 'ir', 'sz'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'sz'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'pay', 'sf', 'ee', 'ir', 'sz', 'ben', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'pay', 'sf', 'ee', 'ir', 'sz', 'ben'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'sz', 'ben'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -235,7 +403,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       factor14: () => `<h4>${t('tip.monthsPaid', 14)}</h4><p>${t('tip.f14')}</p>${sources('sz')}`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('estg33', 'fb')}`,
-      reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p>${sources('sv')}`,
+      reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p><p>${t(P.aid[s.region] ? 'tip.regBen' : 'tip.regNoAid', ...NAMES[s.region])}</p>${sources('sv', ...landSrc(s.region))}`,
+      paToggle: () => `<h4>${t('comp.ben')}</h4><p>${t('tip.paToggle')}</p>${sources(...landSrc(s.region), 'kz')}`,
+      rent: () => {
+        const n = (s.household === 'joint' ? 2 : 1) + s.children;
+        return `<h4>${t('rentLevel')}</h4><p>${t('tip.rent', eur(rentOf(n, s.rent)), areaOf(n), ...RENTS.map(k => eur2(P.home.rent[k])))}</p>${sources('rents')}`;
+      },
+      ben: r => {
+        const d = r && r.tax.benDet, o = d && r.tax.benWo, [soc, aid] = NAMES[s.region];
+        return `<h4>${t('comp.ben')}</h4><p>${t(aid ? 'tip.ben' : 'tip.benOne', soc, aid)} ${t('tip.benKz', eur2(P.kz.month), eur(P.kz.limit))}</p>${d && d.need ? `<table>
+          ${row(t('tip.benNeed'), d.need)}${row(t('tip.benCounted'), d.counted)}
+          ${[[soc, d.soc], [aid, d.aid], ['Kinderzuschlag', d.kz]].filter(x => x[1] > .5).map(x => row('+ ' + x[0], x[1])).join('')}
+          ${tot(t('tip.benMonth'), d.total)}
+          ${o.total ? row('− ' + t('tip.benWithout'), -o.total) : ''}
+          ${tot(t('tip.benYear'), -r.parts.ben)}</table>` : ''}<p class="m">${t('tip.benM')}</p>${sources(...landSrc(s.region), 'kz')}`;
+      },
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r ? t('tip.grossCalc', eur2(r.u.m), s.factor, eur(r.G)) : ''} ${t('tip.gross')}</p>`,
       cost: r => {
         if (!r) return `<h4>${t('tip.costH')}</h4><p>${t('tip.costShort')}</p>`;
@@ -333,13 +515,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       if (a.kmb) L.push({ op: '', k: 'kmb', label: t('bd.kmb'), v: -a.kmb, cls: 'sub' });
     }
     L.push({ op: '−', k: 'ir', label: t(p.ir < 0 ? 'irNeg' : r.tax.wo ? 'bd.irYours' : 'comp.ir'), v: p.ir, tax: p.ir });
+    if (Math.abs(p.ben) > .5) L.push({ op: p.ben < 0 ? '+' : '−', k: 'ben', label: t('comp.ben'), v: Math.abs(p.ben), tax: p.ben });
     L.push({ op: '=', k: 'net', label: t(fl ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
 
   function zones(x) {
     const s = x.s, env = x.env(), months = x.months(), fl = s.regime === 'freelance', B = P.brackets.map(b => b[0]);
-    const kids = s.children, joint = s.household === 'joint', list = [], max = fl ? P.fl[s.fl][2] / 12 : INF;
+    const kids = s.children, joint = s.household === 'joint', two = joint && s.partnerGross > 0, list = [], max = fl ? P.fl[s.fl][2] / 12 : INF;
     const at = m => compute(m * months, s, env);
     const where = test => x.firstMonthly(m => test(at(m)), 0, 40000);
     const inc = e => where(r => r.u.E > e);
@@ -347,16 +530,34 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     // A cliff counts only if it is really there: the yearly tax jumps by more than 100 €.
     const cliff = (k, m, ...args) => {
       if (m == null) return;
-      const drop = at(m + .01).parts.ir - at(m - .01).parts.ir;
+      const lost = r => r.parts.ir - 12 * ((r.tax.benDet ? r.tax.benDet.kz : 0) - (r.tax.benWo ? r.tax.benWo.kz : 0));
+      const drop = lost(at(m + .01)) - lost(at(m - .01));
       if (drop > 100) add(k, 'cliff', m, m, eur(drop), ...args);
     };
     const start = where(r => r.tax.hh.you.T1 > .01);
+
+    let covered = 0;
+    if (s.pa) {
+      const [soc, aid] = NAMES[s.region], ben = m => at(m).tax.benDet, land = m => ben(m).soc + ben(m).aid;
+      if (ben(1).soc > 0) {
+        covered = where(r => !(r.tax.benDet.soc > 0));
+        const c = P.soc[s.region], share = c.loneFree && kids && !joint ? pct(c.loneFree[0], 0) : '';
+        add('topup', 'trap', 100, covered, soc, c.free ? eur2(c.free) : '', share, share ? eur(c.loneFree[1]) : '', !fl && !c.avg && s.factor > 12, two);
+      }
+      const jump = covered ? land(covered + .01) - land(covered - .01) : 0;
+      if (jump > 25) add('swap', 'relief', covered, covered, soc, aid, eur(jump));
+      const most = ben(covered + 1).aid, gone = where(r => !(r.tax.benDet.soc > 0) && !(r.tax.benDet.aid > 0));
+      const from = most > 0 ? Math.max(covered, .01, where(r => !(r.tax.benDet.soc > 0) && r.tax.benDet.aid < most - 1)) : 0;
+      if (most > 0 && gone > from + 50) add('aid', 'trap', from, gone, aid, eur(most), ['b', 'k', 's', 'w'].includes(s.region), two);
+      const kzEnd = where(r => !(r.tax.benDet.kz > 0));
+      if (kids && ben(1).kz > 0 && kzEnd && !(joint && s.partnerGross > 0)) add('kz', 'cliff', kzEnd, kzEnd, eur(12 * P.kz.month * kids), eur(P.kz.limit));
+    }
 
     if (fl) {
       const base = where(r => r.u.base > P.svs.min + .01);
       add('svsMin', 'step', base, base, eur(P.svs.min), eur(P.svs.min * (P.svs.pv + P.svs.kv + P.svs.sv) + P.svs.uv));
     } else {
-      add('side', 'cliff', P.gfg, P.gfg, pct(P.ee.kv + P.ee.pv + P.ee.ak + P.ee.wf, 2), pct(P.er.uv, 1));
+      add('side', 'cliff', P.gfg, P.gfg, pct(P.ee.kv + P.ee.pv + P.ee.ak + P.ee.wf, 2), pct(P.er.uv, 1), covered > P.gfg);
     }
     if (joint && kids) cliff('partner', inc(P.avabLimit), eur(P.avabLimit));
     // The child top-up shrinks euro for euro with the tax before credits, then what is left goes at once.
@@ -381,31 +582,38 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     else add('cap', 'relief', P.hbgl, P.hbgl, eur(P.hbgl), s.factor > 12);
     if (start < b48) add('b48', 'step', b48, b48, eur(B[3]), eur(B[4]));
     if (!fl && s.factor > 12) { const m = where(r => r.u.szNet > P.sz.bands[0][0]); add('sz27', 'step', m, m, eur(P.sz.bands[0][0]), eur(P.sz.bands[1][0])); }
-    return list;
+    if (!s.pa) return list;
+    // A benefit that makes up for a loss can leave nothing to see at a threshold.
+    const rate = m => { const a = at(Math.max(1, m)), b = at(Math.max(1, m) + 100); return 1 - (b.net - a.net) / (b.cost - a.cost); };
+    const seen = ([a, b]) => {
+      const before = rate(a - 150), after = rate(b + 15), inside = Array.from({ length: 21 }, (_, i) => rate(a + (b - a) * i / 20));
+      return Math.max(...inside.map(v => Math.max(Math.abs(v - before), Math.abs(v - after))), Math.abs(after - before)) >= .025;
+    };
+    return list.filter(z => !['svsMin', 'taxStart', 'av', 'b30', 'b40', 'szStart'].includes(z.k) || seen(z.band));
   }
 
   return {
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: REGIONS, sizes: [], minRoles: MIN_ROLES, factors: [14, 12], factorDigits: 0, vatStandard: 20,
-    features: {},
+    features: { pa: true }, benefits: ['ben'], rents: RENTS,
     communes: false,
     local: null,
     currency: 'EUR', nextStep: 100,
-    state: { salary: 3500, factor: 14, minRole: 'minister', commune: '', region: 'w', local: 0, vatRate: 20, size: '' },
-    urlFields: { state: ['region', 'str', REGIONS], role: ['minRole', 'str', MIN_ROLES], months: ['factor', 'num', [14, 12]] },
+    state: { salary: 3500, factor: 14, minRole: 'minister', commune: '', region: 'w', local: 0, vatRate: 20, size: '', pa: true, rent: 'mid' },
+    urlFields: { state: ['region', 'str', REGIONS], role: ['minRole', 'str', MIN_ROLES], months: ['factor', 'num', [14, 12]], benefits: ['pa', 'bool'], rent: ['rent', 'str', RENTS] },
     minSalary: role => GOV[role],
     env: s => ({ partner: person(Math.max(0, Number(s.partnerGross) || 0), 14, s.region, false) }),
     compute,
     own: (p, plain, env) => ({ net: computeMinister(p.lo, plain, env, p.regime).net, allow: 0 }),
-    segLabels: {}, recvLabels: { ir: 'irNeg' },
+    segLabels: { ben: 'benLost' }, recvLabels: { ir: 'irNeg', ben: 'benReceived' },
     polNote: () => 'polNote.pol',
     polTipNote: p => 'polNote.pol',
     polSrc: p => t('src.pol.' + p.key),
     polNoteLink: 'bbezg',
-    refKeys: ['er', 'ee', 'sz', 'ir', 'kids', 'vat', 'minister', 'fl', 'notIncl'],
+    refKeys: ['er', 'ee', 'sz', 'ir', 'kids', 'vat', 'minister', 'fl', 'ben', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['gew', 'kons', 'klein'], noCommune: ['gew', 'kons', 'klein'], max: Object.fromEntries(Object.entries(P.fl).map(([k, v]) => [k, v[2]])),
       src: { gew: ['flat17', 'svs'], kons: ['flat17', 'advice'], klein: ['klein', 'svs'] } },
-    GAPS: ['flSvs', 'flFlat', 'flSmall', 'assessment', 'kidsAge', 'household', 'sz', 'gering', 'refWages', 'polPay', 'polSv', 'next', 'notIncl'],
+    GAPS: ['flSvs', 'flFlat', 'flSmall', 'assessment', 'kidsAge', 'household', 'benSimple', 'benRent', 'benLand', 'benPay', 'benStart', 'benWien', 'benSalzburg', 'benVbg', 'benKz', 'benOut', 'sz', 'gering', 'refWages', 'polPay', 'polSv', 'next', 'notIncl'],
   };
 };

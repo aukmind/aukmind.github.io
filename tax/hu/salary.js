@@ -49,6 +49,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   ];
 
   const SRC = {
+    childHelp: 'https://njt.jog.gov.hu/jogszabaly/1997-31-00-00',
     szja: 'https://nav.gov.hu/ado/szja',
     tb: 'https://adozona.hu/2026_os_adovaltozasok/Tarsadalombiztositasi_kozterhek_es_minimali_5904FK',
     szocho: 'https://tudastar.novitax.hu/szocialis-hozzajarulasi-ado-2026/',
@@ -250,6 +251,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'HUF', nextStep: 40000,
     regions: REGIONS, sizes: WED, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 27,
+    noBenefits: 'lowHelp',
     features: {},
     communes: false,
     local: null,
@@ -267,6 +269,6 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     refKeys: ['er', 'ee', 'ir', 'exempt', 'fam', 'freelance', 'vat', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['atalany'], keepSizes: true, max: { atalany: FL_MAX }, src: { atalany: ['atalany', 'atalanyBook', 'hipa'] }, taxKeys: ['hipa'] },
-    GAPS: ['next27', 'famSplit', 'partner', 'wed', 'flMin', 'flExpenses', 'hipa', 'flChamber', 'rounding', 'median', 'noSimulator', 'polTax', 'fullYear', 'minPay', 'mnb', 'pmOld', 'stateCap', 'notIncl'],
+    GAPS: ['next27', 'famSplit', 'partner', 'wed', 'flMin', 'flExpenses', 'hipa', 'flChamber', 'rounding', 'median', 'noSimulator', 'polTax', 'lowHelp', 'fullYear', 'minPay', 'mnb', 'pmOld', 'stateCap', 'notIncl'],
   };
 };

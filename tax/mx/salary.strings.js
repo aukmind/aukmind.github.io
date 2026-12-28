@@ -623,4 +623,9 @@ window.TAX_STRINGS = {
     nl: `De noordelijke grensstreek, winstdeling, bonnen, jaarlijkse aftrekken en de rest van "Wat niet is meegerekend" ontbreken.`,
     fr: `La zone frontalière nord, la participation aux bénéfices, les bons, les déductions annuelles et le reste de « Ce qui n'est pas inclus » sont laissés de côté.`,
   },
+  'gap.noBen': {
+    en: `No separate benefit is counted, because we found none that follows pay. The work subsidy for low wages (subsidio para el empleo) is a cut in your income tax. It is already in the tax shown, and so is the jump where it ends. School grants such as Rita Cetina don't look at pay, as far as we found. For the grant for children of working mothers, the amounts in the press disagree and we found no income limit.`,
+    nl: `Er wordt geen aparte steun meegeteld, omdat we er geen vonden die het loon volgt. De werksubsidie voor lage lonen (subsidio para el empleo) is een verlaging van je inkomstenbelasting. Die zit al in de getoonde belasting, net als de sprong waar ze stopt. Schoolbeurzen zoals Rita Cetina kijken niet naar het loon, voor zover we vonden. Voor de steun aan kinderen van werkende moeders spreken de bedragen in de pers elkaar tegen, en we vonden geen inkomensgrens.`,
+    fr: `Aucune aide à part n'est comptée, car nous n'en avons trouvé aucune qui suive le salaire. L'aide à l'emploi pour les bas salaires (subsidio para el empleo) est une baisse de votre impôt sur le revenu. Elle est déjà dans l'impôt affiché, tout comme le saut là où elle s'arrête. Les bourses scolaires comme Rita Cetina ne regardent pas le salaire, d'après ce que nous avons trouvé. Pour l'aide aux enfants de mères qui travaillent, les montants de la presse se contredisent et nous n'avons trouvé aucun plafond de revenu.`,
+  },
 };

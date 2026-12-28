@@ -97,7 +97,26 @@ window.TAX_STRINGS = {
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
 
+  rentLevel: { en: `Your housing costs`, nl: `Je woonkosten`, fr: `Vos frais de logement` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+
   // Chart zones
+  'zone.gmi': { en: `Minimum income`, nl: `Minimuminkomen`, fr: `Revenu minimum` },
+  'zoneTitle.gmi': { en: z => `Why keep nothing up to ${z.to}?`, nl: z => `Waarom hou je niets over tot ${z.to}?`, fr: z => `Pourquoi ne garde-t-on rien jusqu'à ${z.to} ?` },
+  'zoneBody.gmi': {
+    en: (z, floor) => `The municipality tops up your household to ${floor} a month. Until you earn that yourself, each extra euro you take home takes one euro off the top-up.`,
+    nl: (z, floor) => `De gemeente vult het inkomen van je gezin aan tot ${floor} per maand. Zolang je dat zelf niet verdient, haalt elke extra euro netto één euro van de aanvulling af.`,
+    fr: (z, floor) => `La commune complète le revenu de votre foyer jusqu'à ${floor} par mois. Tant que vous ne gagnez pas cela vous-même, chaque euro net en plus retire un euro de ce complément.`,
+  },
+  'zone.housing': { en: `Housing benefit shrinks`, nl: `Woontoelage krimpt`, fr: `L'aide au logement baisse` },
+  'zoneTitle.housing': { en: z => `Why does a raise bring so little up to ${z.to}?`, nl: z => `Waarom levert opslag zo weinig op tot ${z.to}?`, fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?` },
+  'zoneBody.housing': {
+    en: (z, winter, summer, both, two) => `The housing benefit pays the part of your housing costs that your take-home pay can't cover. In a month where you get part of it, each extra euro you take home takes one euro off.${winter && summer ? ` The income limit is higher from November to April. So up to ${both ? winter : summer} a raise is lost in the summer months, and past ${both ? summer : winter} in the winter months.${both ? ' In between, you lose it all year.' : ''} The chart shows the average over the year.` : summer ? ` Past ${summer} you only get it from November to April, when the income limit is higher.` : winter ? '' : ' You only get it from November to April, when the income limit is higher.'}${two ? ' Your partner\'s pay counts too.' : ''} Past ${z.to}${z.per} the benefit is gone, and you keep a normal share of each raise again.`,
+    nl: (z, winter, summer, both, two) => `De woontoelage betaalt het deel van je woonkosten dat je nettoloon niet kan dekken. In een maand waarin je er een deel van krijgt, haalt elke extra euro netto er één euro af.${winter && summer ? ` Van november tot april ligt de inkomensgrens hoger. Tot ${both ? winter : summer} verlies je opslag dus in de zomermaanden, en voorbij ${both ? summer : winter} in de wintermaanden.${both ? ' Daartussen verlies je ze het hele jaar.' : ''} De grafiek toont het gemiddelde over het jaar.` : summer ? ` Voorbij ${summer} krijg je ze alleen van november tot april, wanneer de inkomensgrens hoger ligt.` : winter ? '' : ' Je krijgt ze alleen van november tot april, wanneer de inkomensgrens hoger ligt.'}${two ? ' Het loon van je partner telt mee.' : ''} Voorbij ${z.to}${z.per} is de toelage weg, en hou je weer een normaal deel van elke opslag.`,
+    fr: (z, winter, summer, both, two) => `L'aide au logement paie la part de vos frais de logement que votre salaire net ne couvre pas. Un mois où vous en recevez une partie, chaque euro net en plus en retire un euro.${winter && summer ? ` De novembre à avril, la limite de revenu est plus haute. Jusqu'à ${both ? winter : summer}, une hausse est donc perdue pendant les mois d'été, et au-delà de ${both ? summer : winter} pendant les mois d'hiver.${both ? ' Entre les deux, elle est perdue toute l\'année.' : ''} Le graphique montre la moyenne de l'année.` : summer ? ` Au-delà de ${summer}, vous ne la recevez que de novembre à avril, quand la limite de revenu est plus haute.` : winter ? '' : ' Vous ne la recevez que de novembre à avril, quand la limite de revenu est plus haute.'}${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Après ${z.to}${z.per}, l'aide a disparu, et vous gardez de nouveau une part normale de chaque hausse.`,
+  },
   'zone.taxStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
   'zoneTitle.taxStart': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
   'zoneBody.taxStart': {
@@ -336,6 +355,33 @@ window.TAX_STRINGS = {
     nl: `Een deel van het belastingvoordeel gaat verloren: je inkomen is te laag om alles te gebruiken, en het wordt niet uitbetaald.`,
     fr: `Une partie de l'avantage est perdue : votre revenu est trop bas pour tout utiliser, et il n'est pas versé.`,
   },
+  'tip.paToggle': {
+    en: `The minimum income top-up and the housing benefit, which you request from your municipality. They aren't taxes, but they shrink when you earn more, so they work like one. Turn this off if you don't get them, for example because of your savings.`,
+    nl: `De aanvulling tot het minimuminkomen en de woontoelage, die je bij je gemeente aanvraagt. Het zijn geen belastingen, maar ze krimpen als je meer verdient, dus ze werken wel zo. Zet dit uit als je ze niet krijgt, bijvoorbeeld door je spaargeld.`,
+    fr: `Le complément jusqu'au revenu minimum et l'aide au logement, à demander à votre commune. Ce ne sont pas des impôts, mais elles baissent quand vous gagnez plus et agissent donc de la même façon. Désactivez-les si vous n'y avez pas droit, par exemple à cause de votre épargne.`,
+  },
+  'tip.rent': {
+    en: v => `Only used for the housing benefit. We count ${v} a month for your household: rent, upkeep, heating, water and electricity, for a home of the size the rules allow. Low fits owners without a loan, average follows the government's own examples, high fits a rented home at the rent limit.`,
+    nl: v => `Alleen gebruikt voor de woontoelage. We rekenen ${v} per maand voor je gezin: huur, onderhoud, verwarming, water en elektriciteit, voor een woning zo groot als de regels toestaan. Laag past bij eigenaars zonder lening, gemiddeld volgt de voorbeelden van de overheid, hoog past bij een huurwoning op de huurgrens.`,
+    fr: v => `Utilisé seulement pour l'aide au logement. Nous comptons ${v} par mois pour votre foyer : loyer, entretien, chauffage, eau et électricité, pour un logement de la taille permise. Bas convient aux propriétaires sans prêt, moyens suit les exemples officiels, élevés convient à une location au plafond de loyer.`,
+  },
+  'tip.ben': {
+    en: `The municipality first tops up your household to a minimum income. The housing benefit then pays the housing costs you can't cover. Both count the take-home pay of everyone at home, and lose one euro for each euro more.`,
+    nl: `De gemeente vult je gezin eerst aan tot een minimuminkomen. De woontoelage betaalt daarna de woonkosten die je niet kunt dekken. Beide tellen het nettoloon van iedereen thuis, en verliezen één euro per euro meer.`,
+    fr: `La commune complète d'abord les revenus du foyer jusqu'à un minimum. L'aide au logement paie ensuite les frais de logement que vous ne pouvez pas couvrir. Les deux comptent le salaire net de tout le foyer, et perdent un euro par euro gagné en plus.`,
+  },
+  'tip.benM': {
+    en: `Only if your household has almost no savings. If nobody at home worked, you could get this help too. We don't count that as a cost of your job.`,
+    nl: `Alleen als je gezin bijna geen spaargeld heeft. Werkte niemand thuis, dan kon je deze steun ook krijgen. Dat tellen we niet als een kost van je baan.`,
+    fr: `Seulement si votre foyer n'a presque pas d'épargne. Si personne ne travaillait chez vous, vous pourriez aussi recevoir ces aides. Nous ne comptons pas cela comme un coût de votre emploi.`,
+  },
+  'tip.benCounted': { en: `Take-home pay of the household, per month`, nl: `Nettoloon van het gezin, per maand`, fr: `Salaire net du foyer, par mois` },
+  'tip.benGmi': { en: `Top-up to the minimum income`, nl: `Aanvulling tot het minimuminkomen`, fr: `Complément jusqu'au revenu minimum` },
+  'tip.benWinter': { en: `Housing benefit, November to April`, nl: `Woontoelage, november tot april`, fr: `Aide au logement, novembre à avril` },
+  'tip.benSummer': { en: `Housing benefit, May to October`, nl: `Woontoelage, mei tot oktober`, fr: `Aide au logement, mai à octobre` },
+  'tip.benMonth': { en: `Average per month over the year`, nl: `Gemiddeld per maand over het jaar`, fr: `Moyenne par mois sur l'année` },
+  'tip.benWithout': { en: `What the household gets without your pay`, nl: `Wat het gezin zonder jouw loon krijgt`, fr: `Ce que le foyer reçoit sans votre salaire` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
   'tip.vatM': {
     en: `Medicine, public transport, hotels, heating and fresh fruit and vegetables have lower VAT (12%), books 5%, and from July 2026 to June 2027 bread, milk, eggs and poultry are at 12% too. So the real VAT you pay is probably lower than this.`,
     nl: `Geneesmiddelen, openbaar vervoer, hotels, verwarming en verse groenten en fruit hebben minder btw (12%), boeken 5%, en van juli 2026 tot juni 2027 ook brood, melk, eieren en gevogelte 12%. De echte btw die je betaalt, ligt dus waarschijnlijk lager.`,
@@ -451,17 +497,34 @@ window.TAX_STRINGS = {
       `Imposé comme un salaire, avec assurance sociale. L'argent pour la représentation, le logement ou les déplacements n'est pas compté.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `8 · Benefits for low incomes`, li: [
+      `Minimum income: the municipality tops you up to <span class="num">€ 187</span> a month, plus <span class="num">€ 131</span> for each other person at home.`,
+      `Housing benefit: minimum income × a multiplier + housing costs − take-home pay, never more than the housing costs. The multiplier is <span class="num">1.3</span> from May to October. From November to April it is <span class="num">2</span> with children and <span class="num">1.7</span> without.`,
+      `Your savings must stay under <span class="num">€ 425</span>, plus <span class="num">€ 298</span> for each other person at home.`,
+    ] },
+    nl: { h: `8 · Steun voor lage inkomens`, li: [
+      `Minimuminkomen: de gemeente vult je aan tot <span class="num">€ 187</span> per maand, plus <span class="num">€ 131</span> voor elke andere persoon thuis.`,
+      `Woontoelage: minimuminkomen × een factor + woonkosten − nettoloon, nooit meer dan de woonkosten. De factor is <span class="num">1,3</span> van mei tot oktober. Van november tot april is dat <span class="num">2</span> met kinderen en <span class="num">1,7</span> zonder.`,
+      `Je spaargeld moet onder <span class="num">€ 425</span> blijven, plus <span class="num">€ 298</span> voor elke andere persoon thuis.`,
+    ] },
+    fr: { h: `8 · Aides aux bas revenus`, li: [
+      `Revenu minimum : la commune vous complète jusqu'à <span class="num">187 €</span> par mois, plus <span class="num">131 €</span> pour chaque autre personne du foyer.`,
+      `Aide au logement : revenu minimum × un coefficient + frais de logement − salaire net, jamais plus que les frais de logement. Le coefficient est de <span class="num">1,3</span> de mai à octobre. De novembre à avril, il est de <span class="num">2</span> avec enfants et de <span class="num">1,7</span> sans.`,
+      `Votre épargne doit rester sous <span class="num">425 €</span>, plus <span class="num">298 €</span> pour chaque autre personne du foyer.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Minimum income support and housing benefit, which depend on your savings and home; the state family benefit (paid whatever you earn); tax breaks for disabled people and pensioners; costs you can deduct for education, health and private pensions; the lower rates for pensioners who work.`,
+      `Extras for households with an official low-income status, such as free school meals, cheaper health care or lower electricity bills; the state family benefit (paid whatever you earn); tax breaks for disabled people and pensioners; costs you can deduct for education, health and private pensions; the lower rates for pensioners who work.`,
       `The amounts are the final tax for the whole year after the yearly tax return, with the same pay every month at one employer.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Het minimuminkomen en de woontoelage, die afhangen van je spaargeld en woning; de gezinsbijslag van de staat (betaald wat je ook verdient); belastingvoordelen voor mensen met een handicap en gepensioneerden; kosten die je kunt aftrekken voor opleiding, gezondheid en privépensioen; de lagere tarieven voor gepensioneerden die werken.`,
+      `Extra's voor gezinnen met een officieel statuut van laag inkomen, zoals gratis schoolmaaltijden, goedkopere zorg of een lagere stroomrekening; de gezinsbijslag van de staat (betaald wat je ook verdient); belastingvoordelen voor mensen met een handicap en gepensioneerden; kosten die je kunt aftrekken voor opleiding, gezondheid en privépensioen; de lagere tarieven voor gepensioneerden die werken.`,
       `De bedragen zijn de uiteindelijke belasting voor het hele jaar na de jaarlijkse aangifte, met elke maand hetzelfde loon bij één werkgever.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Le revenu minimum et l'aide au logement, qui dépendent de votre épargne et de votre logement ; l'allocation familiale de l'État (versée quel que soit le revenu) ; les avantages des personnes handicapées et des retraités ; les frais déductibles d'études, de santé et de retraite privée ; les taux réduits des retraités qui travaillent.`,
+      `Les avantages des foyers au statut officiel de bas revenu, comme la cantine gratuite, des soins moins chers ou une facture d'électricité réduite ; l'allocation familiale de l'État (versée quel que soit le revenu) ; les avantages des personnes handicapées et des retraités ; les frais déductibles d'études, de santé et de retraite privée ; les taux réduits des retraités qui travaillent.`,
       `Les montants sont l'impôt final de toute l'année après la déclaration annuelle, avec le même salaire chaque mois chez un seul employeur.`,
     ] },
   },
@@ -488,11 +551,35 @@ window.TAX_STRINGS = {
   'src.mun': { en: `Micro-enterprise Tax Act`, nl: `Wet op de micro-ondernemingstaks`, fr: `Loi sur l'impôt micro-entreprise` },
   'src.vatLaw': { en: `VAT Act`, nl: `Btw-wet`, fr: `Loi sur la TVA` },
   'src.polBase': { en: `LV portāls: base salary 2026 and 2027`, nl: `LV portāls: basisloon 2026 en 2027`, fr: `LV portāls : salaire de base 2026 et 2027` },
+  'src.benLaw': { en: `Social Assistance Act, sections 33 to 36`, nl: `Wet op de sociale bijstand, artikel 33 tot 36`, fr: `Loi sur l'aide sociale, articles 33 à 36` },
+  'src.benRules': { en: `Regulation 809: how the benefits are calculated`, nl: `Besluit 809: berekening van de steun`, fr: `Règlement 809 : calcul des aides` },
+  'src.benExamples': { en: `LV portāls: housing benefit 2026, with examples`, nl: `LV portāls: woontoelage 2026, met voorbeelden`, fr: `LV portāls : aide au logement 2026, avec exemples` },
+  'src.benSavings': { en: `LV portāls: conditions in Riga`, nl: `LV portāls: voorwaarden in Riga`, fr: `LV portāls : conditions à Riga` },
   'src.iin': { en: `Personal Income Tax Act`, nl: `Wet op de inkomstenbelasting`, fr: `Loi sur l'impôt sur le revenu` },
   'src.snLaw': { en: `Solidarity Tax Act`, nl: `Wet op de solidariteitsbelasting`, fr: `Loi sur l'impôt de solidarité` },
   'src.wages': { en: `CSP via LV portāls: wages Q3 2026`, nl: `CSP via LV portāls: lonen K3 2026`, fr: `CSP via LV portāls : salaires T3 2026` },
   'src.polPay': { en: `Public pay law`, nl: `Wet op de overheidslonen`, fr: `Loi sur les salaires publics` },
 
+  'gap.benSimple': {
+    en: `Benefits for low incomes: we assume you ask for them, have almost no savings, and that a partner without a job is registered as unemployed or looks after a small child. A new job is treated more kindly for the first three months; we show what comes after.`,
+    nl: `Steun voor lage inkomens: we gaan ervan uit dat je ze aanvraagt, bijna geen spaargeld hebt, en dat een partner zonder baan als werkloos is ingeschreven of voor een klein kind zorgt. Een nieuwe baan telt de eerste drie maanden minder zwaar; wij tonen wat daarna komt.`,
+    fr: `Aides aux bas revenus : nous supposons que vous les demandez, que vous n'avez presque pas d'épargne et qu'un partenaire sans emploi est inscrit au chômage ou garde un petit enfant. Un nouvel emploi compte moins les trois premiers mois ; nous montrons la suite.`,
+  },
+  'gap.benSeason': {
+    en: `The housing benefit is worked out each month. We show the average of six winter and six summer months. For May to October 2026, we use the law's multiplier of 1.3 for families with children. Riga announced 2 for them, so a family there may get more in summer.`,
+    nl: `De woontoelage wordt elke maand berekend. Wij tonen het gemiddelde van zes winter- en zes zomermaanden. Voor mei tot oktober 2026 gebruiken we de factor 1,3 uit de wet voor gezinnen met kinderen. Riga kondigde er 2 aan, dus een gezin kan daar in de zomer meer krijgen.`,
+    fr: `L'aide au logement se calcule chaque mois. Nous montrons la moyenne de six mois d'hiver et six mois d'été. De mai à octobre 2026, nous prenons le coefficient légal de 1,3 pour les familles avec enfants. Riga a annoncé 2 : une famille peut donc y recevoir plus en été.`,
+  },
+  'gap.benCosts': {
+    en: `Your real housing costs decide how much housing benefit you get. We estimate them per square metre: € 4 (low), € 6.40 (average) or € 9 (high), for 32 m² plus 18 m² for each other person. Municipalities may accept higher rents.`,
+    nl: `Je echte woonkosten bepalen hoeveel woontoelage je krijgt. Wij schatten ze per vierkante meter: € 4 (laag), € 6,40 (gemiddeld) of € 9 (hoog), voor 32 m² plus 18 m² per extra persoon. Gemeenten mogen hogere huren aanvaarden.`,
+    fr: `Vos vrais frais de logement fixent le montant de l'aide. Nous les estimons par mètre carré : 4 € (bas), 6,40 € (moyens) ou 9 € (élevés), pour 32 m² plus 18 m² par personne en plus. Les communes peuvent accepter des loyers plus élevés.`,
+  },
+  'gap.benOut': {
+    en: `Households under an income limit set by their municipality (at most € 680 a month for the first person and € 476 for each other one) can get an official low-income status, with cheaper health care, school meals or electricity. We leave this out, as its value depends on what you use.`,
+    nl: `Gezinnen onder een inkomensgrens van hun gemeente (hoogstens € 680 per maand voor de eerste persoon en € 476 voor elke andere) kunnen een officieel statuut van laag inkomen krijgen, met goedkopere zorg, schoolmaaltijden of stroom. We laten dit weg, omdat de waarde afhangt van wat je gebruikt.`,
+    fr: `Les foyers sous une limite de revenu fixée par leur commune (au plus 680 € par mois pour la première personne et 476 € pour chaque autre) peuvent obtenir un statut officiel de bas revenu, avec des soins, une cantine ou une électricité moins chers. Nous ne le comptons pas, car sa valeur dépend de ce que vous utilisez.`,
+  },
   'gap.band33': {
     en: `The 33% rate starts at € 105,300 of income before contributions and tax breaks, as in the worked example of the government's rules (Regulation 899).`,
     nl: `Het tarief van 33% begint bij € 105.300 inkomen vóór bijdragen en belastingvoordelen, zoals in het rekenvoorbeeld van de regeringsregels (besluit 899).`,
@@ -509,9 +596,9 @@ window.TAX_STRINGS = {
     fr: `La médiane (1 561 € : la moitié des salariés gagne plus, l'autre moitié moins) et la moyenne (1 926 €) sont des chiffres de la CSP de juillet à septembre 2026, pas de toute l'année.`,
   },
   'gap.next27': {
-    en: `Coming in 2027, not in the figures: minimum wage € 820 from January, officials' pay frozen again, and from April a 10% version of the micro-enterprise tax for beginners. The law raises the tax-free € 550 to € 570, but a bill in parliament would keep it at € 550 and raise the relief per dependant from € 250 to € 300.`,
-    nl: `Verandert in 2027, niet in de cijfers: minimumloon € 820 vanaf januari, lonen van ambtsdragers opnieuw bevroren, en vanaf april een variant van 10% van de micro-ondernemingstaks voor starters. De wet verhoogt de belastingvrije € 550 naar € 570, maar een wetsvoorstel in het parlement zou die op € 550 houden en de aftrek per persoon ten laste van € 250 naar € 300 brengen.`,
-    fr: `Prévu en 2027, pas dans les chiffres : salaire minimum de 820 € dès janvier, paie des responsables encore gelée, et dès avril une version à 10% de l'impôt micro-entreprise pour débutants. La loi relève les 550 € non imposés à 570 €, mais un projet de loi au parlement les laisserait à 550 € et porterait l'abattement par personne à charge de 250 € à 300 €.`,
+    en: `Coming in 2027, not in the figures: minimum wage € 820 from January, minimum income € 207 plus € 145 for each other person at home, officials' pay frozen again, and from April a 10% version of the micro-enterprise tax for beginners. The law raises the tax-free € 550 to € 570, but a bill in parliament would keep it at € 550 and raise the relief per dependant from € 250 to € 300.`,
+    nl: `Verandert in 2027, niet in de cijfers: minimumloon € 820 vanaf januari, minimuminkomen € 207 plus € 145 voor elke andere persoon thuis, lonen van ambtsdragers opnieuw bevroren, en vanaf april een variant van 10% van de micro-ondernemingstaks voor starters. De wet verhoogt de belastingvrije € 550 naar € 570, maar een wetsvoorstel in het parlement zou die op € 550 houden en de aftrek per persoon ten laste van € 250 naar € 300 brengen.`,
+    fr: `Prévu en 2027, pas dans les chiffres : salaire minimum de 820 € dès janvier, revenu minimum de 207 € plus 145 € pour chaque autre personne du foyer, paie des responsables encore gelée, et dès avril une version à 10% de l'impôt micro-entreprise pour débutants. La loi relève les 550 € non imposés à 570 €, mais un projet de loi au parlement les laisserait à 550 € et porterait l'abattement par personne à charge de 250 € à 300 €.`,
   },
   'gap.snBase': {
     en: `Official texts disagree on how much of the solidarity tax you can deduct before income tax. We deduct your whole share, as the law says. The tax return form deducts less, the example in Regulation 899 more. Above € 105,300 a year, the tax on a raise could be up to 2.6 points higher or lower.`,
@@ -559,8 +646,8 @@ window.TAX_STRINGS = {
     fr: `L'argent des frais de représentation, et celui du logement et des déplacements des députés, ne sont pas comptés. La moyenne de 512 € pour la Saeima vient de LSM (juillet 2026).`,
   },
   'gap.notIncl': {
-    en: `Benefits that depend on what you own, the state family benefit, deductible costs, tax breaks for pensioners and the employer's € 0.36 a month risk fee are left out. See "What's not included" below.`,
-    nl: `Uitkeringen die afhangen van wat je bezit, de gezinsbijslag van de staat, aftrekbare kosten, belastingvoordelen voor gepensioneerden en de risicobijdrage van € 0,36 per maand van de werkgever tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
-    fr: `Les aides qui dépendent de votre patrimoine, l'allocation familiale de l'État, les frais déductibles, les avantages des retraités et la taxe de risque de 0,36 € par mois de l'employeur ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
+    en: `Extras tied to an official low-income status, the state family benefit, deductible costs, tax breaks for pensioners and the employer's € 0.36 a month risk fee are left out. See "What's not included" below.`,
+    nl: `Extra's van een officieel statuut van laag inkomen, de gezinsbijslag van de staat, aftrekbare kosten, belastingvoordelen voor gepensioneerden en de risicobijdrage van € 0,36 per maand van de werkgever tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
+    fr: `Les avantages liés au statut officiel de bas revenu, l'allocation familiale de l'État, les frais déductibles, les avantages des retraités et la taxe de risque de 0,36 € par mois de l'employeur ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
 };

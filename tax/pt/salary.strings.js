@@ -18,7 +18,6 @@ window.TAX_STRINGS = {
   under3: { en: `Of whom under 3`, nl: `Waarvan jonger dan 3`, fr: `Dont moins de 3 ans` },
   fewerUnder3: { en: `Fewer children under 3`, nl: `Minder kinderen onder 3`, fr: `Moins d'enfants de moins de 3 ans` },
   moreUnder3: { en: `More children under 3`, nl: `Meer kinderen onder 3`, fr: `Plus d'enfants de moins de 3 ans` },
-  includePa: { en: `Count the abono de família`, nl: `Abono de família meetellen`, fr: `Compter l'abono de família` },
   communesError: {
     en: `Couldn't load the list of municipalities (communes.js next to this page). Set the rate by hand below.`,
     nl: `Kon de lijst met gemeenten niet laden (communes.js naast deze pagina). Stel het tarief hieronder zelf in.`,
@@ -234,6 +233,24 @@ window.TAX_STRINGS = {
     nl: (z, ceil) => `De sociale zekerheid telt 70% van je omzet, maar nooit meer dan ${ceil} per maand (12 keer de IAS). Dat bereik je bij ${z.from}: daarboven betaalt extra omzet alleen inkomstenbelasting. Werknemers hebben zo'n plafond niet.`,
     fr: (z, ceil) => `La sécurité sociale compte 70% de votre chiffre d'affaires, mais jamais plus de ${ceil} par mois (12 fois l'IAS). Vous y arrivez à ${z.from} : au-delà, le chiffre d'affaires en plus ne paie que l'impôt. Les salariés n'ont pas ce plafond.`,
   },
+  'zone.rsi': { en: `Minimum income shrinks`, nl: `Minimuminkomen krimpt`, fr: `Le revenu minimum baisse` },
+  'zoneTitle.rsi': {
+    en: z => `Why do you keep so little up to ${z.to}?`,
+    nl: z => `Waarom hou je zo weinig over tot ${z.to}?`,
+    fr: z => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.rsi': {
+    en: (z, need, emp, self, two, fl) => `Below ${z.to}${z.per}, the "rendimento social de inserção" (RSI) tops up ${two ? 'your two pays' : 'your pay'}. It starts at ${need} a month for your household and loses ${fl ? `€${self} for each euro you bill` : `€${emp} for each euro you get after social security`}. Your contributions come on top. Past ${z.to}, the RSI is gone and you keep most of a raise again.`,
+    nl: (z, need, emp, self, two, fl) => `Onder ${z.to}${z.per} vult het "rendimento social de inserção" (RSI) ${two ? 'jullie twee lonen' : 'je loon'} aan. Het begint bij ${need} per maand voor je gezin en verliest ${fl ? `€ ${self} per euro die je factureert` : `€ ${emp} per euro die je na sociale bijdragen overhoudt`}. Je bijdragen komen daar nog bij. Voorbij ${z.to} is de RSI weg en hou je weer het grootste deel van een opslag.`,
+    fr: (z, need, emp, self, two, fl) => `Sous ${z.to}${z.per}, le « rendimento social de inserção » (RSI) complète ${two ? 'vos deux salaires' : 'votre salaire'}. Il part de ${need} par mois pour votre foyer et perd ${fl ? `${self} € par euro facturé` : `${emp} € par euro touché après cotisations`}. Vos cotisations s'y ajoutent. Après ${z.to}, le RSI a disparu et vous gardez de nouveau l'essentiel d'une hausse.`,
+  },
+  'zone.top': { en: `Extra child money ends`, nl: `Extra kindergeld stopt`, fr: `Fin du supplément enfants` },
+  'zoneTitle.top': { en: z => `Why the peak at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.top': {
+    en: (z, lim, less, top) => `The poorest families get an extra (garantia para a infância) that lifts the money for each child to ${top} a month. Here your household's yearly income, divided by the number of children plus one, passes ${lim}. The extra stops at once: ${less} a month less.`,
+    nl: (z, lim, less, top) => `De armste gezinnen krijgen een extra (garantia para a infância) die het geld per kind op ${top} per maand brengt. Hier gaat het jaarinkomen van je gezin, gedeeld door het aantal kinderen plus één, boven ${lim}. De extra stopt in één keer: ${less} per maand minder.`,
+    fr: (z, lim, less, top) => `Les familles les plus pauvres ont un supplément (garantia para a infância) qui porte l'argent de chaque enfant à ${top} par mois. Ici, le revenu annuel de votre foyer, divisé par le nombre d'enfants plus un, dépasse ${lim}. Le supplément s'arrête d'un coup : ${less} de moins par mois.`,
+  },
   'zone.ab1': { en: `Child benefit drops`, nl: `Kinderbijslag daalt`, fr: `Allocation en baisse` },
   'zoneTitle.ab1': { en: z => `Why the peak at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
   'zoneBody.ab1': {
@@ -306,9 +323,9 @@ window.TAX_STRINGS = {
     fr: calc => `Chiffre d'affaires − part non imposée des jeunes − forfait de 25% − sécurité sociale au-delà de 10% + frais non justifiés − protection des bas revenus${calc}. Le barème s'applique à ce montant.`,
   },
   'tip.netFl': {
-    en: calc => `What you keep over the year${calc}. Turnover − social security − income tax, + child benefit (abono de família) if you count it.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − sociale bijdragen − inkomstenbelasting, + kinderbijslag (abono de família) als je die meetelt.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − sécurité sociale − impôt sur le revenu, + allocation familiale (abono de família) si vous la comptez.`,
+    en: calc => `What you keep over the year${calc}. Turnover − social security − income tax, + or − the benefits you count.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − sociale bijdragen − inkomstenbelasting, + of − de steun die je meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − sécurité sociale − impôt sur le revenu, + ou − les aides comptées.`,
   },
 
   // Tax components
@@ -316,6 +333,9 @@ window.TAX_STRINGS = {
   'comp.ee': { en: `Employee social security`, nl: `Werknemersbijdrage`, fr: `Cotisations salariales` },
   'comp.ir': { en: `Income tax (IRS)`, nl: `Inkomstenbelasting (IRS)`, fr: `Impôt sur le revenu (IRS)` },
   'comp.com': { en: `Municipal share of IRS`, nl: `Gemeentelijk aandeel in de IRS`, fr: `Part municipale de l'IRS` },
+  'comp.rsi': { en: `Minimum income (RSI)`, nl: `Minimuminkomen (RSI)`, fr: `Revenu minimum (RSI)` },
+  rsiReceived: { en: `+ Minimum income (RSI), paid to the household`, nl: `+ Minimuminkomen (RSI), betaald aan het gezin`, fr: `+ Revenu minimum (RSI), versé au foyer` },
+  rsiLost: { en: `Minimum income (RSI) your pay costs the household`, nl: `Minimuminkomen (RSI) dat je loon het gezin kost`, fr: `Revenu minimum (RSI) que votre salaire fait perdre au foyer` },
   'comp.ab': { en: `Abono de família`, nl: `Abono de família`, fr: `Abono de família` },
   abReceived: { en: `+ Abono de família, paid by Social Security`, nl: `+ Abono de família, betaald door de sociale zekerheid`, fr: `+ Abono de família, versé par la Sécurité sociale` },
   abLost: { en: `Abono de família your pay costs the household`, nl: `Abono de família die je loon het gezin kost`, fr: `Abono de família que votre salaire fait perdre au foyer` },
@@ -342,9 +362,9 @@ window.TAX_STRINGS = {
     fr: `Les couples mariés ou en union de fait déclarent séparément, sauf s'ils choisissent une déclaration commune. Leurs revenus sont alors additionnés, divisés par deux, imposés, puis l'impôt est doublé. Cela réduit l'impôt quand l'un gagne plus que l'autre. Ici nous prenons la moins chère, et votre impôt = l'impôt du foyer − ce qu'il paierait si vous ne gagniez rien.`,
   },
   'tip.paToggle': {
-    en: `Monthly money per child from Social Security. The amount depends on the household's gross income per person (children + 1), in four steps; above the fourth step, nothing. It isn't a tax, but losing it as your pay rises works like one. In real life it is based on the income of an earlier year; here it follows your current pay.`,
-    nl: `Maandelijks geld per kind van de sociale zekerheid. Het bedrag hangt af van het bruto gezinsinkomen per persoon (kinderen + 1), in vier trappen; boven de vierde trap niets. Het is geen belasting, maar het verliezen als je loon stijgt werkt als een belasting. In werkelijkheid gaat het uit van het inkomen van een vroeger jaar; hier volgt het je huidige loon.`,
-    fr: `De l'argent mensuel par enfant versé par la Sécurité sociale. Le montant dépend du revenu brut du foyer par personne (enfants + 1), en quatre paliers ; au-delà du quatrième, rien. Ce n'est pas un impôt, mais le perdre quand le salaire monte agit comme un impôt. En réalité il se base sur le revenu d'une année passée ; ici il suit votre salaire actuel.`,
+    en: `Two kinds of help from Social Security. The abono de família is monthly money per child, in four steps, with an extra for the poorest families. The minimum income (RSI) tops up very low pay. They aren't taxes, but losing them as your pay rises works like one. In real life the child money is based on the income of an earlier year; here it follows your current pay. Turn this off if you don't get them.`,
+    nl: `Twee soorten steun van de sociale zekerheid. De abono de família is maandelijks geld per kind, in vier trappen, met een extra voor de armste gezinnen. Het minimuminkomen (RSI) vult een heel laag loon aan. Het zijn geen belastingen, maar ze verliezen als je loon stijgt werkt wel zo. In werkelijkheid gaat het kindergeld uit van het inkomen van een vroeger jaar; hier volgt het je huidige loon. Zet dit uit als je ze niet krijgt.`,
+    fr: `Deux aides de la Sécurité sociale. L'abono de família est de l'argent mensuel par enfant, en quatre paliers, avec un supplément pour les familles les plus pauvres. Le revenu minimum (RSI) complète un salaire très bas. Ce ne sont pas des impôts, mais les perdre quand le salaire monte agit comme un impôt. En réalité, l'argent pour les enfants se base sur le revenu d'une année passée ; ici il suit votre salaire actuel. Désactivez-les si vous ne les touchez pas.`,
   },
   'tip.reg': {
     en: `Madeira and the Azores set their own income tax rates, up to 30% lower than on the mainland. Madeira has its own table (8.54% to 33.6%); the Azores take 30% off every national rate. Social security is the same everywhere. VAT is 22% in Madeira and 16% in the Azores: set it with the slider.`,
@@ -428,10 +448,25 @@ window.TAX_STRINGS = {
   'tip.irState': { en: `State's 95% + surcharge`, nl: `95% voor de staat + toeslag`, fr: `95% pour l'État + surtaxe` },
   'tip.irWithout': { en: `Household tax if you earned nothing`, nl: `Belasting als jij niets verdiende`, fr: `Impôt du foyer sans vos revenus` },
   'tip.irYours': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
+  'tip.rsi': {
+    en: `The "rendimento social de inserção" tops up households with very low income to a base amount. 80% of your household's pay after social security comes off it, so it is mostly for part-time pay. For a freelancer, 70% of the turnover comes off.`,
+    nl: `Het "rendimento social de inserção" vult gezinnen met een heel laag inkomen aan tot een basisbedrag. 80% van het gezinsloon na sociale bijdragen gaat eraf, dus het is vooral iets voor deeltijds loon. Bij een zelfstandige gaat 70% van de omzet eraf.`,
+    fr: `Le « rendimento social de inserção » complète les foyers à très bas revenu jusqu'à un montant de base. On en retire 80% du salaire du foyer après cotisations : il concerne donc surtout les temps partiels. Pour un indépendant, on retire 70% du chiffre d'affaires.`,
+  },
+  'tip.rsiNeed': { en: `Base amount for the household, per month`, nl: `Basisbedrag voor het gezin, per maand`, fr: `Montant de base du foyer, par mois` },
+  'tip.rsiCounted': { en: `Pay that counts`, nl: `Loon dat meetelt`, fr: `Revenus pris en compte` },
+  'tip.rsiMonth': { en: `RSI per month`, nl: `RSI per maand`, fr: `RSI par mois` },
+  'tip.rsiWithout': { en: `RSI if you earned nothing`, nl: `RSI als jij niets verdiende`, fr: `RSI sans vos revenus` },
+  'tip.rsiM': {
+    en: `Calculated for a household with little savings and no other income. You have to apply and sign a plan to find work or training. If you were unemployed and find a job while on RSI, only 50% of your pay counts for the first 12 months.`,
+    nl: `Berekend voor een gezin met weinig spaargeld en zonder ander inkomen. Je moet het aanvragen en een plan ondertekenen om werk of een opleiding te zoeken. Was je werkloos en vind je een job terwijl je RSI krijgt, dan telt de eerste 12 maanden maar 50% van je loon.`,
+    fr: `Calculé pour un foyer avec peu d'épargne et sans autre revenu. Il faut en faire la demande et signer un plan de recherche d'emploi ou de formation. Si vous étiez au chômage et trouvez un emploi pendant le RSI, seuls 50% du salaire comptent les 12 premiers mois.`,
+  },
+  'tip.abTop': { en: `Of which extra for the poorest families`, nl: `Waarvan extra voor de armste gezinnen`, fr: `Dont supplément pour les familles les plus pauvres` },
   'tip.ab': {
-    en: `Paid each month per child by Social Security. Your step depends on the household's yearly gross income ÷ (children + 1): up to 0.5, 1, 1.7 and 2.5 × 14 × IAS (a reference amount for benefits). Young children get more. From age 6, step 4 gets nothing. Single parents get 50% more.`,
-    nl: `Elke maand per kind betaald door de sociale zekerheid. Je trap hangt af van het bruto jaarinkomen van het gezin ÷ (kinderen + 1): tot 0,5, 1, 1,7 en 2,5 × 14 × IAS (een referentiebedrag voor uitkeringen). Jonge kinderen krijgen meer. Vanaf 6 jaar krijgt trap 4 niets. Alleenstaande ouders krijgen 50% meer.`,
-    fr: `Versé chaque mois par enfant par la Sécurité sociale. Votre palier dépend du revenu brut annuel du foyer ÷ (enfants + 1) : jusqu'à 0,5, 1, 1,7 et 2,5 × 14 × IAS (un montant de référence des aides). Les jeunes enfants touchent plus. Dès 6 ans, le palier 4 ne touche rien. Les parents seuls touchent 50% de plus.`,
+    en: `Paid each month per child by Social Security. Your step depends on the household's yearly gross income ÷ (children + 1): up to 0.5, 1, 1.7 and 2.5 × 14 × IAS (a reference amount for benefits). Young children get more. From age 6, step 4 gets nothing. Single parents get 50% more. The poorest families get an extra (garantia para a infância) that lifts each child to €127.33 a month.`,
+    nl: `Elke maand per kind betaald door de sociale zekerheid. Je trap hangt af van het bruto jaarinkomen van het gezin ÷ (kinderen + 1): tot 0,5, 1, 1,7 en 2,5 × 14 × IAS (een referentiebedrag voor uitkeringen). Jonge kinderen krijgen meer. Vanaf 6 jaar krijgt trap 4 niets. Alleenstaande ouders krijgen 50% meer. De armste gezinnen krijgen een extra (garantia para a infância) die elk kind op € 127,33 per maand brengt.`,
+    fr: `Versé chaque mois par enfant par la Sécurité sociale. Votre palier dépend du revenu brut annuel du foyer ÷ (enfants + 1) : jusqu'à 0,5, 1, 1,7 et 2,5 × 14 × IAS (un montant de référence des aides). Les jeunes enfants touchent plus. Dès 6 ans, le palier 4 ne touche rien. Les parents seuls touchent 50% de plus. Les familles les plus pauvres ont un supplément (garantia para a infância) qui porte chaque enfant à 127,33 € par mois.`,
   },
   'tip.abRef': { en: `Income per person`, nl: `Inkomen per persoon`, fr: `Revenu par personne` },
   'tip.abEsc': { en: `Step (5 = none)`, nl: `Trap (5 = niets)`, fr: `Palier (5 = rien)` },
@@ -439,9 +474,9 @@ window.TAX_STRINGS = {
   'tip.abWithout': { en: `Abono if you earned nothing`, nl: `Abono als jij niets verdiende`, fr: `Abono sans vos revenus` },
   'tip.abYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
   'tip.abM': {
-    en: `2026 amounts (+2.2%). For a freelancer we count 75% of the turnover as income. Children aged 3 to 6 are counted as older children. Extras for large families, for disability and the double payment in September are left out.`,
-    nl: `Bedragen 2026 (+2,2%). Bij een zelfstandige tellen we 75% van de omzet als inkomen. Kinderen van 3 tot 6 worden als oudere kinderen geteld. De extra's voor grote gezinnen, voor een handicap en de dubbele uitbetaling in september zijn niet meegerekend.`,
-    fr: `Montants 2026 (+2,2%). Pour un indépendant, nous comptons 75% du chiffre d'affaires comme revenu. Les enfants de 3 à 6 ans sont comptés comme plus âgés. Les suppléments pour familles nombreuses, pour handicap et le double versement de septembre ne sont pas pris en compte.`,
+    en: `2026 amounts (+2.2%). Children under 3 get more when there are two or more children. RSI counts as income here. For a freelancer we count 70% of the turnover. Children aged 3 to 6 are counted as older children. The extra for a disability and the double payment in September are left out.`,
+    nl: `Bedragen 2026 (+2,2%). Kinderen onder 3 krijgen meer als er twee of meer kinderen zijn. De RSI telt hier mee als inkomen. Bij een zelfstandige tellen we 70% van de omzet. Kinderen van 3 tot 6 worden als oudere kinderen geteld. De extra voor een handicap en de dubbele uitbetaling in september zijn niet meegerekend.`,
+    fr: `Montants 2026 (+2,2%). Les enfants de moins de 3 ans touchent plus quand il y a deux enfants ou plus. Le RSI compte ici comme revenu. Pour un indépendant, nous comptons 70% du chiffre d'affaires. Les enfants de 3 à 6 ans sont comptés comme plus âgés. Le supplément pour handicap et le double versement de septembre ne sont pas pris en compte.`,
   },
   'tip.vatM': {
     en: `Some things have lower VAT: 13% or 6% (restaurants, food, energy, books, medicines). Rent has none. We ignore that here, so the real VAT you pay is probably lower.`,
@@ -449,9 +484,9 @@ window.TAX_STRINGS = {
     fr: `Certaines choses ont une TVA plus basse : 13% ou 6% (restauration, alimentation, énergie, livres, médicaments). Le loyer n'en a pas. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross − social security − income tax, + child benefit (abono de família) if you count it.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − sociale bijdrage − inkomstenbelasting, + kinderbijslag (abono de família) als je die meetelt.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − sécurité sociale − impôt sur le revenu, + allocation familiale (abono de família) si vous la comptez.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross − social security − income tax, + or − the benefits you count.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − sociale bijdrage − inkomstenbelasting, + of − de steun die je meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − sécurité sociale − impôt sur le revenu, + ou − les aides comptées.`,
   },
 
   // Rules used
@@ -576,41 +611,61 @@ window.TAX_STRINGS = {
   'ref.abono': {
     en: { h: `8 · Child benefit (abono de família)`, li: [
       `Per child per month, steps 1 to 4: under 3 <span class="num">€190.98 / 161.65 / 132.07 / 88.43</span>; older <span class="num">€75.13 / 75.13 / 54.35 / 0</span>.`,
+      `Each child under 3 gets more in a home with two children: <span class="num">+€64.96 / 57.64 / 54.35 / 39.28</span>. With three or more: <span class="num">+€106.96 / 92.32 / 85.76 / 55.70</span>.`,
       `Your step depends on gross income ÷ (children + 1): up to €3 760, €7 520, €12 784 and €18 800 a year. Single parents get 50% more.`,
+      `Up to €2 632 of income per person, an extra (garantia para a infância) lifts each child under 18 to <span class="num">€127.33</span> a month.`,
     ] },
     nl: { h: `8 · Kinderbijslag (abono de família)`, li: [
       `Per kind per maand, trap 1 tot 4: onder 3 <span class="num">€ 190,98 / 161,65 / 132,07 / 88,43</span>; ouder <span class="num">€ 75,13 / 75,13 / 54,35 / 0</span>.`,
+      `Elk kind onder 3 krijgt meer in een gezin met twee kinderen: <span class="num">+€ 64,96 / 57,64 / 54,35 / 39,28</span>. Met drie of meer: <span class="num">+€ 106,96 / 92,32 / 85,76 / 55,70</span>.`,
       `Je trap hangt af van het bruto inkomen ÷ (kinderen + 1): tot € 3.760, € 7.520, € 12.784 en € 18.800 per jaar. Alleenstaande ouders krijgen 50% meer.`,
+      `Tot € 2.632 inkomen per persoon brengt een extra (garantia para a infância) elk kind onder 18 op <span class="num">€ 127,33</span> per maand.`,
     ] },
     fr: { h: `8 · Allocation familiale (abono de família)`, li: [
       `Par enfant et par mois, paliers 1 à 4 : moins de 3 ans <span class="num">190,98 / 161,65 / 132,07 / 88,43 €</span> ; plus âgés <span class="num">75,13 / 75,13 / 54,35 / 0 €</span>.`,
+      `Chaque enfant de moins de 3 ans touche plus dans un foyer de deux enfants : <span class="num">+64,96 / 57,64 / 54,35 / 39,28 €</span>. Avec trois ou plus : <span class="num">+106,96 / 92,32 / 85,76 / 55,70 €</span>.`,
       `Votre palier dépend du revenu brut ÷ (enfants + 1) : jusqu'à 3 760 €, 7 520 €, 12 784 € et 18 800 € par an. Les parents seuls touchent 50% de plus.`,
+      `Jusqu'à 2 632 € de revenu par personne, un supplément (garantia para a infância) porte chaque enfant de moins de 18 ans à <span class="num">127,33 €</span> par mois.`,
+    ] },
+  },
+  'ref.rsi': {
+    en: { h: `9 · Minimum income (RSI)`, li: [
+      `Base amount per month: <span class="num">€247.56</span> for the first adult, <span class="num">70%</span> of that for the second, <span class="num">50%</span> per child. A couple with two children: <span class="num">€668.41</span>.`,
+      `<span class="num">80%</span> of pay after the 11% social security comes off (income tax isn't deducted), or <span class="num">70%</span> of a freelancer's turnover. What is left is paid, with a minimum of <span class="num">5%</span> of the base.`,
+    ] },
+    nl: { h: `9 · Minimuminkomen (RSI)`, li: [
+      `Basisbedrag per maand: <span class="num">€ 247,56</span> voor de eerste volwassene, <span class="num">70%</span> daarvan voor de tweede, <span class="num">50%</span> per kind. Een koppel met twee kinderen: <span class="num">€ 668,41</span>.`,
+      `<span class="num">80%</span> van het loon na de 11% sociale bijdrage gaat eraf (inkomstenbelasting wordt niet afgetrokken), of <span class="num">70%</span> van de omzet van een zelfstandige. De rest wordt betaald, met een minimum van <span class="num">5%</span> van de basis.`,
+    ] },
+    fr: { h: `9 · Revenu minimum (RSI)`, li: [
+      `Montant de base par mois : <span class="num">247,56 €</span> pour le premier adulte, <span class="num">70%</span> de ce montant pour le second, <span class="num">50%</span> par enfant. Un couple avec deux enfants : <span class="num">668,41 €</span>.`,
+      `On en retire <span class="num">80%</span> du salaire après les 11% de cotisations (l'impôt n'est pas déduit), ou <span class="num">70%</span> du chiffre d'affaires d'un indépendant. Le reste est versé, avec un minimum de <span class="num">5%</span> de la base.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `9 · VAT on spending`, li: [
+    en: { h: `10 · VAT on spending`, li: [
       `VAT is the tax included in shop prices. Normal rate on the mainland <span class="num">23%</span>. We act as if you spend all your net pay. Use the slider for other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 23% that's 23 / 123 = <span class="num">18.70%</span> of what you pay.`,
     ] },
-    nl: { h: `9 · Btw op uitgaven`, li: [
+    nl: { h: `10 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief op het vasteland <span class="num">23%</span>. We doen alsof je je hele nettoloon uitgeeft. Gebruik de schuifregelaar voor andere tarieven.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 23% is dat 23 / 123 = <span class="num">18,70%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `9 · TVA sur les dépenses`, li: [
+    fr: { h: `10 · TVA sur les dépenses`, li: [
       `La TVA est l'impôt compris dans les prix en magasin. Taux normal sur le continent <span class="num">23%</span>. Nous faisons comme si vous dépensiez tout votre salaire net. Utilisez le curseur pour d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 23%, cela fait 23 / 123 = <span class="num">18,70%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `10 · Government and parliament`, li: [
+    en: { h: `11 · Government and parliament`, li: [
       `President <span class="num">€8 550</span>/month × 14 + 40% for expenses. Prime Minister 75%, minister 65%, secretary of State 60%, MP 50% of that.`,
       `Money for expenses: 40%, 40%, 35%, 10% (MPs with no other job). Public managers can't earn more than the Prime Minister, except at CGD and the central bank.`,
     ] },
-    nl: { h: `10 · Regering en parlement`, li: [
+    nl: { h: `11 · Regering en parlement`, li: [
       `President <span class="num">€ 8.550</span>/maand × 14 + 40% voor onkosten. Premier 75%, minister 65%, staatssecretaris 60%, parlementslid 50% daarvan.`,
       `Geld voor onkosten: 40%, 40%, 35%, 10% (parlementsleden zonder andere job). Openbare bestuurders mogen niet meer verdienen dan de premier, behalve bij CGD en de centrale bank.`,
     ] },
-    fr: { h: `10 · Gouvernement et Parlement`, li: [
+    fr: { h: `11 · Gouvernement et Parlement`, li: [
       `Président <span class="num">8 550 €</span>/mois × 14 + 40% pour frais. Premier ministre 75%, ministre 65%, secrétaire d'État 60%, député 50% de ce montant.`,
       `Argent pour frais : 40%, 40%, 35%, 10% (députés sans autre emploi). Les gestionnaires publics ne peuvent pas gagner plus que le Premier ministre, sauf à la CGD et à la banque centrale.`,
     ] },
@@ -619,14 +674,17 @@ window.TAX_STRINGS = {
     en: { h: `What's not included`, li: [
       `Work accident insurance, meal allowance (no tax up to €6.15 a day in cash, €10.46 on a card), overtime, profit-sharing, untaxed bonuses, and deductions for health, school, housing and rent.`,
       `Children aged 3 to 6 are counted as older children. The figures are your final tax for the year, not the tax taken from your pay each month.`,
+      `Help that also depends on income: the social tariff for electricity and gas, school meals and books, and the rent support for leases signed before 16 March 2023.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Verzekering arbeidsongevallen, maaltijdvergoeding (geen belasting tot € 6,15 per dag in cash, € 10,46 op een kaart), overuren, winstdeling, onbelaste premies, en aftrekken voor gezondheid, school, woning en huur.`,
       `Kinderen van 3 tot 6 worden als oudere kinderen geteld. De bedragen zijn je uiteindelijke belasting voor het jaar, niet de belasting die elke maand van je loon gaat.`,
+      `Andere steun die van je inkomen afhangt: het sociaal tarief voor elektriciteit en gas, schoolmaaltijden en -boeken, en de huursteun voor contracten van vóór 16 maart 2023.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Assurance accidents du travail, indemnité repas (sans impôt jusqu'à 6,15 € par jour en espèces, 10,46 € sur carte), heures supplémentaires, intéressement, primes non imposées, et déductions santé, école, logement et loyer.`,
       `Les enfants de 3 à 6 ans sont comptés comme plus âgés. Les montants sont votre impôt final de l'année, pas la retenue de chaque mois.`,
+      `D'autres aides selon le revenu : le tarif social de l'électricité et du gaz, les repas et livres scolaires, et l'aide au loyer pour les baux signés avant le 16 mars 2023.`,
     ] },
   },
 
@@ -661,7 +719,10 @@ window.TAX_STRINGS = {
   'src.fgct': { en: `Simula: employer cost 2026`, nl: `Simula: loonkost 2026`, fr: `Simula : coût employeur 2026` },
   'src.rmmg': { en: `Minimum wage 2026 (DL 139/2025)`, nl: `Minimumloon 2026 (DL 139/2025)`, fr: `Salaire minimum 2026 (DL 139/2025)` },
   'src.ias': { en: `IAS 2026`, nl: `IAS 2026`, fr: `IAS 2026` },
-  'src.abono': { en: `E-konomista: abono tables 2026`, nl: `E-konomista: abono-tabellen 2026`, fr: `E-konomista : barèmes abono 2026` },
+  'src.portaria': { en: `Portaria 60/2026/1: abono amounts`, nl: `Portaria 60/2026/1: bedragen abono`, fr: `Portaria 60/2026/1 : montants de l'abono` },
+  'src.abonoLaw': { en: `DL 70/2010: which income counts`, nl: `DL 70/2010: welk inkomen meetelt`, fr: `DL 70/2010 : revenus pris en compte` },
+  'src.rsi': { en: `Portaria 71/2026/1: RSI amount`, nl: `Portaria 71/2026/1: bedrag RSI`, fr: `Portaria 71/2026/1 : montant du RSI` },
+  'src.rsiSim': { en: `Simula: RSI calculator 2026`, nl: `Simula: RSI-rekenmodule 2026`, fr: `Simula : simulateur RSI 2026` },
   'src.abonoSs': { en: `Social Security guide`, nl: `Gids sociale zekerheid`, fr: `Guide de la Sécurité sociale` },
   'src.ine': { en: `INE: wages 2025`, nl: `INE: lonen 2025`, fr: `INE : salaires 2025` },
   'src.median': { en: `Simula: median pay 2024 (Quadros de Pessoal)`, nl: `Simula: mediaan loon 2024 (Quadros de Pessoal)`, fr: `Simula : salaire médian 2024 (Quadros de Pessoal)` },
@@ -709,9 +770,39 @@ window.TAX_STRINGS = {
     fr: `Dépenses du foyer : nous supposons que vous dépensez assez pour obtenir les 250 € complets par contribuable (335 € pour un parent seul).`,
   },
   'gap.abono': {
-    en: `Child benefit (abono de família): we set your step from this year's gross pay. Social Security really uses the household's income of the year before, including other income. For freelancers we count 75% of turnover, which is not confirmed. Amounts from a summary of Portaria 60/2026/1.`,
-    nl: `Kinderbijslag (abono de família): we bepalen je trap op basis van het brutoloon van dit jaar. De sociale zekerheid gebruikt eigenlijk het gezinsinkomen van het jaar ervoor, ander inkomen inbegrepen. Bij zelfstandigen tellen we 75% van de omzet, wat niet bevestigd is. Bedragen uit een samenvatting van Portaria 60/2026/1.`,
-    fr: `Allocation familiale (abono de família) : nous fixons votre palier d'après le salaire brut de cette année. La Sécurité sociale prend en réalité le revenu du foyer de l'année précédente, autres revenus compris. Pour les indépendants, nous comptons 75% du chiffre d'affaires, ce qui n'est pas confirmé. Montants tirés d'un résumé de la Portaria 60/2026/1.`,
+    en: `Child benefit (abono de família): children aged 3 to 6 are counted as older ones. They really get <span class="num">€59.33</span> in step 3 and <span class="num">€44.77</span> in step 4, so step 4 isn't empty for them. The double payment in September for children aged 6 to 16 in step 1 is left out.`,
+    nl: `Kinderbijslag (abono de família): kinderen van 3 tot 6 tellen als oudere kinderen. Ze krijgen eigenlijk <span class="num">€ 59,33</span> in trap 3 en <span class="num">€ 44,77</span> in trap 4, dus trap 4 is voor hen niet leeg. De dubbele uitbetaling in september voor kinderen van 6 tot 16 in trap 1 is weggelaten.`,
+    fr: `Allocation familiale (abono de família) : les enfants de 3 à 6 ans sont comptés comme plus âgés. Ils touchent en réalité <span class="num">59,33 €</span> au palier 3 et <span class="num">44,77 €</span> au palier 4, qui n'est donc pas vide pour eux. Le double versement de septembre pour les enfants de 6 à 16 ans au palier 1 est laissé de côté.`,
+  },
+  'gap.abonoYear': {
+    en: `We set the abono step from this year's income and this year's reference amount (IAS €537.13), as when you ask for a new check in 2026. Without that, families already paid are placed on 2024 income (IAS €509.26) and new requests on 2025 income (IAS €522.50), so the limits are 3% to 5% lower.`,
+    nl: `We bepalen de trap van de abono met het inkomen en het referentiebedrag van dit jaar (IAS € 537,13), zoals bij een herziening die je in 2026 vraagt. Zonder herziening kijkt men bij gezinnen die de abono al krijgen naar het inkomen van 2024 (IAS € 509,26) en bij nieuwe aanvragen naar dat van 2025 (IAS € 522,50). De grenzen liggen dan 3% tot 5% lager.`,
+    fr: `Nous fixons le palier de l'abono avec le revenu et le montant de référence de cette année (IAS 537,13 €), comme pour une révision demandée en 2026. Sinon, les familles déjà bénéficiaires sont classées sur le revenu 2024 (IAS 509,26 €) et les nouvelles demandes sur celui de 2025 (IAS 522,50 €) : les limites sont alors 3% à 5% plus basses.`,
+  },
+  'gap.garantia': {
+    en: `Extra for the poorest families (garantia para a infância): for a single parent we follow the table of Social Security, where the 50% extra counts towards the €127.33. The wording of the law can also be read as paying €52.20 on top of it.`,
+    nl: `Extra voor de armste gezinnen (garantia para a infância): voor een alleenstaande ouder volgen we de tabel van de sociale zekerheid, waarin de 50% extra meetelt voor de € 127,33. De wettekst kan ook zo gelezen worden dat er € 52,20 bovenop komt.`,
+    fr: `Supplément pour les familles les plus pauvres (garantia para a infância) : pour un parent seul, nous suivons le tableau de la Sécurité sociale, où les 50% de plus comptent dans les 127,33 €. Le texte de la loi peut aussi se lire comme 52,20 € versés en plus.`,
+  },
+  'gap.rsi': {
+    en: `RSI: we assume you apply, own less than €32 228 in savings, have no other income and aren't in your first 12 months of work after unemployment. For freelancers, a guide says the 70% of turnover counts in full, without the 80% rule for employees. We found no official example.`,
+    nl: `RSI: we gaan ervan uit dat je het aanvraagt, minder dan € 32.228 spaargeld hebt, geen ander inkomen hebt en niet in je eerste 12 maanden werk na werkloosheid zit. Bij zelfstandigen telt volgens een gids de 70% van de omzet volledig, zonder de 80%-regel voor werknemers. Een officieel voorbeeld vonden we niet.`,
+    fr: `RSI : nous supposons que vous le demandez, avez moins de 32 228 € d'épargne, aucun autre revenu et n'êtes pas dans vos 12 premiers mois de travail après un chômage. Pour les indépendants, un guide dit que les 70% du chiffre d'affaires comptent en entier, sans la règle des 80% des salariés. Nous n'avons pas trouvé d'exemple officiel.`,
+  },
+  'gap.rsiNew': {
+    en: `On 31 December 2026 a new benefit, the "prestação social única" (DL 166/2026), replaces the RSI. It isn't used here. Its base is higher (<span class="num">€268.57</span> for the first adult) and it shrinks more slowly: the first <span class="num">€107.43</span> of monthly pay after social security doesn't count, then half of it does. A couple with two children can then keep part of it up to about <span class="num">€1 500</span> gross × 14, well above the minimum wage. People already on RSI keep at least their current amount until their award ends.`,
+    nl: `Op 31 december 2026 vervangt een nieuwe uitkering, de "prestação social única" (DL 166/2026), de RSI. Ze wordt hier niet gebruikt. De basis is hoger (<span class="num">€ 268,57</span> voor de eerste volwassene) en ze krimpt trager: de eerste <span class="num">€ 107,43</span> maandloon na sociale bijdragen telt niet, daarna telt de helft. Een koppel met twee kinderen kan dan een deel houden tot ongeveer <span class="num">€ 1.500</span> bruto × 14, ver boven het minimumloon. Wie al RSI krijgt, houdt minstens het huidige bedrag tot de toekenning afloopt.`,
+    fr: `Le 31 décembre 2026, une nouvelle aide, la « prestação social única » (DL 166/2026), remplace le RSI. Elle n'est pas utilisée ici. Sa base est plus haute (<span class="num">268,57 €</span> pour le premier adulte) et elle baisse moins vite : les premiers <span class="num">107,43 €</span> de salaire mensuel après cotisations ne comptent pas, puis la moitié compte. Un couple avec deux enfants peut alors en garder une partie jusqu'à environ <span class="num">1 500 €</span> brut × 14, bien au-dessus du salaire minimum. Ceux qui touchent déjà le RSI gardent au moins leur montant actuel jusqu'à la fin de la période accordée.`,
+  },
+  'gap.benOut': {
+    en: `The benefits a household would get if nobody worked aren't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `De steun die een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Les aides qu'un foyer toucherait si personne ne travaillait ne sont pas comptées comme reprises par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
+  },
+  'gap.benOther': {
+    en: `Not counted: the social tariff for electricity and gas (about <span class="num">34%</span> off the electricity bill for low incomes, so it depends on your use), school meals and books (they follow the abono steps, so losing a step can cost more than shown), and the rent support of up to <span class="num">€200</span> a month, closed to leases signed after 15 March 2023. For those tenants, each extra euro of pay takes up to 35 cents off it.`,
+    nl: `Niet meegeteld: het sociaal tarief voor elektriciteit en gas (ongeveer <span class="num">34%</span> korting op de elektriciteitsfactuur voor lage inkomens, dus het hangt af van je verbruik), schoolmaaltijden en -boeken (die volgen de trappen van de abono, dus een trap verliezen kan meer kosten dan hier getoond), en de huursteun tot <span class="num">€ 200</span> per maand, gesloten voor contracten van na 15 maart 2023. Bij die huurders haalt elke extra euro loon er tot 35 cent af.`,
+    fr: `Non comptés : le tarif social de l'électricité et du gaz (environ <span class="num">34%</span> de moins sur la facture d'électricité pour les bas revenus, donc selon votre consommation), les repas et livres scolaires (ils suivent les paliers de l'abono : perdre un palier peut coûter plus qu'affiché), et l'aide au loyer jusqu'à <span class="num">200 €</span> par mois, fermée aux baux signés après le 15 mars 2023. Pour ces locataires, chaque euro de salaire en plus en retire jusqu'à 35 centimes.`,
   },
   'gap.municipal': {
     en: `Town's share of income tax: 12 of the 308 towns had not sent their 2026 rate, so we use the default 5% set by law for them.`,

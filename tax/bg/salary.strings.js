@@ -248,9 +248,9 @@ window.TAX_STRINGS = {
     fr: `Les parents d'enfants de moins de 18 ans ne paient pas d'impôt sur une partie de leur revenu chaque année : 3 067,75 € pour un enfant, 6 135,50 € pour deux, 9 203,25 € pour trois ou plus. Vous le demandez dans votre déclaration annuelle. Cela ne baisse que l'impôt, jamais les cotisations.`,
   },
   'f.tip.net': {
-    en: calc => `What is left for you over the year${calc}. Turnover minus contributions minus income tax, plus the child tax break you use.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet min bijdragen min inkomstenbelasting, plus het voordeel voor kinderen dat je gebruikt.`,
-    fr: calc => `Ce qu'il vous reste sur l'année${calc}. Chiffre d'affaires moins cotisations moins impôt, plus l'avantage pour enfants utilisé.`,
+    en: calc => `What is left for you over the year${calc}. Turnover minus contributions minus income tax, plus the child tax break you use, plus the benefits if you count them.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet min bijdragen min inkomstenbelasting, plus het voordeel voor kinderen dat je gebruikt, plus de steun als je die meetelt.`,
+    fr: calc => `Ce qu'il vous reste sur l'année${calc}. Chiffre d'affaires moins cotisations moins impôt, plus l'avantage pour enfants utilisé, plus les aides si vous les comptez.`,
   },
   'ref.free': {
     en: { h: `4 · Freelancer`, li: [
@@ -340,9 +340,9 @@ window.TAX_STRINGS = {
   'tip.famWithout': { en: `Used if you earned nothing`, nl: `Gebruikt als jij niets verdiende`, fr: `Utilisé sans vos revenus` },
   'tip.famYours': { en: `Your share`, nl: `Jouw deel`, fr: `Votre part` },
   'tip.famM': {
-    en: `A child with a disability of 50% or more adds 6 135,50 € a year; we don't count that. Child benefit from the social welfare agency is also left out.`,
-    nl: `Een kind met een handicap van 50% of meer voegt € 6.135,50 per jaar toe; dat rekenen we niet mee. Kinderbijslag van het sociale bijstandsagentschap telt ook niet mee.`,
-    fr: `Un enfant handicapé à 50% ou plus ajoute 6 135,50 € par an ; nous ne le comptons pas. Les allocations familiales de l'agence d'aide sociale ne sont pas comptées non plus.`,
+    en: `A child with a disability of 50% or more adds 6 135,50 € a year; we don't count that.`,
+    nl: `Een kind met een handicap van 50% of meer voegt € 6.135,50 per jaar toe; dat rekenen we niet mee.`,
+    fr: `Un enfant handicapé à 50% ou plus ajoute 6 135,50 € par an ; nous ne le comptons pas.`,
   },
   'tip.vatM': {
     en: `Restaurants, hotels and some baby products have lower VAT (9%), and rent has none. So the real VAT you pay is probably lower than this.`,
@@ -350,9 +350,9 @@ window.TAX_STRINGS = {
     fr: `Les restaurants, hôtels et certains produits pour bébés ont une TVA plus basse (9%), et les loyers n'en ont pas. La TVA réelle que vous payez est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus social insurance minus income tax, plus the child tax break you use.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min sociale verzekering min inkomstenbelasting, plus het voordeel voor kinderen dat je gebruikt.`,
-    fr: calc => `Ce qui arrive sur votre compte en banque sur l'année${calc}. Salaire brut moins cotisations moins impôt, plus l'avantage pour enfants utilisé.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus social insurance minus income tax, plus the child tax break you use, plus the benefits if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min sociale verzekering min inkomstenbelasting, plus het voordeel voor kinderen dat je gebruikt, plus de steun als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte en banque sur l'année${calc}. Salaire brut moins cotisations moins impôt, plus l'avantage pour enfants utilisé, plus les aides si vous les comptez.`,
   },
 
   // Rules used
@@ -399,44 +399,44 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.vat': {
-    en: { h: `6 · VAT on spending`, li: [
+    en: { h: `7 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">20%</span>, counted here as if you spent all your net pay.`,
       `The VAT part of a price = price × r / (100 + r). At 20%, that's 20 / 120 = <span class="num">16.67%</span> of what you pay.`,
     ] },
-    nl: { h: `6 · Btw op uitgaven`, li: [
+    nl: { h: `7 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">20%</span>, hier gerekend alsof je je hele nettoloon uitgeeft.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 20% is dat 20 / 120 = <span class="num">16,67%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `6 · TVA sur les dépenses`, li: [
+    fr: { h: `7 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">20%</span>, compté ici comme si vous dépensiez tout votre salaire net.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 20%, cela fait 20 / 120 = <span class="num">16,67%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Government and Parliament`, li: [
+    en: { h: `8 · Government and Parliament`, li: [
       `Per month before tax: MP base pay <span class="num">4 236 €</span>, frozen in June 2026. Prime Minister <span class="num">6 566 €</span>, Deputy Prime Minister 6 142 €, ministers about 5 719 €, President 8 472 €.`,
       `Taxed and insured like any salary.`,
     ] },
-    nl: { h: `7 · Regering en parlement`, li: [
+    nl: { h: `8 · Regering en parlement`, li: [
       `Per maand vóór belasting: basisloon parlementslid <span class="num">€ 4.236</span>, bevroren in juni 2026. Premier <span class="num">€ 6.566</span>, vicepremier € 6.142, ministers ongeveer € 5.719, president € 8.472.`,
       `Belast en verzekerd zoals elk loon.`,
     ] },
-    fr: { h: `7 · Gouvernement et Parlement`, li: [
+    fr: { h: `8 · Gouvernement et Parlement`, li: [
       `Par mois avant impôts : indemnité de base d'un député <span class="num">4 236 €</span>, gelée en juin 2026. Premier ministre <span class="num">6 566 €</span>, vice-Premier ministre 6 142 €, ministres environ 5 719 €, Président 8 472 €.`,
       `Imposés et cotisés comme tout salaire.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Workers born before 1960 (no private pension fund; 19.8% goes to the state pension instead), the tax break for a disabled child, deductions for voluntary pension and insurance, the mortgage tax break for young families, and civil servants, who split contributions differently.`,
+      `Workers born before 1960 (no private pension fund; 19.8% goes to the state pension instead), the tax break for a disabled child, deductions for voluntary pension and insurance, the mortgage tax break for young families, and civil servants, who split contributions differently. Rent help for lone parents in city flats and the temporary help with fuel costs, which reach few people or have an end date.`,
       `Contributions are always charged on at least a minimum pay set for each job; here we assume full-time pay above it. The amounts are the tax for the whole year, with the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Werknemers geboren vóór 1960 (geen privé-pensioenfonds; in de plaats gaat 19,8% naar het staatspensioen), het belastingvoordeel voor een kind met een handicap, aftrek voor vrijwillige pensioen- en verzekeringsbijdragen, het hypotheekvoordeel voor jonge gezinnen, en ambtenaren, die de bijdragen anders verdelen.`,
+      `Werknemers geboren vóór 1960 (geen privé-pensioenfonds; in de plaats gaat 19,8% naar het staatspensioen), het belastingvoordeel voor een kind met een handicap, aftrek voor vrijwillige pensioen- en verzekeringsbijdragen, het hypotheekvoordeel voor jonge gezinnen, en ambtenaren, die de bijdragen anders verdelen. Huursteun voor alleenstaande ouders in gemeentewoningen en de tijdelijke hulp voor brandstof, die weinig mensen bereiken of een einddatum hebben.`,
       `Bijdragen worden altijd geheven op minstens een minimumloon dat per functie vastligt; hier gaan we uit van een voltijds loon daarboven. De bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les salariés nés avant 1960 (pas de fonds de pension privé ; 19,8% vont à la place à la retraite publique), l'avantage pour enfant handicapé, les déductions pour retraite et assurance volontaires, l'avantage hypothécaire des jeunes familles, et les fonctionnaires, qui répartissent les cotisations autrement.`,
+      `Les salariés nés avant 1960 (pas de fonds de pension privé ; 19,8% vont à la place à la retraite publique), l'avantage pour enfant handicapé, les déductions pour retraite et assurance volontaires, l'avantage hypothécaire des jeunes familles, et les fonctionnaires, qui répartissent les cotisations autrement. L'aide au loyer des parents seuls en logement municipal et l'aide temporaire au carburant, qui touchent peu de monde ou ont une date de fin.`,
       `Les cotisations portent toujours au moins sur une paie minimale fixée pour chaque poste ; ici nous supposons un temps plein au-dessus. Les montants sont l'impôt de toute l'année, avec le même salaire chaque mois.`,
     ] },
   },
@@ -516,5 +516,189 @@ window.TAX_STRINGS = {
     en: `Many people with a higher income open a one-person company (EOOD) instead: 10% company tax, then 5% on dividends, plus contributions for the owner who works in it. This page doesn't calculate it.`,
     nl: `Veel mensen met een hoger inkomen richten in de plaats een eenpersoonsvennootschap (EOOD) op: 10% vennootschapsbelasting, dan 5% op dividenden, plus bijdragen voor de eigenaar die erin werkt. Deze pagina berekent dat niet.`,
     fr: `Beaucoup de personnes à revenu plus élevé créent plutôt une société à associé unique (EOOD) : 10% d'impôt sur les sociétés, puis 5% sur les dividendes, plus les cotisations du propriétaire qui y travaille. Cette page ne le calcule pas.`,
+  },
+
+  // Benefits that shrink with pay
+  'ref.ben': {
+    en: { h: `6 · Benefits for low incomes`, li: [
+      `Child benefit, for the whole family: <span class="num">25,57 €</span> a month for one child, <span class="num">56,25 €</span> for two, <span class="num">84,37 €</span> for three, <span class="num">89,48 €</span> for four, then <span class="num">10,23 €</span> for each extra child. In full up to a gross income of <span class="num">415 €</span> a month per person, 80% up to <span class="num">466 €</span>, nothing above.`,
+      `Social aid: fills gross income up to <span class="num">193,36 €</span> a month for a person living alone, <span class="num">117,19 €</span> for each partner and each child, <span class="num">140,63 €</span> for a lone parent.`,
+      `Heating aid: <span class="num">64,39 €</span> a month from November to March, if gross income is at most <span class="num">216,80 €</span> alone, <span class="num">201,57 €</span> for each partner, <span class="num">152,35 €</span> for each child and <span class="num">210,94 €</span> for a lone parent, all added up.`,
+    ] },
+    nl: { h: `6 · Steun voor lage inkomens`, li: [
+      `Kinderbijslag, voor het hele gezin: <span class="num">€ 25,57</span> per maand voor één kind, <span class="num">€ 56,25</span> voor twee, <span class="num">€ 84,37</span> voor drie, <span class="num">€ 89,48</span> voor vier, daarna <span class="num">€ 10,23</span> per extra kind. Volledig tot een bruto-inkomen van <span class="num">€ 415</span> per maand per persoon, 80% tot <span class="num">€ 466</span>, daarboven niets.`,
+      `Bijstand: vult het bruto-inkomen aan tot <span class="num">€ 193,36</span> per maand voor wie alleen woont, <span class="num">€ 117,19</span> per partner en per kind, <span class="num">€ 140,63</span> voor een alleenstaande ouder.`,
+      `Verwarmingssteun: <span class="num">€ 64,39</span> per maand van november tot maart, als het bruto-inkomen hoogstens <span class="num">€ 216,80</span> is voor wie alleen woont, <span class="num">€ 201,57</span> per partner, <span class="num">€ 152,35</span> per kind en <span class="num">€ 210,94</span> voor een alleenstaande ouder, alles opgeteld.`,
+    ] },
+    fr: { h: `6 · Aides aux bas revenus`, li: [
+      `Allocation pour enfants, pour toute la famille : <span class="num">25,57 €</span> par mois pour un enfant, <span class="num">56,25 €</span> pour deux, <span class="num">84,37 €</span> pour trois, <span class="num">89,48 €</span> pour quatre, puis <span class="num">10,23 €</span> par enfant en plus. Entière jusqu'à un revenu brut de <span class="num">415 €</span> par mois et par personne, 80% jusqu'à <span class="num">466 €</span>, rien au-delà.`,
+      `Aide sociale : complète le revenu brut jusqu'à <span class="num">193,36 €</span> par mois pour une personne seule, <span class="num">117,19 €</span> par partenaire et par enfant, <span class="num">140,63 €</span> pour un parent seul.`,
+      `Aide au chauffage : <span class="num">64,39 €</span> par mois de novembre à mars, si le revenu brut ne dépasse pas <span class="num">216,80 €</span> pour une personne seule, <span class="num">201,57 €</span> par partenaire, <span class="num">152,35 €</span> par enfant et <span class="num">210,94 €</span> pour un parent seul, le tout additionné.`,
+    ] },
+  },
+  'comp.ben': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  'benReceived': {
+    en: `+ Benefits for low incomes, paid to the household`,
+    nl: `+ Steun voor lage inkomens, betaald aan het gezin`,
+    fr: `+ Aides aux bas revenus, versées au foyer`,
+  },
+  'benLost': {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  'ben.child': {
+    en: `Monthly child benefit`,
+    nl: `Maandelijkse kinderbijslag`,
+    fr: `Allocation mensuelle pour enfants`,
+  },
+  'ben.aid': {
+    en: `Monthly social aid`,
+    nl: `Maandelijkse bijstand`,
+    fr: `Aide sociale mensuelle`,
+  },
+  'ben.heat': {
+    en: `Heating aid for the winter`,
+    nl: `Verwarmingssteun voor de winter`,
+    fr: `Aide au chauffage pour l'hiver`,
+  },
+  'tip.paToggle': {
+    en: `Monthly child benefit, social aid and the winter heating aid. They aren't taxes, but you lose them when you earn more. Child benefit stops in two steps, just below the average wage for a single parent. Turn it off if you don't get them, for example because you never applied.`,
+    nl: `Maandelijkse kinderbijslag, bijstand en de verwarmingssteun voor de winter. Het zijn geen belastingen, maar je verliest ze als je meer verdient. De kinderbijslag stopt in twee stappen, voor een alleenstaande ouder net onder het gemiddelde loon. Zet het uit als je ze niet krijgt, bijvoorbeeld omdat je ze nooit hebt aangevraagd.`,
+    fr: `L'allocation mensuelle pour enfants, l'aide sociale et l'aide au chauffage pour l'hiver. Ce ne sont pas des impôts, mais vous les perdez en gagnant plus. L'allocation pour enfants s'arrête en deux marches, juste sous le salaire moyen pour un parent seul. Désactivez-les si vous ne les touchez pas, par exemple faute de demande.`,
+  },
+  'tip.ben': {
+    en: `Three payments that look at the household's pay before anything comes off. Child benefit is a fixed sum for the family, cut by a fifth above one limit and gone above the next. Social aid fills very low pay up to a minimum. The heating aid is paid in full or not at all.`,
+    nl: `Drie betalingen die naar het brutoloon van het gezin kijken. De kinderbijslag is een vast bedrag voor het gezin, met een vijfde minder boven de eerste grens en niets meer boven de tweede. De bijstand vult heel lage lonen aan tot een minimum. De verwarmingssteun krijg je helemaal of niet.`,
+    fr: `Trois aides qui regardent la paie brute du foyer. L'allocation pour enfants est une somme fixe pour la famille, réduite d'un cinquième au-delà d'une première limite et supprimée au-delà de la suivante. L'aide sociale complète les paies très basses jusqu'à un minimum. L'aide au chauffage est versée en entier ou pas du tout.`,
+  },
+  'tip.benM': {
+    en: `You have to apply. Calculated for a household with one home, little savings, and children aged 3 to 17 who go to school and have their vaccinations.`,
+    nl: `Je moet ze aanvragen. Berekend voor een gezin met één woning, weinig spaargeld, en kinderen van 3 tot 17 jaar die naar school gaan en ingeënt zijn.`,
+    fr: `Il faut les demander. Calculé pour un foyer avec un seul logement, peu d'épargne, et des enfants de 3 à 17 ans scolarisés et vaccinés.`,
+  },
+  'tip.benGross': {
+    en: `Household pay before deductions`,
+    nl: `Brutoloon van het gezin`,
+    fr: `Paie brute du foyer`,
+  },
+  'tip.benHome': {
+    en: `Benefits for the household`,
+    nl: `Steun voor het gezin`,
+    fr: `Aides pour le foyer`,
+  },
+  'tip.benWithout': {
+    en: `Benefits without your pay`,
+    nl: `Steun zonder jouw loon`,
+    fr: `Aides sans votre salaire`,
+  },
+  'zone.topup': {
+    en: `Social aid shrinks`,
+    nl: `Bijstand krimpt`,
+    fr: `L'aide sociale baisse`,
+  },
+  'zoneTitle.topup': {
+    en: (z) => `Why does working more bring nothing up to ${z.to}?`,
+    nl: (z) => `Waarom levert meer werken niets op tot ${z.to}?`,
+    fr: (z) => `Pourquoi travailler plus ne rapporte-t-il rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, limit, kids, two) => `Social aid fills your household's income up to ${limit} a month${kids ? ', child benefit included' : ''}. It counts pay before contributions and tax, but you only take home what is left after them. So each extra euro costs you a full euro of aid, and the contributions on top.${two ? ' Your partner\'s pay counts too.' : ''} Past ${z.to}${z.per} the aid is gone.`,
+    nl: (z, limit, kids, two) => `De bijstand vult het inkomen van je gezin aan tot ${limit} per maand${kids ? ', kinderbijslag inbegrepen' : ''}. Ze telt het loon vóór bijdragen en belasting, maar jij houdt alleen over wat daarna rest. Elke extra euro kost je dus een hele euro steun, met de bijdragen erbovenop.${two ? ' Het loon van je partner telt ook mee.' : ''} Voorbij ${z.to}${z.per} is de bijstand weg.`,
+    fr: (z, limit, kids, two) => `L'aide sociale complète le revenu de votre foyer jusqu'à ${limit} par mois${kids ? ', allocation pour enfants comprise' : ''}. Elle compte la paie avant cotisations et impôt, mais vous ne touchez que ce qui reste après. Chaque euro en plus vous coûte donc un euro entier d'aide, et les cotisations en plus.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Après ${z.to}${z.per}, l'aide a disparu.`,
+  },
+  'zone.heat': {
+    en: `Heating aid lost`,
+    nl: `Verwarmingssteun weg`,
+    fr: `Aide au chauffage perdue`,
+  },
+  'zoneTitle.heat': {
+    en: (z) => `Why the peak at ${z.from}?`,
+    nl: (z) => `Waarom de piek bij ${z.from}?`,
+    fr: (z) => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.heat': {
+    en: (z, back, two, year, month, kids) => `Households with low income get ${year} for the winter: ${month} a month from November to March. It is all or nothing. At this pay you pass the limit${kids ? ', child benefit included,' : ''} and lose the whole sum. You are back to the same money in hand at about ${back}.${two ? ' Your partner\'s pay counts too.' : ''}`,
+    nl: (z, back, two, year, month, kids) => `Gezinnen met een laag inkomen krijgen ${year} voor de winter: ${month} per maand van november tot maart. Het is alles of niets. Bij dit loon ga je over de grens${kids ? ', kinderbijslag inbegrepen,' : ''} en verlies je het hele bedrag. Rond ${back} hou je weer evenveel over.${two ? ' Het loon van je partner telt mee.' : ''}`,
+    fr: (z, back, two, year, month, kids) => `Les foyers à bas revenu reçoivent ${year} pour l'hiver : ${month} par mois de novembre à mars. C'est tout ou rien. À ce salaire, vous dépassez la limite${kids ? ', allocation pour enfants comprise,' : ''} et perdez toute la somme. Vous retrouvez la même somme en poche vers ${back}.${two ? ' Le salaire de votre partenaire compte aussi.' : ''}`,
+  },
+  'zone.childCut': {
+    en: `Child benefit cut`,
+    nl: `Kinderbijslag lager`,
+    fr: `Allocation enfants réduite`,
+  },
+  'zoneTitle.childCut': {
+    en: (z) => `Why the small peak at ${z.from}?`,
+    nl: (z) => `Waarom de kleine piek bij ${z.from}?`,
+    fr: (z) => `Pourquoi le petit pic à ${z.from} ?`,
+  },
+  'zoneBody.childCut': {
+    en: (z, back, two, lost, full, per, home, fl) => `Your household's ${fl ? 'income before tax (turnover minus the 25% flat expenses)' : 'gross pay'} passes ${per} a month per person here, or ${home} in total. Child benefit goes down by a fifth: ${lost} less than the full ${full} a month. You are back to the same money in hand at about ${back}.${two ? ' Your partner\'s pay counts too, so you reach the limit at a lower pay.' : ''}`,
+    nl: (z, back, two, lost, full, per, home, fl) => `${fl ? 'Het inkomen vóór belasting van je gezin (omzet min 25% forfaitaire kosten)' : 'Het brutoloon van je gezin'} gaat hier boven ${per} per maand per persoon, of ${home} in totaal. De kinderbijslag zakt met een vijfde: ${lost} minder dan de volle ${full} per maand. Rond ${back} hou je weer evenveel over.${two ? ' Het loon van je partner telt mee, dus je bereikt de grens met een lager loon.' : ''}`,
+    fr: (z, back, two, lost, full, per, home, fl) => `${fl ? "Le revenu avant impôt de votre foyer (chiffre d'affaires moins 25% de frais forfaitaires)" : 'La paie brute de votre foyer'} dépasse ici ${per} par mois et par personne, soit ${home} en tout. L'allocation pour enfants baisse d'un cinquième : ${lost} de moins que les ${full} par mois. Vous retrouvez la même somme en poche vers ${back}.${two ? ' Le salaire de votre partenaire compte aussi : vous atteignez donc la limite plus tôt.' : ''}`,
+  },
+  'zone.childEnd': {
+    en: `Child benefit lost`,
+    nl: `Kinderbijslag weg`,
+    fr: `Allocation enfants perdue`,
+  },
+  'zoneTitle.childEnd': {
+    en: (z) => `Why the high peak at ${z.from}?`,
+    nl: (z) => `Waarom de hoge piek bij ${z.from}?`,
+    fr: (z) => `Pourquoi le grand pic à ${z.from} ?`,
+  },
+  'zoneBody.childEnd': {
+    en: (z, back, two, lost, per, home, fl) => `Above ${per} a month per person, or ${home} for your household, child benefit stops. The last ${lost} a month goes at once. You are back to the same money in hand at about ${back}.${fl ? ' Your turnover counts after the 25% flat expenses.' : ' The limit looks at pay before contributions and tax.'}${two ? ' Your partner\'s pay counts too, so you reach it at a lower pay.' : ''}`,
+    nl: (z, back, two, lost, per, home, fl) => `Boven ${per} per maand per persoon, of ${home} voor je gezin, stopt de kinderbijslag. De laatste ${lost} per maand valt in één keer weg. Rond ${back} hou je weer evenveel over.${fl ? ' Je omzet telt mee na 25% forfaitaire kosten.' : ' De grens kijkt naar het loon vóór bijdragen en belasting.'}${two ? ' Het loon van je partner telt mee, dus je bereikt ze met een lager loon.' : ''}`,
+    fr: (z, back, two, lost, per, home, fl) => `Au-delà de ${per} par mois et par personne, ou ${home} pour votre foyer, l'allocation pour enfants s'arrête. Les derniers ${lost} par mois partent d'un coup. Vous retrouvez la même somme en poche vers ${back}.${fl ? " Votre chiffre d'affaires compte après 25% de frais forfaitaires." : ' La limite regarde la paie avant cotisations et impôt.'}${two ? ' Le salaire de votre partenaire compte aussi : vous atteignez donc la limite plus tôt.' : ''}`,
+  },
+  'src.child': {
+    en: `State Gazette 69/2026: child benefit amounts and limits`,
+    nl: `Staatsblad 69/2026: bedragen en grenzen kinderbijslag`,
+    fr: `Journal officiel 69/2026 : montants et limites de l'allocation enfants`,
+  },
+  'src.childLaw': {
+    en: `Family Benefits for Children Act`,
+    nl: `Wet op de gezinsbijslag voor kinderen`,
+    fr: `Loi sur les allocations familiales pour enfants`,
+  },
+  'src.aid': {
+    en: `Social assistance rules, art. 9`,
+    nl: `Regels voor de bijstand, art. 9`,
+    fr: `Règlement de l'aide sociale, art. 9`,
+  },
+  'src.heat': {
+    en: `Heating aid rules, text of July 2026`,
+    nl: `Regels voor de verwarmingssteun, tekst van juli 2026`,
+    fr: `Règlement de l'aide au chauffage, texte de juillet 2026`,
+  },
+  'gap.benClaim': {
+    en: `Benefits assume you applied for all of them, have one home and at most <span class="num">390,63 €</span> of savings per person, and have children aged 3 to 17 with no missed school or vaccinations. For social aid, a partner without a job must also be registered at the job centre.`,
+    nl: `De steun gaat ervan uit dat je alles hebt aangevraagd, één woning hebt en hoogstens <span class="num">€ 390,63</span> spaargeld per persoon, en kinderen van 3 tot 17 jaar zonder schoolverzuim of ontbrekende vaccins. Voor de bijstand moet een partner zonder werk ook ingeschreven zijn bij de arbeidsdienst.`,
+    fr: `Les aides supposent que vous les avez toutes demandées, que vous avez un seul logement et au plus <span class="num">390,63 €</span> d'épargne par personne, et des enfants de 3 à 17 ans sans absences scolaires ni vaccins manquants. Pour l'aide sociale, un partenaire sans emploi doit aussi être inscrit à l'agence pour l'emploi.`,
+  },
+  'gap.benYear': {
+    en: `Child benefit: we use the limits in force since 1 August 2026 (<span class="num">415 €</span> and <span class="num">466 €</span> per person) for the whole year. Until July they were 388,58 € and 439,71 €. The office looks at the last 12 months, social aid at the last month and heating aid at the last six. We use this year's average month for all three.`,
+    nl: `Kinderbijslag: we gebruiken de grenzen die sinds 1 augustus 2026 gelden (<span class="num">€ 415</span> en <span class="num">€ 466</span> per persoon) voor het hele jaar. Tot juli waren dat € 388,58 en € 439,71. De dienst kijkt naar de laatste 12 maanden, de bijstand naar de laatste maand en de verwarmingssteun naar de laatste zes. Wij nemen voor alle drie de gemiddelde maand van dit jaar.`,
+    fr: `Allocation pour enfants : nous appliquons les limites en vigueur depuis le 1er août 2026 (<span class="num">415 €</span> et <span class="num">466 €</span> par personne) à toute l'année. Jusqu'en juillet, c'était 388,58 € et 439,71 €. L'agence regarde les 12 derniers mois, l'aide sociale le dernier mois et l'aide au chauffage les six derniers. Nous prenons le mois moyen de cette année pour les trois.`,
+  },
+  'gap.benHeat': {
+    en: `The heating aid is the 2026/27 winter sum (<span class="num">321,95 €</span>), spread over the year. You can only ask for it before the winter, so in real life the loss comes once a year.`,
+    nl: `De verwarmingssteun is het bedrag voor de winter 2026/27 (<span class="num">€ 321,95</span>), gespreid over het jaar. Je kunt ze alleen vóór de winter aanvragen, dus in het echt komt het verlies één keer per jaar.`,
+    fr: `L'aide au chauffage est la somme de l'hiver 2026/27 (<span class="num">321,95 €</span>), étalée sur l'année. On ne peut la demander qu'avant l'hiver : en réalité, la perte tombe une fois par an.`,
+  },
+  'gap.benSelf': {
+    en: `For freelancers, child benefit counts taxable income, which we read as turnover minus the 25% flat expenses. Social aid and heating aid count everything you receive, so we take the full turnover. We found no official example for freelancers.`,
+    nl: `Voor zelfstandigen telt de kinderbijslag het belastbare inkomen. Wij lezen dat als omzet min 25% forfaitaire kosten. Bijstand en verwarmingssteun tellen alles wat je ontvangt, dus daar nemen we de volle omzet. We vonden geen officieel voorbeeld voor zelfstandigen.`,
+    fr: `Pour les indépendants, l'allocation enfants compte le revenu imposable, que nous lisons comme le chiffre d'affaires moins 25% de frais forfaitaires. L'aide sociale et l'aide au chauffage comptent tout ce que vous recevez : nous prenons donc le chiffre d'affaires entier. Nous n'avons trouvé aucun exemple officiel pour les indépendants.`,
+  },
+  'gap.benOut': {
+    en: `What a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
 };

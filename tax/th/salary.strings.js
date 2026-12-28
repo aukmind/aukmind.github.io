@@ -445,15 +445,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Things you can choose to take off your taxed income: company savings plans (provident fund), retirement and Thai ESG funds, life and health insurance, home loan interest, support for your parents, donations, solar panels and Thai art.`,
-      `The voluntary social security for freelancers (section 40), the state welfare card and the child grant for poor households. Income tax is worked out for the whole year, as if you earned the same every month.`,
+      `The voluntary social security for freelancers (section 40), the state welfare card, and the child grant of 600 baht a month per child under 6. Income tax is worked out for the whole year, as if you earned the same every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Wat je zelf van je belastbaar inkomen mag aftrekken: spaarplannen via het bedrijf (provident fund), pensioen- en Thai ESG-fondsen, levens- en ziekteverzekering, hypotheekrente, steun aan je ouders, giften, zonnepanelen en Thaise kunst.`,
-      `De vrijwillige sociale zekerheid voor zelfstandigen (artikel 40), de welzijnskaart van de staat en de kindertoelage voor arme gezinnen. De inkomstenbelasting is berekend voor het hele jaar, alsof je elke maand hetzelfde verdient.`,
+      `De vrijwillige sociale zekerheid voor zelfstandigen (artikel 40), de welzijnskaart van de staat, en de kindertoelage van 600 baht per maand per kind jonger dan 6. De inkomstenbelasting is berekend voor het hele jaar, alsof je elke maand hetzelfde verdient.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Ce que vous pouvez choisir de retirer de votre revenu imposable : épargne d'entreprise (provident fund), fonds retraite et Thai ESG, assurance vie et santé, intérêts d'emprunt immobilier, aide à vos parents, dons, panneaux solaires et œuvres d'art thaïlandaises.`,
-      `La sécurité sociale volontaire des indépendants (article 40), la carte d'aide sociale de l'État et l'allocation pour enfant des foyers pauvres. L'impôt est calculé sur l'année entière, comme si vous gagniez la même somme chaque mois.`,
+      `La sécurité sociale volontaire des indépendants (article 40), la carte d'aide sociale de l'État, et l'allocation de 600 bahts par mois et par enfant de moins de 6 ans. L'impôt est calculé sur l'année entière, comme si vous gagniez la même somme chaque mois.`,
     ] },
   },
 
@@ -538,5 +538,10 @@ window.TAX_STRINGS = {
     en: `Things you could choose to deduct (company savings plan, insurance, home loan interest…) and the rest of "What's not included" are left out. So the tax shown is the most you would pay.`,
     nl: `Wat je zelf zou kunnen aftrekken (spaarplan via het bedrijf, verzekeringen, hypotheekrente…) en de rest van "Wat niet is meegerekend" zijn weggelaten. De getoonde belasting is dus het meeste dat je zou betalen.`,
     fr: `Ce que vous pourriez choisir de déduire (épargne d'entreprise, assurances, intérêts d'emprunt…) et le reste de « Ce qui n'est pas inclus » sont laissés de côté. L'impôt affiché est donc le maximum que vous paieriez.`,
+  },
+  'gap.noBen': {
+    en: `No benefit is counted. The state welfare card (300 baht a month for shopping, plus help with transport and bills) is only for people who earn up to 100,000 baht a year, about 8,300 baht a month. That is below a full-time minimum wage. The child grant pays 600 baht a month per child under 6. It was for homes with up to 100,000 baht a year per person. In July 2026 the national child board agreed to pay it for every child from October 2026, but we found no cabinet decision. If the limit still applies, a family of four with two small children loses 1,200 baht a month at a household pay of about 33,300 baht.`,
+    nl: `Er wordt geen steun meegeteld. De welzijnskaart van de staat (300 baht per maand voor boodschappen, plus hulp voor vervoer en rekeningen) is enkel voor wie tot 100.000 baht per jaar verdient, zo'n 8.300 baht per maand. Dat is minder dan een voltijds minimumloon. De kindertoelage is 600 baht per maand per kind jonger dan 6. Ze was voor gezinnen met hoogstens 100.000 baht per jaar per persoon. In juli 2026 besliste de nationale kinderraad om ze vanaf oktober 2026 voor elk kind te betalen, maar we vonden geen beslissing van de regering. Geldt de grens nog, dan verliest een gezin van vier met twee kleine kinderen 1.200 baht per maand bij een gezinsloon van ongeveer 33.300 baht.`,
+    fr: `Aucune aide n'est comptée. La carte d'aide sociale (300 bahts par mois pour les courses, plus une aide au transport et aux factures) est réservée à ceux qui gagnent jusqu'à 100 000 bahts par an, environ 8 300 bahts par mois. C'est moins qu'un salaire minimum à temps plein. L'allocation pour enfant est de 600 bahts par mois et par enfant de moins de 6 ans. Elle était réservée aux foyers avec au plus 100 000 bahts par an et par personne. En juillet 2026, le conseil national de l'enfance a accepté de la verser pour chaque enfant dès octobre 2026, mais nous n'avons trouvé aucune décision du gouvernement. Si le plafond vaut toujours, une famille de quatre avec deux petits enfants perd 1 200 bahts par mois à un salaire du foyer d'environ 33 300 bahts.`,
   },
 };

@@ -11,9 +11,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Estonia taxes each person on their own. Since 2024, you can no longer pass your unused tax-free amount to your partner. So a partner or children don't change your taxes here.`,
-    nl: `Estland belast elke persoon apart. Sinds 2024 kun je je ongebruikte belastingvrije bedrag niet meer doorgeven aan je partner. Een partner of kinderen veranderen hier dus niets aan je belastingen.`,
-    fr: `L'Estonie impose chaque personne séparément. Depuis 2024, on ne peut plus passer son montant libre d'impôt non utilisé à son conjoint. Un conjoint ou des enfants ne changent donc rien à vos impôts ici.`,
+    en: `Estonia taxes each person on their own. Since 2024, you can no longer pass your unused tax-free amount to your partner. So a partner or children don't change your taxes here. They only count for the benefits at low pay.`,
+    nl: `Estland belast elke persoon apart. Sinds 2024 kun je je ongebruikte belastingvrije bedrag niet meer doorgeven aan je partner. Een partner of kinderen veranderen hier dus niets aan je belastingen. Ze tellen alleen mee voor de steun bij een laag loon.`,
+    fr: `L'Estonie impose chaque personne séparément. Depuis 2024, on ne peut plus passer son montant libre d'impôt non utilisé à son conjoint. Un conjoint ou des enfants ne changent donc rien à vos impôts ici. Ils ne comptent que pour les aides en cas de bas salaire.`,
   },
   region: { en: `Private pension fund (II pillar)`, nl: `Privé-pensioenfonds (II pijler)`, fr: `Fonds de pension privé (IIe pilier)` },
   'region.p2': { en: `2%`, nl: `2%`, fr: `2%` },
@@ -98,6 +98,17 @@ window.TAX_STRINGS = {
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
 
   // Zones
+  rentLevel: { en: `Your housing costs`, nl: `Je woonkosten`, fr: `Vos frais de logement` },
+  'comp.ben': { en: `Subsistence benefit`, nl: `Bijstandsuitkering`, fr: `Aide de subsistance` },
+  benReceived: { en: `+ Subsistence benefit, paid to the household`, nl: `+ Bijstandsuitkering, betaald aan het gezin`, fr: `+ Aide de subsistance, versée au foyer` },
+  benLost: { en: `Subsistence benefit your pay costs the household`, nl: `Bijstand die je loon het gezin kost`, fr: `Aide de subsistance que votre salaire fait perdre au foyer` },
+  'zone.topup': { en: `Subsistence benefit`, nl: `Bijstandsuitkering`, fr: `Aide de subsistance` },
+  'zoneTitle.topup': { en: z => `Why keep nothing of a raise up to ${z.to}?`, nl: z => `Waarom hou je niets over van opslag tot ${z.to}?`, fr: z => `Pourquoi ne garde-t-on rien d'une hausse jusqu'à ${z.to} ?` },
+  'zoneBody.topup': {
+    en: (z, two, kids) => `Below ${z.to}${z.per}, your household's income doesn't cover its living and housing costs, so the municipality pays the rest. Each extra euro you take home takes one euro off that benefit, so a raise brings you nothing.${kids ? ' The child allowances count as income too.' : ''}${two ? ' Your partner\'s pay counts too, so the zone ends at a lower pay for you.' : ''} Higher housing costs make the zone longer. Past it, you keep a normal share of each raise again.`,
+    nl: (z, two, kids) => `Onder ${z.to}${z.per} dekt het inkomen van je gezin de kosten van leven en wonen niet, dus betaalt de gemeente de rest. Elke extra euro netto haalt één euro van die uitkering af, dus opslag levert je niets op.${kids ? ' De kinderbijslag telt ook als inkomen.' : ''}${two ? ' Het loon van je partner telt mee, dus de zone eindigt voor jou bij een lager loon.' : ''} Hogere woonkosten maken de zone langer. Daarna hou je weer een normaal deel van elke opslag.`,
+    fr: (z, two, kids) => `Sous ${z.to}${z.per}, les revenus du foyer ne couvrent pas ses frais de vie et de logement, et la commune paie le reste. Chaque euro net en plus retire un euro de cette aide : une hausse ne vous rapporte rien.${kids ? ' Les allocations familiales comptent aussi comme revenu.' : ''}${two ? ' Le salaire de votre partenaire compte aussi, la zone finit donc plus bas pour vous.' : ''} Des frais de logement plus élevés allongent la zone. Après, vous gardez de nouveau une part normale de chaque hausse.`,
+  },
   'zone.floor': { en: `Minimum social tax`, nl: `Minimale sociale belasting`, fr: `Taxe sociale minimum` },
   'zoneTitle.floor': { en: z => `Why does a raise cost more from ${z.from}?`, nl: z => `Waarom kost opslag meer vanaf ${z.from}?`, fr: z => `Pourquoi une hausse coûte-t-elle plus à partir de ${z.from} ?` },
   'zoneBody.floor': {
@@ -329,6 +340,33 @@ window.TAX_STRINGS = {
     nl: `Eén tarief van 22% op het belastbare loon, hoeveel je ook verdient. De geplande stijging naar 24% in 2026 is geschrapt, net als de "veiligheidsbelasting" van 2%.`,
     fr: `Un taux unique de 22% sur le salaire imposable, quel que soit votre salaire. La hausse à 24% prévue en 2026 a été annulée, tout comme la « taxe de sécurité » de 2%.`,
   },
+  'tip.paToggle': {
+    en: `The subsistence benefit (toimetulekutoetus) isn't a tax, but it shrinks when you earn more, so it works like one. People with a job can get it too. Turn this off if you don't, for example because of your savings. It isn't counted at pension age, as we don't ask for your pension.`,
+    nl: `De bijstandsuitkering (toimetulekutoetus) is geen belasting, maar ze krimpt als je meer verdient, dus ze werkt wel zo. Ook wie werkt kan ze krijgen. Zet dit uit als dat voor jou niet geldt, bijvoorbeeld door je spaargeld. Op pensioenleeftijd telt ze niet mee, want we vragen niet naar je pensioen.`,
+    fr: `L'aide de subsistance (toimetulekutoetus) n'est pas un impôt, mais elle baisse quand vous gagnez plus et agit donc de la même façon. On peut la recevoir en travaillant. Désactivez-la si vous n'y avez pas droit, par exemple à cause de votre épargne. Elle n'est pas comptée à l'âge de la retraite, car nous ne demandons pas votre pension.`,
+  },
+  'tip.rent': {
+    en: v => `Only used for the subsistence benefit. We count ${v} a month for your household: rent or home loan, heating, water and electricity. High is close to what Tallinn accepts for a rented flat. Low fits a small town or a flat without a loan.`,
+    nl: v => `Alleen gebruikt voor de bijstandsuitkering. We rekenen ${v} per maand voor je gezin: huur of woonlening, verwarming, water en elektriciteit. Hoog ligt dicht bij wat Tallinn aanvaardt voor een huurflat. Laag past bij een kleine stad of een flat zonder lening.`,
+    fr: v => `Utilisé seulement pour l'aide de subsistance. Nous comptons ${v} par mois pour votre foyer : loyer ou prêt, chauffage, eau et électricité. Élevés est proche de ce que Tallinn accepte pour un appartement loué. Bas convient à une petite ville ou à un appartement sans prêt.`,
+  },
+  'tip.ben': {
+    en: `If your household's take-home pay is too low for living and housing costs, the municipality pays what is missing. You ask for it each month.`,
+    nl: `Is het nettoloon van je gezin te laag voor leven en wonen, dan betaalt de gemeente wat ontbreekt. Je vraagt het elke maand aan.`,
+    fr: `Si le salaire net du foyer ne suffit pas pour vivre et se loger, la commune paie ce qui manque. Vous la demandez chaque mois.`,
+  },
+  'tip.benM': {
+    en: `If nobody at home worked, you could get this benefit too. We don't count that as a cost of your job.`,
+    nl: `Werkte niemand thuis, dan kon je deze uitkering ook krijgen. Dat tellen we niet als een kost van je baan.`,
+    fr: `Si personne ne travaillait chez vous, vous pourriez aussi recevoir cette aide. Nous ne comptons pas cela comme un coût de votre emploi.`,
+  },
+  'tip.benLiving': { en: `Living costs, per month`, nl: `Kosten van levensonderhoud, per maand`, fr: `Frais de vie, par mois` },
+  'tip.benHousing': { en: `Housing costs`, nl: `Woonkosten`, fr: `Frais de logement` },
+  'tip.benCounted': { en: `Take-home pay of the household`, nl: `Nettoloon van het gezin`, fr: `Salaire net du foyer` },
+  'tip.benAllowance': { en: `Child allowances`, nl: `Kinderbijslag`, fr: `Allocations familiales` },
+  'tip.benMonth': { en: `Benefit per month`, nl: `Uitkering per maand`, fr: `Aide par mois` },
+  'tip.benWithout': { en: `What the household gets without your pay`, nl: `Wat het gezin zonder jouw loon krijgt`, fr: `Ce que le foyer reçoit sans votre salaire` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
   'tip.vatM': {
     en: `Hotels have lower VAT (13%), newspapers and medicine 9%, and rent has none. So the real VAT you pay is probably lower than this. The normal rate went from 22% to 24% in July 2025.`,
     nl: `Hotels hebben minder btw (13%), kranten en geneesmiddelen 9%, en op huur zit geen btw. De echte btw die je betaalt, ligt dus waarschijnlijk lager. Het normale tarief ging in juli 2025 van 22% naar 24%.`,
@@ -407,17 +445,31 @@ window.TAX_STRINGS = {
       `Imposés comme un salaire, sans assurance chômage.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `8 · Benefits for low incomes`, li: [
+      `The subsistence benefit pays living costs + housing costs − take-home pay − child allowances. Living costs are <span class="num">220 €</span> a month for the first adult, <span class="num">176 €</span> for each other adult and <span class="num">264 €</span> for each child.`,
+      `Child allowances are <span class="num">80 €</span> a month for each of the first two children and <span class="num">100 €</span> for each next one, plus <span class="num">450 €</span> for a family with 3 to 6 children. You get them whatever you earn, so we only use them to work out the benefit.`,
+    ] },
+    nl: { h: `8 · Steun voor lage inkomens`, li: [
+      `De bijstandsuitkering betaalt levensonderhoud + woonkosten − nettoloon − kinderbijslag. Voor levensonderhoud telt <span class="num">€ 220</span> per maand voor de eerste volwassene, <span class="num">€ 176</span> voor elke andere volwassene en <span class="num">€ 264</span> voor elk kind.`,
+      `Kinderbijslag is <span class="num">€ 80</span> per maand voor elk van de eerste twee kinderen en <span class="num">€ 100</span> voor elk volgend kind, plus <span class="num">€ 450</span> voor een gezin met 3 tot 6 kinderen. Je krijgt die ongeacht je loon, dus we gebruiken ze alleen om de uitkering te berekenen.`,
+    ] },
+    fr: { h: `8 · Aides aux bas revenus`, li: [
+      `L'aide de subsistance paie frais de vie + frais de logement − salaire net − allocations familiales. Les frais de vie sont de <span class="num">220 €</span> par mois pour le premier adulte, <span class="num">176 €</span> pour chaque autre adulte et <span class="num">264 €</span> pour chaque enfant.`,
+      `Les allocations familiales sont de <span class="num">80 €</span> par mois pour chacun des deux premiers enfants et <span class="num">100 €</span> pour chaque suivant, plus <span class="num">450 €</span> pour une famille de 3 à 6 enfants. Elles sont versées quel que soit le salaire : nous ne les utilisons que pour calculer l'aide.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Family benefits (paid whatever you earn), deductions for voluntary pension savings (III pillar) and training claimed on your tax return, tax breaks for disability, and other cases where the employer's minimum social tax doesn't apply besides pension age.`,
+      `Child allowances as income (paid whatever you earn), one-off help from your municipality, deductions for voluntary pension savings (III pillar) and training claimed on your tax return, tax breaks for disability, and other cases where the employer's minimum social tax doesn't apply besides pension age.`,
       `The minimum wage was 886 € until March 2026 and 946 € from April. The amounts are the tax for the whole year, with the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Gezinsbijslagen (betaald ongeacht je loon), aftrek voor vrijwillig pensioensparen (III pijler) en opleidingen via je aangifte, belastingvoordelen bij handicap, en andere gevallen buiten de pensioenleeftijd waarin de minimale sociale belasting van de werkgever niet geldt.`,
+      `Kinderbijslag als inkomen (betaald ongeacht je loon), eenmalige steun van je gemeente, aftrek voor vrijwillig pensioensparen (III pijler) en opleidingen via je aangifte, belastingvoordelen bij handicap, en andere gevallen buiten de pensioenleeftijd waarin de minimale sociale belasting van de werkgever niet geldt.`,
       `Het minimumloon was € 886 tot maart 2026 en € 946 vanaf april. De bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les allocations familiales (versées quel que soit le salaire), les déductions pour épargne retraite volontaire (IIIe pilier) et formation demandées dans la déclaration, les avantages liés au handicap, et les autres cas, hors âge de la retraite, où la taxe sociale minimale de l'employeur ne s'applique pas.`,
+      `Les allocations familiales comme revenu (versées quel que soit le salaire), les aides ponctuelles de la commune, les déductions pour épargne retraite volontaire (IIIe pilier) et formation demandées dans la déclaration, les avantages liés au handicap, et les autres cas, hors âge de la retraite, où la taxe sociale minimale de l'employeur ne s'applique pas.`,
       `Le salaire minimum était de 886 € jusqu'en mars 2026 et de 946 € depuis avril. Les montants sont l'impôt de toute l'année, avec le même salaire chaque mois.`,
     ] },
   },
@@ -433,6 +485,10 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation indicative. Seuls votre fiche de paie et l'administration fiscale (EMTA) font foi.`,
   },
 
+  'src.benLaw': { en: `Social Welfare Act, sections 131 to 134`, nl: `Wet op de sociale zorg, artikel 131 tot 134`, fr: `Loi sur l'aide sociale, articles 131 à 134` },
+  'src.benAmount': { en: `Ministry of Social Affairs: benefit amounts 2026`, nl: `Ministerie van Sociale Zaken: bedragen 2026`, fr: `Ministère des Affaires sociales : montants 2026` },
+  'src.benKids': { en: `Family Benefits Act, sections 17 and 21`, nl: `Wet op de gezinsbijslag, artikel 17 en 21`, fr: `Loi sur les prestations familiales, articles 17 et 21` },
+  'src.benTln': { en: `ERR: housing cost limits in Tallinn`, nl: `ERR: grenzen voor woonkosten in Tallinn`, fr: `ERR : plafonds de logement à Tallinn` },
   'src.rates': { en: `EMTA: tax rates 2026`, nl: `EMTA: belastingtarieven 2026`, fr: `EMTA : taux 2026` },
   'src.changes': { en: `EMTA: tax changes in 2026`, nl: `EMTA: belastingwijzigingen 2026`, fr: `EMTA : changements fiscaux 2026` },
   'src.example': { en: `EMTA: withholding example`, nl: `EMTA: rekenvoorbeeld inhouding`, fr: `EMTA : exemple de retenue` },
@@ -453,6 +509,16 @@ window.TAX_STRINGS = {
   'src.flCheck': { en: `Pilvebüroo: FIE or OÜ, worked example`, nl: `Pilvebüroo: FIE of OÜ, rekenvoorbeeld`, fr: `Pilvebüroo : FIE ou OÜ, exemple chiffré` },
   'src.next': { en: `EMTA: tax changes in 2027`, nl: `EMTA: belastingwijzigingen 2027`, fr: `EMTA : changements fiscaux 2027` },
 
+  'gap.benSimple': {
+    en: `Subsistence benefit: we assume you ask for it, and that the municipality doesn't expect you to live off savings or property first. It decides that case by case. A new job after at least two months on the benefit counts less for the first six months; we show what comes after.`,
+    nl: `Bijstandsuitkering: we gaan ervan uit dat je ze aanvraagt, en dat de gemeente niet vindt dat je eerst van spaargeld of bezit moet leven. Dat beslist ze per geval. Een nieuwe baan na minstens twee maanden bijstand telt de eerste zes maanden minder mee; wij tonen wat daarna komt.`,
+    fr: `Aide de subsistance : nous supposons que vous la demandez et que la commune ne vous demande pas de vivre d'abord de votre épargne ou de vos biens. Elle en décide au cas par cas. Un nouvel emploi après au moins deux mois d'aide compte moins les six premiers mois ; nous montrons la suite.`,
+  },
+  'gap.benHousing': {
+    en: `Each municipality sets its own limits for housing costs, and we found no full list for 2026. The three levels on this page are our estimates. Your real costs, up to the local limit, decide where the zone ends.`,
+    nl: `Elke gemeente bepaalt haar eigen grenzen voor woonkosten, en we vonden geen volledige lijst voor 2026. De drie niveaus op deze pagina zijn onze schattingen. Je echte kosten, tot de plaatselijke grens, bepalen waar de zone eindigt.`,
+    fr: `Chaque commune fixe ses propres plafonds de frais de logement, et nous n'avons pas trouvé de liste complète pour 2026. Les trois niveaux de cette page sont nos estimations. Vos vrais frais, jusqu'au plafond local, décident où finit la zone.`,
+  },
   'gap.fieMax': { en: `Sole trader above the yearly social tax ceiling: we found no official text on how the ceiling changes the income tax base, only a summary.`, nl: `Eenmanszaak boven het jaarplafond van de sociale belasting: we vonden geen officiële tekst over hoe dat plafond de basis voor de inkomstenbelasting verandert, alleen een samenvatting.`, fr: `Entreprise individuelle au-delà du plafond annuel de la taxe sociale : nous n'avons pas trouvé de texte officiel sur l'effet de ce plafond sur la base de l'impôt, seulement un résumé.` },
   'gap.ouPay': {
     en: `OÜ: we assume a salary of 2 196 € a month (the average wage), then dividends. The law sets no amount: your pay must be close to what is usual for your work. For many consultants that is higher, which means more tax than shown.`,
@@ -475,9 +541,9 @@ window.TAX_STRINGS = {
     fr: `Entreprise individuelle : nous supposons une année complète sans autre emploi. Si un employeur paie déjà la taxe sociale pour vous, le minimum annuel peut disparaître. Sous 293 € de chiffre d'affaires par mois, nous limitons le minimum à ce chiffre, même si vous le devez en entier.`,
   },
   'gap.next': {
-    en: `Already decided for 2027: the minimum wage goes to 997 €, and the minimum base for social tax from 886 € to 946 €. The tax rates and the 700 € stay the same.`,
-    nl: `Al beslist voor 2027: het minimumloon gaat naar € 997, en de minimumbasis voor de sociale belasting van € 886 naar € 946. De tarieven en de € 700 blijven gelijk.`,
-    fr: `Déjà décidé pour 2027 : le salaire minimum passe à 997 €, et la base minimale de la taxe sociale de 886 € à 946 €. Les taux et les 700 € ne changent pas.`,
+    en: `Already decided for 2027: the minimum wage goes to 997 €, and the minimum base for social tax from 886 € to 946 €. The tax rates and the 700 € stay the same. For the subsistence benefit, 231 € for an adult and 277 € for a child are planned.`,
+    nl: `Al beslist voor 2027: het minimumloon gaat naar € 997, en de minimumbasis voor de sociale belasting van € 886 naar € 946. De tarieven en de € 700 blijven gelijk. Voor de bijstandsuitkering zijn € 231 voor een volwassene en € 277 voor een kind gepland.`,
+    fr: `Déjà décidé pour 2027 : le salaire minimum passe à 997 €, et la base minimale de la taxe sociale de 886 € à 946 €. Les taux et les 700 € ne changent pas. Pour l'aide de subsistance, 231 € pour un adulte et 277 € pour un enfant sont prévus.`,
   },
   'gap.polApr': {
     en: `For officials, we use the pay from 1 April 2026 for all 12 months. January to March it was lower (9 013.06 € for the Prime Minister).`,
@@ -500,7 +566,7 @@ window.TAX_STRINGS = {
     fr: `Nous avons comparé les résultats du salarié, de l'entreprise individuelle et du salaire de société à un exemple chiffré d'un cabinet comptable (20 000 € par an, sans fonds de pension). Votre fiche de paie peut différer de quelques centimes.`,
   },
   'gap.notIncl': {
-    en: `Family benefits, voluntary pension savings and training deductions, disability tax breaks and other social tax exceptions are left out. See "What's not included" below.`,
+    en: `Child allowances, voluntary pension savings and training deductions, disability tax breaks and other social tax exceptions are left out. See "What's not included" below.`,
     nl: `Gezinsbijslagen, aftrek voor vrijwillig pensioensparen en opleiding, belastingvoordelen bij handicap en andere uitzonderingen op de sociale belasting tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
     fr: `Les allocations familiales, les déductions pour épargne retraite volontaire et formation, les avantages liés au handicap et les autres exceptions à la taxe sociale ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },

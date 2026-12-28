@@ -269,6 +269,96 @@ window.TAX_STRINGS = {
     nl: (z, v, rate) => `De werkloosheidsverzekering (${rate} van jou, ${rate} van je werkgever) en de ongevallenverzekering zijn alleen verschuldigd op loon tot ${v} per jaar. Daarboven groeit alleen AHV/IV/EO nog mee, en dat levert bijna geen extra pensioen op.`,
     fr: (z, v, rate) => `L'assurance chômage (${rate} pour vous, ${rate} pour votre employeur) et l'assurance accidents ne sont dues que jusqu'à ${v} par an. Au-dessus, seule l'AVS/AI/APG continue d'augmenter, et elle ne donne presque plus de retraite en plus.`,
   },
+  'zone.aid': {
+    en: `Assistance shrinks`,
+    nl: `Bijstand krimpt`,
+    fr: `L'aide sociale baisse`,
+  },
+  'zoneTitle.aid': {
+    en: z => `Why does a raise bring so little up to ${z.to}?`,
+    nl: z => `Waarom levert een hoger loon zo weinig op tot ${z.to}?`,
+    fr: z => `Pourquoi gagner plus rapporte-t-il si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.aid': {
+    en: (z, canton, hours) => `Below ${z.to}${z.per}, your household's pay isn't enough for food, rent and health insurance, so social assistance in ${canton} pays the rest. When you take home more, assistance pays that much less. ${hours ? 'You keep a small part of your pay, but that part depends on how many hours you work, not on your hourly pay. So a raise for the same hours goes almost entirely to the canton.' : 'You keep only a small part of your pay, up to a limit. The rest of a raise goes to the canton.'}`,
+    nl: (z, canton, hours) => `Onder ${z.to}${z.per} is het loon van je gezin te laag voor eten, huur en ziekteverzekering, dus betaalt de bijstand in ${canton} de rest. Hou je meer over, dan betaalt de bijstand evenveel minder. ${hours ? 'Je mag een klein deel van je loon houden, maar dat hangt af van hoeveel uren je werkt, niet van je uurloon. Opslag voor dezelfde uren gaat dus bijna helemaal naar het kanton.' : 'Je mag maar een klein deel van je loon houden, tot een grens. De rest van je opslag gaat naar het kanton.'}`,
+    fr: (z, canton, hours) => `Sous ${z.to}${z.per}, le salaire du foyer ne suffit pas pour la nourriture, le loyer et l'assurance maladie : l'aide sociale (${canton}) paie le reste. Quand vous touchez plus, elle paie d'autant moins. ${hours ? "Vous gardez une petite partie de votre salaire, mais elle dépend du nombre d'heures travaillées, pas du salaire horaire. Une hausse à horaire égal va donc presque entièrement au canton." : "Vous ne gardez qu'une petite partie de votre salaire, jusqu'à une limite. Le reste d'une hausse va au canton."}`,
+  },
+  'zone.aidEnd': {
+    en: `Assistance stops`,
+    nl: `Bijstand stopt`,
+    fr: `Fin de l'aide sociale`,
+  },
+  'zoneTitle.aidEnd': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perd-on à ${z.from} ?`,
+  },
+  'zoneBody.aidEnd': {
+    en: (z, canton, v, vd) => `${vd ? 'With assistance, the canton also pays your whole health premium. Here assistance stops, and only the normal premium subsidy is left.' : `Here your pay covers what your household needs. In ${canton} you then also lose the part of your pay that assistance didn't count.`} That costs ${v} a year at once.`,
+    nl: (z, canton, v, vd) => `${vd ? 'Met bijstand betaalt het kanton ook je hele ziektepremie. Hier stopt de bijstand, en blijft alleen de gewone premiesteun over.' : `Hier dekt je loon wat je gezin nodig heeft. In ${canton} verlies je dan ook het deel van je loon dat de bijstand niet meetelde.`} Dat kost in één keer ${v} per jaar.`,
+    fr: (z, canton, v, vd) => `${vd ? "Avec l'aide sociale, le canton paie aussi toute votre prime maladie. Ici l'aide s'arrête, et il ne reste que le subside normal." : `Ici, votre salaire couvre les besoins du foyer. Vous perdez alors aussi (${canton}) la part du salaire que l'aide sociale ne comptait pas.`} Cela coûte ${v} par an d'un coup.`,
+  },
+  'zone.fam': {
+    en: `Family benefit shrinks`,
+    nl: `Gezinssteun krimpt`,
+    fr: `L'aide aux familles baisse`,
+  },
+  'zoneTitle.fam': {
+    en: z => `Why is a raise worth so little up to ${z.to}?`,
+    nl: z => `Waarom levert opslag zo weinig op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.fam': {
+    en: (z, canton, ge) => `${canton} tops up the pay of working parents with a family benefit (PC Familles). ${ge ? 'It fills the gap between your pay and what the family needs, so it drops by the whole of each extra franc you take home.' : 'It drops by 88 cents for each extra franc you take home.'} You pay income tax on some of that same franc. Past ${z.to}${z.per} the benefit is gone.`,
+    nl: (z, canton, ge) => `${canton} vult het loon van werkende ouders aan met gezinssteun (PC Familles). ${ge ? 'Die dekt het verschil tussen je loon en wat het gezin nodig heeft, dus ze daalt met elke extra frank die je overhoudt.' : 'Ze daalt met 88 rappen per extra frank die je overhoudt.'} Op een deel van diezelfde frank betaal je ook inkomstenbelasting. Voorbij ${z.to}${z.per} is de steun weg.`,
+    fr: (z, canton, ge) => `Le canton (${canton}) complète le salaire des parents qui travaillent par les PC Familles. ${ge ? 'Elles comblent l\'écart entre votre salaire et les besoins de la famille : elles baissent donc de chaque franc net en plus.' : 'Elles baissent de 88 centimes par franc net en plus.'} Une partie de ce même franc est aussi imposée. Après ${z.to}${z.per}, elles ont disparu.`,
+  },
+  'zone.famEnd': {
+    en: `Family benefit stops`,
+    nl: `Gezinssteun stopt`,
+    fr: `Fin de l'aide aux familles`,
+  },
+  'zoneTitle.famEnd': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perd-on à ${z.from} ?`,
+  },
+  'zoneBody.famEnd': {
+    en: (z, canton, v) => `The family benefit of ${canton} ends here, and ${v} a year goes with it at once.`,
+    nl: (z, canton, v) => `De gezinssteun van ${canton} stopt hier, en daarmee verdwijnt in één keer ${v} per jaar.`,
+    fr: (z, canton, v) => `L'aide aux familles (${canton}) s'arrête ici, et ${v} par an disparaissent d'un coup.`,
+  },
+  'zone.ipv': {
+    en: `Premium subsidy shrinks`,
+    nl: `Premiesteun krimpt`,
+    fr: `Le subside maladie baisse`,
+  },
+  'zoneTitle.ipv': {
+    en: z => `Why does a raise cost more up to ${z.to}?`,
+    nl: z => `Waarom kost opslag meer tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.ipv': {
+    en: (z, canton, steps, kids) => `${canton} pays part of the health premium of people with modest incomes. That subsidy gets smaller as your income rises, on top of the tax you pay on a raise. ${steps ? 'It drops in steps: most raises change nothing, then one raise crosses a line and costs hundreds of francs.' : 'It drops a little with every franc.'}${kids ? " The children's part usually lasts longer than yours." : ''}`,
+    nl: (z, canton, steps, kids) => `${canton} betaalt een deel van de ziektepremie van mensen met een bescheiden inkomen. Die steun krimpt als je inkomen stijgt, boven op de belasting op opslag. ${steps ? 'Ze daalt in stappen: de meeste opslag verandert niets, tot je een grens overschrijdt en honderden franken kwijt bent.' : 'Ze daalt een beetje met elke frank.'}${kids ? ' Het deel voor de kinderen loopt meestal langer door dan dat voor jou.' : ''}`,
+    fr: (z, canton, steps, kids) => `Le canton (${canton}) paie une partie de la prime maladie des revenus modestes. Ce subside baisse quand le revenu monte, en plus de l'impôt sur la hausse. ${steps ? 'Il baisse par paliers : la plupart des hausses ne changent rien, puis une hausse franchit une limite et coûte des centaines de francs.' : 'Il baisse un peu à chaque franc.'}${kids ? ' La part des enfants dure en général plus longtemps que la vôtre.' : ''}`,
+  },
+  'zone.ipvEnd': {
+    en: `Premium subsidy stops`,
+    nl: `Premiesteun stopt`,
+    fr: `Fin du subside maladie`,
+  },
+  'zoneTitle.ipvEnd': {
+    en: z => `Why can earning more leave you with less at ${z.from}?`,
+    nl: z => `Waarom hou je bij ${z.from} soms minder over als je meer verdient?`,
+    fr: z => `Pourquoi gagner plus peut-il laisser moins à ${z.from} ?`,
+  },
+  'zoneBody.ipvEnd': {
+    en: (z, canton, v) => `${canton} stops helping with the health premium above an income limit. Cross it, and your household has to pay ${v} a year more itself, all at once.`,
+    nl: (z, canton, v) => `${canton} stopt met de premiesteun boven een inkomensgrens. Ga je erover, dan moet je gezin in één keer ${v} per jaar meer zelf betalen.`,
+    fr: (z, canton, v) => `Au-dessus d'une limite de revenu, le canton (${canton}) n'aide plus à payer la prime maladie. En la franchissant, le foyer doit payer lui-même ${v} de plus par an, d'un coup.`,
+  },
   'zone.modest': {
     en: `Modest-income deduction fades`,
     nl: `Aftrek bescheiden inkomen`,
@@ -423,9 +513,9 @@ window.TAX_STRINGS = {
     fr: `Chiffre d'affaires − cotisations sociales. C'est le revenu que vous déclarez aux impôts.`,
   },
   'tip.selfKeep': {
-    en: calc => `What's left over the year${calc}. Turnover − social contributions − federal, cantonal, communal and church tax, + child allowances. Nothing is set aside for a pension fund.`,
-    nl: calc => `Wat er over het jaar overblijft${calc}. Omzet − sociale bijdragen − federale, kantonnale, gemeentelijke en kerkbelasting, + kinderbijslag. Er is niets opzijgezet voor een pensioenfonds.`,
-    fr: calc => `Ce qui reste sur l'année${calc}. Chiffre d'affaires − cotisations sociales − impôts fédéral, cantonal, communal et ecclésiastique, + allocations familiales. Rien n'est mis de côté pour une caisse de pension.`,
+    en: calc => `What's left over the year${calc}. Turnover − social contributions − federal, cantonal, communal and church tax, + child allowances, + benefits for low incomes if you count them. Nothing is set aside for a pension fund.`,
+    nl: calc => `Wat er over het jaar overblijft${calc}. Omzet − sociale bijdragen − federale, kantonnale, gemeentelijke en kerkbelasting, + kinderbijslag, + steun voor lage inkomens als je die meetelt. Er is niets opzijgezet voor een pensioenfonds.`,
+    fr: calc => `Ce qui reste sur l'année${calc}. Chiffre d'affaires − cotisations sociales − impôts fédéral, cantonal, communal et ecclésiastique, + allocations familiales, + aides aux bas revenus si vous les comptez. Rien n'est mis de côté pour une caisse de pension.`,
   },
 
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
@@ -597,6 +687,101 @@ window.TAX_STRINGS = {
     nl: (where, rate, lo, hi) => `${where} rekent ${rate}% van de enkelvoudige belasting van het kanton aan. In dit kanton gaan de gemeenten van ${lo} tot ${hi}.`,
     fr: (where, rate, lo, hi) => `${where} prélève ${rate}% de l'impôt simple du canton. Dans ce canton, les communes vont de ${lo} à ${hi}.`,
   },
+  'comp.ben': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  'benReceived': {
+    en: `+ Benefits for low incomes, paid to the household`,
+    nl: `+ Steun voor lage inkomens, betaald aan het gezin`,
+    fr: `+ Aides aux bas revenus, versées au foyer`,
+  },
+  'benLost': {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  'ben.ipv': {
+    en: `Help with the health premium`,
+    nl: `Steun voor de ziektepremie`,
+    fr: `Subside pour la prime maladie`,
+  },
+  'ben.aid': {
+    en: `Social assistance, health premium included`,
+    nl: `Bijstand, met ziektepremie`,
+    fr: `Aide sociale, prime maladie comprise`,
+  },
+  'ben.fam': {
+    en: `Family benefit (PC Familles)`,
+    nl: `Gezinssteun (PC Familles)`,
+    fr: `PC Familles`,
+  },
+  'tip.ben': {
+    en: `What the canton pays when pay is low. Help with the health premium (Prämienverbilligung, subsides) goes to many families with an ordinary income. Social assistance (Sozialhilfe, aide sociale) fills the gap when pay doesn't cover food, rent and health insurance. Geneva and Vaud also have a benefit for working parents, PC Familles.`,
+    nl: `Wat het kanton betaalt bij een laag loon. Steun voor de ziektepremie (Prämienverbilligung) gaat naar veel gezinnen met een gewoon inkomen. Bijstand (Sozialhilfe) vult aan als het loon niet genoeg is voor eten, huur en ziekteverzekering. Genève en Vaud hebben ook steun voor werkende ouders, PC Familles.`,
+    fr: `Ce que le canton paie quand le salaire est bas. Le subside pour la prime maladie va à beaucoup de familles aux revenus ordinaires. L'aide sociale complète un salaire qui ne couvre pas la nourriture, le loyer et l'assurance maladie. Genève et Vaud ont aussi une aide pour les parents qui travaillent, les PC Familles.`,
+  },
+  'tip.benM': {
+    en: `Worked out for a tenant with no savings, children aged 6 to 13 and an average health premium. You usually have to apply, and in most cantons assistance may have to be paid back later. Your health premium itself is not taken off your net pay on this page.`,
+    nl: `Berekend voor een huurder zonder spaargeld, met kinderen van 6 tot 13 jaar en een gemiddelde ziektepremie. Meestal moet je het zelf aanvragen, en in de meeste kantons moet je bijstand later soms terugbetalen. De ziektepremie zelf gaat op deze pagina niet van je nettoloon af.`,
+    fr: `Calculé pour un locataire sans épargne, avec des enfants de 6 à 13 ans et une prime maladie moyenne. Il faut en général faire une demande, et dans la plupart des cantons l'aide sociale peut devoir être remboursée plus tard. La prime maladie elle-même n'est pas retirée du salaire net sur cette page.`,
+  },
+  'tip.benNeed': {
+    en: `What the household needs, per month`,
+    nl: `Wat het gezin nodig heeft, per maand`,
+    fr: `Besoins du foyer, par mois`,
+  },
+  'tip.benCounted': {
+    en: `Pay and child allowance that count`,
+    nl: `Loon en kinderbijslag die meetellen`,
+    fr: `Salaire et allocations pris en compte`,
+  },
+  'tip.benMonth': {
+    en: `Benefits per month`,
+    nl: `Steun per maand`,
+    fr: `Aides par mois`,
+  },
+  'tip.benWithout': {
+    en: `What the household would get without your pay`,
+    nl: `Wat het gezin zonder jouw loon zou krijgen`,
+    fr: `Ce que le foyer toucherait sans votre salaire`,
+  },
+  'tip.benYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'tip.paToggle': {
+    en: `Counts the canton's help with the health premium, social assistance, and the family benefits of Geneva and Vaud. They aren't taxes, but they shrink when you earn more, so they work like one. Turn it off if you don't get them, for example because you have savings.`,
+    nl: `Telt de steun van het kanton voor de ziektepremie mee, de bijstand, en de gezinssteun van Genève en Vaud. Het zijn geen belastingen, maar ze krimpen als je meer verdient, dus ze werken wel zo. Zet het uit als je ze niet krijgt, bijvoorbeeld omdat je spaargeld hebt.`,
+    fr: `Compte le subside du canton pour la prime maladie, l'aide sociale et les PC Familles de Genève et Vaud. Ce ne sont pas des impôts, mais elles baissent quand vous gagnez plus et agissent donc comme tel. Désactivez-les si vous n'y avez pas droit, par exemple parce que vous avez de l'épargne.`,
+  },
+  'tip.rent': {
+    en: rent => `Only used for social assistance and family benefits, which pay more when the rent is higher. We assume ${rent} a month for your household, charges included. Low, average and high are Vaud's 2026 rent limits for its cheap, average and expensive towns, plus 10% for charges. Your town has its own limit.`,
+    nl: rent => `Alleen gebruikt voor de bijstand en de gezinssteun, die meer betalen bij een hogere huur. We gaan uit van ${rent} per maand voor je gezin, kosten inbegrepen. Laag, gemiddeld en hoog zijn de huurgrenzen van 2026 in Vaud voor goedkope, gemiddelde en dure gemeenten, plus 10% kosten. Je eigen gemeente heeft een eigen grens.`,
+    fr: rent => `Utilisé seulement pour l'aide sociale et les PC Familles, plus élevées quand le loyer est cher. Nous supposons ${rent} par mois pour votre foyer, charges comprises. Bas, moyens et élevés sont les plafonds de loyer 2026 du canton de Vaud pour ses communes bon marché, moyennes et chères, plus 10% de charges. Votre commune a son propre plafond.`,
+  },
+  'noBen.both': {
+    en: canton => `${canton}: no benefits are counted. We couldn't read this canton's income limits for the premium subsidy, nor its current rules for social assistance. Real net pay at low incomes is higher than shown, and a raise is worth less.`,
+    nl: canton => `${canton}: er is geen steun meegeteld. We konden de inkomensgrenzen voor de premiesteun van dit kanton niet lezen, en ook niet de huidige regels voor de bijstand. In werkelijkheid hou je bij een laag inkomen meer over, en levert opslag minder op.`,
+    fr: canton => `${canton} : aucune aide n'est comptée. Nous n'avons pas pu lire les limites de revenu du subside maladie de ce canton, ni ses règles actuelles d'aide sociale. À bas revenu, le net réel est plus élevé que montré, et une hausse rapporte moins.`,
+  },
+  'noBen.aid': {
+    en: canton => `${canton}: social assistance is not counted, because we couldn't confirm how much of your pay this canton lets you keep. The help with the health premium is counted.`,
+    nl: canton => `${canton}: de bijstand is niet meegeteld, omdat we niet konden bevestigen hoeveel van je loon je er in dit kanton van mag houden. De steun voor de ziektepremie telt wel mee.`,
+    fr: canton => `${canton} : l'aide sociale n'est pas comptée, car nous n'avons pas pu confirmer quelle part du salaire ce canton vous laisse. Le subside pour la prime maladie est compté.`,
+  },
+  'noBenShort.both': {
+    en: `benefits not counted here`,
+    nl: `steun hier niet meegeteld`,
+    fr: `aides non comptées ici`,
+  },
+  'noBenShort.aid': {
+    en: `social assistance not counted here`,
+    nl: `bijstand hier niet meegeteld`,
+    fr: `aide sociale non comptée ici`,
+  },
   'tip.kz': {
     en: (canton, a, b, min) => `${canton} pays ${a} a month per child (${b} from the third child), to a parent who earns at least ${min} a year. It is taxed as income. Here children are under 12; older ones in training get more.`,
     nl: (canton, a, b, min) => `${canton} betaalt ${a} per maand per kind (${b} vanaf het derde kind), aan een ouder die minstens ${min} per jaar verdient. Het wordt belast als inkomen. Hier zijn de kinderen jonger dan 12; oudere kinderen in opleiding krijgen meer.`,
@@ -613,9 +798,9 @@ window.TAX_STRINGS = {
     fr: `Certaines choses ont une TVA plus basse : 2,6% (alimentation, livres, médicaments) ou 3,8% (hôtels). Le loyer et l'assurance maladie n'en ont pas. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What's left over the year${calc}. Gross − social insurance − pension fund − federal, cantonal, communal and church tax, + child allowances.`,
-    nl: calc => `Wat er over het jaar overblijft${calc}. Bruto − sociale verzekering − pensioenfonds − federale, kantonnale, gemeentelijke en kerkbelasting, + kinderbijslag.`,
-    fr: calc => `Ce qui reste sur l'année${calc}. Brut − assurances sociales − caisse de pension − impôts fédéral, cantonal, communal et ecclésiastique, + allocations familiales.`,
+    en: calc => `What's left over the year${calc}. Gross − social insurance − pension fund − federal, cantonal, communal and church tax, + child allowances, + benefits for low incomes if you count them.`,
+    nl: calc => `Wat er over het jaar overblijft${calc}. Bruto − sociale verzekering − pensioenfonds − federale, kantonnale, gemeentelijke en kerkbelasting, + kinderbijslag, + steun voor lage inkomens als je die meetelt.`,
+    fr: calc => `Ce qui reste sur l'année${calc}. Brut − assurances sociales − caisse de pension − impôts fédéral, cantonal, communal et ecclésiastique, + allocations familiales, + aides aux bas revenus si vous les comptez.`,
   },
 
   // Reference
@@ -739,46 +924,72 @@ window.TAX_STRINGS = {
       `Versées par l'employeur d'un parent qui gagne au moins <span class="num">7 560 CHF</span> par an. Dans un couple où l'autre parent peut les toucher, votre salaire n'y change rien.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `8 · Benefits for low incomes`, li: [
+      `Help with the health premium: each canton has its own rule. Most pay a set premium minus a share of your income, for example <span class="num">11%</span> of a couple's taxable income in Zurich. Others pay fixed amounts by income group (Bern, Basel-Stadt, Geneva, Jura, Thurgau, Valais).`,
+      `Children often get at least <span class="num">80%</span> of a set premium until the family's income reaches a limit, for example <span class="num">CHF 70,500</span> in Zurich. Zurich then takes back <span class="num">60%</span> of each extra franc.`,
+      `Social assistance: <span class="num">CHF 1,061</span> a month for one person, <span class="num">CHF 1,624</span> for two, <span class="num">CHF 1,974</span> for three and <span class="num">CHF 2,271</span> for four, + rent, + health premium, minus your net pay and child allowance. Bern, Fribourg, Geneva and St. Gallen use lower amounts, Vaud higher ones.`,
+      `Part of each pay isn't counted: for a full-time job, <span class="num">CHF 400</span> a month in Zurich, <span class="num">CHF 500</span> in Lucerne, <span class="num">CHF 600</span> in Bern and Zug. Geneva leaves out <span class="num">CHF 300</span> and <span class="num">15%</span> of the rest.`,
+      `Family benefit in Geneva: need of <span class="num">CHF 27,497</span> a year × <span class="num">1.86</span> for three people or <span class="num">2.19</span> for four, + rent, + health premiums, minus all pay. In Vaud, <span class="num">12%</span> of pay above a threshold isn't counted, and families without a child under 6 get at most <span class="num">CHF 11,630</span> (couple) or <span class="num">CHF 16,888</span> (single parent) with two children.`,
+    ] },
+    nl: { h: `8 · Steun voor lage inkomens`, li: [
+      `Steun voor de ziektepremie: elk kanton heeft een eigen regel. De meeste betalen een vaste premie min een deel van je inkomen, bijvoorbeeld <span class="num">11%</span> van het belastbaar inkomen van een koppel in Zürich. Andere betalen vaste bedragen per inkomensgroep (Bern, Basel-Stadt, Genève, Jura, Thurgau, Wallis).`,
+      `Kinderen krijgen vaak minstens <span class="num">80%</span> van een vaste premie tot het gezinsinkomen een grens bereikt, bijvoorbeeld <span class="num">CHF 70.500</span> in Zürich. Daarna neemt Zürich <span class="num">60%</span> van elke extra frank terug.`,
+      `Bijstand: <span class="num">CHF 1.061</span> per maand voor één persoon, <span class="num">CHF 1.624</span> voor twee, <span class="num">CHF 1.974</span> voor drie en <span class="num">CHF 2.271</span> voor vier, + huur, + ziektepremie, min je nettoloon en kinderbijslag. Bern, Fribourg, Genève en Sankt Gallen gebruiken lagere bedragen, Vaud hogere.`,
+      `Een deel van elk loon telt niet mee: voor een voltijdse baan <span class="num">CHF 400</span> per maand in Zürich, <span class="num">CHF 500</span> in Luzern, <span class="num">CHF 600</span> in Bern en Zug. Genève laat <span class="num">CHF 300</span> en <span class="num">15%</span> van de rest buiten beschouwing.`,
+      `Gezinssteun in Genève: een behoefte van <span class="num">CHF 27.497</span> per jaar × <span class="num">1,86</span> voor drie personen of <span class="num">2,19</span> voor vier, + huur, + ziektepremies, min al het loon. In Vaud telt <span class="num">12%</span> van het loon boven een drempel niet mee, en krijgt een gezin zonder kind onder 6 met twee kinderen hoogstens <span class="num">CHF 11.630</span> (koppel) of <span class="num">CHF 16.888</span> (alleenstaande ouder).`,
+    ] },
+    fr: { h: `8 · Aides aux bas revenus`, li: [
+      `Subside pour la prime maladie : chaque canton a sa règle. La plupart paient une prime fixe moins une part de votre revenu, par exemple <span class="num">11%</span> du revenu imposable d'un couple à Zurich. D'autres paient des montants fixes par groupe de revenu (Berne, Bâle-Ville, Genève, Jura, Thurgovie, Valais).`,
+      `Les enfants touchent souvent au moins <span class="num">80%</span> d'une prime fixe jusqu'à une limite de revenu familial, par exemple <span class="num">70 500 CHF</span> à Zurich. Au-delà, Zurich reprend <span class="num">60%</span> de chaque franc en plus.`,
+      `Aide sociale : <span class="num">1 061 CHF</span> par mois pour une personne, <span class="num">1 624 CHF</span> pour deux, <span class="num">1 974 CHF</span> pour trois et <span class="num">2 271 CHF</span> pour quatre, + loyer, + prime maladie, moins le salaire net et les allocations familiales. Berne, Fribourg, Genève et Saint-Gall appliquent des montants plus bas, Vaud des montants plus élevés.`,
+      `Une partie de chaque salaire ne compte pas : pour un plein temps, <span class="num">400 CHF</span> par mois à Zurich, <span class="num">500 CHF</span> à Lucerne, <span class="num">600 CHF</span> à Berne et à Zoug. Genève laisse de côté <span class="num">300 CHF</span> et <span class="num">15%</span> du reste.`,
+      `PC Familles à Genève : besoins de <span class="num">27 497 CHF</span> par an × <span class="num">1,86</span> pour trois personnes ou <span class="num">2,19</span> pour quatre, + loyer, + primes maladie, moins tous les salaires. Dans le canton de Vaud, <span class="num">12%</span> du salaire au-dessus d'un seuil ne compte pas, et une famille sans enfant de moins de 6 ans touche au plus <span class="num">11 630 CHF</span> (couple) ou <span class="num">16 888 CHF</span> (parent seul) avec deux enfants.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `8 · VAT on spending`, li: [
+    en: { h: `9 · VAT on spending`, li: [
       `VAT is the tax included in shop prices. Normal rate <span class="num">8.1%</span>. We act as if you spend all your net pay. Use the slider for other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 8.1% that's 8.1 / 108.1 = <span class="num">7.49%</span> of what you pay.`,
     ] },
-    nl: { h: `8 · Btw op uitgaven`, li: [
+    nl: { h: `9 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">8,1%</span>. We doen alsof je je hele nettoloon uitgeeft. Gebruik de schuifregelaar voor andere tarieven.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 8,1% is dat 8,1 / 108,1 = <span class="num">7,49%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `8 · TVA sur les dépenses`, li: [
+    fr: { h: `9 · TVA sur les dépenses`, li: [
       `La TVA est l'impôt compris dans les prix en magasin. Taux normal <span class="num">8,1%</span>. Nous faisons comme si vous dépensiez tout votre salaire net. Le curseur montre d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 8,1%, cela fait 8,1 / 108,1 = <span class="num">7,49%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Federal Council and parliament`, li: [
+    en: { h: `10 · Federal Council and parliament`, li: [
       `Federal Councillor: <span class="num">CHF 478,166</span> a year from 2026, taxed like a salary, pays AHV and unemployment, no pension fund; <span class="num">CHF 30,000</span> for expenses with no tax (President <span class="num">+CHF 12,000</span>).`,
       `Parliament, 2023 averages: National Council <span class="num">CHF 76,138</span> taxed + <span class="num">CHF 61,782</span> not taxed; Council of States <span class="num">CHF 89,023</span> + <span class="num">CHF 66,584</span>.`,
     ] },
-    nl: { h: `9 · Bondsraad en parlement`, li: [
+    nl: { h: `10 · Bondsraad en parlement`, li: [
       `Bondsraadslid: <span class="num">CHF 478.166</span> per jaar vanaf 2026, belast als loon, betaalt AHV en werkloosheid, geen pensioenfonds; <span class="num">CHF 30.000</span> voor onkosten zonder belasting (president <span class="num">+CHF 12.000</span>).`,
       `Parlement, gemiddelden 2023: Nationale Raad <span class="num">CHF 76.138</span> belast + <span class="num">CHF 61.782</span> onbelast; Kantonsraad <span class="num">CHF 89.023</span> + <span class="num">CHF 66.584</span>.`,
     ] },
-    fr: { h: `9 · Conseil fédéral et Parlement`, li: [
+    fr: { h: `10 · Conseil fédéral et Parlement`, li: [
       `Conseiller fédéral : <span class="num">478 166 CHF</span> par an dès 2026, imposés comme un salaire, paie l'AVS et le chômage, pas de caisse de pension ; <span class="num">30 000 CHF</span> pour frais sans impôt (président <span class="num">+12 000 CHF</span>).`,
       `Parlement, moyennes 2023 : Conseil national <span class="num">76 138 CHF</span> imposés + <span class="num">61 782 CHF</span> non imposés ; Conseil des États <span class="num">89 023 CHF</span> + <span class="num">66 584 CHF</span>.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Health insurance (required, but each person buys their own), work accident insurance, insurance for sick pay, the AHV office's fees, pension fund payments above the minimum by law, private pension savings (3rd pillar), deductions for travel to work, meals and childcare, and the tax on wealth.`,
+      `Health insurance (required, but each person buys their own; the canton's help with it is counted), work accident insurance, insurance for sick pay, the AHV office's fees, pension fund payments above the minimum by law, private pension savings (3rd pillar), deductions for travel to work, meals and childcare, and the tax on wealth.`,
       `Tax taken from the pay of foreign workers without a C permit (over a year it adds up to the same totals). We assume your employer is in the same canton as you for child allowances.`,
+      `Also linked to your pay, but not worked out: childcare fees (in the city of Zurich, from CHF 12 to CHF 120 a day depending on income), rent help in Basel-Stadt and Geneva, and extra benefits for families in Ticino and Solothurn.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Ziekteverzekering (verplicht, maar iedereen sluit ze zelf af), verzekering tegen arbeidsongevallen, verzekering voor loon bij ziekte, de kosten van de AHV-kas, pensioenfondsstortingen boven het wettelijke minimum, privé-pensioensparen (3e pijler), aftrek voor woon-werkverkeer, maaltijden en kinderopvang, en de vermogensbelasting.`,
+      `Ziekteverzekering (verplicht, maar iedereen sluit ze zelf af; de steun van het kanton telt wel mee), verzekering tegen arbeidsongevallen, verzekering voor loon bij ziekte, de kosten van de AHV-kas, pensioenfondsstortingen boven het wettelijke minimum, privé-pensioensparen (3e pijler), aftrek voor woon-werkverkeer, maaltijden en kinderopvang, en de vermogensbelasting.`,
       `Belasting die van het loon afgaat bij buitenlandse werknemers zonder C-vergunning (over een jaar komt die op dezelfde totalen uit). We gaan ervan uit dat je werkgever in hetzelfde kanton zit als jij voor de kinderbijslag.`,
+      `Hangt ook af van je loon, maar is niet berekend: kosten voor kinderopvang (in de stad Zürich van CHF 12 tot CHF 120 per dag naargelang het inkomen), huursteun in Basel-Stadt en Genève, en extra gezinssteun in Ticino en Solothurn.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Assurance maladie (obligatoire, mais chacun prend la sienne), assurance accidents du travail, assurance perte de gain maladie, frais de la caisse AVS, versements à la caisse de pension au-delà du minimum légal, épargne retraite privée (3e pilier), déductions pour trajets, repas et garde d'enfants, et l'impôt sur la fortune.`,
+      `Assurance maladie (obligatoire, mais chacun prend la sienne ; l'aide du canton pour la payer est comptée), assurance accidents du travail, assurance perte de gain maladie, frais de la caisse AVS, versements à la caisse de pension au-delà du minimum légal, épargne retraite privée (3e pilier), déductions pour trajets, repas et garde d'enfants, et l'impôt sur la fortune.`,
       `Impôt retenu sur la paie des travailleurs étrangers sans permis C (sur l'année, il revient aux mêmes totaux). Nous supposons que votre employeur est dans le même canton que vous pour les allocations familiales.`,
+      `Dépendent aussi du salaire, mais ne sont pas calculés : les frais de garde (en ville de Zurich, de 12 à 120 CHF par jour selon le revenu), les aides au loyer de Bâle-Ville et de Genève, et les aides aux familles du Tessin et de Soleure.`,
     ] },
   },
   inheritLink: {
@@ -792,6 +1003,15 @@ window.TAX_STRINGS = {
     fr: `Ceci n'est qu'une estimation indicative. Seul votre bordereau d'impôt fait foi.`,
   },
   'src.estv': { en: `ESTV tax calculator and tax data 2026`, nl: `ESTV-belastingrekenmodule en belastinggegevens 2026`, fr: `Calculateur et données fiscales de l'AFC 2026` },
+  'src.ipv': { en: `Cantonal health directors (GDK): premium subsidies 2026, all cantons`, nl: `Kantonnale gezondheidsdirecteurs (GDK): premiesteun 2026, alle kantons`, fr: `Directeurs cantonaux de la santé (CDS) : réduction des primes 2026, tous les cantons` },
+  'src.ipvZh': { en: `Zurich: government decision on premium subsidies 2026`, nl: `Zürich: regeringsbesluit over de premiesteun 2026`, fr: `Zurich : décision du gouvernement sur les réductions de primes 2026` },
+  'src.aidZh': { en: `Zurich: part of pay kept on assistance`, nl: `Zürich: deel van het loon dat je bij bijstand houdt`, fr: `Zurich : part du salaire gardée à l'aide sociale` },
+  'src.ipvAg': { en: `Aargau: premium subsidy figures 2026`, nl: `Aargau: cijfers van de premiesteun 2026`, fr: `Argovie : chiffres de la réduction des primes 2026` },
+  'src.skos': { en: `SKOS guidelines on social assistance`, nl: `SKOS-richtlijnen voor de bijstand`, fr: `Normes CSIAS sur l'aide sociale` },
+  'src.ri': { en: `Vaud: assistance amounts and rent limits 2026`, nl: `Vaud: bedragen en huurgrenzen van de bijstand 2026`, fr: `Vaud : barème RI et loyers 2026` },
+  'src.famVd': { en: `Vaud: PC Familles 2026`, nl: `Vaud: PC Familles 2026`, fr: `Vaud : PC Familles 2026` },
+  'src.aidGe': { en: `Geneva: assistance rules (RASLP)`, nl: `Genève: regels voor de bijstand (RASLP)`, fr: `Genève : règlement sur l'aide sociale (RASLP)` },
+  'src.famGe': { en: `Geneva: PC Familles rules (RPCFam)`, nl: `Genève: regels voor PC Familles (RPCFam)`, fr: `Genève : règlement des PC Familles (RPCFam)` },
   'src.ahv': { en: `AHV/IV leaflet 2.01: contributions`, nl: `AHV/IV-memo 2.01: bijdragen`, fr: `Mémento AVS/AI 2.01 : cotisations` },
   'src.ahvSelf': { en: `AHV/IV leaflet 2.02: self-employed contributions`, nl: `AHV/IV-memo 2.02: bijdragen van zelfstandigen`, fr: `Mémento AVS/AI 2.02 : cotisations des indépendants` },
   'src.reform': { en: `ESTV: individual taxation`, nl: `ESTV: individuele belasting`, fr: `AFC : imposition individuelle` },
@@ -834,6 +1054,46 @@ window.TAX_STRINGS = {
   },
   'gap.premiums': { en: `Insurance premium deduction: the federal tax office assumes CHF 4,560 a year per adult and CHF 1,200 per child, limited by the canton. Your real premiums may be different.`, nl: `Aftrek voor verzekeringspremies: de federale belastingdienst gaat uit van CHF 4.560 per jaar per volwassene en CHF 1.200 per kind, beperkt door het kanton. Je echte premies kunnen anders zijn.`, fr: `Déduction des primes d'assurance : l'administration fiscale fédérale suppose CHF 4 560 par an par adulte et CHF 1 200 par enfant, limités par le canton. Vos vraies primes peuvent être différentes.` },
   'gap.rent': { en: `Rent deductions in Vaud and Zug: we guess your rent is a quarter of your net pay, as the federal tax office does.`, nl: `Huuraftrek in Vaud en Zug: we schatten je huur op een kwart van je nettoloon, zoals de federale belastingdienst doet.`, fr: `Déductions de loyer de Vaud et Zoug : nous estimons votre loyer au quart du salaire net, comme l'administration fiscale fédérale.` },
+  'gap.benSimple': {
+    en: `Benefits: worked out for a tenant with no savings, children aged 6 to 13, adults of 26 or older, and more than 5 years in the canton. Savings above a limit end them. Not everyone who can get them applies.`,
+    nl: `Steun: berekend voor een huurder zonder spaargeld, met kinderen van 6 tot 13 jaar, volwassenen van 26 of ouder, die al meer dan 5 jaar in het kanton wonen. Boven een bepaald spaarbedrag vervalt de steun. Niet iedereen die er recht op heeft, vraagt ze aan.`,
+    fr: `Aides : calculées pour un locataire sans épargne, avec des enfants de 6 à 13 ans, des adultes de 26 ans ou plus, et plus de 5 ans dans le canton. Au-delà d'une certaine épargne, elles s'arrêtent. Tous les ayants droit ne les demandent pas.`,
+  },
+  'gap.benIncome': {
+    en: `Help with the health premium: cantons use a tax return from 1 to 3 years ago (Zurich uses the year itself). We use this year's pay. Each canton defines income its own way; we rebuild it from the deductions on this page, so the pay where a step falls can be off by about 5%.`,
+    nl: `Steun voor de ziektepremie: kantons gebruiken een belastingaangifte van 1 tot 3 jaar geleden (Zürich het jaar zelf). Wij gebruiken het loon van dit jaar. Elk kanton telt het inkomen op zijn eigen manier; we bouwen dat na met de aftrekposten van deze pagina, dus het loon waarbij een stap valt, kan er zo'n 5% naast zitten.`,
+    fr: `Subside maladie : les cantons utilisent une taxation d'il y a 1 à 3 ans (Zurich, l'année même). Nous utilisons le salaire de cette année. Chaque canton définit le revenu à sa façon ; nous le reconstituons avec les déductions de cette page, le salaire où tombe un palier peut donc varier d'environ 5%.`,
+  },
+  'gap.benRegion': {
+    en: `Health premiums and subsidies are those of the canton's most expensive premium region, whatever town you pick. In Bern, Zurich, Fribourg, Graubünden, Lucerne, St. Gallen, Schaffhausen, Vaud and Valais, other towns get up to about 20% less.`,
+    nl: `Ziektepremies en premiesteun zijn die van de duurste premieregio van het kanton, welke gemeente je ook kiest. In Bern, Zürich, Fribourg, Graubünden, Luzern, Sankt Gallen, Schaffhausen, Vaud en Wallis krijgen andere gemeenten tot zo'n 20% minder.`,
+    fr: `Primes et subsides sont ceux de la région de primes la plus chère du canton, quelle que soit la commune. À Berne, Zurich, Fribourg, aux Grisons, à Lucerne, Saint-Gall, Schaffhouse, dans le canton de Vaud et en Valais, les autres communes reçoivent jusqu'à environ 20% de moins.`,
+  },
+  'gap.benRent': {
+    en: `Rents for social assistance: we use Vaud's three rent levels in every canton. Only Geneva's and Ticino's own limits are applied on top. Every other town sets its own limit, which moves the end of the assistance zone.`,
+    nl: `Huur voor de bijstand: we gebruiken de drie huurniveaus van Vaud in elk kanton. Alleen de eigen grenzen van Genève en Ticino komen er nog bij. Elke andere gemeente bepaalt haar eigen grens, en die verschuift het einde van de bijstandszone.`,
+    fr: `Loyers pour l'aide sociale : nous utilisons les trois niveaux vaudois dans tous les cantons. Seuls les plafonds propres à Genève et au Tessin s'y ajoutent. Ailleurs, chaque commune fixe le sien, ce qui déplace la fin de la zone d'aide sociale.`,
+  },
+  'gap.benAid': {
+    en: `Social assistance: the part of pay you keep depends on your working hours. We count CHF 4,262 a month or more as a full-time job, and less in proportion. The zone shows someone already on assistance; to get in, most cantons ask that your pay doesn't cover the need at all, without that part. Income tax is not refunded by assistance here. St. Gallen's and Jura's figures come from texts older than 2026.`,
+    nl: `Bijstand: het deel van je loon dat je mag houden, hangt af van je werkuren. We tellen CHF 4.262 per maand of meer als voltijds werk, en minder naar verhouding. De zone toont iemand die al bijstand krijgt; om erin te komen, vragen de meeste kantons dat je loon de behoefte niet dekt, zonder dat deel. De inkomstenbelasting wordt hier niet door de bijstand terugbetaald. De cijfers van Sankt Gallen en Jura komen uit teksten van voor 2026.`,
+    fr: `Aide sociale : la part du salaire que vous gardez dépend de vos heures de travail. Nous comptons 4 262 CHF par mois ou plus comme un plein temps, et moins en proportion. La zone montre une personne déjà à l'aide sociale ; pour y entrer, la plupart des cantons exigent que le salaire ne couvre pas les besoins, sans cette part. L'impôt n'est pas remboursé par l'aide sociale ici. Les chiffres de Saint-Gall et du Jura viennent de textes antérieurs à 2026.`,
+  },
+  'gap.benOut': {
+    en: `What a household without any pay would get is not counted as something your job takes away. In a couple where both work, your share is what the benefits are with your pay minus what they would be without it.`,
+    nl: `Wat een gezin zonder enig loon zou krijgen, telt niet als iets dat je baan je afneemt. In een koppel met twee lonen is jouw deel de steun met jouw loon min de steun zonder.`,
+    fr: `Ce que toucherait un foyer sans aucun salaire n'est pas compté comme une perte due à votre emploi. Dans un couple où les deux travaillent, votre part est la différence entre les aides avec et sans votre salaire.`,
+  },
+  'gap.benNone': {
+    en: `No benefits at all are counted in Neuchâtel: the canton's site could not be read for its income limits. No social assistance is counted in Appenzell Innerrhoden, Appenzell Ausserrhoden, Glarus, Nidwalden, Obwalden, Schwyz, Solothurn and Valais: we couldn't confirm the part of pay they let you keep.`,
+    nl: `In Neuchâtel is geen enkele steun meegeteld: de site van het kanton was niet te lezen voor de inkomensgrenzen. In Appenzell Innerrhoden, Appenzell Ausserrhoden, Glarus, Nidwalden, Obwalden, Schwyz, Solothurn en Wallis is geen bijstand meegeteld: we konden niet bevestigen welk deel van je loon je daar mag houden.`,
+    fr: `Aucune aide n'est comptée à Neuchâtel : le site du canton n'a pas pu être lu pour les limites de revenu. L'aide sociale n'est pas comptée en Appenzell Rhodes-Intérieures et Rhodes-Extérieures, à Glaris, Nidwald, Obwald, Schwytz, Soleure et en Valais : nous n'avons pas pu confirmer la part du salaire que ces cantons vous laissent.`,
+  },
+  'gap.benLeft': {
+    en: `Family benefits: Geneva's need employees, so a freelancer gets assistance instead. In Vaud, families with a child under 6 can get up to CHF 40,919 a year (couple with two children), far more than shown. Schwyz keeps helping children above the limit used here, by an amount we didn't find. Appenzell Innerrhoden's income is taken as taxable income.`,
+    nl: `Gezinssteun: die van Genève is alleen voor werknemers, dus een zelfstandige krijgt er bijstand. In Vaud kan een gezin met een kind onder 6 tot CHF 40.919 per jaar krijgen (koppel met twee kinderen), veel meer dan getoond. Schwyz blijft kinderen steunen boven de grens die we gebruiken, met een bedrag dat we niet vonden. Voor Appenzell Innerrhoden nemen we het belastbaar inkomen.`,
+    fr: `Aides aux familles : celle de Genève est réservée aux salariés, un indépendant y touche donc l'aide sociale. Dans le canton de Vaud, une famille avec un enfant de moins de 6 ans peut toucher jusqu'à 40 919 CHF par an (couple avec deux enfants), bien plus que montré. Schwytz continue d'aider les enfants au-dessus de la limite utilisée ici, d'un montant que nous n'avons pas trouvé. Pour Appenzell Rhodes-Intérieures, nous prenons le revenu imposable.`,
+  },
   'gap.perHead': { en: `Small fixed taxes per person (CHF 24 to 100 in some cantons) are owed with or without your work, so they don't show in your share.`, nl: `Kleine vaste belastingen per persoon (CHF 24 tot 100 in sommige kantons) zijn verschuldigd met of zonder je werk, dus ze staan niet in jouw deel.`, fr: `Les petits impôts fixes par personne (CHF 24 à 100 dans certains cantons) sont dus avec ou sans votre travail, ils n'apparaissent donc pas dans votre part.` },
   'gap.church': { en: `Church tax uses your town's Roman Catholic rate. The Reformed rate can be a little different.`, nl: `De kerkbelasting gebruikt het rooms-katholieke tarief van je gemeente. Het hervormde tarief kan iets anders zijn.`, fr: `L'impôt ecclésiastique utilise le taux catholique romain de votre commune. Le taux réformé peut être un peu différent.` },
   'gap.flBase': { en: `Freelancer: sole proprietor with no business expenses, no accident insurance and no pension fund. All three are your choice, and all three would lower your tax. A private pension (3rd pillar) would too, up to CHF 36,288 a year.`, nl: `Zelfstandige: eenmanszaak zonder beroepskosten, zonder ongevallenverzekering en zonder pensioenfonds. Alle drie kies je zelf, en alle drie zouden je belasting verlagen. Een privépensioen (3e pijler) ook, tot CHF 36.288 per jaar.`, fr: `Indépendant : raison individuelle sans frais professionnels, sans assurance accidents ni caisse de pension. Les trois sont votre choix, et les trois réduiraient votre impôt. Un pilier 3a aussi, jusqu'à 36 288 CHF par an.` },

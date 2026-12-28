@@ -341,9 +341,9 @@ window.TAX_STRINGS = {
     fr: `Votre chiffre d'affaires moins votre CASS. Ce montant fixe à la fois votre impôt sur le revenu et votre palier de CASS.`,
   },
   'f.tip.net': {
-    en: `What is left of your turnover after CASS and income tax.`,
-    nl: `Wat er van je omzet overblijft na CASS en inkomstenbelasting.`,
-    fr: `Ce qui reste de votre chiffre d'affaires après la CASS et l'impôt sur le revenu.`,
+    en: `What is left of your turnover after CASS and income tax, plus the family benefit if you count it.`,
+    nl: `Wat er van je omzet overblijft na CASS en inkomstenbelasting, plus de gezinsbijslag als je die meetelt.`,
+    fr: `Ce qui reste de votre chiffre d'affaires après la CASS et l'impôt sur le revenu, plus l'allocation familiale si vous la comptez.`,
   },
   'tip.sf': {
     en: avg => `You pay 22% yourself: 10% for health and sick pay, 12% for your pension. It is not worked out on what you invoice but on a share of last year's average salary in Andorra, ${avg} a month. Your net business income decides which share.`,
@@ -488,9 +488,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation, l'eau et les livres ne sont taxés qu'à 1%, la santé et l'enseignement à 0%. Pour la plupart des gens, le vrai montant est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `The money that reaches your bank account over the year${calc}. It is gross pay minus CASS minus income tax, after the child reduction. In Andorra, most of the income tax is settled once a year, with the tax return.`,
-    nl: calc => `Het geld dat over het jaar op je rekening komt${calc}. Het is brutoloon min CASS min inkomstenbelasting, na de aftrek voor kinderen. In Andorra wordt de inkomstenbelasting grotendeels één keer per jaar geregeld, met de aangifte.`,
-    fr: calc => `L'argent qui arrive sur votre compte sur l'année${calc}. C'est le brut moins la CASS moins l'impôt sur le revenu, après la réduction pour enfants. En Andorre, l'impôt sur le revenu se règle surtout une fois par an, avec la déclaration.`,
+    en: calc => `The money that reaches your bank account over the year${calc}. It is gross pay minus CASS minus income tax, after the child reduction, plus the family benefit if you count it. In Andorra, most of the income tax is settled once a year, with the tax return.`,
+    nl: calc => `Het geld dat over het jaar op je rekening komt${calc}. Het is brutoloon min CASS min inkomstenbelasting, na de aftrek voor kinderen, plus de gezinsbijslag als je die meetelt. In Andorra wordt de inkomstenbelasting grotendeels één keer per jaar geregeld, met de aangifte.`,
+    fr: calc => `L'argent qui arrive sur votre compte sur l'année${calc}. C'est le brut moins la CASS moins l'impôt sur le revenu, après la réduction pour enfants, plus l'allocation familiale si vous la comptez. En Andorre, l'impôt sur le revenu se règle surtout une fois par an, avec la déclaration.`,
   },
 
   // Rules used
@@ -552,15 +552,15 @@ window.TAX_STRINGS = {
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Tax cuts for: parents over 65 you support, buying or renting your main home (50% up to 5,000 €), pension savings plans (up to 5,000 €), gifts to charity, and disability. Tax on savings income (first 3,000 € tax-free, then 10%). The special rules for cross-border and seasonal workers. The extra CASS paid below the minimum wage. Social benefits.`,
+      `Tax cuts for: parents over 65 you support, buying or renting your main home (50% up to 5,000 €), pension savings plans (up to 5,000 €), gifts to charity, and disability. Tax on savings income (first 3,000 € tax-free, then 10%). The special rules for cross-border and seasonal workers. The extra CASS paid below the minimum wage. Rent help, one-off help and other social benefits, except the family benefit per child.`,
       `Amounts are the final tax for the whole year, as in the yearly tax return, assuming the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Belastingverminderingen voor: ouders boven 65 die je onderhoudt, het kopen of huren van je hoofdwoning (50% tot 5.000 €), pensioenspaarplannen (tot 5.000 €), giften aan goede doelen en handicap. Belasting op spaarinkomsten (eerste 3.000 € vrij, daarna 10%). De aparte regels voor grens- en seizoenarbeiders. De extra CASS onder het minimumloon. Sociale uitkeringen.`,
+      `Belastingverminderingen voor: ouders boven 65 die je onderhoudt, het kopen of huren van je hoofdwoning (50% tot 5.000 €), pensioenspaarplannen (tot 5.000 €), giften aan goede doelen en handicap. Belasting op spaarinkomsten (eerste 3.000 € vrij, daarna 10%). De aparte regels voor grens- en seizoenarbeiders. De extra CASS onder het minimumloon. Huursteun, eenmalige hulp en andere sociale uitkeringen, behalve de gezinsbijslag per kind.`,
       `De bedragen zijn de uiteindelijke belasting voor het hele jaar, zoals in de jaarlijkse aangifte, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les réductions d'impôt pour : parents de plus de 65 ans à votre charge, achat ou location de votre résidence principale (50% jusqu'à 5 000 €), plans d'épargne retraite (jusqu'à 5 000 €), dons et handicap. L'impôt sur les revenus de l'épargne (3 000 € non imposés, puis 10%). Les règles à part des travailleurs frontaliers et saisonniers. Le complément de CASS sous le salaire minimum. Les aides sociales.`,
+      `Les réductions d'impôt pour : parents de plus de 65 ans à votre charge, achat ou location de votre résidence principale (50% jusqu'à 5 000 €), plans d'épargne retraite (jusqu'à 5 000 €), dons et handicap. L'impôt sur les revenus de l'épargne (3 000 € non imposés, puis 10%). Les règles à part des travailleurs frontaliers et saisonniers. Le complément de CASS sous le salaire minimum. L'aide au loyer, les aides ponctuelles et les autres aides sociales, sauf l'allocation familiale par enfant.`,
       `Les montants sont l'impôt final de toute l'année, comme dans la déclaration annuelle, avec le même salaire chaque mois.`,
     ] },
   },
@@ -677,8 +677,94 @@ window.TAX_STRINGS = {
     fr: `La paie du parlement vient du tableau de 2025, le dernier publié. Nous supposons que ses membres paient la CASS et l'impôt comme des salariés.`,
   },
   'gap.notIncl': {
-    en: `Some things are left out: other tax cuts, tax on savings, cross-border and seasonal workers, the extra CASS below the minimum wage, and social benefits. See "What's not included".`,
-    nl: `Een paar dingen zijn weggelaten: andere belastingverminderingen, belasting op spaargeld, grens- en seizoenarbeiders, de extra CASS onder het minimumloon en sociale uitkeringen. Zie "Wat niet is meegerekend".`,
-    fr: `Certaines choses sont laissées de côté : les autres réductions d'impôt, l'impôt sur l'épargne, les travailleurs frontaliers et saisonniers, le complément de CASS sous le salaire minimum et les aides sociales. Voir « Ce qui n'est pas inclus ».`,
+    en: `Some things are left out: other tax cuts, tax on savings, cross-border and seasonal workers, the extra CASS below the minimum wage, and most social benefits. See "What's not included".`,
+    nl: `Een paar dingen zijn weggelaten: andere belastingverminderingen, belasting op spaargeld, grens- en seizoenarbeiders, de extra CASS onder het minimumloon en de meeste sociale uitkeringen. Zie "Wat niet is meegerekend".`,
+    fr: `Certaines choses sont laissées de côté : les autres réductions d'impôt, l'impôt sur l'épargne, les travailleurs frontaliers et saisonniers, le complément de CASS sous le salaire minimum et la plupart des aides sociales. Voir « Ce qui n'est pas inclus ».`,
   },
+
+  // Family benefit
+  'comp.ben': {
+    en: `Family benefit`,
+    nl: `Gezinsbijslag`,
+    fr: `Allocation familiale`,
+  },
+  benReceived: {
+    en: `+ Family benefit, paid to the household`,
+    nl: `+ Gezinsbijslag, betaald aan het gezin`,
+    fr: `+ Allocation familiale, versée au foyer`,
+  },
+  benLost: {
+    en: `Family benefit your pay costs the household`,
+    nl: `Gezinsbijslag die je loon het gezin kost`,
+    fr: `Allocation familiale que votre salaire fait perdre au foyer`,
+  },
+  includePa: {
+    en: `Count the family benefit for children`,
+    nl: `Gezinsbijslag voor kinderen meetellen`,
+    fr: `Compter l'allocation familiale pour enfants`,
+  },
+  'tip.paToggle': {
+    en: `Counts the monthly benefit Andorra pays per child to families under an income limit. Turn it off if you don't get it, for example because you have lived in Andorra for less than 7 years.`,
+    nl: `Telt de maandelijkse bijslag per kind die Andorra betaalt aan gezinnen onder een inkomensgrens. Zet dit uit als je die niet krijgt, bijvoorbeeld omdat je minder dan 7 jaar in Andorra woont.`,
+    fr: `Compte l'allocation mensuelle par enfant que l'Andorre verse aux familles sous un plafond de revenu. Désactivez si vous ne la touchez pas, par exemple parce que vous vivez en Andorre depuis moins de 7 ans.`,
+  },
+  'tip.ben': {
+    en: (m, lecs) => `${m} a month per child (Prestació familiar per fill a càrrec), if the household's income is under a limit. The limit is ${lecs} (the average minimum wage of 2026), plus 70% of that for a partner and 50% for each child under 14. A single parent gets 20% more. It is all or nothing.`,
+    nl: (m, lecs) => `${m} per maand per kind (Prestació familiar per fill a càrrec), als het gezinsinkomen onder een grens ligt. Die grens is ${lecs} (het gemiddelde minimumloon van 2026), plus 70% daarvan voor een partner en 50% voor elk kind jonger dan 14. Een alleenstaande ouder krijgt 20% extra. Het is alles of niets.`,
+    fr: (m, lecs) => `${m} par mois et par enfant (Prestació familiar per fill a càrrec), si le revenu du foyer est sous un plafond. Ce plafond est de ${lecs} (le salaire minimum moyen de 2026), plus 70% de ce montant pour un partenaire et 50% par enfant de moins de 14 ans. Un parent isolé a 20% de plus. C'est tout ou rien.`,
+  },
+  'tip.benM': {
+    en: `Calculated for children under 14, at least 7 years of residence and modest savings. You have to apply for it.`,
+    nl: `Berekend voor kinderen jonger dan 14, minstens 7 jaar verblijf en weinig spaargeld. Je moet het aanvragen.`,
+    fr: `Calculé pour des enfants de moins de 14 ans, au moins 7 ans de résidence et une épargne modeste. Il faut la demander.`,
+  },
+  'tip.benIncome': {
+    en: `Household income that counts, per month`,
+    nl: `Gezinsinkomen dat meetelt, per maand`,
+    fr: `Revenu du foyer pris en compte, par mois`,
+  },
+  'tip.benLimit': {
+    en: `Limit for this household, per month`,
+    nl: `Grens voor dit gezin, per maand`,
+    fr: `Plafond pour ce foyer, par mois`,
+  },
+  'tip.benYear': {
+    en: `Family benefit per year`,
+    nl: `Gezinsbijslag per jaar`,
+    fr: `Allocation familiale par an`,
+  },
+  'zone.ben': {
+    en: `Family benefit lost`,
+    nl: `Gezinsbijslag weg`,
+    fr: `Allocation perdue`,
+  },
+  'zoneTitle.ben': {
+    en: z => `Why does the household lose money at ${z.from}?`,
+    nl: z => `Waarom verliest het gezin geld bij ${z.from}?`,
+    fr: z => `Pourquoi le foyer perd-il de l'argent à ${z.from} ?`,
+  },
+  'zoneBody.ben': {
+    en: (z, year, lim, two) => `The family benefit for children is all or nothing. Here ${two ? 'your two incomes together reach' : 'your income reaches'} the limit for your household, ${lim} a month after CASS. One euro more, and the whole ${year} a year is gone.`,
+    nl: (z, year, lim, two) => `De gezinsbijslag voor kinderen is alles of niets. Hier ${two ? 'bereiken jullie twee inkomens samen' : 'bereikt je inkomen'} de grens voor jullie gezin, ${lim} per maand na CASS. Eén euro meer, en de hele ${year} per jaar is weg.`,
+    fr: (z, year, lim, two) => `L'allocation familiale pour enfants, c'est tout ou rien. Ici, ${two ? 'vos deux revenus réunis atteignent' : 'votre revenu atteint'} le plafond de votre foyer, ${lim} par mois après la CASS. Un euro de plus, et les ${year} par an disparaissent.`,
+  },
+  'gap.benRule': {
+    en: `The family benefit follows Law 6/2014 and a 2024 summary by the French body Cleiss. We didn't find the current detailed rules (decree of 7 October 2020). That income is counted after CASS and before income tax comes from the older 2009 rules. If gross pay counts instead, the benefit stops at a gross pay about 6.5% lower. For freelancers we count turnover minus CASS. The real test looks at the 12 months before you apply, and all income counts, savings and rent too. We use the average of the two 2026 minimum wages, €1,547.`,
+    nl: `De gezinsbijslag volgt wet 6/2014 en een samenvatting uit 2024 van de Franse dienst Cleiss. De huidige gedetailleerde regels (decreet van 7 oktober 2020) hebben we niet gevonden. Dat het inkomen na CASS en vóór inkomstenbelasting telt, komt uit de oudere regels van 2009. Telt het brutoloon, dan stopt de bijslag bij een brutoloon dat zo'n 6,5% lager ligt. Voor zelfstandigen tellen we de omzet min CASS. De echte toets kijkt naar de 12 maanden vóór je aanvraag, en alle inkomsten tellen, ook uit spaargeld en huur. We nemen het gemiddelde van de twee minimumlonen van 2026, € 1.547.`,
+    fr: `L'allocation familiale suit la loi 6/2014 et un résumé de 2024 du Cleiss (France). Nous n'avons pas trouvé les règles détaillées actuelles (décret du 7 octobre 2020). Que le revenu compte après la CASS et avant impôt vient des anciennes règles de 2009. Si c'est le brut qui compte, l'allocation s'arrête à un brut plus bas d'environ 6,5%. Pour les indépendants, nous comptons le chiffre d'affaires moins la CASS. Le vrai contrôle porte sur les 12 mois avant la demande, et tous les revenus comptent, épargne et loyers compris. Nous prenons la moyenne des deux salaires minimums de 2026, 1 547 €.`,
+  },
+  'gap.benRent': {
+    en: `Rent help isn't counted. The government site says it covers 30% or 35% of the rent, up to an income of 1.2 times the limit used here. Its own statistics show 40% for some, and a new, wider programme was announced in 2026. We couldn't find the highest rent that counts or the exact rules, so we can't say where it stops. Around that point a raise can cost a few hundred euros a month.`,
+    nl: `Huursteun telt niet mee. Volgens de regeringssite dekt die 30% of 35% van de huur, tot een inkomen van 1,2 keer de grens die we hier gebruiken. De eigen statistieken tonen voor sommigen 40%, en in 2026 werd een nieuw, ruimer programma aangekondigd. De hoogste huur die meetelt en de precieze regels vonden we niet, dus kunnen we niet zeggen waar de steun stopt. Rond dat punt kan opslag een paar honderd euro per maand kosten.`,
+    fr: `L'aide au loyer n'est pas comptée. Selon le site du gouvernement, elle couvre 30% ou 35% du loyer, jusqu'à un revenu de 1,2 fois le plafond utilisé ici. Ses propres statistiques montrent 40% pour certains, et un nouveau programme plus large a été annoncé en 2026. Nous n'avons trouvé ni le loyer maximal pris en compte ni les règles exactes, donc nous ne pouvons pas dire où elle s'arrête. Autour de ce point, une hausse peut coûter quelques centaines d'euros par mois.`,
+  },
+  'ref.ben': {
+    en: { h: `8 · Family benefit`, li: [`<span class="num">10%</span> of the minimum wage per child each month (<span class="num">€154.70</span> on average in 2026). Only under an income limit: the minimum wage, <span class="num">+70%</span> for a partner, <span class="num">+50%</span> per child under 14 (<span class="num">70%</span> from 14), <span class="num">+20%</span> for a single parent. You need 7 years of residence.`] },
+    nl: { h: `8 · Gezinsbijslag`, li: [`<span class="num">10%</span> van het minimumloon per kind per maand (gemiddeld <span class="num">€ 154,70</span> in 2026). Alleen onder een inkomensgrens: het minimumloon, <span class="num">+70%</span> voor een partner, <span class="num">+50%</span> per kind jonger dan 14 (<span class="num">70%</span> vanaf 14), <span class="num">+20%</span> voor een alleenstaande ouder. Je moet er 7 jaar wonen.`] },
+    fr: { h: `8 · Allocation familiale`, li: [`<span class="num">10%</span> du salaire minimum par enfant et par mois (<span class="num">154,70 €</span> en moyenne en 2026). Seulement sous un plafond de revenu : le salaire minimum, <span class="num">+70%</span> pour un partenaire, <span class="num">+50%</span> par enfant de moins de 14 ans (<span class="num">70%</span> dès 14 ans), <span class="num">+20%</span> pour un parent isolé. Il faut 7 ans de résidence.`] },
+  },
+  'src.fam': { en: `Govern: family benefit`, nl: `Govern: gezinsbijslag`, fr: `Govern : allocation familiale` },
+  'src.famRule': { en: `Cleiss: Andorran benefits (2024)`, nl: `Cleiss: Andorrese uitkeringen (2024)`, fr: `Cleiss : prestations andorranes (2024)` },
+  'src.famIncome': { en: `Family benefit rules of 2009`, nl: `Regels gezinsbijslag van 2009`, fr: `Règles de l'allocation de 2009` },
+  'tip.benWithout': { en: `What the household would get if you earned nothing`, nl: `Wat het gezin zou krijgen als jij niets verdiende`, fr: `Ce que le foyer toucherait si vous ne gagniez rien` },
 };

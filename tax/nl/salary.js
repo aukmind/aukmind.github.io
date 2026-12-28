@@ -3,6 +3,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const INF = Infinity;
   const SIZES = ['small', 'big'];
   const MIN_ROLES = ['stas', 'minister', 'pm'];
+  const RENTS = ['none', 'low', 'mid', 'high'];
 
   const P = {
     // Box 1 below AOW age; the first bracket includes the 27.65% national insurance premiums.
@@ -15,6 +16,23 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     er: { cap: 79409, awf: .0274, aof: { small: .0627, big: .0763 }, wko: .005, whk: .0152, zvw: .061 },
     zt: { single: 1548, couple: 2952, from: 29736, taper: .1373 },
     kgb: { child: 2580, single: 3416, from: { single: 29736, couple: 39141 }, taper: .076 },
+    // Rent allowance a month: the rent up to each limit is covered in full, for 65% and for 40%. It shrinks with yearly income above from.
+    ht: { base: { one: 202.52, more: 200.71 }, full: 498.20, part: { small: 713.02, big: 764.14 }, max: 932.93, k: [.65, .4], from: { one: 23425, more: 31500 }, taper: { one: .27, more: .22 } },
+    rent: { none: 0, low: 500, mid: 643, high: 932.93 },
+    // Bijstand a month after tax, holiday pay included: the norm until June 2026 and the one from July.
+    bij: { single: (1401.50 + 1419.46) / 2, couple: (2002.13 + 2027.79) / 2 },
+    // Childcare allowance: share of the fee paid for the first and for each other child, from each household income (Kinderopvangtoeslagtabel 2026).
+    kot: {
+      hours: 110, price: 11.23, max: 96,
+      steps: [
+        [56413, 95.5, 95.6], [58185, 94.8, 95.6], [59958, 93.9, 95.6], [61896, 92.4, 95.6], [65696, 91.6, 95.2], [69493, 90.5, 94.6], [73293, 88.2, 94.2], [77095, 85.9, 93.9], [80892, 83.7, 93.2],
+        [84694, 81.2, 92.7], [88492, 78.9, 92.2], [92292, 76.7, 91.5], [96092, 74.3, 90.9], [99890, 72.1, 90.5], [103695, 69.6, 90.2], [107493, 67.3, 89.5], [111291, 65.1, 89.1], [115091, 62.7,
+        88.6], [118964, 60.6, 87.9], [122858, 58.5, 87.4], [126748, 56.4, 87], [130639, 54.2, 86.7], [134528, 52.3, 86], [138421, 50.4, 85.4], [142313, 48.5, 85], [146206, 46.5, 84.4], [150093,
+        44.5, 84], [153983, 42.5, 83.3], [157878, 40.5, 82.7], [161767, 38.5, 81.7], [165658, 36.5, 81.4], [169548, 36.5, 80.6], [173441, 36.5, 79.7], [177336, 36.5, 79.1], [181224, 36.5, 78.2],
+        [185115, 36.5, 77.7], [189003, 36.5, 76.9], [192897, 36.5, 76.2], [196790, 36.5, 75.5], [200682, 36.5, 74.5], [204572, 36.5, 74], [208459, 36.5, 73.3], [212354, 36.5, 72.5], [216243, 36.5,
+        71.8], [220135, 36.5, 71.2], [224027, 36.5, 70.4], [227916, 36.5, 69.6], [231808, 36.5, 69.1], [235698, 36.5, 68.2],
+      ],
+    },
     // Self-employed: deductions for those who meet the hours criterion, profit exemption, own health contribution.
     fl: { ent: { zzp: 1200, starter: 1200 + 2123 }, mkb: .127, zvw: .0485 },
     minWage: 14.99,
@@ -56,6 +74,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     vat: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontentnl/belastingdienst/zakelijk/btw/tarieven_en_vrijstellingen/',
     minSal: DOC_MIN,
     mpPay: DOC_MP,
+    ht: 'https://www.rijksoverheid.nl/actueel/nieuws/2025/11/25/indexering-inkomensgrenzen-woningcorporaties-maximale-huurprijsgrenzen-en-huurtoeslagparameters-2026',
+    htLaw: 'https://wetten-overheid.nl/wet/BWBR0008659/artikel/21',
+    aedes: 'https://aedes.nl/huurbeleid-en-betaalbaarheid/woningcorporaties-verhogen-huren-met-36-2026',
+    bij: 'https://www.rijksoverheid.nl/onderwerpen/bijstand/vraag-en-antwoord/hoe-hoog-is-mijn-bijstandsuitkering',
+    bbz: 'https://www.rijksoverheid.nl/onderwerpen/bijstand-voor-zelfstandigen-bbz/regels-bijstand-voor-zelfstandigen-bbz',
+    kot: 'https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2026',
   };
 
   const slices = (x, br) => {
@@ -95,12 +119,27 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { me, them, total: me.tax + them.tax };
   }
 
-  // Yearly health-care allowance and child budget for a household's combined income; all children taken as under 12.
-  function toeslagen(inc, couple, kids) {
+  // Yearly rent allowance before income is looked at.
+  function rentMax(level, n) {
+    const h = P.ht, rent = P.rent[level] || 0, part = h.part[n > 2 ? 'big' : 'small'], slice = (lo, hi) => Math.max(0, Math.min(rent, hi) - lo);
+    return 12 * (slice(h.base[n > 1 ? 'more' : 'one'], h.full) + h.k[0] * slice(h.full, part) + h.k[1] * slice(part, h.max));
+  }
+
+  // Yearly childcare allowance a household loses at this income, compared with the highest one.
+  function careLoss(inc, kids) {
+    const k = P.kot, [, first, next] = k.steps.reduce((a, b) => inc >= b[0] ? b : a, [0, k.max, k.max]);
+    return 12 * k.hours * k.price * ((k.max - first) + (kids - 1) * (k.max - next)) / 100;
+  }
+  const careOn = s => s.pa && s.care && s.children > 0 && (s.household !== 'joint' || s.partnerGross > 0);
+
+  // Yearly health-care, child and rent allowances for a household's combined income; all children taken as under 12.
+  function toeslagen(inc, couple, kids, rent) {
     const zt = Math.max(0, (couple ? P.zt.couple : P.zt.single) - P.zt.taper * Math.max(0, inc - P.zt.from));
     const kgbMax = kids > 0 ? P.kgb.child * kids + (couple ? 0 : P.kgb.single) : 0;
     const kgb = Math.max(0, kgbMax - P.kgb.taper * Math.max(0, inc - P.kgb.from[couple ? 'couple' : 'single']));
-    return { zt, kgb, kgbMax, total: zt + kgb };
+    const n = (couple ? 2 : 1) + kids, who = n > 1 ? 'more' : 'one', htMax = rentMax(rent, n);
+    const ht = Math.max(0, htMax - P.ht.taper[who] * Math.max(0, inc - P.ht.from[who]));
+    return { zt, kgb, kgbMax, ht, htMax, total: zt + kgb + ht };
   }
 
   // Your share = the household with your pay minus the household without it.
@@ -110,14 +149,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const wo = couple ? householdTax({ inc: 0 }, pG, kids) : null;
     const tax = hh.total - (wo ? wo.total : 0);
     const vv = hh.me.vv + (hh.them ? hh.them.vv - wo.them.vv : 0);
-    let tsl = 0, tsDet = null, tsWo = null;
+    let tsl = 0, tsDet = null, tsWo = null, bij = 0, bijDet = null, kot = 0;
     if (s.pa && s.regime !== 'minister') {
-      tsDet = toeslagen(mine.inc + (pG || 0), couple, kids);
+      tsDet = toeslagen(mine.inc + (pG || 0), couple, kids, s.rent);
       // As for France's prime d'activité, what an out-of-work household would get isn't counted as taken away by your job.
-      tsWo = pG > 0 ? toeslagen(pG, couple, kids) : null;
+      tsWo = pG > 0 ? toeslagen(pG, couple, kids, s.rent) : null;
       tsl = tsDet.total - (tsWo ? tsWo.total : 0);
+      if (careOn(s)) kot = careLoss(mine.inc + (pG || 0), kids) - careLoss(pG || 0, kids);
+      // Bijstand fills take-home pay up to the norm. The self-employed have their own scheme, a loan decided case by case.
+      if (s.regime !== 'freelance') {
+        const norm = 12 * P.bij[couple ? 'couple' : 'single'], pay = mine.inc + (pG || 0) - hh.total;
+        bijDet = { norm, pay, due: Math.max(0, norm - pay), wo: pG > 0 ? Math.max(0, norm - (pG - wo.total)) : 0 };
+        bij = bijDet.due - bijDet.wo;
+      }
     }
-    return { hh, wo, tax, vv, ir: tax - vv, tsl, tsDet, tsWo };
+    return { hh, wo, tax, vv, ir: tax - vv, tsl, tsDet, tsWo, bij, bijDet, kot };
   }
 
   function employerSide(G, size) {
@@ -134,7 +180,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
     return { G, cost: G + zvw, net, tax, zvw, role, vatShare, regime: 'minister', u: { m: G / 12 },
-      parts: { er: 0, zvw, zf: 0, vv: tax.vv, ir: tax.ir, tsl: 0, vat } };
+      parts: { er: 0, zvw, zf: 0, vv: tax.vv, ir: tax.ir, bij: 0, tsl: 0, kot: 0, vat } };
   }
 
   // Sole trader: deductions first, then the profit exemption; the health contribution isn't deductible.
@@ -143,10 +189,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const ent = Math.min(G, entOf(s)), mkb = P.fl.mkb * (G - ent), inc = G - ent - mkb;
     const tax = incomeTaxes({ inc, work: G, ded: ent + mkb }, s, env);
     const zfBase = Math.min(inc, P.er.cap), zf = P.fl.zvw * zfBase;
-    const net = G - zf - tax.tax + tax.tsl;
+    const net = G - zf - tax.tax + tax.tsl - tax.kot;
     const vatShare = s.vatRate / (100 + s.vatRate);
     return { G, cost: G, net, regime: 'freelance', u: { m: G / 12, ent, mkb, inc, zfBase }, tax, vatShare,
-      parts: { er: 0, zvw: 0, zf, vv: tax.vv, ir: tax.ir, tsl: -tax.tsl, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
+      parts: { er: 0, zvw: 0, zf, vv: tax.vv, ir: tax.ir, bij: -tax.bij, tsl: -tax.tsl, kot: tax.kot, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
   }
 
   function compute(G, s, env) {
@@ -154,19 +200,19 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     if (s.regime === 'freelance') return computeFreelance(G, s, env);
     const tax = incomeTaxes({ inc: G }, s, env);
     const emp = employerSide(G, s.size);
-    const net = G - tax.tax + tax.tsl;
+    const net = G - tax.tax + tax.bij + tax.tsl - tax.kot;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
     return { G, cost: G + emp.er + emp.zvw, net, u: { m: G / s.factor }, tax, emp, vatShare,
-      parts: { er: emp.er, zvw: emp.zvw, zf: 0, vv: tax.vv, ir: tax.ir, tsl: -tax.tsl, vat } };
+      parts: { er: emp.er, zvw: emp.zvw, zf: 0, vv: tax.vv, ir: tax.ir, bij: -tax.bij, tsl: -tax.tsl, kot: tax.kot, vat } };
   }
 
-  const COMP_KEYS = ['er', 'zvw', 'zf', 'vv', 'ir', 'tsl', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', zvw: 'var(--k-vm)', zf: 'var(--k-vm)', vv: 'var(--k-ee)', ir: 'var(--k-ir)', tsl: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'zvw', 'zf', 'vv', 'ir', 'bij', 'tsl', 'kot', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', zvw: 'var(--k-vm)', zf: 'var(--k-vm)', vv: 'var(--k-ee)', ir: 'var(--k-ir)', bij: 'var(--k-reg)', tsl: 'var(--k-pa)', kot: 'var(--k-com)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'zvw', 'zf', 'vv', 'ir', 'tsl', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'zvw', 'zf', 'vv', 'ir', 'tsl'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['vv', 'ir', 'tsl'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'zvw', 'zf', 'vv', 'ir', 'bij', 'tsl', 'kot', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'zvw', 'zf', 'vv', 'ir', 'bij', 'tsl', 'kot'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['vv', 'ir', 'bij', 'tsl', 'kot'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -200,7 +246,24 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       'factor12.96': () => `<h4>${t('tip.monthsPaid', num(12.96, 2))}</h4><p>${t('tip.f1296')}</p>`,
       'factor13.96': () => `<h4>${t('tip.monthsPaid', num(13.96, 2))}</h4><p>${t('tip.f1396')}</p>`,
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('credits', 'zt', 'kgb')}`,
-      paToggle: () => `<h4>${t('comp.tsl')}</h4><p>${t('tip.paToggle')}</p>${sources('zt', 'kgb')}`,
+      paToggle: () => `<h4>${t('tip.paToggleH')}</h4><p>${t('tip.paToggle')}</p>${sources('bij', 'zt', 'kgb', 'ht')}`,
+      rent: () => `<h4>${t('rentLevel')}</h4><p>${t('tip.rent', eur(P.rent.mid), eur(P.ht.max, 2))}</p>${sources('ht', 'aedes')}`,
+      care: () => `<h4>${t('opt.care')}</h4><p>${t('tip.care', P.kot.hours, eur(P.kot.price, 2))}</p>${sources('kot')}`,
+      kot: r => {
+        const at = r ? r.tax.hh.me.inc + (r.tax.hh.them ? r.tax.hh.them.inc : 0) : 0;
+        return `<h4>${t('comp.kot')}</h4><p>${t('tip.kot')}</p>${r && r.parts.kot > 0 ? `<table>
+          ${row(t('tip.kotMax'), P.kot.max / 100 * 12 * P.kot.hours * P.kot.price * s.children)}
+          ${row(t('tip.kotNow'), P.kot.max / 100 * 12 * P.kot.hours * P.kot.price * s.children - careLoss(at, s.children))}
+          ${tot(t('tip.kotYours'), r.parts.kot)}</table>` : ''}${sources('kot')}`;
+      },
+      bij: r => {
+        const d = r && r.tax.bijDet;
+        return `<h4>${t('comp.bij')}</h4><p>${t('tip.bij')}</p>${d ? `<table>
+          ${row(t('tip.bijNorm'), d.norm / 12)}${row('− ' + t('tip.bijPay'), -d.pay / 12)}
+          ${tot(t('tip.bijMonth'), d.due / 12)}
+          ${d.wo > .5 ? row('− ' + t('tip.tslWithout'), -d.wo / 12) : ''}
+          ${tot(t('tip.tslYear'), r.tax.bij)}</table>` : ''}<p class="m">${t('tip.bijM')}</p>${sources('bij')}`;
+      },
       size: () => `<h4>${t('employerSize')}</h4><p>${t('tip.size')}</p>${sources('lonen')}`,
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r ? t('tip.grossCalc', eur2(r.u.m), num(s.factor, 2), eur(r.G)) : ''} ${t('tip.gross')}</p>`,
       cost: r => {
@@ -242,9 +305,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         return `<h4>${t('comp.tsl')}</h4><p>${t('tip.tsl')}</p>${d ? `<table>
           ${row(t('tip.zt'), d.zt)}
           ${d.kgbMax ? row(t('tip.kgb'), d.kgb) : ''}
+          ${d.htMax ? row(t('tip.ht'), d.ht) : ''}
           ${w && w.total ? row('− ' + t('tip.tslWithout'), -w.total) : ''}
           ${tot(t('tip.tslYear'), -r.parts.tsl)}</table>` : ''}
-          <p class="m">${t('tip.tslM')}</p>${sources('zt', 'kgb')}`;
+          <p class="m">${t('tip.tslM')}</p>${sources('zt', 'kgb', 'ht', 'htLaw')}`;
       },
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
@@ -299,7 +363,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     credit('ahk', ahk); credit('ak', ak); credit('iack', iack);
     const partnerEffect = r.tax.tax - me.tax;
     if (Math.abs(partnerEffect) > .5) L.push({ op: partnerEffect > 0 ? '−' : '+', k: 'ir', label: t('bd.partnerEffect'), v: Math.abs(partnerEffect), tax: partnerEffect, cls: 'sub' });
+    if (Math.abs(p.bij) > .5) L.push({ op: p.bij < 0 ? '+' : '−', k: 'bij', label: t('comp.bij'), v: Math.abs(p.bij), tax: p.bij });
     if (Math.abs(p.tsl) > .5) L.push({ op: p.tsl < 0 ? '+' : '−', k: 'tsl', label: t('comp.tsl'), v: Math.abs(p.tsl), tax: p.tsl });
+    if (p.kot > .5) L.push({ op: '−', k: 'kot', label: t('comp.kot'), v: p.kot, tax: p.kot });
     L.push({ op: '=', k: 'net', label: t(fl ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
@@ -313,22 +379,29 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const zone = (key, kind, band, ...args) => ({ k: key, kind, band, args });
     const [, akFast, akMax, akEnd] = P.ak.map(b => b[0]), topAt = P.brackets[1][0];
     const taxStart = x.firstMonthly(m => compute(m * k, s, env).tax.hh.me.tax > .5) * k;
-    const ts = s.pa ? toeslagen(0, couple, kids) : null;
+    const ts = s.pa ? toeslagen(0, couple, kids, s.rent) : null;
     const careFrom = toG(P.zt.from - pG), careTo = ts ? toG(P.zt.from + ts.zt / P.zt.taper - pG) : 0;
     const kgbFrom = P.kgb.from[couple ? 'couple' : 'single'];
     const kidFrom = toG(kgbFrom - pG), kidTo = ts && ts.kgbMax ? toG(kgbFrom + ts.kgbMax / P.kgb.taper - pG) : 0;
     const care = careTo > careFrom, ahkIn = care && !pG;
     const iackTop = P.iack.from + P.iack.max / P.iack.rate, iackAt = couple ? Math.min(iackTop, pG) : iackTop;
+    const bijEnd = s.pa && !fl && compute(12, s, env).tax.bijDet.due > 0 ? x.firstMonthly(m => compute(m * k, s, env).tax.bijDet.due <= 0) * k : 0;
+    const who = couple || kids ? 'more' : 'one', rentFrom = toG(P.ht.from[who] - pG), rentTo = ts && ts.htMax ? toG(P.ht.from[who] + ts.htMax / P.ht.taper[who] - pG) : 0;
+    const steps = P.kot.steps, careEnd = steps[kids > 1 ? steps.length - 1 : steps.findIndex(b => b[1] === steps[steps.length - 1][1])][0];
+    const kotFrom = toG(steps[0][0] - pG), kotTo = careOn(s) ? toG(careEnd - pG) : 0;
     return [
-      zone('taxStart', 'step', at(taxStart), fl, eur(P.ahk.max), kids > 0 && (!couple || pG > taxStart)),
-      taxStart < akFast && zone('akSlow', 'step', at(akFast), eur(akFast), fl),
+      bijEnd > 0 && zone('bijstand', 'trap', at(0, bijEnd), eur(P.bij[couple ? 'couple' : 'single']), pG > 0, ts.htMax > 0),
+      rentTo > rentFrom && zone('rent', 'trap', at(rentFrom, rentTo), eur(ts.htMax / 12), eur(P.ht.from[who]), pct(P.ht.taper[who], 0), couple, pG > 0),
+      kotTo > kotFrom && zone('kot', 'trap', at(kotFrom, kotTo), eur(steps[0][0]), P.kot.hours, eur((careLoss(careEnd, kids) - careLoss(pG, kids)) / 12), couple),
+      taxStart > bijEnd && zone('taxStart', 'step', at(taxStart), fl, eur(P.ahk.max), kids > 0 && (!couple || pG > taxStart)),
+      taxStart < akFast && akFast > bijEnd && zone('akSlow', 'step', at(akFast), eur(akFast), fl),
       care && zone('care', 'trap', at(careFrom, careTo), eur(P.zt.from), pct(P.zt.taper, 1), couple, pG > 0, ahkIn ? pct(P.ahk.taper, 1) : ''),
       !ahkIn && toG(P.ahk.from) > taxStart && zone('ahk', 'step', at(toG(P.ahk.from)), eur(P.ahk.from), pct(P.ahk.taper, 1), eur(topAt)),
       kids > 0 && iackAt > P.iack.from && iackAt > taxStart && zone('iack', 'step', at(iackAt), pct(P.iack.rate, 1), eur(P.iack.max), couple && pG < iackTop),
       kidTo > kidFrom && zone('child', 'trap', at(kidFrom, kidTo), eur(ts.kgbMax), eur(kgbFrom), pct(P.kgb.taper, 1), couple, pG > 0),
       zone('akTaper', 'step', at(akMax), eur(P.ak[3][1]), pct(-P.ak[3][2], 1), eur(akEnd), fl),
       fl ? zone('topFl', 'step', at(topAt), pct(P.brackets[2][1], 1), pct(P.brackets[1][1], 2))
-        : zone('top', 'trap', at(topAt, P.er.cap), pct(P.brackets[2][1], 1), eur(P.er.cap)),
+        : !(kotTo > P.er.cap) && zone('top', 'trap', at(topAt, P.er.cap), pct(P.brackets[2][1], 1), eur(P.er.cap)),
       fl && zone('capFl', 'relief', at(toG(topAt), toG(P.er.cap)), eur(topAt), eur(P.er.cap)),
       zone('akEnd', 'relief', at(akEnd), eur(akEnd), pct(P.brackets[2][1], 1), fl),
     ];
@@ -337,25 +410,26 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const FACTORS = [12, 12.96, 13.96];
   return {
     P, SRC, REF_WAGES,
-    GAPS: ['freelance', 'flInsurance', 'payout', 'kidsUnder12', 'toeslagenTest', 'whkAverage', 'awfLow', 'minWageYear', 'meanWage', 'mpPay', 'politicianExtras', 'dnbPay', 'next2027', 'notIncl'], POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
+    GAPS: ['bijstand', 'bijSelf', 'rent', 'care', 'council', 'freelance', 'flInsurance', 'payout', 'kidsUnder12', 'toeslagenTest', 'whkAverage', 'awfLow', 'minWageYear', 'meanWage', 'mpPay', 'politicianExtras', 'dnbPay', 'next2027', 'notIncl'], POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: [], sizes: SIZES, minRoles: MIN_ROLES, factors: FACTORS, factorDigits: 2, vatStandard: 21,
-    features: { pa: true },
+    features: { pa: true }, benefits: ['bij', 'tsl', 'kot'], rents: RENTS,
+    options: [{ key: 'care', show: s => s.children > 0 && (s.household !== 'joint' || s.partnerGross > 0) }],
     communes: false,
     local: null,
-    state: { salary: 3500, factor: 12.96, minRole: 'minister', pa: true, commune: '', region: '', local: 0, vatRate: 21, size: 'big', fl: 'zzp' },
+    state: { salary: 3500, factor: 12.96, minRole: 'minister', pa: true, commune: '', region: '', local: 0, vatRate: 21, size: 'big', fl: 'zzp', rent: 'mid', care: false },
     urlFields: {
-      months: ['factor', 'num', FACTORS], ts: ['pa', 'bool'], size: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES],
+      months: ['factor', 'num', FACTORS], ts: ['pa', 'bool'], rent: ['rent', 'str', RENTS], care: ['care', 'bool'], size: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES],
     },
     minSalary: role => Math.round(ROLE_PAY[role]),
     env: s => ({ partner: s.household === 'joint' ? Math.max(0, Number(s.partnerGross) || 0) : null }),
     compute,
     own: (p, plain, env) => ({ net: computeMinister(p.lo, plain, env, p.regime).net, allow: p.regime === 'mp' ? P.mpAllow : 0 }),
-    segLabels: { tsl: 'tslLost' }, recvLabels: { tsl: 'tslReceived' },
+    segLabels: { tsl: 'tslLost', bij: 'bijLost' }, recvLabels: { tsl: 'tslReceived', bij: 'bijReceived' },
     polNote: p => p.regime === 'mp' ? 'polNote.mp' : 'polNote.minister',
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'minSal',
-    refKeys: ['er', 'ir', 'credits', 'tsl', 'fl', 'vat', 'minister', 'notIncl'],
+    refKeys: ['er', 'ir', 'credits', 'bij', 'tsl', 'fl', 'vat', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['zzp', 'starter'], src: { zzp: ['ent', 'zvw', 'credits'], starter: ['ent', 'zvw', 'credits'] } },
   };

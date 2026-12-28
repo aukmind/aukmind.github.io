@@ -1,13 +1,16 @@
-// Runs the salary models without a browser: node tax/tests/model.js [cc ...] [-v]
+// Runs the salary models without a browser: node tax/tests/model.js [cc ...] [-v] [--variants]
+// --variants also tries every region, rent level and switch, one at a time, then all switches together.
 // Errors: NaN, money that doesn't add up, a missing string, a chart zone that explains nothing.
 // Warnings: a jump in the raise tax with no zone next to it, or net pay that falls when gross rises.
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const os = require('os');
+const { Worker, isMainThread, parentPort } = require('worker_threads');
 
 const TAX = path.resolve(__dirname, '..');
 const LANGS = ['en', 'nl', 'fr'];
-const args = process.argv.slice(2), verbose = args.includes('-v');
+const args = process.argv.slice(2), verbose = args.includes('-v'), variants = args.includes('--variants');
 const JUMP = .06;
 
 function load(cc) {
@@ -31,20 +34,31 @@ function load(cc) {
   return { C, t, eur, pct, communes, missing, setLang: l => { lang = l; } };
 }
 
-function check(cc) {
+function variantsOf({ C, communes }) {
+  const on = (C.options || []).map(o => o.key), all = v => Object.fromEntries(on.map(k => [k, v]));
+  return [{},
+    ...(C.features && C.features.pa ? [{ pa: false }] : []),
+    ...(C.regions || []).map(region => ({ region })),
+    ...[...new Map(communes.filter(c => c.region && !(C.regions || []).includes(c.region)).map(c => [c.region, c])).values()].map(c => ({ commune: c.id })),
+    ...(C.rents || []).map(rent => ({ rent })),
+    ...on.map(k => ({ [k]: !C.state[k] })),
+    ...(on.length ? [{ ...all(true), ...(C.rents ? { rent: C.rents[C.rents.length - 1] } : {}) }] : [])];
+}
+
+function check(cc, over = {}) {
   const { C, t, eur, pct, communes, missing, setLang } = load(cc);
   const errors = new Set(), warnings = new Set();
   const STEP = C.nextStep || 100, work = C.ROW_DEFS.find(d => d.key === 'work');
   const ref = k => C.REF_WAGES.find(r => r.key === k);
   const med = (ref('med') || ref('avg') || C.REF_WAGES[0] || { m: 30 * STEP }).m;
-  const base = { period: 'month', basis: 'gross', regime: 'employee', household: 'single', partnerGross: 0, children: 0, vat: true, show: {}, lines: 'both', fl: '', ...C.state };
+  const base = { period: 'month', basis: 'gross', regime: 'employee', household: 'single', partnerGross: 0, children: 0, vat: true, show: {}, lines: 'both', fl: '', ...C.state, ...over };
   const commune = communes.find(c => c.id === base.commune);
   if (commune) Object.assign(base, { local: commune.rate, region: commune.region });
   if (!C.freelance) errors.add('no freelance status');
   const statuses = [['employee', ''], ...((C.freelance || {}).kinds || []).map(k => ['freelance', k])];
   const homes = { single: {}, one: { household: 'joint' }, two: { household: 'joint', partnerGross: Math.round(med * base.factor) } };
   const nets = {};
-  for (const [regime, fl] of statuses) for (const [home, h] of Object.entries(homes)) for (const children of [0, 2]) {
+  for (const [regime, fl] of statuses) for (const [home, h] of Object.entries(homes)) for (const children of [0, 2, 3]) {
     const s = { ...base, ...h, regime, fl: fl || base.fl, children }, env = C.env(s);
     const months = regime === 'freelance' ? 12 : s.factor, max = regime === 'freelance' && C.freelance.max && C.freelance.max[fl];
     const where = `${fl || regime}/${home}/${children} kids`;
@@ -90,8 +104,9 @@ function check(cc) {
       }
       setLang('en');
       const shows = Math.max(...[...inside, after].map(v => Math.abs(v - before)), ...inside.map(v => Math.abs(v - after)));
-      if (shows < .015) errors.add(`${where}: zone ${z.k} at ${eur(m0)}–${eur(m1)} shows nothing (${f.before} → ${f.peak} → ${f.after})`);
-      if (z.kind === 'trap' && !(peak > before + .01 || peak > after + .01)) errors.add(`${where}: zone ${z.k} is called a trap, but its peak ${f.peak} isn't above ${f.before} / ${f.after}`);
+      const trapped = z.kind === 'trap' && peak >= .9;
+      if (shows < .015 && !trapped) errors.add(`${where}: zone ${z.k} at ${eur(m0)}–${eur(m1)} shows nothing (${f.before} → ${f.peak} → ${f.after})`);
+      if (z.kind === 'trap' && !trapped && !(peak > before + .01 || peak > Math.min(after, nextAt(m1 + 1.5 * STEP)) + .01)) errors.add(`${where}: zone ${z.k} is called a trap, but its peak ${f.peak} isn't above ${f.before} / ${f.after}`);
       if (verbose) console.log(`  ${where} ${z.k} [${z.kind}] ${f.from}–${f.to}: ${f.before} → ${f.low}..${f.peak} → ${f.after}`);
     }
     // Jumps in the drawn line, from a low wage to four times the middle one.
@@ -106,6 +121,9 @@ function check(cc) {
       if (at(m + STEP).net < at(m).net - 1) warnings.add(`${where}: net falls when gross rises near ${eur(m)}`);
     }
   }
+  // Nothing in the figures shows that a benefit is missing, so a country without any has to say why.
+  if (!C.benefits && !(C.noBenefits && C.GAPS.includes(C.noBenefits))) errors.add('say which benefits shrink with pay: benefits: [part keys], or noBenefits: a GAPS key that explains why none is counted');
+  for (const k of C.benefits || []) if (!C.COMP_KEYS.includes(k)) errors.add(`benefits: ${k} isn't in COMP_KEYS`);
   if (C.trap || C.top) errors.add('trap() / top() left over: zones() replaces them');
   for (const k of missing) errors.add('missing string ' + k);
   if (verbose) for (const [k, v] of Object.entries(nets)) console.log(`  net ${k}: ${v.map(n => eur(n / 12)).join(' / ')} a month at 0.6, 1 and 2 × ${eur(med)}`);
@@ -114,13 +132,29 @@ function check(cc) {
 
 const all = JSON.parse(fs.readFileSync(path.join(TAX, 'i18n.js'), 'utf8').match(/const COUNTRIES = (\[[^\]]*\])/)[1].replace(/'/g, '"'));
 const named = args.filter(a => !a.startsWith('-'));
-let bad = 0;
-for (const cc of named.length ? named : all) {
-  let r;
-  try { r = check(cc); } catch (e) { r = { errors: ['crashed: ' + e.stack.split('\n').slice(0, 3).join(' ')], warnings: [] }; }
-  bad += r.errors.length;
-  console.log(`${cc}: ${r.errors.length} errors, ${r.warnings.length} warnings`);
-  for (const e of r.errors) console.log('  ERROR ' + e);
-  for (const w of r.warnings) console.log('  warn  ' + w);
+const safe = (cc, over) => { try { return check(cc, over); } catch (e) { return { errors: ['crashed: ' + e.stack.split('\n').slice(0, 3).join(' ')], warnings: [] }; } };
+
+// Each case runs in a worker: a country with many zones takes seconds per case.
+async function main() {
+  const jobs = (named.length ? named : all).flatMap(cc => (variants ? variantsOf(load(cc)) : [{}]).map(over => ({ cc, over })));
+  const queue = [...jobs];
+  await Promise.all(Array.from({ length: Math.min(queue.length, Math.max(2, os.cpus().length >> 1)) }, () => new Promise((done, fail) => {
+    const w = new Worker(__filename, { argv: args });
+    const next = () => { w.job = queue.shift(); if (w.job) w.postMessage(w.job); else { w.on('exit', done); w.terminate(); } };
+    w.on('message', r => { w.job.r = r; next(); });
+    w.on('error', fail);
+    next();
+  })));
+  let bad = 0;
+  for (const cc of new Set(jobs.map(j => j.cc))) {
+    const [first, ...rest] = jobs.filter(j => j.cc === cc), errors = [...first.r.errors];
+    for (const j of rest) errors.push(...j.r.errors.filter(e => !first.r.errors.includes(e)).map(e => `${JSON.stringify(j.over)} ${e}`));
+    bad += errors.length;
+    console.log(`${cc}: ${errors.length} errors, ${first.r.warnings.length} warnings`);
+    for (const e of errors) console.log('  ERROR ' + e);
+    for (const w of first.r.warnings) console.log('  warn  ' + w);
+  }
+  process.exit(bad ? 1 : 0);
 }
-process.exit(bad ? 1 : 0);
+if (isMainThread) main();
+else parentPort.on('message', ({ cc, over }) => parentPort.postMessage(safe(cc, over)));

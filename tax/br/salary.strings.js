@@ -83,9 +83,9 @@ window.TAX_STRINGS = {
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
 
   'zone.fam': {
-    en: `Child benefit stops`,
-    nl: `Kinderbijslag stopt`,
-    fr: `Fin de l'allocation`,
+    en: `Salário-família stops`,
+    nl: `Salário-família stopt`,
+    fr: `Fin du salário-família`,
   },
   'zoneTitle.fam': {
     en: z => `Why does a raise cost so much at ${z.from}?`,
@@ -496,9 +496,9 @@ window.TAX_STRINGS = {
     fr: `Le Brésil n'a pas encore de TVA. À la place, plusieurs taxes sont cachées dans les prix : l'ICMS (17 à 23% selon l'État), le PIS/Cofins (9,25%), l'ISS et l'IPI, chacun calculé sur un prix qui les contient déjà. Une réforme de 2023 les remplace d'ici 2033 par deux nouvelles taxes, l'IBS et la CBS. La dernière estimation officielle est un taux combiné de 27,91%, arrondi à 28%, pris ici par défaut. Les produits de base sont moins taxés : c'est donc un maximum.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus social security (INSS), minus income tax (IRPF), plus child benefit if you get it. FGTS goes to your savings account and is not included.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min sociale zekerheid (INSS), min inkomstenbelasting (IRPF), plus kinderbijslag als je die krijgt. FGTS gaat naar je spaarrekening en zit er niet in.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins la sécurité sociale (INSS), moins l'impôt sur le revenu (IRPF), plus l'allocation pour enfant si vous la touchez. Le FGTS va sur votre compte d'épargne et n'est pas inclus.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus social security (INSS), minus income tax (IRPF), plus the benefits you count, if you get them. FGTS goes to your savings account and is not included.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min sociale zekerheid (INSS), min inkomstenbelasting (IRPF), plus de steun die je meetelt, als je die krijgt. FGTS gaat naar je spaarrekening en zit er niet in.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins la sécurité sociale (INSS), moins l'impôt sur le revenu (IRPF), plus les aides que vous comptez, si vous les touchez. Le FGTS va sur votre compte d'épargne et n'est pas inclus.`,
   },
 
   // Rules used
@@ -545,9 +545,21 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.fam': {
-    en: { h: `5 · Child benefit (salário-família)`, li: [`<span class="num">R$ 67.54</span> a month per child under 14, for employees earning up to <span class="num">R$ 1,980.38</span>.`] },
-    nl: { h: `5 · Kinderbijslag (salário-família)`, li: [`<span class="num">R$ 67,54</span> per maand per kind jonger dan 14, voor werknemers die tot <span class="num">R$ 1.980,38</span> verdienen.`] },
-    fr: { h: `5 · Allocation pour enfant (salário-família)`, li: [`<span class="num">67,54 R$</span> par mois par enfant de moins de 14 ans, pour les salariés qui gagnent jusqu'à <span class="num">1 980,38 R$</span>.`] },
+    en: { h: `5 · Benefits that stop with pay`, li: [
+      `Salário-família: <span class="num">R$ 67.54</span> a month per child under 14, for employees earning up to <span class="num">R$ 1,980.38</span>.`,
+      `Abono salarial (PIS/PASEP): <span class="num">R$ 1,621</span> a year for employees earning up to <span class="num">R$ 2,765.93</span> a month on average.`,
+      `Bolsa Família, if you switch it on: <span class="num">R$ 164</span> a month per person, at least R$ 691 per family, + R$ 58 per child aged 7 to 17. In full up to <span class="num">R$ 218</span> of income per person, half up to <span class="num">R$ 706</span>, for 18 months.`,
+    ] },
+    nl: { h: `5 · Steun die stopt als je meer verdient`, li: [
+      `Salário-família: <span class="num">R$ 67,54</span> per maand per kind jonger dan 14, voor werknemers die tot <span class="num">R$ 1.980,38</span> verdienen.`,
+      `Abono salarial (PIS/PASEP): <span class="num">R$ 1.621</span> per jaar voor werknemers die gemiddeld tot <span class="num">R$ 2.765,93</span> per maand verdienen.`,
+      `Bolsa Família, als je ze aanzet: <span class="num">R$ 164</span> per maand per persoon, minstens R$ 691 per gezin, + R$ 58 per kind van 7 tot 17. Volledig tot <span class="num">R$ 218</span> inkomen per persoon, de helft tot <span class="num">R$ 706</span>, 18 maanden lang.`,
+    ] },
+    fr: { h: `5 · Aides qui s'arrêtent quand le salaire monte`, li: [
+      `Salário-família : <span class="num">67,54 R$</span> par mois par enfant de moins de 14 ans, pour les salariés qui gagnent jusqu'à <span class="num">1 980,38 R$</span>.`,
+      `Abono salarial (PIS/PASEP) : <span class="num">1 621 R$</span> par an pour les salariés qui gagnent en moyenne jusqu'à <span class="num">2 765,93 R$</span> par mois.`,
+      `Bolsa Família, si vous l'activez : <span class="num">164 R$</span> par mois et par personne, au moins 691 R$ par famille, + 58 R$ par enfant de 7 à 17 ans. En entier jusqu'à <span class="num">218 R$</span> de revenu par personne, la moitié jusqu'à <span class="num">706 R$</span>, pendant 18 mois.`,
+    ] },
   },
   'ref.vat': {
     en: { h: `6 · Taxes on spending`, li: [
@@ -596,15 +608,18 @@ window.TAX_STRINGS = {
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Meal and transport vouchers (the employee pays up to 6% of pay for transport), health plans, profit sharing (PLR, which has its own tax table), Bolsa Família and the PIS/PASEP yearly wage bonus, which depend on household income and work history.`,
+      `Meal and transport vouchers (the employee pays up to 6% of pay for transport), health plans, and profit sharing (PLR, which has its own tax table).`,
+      `Help for families registered in CadÚnico, such as cheaper electricity, free cooking gas and the Pé-de-Meia school savings. Most of it stops at an income of about half a minimum wage per person.`,
       `Health, school and private pension costs you can deduct in the yearly tax return. The tax shown is the final income tax for the year, not what is taken from each payslip.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Maaltijd- en vervoerbonnen (de werknemer betaalt tot 6% van het loon voor vervoer), zorgplannen, winstdeling (PLR, met een eigen belastingtabel), Bolsa Família en de jaarlijkse PIS/PASEP-loonbonus, die afhangen van het gezinsinkomen en de loopbaan.`,
+      `Maaltijd- en vervoerbonnen (de werknemer betaalt tot 6% van het loon voor vervoer), zorgplannen, en winstdeling (PLR, met een eigen belastingtabel).`,
+      `Steun voor gezinnen die in CadÚnico staan, zoals goedkopere stroom, gratis kookgas en het schoolspaargeld Pé-de-Meia. Het meeste stopt bij een inkomen van ongeveer een half minimumloon per persoon.`,
       `Kosten voor gezondheid, school en privépensioen die je in de jaarlijkse aangifte kunt aftrekken. De getoonde belasting is de uiteindelijke inkomstenbelasting van het jaar, niet wat van elke loonstrook gaat.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Tickets repas et bons de transport (le salarié paie jusqu'à 6% du salaire pour le transport), plans de santé, participation aux bénéfices (PLR, avec son propre barème), Bolsa Família et la prime salariale annuelle PIS/PASEP, qui dépendent des revenus du foyer et de la carrière.`,
+      `Tickets repas et bons de transport (le salarié paie jusqu'à 6% du salaire pour le transport), plans de santé, et participation aux bénéfices (PLR, avec son propre barème).`,
+      `Les aides aux familles inscrites au CadÚnico, comme l'électricité moins chère, le gaz de cuisine gratuit et l'épargne scolaire Pé-de-Meia. La plupart s'arrêtent à un revenu d'environ un demi-salaire minimum par personne.`,
       `Les frais de santé, d'école et de retraite privée déductibles dans la déclaration annuelle. L'impôt affiché est l'impôt final de l'année, pas ce qui est retenu sur chaque fiche de paie.`,
     ] },
   },
@@ -738,5 +753,172 @@ window.TAX_STRINGS = {
     en: `Vouchers, health plans, profit sharing, yearly deductions and the rest of "What's not included" are left out.`,
     nl: `Bonnen, zorgplannen, winstdeling, jaarlijkse aftrekposten en de rest van "Wat niet is meegerekend" ontbreken.`,
     fr: `Tickets, plans de santé, participation aux bénéfices, déductions annuelles et le reste de « Ce qui n'est pas inclus » sont laissés de côté.`,
+  },
+
+  // Benefits that stop with pay
+  'opt.bolsa': {
+    en: `Household already gets Bolsa Família`,
+    nl: `Gezin krijgt al Bolsa Família`,
+    fr: `Le foyer touche déjà la Bolsa Família`,
+  },
+  'comp.ab': {
+    en: `Yearly wage bonus (PIS/PASEP)`,
+    nl: `Jaarlijkse loonbonus (PIS/PASEP)`,
+    fr: `Prime annuelle (PIS/PASEP)`,
+  },
+  'abReceived': {
+    en: `+ Yearly wage bonus (PIS/PASEP)`,
+    nl: `+ Jaarlijkse loonbonus (PIS/PASEP)`,
+    fr: `+ Prime annuelle (PIS/PASEP)`,
+  },
+  'abLost': {
+    en: `Yearly wage bonus lost`,
+    nl: `Verloren jaarlijkse loonbonus`,
+    fr: `Prime annuelle perdue`,
+  },
+  'comp.bf': {
+    en: `Bolsa Família`,
+    nl: `Bolsa Família`,
+    fr: `Bolsa Família`,
+  },
+  'bfReceived': {
+    en: `+ Bolsa Família, paid to the household`,
+    nl: `+ Bolsa Família, betaald aan het gezin`,
+    fr: `+ Bolsa Família, versée au foyer`,
+  },
+  'bfLost': {
+    en: `Bolsa Família your pay costs the household`,
+    nl: `Bolsa Família die je loon het gezin kost`,
+    fr: `Bolsa Família que votre salaire fait perdre au foyer`,
+  },
+  'tip.paToggle': {
+    en: `Counts the money that stops when you earn more. For employees: the child benefit salário-família and the yearly wage bonus (abono salarial). Both stop all at once above a certain pay. You can also add Bolsa Família below. Public office gets none of this.`,
+    nl: `Telt het geld mee dat stopt als je meer verdient. Voor werknemers: de kinderbijslag salário-família en de jaarlijkse loonbonus (abono salarial). Beide stoppen in één keer boven een bepaald loon. Hieronder kun je ook Bolsa Família toevoegen. Wie een openbaar ambt bekleedt, krijgt niets hiervan.`,
+    fr: `Compte l'argent qui s'arrête quand vous gagnez plus. Pour les salariés : l'allocation pour enfant salário-família et la prime annuelle (abono salarial). Les deux s'arrêtent d'un coup au-delà d'un certain salaire. Vous pouvez aussi ajouter la Bolsa Família ci-dessous. Une fonction publique ne donne droit à rien de tout cela.`,
+  },
+  'tip.ab': {
+    en: (amt, lim) => `The abono salarial is one extra minimum wage a year, ${amt}, for employees who earn up to ${lim} a month on average. You must have been registered for 5 years and work the whole year to get all of it. It is paid two years later, so it follows what you earned then. We use this year's pay. Freelancers, domestic workers and people employed by a private person don't get it.`,
+    nl: (amt, lim) => `De abono salarial is één extra minimumloon per jaar, ${amt}, voor werknemers die gemiddeld tot ${lim} per maand verdienen. Je moet 5 jaar ingeschreven zijn en het hele jaar werken om alles te krijgen. Hij wordt twee jaar later betaald, dus hij volgt wat je toen verdiende. Wij nemen het loon van dit jaar. Zelfstandigen, huispersoneel en wie voor een particulier werkt, krijgen hem niet.`,
+    fr: (amt, lim) => `L'abono salarial est un salaire minimum de plus par an, ${amt}, pour les salariés qui gagnent en moyenne jusqu'à ${lim} par mois. Il faut être inscrit depuis 5 ans et travailler toute l'année pour toucher le tout. Il est versé deux ans plus tard et suit donc ce que vous gagniez alors. Nous prenons le salaire de cette année. Les indépendants, les employés de maison et ceux qui travaillent pour un particulier ne l'ont pas.`,
+  },
+  'tip.perYear': {
+    en: `For the whole year`,
+    nl: `Voor het hele jaar`,
+    fr: `Pour toute l'année`,
+  },
+  'tip.bolsa': {
+    en: (full, max, half) => `Bolsa Família is monthly help for poor families. New families only get in with an income up to ${full} per person, and not all of them at once. That is why this is off. Switch it on if your household already gets it: when your pay goes up, you keep ${half} for a while, as long as you stay under ${max} per person.`,
+    nl: (full, max, half) => `Bolsa Família is maandelijkse steun voor arme gezinnen. Nieuwe gezinnen komen er enkel in met een inkomen tot ${full} per persoon, en niet allemaal meteen. Daarom staat dit uit. Zet het aan als je gezin het al krijgt: stijgt je loon, dan houd je een tijd ${half}, zolang je onder ${max} per persoon blijft.`,
+    fr: (full, max, half) => `La Bolsa Família est une aide mensuelle aux familles pauvres. Les nouvelles familles n'y entrent qu'avec un revenu jusqu'à ${full} par personne, et pas toutes tout de suite. C'est pourquoi c'est désactivé. Activez-la si votre foyer la touche déjà : si votre salaire monte, vous en gardez ${half} pendant un temps, tant que vous restez sous ${max} par personne.`,
+  },
+  'tip.bf': {
+    en: (full, max, half) => `The page adds up the pay of the household and divides it by the number of people. Up to ${full} per person you get all of it. Up to ${max} per person you get ${half}, but only for 18 months. Then it stops. Children are taken as 7 to 17 years old: R$ 58 each. A child under 7 brings R$ 173 instead.`,
+    nl: (full, max, half) => `De pagina telt het loon van het gezin op en deelt het door het aantal personen. Tot ${full} per persoon krijg je alles. Tot ${max} per persoon krijg je ${half}, maar slechts 18 maanden lang. Daarna stopt het. We nemen kinderen van 7 tot 17 jaar: elk R$ 58. Een kind jonger dan 7 brengt R$ 173 op.`,
+    fr: (full, max, half) => `La page additionne les salaires du foyer et divise par le nombre de personnes. Jusqu'à ${full} par personne, vous touchez tout. Jusqu'à ${max} par personne, vous touchez ${half}, mais pendant 18 mois seulement. Ensuite, tout s'arrête. Les enfants sont supposés avoir de 7 à 17 ans : 58 R$ chacun. Un enfant de moins de 7 ans rapporte 173 R$ à la place.`,
+  },
+  'tip.bfFull': {
+    en: n => `Full amount for ${n} ${n === 1 ? 'person' : 'people'}, per month`,
+    nl: n => `Volledig bedrag voor ${n} ${n === 1 ? 'persoon' : 'personen'}, per maand`,
+    fr: n => `Montant complet pour ${n} ${n === 1 ? 'personne' : 'personnes'}, par mois`,
+  },
+  'tip.bfEach': {
+    en: `Income per person, per month`,
+    nl: `Inkomen per persoon, per maand`,
+    fr: `Revenu par personne, par mois`,
+  },
+  'tip.bfPaid': {
+    en: `Bolsa Família per month`,
+    nl: `Bolsa Família per maand`,
+    fr: `Bolsa Família par mois`,
+  },
+  'tip.bfWithout': {
+    en: `What the household would get without your pay`,
+    nl: `Wat het gezin zonder jouw loon zou krijgen`,
+    fr: `Ce que le foyer toucherait sans votre salaire`,
+  },
+  'tip.bfYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'zone.ab': {
+    en: `Wage bonus stops`,
+    nl: `Loonbonus stopt`,
+    fr: `Fin de la prime annuelle`,
+  },
+  'zoneTitle.ab': {
+    en: z => `Why does a raise cost so much at ${z.from}?`,
+    nl: z => `Waarom kost opslag zoveel bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle si cher à ${z.from} ?`,
+  },
+  'zoneBody.ab': {
+    en: (z, amt, lim) => `Employees who earn up to ${lim} a month on average get one extra minimum wage a year, ${amt} (abono salarial). One real more and you get nothing. The bonus is paid two years later, so you only notice then. After this point, a raise is taxed as before.`,
+    nl: (z, amt, lim) => `Werknemers die gemiddeld tot ${lim} per maand verdienen, krijgen één extra minimumloon per jaar, ${amt} (abono salarial). Eén real meer en je krijgt niets. De bonus wordt twee jaar later betaald, dus je merkt het pas dan. Voorbij dit punt wordt opslag weer belast zoals ervoor.`,
+    fr: (z, amt, lim) => `Les salariés qui gagnent en moyenne jusqu'à ${lim} par mois touchent un salaire minimum de plus par an, ${amt} (abono salarial). Un real de plus et vous n'avez rien. La prime est versée deux ans plus tard : vous ne le remarquez donc qu'à ce moment-là. Passé ce point, une hausse est taxée comme avant.`,
+  },
+  'zone.bfHalf': {
+    en: `Bolsa Família halved`,
+    nl: `Bolsa Família gehalveerd`,
+    fr: `Bolsa Família réduite de moitié`,
+  },
+  'zoneTitle.bfHalf': {
+    en: z => `Why does a raise cost so much at ${z.from}?`,
+    nl: z => `Waarom kost opslag zoveel bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle si cher à ${z.from} ?`,
+  },
+  'zoneBody.bfHalf': {
+    en: (z, loss, full, max, n, two) => `Bolsa Família is paid in full while the household earns up to ${full} a month per person${n > 1 ? `, counting all ${n} of you` : ''}. One real more and half of it goes: ${loss} a month.${two ? ' Your partner\'s pay counts too.' : ''} You keep the other half for up to 18 months, as long as you stay under ${max} per person.`,
+    nl: (z, loss, full, max, n, two) => `Bolsa Família wordt volledig betaald zolang het gezin tot ${full} per maand per persoon verdient${n > 1 ? `, met jullie ${n} samen geteld` : ''}. Eén real meer en de helft is weg: ${loss} per maand.${two ? ' Het loon van je partner telt ook mee.' : ''} De andere helft houd je tot 18 maanden, zolang je onder ${max} per persoon blijft.`,
+    fr: (z, loss, full, max, n, two) => `La Bolsa Família est versée en entier tant que le foyer gagne jusqu'à ${full} par mois et par personne${n > 1 ? `, en vous comptant tous les ${n}` : ''}. Un real de plus et la moitié disparaît : ${loss} par mois.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Vous gardez l'autre moitié jusqu'à 18 mois, tant que vous restez sous ${max} par personne.`,
+  },
+  'zone.bfEnd': {
+    en: `Bolsa Família stops`,
+    nl: `Bolsa Família stopt`,
+    fr: `Fin de la Bolsa Família`,
+  },
+  'zoneTitle.bfEnd': {
+    en: z => `Why does a raise cost so much at ${z.from}?`,
+    nl: z => `Waarom kost opslag zoveel bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle si cher à ${z.from} ?`,
+  },
+  'zoneBody.bfEnd': {
+    en: (z, loss, full, max, n, two) => `Your household still gets half of Bolsa Família here. That stops as soon as you earn more than ${max} a month per person${n > 1 ? `, counting all ${n} of you` : ''}: ${loss} a month gone at once.${two ? ' Your partner\'s pay counts too.' : ''} Even below that, the half stops after 18 months.`,
+    nl: (z, loss, full, max, n, two) => `Je gezin krijgt hier nog de helft van Bolsa Família. Dat stopt zodra jullie meer dan ${max} per maand per persoon verdienen${n > 1 ? `, met jullie ${n} samen geteld` : ''}: ${loss} per maand in één keer weg.${two ? ' Het loon van je partner telt ook mee.' : ''} Ook daaronder stopt die helft na 18 maanden.`,
+    fr: (z, loss, full, max, n, two) => `Votre foyer touche encore ici la moitié de la Bolsa Família. Elle s'arrête dès que vous gagnez plus de ${max} par mois et par personne${n > 1 ? `, en vous comptant tous les ${n}` : ''} : ${loss} par mois de moins d'un coup.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Même en dessous, cette moitié s'arrête après 18 mois.`,
+  },
+  'src.ab': {
+    en: `Ministry of Labour: abono salarial`,
+    nl: `Ministerie van Arbeid: abono salarial`,
+    fr: `Ministère du Travail : abono salarial`,
+  },
+  'src.bf': {
+    en: `Decreto 13.120/2026: Bolsa Família amounts`,
+    nl: `Decreto 13.120/2026: bedragen van Bolsa Família`,
+    fr: `Decreto 13.120/2026 : montants de la Bolsa Família`,
+  },
+  'src.bfRule': {
+    en: `Ministry of Social Development: protection rule, 18 months (June 2026)`,
+    nl: `Ministerie van Sociale Ontwikkeling: beschermingsregel, 18 maanden (juni 2026)`,
+    fr: `Ministère du Développement social : règle de protection, 18 mois (juin 2026)`,
+  },
+  'gap.ab': {
+    en: `The yearly wage bonus paid in 2026 looks at your pay in 2024, up to R$ 2,765.93 a month. For the one paid in 2027 the press gives R$ 2,873.87, on 2025 pay. The limit for what you earn in 2026 isn't known yet. We use the 2026 limit and this year's pay.`,
+    nl: `De jaarlijkse loonbonus van 2026 kijkt naar je loon van 2024, tot R$ 2.765,93 per maand. Voor die van 2027 geeft de pers R$ 2.873,87, op het loon van 2025. De grens voor wat je in 2026 verdient, is nog niet bekend. Wij nemen de grens van 2026 en het loon van dit jaar.`,
+    fr: `La prime annuelle versée en 2026 regarde votre salaire de 2024, jusqu'à 2 765,93 R$ par mois. Pour celle de 2027, la presse donne 2 873,87 R$, sur le salaire de 2025. Le plafond pour ce que vous gagnez en 2026 n'est pas encore connu. Nous prenons le plafond de 2026 et le salaire de cette année.`,
+  },
+  'gap.bf': {
+    en: `Bolsa Família uses the amounts paid since October 2026, for the whole year. Before that they were lower: R$ 142 per person, at least R$ 600 per family. We take your gross pay as the household's income and leave out the 13th month. For a freelancer we count all of the turnover, minus the Simples tax.`,
+    nl: `Bolsa Família gebruikt de bedragen die sinds oktober 2026 gelden, voor het hele jaar. Daarvoor waren ze lager: R$ 142 per persoon, minstens R$ 600 per gezin. We nemen je brutoloon als gezinsinkomen en laten de 13e maand weg. Voor een zelfstandige tellen we de hele omzet, min de Simples-belasting.`,
+    fr: `La Bolsa Família reprend les montants versés depuis octobre 2026, pour toute l'année. Avant, ils étaient plus bas : 142 R$ par personne, au moins 600 R$ par famille. Nous prenons votre salaire brut comme revenu du foyer, sans le 13e mois. Pour un indépendant, tout le chiffre d'affaires compte, moins l'impôt Simples.`,
+  },
+  'gap.bfTime': {
+    en: `How long the half of Bolsa Família lasts: 18 months according to the ministry's June 2026 presentation, while some of its other pages still say 12. It is 2 months for homes with a steady income such as a pension. The page shows those months. After them, anything above R$ 218 per person brings nothing.`,
+    nl: `Hoelang de helft van Bolsa Família duurt: 18 maanden volgens de presentatie van het ministerie van juni 2026, terwijl andere pagina's van het ministerie nog 12 zeggen. Voor gezinnen met een vast inkomen zoals een pensioen is het 2 maanden. De pagina toont die maanden. Daarna krijg je boven R$ 218 per persoon niets meer.`,
+    fr: `Durée de la moitié de la Bolsa Família : 18 mois selon la présentation du ministère de juin 2026, alors que d'autres de ses pages disent encore 12. C'est 2 mois pour les foyers avec un revenu stable comme une pension. La page montre ces mois-là. Ensuite, au-delà de 218 R$ par personne, vous n'avez plus rien.`,
+  },
+  'gap.bfAge': {
+    en: `Children are taken as 7 to 13 years old. For Bolsa Família a child under 7 brings R$ 173 a month instead of R$ 58, so families with small children lose more at each step.`,
+    nl: `We gaan uit van kinderen van 7 tot 13 jaar. Voor Bolsa Família brengt een kind jonger dan 7 R$ 173 per maand op in plaats van R$ 58. Gezinnen met kleine kinderen verliezen dus meer bij elke stap.`,
+    fr: `Les enfants sont supposés avoir de 7 à 13 ans. Pour la Bolsa Família, un enfant de moins de 7 ans rapporte 173 R$ par mois au lieu de 58 R$ : les familles avec de jeunes enfants perdent donc plus à chaque palier.`,
   },
 };

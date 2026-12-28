@@ -157,10 +157,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
-    GAPS: ['pensionBase', 'fl3', 'flList', 'flOut', 'exempt', 'wages', 'next', 'notIncl'],
+    GAPS: ['pensionBase', 'fl3', 'flList', 'flOut', 'exempt', 'wages', 'next', 'noBen', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'GEL', nextStep: 300,
     regions: REGIONS, sizes: SIZES, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 18,
+    noBenefits: 'noBen',
     features: {},
     communes: false,
     local: null,

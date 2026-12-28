@@ -12,6 +12,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     fees: { utv: 22200, fra: 14614, lo: 2762458 },
     // Barnabætur for a child aged 7 or more; couples get the joint amount, split in two.
     fam: { single: 514500, couple: 345000, under7: 130000, loSingle: 5844000, loCouple: 11688000, rate: .04 },
+    // Húsnæðisbætur a year, by number of people at home (6 or more: last value).
+    hb: { base: [609504, 810641, 944732, 1023967, 1109298, 1194628], lo: [6365773, 8466478, 9866948, 10694499, 11585707, 12476915], rate: .11, share: .75 },
     // Reiknað endurgjald: lowest 2026 monthly reference for a specialist (group A).
     refPay: 1199000,
     brackets: [[5977470, .1655], [16781397, .2305], [Infinity, .3135]],
@@ -50,6 +52,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     utv: 'https://island.is/skattframtal-og-alagning-einstaklinga/utvarpsgjald',
     fra: 'https://island.is/skattframtal-og-alagning-einstaklinga/gjald-i-framkvaemdasjod-aldradra',
     bb: 'https://island.is/barnabaetur/fjarhaedir-barnabota',
+    hb: 'https://island.is/umsokn-um-husnaedisbaetur',
+    hbPay: 'https://island.is/adstod/hms/husnaedisbaetur-og-leigumal/hvad-telst-til-skattskyldra-tekna-og-hvernig-hafa-thaer-ahrif-a-utreikning-husnaedisbota',
+    hbLimits: 'https://island.is/reglugerdir/nr/1200-2016',
     vat: 'https://taxsummaries.pwc.com/iceland/corporate/other-taxes',
     wages: 'https://px.hagstofa.is/pxen/pxweb/en/Samfelag/Samfelag__launogtekjur__1_laun__1_laun/VIN02004.px',
     minPay: DOC_2026,
@@ -102,10 +107,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { ...me, state: diff('state'), uts: diff('uts'), own: me, joint: true };
   }
 
+  const counts = s => s.pa && s.regime !== 'minister';
+
   // Child benefit lost to your pay. Couples are tested on joint income, so your share = loss with your pay − loss without it.
   function famLoss(u, s, env) {
     const n = s.children, f = P.fam;
-    if (!n) return { total: 0, benefit: 0, cut: 0 };
+    if (!n || !counts(s)) return { total: 0, benefit: 0, cut: 0 };
     if (s.household !== 'joint') {
       const benefit = n * f.single;
       const cut = Math.min(benefit, f.rate * pos(u.taxable - f.loSingle));
@@ -116,35 +123,44 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { total: loss(u.taxable) - loss(0), benefit, cut: loss(u.taxable) };
   }
 
+  // Housing benefit counts taxable income, so pay after the 4% pension. Not counted as lost when nobody else at home has pay.
+  function housing(u, s, env) {
+    if (!counts(s) || !s.tenant) return { total: 0, now: 0, wo: 0, lo: 0, base: 0 };
+    const h = P.hb, couple = s.household === 'joint', i = Math.min((couple ? 2 : 1) + s.children, h.base.length) - 1;
+    const p = couple ? env.partner.taxable : 0, due = y => pos(h.base[i] - h.rate * pos(y - h.lo[i]));
+    const now = due(u.taxable + p), wo = p > 0 ? due(p) : 0;
+    return { total: wo - now, now, wo, lo: h.lo[i], base: h.base[i], end: h.lo[i] + h.base[i] / h.rate };
+  }
+
   function compute(G, s, env) {
     const fl = s.regime === 'freelance', u = fl ? freelanceSide(G) : employeeSide(G);
     if (!fl) u.m = s.regime === 'minister' ? G / 12 : G / s.factor;
-    const tax = incomeTaxes(u, s, env), fam = famLoss(u, s, env);
+    const tax = incomeTaxes(u, s, env), fam = famLoss(u, s, env), hb = housing(u, s, env);
     const g = fl ? 0 : pos(G), erPen = ER.pen * g, rehab = ER.rehab * g, tg = ER.tg * g, er = erPen + rehab + tg;
     const sp = fl ? u.pen + u.own + u.rehab : 0, sf = fl ? u.tg : 0, ee = fl ? 0 : u.pen;
     const cost = G + er;
-    const net = G - ee - sp - sf - tax.state - tax.uts - tax.fees - fam.total;
+    const net = G - ee - sp - sf - tax.state - tax.uts - tax.fees - fam.total - hb.total;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? pos(net) * vatShare : 0;
     return {
-      G, cost, net, u, tax, fam, erPen, rehab, tg, vatShare, regime: fl || s.regime === 'minister' ? s.regime : undefined,
-      parts: { er, sp, sf, ee, stat: tax.state, kom: tax.uts, fees: tax.fees, fam: fam.total, vat },
+      G, cost, net, u, tax, fam, hb, erPen, rehab, tg, vatShare, regime: fl || s.regime === 'minister' ? s.regime : undefined,
+      parts: { er, sp, sf, ee, stat: tax.state, kom: tax.uts, fees: tax.fees, fam: fam.total, hb: hb.total, vat },
     };
   }
 
   const own = (p, plain, env) => ({ net: compute(p.lo, plain, env).net, allow: 0 });
 
-  const COMP_KEYS = ['er', 'sp', 'sf', 'ee', 'stat', 'kom', 'fees', 'fam', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', sp: 'var(--k-ee)', sf: 'var(--k-er)', ee: 'var(--k-ee)', stat: 'var(--k-fed)', kom: 'var(--k-com)', fees: 'var(--k-csg)', fam: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'sp', 'sf', 'ee', 'stat', 'kom', 'fees', 'fam', 'hb', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', sp: 'var(--k-ee)', sf: 'var(--k-er)', ee: 'var(--k-ee)', stat: 'var(--k-fed)', kom: 'var(--k-com)', fees: 'var(--k-csg)', fam: 'var(--k-pa)', hb: 'var(--k-reg)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'sp', 'sf', 'ee', 'stat', 'kom', 'fees', 'fam', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'sp', 'sf', 'ee', 'stat', 'kom', 'fees', 'fam'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'stat', 'kom', 'fees', 'fam'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'sp', 'sf', 'ee', 'stat', 'kom', 'fees', 'fam', 'hb', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'sp', 'sf', 'ee', 'stat', 'kom', 'fees', 'fam', 'hb'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'stat', 'kom', 'fees', 'fam', 'hb'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
   function tips(x) {
-    const s = x.s;
+    const s = x.s, env = () => x.env().partner;
     const ministerTips = {
       gross: () => `<h4>${t('bd.minGross')}</h4><p>${t('tip.minGross', eur(GOV.pm / 12), eur(GOV.minister / 12), eur(GOV.mp / 12))}</p>${sources('minPay', 'mpPay', 'ministerPay', 'pmPay')}`,
     };
@@ -201,6 +217,16 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
             <tr><td>− ${t('tip.famCut')}</td><td>${eur(f.cut)}</td></tr>
             ${r.tax.joint ? `<tr class="t"><td>${t('tip.yourShare')}</td><td>${eur(f.total)}</td></tr>` : ''}</table>` : ''}${sources('bb')}`;
       },
+      paToggle: () => `<h4>${t('includePa')}</h4><p>${t('tip.paToggle')}</p>${sources('bb', 'hb')}`,
+      tenant: () => `<h4>${t('opt.tenant')}</h4><p>${t('tip.tenant')}</p>${sources('hb', 'hbPay')}`,
+      hb: r => {
+        const h = r && r.hb, couple = s.household === 'joint', row = (label, v, c = '') => `<tr${c}><td>${label}</td><td>${eur(v)}</td></tr>`;
+        return `<h4>${t('comp.hb')}</h4><p>${t('tip.hb')}</p>${h && h.base ? `<table>
+          ${row(t('tip.hbBase'), h.base)}
+          ${row(`− ${pct(P.hb.rate, 0)} × (${eur(r.u.taxable + (couple ? env().taxable : 0))} − ${eur(h.lo)})`, h.now - h.base)}
+          ${row(t('tip.hbNow'), h.now, ' class="t"')}
+          ${h.wo ? `${row('− ' + t('tip.hbWithout'), -h.wo)}${row(t('tip.yourShare'), -h.total, ' class="t"')}` : ''}</table>` : ''}<p class="m">${t('tip.hbM', h && h.base ? eur(h.base / P.hb.share / 12) : '')}</p>${sources('hb', 'hbPay', 'hbLimits')}`;
+      },
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
         <p>${t('tip.vat2', vr(s.vatRate), vr(100 + s.vatRate), pct(x.vatShare(), 2))}</p>
@@ -250,6 +276,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     );
     if (p.fees > 0) L.push({ op: '−', k: 'fees', label: t('comp.fees'), v: p.fees, tax: p.fees });
     if (p.fam > .5 || p.fam < -.5) L.push({ op: '−', k: 'fam', label: t('comp.fam'), v: p.fam, tax: p.fam });
+    if (Math.abs(p.hb) > .5) L.push({ op: p.hb < 0 ? '+' : '−', k: 'hb', label: t('comp.hb'), v: Math.abs(p.hb), tax: p.hb });
     L.push({ op: '=', k: 'net', label: t(r.regime === 'freelance' ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
@@ -265,24 +292,29 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const fee = at(P.fees.lo), fees = eur(P.fees.utv + P.fees.fra), pf = eur(couple && s.partnerGross <= 0 ? 2 * P.pf : P.pf), both = Math.abs(start - fee) < near;
     const n = s.children, f = P.fam, partner = couple ? env.partner.taxable : 0;
     const lo = (couple ? f.loCouple : f.loSingle), end = lo + n * (couple ? f.couple : f.single) / f.rate - partner, from = pos(lo - partner);
+    const h = housing(employeeSide(0), s, env), hFrom = pos(h.lo - partner), hEnd = h.end - partner;
     return [
+      h.base > 0 && hEnd > 0 && { k: 'hb', kind: 'trap', band: [at(hFrom), at(hEnd)], args: [eur(h.lo), pct(P.hb.rate, 0), couple && partner > 0, hFrom === 0] },
       both ? { k: 'start', kind: 'cliff', band: [fee, fee], args: [pf, fees] } : { k: 'fees', kind: 'cliff', band: [fee, fee], args: [fees, eur(P.fees.lo)] },
       !both && start > near && { k: 'taxStart', kind: 'step', band: [start, start], args: [pf, couple] },
       { k: 'b2', kind: 'step', band: [at(P.b1), at(P.b1)], args: [eur(P.b1), pct(P.r[0], 2), pct(P.r[1], 2)] },
       { k: 'b3', kind: 'step', band: [at(P.b2), at(P.b2)], args: [eur(P.b2), pct(P.r[1], 2), pct(P.r[2], 2), pct(P.r[2] + s.local / 100, 2)] },
-      n > 0 && end > from && { k: 'fam', kind: 'trap', band: [at(from), at(end)], args: [eur(lo), n, couple] },
+      counts(s) && n > 0 && end > from && { k: 'fam', kind: 'trap', band: [at(from), at(end)], args: [eur(lo), n, couple] },
       fl && { k: 'cap', kind: 'relief', band: [P.refPay * PER, P.refPay * PER], args: [eur(P.refPay)] },
     ];
   }
 
   return {
-    GAPS: ['check', 'polPay', 'polYear', 'famYear', 'under7', 'pension', 'wages', 'flRef', 'flOut', 'next', 'notIncl'],
+    GAPS: ['hbTenant', 'hbPay', 'local', 'care', 'loan', 'check', 'polPay', 'polYear', 'famYear', 'under7', 'pension', 'wages', 'flRef', 'flOut', 'next', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'ISK', nextStep: 15000,
     regions: [], sizes: [], minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 24,
-    features: {},
-    state: { salary: 900000, factor: 12, minRole: 'minister', commune: '0000', region: '', local: 14.97, vatRate: 24, size: '' },
+    features: { pa: true },
+    benefits: ['fam', 'hb'],
+    options: [{ key: 'tenant' }],
+    state: { salary: 900000, factor: 12, minRole: 'minister', commune: '0000', region: '', local: 14.97, vatRate: 24, size: '', pa: true, tenant: true },
     urlFields: {
+      benefits: ['pa', 'bool'], tenant: ['tenant', 'bool'],
       commune: ['commune', 'str'], uts: ['local', 'num'], role: ['minRole', 'str', MIN_ROLES],
     },
     local: { label: 'komLabel', tip: 'komRule', digits: 2, step: .01, range: list => list.length ? [Math.min(...list.map(c => c.rate)), Math.max(...list.map(c => c.rate))] : [12.44, 14.97], notDue: () => false, hideInMinister: false },
@@ -293,12 +325,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     minSalary: role => GOV[role],
     env: s => ({ partner: employeeSide(pos(Number(s.partnerGross) || 0)) }),
     compute, own,
-    segLabels: {}, recvLabels: {},
+    segLabels: { hb: 'hbLost' }, recvLabels: { hb: 'hbReceived' },
     polNote: () => 'polNote.stat',
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t({ cb: 'src.cbPay', pm: 'src.pmPay', minister: 'src.ministerPay', mp: 'src.mpPay' }[p.role || p.key]),
     polNoteLink: 'minPay',
-    refKeys: ['er', 'taxable', 'levels', 'credit', 'couple', 'fam', 'fl', 'vat', 'minister', 'notIncl'],
+    refKeys: ['er', 'taxable', 'levels', 'credit', 'couple', 'fam', 'hb', 'fl', 'vat', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['sole'], src: { sole: ['endur', 'flPens', 'tgBase'] } },
   };

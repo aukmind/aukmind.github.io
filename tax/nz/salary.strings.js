@@ -10,16 +10,15 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   coupleHint: {
-    en: `Living together. Each partner pays their own tax. Working for Families looks at what the whole family earns. While the family gets it, neither of you gets the IETC (a small tax refund for workers).`,
-    nl: `Samenwonend. Elke partner betaalt zijn eigen belasting. Working for Families kijkt naar wat het hele gezin verdient. Zolang het gezin die steun krijgt, krijgt geen van jullie de IETC (een kleine belastingteruggave voor werkenden).`,
-    fr: `En couple. Chacun paie son propre impôt. Working for Families regarde ce que gagne toute la famille. Tant que la famille la reçoit, aucun de vous deux n'a droit à l'IETC (un petit remboursement d'impôt pour ceux qui travaillent).`,
+    en: `Living together. Each partner pays their own tax. The benefits look at what the whole family earns. While the family gets Working for Families, neither of you gets the IETC (a small tax refund for workers).`,
+    nl: `Samenwonend. Elke partner betaalt zijn eigen belasting. De uitkeringen kijken naar wat het hele gezin verdient. Zolang het gezin Working for Families krijgt, krijgt geen van jullie de IETC (een kleine belastingteruggave voor werkenden).`,
+    fr: `Vie commune. Chacun paie son propre impôt. Les aides regardent ce que gagne toute la famille. Tant que la famille touche Working for Families, aucun de vous n'a l'IETC (un petit remboursement d'impôt pour les travailleurs).`,
   },
   partsHint: {
     en: `Children under 18 who live with you and depend on you. Working for Families is paid for them at any age.`,
     nl: `Kinderen onder 18 die bij je wonen en van je afhangen. Working for Families wordt voor hen betaald, ongeacht hun leeftijd.`,
     fr: `Enfants de moins de 18 ans qui vivent avec vous et dépendent de vous. Working for Families est versé pour eux quel que soit leur âge.`,
   },
-  includePa: { en: `Count Working for Families`, nl: `Working for Families meetellen`, fr: `Compter Working for Families` },
   cadre: { en: `KiwiSaver member (3.5%)`, nl: `Lid van KiwiSaver (3,5%)`, fr: `Membre de KiwiSaver (3,5%)` },
   vatStandard: { en: `(New Zealand GST is 15%)`, nl: `(de Nieuw-Zeelandse GST is 15%)`, fr: `(la GST néo-zélandaise est de 15%)` },
   includeVat: { en: `Include GST on what you spend`, nl: `GST (btw) op je uitgaven meerekenen`, fr: `Inclure la GST (TVA) sur vos dépenses` },
@@ -125,14 +124,14 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `In New Zealand each person pays their own tax; couples never file together. Working for Families is based on what the whole family earns. While the family gets it, neither partner gets the IETC. Your share shown here is: what the household gets with your pay, minus what it would get if you earned nothing.`,
-    nl: `In Nieuw-Zeeland betaalt elke persoon zijn eigen belasting; koppels doen nooit samen aangifte. Working for Families hangt af van wat het hele gezin verdient. Zolang het gezin die steun krijgt, krijgt geen van beide partners de IETC. Jouw deel hier is: wat het gezin krijgt met jouw loon, min wat het zou krijgen als jij niets verdiende.`,
-    fr: `En Nouvelle-Zélande, chacun paie son propre impôt ; un couple ne déclare jamais ensemble. Working for Families dépend de ce que gagne toute la famille. Tant que la famille la reçoit, aucun des deux n'a droit à l'IETC. Votre part affichée ici est : ce que reçoit le foyer avec votre salaire, moins ce qu'il recevrait si vous ne gagniez rien.`,
+    en: `In New Zealand each person pays their own tax; couples never file together. Benefits, rent help and Working for Families are based on what the whole family earns. While the family gets Working for Families, neither partner gets the IETC. If your partner has a pay, your share shown here is what the household gets with your pay, minus what it would get if you earned nothing.`,
+    nl: `In Nieuw-Zeeland betaalt iedereen zijn eigen belasting; koppels doen nooit samen aangifte. Uitkeringen, huursteun en Working for Families hangen af van wat het hele gezin verdient. Zolang het gezin Working for Families krijgt, krijgt geen van beide partners de IETC. Heeft je partner een loon, dan is jouw deel hier wat het gezin krijgt met jouw loon, min wat het zou krijgen als jij niets verdiende.`,
+    fr: `En Nouvelle-Zélande, chacun paie son propre impôt ; les couples ne déclarent jamais ensemble. Allocations, aide au loyer et Working for Families dépendent de ce que gagne toute la famille. Tant que la famille touche Working for Families, aucun des partenaires n'a l'IETC. Si votre partenaire a une paie, votre part est ici ce que reçoit le foyer avec votre salaire, moins ce qu'il recevrait si vous ne gagniez rien.`,
   },
   'tip.paToggle': {
-    en: `Money for families with children, paid by Inland Revenue (the tax office). The family tax credit is paid whether or not you work. The in-work tax credit is paid only while someone in the family works. Best Start is for children under 3. They all shrink as the family earns more. When your pay makes the family lose some of it, we count that as tax. The in-work tax credit your job brings in counts as money you receive.`,
-    nl: `Geld voor gezinnen met kinderen, betaald door Inland Revenue (de belastingdienst). De family tax credit krijg je met of zonder werk. De in-work tax credit krijg je enkel zolang iemand in het gezin werkt. Best Start is voor kinderen jonger dan 3. Ze dalen allemaal als het gezin meer verdient. Als je loon het gezin er een deel van doet verliezen, tellen we dat als belasting. De in-work tax credit die je job oplevert telt als geld dat je ontvangt.`,
-    fr: `De l'argent pour les familles avec enfants, versé par l'Inland Revenue (le fisc). La family tax credit est versée avec ou sans travail. L'in-work tax credit n'est versé que tant que quelqu'un travaille dans la famille. Best Start est pour les enfants de moins de 3 ans. Tout baisse quand la famille gagne plus. Quand votre salaire en fait perdre une partie à la famille, nous le comptons comme un impôt. L'in-work tax credit que votre emploi apporte compte comme de l'argent reçu.`,
+    en: `Counts the help that shrinks when you earn more: a main benefit next to a small job, the Accommodation Supplement for the rent, and Working for Families for children. We assume few savings, and that you claim whichever mix pays your household most. If your partner has a pay, only the difference your own pay makes is counted.`,
+    nl: `Telt de steun mee die krimpt als je meer verdient: een uitkering naast een kleine job, het Accommodation Supplement voor de huur, en Working for Families voor kinderen. We gaan uit van weinig spaargeld, en dat je de mix aanvraagt die je gezin het meest oplevert. Heeft je partner een loon, dan telt alleen het verschil dat jouw loon maakt.`,
+    fr: `Compte les aides qui fondent quand vous gagnez plus : une allocation à côté d'un petit emploi, l'Accommodation Supplement pour le loyer, et Working for Families pour les enfants. On suppose peu d'épargne, et que vous demandez la combinaison qui rapporte le plus à votre foyer. Si votre partenaire a une paie, seule compte la différence que fait la vôtre.`,
   },
   'tip.ksToggle': {
     en: `KiwiSaver is a retirement savings account linked to your job. New employees are signed up automatically and can leave between week 2 and week 8. You put in 3.5% of your gross pay (the default since 1 April 2026; you can choose 4%, 6%, 8% or 10%). Your employer adds 3.5%, minus a tax called ESCT. The money stays yours, so only the ESCT counts as tax here.`,
@@ -175,18 +174,18 @@ window.TAX_STRINGS = {
     fr: `Votre famille reçoit Working for Families, donc vous n'avez pas droit à l'IETC.`,
   },
   'tip.wff': {
-    en: `The family tax credit is NZ$7,921 a year for the eldest child and NZ$6,454 for each other child. On top, the in-work tax credit is paid while someone in the family works, as an employee or self-employed: NZ$7,670 a year for 1 to 3 children, plus NZ$780 for each child after that. Together they shrink by 27.5 cents for each dollar the family earns above NZ$44,900. Best Start adds NZ$4,041 a year for each child under 3 and shrinks by 21 cents for each dollar above NZ$79,000.`,
-    nl: `De family tax credit is NZ$ 7.921 per jaar voor het oudste kind en NZ$ 6.454 voor elk ander kind. Daarbovenop komt de in-work tax credit zolang iemand in het gezin werkt, als werknemer of zelfstandige: NZ$ 7.670 per jaar voor 1 tot 3 kinderen, plus NZ$ 780 voor elk kind daarna. Samen dalen ze met 27,5 cent voor elke dollar die het gezin boven NZ$ 44.900 verdient. Best Start geeft NZ$ 4.041 per jaar extra voor elk kind jonger dan 3 en daalt met 21 cent voor elke dollar boven NZ$ 79.000.`,
-    fr: `La family tax credit est de 7 921 NZ$ par an pour l'aîné et de 6 454 NZ$ pour chaque autre enfant. S'y ajoute l'in-work tax credit tant que quelqu'un travaille dans la famille, salarié ou indépendant : 7 670 NZ$ par an pour 1 à 3 enfants, plus 780 NZ$ par enfant suivant. Ensemble, ils baissent de 27,5 cents pour chaque dollar que la famille gagne au-delà de 44 900 NZ$. Best Start ajoute 4 041 NZ$ par an pour chaque enfant de moins de 3 ans et baisse de 21 cents pour chaque dollar au-delà de 79 000 NZ$.`,
+    en: `Money for families with children. The family tax credit is NZ$7,921 a year for the eldest child and NZ$6,454 for each other child. On top, the in-work tax credit is paid while someone in the family works and nobody is on a main benefit: NZ$7,670 a year for 1 to 3 children, plus NZ$780 for each child after that. Together they shrink by 27.5 cents for each dollar the family earns above NZ$44,900. The minimum family tax credit lifts a low family pay to NZ$36,604 a year after income tax. Best Start adds NZ$4,041 a year for each child under 3 and shrinks by 21 cents for each dollar above NZ$79,000.`,
+    nl: `Geld voor gezinnen met kinderen. De family tax credit is NZ$ 7.921 per jaar voor het oudste kind en NZ$ 6.454 voor elk ander kind. Daarbovenop komt de in-work tax credit zolang iemand in het gezin werkt en niemand een uitkering krijgt: NZ$ 7.670 per jaar voor 1 tot 3 kinderen, plus NZ$ 780 per kind daarna. Samen dalen ze met 27,5 cent voor elke dollar die het gezin boven NZ$ 44.900 verdient. De minimum family tax credit tilt een laag gezinsloon op tot NZ$ 36.604 per jaar na inkomstenbelasting. Best Start geeft NZ$ 4.041 per jaar extra per kind jonger dan 3 en daalt met 21 cent voor elke dollar boven NZ$ 79.000.`,
+    fr: `De l'argent pour les familles avec enfants. La family tax credit est de 7 921 NZ$ par an pour l'aîné et de 6 454 NZ$ pour chaque autre enfant. S'y ajoute l'in-work tax credit tant que quelqu'un travaille dans la famille et que personne ne touche d'allocation : 7 670 NZ$ par an pour 1 à 3 enfants, plus 780 NZ$ par enfant suivant. Ensemble, elles baissent de 27,5 cents pour chaque dollar que la famille gagne au-delà de 44 900 NZ$. La minimum family tax credit porte une petite paie familiale à 36 604 NZ$ par an après impôt. Best Start ajoute 4 041 NZ$ par an pour chaque enfant de moins de 3 ans et baisse de 21 cents par dollar au-delà de 79 000 NZ$.`,
   },
   'tip.ftcFull': { en: n => `Family tax credit, ${n} child${n > 1 ? 'ren' : ''}`, nl: n => `Family tax credit, ${n} kind${n > 1 ? 'eren' : ''}`, fr: n => `Family tax credit, ${n} enfant${n > 1 ? 's' : ''}` },
   'tip.iwtcFull': { en: `In-work tax credit`, nl: `In-work tax credit`, fr: `In-work tax credit` },
-  'tip.wffWith': { en: `Family's credits with your pay`, nl: `Kredieten van het gezin met jouw loon`, fr: `Crédits du foyer avec votre salaire` },
-  'tip.wffWithout': { en: `Credits if you earned nothing`, nl: `Kredieten als jij niets verdiende`, fr: `Crédits sans vos revenus` },
+  'tip.wffWith': { en: `Household with your pay`, nl: `Gezin met jouw loon`, fr: `Foyer avec votre salaire` },
+  'tip.wffWithout': { en: `Household if you earned nothing`, nl: `Gezin als jij niets verdiende`, fr: `Foyer sans vos revenus` },
   'tip.wffM': {
-    en: `The in-work tax credit went up from NZ$97 to NZ$147 a week, for 2026-27 only. The rule says it can drop back early if petrol stays below NZ$3 a litre for four weeks. Left out: the minimum family tax credit and the accommodation supplement (help with rent). It is all based on what the family earns over the whole year.`,
-    nl: `De in-work tax credit steeg van NZ$ 97 naar NZ$ 147 per week, enkel voor 2026-27. Volgens de regel kan hij vroeger terugvallen als benzine vier weken onder NZ$ 3 per liter blijft. Niet meegeteld: de minimum family tax credit en de accommodation supplement (hulp bij de huur). Alles hangt af van wat het gezin over het hele jaar verdient.`,
-    fr: `L'in-work tax credit est passé de 97 NZ$ à 147 NZ$ par semaine, pour 2026-27 seulement. La règle prévoit qu'il peut redescendre plus tôt si l'essence reste sous 3 NZ$ le litre pendant quatre semaines. Non comptés : la minimum family tax credit et l'accommodation supplement (aide au loyer). Tout dépend de ce que la famille gagne sur l'année entière.`,
+    en: `The in-work tax credit went up from NZ$97 to NZ$147 a week, for 2026-27 only. The rule says it can drop back early if petrol stays below NZ$3 a litre for four weeks. It is all based on what the family earns over the whole year.`,
+    nl: `De in-work tax credit steeg van NZ$ 97 naar NZ$ 147 per week, enkel voor 2026-27. Volgens de regel kan hij vroeger terugvallen als benzine vier weken onder NZ$ 3 per liter blijft. Alles hangt af van wat het gezin over het hele jaar verdient.`,
+    fr: `L'in-work tax credit est passé de 97 à 147 NZ$ par semaine, pour 2026-27 seulement. Selon la règle, il peut revenir plus tôt à l'ancien montant si l'essence reste sous 3 NZ$ le litre pendant quatre semaines. Tout dépend de ce que gagne la famille sur l'année entière.`,
   },
   'tip.ks': {
     en: (gov, to) => `Your 3.5% comes out of your pay after tax. Your employer adds 3.5% of your gross pay, minus the ESCT tax. The government adds 25 cents for each dollar you put in, up to ${gov} a year, unless you earn more than ${to}. You can't take the money out before 65, except to buy a first home.`,
@@ -212,9 +211,9 @@ window.TAX_STRINGS = {
     fr: `La GST néo-zélandaise touche presque tout, alimentation comprise. Les loyers et les services bancaires ne sont pas taxés : le vrai montant est donc un peu plus bas qu'affiché ici.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. It is gross pay − ACC levy − income tax − your KiwiSaver, + any tax credits you get.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Het is brutoloon − ACC-heffing − inkomstenbelasting − jouw KiwiSaver, + eventuele belastingkredieten.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est le brut − la cotisation ACC − l'impôt − votre KiwiSaver, + les crédits d'impôt éventuels.`,
+    en: calc => `What lands in your bank account over the year${calc}. It is gross pay − ACC levy − income tax − your KiwiSaver, + the tax credits and benefits your household gets if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Het is brutoloon − ACC-heffing − inkomstenbelasting − je KiwiSaver, + de kredieten en uitkeringen van je gezin als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est le salaire brut − la cotisation ACC − l'impôt sur le revenu − votre KiwiSaver, + les crédits et aides de votre foyer si vous les comptez.`,
   },
 
   // Rules used
@@ -260,66 +259,69 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.wff': {
-    en: { h: `4 · Working for Families`, li: [
+    en: { h: `5 · Working for Families`, li: [
       `Family tax credit: <span class="num">NZ$7,921</span> a year for the eldest child, <span class="num">NZ$6,454</span> for each other child.`,
-      `In-work tax credit: <span class="num">NZ$7,670</span> a year for 1 to 3 children (NZ$147 a week, raised for 2026-27 only), plus NZ$780 for each extra child, while someone works.`,
-      `Both shrink by <span class="num">27.5</span> cents for each dollar the family earns above <span class="num">NZ$44,900</span>. The family tax credit is cut first.`,
+      `In-work tax credit: <span class="num">NZ$7,670</span> a year for 1 to 3 children (NZ$147 a week, raised for 2026-27 only), plus NZ$780 for each extra child, while someone works and nobody is on a main benefit.`,
+      `Minimum family tax credit: tops family pay up to <span class="num">NZ$36,604</span> a year after income tax, for a single parent working 20 hours a week or a couple working 30. Every extra dollar after tax takes a dollar off it.`,
+      `The first two shrink by <span class="num">27.5</span> cents for each dollar the family earns above <span class="num">NZ$44,900</span>. The family tax credit is cut first.`,
       `Best Start: <span class="num">NZ$4,041</span> a year for each child under 3. It shrinks by <span class="num">21</span> cents for each dollar the family earns above <span class="num">NZ$79,000</span>.`,
     ] },
-    nl: { h: `4 · Working for Families`, li: [
+    nl: { h: `5 · Working for Families`, li: [
       `Family tax credit: <span class="num">NZ$ 7.921</span> per jaar voor het oudste kind, <span class="num">NZ$ 6.454</span> voor elk ander kind.`,
-      `In-work tax credit: <span class="num">NZ$ 7.670</span> per jaar voor 1 tot 3 kinderen (NZ$ 147 per week, enkel voor 2026-27 verhoogd), plus NZ$ 780 per extra kind, zolang iemand werkt.`,
-      `Beide dalen met <span class="num">27,5</span> cent voor elke dollar die het gezin boven <span class="num">NZ$ 44.900</span> verdient. Eerst wordt de family tax credit verminderd.`,
+      `In-work tax credit: <span class="num">NZ$ 7.670</span> per jaar voor 1 tot 3 kinderen (NZ$ 147 per week, enkel voor 2026-27 verhoogd), plus NZ$ 780 per extra kind, zolang iemand werkt en niemand een uitkering krijgt.`,
+      `Minimum family tax credit: vult het gezinsloon aan tot <span class="num">NZ$ 36.604</span> per jaar na inkomstenbelasting, voor een alleenstaande ouder die 20 uur per week werkt of een koppel dat 30 uur werkt. Elke extra dollar na belasting haalt er een dollar af.`,
+      `De eerste twee dalen met <span class="num">27,5</span> cent voor elke dollar die het gezin boven <span class="num">NZ$ 44.900</span> verdient. Eerst wordt de family tax credit verminderd.`,
       `Best Start: <span class="num">NZ$ 4.041</span> per jaar voor elk kind jonger dan 3. Het daalt met <span class="num">21</span> cent voor elke dollar die het gezin boven <span class="num">NZ$ 79.000</span> verdient.`,
     ] },
-    fr: { h: `4 · Working for Families`, li: [
+    fr: { h: `5 · Working for Families`, li: [
       `Family tax credit : <span class="num">7 921 NZ$</span> par an pour l'aîné, <span class="num">6 454 NZ$</span> pour chaque autre enfant.`,
-      `In-work tax credit : <span class="num">7 670 NZ$</span> par an pour 1 à 3 enfants (147 NZ$ par semaine, relevé pour 2026-27 seulement), plus 780 NZ$ par enfant en plus, tant que quelqu'un travaille.`,
-      `Les deux baissent de <span class="num">27,5</span> cents pour chaque dollar que la famille gagne au-delà de <span class="num">44 900 NZ$</span>. La family tax credit est réduite en premier.`,
+      `In-work tax credit : <span class="num">7 670 NZ$</span> par an pour 1 à 3 enfants (147 NZ$ par semaine, relevé pour 2026-27 seulement), plus 780 NZ$ par enfant en plus, tant que quelqu'un travaille et que personne ne touche d'allocation.`,
+      `Minimum family tax credit : complète la paie familiale jusqu'à <span class="num">36 604 NZ$</span> par an après impôt, pour un parent seul qui travaille 20 heures par semaine ou un couple qui en travaille 30. Chaque dollar en plus après impôt en retire un.`,
+      `Les deux premiers baissent de <span class="num">27,5</span> cents pour chaque dollar que la famille gagne au-delà de <span class="num">44 900 NZ$</span>. La family tax credit est réduite en premier.`,
       `Best Start : <span class="num">4 041 NZ$</span> par an pour chaque enfant de moins de 3 ans. Il baisse de <span class="num">21</span> cents pour chaque dollar que la famille gagne au-delà de <span class="num">79 000 NZ$</span>.`,
     ] },
   },
   'ref.ks': {
-    en: { h: `5 · KiwiSaver and ESCT`, li: [
+    en: { h: `7 · KiwiSaver and ESCT`, li: [
       `You put in <span class="num">3.5%</span> of gross pay and your employer adds <span class="num">3.5%</span>, from 1 April 2026 (4% from April 2028). You can ask to pay only 3% for a while.`,
       `ESCT is the tax on your employer's part. Its rate depends on salary + that contribution: 10.5% up to NZ$18,720, 17.5% up to NZ$64,200, 30% up to NZ$93,720, 33% up to NZ$216,000, 39% above.`,
       `The government adds 25 cents per dollar you put in, up to <span class="num">NZ$260.72</span> a year. Nothing if you earn over NZ$180,000.`,
     ] },
-    nl: { h: `5 · KiwiSaver en ESCT`, li: [
+    nl: { h: `7 · KiwiSaver en ESCT`, li: [
       `Jij stort <span class="num">3,5%</span> van je brutoloon en je werkgever legt <span class="num">3,5%</span> bij, vanaf 1 april 2026 (4% vanaf april 2028). Je kunt vragen om een tijdje maar 3% te betalen.`,
       `ESCT is de belasting op het deel van je werkgever. Het tarief hangt af van loon + die bijdrage: 10,5% tot NZ$ 18.720, 17,5% tot NZ$ 64.200, 30% tot NZ$ 93.720, 33% tot NZ$ 216.000, 39% daarboven.`,
       `De overheid legt 25 cent bij per dollar die jij stort, tot <span class="num">NZ$ 260,72</span> per jaar. Niets als je meer dan NZ$ 180.000 verdient.`,
     ] },
-    fr: { h: `5 · KiwiSaver et ESCT`, li: [
+    fr: { h: `7 · KiwiSaver et ESCT`, li: [
       `Vous versez <span class="num">3,5%</span> du brut et votre employeur ajoute <span class="num">3,5%</span>, depuis le 1er avril 2026 (4% dès avril 2028). Vous pouvez demander à ne payer que 3% pendant un temps.`,
       `L'ESCT est l'impôt sur la part de l'employeur. Son taux dépend du salaire + cette cotisation : 10,5% jusqu'à 18 720 NZ$, 17,5% jusqu'à 64 200 NZ$, 30% jusqu'à 93 720 NZ$, 33% jusqu'à 216 000 NZ$, 39% au-delà.`,
       `L'État ajoute 25 cents par dollar versé, jusqu'à <span class="num">260,72 NZ$</span> par an. Rien si vous gagnez plus de 180 000 NZ$.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `6 · GST on spending`, li: [
+    en: { h: `8 · GST on spending`, li: [
       `Standard rate <span class="num">15%</span>. We apply it to all your take-home pay, as if you spent it all. Use the slider to try other rates.`,
       `The GST hidden in a price = price × r / (100 + r). At 15% that is 15 / 115 = <span class="num">13.04%</span> of what you pay.`,
     ] },
-    nl: { h: `6 · GST op uitgaven`, li: [
+    nl: { h: `8 · GST op uitgaven`, li: [
       `Normaal tarief <span class="num">15%</span>. We passen het toe op je hele nettoloon, alsof je alles uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De GST die in een prijs zit = prijs × r / (100 + r). Bij 15% is dat 15 / 115 = <span class="num">13,04%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `6 · GST sur les dépenses`, li: [
+    fr: { h: `8 · GST sur les dépenses`, li: [
       `Taux normal <span class="num">15%</span>. On l'applique à tout votre salaire net, comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer d'autres taux.`,
       `La GST cachée dans un prix = prix × r / (100 + r). À 15%, cela fait 15 / 115 = <span class="num">13,04%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Government and Parliament`, li: [
+    en: { h: `9 · Government and Parliament`, li: [
       `From 1 July 2026: Prime Minister <span class="num">NZ$520,500</span>, Deputy <span class="num">NZ$369,800</span>, Cabinet <span class="num">NZ$327,100</span>, outside Cabinet <span class="num">NZ$276,000</span>, Under-Secretary <span class="num">NZ$214,800</span>, MP <span class="num">NZ$181,200</span>.`,
       `Taxed like a normal salary, from each pay (PAYE), plus the ACC levy. These amounts apply until election day; the Remuneration Authority sets new ones after the election.`,
     ] },
-    nl: { h: `7 · Regering en parlement`, li: [
+    nl: { h: `9 · Regering en parlement`, li: [
       `Vanaf 1 juli 2026: premier <span class="num">NZ$ 520.500</span>, vicepremier <span class="num">NZ$ 369.800</span>, kabinet <span class="num">NZ$ 327.100</span>, buiten het kabinet <span class="num">NZ$ 276.000</span>, onderstaatssecretaris <span class="num">NZ$ 214.800</span>, parlementslid <span class="num">NZ$ 181.200</span>.`,
       `Belast zoals een gewoon loon, bij elke betaling (PAYE), plus de ACC-heffing. Deze bedragen gelden tot de verkiezingsdag; de Remuneration Authority legt na de verkiezingen nieuwe vast.`,
     ] },
-    fr: { h: `7 · Gouvernement et Parlement`, li: [
+    fr: { h: `9 · Gouvernement et Parlement`, li: [
       `Depuis le 1er juillet 2026 : Premier ministre <span class="num">520 500 NZ$</span>, vice-Premier ministre <span class="num">369 800 NZ$</span>, Cabinet <span class="num">327 100 NZ$</span>, hors Cabinet <span class="num">276 000 NZ$</span>, sous-secrétaire <span class="num">214 800 NZ$</span>, député <span class="num">181 200 NZ$</span>.`,
       `Imposés comme un salaire normal, sur chaque paie (PAYE), plus la cotisation ACC. Ces montants valent jusqu'au jour de l'élection ; la Remuneration Authority en fixe de nouveaux après l'élection.`,
     ] },
@@ -327,15 +329,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `The employer's own ACC fee (depends on the industry, usually well under 1% of pay), student loan repayments (12% of pay above a threshold), extra tax codes for a second job, and perks like a company car.`,
-      `The minimum family tax credit, the accommodation supplement (help with rent) and main benefits. Amounts are the final tax for the year, assuming the same pay every month.`,
+      `Temporary Additional Support, FamilyBoost, after-school care help and the Community Services Card. Amounts are the final tax for the year, assuming the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `De eigen ACC-bijdrage van de werkgever (volgens de sector, meestal ruim onder 1% van het loon), terugbetaling van studieleningen (12% van het loon boven een drempel), aparte belastingcodes voor een tweede job, en voordelen zoals een bedrijfswagen.`,
-      `De minimum family tax credit, de accommodation supplement (hulp bij de huur) en uitkeringen. De bedragen zijn de uiteindelijke belasting voor het jaar, met elke maand hetzelfde loon.`,
+      `Temporary Additional Support, FamilyBoost, steun voor naschoolse opvang en de Community Services Card. De bedragen zijn de uiteindelijke belasting voor het jaar, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `La cotisation ACC propre à l'employeur (selon le secteur, en général bien moins de 1% du salaire), le remboursement des prêts étudiants (12% du salaire au-delà d'un seuil), les codes fiscaux pour un second emploi, et les avantages comme une voiture de société.`,
-      `La minimum family tax credit, l'accommodation supplement (aide au loyer) et les allocations. Les montants sont l'impôt final de l'année, avec le même salaire chaque mois.`,
+      `Le Temporary Additional Support, FamilyBoost, l'aide à la garde après l'école et la Community Services Card. Les montants sont l'impôt final de l'année, avec le même salaire chaque mois.`,
     ] },
   },
 
@@ -718,17 +720,17 @@ window.TAX_STRINGS = {
     fr: `Dont moins de 3 ans`,
   },
   'ref.fl': {
-    en: { h: `8 · Sole traders`, li: [
+    en: { h: `10 · Sole traders`, li: [
       `Same income tax rates and tax credits as an employee, on profit. No employer, so no ESCT and no compulsory KiwiSaver.`,
       `ACC earners' levy <span class="num">1.75%</span> (GST included). Work levy <span class="num">0.02%</span> for computer services and Working Safer levy <span class="num">0.08%</span> (without GST, deducted from profit).`,
       `All three are charged on at least <span class="num">NZ$50,501</span> if you work more than 30 hours a week, and on at most <span class="num">NZ$156,641</span>.`,
     ] },
-    nl: { h: `8 · Zelfstandigen (sole traders)`, li: [
+    nl: { h: `10 · Zelfstandigen (sole traders)`, li: [
       `Dezelfde tarieven en belastingkredieten als een werknemer, op de winst. Geen werkgever, dus geen ESCT en geen verplichte KiwiSaver.`,
       `ACC earners' levy <span class="num">1,75%</span> (GST inbegrepen). Work levy <span class="num">0,02%</span> voor computerdiensten en Working Safer levy <span class="num">0,08%</span> (zonder GST, aftrekbaar van de winst).`,
       `Alle drie worden gerekend op minstens <span class="num">NZ$ 50.501</span> als je meer dan 30 uur per week werkt, en op hoogstens <span class="num">NZ$ 156.641</span>.`,
     ] },
-    fr: { h: `8 · Indépendants (sole traders)`, li: [
+    fr: { h: `10 · Indépendants (sole traders)`, li: [
       `Mêmes taux et crédits d'impôt qu'un salarié, sur le bénéfice. Pas d'employeur, donc ni ESCT ni KiwiSaver obligatoire.`,
       `ACC earners' levy <span class="num">1,75%</span> (GST comprise). Work levy <span class="num">0,02%</span> pour l'informatique et Working Safer levy <span class="num">0,08%</span> (hors GST, déduites du bénéfice).`,
       `Les trois portent sur au moins <span class="num">50 501 NZ$</span> si vous travaillez plus de 30 heures par semaine, et sur au plus <span class="num">156 641 NZ$</span>.`,
@@ -825,4 +827,158 @@ window.TAX_STRINGS = {
     nl: `Wat de werkgever bovenop je loon betaalt, plus wat van je loon wordt afgehouden, plus de GST op je aankopen, gedeeld door de totale loonkost.`,
     fr: `Ce que l'employeur paie en plus de votre salaire, plus ce qui est retenu sur votre salaire, plus la GST sur vos achats, divisé par le coût employeur total.`,
   },
+
+  // Benefits that shrink with pay
+  'rent.low': { en: `Area 4`, nl: `Zone 4`, fr: `Zone 4` },
+  'rent.mid': { en: `Area 3`, nl: `Zone 3`, fr: `Zone 3` },
+  'rent.high': { en: `Area 2`, nl: `Zone 2`, fr: `Zone 2` },
+  'rent.top': { en: `Area 1`, nl: `Zone 1`, fr: `Zone 1` },
+  'tip.rent': {
+    en: rent => `Only used for the Accommodation Supplement, which helps with the rent. New Zealand is split into four areas: Area 1 has the highest rents, Area 4 the lowest. ${rent ? `We assume you pay enough to get the area's highest amount: ${rent} a week or more for your household.` : 'No rent help is counted now.'} Pick no rent help if you live in public housing or have savings above NZ$8,100 alone, or NZ$16,200 for a couple or a single parent.`,
+    nl: rent => `Alleen gebruikt voor het Accommodation Supplement, dat helpt met de huur. Nieuw-Zeeland is verdeeld in vier zones: zone 1 heeft de hoogste huren, zone 4 de laagste. ${rent ? `We nemen aan dat je genoeg betaalt voor het hoogste bedrag van de zone: ${rent} per week of meer voor jouw gezin.` : 'Er is nu geen huursteun meegeteld.'} Kies geen huursteun als je in een sociale woning woont of meer spaargeld hebt dan NZ$ 8.100 alleen, of NZ$ 16.200 als koppel of alleenstaande ouder.`,
+    fr: rent => `Sert seulement à l'Accommodation Supplement, qui aide à payer le loyer. La Nouvelle-Zélande est divisée en quatre zones : la zone 1 a les loyers les plus élevés, la zone 4 les plus bas. ${rent ? `On suppose que vous payez assez pour avoir le montant maximal de la zone : ${rent} par semaine ou plus pour votre foyer.` : `Aucune aide au loyer n'est comptée pour l'instant.`} Choisissez sans aide au loyer si vous êtes en logement social ou avez plus de 8 100 NZ$ d'épargne seul, ou 16 200 NZ$ en couple ou comme parent seul.`,
+  },
+  'comp.ben': { en: `Benefit and rent help`, nl: `Uitkering en huursteun`, fr: `Allocation et aide au loyer` },
+  benReceived: { en: `+ Benefit and rent help, paid to the household`, nl: `+ Uitkering en huursteun, betaald aan het gezin`, fr: `+ Allocation et aide au loyer, versées au foyer` },
+  benLost: { en: `Benefit and rent help your pay costs the household`, nl: `Uitkering en huursteun die je loon het gezin kost`, fr: `Allocation et aide au loyer que votre salaire fait perdre au foyer` },
+  'tip.ben': {
+    en: `Two payments from Work and Income. A main benefit (Jobseeker Support, or Sole Parent Support) tops up a very small pay. The Accommodation Supplement helps with the rent. It is paid in full next to a main benefit, and it shrinks once you live on your pay.`,
+    nl: `Twee betalingen van Work and Income. Een uitkering (Jobseeker Support of Sole Parent Support) vult een heel klein loon aan. Het Accommodation Supplement helpt met de huur. Je krijgt het volledig naast een uitkering, en het krimpt zodra je van je loon leeft.`,
+    fr: `Deux versements de Work and Income. Une allocation (Jobseeker Support ou Sole Parent Support) complète une très petite paie. L'Accommodation Supplement aide à payer le loyer. Il est versé en entier avec une allocation, et fond une fois que vous vivez de votre paie.`,
+  },
+  'tip.benJob': { en: `Jobseeker Support`, nl: `Jobseeker Support`, fr: `Jobseeker Support` },
+  'tip.benSole': { en: `Sole Parent Support`, nl: `Sole Parent Support`, fr: `Sole Parent Support` },
+  'tip.benTax': { en: `Extra tax, as it adds to your pay`, nl: `Extra belasting, want het komt bij je loon`, fr: `Impôt en plus, car elle s'ajoute à la paie` },
+  'tip.benRent': { en: `Accommodation Supplement`, nl: `Accommodation Supplement`, fr: `Accommodation Supplement` },
+  'tip.benM': {
+    en: `Yearly amounts. A family on a main benefit gets no in-work tax credit and no minimum family tax credit, so we compare both ways and show the better one.`,
+    nl: `Bedragen per jaar. Een gezin met een uitkering krijgt geen in-work tax credit en geen minimum family tax credit. We vergelijken dus beide en tonen de beste.`,
+    fr: `Montants annuels. Une famille qui touche une allocation n'a ni in-work tax credit ni minimum family tax credit. Nous comparons donc les deux voies et montrons la meilleure.`,
+  },
+  'tip.mftc': { en: `Minimum family tax credit`, nl: `Minimum family tax credit`, fr: `Minimum family tax credit` },
+  'comp.care': { en: `Childcare help lost`, nl: `Verloren opvangsteun`, fr: `Aide à la garde perdue` },
+  careLost: { en: `Childcare help your pay costs the household`, nl: `Opvangsteun die je loon het gezin kost`, fr: `Aide à la garde que votre salaire fait perdre au foyer` },
+  'tip.careRate': { en: `Subsidy per hour and child`, nl: `Steun per uur en kind`, fr: `Aide par heure et par enfant` },
+  'tip.careLost': { en: `Help lost, compared with the full rate`, nl: `Verloren steun, tegenover het volle tarief`, fr: `Aide perdue, par rapport au taux plein` },
+  'tip.care': {
+    en: (h, max) => `The Childcare Subsidy pays up to ${max} an hour of daycare. It drops in four steps as the family earns more, and then stops. We count only the help you lose that way, for your children under 3, ${h} hours a week all year. The part of the bill every family pays is not taken off here.`,
+    nl: (h, max) => `De Childcare Subsidy betaalt tot ${max} per uur opvang. Ze daalt in vier stappen als het gezin meer verdient, en stopt dan. We tellen alleen de steun die je zo verliest, voor je kinderen jonger dan 3, ${h} uur per week het hele jaar. Het deel van de rekening dat elk gezin betaalt, gaat hier niet af.`,
+    fr: (h, max) => `Le Childcare Subsidy paie jusqu'à ${max} par heure de garde. Il baisse en quatre paliers quand la famille gagne plus, puis s'arrête. Nous comptons seulement l'aide ainsi perdue, pour vos enfants de moins de 3 ans, ${h} heures par semaine toute l'année. La part de la facture que paie toute famille n'est pas retirée ici.`,
+  },
+  'zone.ben': { en: `Benefit shrinks`, nl: `Uitkering krimpt`, fr: `L'allocation fond` },
+  'zoneTitle.ben': { en: z => `Why do you keep so little up to ${z.to}?`, nl: z => `Waarom hou je zo weinig over tot ${z.to}?`, fr: z => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?` },
+  'zoneBody.ben': {
+    en: (z, max, r, r0, kids, free) => `With a small job the household can still get a main benefit, up to ${max} a week after tax. You may earn ${free} a week freely. After that, each extra dollar takes ${r0 ? `${r0}, and soon ${r},` : r} off the benefit, and income tax and the ACC levy take their part too. At the worst point, a raise loses ${z.peak}. From ${z.to} it pays more to live on your pay${kids ? ' with the family payments for workers' : ' alone'}, and the benefit stops.`,
+    nl: (z, max, r, r0, kids, free) => `Met een kleine job kan het gezin nog een uitkering krijgen, tot ${max} per week na belasting. Je mag ${free} per week vrij verdienen. Daarna kost elke extra dollar ${r0 ? `${r0}, en al snel ${r},` : r} van de uitkering, en ook inkomstenbelasting en ACC-heffing nemen hun deel. Op het ergste punt verlies je ${z.peak} van een opslag. Vanaf ${z.to} hou je meer over met je loon${kids ? ' en de gezinssteun voor werkenden' : ' alleen'}, en stopt de uitkering.`,
+    fr: (z, max, r, r0, kids, free) => `Avec un petit emploi, le foyer peut encore toucher une allocation, jusqu'à ${max} par semaine après impôt. Vous pouvez gagner ${free} par semaine librement. Ensuite, chaque dollar en plus retire ${r0 ? `${r0}, et vite ${r},` : r} de l'allocation, et l'impôt et la cotisation ACC prennent aussi leur part. Au pire, une hausse perd ${z.peak}. À partir de ${z.to}, il vaut mieux vivre de sa paie${kids ? ' avec les aides familiales pour travailleurs' : ' seule'}, et l'allocation s'arrête.`,
+  },
+  'zone.mftcIn': { en: `Family pay is topped up`, nl: `Gezinsloon wordt aangevuld`, fr: `La paie est complétée` },
+  'zoneTitle.mftcIn': { en: z => `Why does the household gain so much just before ${z.to}?`, nl: z => `Waarom wint het gezin zoveel net voor ${z.to}?`, fr: z => `Pourquoi le foyer gagne-t-il autant juste avant ${z.to} ?` },
+  'zoneBody.mftcIn': {
+    en: (z, amt, hours, two) => `Once ${two ? `you two work ${hours} hours a week between you` : `you work ${hours} hours a week`}, you can leave the benefit for the minimum family tax credit. Here it adds ${amt} a year. We take it that this pay means ${hours} hours at the minimum wage.`,
+    nl: (z, amt, hours, two) => `Zodra ${two ? `jullie samen ${hours} uur per week werken` : `je ${hours} uur per week werkt`}, kun je de uitkering inruilen voor de minimum family tax credit. Hier geeft die ${amt} per jaar extra. We nemen aan dat dit loon staat voor ${hours} uur aan het minimumloon.`,
+    fr: (z, amt, hours, two) => `Dès que ${two ? `vous travaillez ${hours} heures par semaine à vous deux` : `vous travaillez ${hours} heures par semaine`}, vous pouvez quitter l'allocation pour la minimum family tax credit. Ici, elle ajoute ${amt} par an. Nous supposons que cette paie correspond à ${hours} heures au salaire minimum.`,
+  },
+  'zone.mftc': { en: `Raises change nothing`, nl: `Opslag verandert niets`, fr: `Une hausse ne change rien` },
+  'zoneTitle.mftc': { en: z => `Why is a raise worth nothing between ${z.from} and ${z.to}?`, nl: z => `Waarom levert opslag niets op tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi une hausse ne vaut-elle rien entre ${z.from} et ${z.to} ?` },
+  'zoneBody.mftc': {
+    en: (z, to, two) => `The minimum family tax credit fills the family's pay up to ${to} a year after income tax. Each extra dollar you bring home takes a full dollar off the credit${two ? ', whichever partner earns it' : ''}. The ACC levy still comes off, and KiwiSaver too if you save, so you even end up with slightly less in the bank. Only past ${z.to} does a raise pay again.`,
+    nl: (z, to, two) => `De minimum family tax credit vult het gezinsloon aan tot ${to} per jaar na inkomstenbelasting. Elke extra dollar die je thuisbrengt, kost een volle dollar van dat krediet${two ? ', wie van jullie hem ook verdient' : ''}. De ACC-heffing gaat er nog af, en KiwiSaver ook als je spaart, dus je houdt zelfs iets minder over op je rekening. Pas voorbij ${z.to} levert opslag weer iets op.`,
+    fr: (z, to, two) => `La minimum family tax credit complète la paie de la famille jusqu'à ${to} par an après impôt. Chaque dollar en plus que vous rapportez retire un dollar entier de ce crédit${two ? ', quel que soit le partenaire qui le gagne' : ''}. La cotisation ACC est toujours retirée, et KiwiSaver aussi si vous épargnez : il vous reste même un peu moins sur le compte. Une hausse ne rapporte de nouveau qu'après ${z.to}.`,
+  },
+  'zone.as': { en: `Rent help shrinks`, nl: `Huursteun krimpt`, fr: `L'aide au loyer fond` },
+  'zoneTitle.as': { en: z => `Why so high up to ${z.to}?`, nl: z => `Waarom zo hoog tot ${z.to}?`, fr: z => `Pourquoi si élevé jusqu'à ${z.to} ?` },
+  'zoneBody.as': {
+    en: (z, max, r, from, kids) => `The Accommodation Supplement pays up to ${max} a week towards your rent. It shrinks by ${r} of each dollar the household earns above ${from} a week before tax. That comes on top of income tax and the ACC levy${kids ? ', and of the family payments that shrink on the same dollar' : ''}. At the worst point, a raise loses ${z.peak}. In areas with higher rents the help is larger, so the zone lasts longer.`,
+    nl: (z, max, r, from, kids) => `Het Accommodation Supplement betaalt tot ${max} per week van je huur. Het daalt met ${r} van elke dollar die het gezin boven ${from} per week verdient, voor belasting. Dat komt bovenop inkomstenbelasting en ACC-heffing${kids ? ', en bovenop de gezinssteun die op dezelfde dollar krimpt' : ''}. Op het ergste punt verlies je ${z.peak} van een opslag. In zones met hogere huren is de steun groter en loopt dit langer door.`,
+    fr: (z, max, r, from, kids) => `L'Accommodation Supplement paie jusqu'à ${max} par semaine de votre loyer. Il baisse de ${r} de chaque dollar que le foyer gagne au-delà de ${from} par semaine avant impôt. Cela s'ajoute à l'impôt et à la cotisation ACC${kids ? ', et aux aides familiales qui fondent sur le même dollar' : ''}. Au pire, une hausse perd ${z.peak}. Dans les zones aux loyers plus élevés, l'aide est plus grande et la zone dure plus longtemps.`,
+  },
+  'zone.care1': { en: `Childcare help drops`, nl: `Opvangsteun daalt`, fr: `L'aide à la garde baisse` },
+  'zoneTitle.care1': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom die piek bij ${z.from}?`, fr: z => `Pourquoi ce pic à ${z.from} ?` },
+  'zoneBody.care1': {
+    en: (z, lim, amt, a, b) => `At ${lim} of family pay a year, the Childcare Subsidy drops from ${a} to ${b} an hour for each child. For your household that costs ${amt} a year at once.`,
+    nl: (z, lim, amt, a, b) => `Bij ${lim} gezinsloon per jaar daalt de Childcare Subsidy van ${a} naar ${b} per uur en per kind. Dat kost jouw gezin in één keer ${amt} per jaar.`,
+    fr: (z, lim, amt, a, b) => `À ${lim} de paie familiale par an, le Childcare Subsidy passe de ${a} à ${b} par heure et par enfant. Pour votre foyer, cela coûte ${amt} par an d'un coup.`,
+  },
+  'zone.careLast': { en: `Childcare help ends`, nl: `Opvangsteun stopt`, fr: `Fin de l'aide à la garde` },
+  'zoneTitle.careLast': { en: z => `Why the spikes between ${z.from} and ${z.to}?`, nl: z => `Waarom die pieken tussen ${z.from} en ${z.to}?`, fr: z => `Pourquoi ces pics entre ${z.from} et ${z.to} ?` },
+  'zoneBody.careLast': {
+    en: (z, a, b, amt, rate) => `Between ${a} and ${b} of family pay a year, the Childcare Subsidy goes from ${rate} an hour to nothing, in three drops. Each one costs your household about ${amt} a year at once.`,
+    nl: (z, a, b, amt, rate) => `Tussen ${a} en ${b} gezinsloon per jaar gaat de Childcare Subsidy van ${rate} per uur naar niets, in drie stappen. Elke stap kost jouw gezin in één keer ongeveer ${amt} per jaar.`,
+    fr: (z, a, b, amt, rate) => `Entre ${a} et ${b} de paie familiale par an, le Childcare Subsidy passe de ${rate} de l'heure à zéro, en trois paliers. Chacun coûte à votre foyer environ ${amt} par an d'un coup.`,
+  },
+  'ref.ben': {
+    en: { h: `4 · Benefit and rent help`, li: [
+      `Main benefit, per week after tax: <span class="num">NZ$372.55</span> for a single person of 25 or older, <span class="num">NZ$633.94</span> for a couple, <span class="num">NZ$669.40</span> for a couple with children, <span class="num">NZ$521.52</span> for a single parent.`,
+      `It loses <span class="num">70</span> cents for each dollar of family pay above <span class="num">NZ$160</span> a week. For a single parent it loses 30 cents between NZ$160 and NZ$250.`,
+      `Accommodation Supplement: <span class="num">70%</span> of the rent above a part you carry yourself (NZ$93 to NZ$205 a week), up to NZ$70 to NZ$305 a week depending on the area and the family.`,
+      `Off benefit, it loses <span class="num">25</span> cents for each dollar of family pay above NZ$693 a week alone, NZ$906 for a single parent, NZ$1,066 for a couple and NZ$1,117 for a couple with children.`,
+    ] },
+    nl: { h: `4 · Uitkering en huursteun`, li: [
+      `Uitkering, per week na belasting: <span class="num">NZ$ 372,55</span> voor een alleenstaande van 25 of ouder, <span class="num">NZ$ 633,94</span> voor een koppel, <span class="num">NZ$ 669,40</span> voor een koppel met kinderen, <span class="num">NZ$ 521,52</span> voor een alleenstaande ouder.`,
+      `Er gaat <span class="num">70</span> cent af voor elke dollar gezinsloon boven <span class="num">NZ$ 160</span> per week. Voor een alleenstaande ouder is dat 30 cent tussen NZ$ 160 en NZ$ 250.`,
+      `Accommodation Supplement: <span class="num">70%</span> van de huur boven een deel dat je zelf draagt (NZ$ 93 tot NZ$ 205 per week), tot NZ$ 70 à NZ$ 305 per week volgens de zone en het gezin.`,
+      `Zonder uitkering gaat er <span class="num">25</span> cent af voor elke dollar gezinsloon boven NZ$ 693 per week alleen, NZ$ 906 voor een alleenstaande ouder, NZ$ 1.066 voor een koppel en NZ$ 1.117 voor een koppel met kinderen.`,
+    ] },
+    fr: { h: `4 · Allocation et aide au loyer`, li: [
+      `Allocation, par semaine après impôt : <span class="num">372,55 NZ$</span> pour une personne seule de 25 ans ou plus, <span class="num">633,94 NZ$</span> pour un couple, <span class="num">669,40 NZ$</span> pour un couple avec enfants, <span class="num">521,52 NZ$</span> pour un parent seul.`,
+      `Elle perd <span class="num">70</span> cents par dollar de paie familiale au-delà de <span class="num">160 NZ$</span> par semaine. Pour un parent seul, elle perd 30 cents entre 160 et 250 NZ$.`,
+      `Accommodation Supplement : <span class="num">70%</span> du loyer au-delà d'une part à votre charge (93 à 205 NZ$ par semaine), jusqu'à 70 à 305 NZ$ par semaine selon la zone et la famille.`,
+      `Sans allocation, il perd <span class="num">25</span> cents par dollar de paie familiale au-delà de 693 NZ$ par semaine seul, 906 NZ$ pour un parent seul, 1 066 NZ$ pour un couple et 1 117 NZ$ pour un couple avec enfants.`,
+    ] },
+  },
+  'ref.care': {
+    en: { h: `6 · Childcare Subsidy`, li: [
+      `Per hour and child: <span class="num">NZ$6.72</span>, then <span class="num">NZ$5.36</span>, <span class="num">NZ$3.75</span>, <span class="num">NZ$2.09</span> and nothing.`,
+      `The steps, in weekly family pay before tax: NZ$1,131, 2,060, 2,232 and 2,404 with one child. NZ$1,301, 2,370, 2,557 and 2,748 with two. NZ$1,457, 2,644, 2,868 and 3,091 with three or more.`,
+      `Only counted if you switch it on.`,
+    ] },
+    nl: { h: `6 · Childcare Subsidy`, li: [
+      `Per uur en kind: <span class="num">NZ$ 6,72</span>, dan <span class="num">NZ$ 5,36</span>, <span class="num">NZ$ 3,75</span>, <span class="num">NZ$ 2,09</span> en niets.`,
+      `De stappen, in gezinsloon per week voor belasting: NZ$ 1.131, 2.060, 2.232 en 2.404 met één kind. NZ$ 1.301, 2.370, 2.557 en 2.748 met twee. NZ$ 1.457, 2.644, 2.868 en 3.091 met drie of meer.`,
+      `Telt alleen mee als je het aanzet.`,
+    ] },
+    fr: { h: `6 · Childcare Subsidy`, li: [
+      `Par heure et par enfant : <span class="num">6,72 NZ$</span>, puis <span class="num">5,36 NZ$</span>, <span class="num">3,75 NZ$</span>, <span class="num">2,09 NZ$</span> et rien.`,
+      `Les paliers, en paie familiale par semaine avant impôt : 1 131, 2 060, 2 232 et 2 404 NZ$ avec un enfant. 1 301, 2 370, 2 557 et 2 748 NZ$ avec deux. 1 457, 2 644, 2 868 et 3 091 NZ$ avec trois ou plus.`,
+      `Compté seulement si vous l'activez.`,
+    ] },
+  },
+  'gap.ben': {
+    en: `The main benefit is counted for anyone whose pay is low enough. In real life you must apply, look for work (unless you have small children) and be 25 or older for the amount used: at 20 to 24 without children it is NZ$324.50 a week. Benefit tax is worked out over the whole year. We count the family tax credit in full while a family is on a benefit, which we could not confirm in the law itself. If it does shrink there, couples between about NZ$3,740 and NZ$4,000 a month lose up to about NZ$75 a month more.`,
+    nl: `De uitkering telt voor iedereen met een laag genoeg loon. In het echt moet je ze aanvragen, werk zoeken (tenzij je kleine kinderen hebt) en 25 of ouder zijn voor het gebruikte bedrag: van 20 tot 24 zonder kinderen is het NZ$ 324,50 per week. De belasting op de uitkering is over het hele jaar berekend. We tellen de family tax credit volledig zolang een gezin een uitkering krijgt. Dat konden we in de wet zelf niet bevestigen. Als ze daar toch daalt, verliezen koppels tussen ongeveer NZ$ 3.740 en NZ$ 4.000 per maand tot zo'n NZ$ 75 per maand meer.`,
+    fr: `L'allocation est comptée pour toute personne dont la paie est assez basse. En vrai, il faut la demander, chercher du travail (sauf avec de petits enfants) et avoir 25 ans ou plus pour le montant utilisé : de 20 à 24 ans sans enfant, c'est 324,50 NZ$ par semaine. L'impôt sur l'allocation est calculé sur l'année entière. Nous comptons la family tax credit en entier tant qu'une famille touche une allocation, ce que nous n'avons pas pu confirmer dans la loi elle-même. Si elle y baisse quand même, les couples entre environ 3 740 et 4 000 NZ$ par mois perdent jusqu'à environ 75 NZ$ de plus par mois.`,
+  },
+  'gap.as': {
+    en: `Rent help assumes a tenant who pays at least the rent for the area's highest amount, with savings under NZ$8,100 alone or NZ$16,200 for others. Homeowners can get it for their mortgage under slightly different limits. People in public housing get none. The highest amounts go up by NZ$10 to NZ$30 a week on 1 April 2027.`,
+    nl: `De huursteun gaat uit van een huurder die minstens de huur betaalt voor het hoogste bedrag van de zone, met minder dan NZ$ 8.100 spaargeld alleen of NZ$ 16.200 voor anderen. Eigenaars kunnen hem krijgen voor hun hypotheek, met iets andere grenzen. Wie in een sociale woning woont, krijgt niets. De hoogste bedragen stijgen op 1 april 2027 met NZ$ 10 tot NZ$ 30 per week.`,
+    fr: `L'aide au loyer suppose un locataire qui paie au moins le loyer donnant le montant maximal de la zone, avec moins de 8 100 NZ$ d'épargne seul ou 16 200 NZ$ pour les autres. Les propriétaires peuvent l'avoir pour leur prêt, avec des seuils un peu différents. En logement social, il n'y en a pas. Les montants maximaux montent de 10 à 30 NZ$ par semaine le 1er avril 2027.`,
+  },
+  'gap.mftc': {
+    en: `For the minimum family tax credit we guess the hours from the pay: 20 hours a week for a single parent and 30 for a couple, at the minimum wage of NZ$23.95. If you earn more per hour, you need a higher pay to reach the hours. Sole traders don't get it on their profit. If your income ends the year above the limit, you pay back all of it.`,
+    nl: `Voor de minimum family tax credit leiden we de uren af uit het loon: 20 uur per week voor een alleenstaande ouder en 30 voor een koppel, aan het minimumloon van NZ$ 23,95. Verdien je meer per uur, dan heb je een hoger loon nodig om aan die uren te komen. Zelfstandigen krijgen hem niet op hun winst. Eindigt je jaarinkomen boven de grens, dan betaal je alles terug.`,
+    fr: `Pour la minimum family tax credit, nous déduisons les heures de la paie : 20 heures par semaine pour un parent seul et 30 pour un couple, au salaire minimum de 23,95 NZ$. Si vous gagnez plus de l'heure, il faut une paie plus élevée pour atteindre ces heures. Les indépendants ne l'ont pas sur leur bénéfice. Si le revenu de l'année finit au-dessus de la limite, il faut tout rembourser.`,
+  },
+  'gap.care': {
+    en: `Childcare help is off unless you switch it on. It then covers your children under 3, 30 hours a week all year, in a centre that charges at least the subsidy. More than 9 hours a week needs parents who work or study. With 50 hours each drop costs two thirds more. Children aged 3 to 5 also have 20 free hours, which are not counted.`,
+    nl: `Opvangsteun telt pas mee als je hem aanzet. Dan geldt hij voor je kinderen jonger dan 3, 30 uur per week het hele jaar, in een centrum dat minstens de steun aanrekent. Meer dan 9 uur per week vraagt ouders die werken of studeren. Met 50 uur kost elke stap twee derde meer. Kinderen van 3 tot 5 hebben ook 20 gratis uren, die niet meetellen.`,
+    fr: `L'aide à la garde n'est comptée que si vous l'activez. Elle couvre alors vos enfants de moins de 3 ans, 30 heures par semaine toute l'année, dans une crèche qui facture au moins le montant de l'aide. Au-delà de 9 heures par semaine, les parents doivent travailler ou étudier. Avec 50 heures, chaque palier coûte deux tiers de plus. Les enfants de 3 à 5 ans ont aussi 20 heures gratuites, non comptées.`,
+  },
+  'gap.boost': {
+    en: `FamilyBoost is not counted, as it depends on your daycare bill. It pays back 40% of the fees for children under 6, up to NZ$1,560 every three months. It shrinks by 7 cents for each dollar the family earns above NZ$35,000 in three months, and ends at NZ$57,286. With a high bill, that adds 7 points between about NZ$11,700 and NZ$19,100 of family pay a month. <a href="https://www.ird.govt.nz/familyboost/how-much-familyboost-can-you-claim" target="_blank" rel="noopener">Inland Revenue</a>.`,
+    nl: `FamilyBoost telt niet mee, want het hangt af van je opvangrekening. Het betaalt 40% van de kosten terug voor kinderen jonger dan 6, tot NZ$ 1.560 per drie maanden. Het daalt met 7 cent voor elke dollar die het gezin in drie maanden boven NZ$ 35.000 verdient, en stopt bij NZ$ 57.286. Met een hoge rekening geeft dat 7 punten extra tussen ongeveer NZ$ 11.700 en NZ$ 19.100 gezinsloon per maand. <a href="https://www.ird.govt.nz/familyboost/how-much-familyboost-can-you-claim" target="_blank" rel="noopener">Inland Revenue</a>.`,
+    fr: `FamilyBoost n'est pas compté, car il dépend de votre facture de garde. Il rembourse 40% des frais pour les enfants de moins de 6 ans, jusqu'à 1 560 NZ$ par trimestre. Il baisse de 7 cents par dollar que la famille gagne au-delà de 35 000 NZ$ en trois mois, et s'arrête à 57 286 NZ$. Avec une grosse facture, cela ajoute 7 points entre environ 11 700 et 19 100 NZ$ de paie familiale par mois. <a href="https://www.ird.govt.nz/familyboost/how-much-familyboost-can-you-claim" target="_blank" rel="noopener">Inland Revenue</a>.`,
+  },
+  'gap.cards': {
+    en: `Two more kinds of help are left out. The Community Services Card makes doctor visits cheaper, up to a yearly family pay of NZ$37,116 alone, NZ$55,501 for a couple, and NZ$96,266 for a family of 4. Temporary Additional Support is a last resort for a few months, decided case by case. It falls almost one for one with pay.`,
+    nl: `Nog twee soorten steun ontbreken. De Community Services Card maakt doktersbezoek goedkoper, tot een gezinsloon per jaar van NZ$ 37.116 alleen, NZ$ 55.501 voor een koppel en NZ$ 96.266 voor een gezin van 4. Temporary Additional Support is een laatste redmiddel voor enkele maanden, geval per geval beslist. Het daalt bijna één op één met het loon.`,
+    fr: `Deux autres aides sont laissées de côté. La Community Services Card rend les consultations moins chères, jusqu'à une paie familiale annuelle de 37 116 NZ$ seul, 55 501 NZ$ pour un couple et 96 266 NZ$ pour une famille de 4. Le Temporary Additional Support est un dernier recours de quelques mois, décidé au cas par cas. Il baisse presque d'un dollar par dollar gagné.`,
+  },
+  'src.benRates': { en: `Work and Income: benefit rates, April 2026`, nl: `Work and Income: uitkeringen, april 2026`, fr: `Work and Income : montants des allocations, avril 2026` },
+  'src.benTest': { en: `Work and Income: how pay reduces a benefit`, nl: `Work and Income: hoe loon een uitkering verlaagt`, fr: `Work and Income : comment la paie réduit l'allocation` },
+  'src.asMax': { en: `Work and Income: Accommodation Supplement`, nl: `Work and Income: Accommodation Supplement`, fr: `Work and Income : Accommodation Supplement` },
+  'src.asCut': { en: `Work and Income: where the supplement ends`, nl: `Work and Income: waar het supplement stopt`, fr: `Work and Income : où s'arrête le supplément` },
+  'src.asHow': { en: `MSD: how the supplement is calculated`, nl: `MSD: hoe het supplement berekend wordt`, fr: `MSD : calcul du supplément` },
+  'src.mftc': { en: `Inland Revenue: minimum family tax credit`, nl: `Inland Revenue: minimum family tax credit`, fr: `Inland Revenue : minimum family tax credit` },
+  'src.boost': { en: `Inland Revenue: FamilyBoost`, nl: `Inland Revenue: FamilyBoost`, fr: `Inland Revenue : FamilyBoost` },
 };

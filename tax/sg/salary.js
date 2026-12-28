@@ -4,22 +4,35 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   // Region row: citizens and PRs (from the 3rd year) pay CPF, foreigners on a work pass don't.
   const REGIONS = ['cit', 'for'];
   // Size row: age. The CPF rate is the same up to 55, the self-employed MediSave rate isn't.
-  const AGES = ['a34', 'a44', 'a49', 'a55', 'a60', 'a65', 'a70', 'a99'];
+  const AGES = ['a29', 'a34', 'a44', 'a49', 'a55', 'a60', 'a65', 'a70', 'a99'];
   const MIN_ROLES = ['mp', 'min', 'pm'];
 
   const P = {
     cpf: {
-      a34: { er: .17, ee: .20 }, a44: { er: .17, ee: .20 }, a49: { er: .17, ee: .20 }, a55: { er: .17, ee: .20 }, a60: { er: .16, ee: .18 }, a65: { er: .125, ee: .125 },
+      a29: { er: .17, ee: .20 }, a34: { er: .17, ee: .20 }, a44: { er: .17, ee: .20 }, a49: { er: .17, ee: .20 }, a55: { er: .17, ee: .20 }, a60: { er: .16, ee: .18 }, a65: { er: .125, ee: .125 },
       a70: { er: .09, ee: .075 }, a99: { er: .075, ee: .05 },
       ow: 8000, annual: 102000, floor: 50, eeFrom: 500, eeFull: 750,
     },
     sdl: { rate: .0025, min: 2, max: 11.25 },
-    eir: { a34: 1000, a44: 1000, a49: 1000, a55: 1000, a60: 6000, a65: 8000, a70: 8000, a99: 8000 },
+    eir: { a29: 1000, a34: 1000, a44: 1000, a49: 1000, a55: 1000, a60: 6000, a65: 8000, a70: 8000, a99: 8000 },
     spouse: { relief: 2000, maxIncome: 8000 },
     qcr: 4000,
     // Self-employed: flat 20% for expenses up to a yearly turnover, then MediSave on what is left (half rate, phase-in, full rate, cap).
     deemed: { rate: .2, max: 50000 },
-    medisave: { rate: { a34: .08, a44: .09, a49: .10, a55: .105, a60: .105, a65: .105, a70: .105, a99: .105 }, from: 6000, half: 12000, full: 18000, cap: 96000 },
+    medisave: { rate: { a29: .08, a34: .08, a44: .09, a49: .10, a55: .105, a60: .105, a65: .105, a70: .105, a99: .105 }, from: 6000, half: 12000, full: 18000, cap: 96000 },
+    // Workfare: published monthly amounts at 35 to 44, straight lines in between; other ages follow their yearly maximum. Only the cash part lands in your account.
+    wis: {
+      points: [[500, 94], [1000, 183], [1500, 266.89], [1700, 3500 / 12], [2300, 3500 / 12], [3000, 65]],
+      max: { a34: 2450, a44: 3500, a49: 4200, a55: 4200, a60: 4200, a65: 4900, a70: 4900, a99: 4900 },
+      flat: [1700, 2300], to: 3000, spouse: 70000, cash: .4, self: { share: 2 / 3, cash: .1 },
+    },
+    // GST Voucher in cash, yearly.
+    gstv: { max: 39000, cash: 850 },
+    // Full-day childcare per child and month: household pay up to, pay per head up to, largest extra subsidy, least you pay. Fee with GST at an Anchor Operator.
+    care: {
+      fee: 664.9, basic: 300, perHead: 5,
+      bands: [[3000, 750, 467, 3], [4500, 1125, 440, 25], [6000, 1500, 340, 58], [7500, 1875, 260, 104], [9000, 2250, 190, 162], [10500, 2625, 130, 232], [12000, 3000, 80, 315]],
+    },
     reliefCap: 80000,
     brackets: [[20000, 0], [30000, .02], [40000, .035], [80000, .07], [120000, .115], [160000, .15], [200000, .18],
       [240000, .19], [280000, .195], [320000, .2], [500000, .22], [1000000, .23], [INF, .24]],
@@ -52,6 +65,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     table: 'https://www.cpf.gov.sg/content/dam/web/employer/employer-obligations/documents/CPFcontributionratesfrom1Jan2026.pdf',
     next: 'https://www.cpf.gov.sg/service/article/what-are-the-changes-to-the-cpf-contribution-rates-for-senior-workers-that-will-take-effect-from-1-january-2027',
     wis: 'https://www.cpf.gov.sg/service/article/how-much-workfare-income-supplement-will-i-get',
+    wisPay: 'https://themoneybees.co/calculators/workfare',
+    wisSplit: 'https://www.mom.gov.sg/newsroom/parliament-questions-and-replies/2026/0302-written-answer-to-pq-on-wis-cash-and-cpf',
+    gstv: 'https://www.mof.gov.sg/news-resources/newsroom/1-5-million-adult-singaporeans-to-receive-up-to--850-in--gstv---cash-and-710-000-singaporean-seniors-to-receive-up-to--450-medisave-top-up-in-august-2026/',
+    gstvLimit: 'https://www.smartcalculator.sg/articles/gst-voucher-2026-guide',
+    care: 'https://file.go.gov.sg/ecda-subsidy-table-cc-ifc.pdf',
+    careFee: 'https://www.pcf.org.sg/sparkletots/enrolment/fees',
     wages: 'https://data.gov.sg/datasets/d_9cd9c40f22a4e45cac8f8b9d895fd5ce/view',
     avgWage: 'https://data.gov.sg/datasets/d_5d2a513a20f58239f8c449ea6c9b6ecd/view',
     pay: 'https://www.pmo.gov.sg/Newsroom/PM-Lawrence-Wong-on-Government-Response-to-2026-Review-of-Salaries-for-Political-Appointment-Holders-and-Members-of-Parliament',
@@ -140,13 +159,45 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { hh, wo, ir: couple ? hh.total - wo.total : hh.me.tax };
   }
 
+  // Workfare per month at a monthly income, before the split between cash and CPF.
+  function workfare(m, age) {
+    const pts = P.wis.points, i = pts.findIndex(([hi]) => m <= hi);
+    if (!P.wis.max[age] || m < pts[0][0] || i < 0) return 0;
+    const [x1, y1] = pts[i], [x0, y0] = pts[i - 1] || pts[i];
+    return (x1 > x0 ? y0 + (y1 - y0) * (m - x0) / (x1 - x0) : y1) * P.wis.max[age] / P.wis.max.a44;
+  }
+
+  // Extra childcare subsidy per child and month. Homes of five or more use the pay per head when that gives more.
+  function careMonth(pay, size) {
+    const c = P.care, at = i => { const b = c.bands.find(b => (i ? pay / size : pay) <= b[i]); return b ? Math.min(b[2], c.fee - c.basic - b[3]) : 0; };
+    return Math.max(at(0), size >= c.perHead ? at(1) : 0);
+  }
+
+  // The voucher and Workfare follow your own pay, the childcare subsidy the household's.
+  function benefits(G, income, u, s, env) {
+    const none = { ben: 0, care: 0, wis: 0, gstv: 0 };
+    if (!s.pa || s.region !== 'cit' || G <= 0) return none;
+    const couple = s.household === 'joint', kids = s.children, pG = couple ? env.partner.G : 0, fl = s.regime === 'freelance', w = P.wis;
+    const full = couple && pG > w.spouse ? 0 : workfare(income / 12, u.age) * (fl ? w.self.share : 1);
+    const wis = 12 * full * (fl ? w.self.cash : w.cash);
+    // A partner's pay means the household would live, and get the voucher, without yours.
+    const gstv = (income <= P.gstv.max ? P.gstv.cash : 0) - (pG > 0 ? P.gstv.cash : 0);
+    let care = 0, careDet = null;
+    if (s.care && kids > 0) {
+      const size = 1 + (couple ? 1 : 0) + kids, per = careMonth((income + pG) / 12, size), without = pG > 0 ? careMonth(pG / 12, size) : 0;
+      careDet = { per, without, size, pay: (income + pG) / 12 };
+      care = 12 * kids * (per - without);
+    }
+    return { ben: wis + gstv, care, wis, wisFull: 12 * full, gstv, careDet };
+  }
+
   // Ministers get CPF instead of a pension. No CPF is counted for the President and MPs.
   function computeOfficial(G, s, env, role = s.minRole) {
     const cp = cpf(G, 14, CPF_ROLES.includes(role) ? 'cit' : 'for', 'a55');
     const { hh, wo, ir } = taxes({ G, ee: cp.ee, age: 'a44' }, s, env);
     const net = G - cp.ee - ir;
     return { G, cost: G + cp.er, net, regime: 'minister', u: { G, m: G / 12, role }, hh, wo, ir, cp, sd: 0,
-      parts: { er: cp.er, sdl: 0, ms: 0, ee: cp.ee, ir, vat: withVat(s, net) } };
+      parts: { er: cp.er, sdl: 0, ms: 0, ee: cp.ee, ir, ben: 0, care: 0, vat: withVat(s, net) } };
   }
 
   const tradeIncome = G => G <= P.deemed.max ? G * (1 - P.deemed.rate) : G;
@@ -155,9 +206,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const age = AGES.includes(s.size) ? s.size : 'a44';
     const nti = tradeIncome(G), ms = medisave(nti, s.region, age);
     const { hh, wo, ir } = taxes({ G: nti, ee: ms, age }, s, env);
-    const net = G - ms - ir;
-    return { G, cost: G, net, regime: 'freelance', u: { G, m: G / 12, age, nti, deemed: G - nti }, hh, wo, ir,
-      parts: { er: 0, sdl: 0, ms, ee: 0, ir, vat: withVat(s, net) } };
+    const b = benefits(G, nti, { age }, s, env);
+    const net = G - ms - ir + b.ben + b.care;
+    return { G, cost: G, net, regime: 'freelance', u: { G, m: G / 12, age, nti, deemed: G - nti }, hh, wo, ir, b,
+      parts: { er: 0, sdl: 0, ms, ee: 0, ir, ben: -b.ben, care: -b.care, vat: withVat(s, net) } };
   }
 
   function compute(G, s, env) {
@@ -166,9 +218,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const age = AGES.includes(s.size) ? s.size : 'a44';
     const cp = cpf(G, s.factor, s.region, age), sd = sdl(G, s.factor);
     const { hh, wo, ir } = taxes({ G, ee: cp.ee, age }, s, env);
-    const net = G - cp.ee - ir;
-    return { G, cost: G + cp.er + sd, net, u: { G, m: G / s.factor, age }, cp, sd, hh, wo, ir,
-      parts: { er: cp.er, sdl: sd, ms: 0, ee: cp.ee, ir, vat: withVat(s, net) } };
+    const b = benefits(G, G, { age }, s, env);
+    const net = G - cp.ee - ir + b.ben + b.care;
+    return { G, cost: G + cp.er + sd, net, u: { G, m: G / s.factor, age }, cp, sd, hh, wo, ir, b,
+      parts: { er: cp.er, sdl: sd, ms: 0, ee: cp.ee, ir, ben: -b.ben, care: -b.care, vat: withVat(s, net) } };
   }
 
   // The partner is taken as a citizen of the same status paid 12 even months, aged 55 or under.
@@ -178,12 +231,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { partner: { G, ee, age: 'a44' } };
   }
 
-  const COMP_KEYS = ['er', 'sdl', 'ms', 'ee', 'ir', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', sdl: 'var(--k-vm)', ms: 'var(--k-ee)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'sdl', 'ms', 'ee', 'ir', 'ben', 'care', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', sdl: 'var(--k-vm)', ms: 'var(--k-ee)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', ben: 'var(--k-pa)', care: 'var(--k-com)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'sdl', 'ms', 'ee', 'ir', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'sdl', 'ms', 'ee', 'ir'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'sdl', 'ms', 'ee', 'ir', 'ben', 'care', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'sdl', 'ms', 'ee', 'ir', 'ben', 'care'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'ben', 'care'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -213,6 +266,19 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('spouse', 'qcr')}`,
       reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p>${sources('table', 'pwc')}`,
       size: () => `<h4>${t('employerSize')}</h4><p>${t('tip.size')}</p>${sources('cpf', 'eir')}`,
+      paToggle: () => `<h4>${t('comp.ben')}</h4><p>${t('tip.paToggle')}</p>${sources('wisPay', 'gstv')}`,
+      ben: r => {
+        const b = r && r.b;
+        return `<h4>${t('comp.ben')}</h4><p>${t('tip.ben')}</p>${b ? `<table>
+          ${b.wis ? row(t('tip.wis'), b.wis) : ''}${b.gstv ? row(t(b.gstv > 0 ? 'tip.gstv' : 'tip.gstvLost'), b.gstv) : ''}${tot(t('tip.benYear'), b.ben)}</table>
+          ${b.wis ? `<p class="m">${t('tip.wisCpf', eur(b.wisFull - b.wis), s.regime === 'freelance')}</p>` : ''}` : ''}${sources('wisPay', 'wisSplit', 'gstv', 'gstvLimit')}`;
+      },
+      care: r => {
+        const d = r && r.b && r.b.careDet;
+        return `<h4>${t('comp.care')}</h4><p>${t('tip.care', eur(P.care.fee), eur(P.care.basic))}</p>${d ? `<table>
+          ${row(t('tip.carePay'), d.pay)}${row(t('tip.carePer'), d.per)}${d.without ? row('− ' + t('tip.careWithout'), -d.without) : ''}
+          ${tot(t('tip.careYear', s.children), r.b.care)}</table>` : ''}${sources('care', 'careFee')}`;
+      },
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r && r.u.m != null ? t('tip.grossCalc', eur2(r.u.m), s.factor, eur(r.G)) : ''} ${t('tip.gross')}</p>`,
       cost: r => {
         if (!r) return `<h4>${t('tip.costH')}</h4><p>${t('tip.costShort')}</p>`;
@@ -295,6 +361,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       L.push({ op: '−', k: 'ir', label: t('tip.yourReturn'), v: me.tax, tax: me.tax });
       if (Math.abs(dp) > .5) L.push({ op: dp < 0 ? '+' : '−', k: 'partner', label: t('bd.partner'), v: Math.abs(dp), tax: dp });
     } else L.push({ op: '−', k: 'ir', label: t('comp.ir'), v: p.ir, tax: p.ir });
+    for (const k of ['ben', 'care']) if (Math.abs(p[k]) > .5) L.push({ op: p[k] < 0 ? '+' : '−', k, label: t('comp.' + k), v: Math.abs(p[k]), tax: p[k] });
     L.push({ op: '=', k: 'net', label: t(fl ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
@@ -326,6 +393,28 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       const m = fl ? turn(P.spouse.maxIncome) : P.spouse.maxIncome / M;
       add('spouse', 'cliff', m, m, eur(P.spouse.maxIncome), eur(P.spouse.relief), fl);
     }
+    if (s.pa && cit) {
+      const couple = s.household === 'joint', pG = couple ? env.partner.G : 0, kids = s.children, w = P.wis, table = workfare(w.flat[0], s.size);
+      const inc = v => fl ? tradeIncome(v * M) : v * M, reach = y => x.firstMonthly(v => inc(v) > y, 0, 100000);
+      if (!fl && table && !(pG > w.spouse)) {
+        const a = reach(12 * w.flat[1]), b = reach(12 * w.to);
+        add('wis', 'trap', a, b, eur(table * w.cash), pc(w.cash), eur(workfare(w.to, s.size) * w.cash));
+      }
+      const v = reach(P.gstv.max);
+      add('gstv', 'cliff', v, v, eur(P.gstv.max), eur(P.gstv.cash));
+      if (s.care && kids > 0) {
+        const size = 1 + (couple ? 1 : 0) + kids, aid = y => careMonth((y + pG) / 12, size), drops = [];
+        const limits = P.care.bands.flatMap(b => size >= P.care.perHead ? [b[0], b[1] * size] : [b[0]]).sort((a, b) => a - b);
+        for (const l of limits) {
+          const y = 12 * l - pG, lost = kids * (aid(y) - aid(y + 1));
+          if (y > 0 && lost > 1) drops.push({ m: reach(y), lost });
+        }
+        if (drops.length) {
+          const worst = drops.reduce((a, d) => d.lost > a.lost ? d : a);
+          add('care', 'trap', Math.max(0, drops[0].m - 150), drops[drops.length - 1].m, eur(worst.lost), x.fmtM(worst.m, 10), drops.length, pG > 0);
+        }
+      }
+    }
     for (const [ci, k] of TAX_STEPS) {
       if (k === 'taxStart' && cit) continue;
       const i = P.brackets.findIndex(b => b[0] === ci);
@@ -338,25 +427,27 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
-    GAPS: ['flTiming', 'flExpenses', 'flOther', 'mothers', 'workfare', 'rebate', 'next', 'polPay', 'polCpf', 'partner', 'wages', 'notIncl'],
+    GAPS: ['flTiming', 'flExpenses', 'flOther', 'mothers', 'workfare', 'gstv', 'care', 'rebate', 'next', 'polPay', 'polCpf', 'partner', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'SGD', nextStep: 150,
     regions: REGIONS, sizes: AGES, minRoles: MIN_ROLES, factors: [12, 13, 14], factorDigits: 0, vatStandard: 9,
-    features: {},
+    benefits: ['ben', 'care'],
+    features: { pa: true },
+    options: [{ key: 'care', show: s => s.children > 0 && s.region === 'cit' }],
     communes: false,
     local: null,
-    state: { salary: 5000, factor: 12, minRole: 'min', commune: '', region: 'cit', local: 0, vatRate: 9, size: 'a44' },
-    urlFields: { status: ['region', 'str', REGIONS], age: ['size', 'str', AGES], role: ['minRole', 'str', MIN_ROLES] },
+    state: { salary: 5000, factor: 12, minRole: 'min', commune: '', region: 'cit', local: 0, vatRate: 9, size: 'a44', pa: true, care: false },
+    urlFields: { status: ['region', 'str', REGIONS], age: ['size', 'str', AGES], benefits: ['pa', 'bool'], care: ['care', 'bool'], role: ['minRole', 'str', MIN_ROLES] },
     minSalary: role => PAY[role],
     env,
     compute,
     own: (p, plain, en) => ({ net: computeOfficial(p.lo, plain, en || env(plain), p.regime).net, allow: 0 }),
-    segLabels: {}, recvLabels: {},
+    segLabels: { ben: 'benLost', care: 'careLost' }, recvLabels: { ben: 'benReceived', care: 'careReceived' },
     polNote: p => CPF_ROLES.includes(p.regime) ? 'polNote.cpf' : 'polNote.official',
     polTipNote: p => 'polTipNote.' + p.key,
     polSrc: p => t('src.pol.' + p.key),
     polNoteLink: 'pay',
-    refKeys: ['er', 'ee', 'ir', 'reliefs', 'fl', 'vat', 'minister', 'notIncl'],
+    refKeys: ['er', 'ee', 'ir', 'reliefs', 'ben', 'fl', 'vat', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['sole'], keepSizes: true, src: { sole: ['medisave', 'deemed', 'medRelief'] } },
   };

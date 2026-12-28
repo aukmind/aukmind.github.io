@@ -26,6 +26,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     // Presumptive scheme for professionals: share of receipts taxed, and the receipts limit when cash stays under 5%.
     pres: { share: .5, max: 7500000 },
     pt: { lo: 7500, hi: 10000, mid: 175 * 12, top: 2500 },
+    // Ladki Bahin (Maharashtra): a month for one woman aged 21 to 65, while the family's yearly income stays up to `upTo`.
+    lb: { pay: 1500, upTo: 250000 },
     mp: 124000,
     sumptuary: { pm: 3000, cabinet: 2000, mos: 1000 },
     da: .63,
@@ -64,6 +66,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     minister: 'https://www.paygradecareers.com/pay-scales/mp-salary-india/',
     pres: 'https://taxguru.in/income-tax/section-44ada-section-58-presumptive-taxation-professionals-income-tax-act-2025.html',
     flCheck: 'https://www.indianbusinesstools.com/tools/presumptive-tax-calculator',
+    lb: 'https://righttoinformation.wiki/yojana/ladki-bahin-yojana',
+    lbCheck: 'https://www.lokmattimes.com/maharashtra/majhi-ladki-bahin-yojana-data-to-go-to-income-tax-department-rs1500-aid-only-for-eligible-women-a525',
     vat: 'https://www.cleartax.com/in/gst-rates',
   };
 
@@ -134,21 +138,30 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const vatOf = (s, net) => s.vat ? Math.max(0, net) * s.vatRate / (100 + s.vatRate) : 0;
 
+  const partnerPay = s => s.household === 'joint' ? Math.max(0, Number(s.partnerGross) || 0) : 0;
+  // The home's aid with your pay minus without it. A home without any other pay isn't compared with living on aid.
+  function ladkiBahin(G, s) {
+    if (!s.pa || !s.ladki || s.regime === 'minister') return { paid: 0, without: 0, year: 0 };
+    const other = partnerPay(s), due = income => income <= P.lb.upTo ? 12 * P.lb.pay : 0;
+    const paid = due(G + other), without = other > 0 ? due(other) : 0;
+    return { family: G + other, paid, without, year: paid - without };
+  }
+
   // Other sources: no standard deduction. Old regime, because the new one taxes the constituency and daily allowances.
   function computeMinister(G, s, env, role = s.minRole) {
     const it = incomeTax(G, 'old');
     const net = G - it.total;
     return { G, cost: G, net, u: { G, role }, tx: { std: 0, ptDed: 0, c80: 0, ti: G }, it, regime: 'minister',
-      parts: { er: 0, ee: 0, ir: it.total, pt: 0, vat: vatOf(s, net) } };
+      parts: { er: 0, ee: 0, ir: it.total, pt: 0, lb: 0, vat: vatOf(s, net) } };
   }
 
   function computeFreelance(G, s) {
     const pt = s.cadre ? Math.min(P.pt.top, G) : 0;
     const profit = s.fl === 'pres' ? P.pres.share * G : G - pt;
     const it = incomeTax(profit, s.region === 'old' ? 'old' : 'new');
-    const net = G - pt - it.total;
-    return { G, cost: G, net, u: { G, kind: s.fl, profit }, tx: { std: 0, ptDed: 0, c80: 0, ti: profit }, it, regime: 'freelance',
-      parts: { er: 0, ee: 0, ir: it.total, pt, vat: vatOf(s, net) } };
+    const lb = ladkiBahin(G, s), net = G - pt - it.total + lb.year;
+    return { G, cost: G, net, u: { G, kind: s.fl, profit }, tx: { std: 0, ptDed: 0, c80: 0, ti: profit }, it, lb, regime: 'freelance',
+      parts: { er: 0, ee: 0, ir: it.total, pt, lb: -lb.year, vat: vatOf(s, net) } };
   }
 
   function compute(G, s, env) {
@@ -158,17 +171,17 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const u = employeeSide(G, s);
     const tx = taxableOf(u, reg);
     const it = incomeTax(tx.ti, reg);
-    const net = G - u.ee - u.pt - it.total;
-    return { G, cost: G + u.er, net, u, tx, it,
-      parts: { er: u.er, ee: u.ee, ir: it.total, pt: u.pt, vat: vatOf(s, net) } };
+    const lb = ladkiBahin(G, s), net = G - u.ee - u.pt - it.total + lb.year;
+    return { G, cost: G + u.er, net, u, tx, it, lb,
+      parts: { er: u.er, ee: u.ee, ir: it.total, pt: u.pt, lb: -lb.year, vat: vatOf(s, net) } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'ir', 'pt', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', pt: 'var(--k-com)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'ir', 'pt', 'lb', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', ir: 'var(--k-ir)', pt: 'var(--k-com)', lb: 'var(--k-pa)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'ir', 'pt', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'ir', 'pt'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'pt'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'ir', 'pt', 'lb', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'ir', 'pt', 'lb'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'pt', 'lb'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -235,6 +248,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         if (!r) return `<h4>${t('comp.ir')}</h4><p>${t('tip.irShort')}</p>${sources('act', 'rates', 'fa')}`;
         return `<h4>${t('comp.ir')}</h4><p class="m">${t('tip.irM', t('region.' + r.it.reg))}</p><table>${irTable(r.it)}</table>${sources('act', 'rates', 'fa')}`;
       },
+      paToggle: () => `<h4>${t('comp.lb')}</h4><p>${t('tip.paToggle')}</p>${sources('lb', 'lbCheck')}`,
+      ladki: () => `<h4>${t('comp.lb')}</h4><p>${t('tip.lb', eur(P.lb.pay), eur(P.lb.upTo))}</p>${sources('lb', 'lbCheck')}`,
+      lb: r => `<h4>${t('comp.lb')}</h4><p>${t('tip.lb', eur(P.lb.pay), eur(P.lb.upTo))}</p>${r && r.lb && r.lb.family != null ? `<table>
+        ${row(t('tip.lbFamily'), r.lb.family)}${row(t('tip.lbPaid'), r.lb.paid)}${r.lb.without ? row('− ' + t('tip.lbWithout'), -r.lb.without) : ''}${tot(t('tip.lbYear'), r.lb.year)}</table>` : ''}${sources('lb', 'lbCheck')}`,
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
         <p>${t('tip.vat2', vr(s.vatRate), vr(100 + s.vatRate), pct(x.vatShare(), 2))}</p>
@@ -258,12 +275,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   function breakdown(r) {
+    const lb = r.parts.lb, aid = Math.abs(lb) > .5 && { op: lb < 0 ? '+' : '−', k: 'lb', label: t('comp.lb'), v: Math.abs(lb), tax: lb };
     if (r.regime === 'freelance') {
       return [
         { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
         r.parts.pt > .5 && { op: '−', k: 'pt', label: t('comp.pt'), v: r.parts.pt, tax: r.parts.pt },
         { op: '', k: 'taxable', label: t('f.bd.taxable'), v: r.tx.ti, cls: 'sub' },
         { op: '−', k: 'ir', label: t('comp.ir'), v: r.parts.ir, tax: r.parts.ir },
+        aid,
         { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
       ].filter(Boolean);
     }
@@ -288,9 +307,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     L.push(
       { op: '=', k: 'taxable', label: t('bd.taxable'), v: r.tx.ti, cls: 'sub' },
       { op: '−', k: 'ir', label: t('comp.ir'), v: p.ir, tax: p.ir },
+      aid,
       { op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' },
     );
-    return L;
+    return L.filter(Boolean);
   }
 
   function zones(x) {
@@ -298,7 +318,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const reg = s.region === 'old' ? 'old' : 'new', fl = s.regime === 'freelance' ? s.fl : '';
     const at = m => compute(m * mo, s, env);
     const above = ti => x.firstMonthly(m => at(m).tx.ti > ti);
-    const out = [], L = P.rebate[reg].upTo, start = above(L);
+    const out = [], L = P.rebate[reg].upTo, start = above(L), other = partnerPay(s), lbEnd = (P.lb.upTo - other) / mo;
+    if (s.pa && s.ladki && lbEnd > 0) out.push({ k: 'lb', kind: 'cliff', band: [lbEnd, lbEnd], args: [eur(P.lb.pay), eur(P.lb.upTo), other > 0] });
     if (reg === 'old') out.push({ k: 'rebateOld', kind: 'cliff', band: [start, start], args: [eur(L), eur(incomeTax(L + 1, 'old').total)] });
     else out.push({ k: 'rebate', kind: 'trap', band: [start, x.firstMonthly(m => m > start && at(m).it.rebate <= 0, start)], args: [eur(L), eur(start * mo), fl] });
     // In the old system both dips drown in the tax jump next to them.
@@ -322,27 +343,28 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
-    GAPS: ['check', 'act2025', 'pfYear', 'pt', 'basic', 'esi', 'mp', 'da', 'wages', 'oldRegime', 'flExp', 'flSocial'],
+    GAPS: ['check', 'act2025', 'pfYear', 'pt', 'basic', 'esi', 'mp', 'da', 'wages', 'oldRegime', 'flExp', 'flSocial', 'lb', 'lbOther', 'ration'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'INR', nextStep: 10000,
     regions: REGIONS, sizes: SIZES, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 18,
-    features: { cadre: true },
+    benefits: ['lb'], options: [{ key: 'ladki' }],
+    features: { cadre: true, pa: true },
     communes: false,
     local: null,
-    state: { salary: 80000, factor: 12, minRole: 'cabinet', cadre: true, commune: '', region: 'new', local: 0, vatRate: 18, size: 'cap' },
+    state: { salary: 80000, factor: 12, minRole: 'cabinet', cadre: true, commune: '', region: 'new', local: 0, vatRate: 18, size: 'cap', pa: true, ladki: false },
     urlFields: {
-      ptax: ['cadre', 'bool'], taxregime: ['region', 'str', REGIONS], pf: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES],
+      ptax: ['cadre', 'bool'], taxregime: ['region', 'str', REGIONS], pf: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES], benefits: ['pa', 'bool'], ladki: ['ladki', 'bool'],
     },
     minSalary: role => PAY[role],
     env: () => ({}),
     compute,
     own: (p, plain, env) => ({ net: computeMinister(p.lo, plain, env, p.regime).net, allow: 0 }),
-    segLabels: {}, recvLabels: {},
+    segLabels: { lb: 'lbLost' }, recvLabels: { lb: 'lbReceived' },
     polNote: p => p.regime === 'mp' ? 'polNote.mp' : 'polNote.minister',
     polTipNote: p => p.role ? 'polTipNote.' + p.role : 'polNote.minister',
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'mp',
-    refKeys: ['er', 'ee', 'ir', 'old', 'pt', 'fl', 'vat', 'minister', 'notIncl'],
+    refKeys: ['er', 'ee', 'ir', 'old', 'pt', 'lb', 'fl', 'vat', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['pres', 'books'], max: { pres: P.pres.max }, src: { pres: ['act', 'pres', 'flCheck'], books: ['act'] } },
   };

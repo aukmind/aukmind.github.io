@@ -20,6 +20,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     // Optional pension cover at home exists only under the old GOSI law.
     vol: .18,
     foreign: .20,
+    // Citizen Account, a month: [full amount, home income ignored] per person, then the limit in proportion to the full amount.
+    // The official calculator gives homes of more than six people no more than `most`.
+    ca: { head: [720, 4310], adult: [360, 2155], child: [216, 1293], limit: 6857, floor: 400, most: { full: 2088, free: 12499, limit: 20001 } },
+    // Social security pension: tops the home up to this line, counting half of what is earned and all of the Citizen Account.
+    dam: { head: 1320, more: 660, counted: .5 },
   };
 
   const REF_WAGES = [
@@ -51,6 +56,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     taxReg: 'https://zatca.gov.sa/en/RulesRegulations/Taxes/Documents/Regulations_of_Income_Tax.pdf',
     freelance: 'https://freelance.qiwa.sa/',
     pol: DOC_MIN,
+    ca: 'https://www.hrsd.gov.sa/sites/default/files/2022-08/%D9%85%D9%82%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AF%D8%B9%D9%85%20%D8%A7%D9%84%D9%85%D9%82%D8%AF%D9%85%20%D9%85%D9%86%20%D8%AE%D9%84%D8%A7%D9%84%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86.pdf',
+    dam: 'https://www.hrsd.gov.sa/sites/default/files/2023-03/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B6%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%B7%D9%88%D8%B1_0.pdf',
+    damNow: 'https://ajel.sa/guide/social-security/amount',
+    caCalc: 'https://www.capsulaa.sa/saudi-arabia-services/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D8%AA/',
   };
 
   const dependents = s => s.region === 'expat' ? (s.children || 0) + (s.household === 'joint' && !(s.partnerGross > 0) ? 1 : 0) : 0;
@@ -66,12 +75,30 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const withVat = (s, net) => s.vat ? Math.max(0, net) * s.vatRate / (100 + s.vatRate) : 0;
 
+  const caOn = s => !!s.pa && s.regime !== 'minister' && (s.regime === 'freelance' ? s.fl !== 'foreign' : s.region !== 'expat');
+  // The home's own amounts: full aid, income ignored, and the income where it stops.
+  function caRule(s) {
+    const c = P.ca, sum = i => c.head[i] + (s.household === 'joint' ? c.adult[i] : 0) + (s.children || 0) * c.child[i], full = sum(0);
+    return full > c.most.full ? c.most : { full, free: sum(1), limit: c.limit * full / c.head[0] };
+  }
+  const caPaid = (c, income) => income <= c.free ? c.full : income > c.limit ? 0 : Math.max(P.ca.floor, c.full - (income - c.free) * c.full / (c.limit - c.free));
+  // Two pays: the home's aid with your pay minus without it. A home without any other pay isn't compared with living on aid.
+  function citizenAccount(G, s) {
+    if (!caOn(s)) return null;
+    const other = s.household === 'joint' ? Math.max(0, Number(s.partnerGross) || 0) / 12 : 0;
+    const rule = caRule(s), income = G / 12 + other, paid = caPaid(rule, income), without = other > 0 ? caPaid(rule, other) : 0;
+    const line = P.dam.head + P.dam.more * ((s.household === 'joint' ? 1 : 0) + (s.children || 0));
+    const topUp = (inc, ca) => s.daman ? Math.max(0, line - ca - P.dam.counted * inc) : 0;
+    const dam = topUp(income, paid), damWithout = other > 0 ? topUp(other, without) : 0;
+    return { ...rule, other, income, paid, without, year: 12 * (paid - without), line, dam, damWithout, damYear: 12 * (dam - damWithout) };
+  }
+
   // Ministers are Saudis in the civil pension scheme: 9% each side, taken here on the whole pay.
   function computeMinister(G, s, env, role = s.minRole) {
     const ee = P.civil.ee * G, er = P.civil.er * G;
     const net = G - ee;
     return { G, cost: G + er, net, u: { G, role }, regime: 'minister',
-      parts: { er, levy: 0, ee, dep: 0, sf: 0, zk: 0, ir: 0, vat: withVat(s, net) } };
+      parts: { er, levy: 0, ee, dep: 0, sf: 0, zk: 0, ir: 0, ca: 0, dam: 0, vat: withVat(s, net) } };
   }
 
   function computeFreelance(G, s) {
@@ -79,9 +106,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const base = zakat ? G / P.zakat.turns + P.zakat.profit * G : G;
     const zk = zakat ? Math.min(G, Math.max(P.zakat.rate * base, P.zakat.min)) : 0;
     const volBase = s.fl === 'gosi' ? Math.min(G - zk, P.base.max * 12) : 0;
-    const sf = P.vol * volBase, ir = zakat ? 0 : P.foreign * G, net = G - zk - sf - ir;
-    return { G, cost: G, net, regime: 'freelance', u: { G, kind: s.fl, base, volBase },
-      parts: { er: 0, levy: 0, ee: 0, dep: 0, sf, zk, ir, vat: withVat(s, net) } };
+    const sf = P.vol * volBase, ir = zakat ? 0 : P.foreign * G, ca = citizenAccount(G, s), aid = ca ? ca.year : 0, dam = ca ? ca.damYear : 0, net = G - zk - sf - ir + aid + dam;
+    return { G, cost: G, net, regime: 'freelance', u: { G, kind: s.fl, base, volBase }, ca,
+      parts: { er: 0, levy: 0, ee: 0, dep: 0, sf, zk, ir, ca: -aid, dam: -dam, vat: withVat(s, net) } };
   }
 
   function compute(G, s, env) {
@@ -92,17 +119,18 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const levy = expat ? P.levy * 12 : 0;
     const nDep = expat ? dependents(s) : 0;
     const dep = nDep * P.dep * 12;
-    const net = G - g.ee - dep;
-    return { G, cost: G + g.er + levy, net, u: { G, m: G / s.factor, nDep }, g,
-      parts: { er: g.er, levy, ee: g.ee, dep, sf: 0, zk: 0, ir: 0, vat: withVat(s, net) } };
+    const ca = citizenAccount(G, s), aid = ca ? ca.year : 0, dam = ca ? ca.damYear : 0;
+    const net = G - g.ee - dep + aid + dam;
+    return { G, cost: G + g.er + levy, net, u: { G, m: G / s.factor, nDep }, g, ca,
+      parts: { er: g.er, levy, ee: g.ee, dep, sf: 0, zk: 0, ir: 0, ca: -aid, dam: -dam, vat: withVat(s, net) } };
   }
 
-  const COMP_KEYS = ['er', 'levy', 'ee', 'dep', 'sf', 'zk', 'ir', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', levy: 'var(--k-vm)', ee: 'var(--k-ee)', dep: 'var(--k-csg)', sf: 'var(--k-ee)', zk: 'var(--k-reg)', ir: 'var(--k-ir)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'levy', 'ee', 'dep', 'sf', 'zk', 'ir', 'ca', 'dam', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', levy: 'var(--k-vm)', ee: 'var(--k-ee)', dep: 'var(--k-csg)', sf: 'var(--k-ee)', zk: 'var(--k-reg)', ir: 'var(--k-ir)', ca: 'var(--k-pa)', dam: 'var(--k-com)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'levy', 'ee', 'dep', 'sf', 'zk', 'ir', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'levy', 'ee', 'dep', 'sf', 'zk', 'ir'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'dep'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'levy', 'ee', 'dep', 'sf', 'zk', 'ir', 'ca', 'dam', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'levy', 'ee', 'dep', 'sf', 'zk', 'ir', 'ca', 'dam'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'dep', 'ca', 'dam'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -148,6 +176,24 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           ${tot(t('youPay'), g.ee)}</table>` : `<p>${t('tip.noEeExpat')}</p>`}${sources('gosi', 'newLaw')}`;
       },
       dep: r => `<h4>${t('comp.dep')}</h4><p>${t('tip.dep')}</p>${r && r.parts.dep ? `<table>${row(t('tip.depN', r.u.nDep), r.parts.dep)}${tot(t('youPay'), r.parts.dep)}</table>` : ''}${sources('levy')}`,
+      paToggle: () => `<h4>${t('comp.ca')}</h4><p>${t('tip.paToggle')}</p>${sources('ca', 'caCalc')}`,
+      ca: r => {
+        const c = r && r.ca;
+        return `<h4>${t('comp.ca')}</h4><p>${t('tip.ca', eur(P.ca.floor))}</p>${c ? `<table>
+          ${row(t('tip.caFull'), c.full)}${row(t('tip.caFree'), c.free)}${row(t('tip.caLimit'), c.limit)}${row(t('tip.caIncome'), c.income)}
+          ${tot(t('tip.caPaid'), c.paid)}
+          ${c.without ? row('− ' + t('tip.caWithout'), -c.without) : ''}
+          ${tot(t('tip.caYear'), c.year)}</table>` : ''}${sources('ca', 'caCalc')}`;
+      },
+      daman: () => `<h4>${t('comp.dam')}</h4><p>${t('tip.daman')}</p>${sources('dam', 'damNow')}`,
+      dam: r => {
+        const c = r && r.ca;
+        return `<h4>${t('comp.dam')}</h4><p>${t('tip.dam')}</p>${c && s.daman ? `<table>
+          ${row(t('tip.damLine'), c.line)}${row('− ' + t('tip.damPay'), -P.dam.counted * c.income)}${row('− ' + t('comp.ca'), -c.paid)}
+          ${tot(t('tip.damPaid'), c.dam)}
+          ${c.damWithout ? row('− ' + t('tip.caWithout'), -c.damWithout) : ''}
+          ${tot(t('tip.caYear'), c.damYear)}</table>` : ''}${sources('dam', 'damNow')}`;
+      },
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
         <p>${t('tip.vat2', vr(s.vatRate), vr(100 + s.vatRate), pct(x.vatShare(), 2))}</p>
@@ -172,9 +218,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   function breakdown(r) {
     const p = r.parts, min = r.regime === 'minister';
+    const aid = ['ca', 'dam'].filter(k => Math.abs(p[k]) > .5).map(k => ({ op: p[k] < 0 ? '+' : '−', k, label: t('comp.' + k), v: Math.abs(p[k]), tax: p[k] }));
     if (r.regime === 'freelance') return [
       { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
       ...['zk', 'sf', 'ir'].filter(k => p[k] > 0).map(k => ({ op: '−', k, label: t('comp.' + k), v: p[k], tax: p[k] })),
+      ...aid,
       { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
     ];
     const L = [{ op: '', k: 'gross', label: t(min ? 'bd.minGross' : 'bd.gross'), v: r.G }];
@@ -186,7 +234,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     );
     if (p.ee > .5 || !min) L.push({ op: '−', k: 'ee', label: t(min ? 'bd.minEe' : 'comp.ee'), v: p.ee, tax: p.ee });
     if (p.dep > .5) L.push({ op: '−', k: 'dep', label: t('comp.dep'), v: p.dep, tax: p.dep });
-    L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
+    L.push(...aid, { op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
 
@@ -195,34 +243,42 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     // The optional pension is counted on what is left after zakat, so its ceiling is met a little later.
     const z = P.zakat, cap = fl ? P.base.max / (1 - z.rate * (1 / z.turns + z.profit)) : P.base.max * k;
     const floor = P.base.min * k;
+    const c = caOn(s) ? citizenAccount(0, s) : null, shift = m => (m - c.other) * k;
+    const flat = c && c.limit - (c.limit - c.free) * P.ca.floor / c.full, fade = c && shift(flat) > 0 ? [Math.max(shift(c.free), .01), shift(flat)] : null, end = c && shift(c.limit);
+    const damEnd = c && s.daman ? ((c.line - caPaid(c, 0)) / P.dam.counted - c.other) * k : 0;
+    const home = [s.household === 'joint', s.children, c && c.other > 0];
     return [
+      damEnd > 0 && { k: 'dam', kind: 'trap', band: [.01, damEnd], args: [eur(c.line), pct(P.dam.counted, 0), ...home] },
+      fade && { k: 'caFade', kind: 'trap', band: fade, args: [eur(c.full), eur(c.free), pct(c.full / (c.limit - c.free), 0), eur(P.ca.floor), ...home] },
+      end > 0 && { k: 'caEnd', kind: 'cliff', band: [end, end], args: [eur(c.limit), eur(P.ca.floor), ...home] },
       !fl && !expat && { k: 'floor', kind: 'step', band: [floor, floor], args: [eur(P.base.min)] },
       (!fl || fl === 'gosi') && { k: 'cap', kind: 'relief', band: [cap, cap], args: [eur(P.base.max), fl || (expat ? 'expat' : 'nat')] },
     ];
   }
 
   return {
-    GAPS: ['noCheck', 'newGosi', 'base', 'levy', 'dependants', 'flZakat', 'flGosi', 'flForeign', 'minPay', 'minPension', 'wages', 'notIncl'],
+    GAPS: ['noCheck', 'newGosi', 'base', 'levy', 'dependants', 'flZakat', 'flGosi', 'flForeign', 'minPay', 'minPension', 'wages', 'ca', 'caYear', 'dam', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'SAR', nextStep: 400,
     regions: REGIONS, sizes: [], minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 15,
-    features: {},
+    benefits: ['ca', 'dam'], options: [{ key: 'daman', show: s => s.regime === 'freelance' ? s.fl !== 'foreign' : s.region !== 'expat' }],
+    features: { pa: true },
     communes: false,
     local: null,
-    state: { salary: 12000, factor: 12, minRole: 'min', commune: '', region: 'expat', local: 0, vatRate: 15, size: '' },
+    state: { salary: 12000, factor: 12, minRole: 'min', commune: '', region: 'expat', local: 0, vatRate: 15, size: '', pa: true, daman: false },
     urlFields: {
-      status: ['region', 'str', REGIONS], role: ['minRole', 'str', MIN_ROLES],
+      status: ['region', 'str', REGIONS], role: ['minRole', 'str', MIN_ROLES], benefits: ['pa', 'bool'], pension: ['daman', 'bool'],
     },
     minSalary: role => PAY[role],
     env: () => ({}),
     compute,
     own: (p, plain, env) => ({ net: computeMinister(p.lo, plain, env, p.regime).net, allow: 0 }),
-    segLabels: {}, recvLabels: {},
+    segLabels: { ca: 'caLost', dam: 'damLost' }, recvLabels: { ca: 'caReceived', dam: 'damReceived' },
     polNote: p => 'polNote.civil',
     polTipNote: p => 'polNote.civil',
     polSrc: p => t('src.pol.' + p.key),
     polNoteLink: 'pol',
-    refKeys: ['noTax', 'gosi', 'old', 'expat', 'levy', 'fl', 'vat', 'minister', 'notIncl'],
+    refKeys: ['noTax', 'gosi', 'old', 'expat', 'levy', 'ca', 'fl', 'vat', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['saudi', 'gosi', 'foreign'], noCommune: ['saudi', 'gosi', 'foreign'], taxKeys: ['zk', 'ir'],
       src: { saudi: ['zakat', 'zakatReg', 'freelance'], gosi: ['vol', 'zakat'], foreign: ['incomeTax', 'taxReg'] } },

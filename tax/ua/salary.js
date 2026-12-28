@@ -4,6 +4,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const REGIONS = ['none', 'lone'];
   const MIN_ROLES = ['min', 'pm', 'mp', 'pres'];
 
+  const BILLS = ['none', 'low', 'mid', 'high'];
+
   const MIN_WAGE = 8647;
   const P = {
     // FOP, simplified system. Fixed amounts are shares of the minimum wage; limits are 1,167 and 834 of them.
@@ -12,6 +14,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     esvMin: MIN_WAGE, esvMax: 20 * MIN_WAGE,
     // Податкова соціальна пільга: half the 3,328 subsistence minimum; the income limit scales with the children.
     psp: 1664, pspLimit: 4660,
+    // Basic social assistance, monthly: the amount for the applicant and each child, and the share for another adult.
+    bsd: { base: 4500, adult: .7 },
+    // Housing subsidy: the bills above your own share. Bills of a one-person flat without heating, on average and with heating, and the floor space norm.
+    sub: { living: 3209, k: 2, share: .15, bill: { low: 1318, mid: (3852 * 7 + 1318 * 5) / 12, high: 3852 }, home: 35.22, person: 13.65 },
+    // What a sole trader is counted as earning for both, in minimum wages.
+    fopPay: { g2: 2, g3: 3 },
     brackets: [[INF, .18]],
   };
 
@@ -47,6 +55,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     flEx: 'https://dou.ua/lenta/news/whats-new-taxes-2026/',
     minWage: 'https://biz.ligazakon.net/aktualno/15504_mnmalna-zarplata-ta-prozhitkoviy-mnmum-2026-yak-zmnyatsya-podatki-ta-shtrafi-dlya-pdprimtsv',
     avgWage: 'https://slovoidilo.ua/2026/11/30/novyna/suspilstvo/derzhstat-nazvav-serednyu-zarplatu-shtatnoho-praczivnyka-zhovten',
+    bsd: 'https://sud.ua/uk/news/obshchestvo/351349-bazovaya-sotsialnaya-pomosch-dlya-semey-usloviya-summy-i-primery-rascheta',
+    bsdRules: 'https://buhgalter.com.ua/upload/news/2025/7/%D0%9F%D0%BE%D1%81%D1%82%20371.doc',
+    bsdIncome: 'https://news.dtkt.ua/society/community/101943-bazova-socialna-dopomoga-iak-vraxovuiutsia-doxodi',
+    sub: 'https://fakty.com.ua/ua/ukraine/20260901-yak-rozrahuvaty-subsydiyu-u-2026-rotsi-formula-ta-pryklad-rozrahunku/',
+    subBill: 'https://tsn.ua/exclusive/pastka-na-680-hryven-cherez-iaku-dribnytsiu-mozna-vtratyty-subsydiiu-na-opaliuvalnyy-sezon-3167483.html',
+    fopPay: 'https://buhplatforma.com.ua/news/84222-dokhodi-fop-pid-chas-priznachennya-subsidii',
     vat: 'https://zakon.rada.gov.ua/laws/show/2755-17#n4528',
     cabPay: DOC_CAB,
     minPay: DOC_MIN,
@@ -63,36 +77,64 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const isLone = s => s.region === 'lone' && s.household !== 'joint';
 
-  function computeFreelance(G, s) {
-    const g = P[s.fl] || P.g3, fixed = s.fl === 'g2';
-    const sf = P.esv * MIN_WAGE * 12, st = g.st * (fixed ? 12 : G), vz = g.vz * (fixed ? 12 : G);
-    const net = G - sf - st - vz, vatShare = s.vatRate / (100 + s.vatRate);
-    return { G, cost: G, net, vatShare, regime: 'freelance', u: { m: G / 12, kind: s.fl },
-      parts: { er: 0, sf, vz, ir: 0, st, psp: 0, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
+  const homeSize = s => 1 + (s.household === 'joint' ? 1 : 0) + s.children;
+  const billOf = s => (P.sub.bill[s.rent] || 0) * (P.sub.home + P.sub.person * homeSize(s)) / (P.sub.home + P.sub.person);
+
+  // Both benefits for a month, on household pay after tax. No savings.
+  function benefitMonth(pay, s) {
+    const c = P.sub, n = homeSize(s), need = P.bsd.base * (1 + s.children + (s.household === 'joint' ? P.bsd.adult : 0));
+    const bsd = s.bsd ? Math.max(0, need - pay) : 0;
+    const income = pay + bsd, rate = income / n / c.living / c.k * c.share, own = rate * income, bill = billOf(s);
+    const sub = Math.max(0, bill - own);
+    return { total: bsd + sub, bsd, sub, need, pay, rate, own, bill };
   }
 
-  function compute(G, s) {
-    if (s.regime === 'freelance') return computeFreelance(G, s);
+  // As elsewhere, help for a home without any pay isn't counted as something your job takes away.
+  function benefits(pay, s, env) {
+    if (!s.pa || s.regime === 'minister' || !(pay > 0) || (!s.bsd && !P.sub.bill[s.rent])) return { ben: 0 };
+    const other = s.household === 'joint' && env && env.partnerNet || 0;
+    const benDet = benefitMonth(pay + other, s), benWo = other ? benefitMonth(other, s) : { total: 0 };
+    return { ben: 12 * (benDet.total - benWo.total), benDet, benWo };
+  }
+
+  function computeFreelance(G, s, env) {
+    const g = P[s.fl] || P.g3, fixed = s.fl === 'g2';
+    const sf = P.esv * MIN_WAGE * 12, st = g.st * (fixed ? 12 : G), vz = g.vz * (fixed ? 12 : G);
+    const b = benefits(G > 0 ? (P.fopPay[s.fl] || P.fopPay.g3) * MIN_WAGE : 0, s, env);
+    const net = G - sf - st - vz + b.ben, vatShare = s.vatRate / (100 + s.vatRate);
+    return { G, cost: G, net, vatShare, regime: 'freelance', u: { m: G / 12, kind: s.fl }, b,
+      parts: { er: 0, sf, vz, ir: 0, st, psp: 0, ben: -b.ben, vat: s.vat ? Math.max(0, net) * vatShare : 0 } };
+  }
+
+  // Your partner has the ordinary relief: only one parent gets the limit times the number of children.
+  const env = s => {
+    const m = s.household === 'joint' ? Math.max(0, Number(s.partnerGross) || 0) / s.factor : 0;
+    return { partnerNet: m * (1 - P.pdfo - P.vz) + (m > 0 && m <= P.pspLimit ? P.pdfo * Math.min(pspRule(s.children, false).amount, m) : 0) };
+  };
+
+  function compute(G, s, env) {
+    if (s.regime === 'freelance') return computeFreelance(G, s, env);
     const m = G / s.factor;
     const rule = pspRule(s.children, isLone(s));
     const psp = m > 0 && m <= rule.limit ? Math.min(rule.amount, m) : 0;
     const esvBase = m > 0 ? Math.min(Math.max(m, P.esvMin), P.esvMax) : 0;
     const er = P.esv * esvBase * s.factor;
     const ir = P.pdfo * G, relief = P.pdfo * psp * s.factor, vz = P.vz * G;
-    const net = G - ir + relief - vz;
+    const b = benefits((G - ir + relief - vz) / s.factor, s, env);
+    const net = G - ir + relief - vz + b.ben;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
     const u = { m, rule, psp, esvBase, taxable: G - psp * s.factor };
-    return { G, cost: G + er, net, u, vatShare,
-      parts: { er, sf: 0, vz, ir, st: 0, psp: -relief, vat } };
+    return { G, cost: G + er, net, u, vatShare, b,
+      parts: { er, sf: 0, vz, ir, st: 0, psp: -relief, ben: -b.ben, vat } };
   }
 
-  const COMP_KEYS = ['er', 'sf', 'vz', 'ir', 'st', 'psp', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', sf: 'var(--k-ee)', vz: 'var(--k-csg)', ir: 'var(--k-ir)', st: 'var(--k-ir)', psp: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'sf', 'vz', 'ir', 'st', 'psp', 'ben', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', sf: 'var(--k-ee)', vz: 'var(--k-csg)', ir: 'var(--k-ir)', st: 'var(--k-ir)', psp: 'var(--k-pa)', ben: 'var(--k-reg)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'sf', 'vz', 'ir', 'st', 'psp', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'sf', 'vz', 'ir', 'st', 'psp'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['vz', 'ir', 'psp'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'sf', 'vz', 'ir', 'st', 'psp', 'ben', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'sf', 'vz', 'ir', 'st', 'psp', 'ben'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['vz', 'ir', 'psp', 'ben'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -105,6 +147,19 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('psp', 'pspTwo')}`,
       reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg', eur(1.5 * P.psp))}</p>${sources('pspLone')}`,
+      paToggle: () => `<h4>${t('comp.ben')}</h4><p>${t('tip.paToggle')}</p>${sources('bsd', 'sub')}`,
+      bsd: () => `<h4>${t('opt.bsd')}</h4><p>${t('tip.bsd', eur(benefitMonth(0, s).need))}</p>${sources('bsd', 'bsdRules', 'bsdIncome')}`,
+      rent: () => `<h4>${t('rentLevel')}</h4><p>${t('tip.rent', s.rent === 'none' ? '' : eur(billOf(s)))}</p>${sources('sub', 'subBill')}`,
+      ben: r => {
+        const d = r && r.b && r.b.benDet, w = d && r.b.benWo;
+        return `<h4>${t('comp.ben')}</h4><p>${t('tip.ben')}</p>${d ? `<table>
+          ${row(t('tip.benPay'), d.pay)}
+          ${s.bsd ? row(t('tip.benNeed'), d.need) + row('+ ' + t('ben.bsd'), d.bsd) : ''}
+          ${d.bill ? row(t('tip.subBill'), d.bill) + row(t('tip.subOwn', pct(d.rate)), d.own) + row('+ ' + t('ben.sub'), d.sub) : ''}
+          ${tot(t('tip.benMonth'), d.total)}
+          ${w.total ? row('− ' + t('tip.benWithout'), -w.total) : ''}
+          ${tot(t('tip.benYear'), r.b.ben)}</table>` : ''}${s.regime === 'freelance' ? `<p>${t('f.tip.benPay', P.fopPay[s.fl] || P.fopPay.g3, eur((P.fopPay[s.fl] || P.fopPay.g3) * MIN_WAGE))}</p>` : ''}${sources('bsd', 'bsdIncome', 'sub', ...(s.regime === 'freelance' ? ['fopPay'] : []))}`;
+      },
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r ? t('tip.grossCalc', eur(r.u.m), s.factor, eur(r.G)) : ''} ${t('tip.gross')}</p>`,
       cost: r => {
         if (!r) return `<h4>${t('tip.costH')}</h4><p>${t('tip.costShort')}</p>`;
@@ -146,14 +201,15 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   function breakdown(r) {
-    const p = r.parts;
+    const p = r.parts, ben = Math.abs(p.ben) > .5 && { op: p.ben < 0 ? '+' : '−', k: 'ben', label: t('comp.ben'), v: Math.abs(p.ben), tax: p.ben };
     if (r.regime === 'freelance') return [
       { op: '', k: 'gross', label: t('f.basis.gross'), v: r.G },
       { op: '−', k: 'sf', label: t('comp.sf'), v: p.sf, tax: p.sf },
       { op: '−', k: 'st', label: t('comp.st'), v: p.st, tax: p.st },
       { op: '−', k: 'vz', label: t('comp.vz'), v: p.vz, tax: p.vz },
+      ben,
       { op: '=', k: 'net', label: t('f.yourNetSalary'), v: r.net, cls: 'tot' },
-    ];
+    ].filter(Boolean);
     const L = [
       { op: '', k: 'gross', label: t('bd.gross'), v: r.G },
       { op: '+', k: 'er', label: t('comp.er'), v: p.er, tax: p.er, cls: 'sub' },
@@ -166,6 +222,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       L.push({ op: '', k: 'taxable', label: t('bd.taxableUa'), v: r.u.taxable, cls: 'sub' });
       L.push({ op: '+', k: 'psp', label: t('comp.psp'), v: -p.psp, tax: p.psp });
     }
+    if (ben) L.push(ben);
     L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
@@ -174,34 +231,48 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const s = x.s;
     if (s.regime === 'freelance') return [];
     const k = 12 / x.months(), lone = isLone(s) && s.children > 0, rule = pspRule(s.children, isLone(s));
-    const at = v => [v * k, v * k];
+    const at = v => [v * k, v * k], months = x.months(), env = x.env();
+    const det = m => compute(m * months, s, env).b.benDet;
+    const both = s.household === 'joint' && env.partnerNet > 0;
+    let bsdEnd = 0, subEnd = 0, sub = null;
+    if (s.pa && s.bsd && det(1).bsd > 0) bsdEnd = x.firstMonthly(m => det(m).bsd <= 0);
+    if (s.pa && P.sub.bill[s.rent] && det(bsdEnd + 1).sub > 0) {
+      subEnd = x.firstMonthly(m => det(m).sub <= 0, bsdEnd);
+      const from = Math.max(bsdEnd, .01);
+      if (subEnd > from + 5000) sub = { k: 'sub', kind: 'trap', band: [from, subEnd], args: [eur(det(from).bill), bsdEnd > 0, both] };
+    }
+    const hidden = m => m <= bsdEnd;
     return [
-      { k: 'psp', kind: 'cliff', band: at(rule.limit), args: [eur(rule.limit), eur(P.pdfo * rule.amount), lone ? 'lone' : s.children > 1 ? 'kids' : 'base'] },
-      { k: 'floor', kind: 'step', band: at(P.esvMin), args: [eur(P.esvMin), eur(P.esv * P.esvMin)] },
+      bsdEnd > 0 && { k: 'bsd', kind: 'trap', band: [0, bsdEnd], args: [eur(det(1).need), both, bsdEnd > P.esvMin * k, eur(P.esvMin), !!sub] },
+      sub,
+      !hidden(rule.limit * k) && { k: 'psp', kind: 'cliff', band: at(rule.limit), args: [eur(rule.limit), eur(P.pdfo * rule.amount), lone ? 'lone' : s.children > 1 ? 'kids' : 'base'] },
+      !hidden(P.esvMin * k) && { k: 'floor', kind: 'step', band: at(P.esvMin), args: [eur(P.esvMin), eur(P.esv * P.esvMin)] },
       { k: 'cap', kind: 'relief', band: at(P.esvMax), args: [eur(P.esvMax)] },
     ];
   }
 
   return {
-    GAPS: ['wartime', 'next', 'psp2', 'pspMonth', 'fop', 'avgWage', 'pmPay', 'minPay', 'mpPay', 'declared', 'notIncl'],
+    GAPS: ['wartime', 'next', 'psp2', 'pspMonth', 'bsd', 'bsdRules', 'sub', 'subRules', 'fop', 'avgWage', 'pmPay', 'minPay', 'mpPay', 'declared', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'UAH', nextStep: 5000,
     regions: REGIONS, sizes: [], minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 20,
-    features: {},
+    benefits: ['ben'],
+    features: { pa: true },
+    rents: BILLS, options: [{ key: 'bsd' }],
     communes: false,
     local: null,
-    state: { salary: 30000, factor: 12, minRole: 'pm', commune: '', region: 'none', local: 0, vatRate: 20, size: 'all' },
-    urlFields: { parent: ['region', 'str', REGIONS], role: ['minRole', 'str', MIN_ROLES] },
+    state: { salary: 30000, factor: 12, minRole: 'pm', commune: '', region: 'none', local: 0, vatRate: 20, size: 'all', pa: true, bsd: false, rent: 'none' },
+    urlFields: { parent: ['region', 'str', REGIONS], benefits: ['pa', 'bool'], bsd: ['bsd', 'bool'], bills: ['rent', 'str', BILLS], role: ['minRole', 'str', MIN_ROLES] },
     minSalary: role => GOV[role],
-    env: () => ({}),
+    env,
     compute,
     own: (p, plain, env) => ({ net: compute(p.lo, plain, env).net, allow: 0 }),
-    segLabels: { psp: 'pspLost' }, recvLabels: { psp: 'pspReceived' },
+    segLabels: { psp: 'pspLost', ben: 'benLost' }, recvLabels: { psp: 'pspReceived', ben: 'benReceived' },
     polNote: () => 'polNote.stat',
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'cabPay',
-    refKeys: ['er', 'vz', 'ir', 'psp', 'fl', 'vat', 'minister', 'war', 'notIncl'],
+    refKeys: ['er', 'vz', 'ir', 'psp', 'ben', 'fl', 'vat', 'minister', 'war', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['g3', 'g2'], max: { g3: P.g3.max, g2: P.g2.max }, taxKeys: ['st'], noCommune: ['g3', 'g2'], src: { g3: ['fl3', 'flEx'], g2: ['fl3', 'flEx'] } },
   };

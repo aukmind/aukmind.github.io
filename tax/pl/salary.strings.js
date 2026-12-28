@@ -20,7 +20,8 @@ window.TAX_STRINGS = {
     nl: a => `De kinderbijslag 800+ geeft ${a} per maand, wat je ook verdient. Hij verandert je belastingtarief niet en telt dus niet mee.`,
     fr: a => `L'allocation 800+ verse ${a} par mois quel que soit votre salaire. Elle ne change pas votre taux, elle n'est donc pas comptée.`,
   },
-  includePa: { en: `Count the family allowance`, nl: `Gezinsbijslag meetellen`, fr: `Compter l'allocation familiale` },
+  'rent.none': { en: `No housing allowance`, nl: `Geen woontoeslag`, fr: `Sans aide au logement` },
+  rentLevel: { en: `Housing allowance, cost where you live`, nl: `Woontoeslag, kosten waar je woont`, fr: `Aide au logement, coût là où vous habitez` },
   cadre: { en: `Under 26 (youth relief)`, nl: `Jonger dan 26 (jongerenvrijstelling)`, fr: `Moins de 26 ans (exonération jeunes)` },
   vatStandard: { en: `(Polish standard rate is 23%)`, nl: `(het Poolse normale tarief is 23%)`, fr: `(le taux normal polonais est de 23%)` },
 
@@ -198,9 +199,9 @@ window.TAX_STRINGS = {
     fr: k => k === 'ryczalt' ? `Chiffre d'affaires − cotisations sociales − la moitié de la cotisation santé. Le Fonds du travail n'est pas déductible.` : k === 'liniowy' ? `Chiffre d'affaires − cotisations sociales et Fonds du travail − la part déductible de la cotisation santé.` : `Chiffre d'affaires − cotisations sociales et Fonds du travail. La cotisation santé n'est pas déductible.`,
   },
   'tip.netSelf': {
-    en: `What is left once your ZUS, health contribution and tax are paid.`,
-    nl: `Wat overblijft als je ZUS, gezondheidsbijdrage en belasting betaald zijn.`,
-    fr: `Ce qui reste une fois payés le ZUS, la cotisation santé et l'impôt.`,
+    en: `What is left once your ZUS, health contribution and tax are paid, benefits included.`,
+    nl: `Wat overblijft als je ZUS, gezondheidsbijdrage en belasting betaald zijn, steun inbegrepen.`,
+    fr: `Ce qui reste une fois payés le ZUS, la cotisation santé et l'impôt, aides comprises.`,
   },
   'bd.apart': {
     en: `of which joint return lost`,
@@ -248,6 +249,13 @@ window.TAX_STRINGS = {
     en: (z, crit, full, min, mw, fl) => `From ${z.from}, your household has more than ${crit} net per person a month. Each extra zloty of net income then takes one zloty off the family allowance (${full} a month at most). It is gone at ${z.to}, once less than ${min} would be left.${fl ? '' : ` The full-time minimum wage is ${mw}.`}`,
     nl: (z, crit, full, min, mw, fl) => `Vanaf ${z.from} heeft je gezin meer dan ${crit} netto per persoon per maand. Elke extra zloty netto kost dan één zloty gezinsbijslag (hoogstens ${full} per maand). Bij ${z.to} is ze weg, zodra er minder dan ${min} zou overblijven.${fl ? '' : ` Het voltijdse minimumloon is ${mw}.`}`,
     fr: (z, crit, full, min, mw, fl) => `À partir de ${z.from}, votre foyer dépasse ${crit} nets par personne et par mois. Chaque zloty net en plus retire alors un zloty d'allocation familiale (${full} par mois au maximum). Elle disparaît à ${z.to}, quand il en resterait moins de ${min}.${fl ? '' : ` Le salaire minimum à temps plein est de ${mw}.`}`,
+  },
+  'zone.housing': { en: `Housing allowance fades`, nl: `Woontoeslag loopt af`, fr: `L'aide au logement baisse` },
+  'zoneTitle.housing': { en: z => `Why do you keep less of a raise up to ${z.to}?`, nl: z => `Waarom hou je minder over van opslag tot ${z.to}?`, fr: z => `Pourquoi garde-t-on moins d'une hausse jusqu'à ${z.to} ?` },
+  'zoneBody.housing': {
+    en: (z, own, max, min, fast, n) => `The housing allowance pays what your housing costs above ${own} of the household's net income, up to ${max} a month here. So each raise lowers it by ${own} of what you take home. ${fast ? `From about ${fast}, your household passes the income limit${n > 1 ? ' per person' : ''} and the allowance also drops by ${n > 1 ? 'the amount per person above it' : 'one zloty for each zloty above it'}. ` : ''}Amounts under ${min} aren't paid, so the last part goes at once.`,
+    nl: (z, own, max, min, fast, n) => `De woontoeslag betaalt wat wonen je meer kost dan ${own} van het netto-inkomen van het gezin, hier tot ${max} per maand. Elke opslag verlaagt hem dus met ${own} van wat je netto overhoudt. ${fast ? `Vanaf ongeveer ${fast} zit je gezin boven de inkomensgrens${n > 1 ? ' per persoon' : ''} en daalt de toeslag ook met ${n > 1 ? 'het bedrag per persoon erboven' : 'één zloty per zloty erboven'}. ` : ''}Bedragen onder ${min} worden niet betaald, dus het laatste stuk valt in één keer weg.`,
+    fr: (z, own, max, min, fast, n) => `L'aide au logement paie ce que votre logement coûte au-delà de ${own} du revenu net du foyer, jusqu'à ${max} par mois ici. Chaque hausse la réduit donc de ${own} de ce que vous touchez en plus. ${fast ? `Vers ${fast}, votre foyer dépasse la limite de revenu${n > 1 ? ' par personne' : ''} et l'aide baisse aussi ${n > 1 ? 'du dépassement par personne' : "d'un zloty par zloty de dépassement"}. ` : ''}Les montants sous ${min} ne sont pas versés : la fin disparaît d'un coup.`,
   },
   'zone.oneChild': {
     en: `Child credit lost`,
@@ -424,6 +432,10 @@ window.TAX_STRINGS = {
   'comp.zr': { en: `Family allowance`, nl: `Gezinsbijslag`, fr: `Allocation familiale` },
   'comp.child': { en: `Child tax credit`, nl: `Belastingkorting voor kinderen`, fr: `Crédit d'impôt pour enfants` },
   irRefund: { en: `+ Child credit refund, paid by the tax office`, nl: `+ Terugbetaalde kinderkorting, van de belastingdienst`, fr: `+ Crédit enfants remboursé par le fisc` },
+  'comp.dm': { en: `Housing allowance`, nl: `Woontoeslag`, fr: `Aide au logement` },
+  zrReceived: { en: `+ Family allowance, paid to the household`, nl: `+ Gezinsbijslag, betaald aan het gezin`, fr: `+ Allocation familiale, versée au foyer` },
+  dmReceived: { en: `+ Housing allowance, paid to the household`, nl: `+ Woontoeslag, betaald aan het gezin`, fr: `+ Aide au logement, versée au foyer` },
+  dmLost: { en: `Housing allowance your pay costs the household`, nl: `Woontoeslag die je loon het gezin kost`, fr: `Aide au logement que votre salaire fait perdre au foyer` },
   zrLost: { en: `Family allowance your pay costs the household`, nl: `Gezinsbijslag die je loon het gezin kost`, fr: `Allocation familiale que votre salaire fait perdre au foyer` },
   'bd.kup': { en: `Work expense deduction`, nl: `Aftrek beroepskosten`, fr: `Frais professionnels forfaitaires` },
   'bd.exempt': { en: `PIT-free under 26`, nl: `PIT-vrij onder 26`, fr: `Exonéré de PIT avant 26 ans` },
@@ -449,9 +461,24 @@ window.TAX_STRINGS = {
     fr: `Un couple marié peut faire une seule déclaration. L'impôt est calculé sur la moitié de ce qu'ils gagnent ensemble, puis doublé. Cela aide quand l'un gagne beaucoup plus que l'autre : avec un seul revenu, le montant non imposé et la tranche à 12% comptent deux fois. Un parent isolé peut faire de même avec son enfant. Un indépendant au forfait ou à l'impôt fixe ne peut pas, et son conjoint déclare alors seul. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien.`,
   },
   'tip.paToggle': {
-    en: (crit, amt) => `A monthly payment for low-income families, about ${amt} per child (zł 95 to zł 135 depending on age). You get it when the household earns less than ${crit} per person per month. It really looks at last year's income; here this year's pay is used. Extras (single parent, big family, start of school) are left out.`,
-    nl: (crit, amt) => `Een maandelijkse uitkering voor gezinnen met een laag inkomen, ongeveer ${amt} per kind (zł 95 tot zł 135 naargelang de leeftijd). Je krijgt ze als het gezin minder dan ${crit} per persoon per maand verdient. In werkelijkheid kijkt ze naar het inkomen van vorig jaar; hier wordt het loon van dit jaar gebruikt. Extra's (alleenstaande ouder, groot gezin, begin van het schooljaar) zijn niet meegerekend.`,
-    fr: (crit, amt) => `Une aide mensuelle pour les familles à bas revenu, environ ${amt} par enfant (95 à 135 zł selon l'âge). Vous la recevez quand le foyer gagne moins de ${crit} par personne et par mois. En réalité, elle regarde les revenus de l'année précédente ; ici, le salaire de l'année est utilisé. Les suppléments (parent isolé, famille nombreuse, rentrée scolaire) ne sont pas comptés.`,
+    en: `The family allowance for parents with low pay, and the housing allowance if you choose a cost level. They aren't taxes, but they work like one in reverse: they shrink when you earn more. Turn it off if you don't get them. Both have to be requested.`,
+    nl: `De gezinsbijslag voor ouders met een laag loon, en de woontoeslag als je een kostenniveau kiest. Het zijn geen belastingen, maar ze werken als een omgekeerde: ze krimpen als je meer verdient. Zet het uit als je ze niet krijgt. Je moet ze allebei aanvragen.`,
+    fr: `L'allocation familiale pour les parents à bas salaire, et l'aide au logement si vous choisissez un niveau de coût. Ce ne sont pas des impôts, mais elles agissent comme un impôt à l'envers : elles baissent quand vous gagnez plus. Désactivez-les si vous ne les touchez pas. Il faut demander les deux.`,
+  },
+  'tip.housingNone': {
+    en: `Fewer than 2 in 100 homes get the housing allowance (dodatek mieszkaniowy), so it isn't counted. Pick a cost level to see what it does.`,
+    nl: `Minder dan 2 op de 100 gezinnen krijgen de woontoeslag (dodatek mieszkaniowy), dus hij telt niet mee. Kies een kostenniveau om te zien wat hij doet.`,
+    fr: `Moins de 2 foyers sur 100 touchent l'aide au logement (dodatek mieszkaniowy), elle n'est donc pas comptée. Choisissez un niveau de coût pour voir son effet.`,
+  },
+  'tip.housing': {
+    en: (cost, m2, size) => `Only used for the housing allowance. We count ${m2} per m² a month for rent, heating, water and waste, on the ${size} m² the law allows for your household: ${cost} a month. For a private rental, only what a council flat would cost counts. The price per m² is our own estimate.`,
+    nl: (cost, m2, size) => `Alleen gebruikt voor de woontoeslag. We rekenen ${m2} per m² per maand voor huur, verwarming, water en afval, op de ${size} m² die de wet voor jouw gezin toelaat: ${cost} per maand. Bij private huur telt alleen wat een gemeentewoning zou kosten. De prijs per m² is onze eigen schatting.`,
+    fr: (cost, m2, size) => `Utilisé seulement pour l'aide au logement. Nous comptons ${m2} par m² et par mois pour loyer, chauffage, eau et déchets, sur les ${size} m² que la loi admet pour votre foyer : ${cost} par mois. Pour une location privée, seul compte le prix d'un logement communal. Le prix au m² est notre propre estimation.`,
+  },
+  'tip.dm': {
+    en: (own, max, one, more) => `The housing allowance (dodatek mieszkaniowy) pays the part of your housing costs above ${own} of the household's net income, and at most ${max} of those costs. Above ${one} net a month alone, or ${more} per person in a bigger household, it shrinks faster. You apply every 6 months, and your home can't be much bigger than the norm.`,
+    nl: (own, max, one, more) => `De woontoeslag (dodatek mieszkaniowy) betaalt het deel van je woonkosten boven ${own} van het netto-inkomen van het gezin, en hoogstens ${max} van die kosten. Boven ${one} netto per maand alleen, of ${more} per persoon in een groter gezin, krimpt hij sneller. Je vraagt hem elke 6 maanden aan, en je woning mag niet veel groter zijn dan de norm.`,
+    fr: (own, max, one, more) => `L'aide au logement (dodatek mieszkaniowy) paie la part de vos frais de logement au-delà de ${own} du revenu net du foyer, et au plus ${max} de ces frais. Au-dessus de ${one} nets par mois seul, ou ${more} par personne dans un foyer plus grand, elle baisse plus vite. On la demande tous les 6 mois, et le logement ne peut pas être beaucoup plus grand que la norme.`,
   },
   'tip.costShort': { en: `Gross salary + what the employer pays on top for social security (ZUS) and two funds.`, nl: `Brutoloon + wat de werkgever er bovenop betaalt voor sociale zekerheid (ZUS) en twee fondsen.`, fr: `Salaire brut + ce que l'employeur paie en plus pour la sécurité sociale (ZUS) et deux fonds.` },
   'tip.er': {
@@ -515,23 +542,24 @@ window.TAX_STRINGS = {
   'tip.childFull': { en: n => `Credit for ${n} child${n > 1 ? 'ren' : ''}`, nl: n => `Korting voor ${n} kind${n > 1 ? 'eren' : ''}`, fr: n => `Crédit pour ${n} enfant${n > 1 ? 's' : ''}` },
   'tip.childUsed': { en: `Taken off the tax or paid to you`, nl: `Van de belasting afgetrokken of aan jou uitbetaald`, fr: `Retiré de l'impôt ou versé` },
   'tip.zr': {
-    en: (crit, amt) => `Family allowance: about ${amt} a month per child, for households earning less than ${crit} net per person per month. Above that limit, you lose one zloty of it for each zloty over, and it stops once it would be under zł 20. Your pay can cost the household part or all of it.`,
-    nl: (crit, amt) => `Gezinsbijslag: ongeveer ${amt} per maand per kind, voor gezinnen die minder dan ${crit} netto per persoon per maand verdienen. Boven die grens verlies je één zloty ervan per zloty erboven, en hij stopt zodra hij onder zł 20 zou zakken. Jouw loon kan het gezin een deel of alles ervan kosten.`,
-    fr: (crit, amt) => `Allocation familiale : environ ${amt} par mois et par enfant, pour les foyers qui gagnent moins de ${crit} nets par personne et par mois. Au-delà, vous en perdez un zloty par zloty de dépassement, et elle s'arrête dès qu'elle passerait sous 20 zł. Votre salaire peut en faire perdre une partie ou la totalité au foyer.`,
+    en: (crit, amt, big, school, min) => `Family allowance: about ${amt} a month per child, ${big} more for the third child and each one after, and ${school} a year per child for school. It is for households with less than ${crit} net per person per month, after zł 250 a month of work costs per employee. Above that limit, you lose one zloty of it for each zloty over, and it stops once it would be under ${min}.`,
+    nl: (crit, amt, big, school, min) => `Gezinsbijslag: ongeveer ${amt} per maand per kind, ${big} extra voor het derde kind en elk volgend, en ${school} per jaar per kind voor school. Ze is voor gezinnen met minder dan ${crit} netto per persoon per maand, na zł 250 per maand aan werkkosten per werknemer. Boven die grens verlies je één zloty ervan per zloty erboven, en ze stopt zodra ze onder ${min} zou zakken.`,
+    fr: (crit, amt, big, school, min) => `Allocation familiale : environ ${amt} par mois et par enfant, ${big} de plus pour le troisième et chacun des suivants, et ${school} par an et par enfant pour l'école. Elle va aux foyers de moins de ${crit} nets par personne et par mois, après 250 zł par mois de frais de travail par salarié. Au-delà, vous en perdez un zloty par zloty de dépassement, et elle s'arrête dès qu'elle passerait sous ${min}.`,
   },
   'tip.zrFull': { en: n => `Full allowance for ${n} child${n > 1 ? 'ren' : ''}, per month`, nl: n => `Volledige bijslag voor ${n} kind${n > 1 ? 'eren' : ''}, per maand`, fr: n => `Allocation pleine pour ${n} enfant${n > 1 ? 's' : ''}, par mois` },
   'tip.zrWith': { en: `With your pay, per month`, nl: `Met jouw loon, per maand`, fr: `Avec votre salaire, par mois` },
   'tip.zrWithout': { en: `If you earned nothing, per month`, nl: `Als jij niets verdiende, per maand`, fr: `Sans vos revenus, par mois` },
-  'tip.zrYear': { en: `Lost because of your pay, per year`, nl: `Verloren door je loon, per jaar`, fr: `Perdue à cause de votre salaire, par an` },
+  'tip.zrYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.dmCost': { en: `Housing costs that count, per month`, nl: `Woonkosten die meetellen, per maand`, fr: `Frais de logement pris en compte, par mois` },
   'tip.vatM': {
     en: `Basic food and books are taxed at 5%, many other foods, restaurants and housing at 8%, and rent has no VAT. So the real amount is lower than this.`,
     nl: `Basisvoeding en boeken hebben 5% btw, veel andere voeding, restaurants en woningen 8%, en op huur zit geen btw. Het echte bedrag ligt dus lager.`,
     fr: `L'alimentation de base et les livres sont à 5%, beaucoup d'autres aliments, la restauration et le logement à 8%, et les loyers n'ont pas de TVA. Le montant réel est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. Gross − your social security (ZUS) − health contribution − income tax (after the child credit), − any family allowance your pay costs the household.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − je sociale zekerheid (ZUS) − gezondheidsbijdrage − inkomstenbelasting (na de kinderkorting), − de gezinsbijslag die je loon het gezin eventueel kost.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − votre sécurité sociale (ZUS) − cotisation santé − impôt sur le revenu (après le crédit enfants), − l'allocation familiale que votre salaire fait éventuellement perdre au foyer.`,
+    en: calc => `What lands in your bank account over the year${calc}. Gross − your social security (ZUS) − health contribution − income tax (after the child credit), plus any family or housing allowance, or minus what your pay makes the household lose of it.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − je sociale zekerheid (ZUS) − gezondheidsbijdrage − inkomstenbelasting (na de kinderkorting), plus eventuele gezinsbijslag of woontoeslag, of min wat je loon het gezin daarvan kost.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − votre sécurité sociale (ZUS) − cotisation santé − impôt sur le revenu (après le crédit enfants), plus l'éventuelle allocation familiale ou aide au logement, ou moins ce que votre salaire en fait perdre au foyer.`,
   },
 
   // Rules used
@@ -605,16 +633,19 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.zr': {
-    en: { h: `6 · Family benefits`, li: [
-      `Family allowance <span class="num">zł 95</span> to <span class="num">zł 135</span> a month per child, for households under <span class="num">zł 674</span> net per person. Above that, you lose one zloty of it per zloty over. Counted here at zł 124 (age 5 to 18).`,
+    en: { h: `6 · Benefits for low incomes`, li: [
+      `Family allowance <span class="num">zł 95</span> to <span class="num">zł 135</span> a month per child, for households under <span class="num">zł 674</span> net per person. Above that, you lose one zloty of it per zloty over. Counted here at zł 124 (age 5 to 18), + <span class="num">zł 95</span> from the 3rd child on, + <span class="num">zł 100</span> a year per child for school.`,
+      `Housing allowance: housing costs on the norm area minus <span class="num">15%</span> of net income (alone), <span class="num">12%</span> (2 to 4 people) or <span class="num">10%</span> (5 or more), at most <span class="num">70%</span> of the costs. Income per person above <span class="num">zł 3,561.42</span> (alone) or <span class="num">zł 2,671.07</span> comes off too.`,
       `800+: <span class="num">zł 800</span> a month per child under 18, for everyone. Since it doesn't depend on pay, it isn't counted in the rates.`,
     ] },
-    nl: { h: `6 · Gezinsuitkeringen`, li: [
-      `Gezinsbijslag <span class="num">zł 95</span> tot <span class="num">zł 135</span> per maand per kind, voor gezinnen onder <span class="num">zł 674</span> netto per persoon. Daarboven verlies je één zloty ervan per zloty erboven. Hier geteld aan zł 124 (5 tot 18 jaar).`,
+    nl: { h: `6 · Steun voor lage inkomens`, li: [
+      `Gezinsbijslag <span class="num">zł 95</span> tot <span class="num">zł 135</span> per maand per kind, voor gezinnen onder <span class="num">zł 674</span> netto per persoon. Daarboven verlies je één zloty ervan per zloty erboven. Hier geteld aan zł 124 (5 tot 18 jaar), + <span class="num">zł 95</span> vanaf het 3e kind, + <span class="num">zł 100</span> per jaar per kind voor school.`,
+      `Woontoeslag: woonkosten op de normoppervlakte min <span class="num">15%</span> van het netto-inkomen (alleen), <span class="num">12%</span> (2 tot 4 personen) of <span class="num">10%</span> (5 of meer), hoogstens <span class="num">70%</span> van de kosten. Inkomen per persoon boven <span class="num">zł 3.561,42</span> (alleen) of <span class="num">zł 2.671,07</span> gaat er ook af.`,
       `800+: <span class="num">zł 800</span> per maand per kind onder 18, voor iedereen. Omdat het niet van het loon afhangt, telt het niet mee in de tarieven.`,
     ] },
-    fr: { h: `6 · Prestations familiales`, li: [
-      `Allocation familiale de <span class="num">95 zł</span> à <span class="num">135 zł</span> par mois et par enfant, pour les foyers sous <span class="num">674 zł</span> nets par personne. Au-delà, vous en perdez un zloty par zloty de dépassement. Comptée ici à 124 zł (5 à 18 ans).`,
+    fr: { h: `6 · Aides aux bas revenus`, li: [
+      `Allocation familiale de <span class="num">95 zł</span> à <span class="num">135 zł</span> par mois et par enfant, pour les foyers sous <span class="num">674 zł</span> nets par personne. Au-delà, vous en perdez un zloty par zloty de dépassement. Comptée ici à 124 zł (5 à 18 ans), + <span class="num">95 zł</span> dès le 3e enfant, + <span class="num">100 zł</span> par an et par enfant pour l'école.`,
+      `Aide au logement : frais de logement sur la surface normale moins <span class="num">15%</span> du revenu net (seul), <span class="num">12%</span> (2 à 4 personnes) ou <span class="num">10%</span> (5 ou plus), au plus <span class="num">70%</span> des frais. Le revenu par personne au-delà de <span class="num">3 561,42 zł</span> (seul) ou <span class="num">2 671,07 zł</span> est aussi retiré.`,
       `800+ : <span class="num">800 zł</span> par mois et par enfant de moins de 18 ans, pour tous. Comme elle ne dépend pas du salaire, elle n'est pas comptée dans les taux.`,
     ] },
   },
@@ -669,15 +700,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Civil-law contracts (zlecenie, dzieło), and the reduced ZUS for new or small businesses.`,
-      `The PPK workplace pension savings (2% from you, 1.5% from the employer, you can opt out), the higher zł 300 work-cost amount, other tax breaks (moving back to Poland, working pensioners), perks like a company car, extras on the family allowance, and housing benefit.`,
+      `The PPK workplace pension savings (2% from you, 1.5% from the employer, you can opt out), the higher zł 300 work-cost amount, other tax breaks (moving back to Poland, working pensioners), perks like a company car, social assistance, free school meals and the 2026 heating voucher.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Burgerrechtelijke contracten (zlecenie, dzieło), en de verlaagde ZUS voor nieuwe of kleine zaken.`,
-      `Het PPK-pensioensparen via het werk (2% van jou, 1,5% van de werkgever, je kunt uitstappen), het hogere vaste bedrag van zł 300 voor werkkosten, andere belastingvoordelen (terugkeer naar Polen, werkende gepensioneerden), voordelen zoals een auto van de zaak, extra's op de gezinsbijslag, en huursteun.`,
+      `Het PPK-pensioensparen via het werk (2% van jou, 1,5% van de werkgever, je kunt uitstappen), het hogere vaste bedrag van zł 300 voor werkkosten, andere belastingvoordelen (terugkeer naar Polen, werkende gepensioneerden), voordelen zoals een auto van de zaak, sociale bijstand, gratis schoolmaaltijden en de verwarmingsbon van 2026.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Les contrats de droit civil (zlecenie, dzieło), et le ZUS réduit des entreprises nouvelles ou petites.`,
-      `L'épargne retraite d'entreprise PPK (2% de votre part, 1,5% de l'employeur, vous pouvez en sortir), le forfait majoré de 300 zł pour frais de travail, les autres avantages fiscaux (retour en Pologne, retraités qui travaillent), les avantages comme une voiture de société, les suppléments de l'allocation familiale et l'aide au logement.`,
+      `L'épargne retraite d'entreprise PPK (2% de votre part, 1,5% de l'employeur, vous pouvez en sortir), le forfait majoré de 300 zł pour frais de travail, les autres avantages fiscaux (retour en Pologne, retraités qui travaillent), les avantages comme une voiture de société, l'aide sociale, les repas scolaires gratuits et le bon chauffage 2026.`,
     ] },
   },
 
@@ -701,6 +732,9 @@ window.TAX_STRINGS = {
     nl: `Wet op de gezinsbijslagen, gecoördineerde tekst`,
     fr: `Loi sur les prestations familiales, texte consolidé`,
   },
+  'src.zrAmounts': { en: `Infor: family allowance amounts 2026`, nl: `Infor: bedragen gezinsbijslag 2026`, fr: `Infor : montants de l'allocation familiale 2026` },
+  'src.dm': { en: `Housing allowance act`, nl: `Wet op de woontoeslag`, fr: `Loi sur l'aide au logement` },
+  'src.dmLimits': { en: `Infor: housing allowance limits 2026`, nl: `Infor: grenzen woontoeslag 2026`, fr: `Infor : plafonds de l'aide au logement 2026` },
   'src.b800': { en: `gov.pl: 800+`, nl: `gov.pl: 800+`, fr: `gov.pl : 800+` },
   'src.minWage': { en: `gov.pl: minimum wage 2026`, nl: `gov.pl: minimumloon 2026`, fr: `gov.pl : salaire minimum 2026` },
   'src.gus': {
@@ -722,9 +756,24 @@ window.TAX_STRINGS = {
 
   // Known gaps
   'gap.zr': {
-    en: `Family allowance: zł 124 a month per child, the amount for ages 5 to 18 (zł 95 below, zł 135 above). The real check uses last year's income; here this year's pay is used.`,
-    nl: `Gezinsbijslag: zł 124 per maand per kind, het bedrag voor 5 tot 18 jaar (zł 95 eronder, zł 135 erboven). De echte toets kijkt naar het inkomen van vorig jaar; hier wordt het inkomen van dit jaar gebruikt.`,
-    fr: `Allocation familiale : 124 zł par mois et par enfant, le montant de 5 à 18 ans (95 zł avant, 135 zł après). Le vrai calcul regarde les revenus de l'année précédente ; ici, ceux de l'année sont utilisés.`,
+    en: `Family allowance: zł 124 a month per child, the amount for ages 5 to 18 (zł 95 below, zł 135 above). The real check uses last year's income; here this year's pay is used. The zł 100 for school is paid once a year and spread here over 12 months. Not counted: zł 193 more per child for a single parent when the other parent is dead or unknown, or a court refused child support, and the extras for childcare leave, a birth and travel to school.`,
+    nl: `Gezinsbijslag: zł 124 per maand per kind, het bedrag voor 5 tot 18 jaar (zł 95 eronder, zł 135 erboven). De echte toets kijkt naar het inkomen van vorig jaar; hier wordt het inkomen van dit jaar gebruikt. De zł 100 voor school komt één keer per jaar en is hier over 12 maanden gespreid. Niet meegeteld: zł 193 extra per kind voor een alleenstaande ouder als de andere ouder overleden of onbekend is of een rechter alimentatie weigerde, en de extra's voor ouderschapsverlof, een geboorte en schoolvervoer.`,
+    fr: `Allocation familiale : 124 zł par mois et par enfant, le montant de 5 à 18 ans (95 zł avant, 135 zł après). Le vrai calcul regarde les revenus de l'année précédente ; ici, ceux de l'année sont utilisés. Les 100 zł pour l'école sont versés une fois par an et répartis ici sur 12 mois. Non comptés : 193 zł de plus par enfant pour un parent isolé quand l'autre parent est mort ou inconnu, ou qu'un juge a refusé la pension, et les suppléments pour congé parental, naissance et trajets scolaires.`,
+  },
+  'gap.dm': {
+    en: `Housing allowance: off unless you pick a cost level. No official figure exists for typical costs, so zł 14, zł 18 and zł 24 per m² are our own estimates. We assume a home of the normal size. Your town can change the income limits, and pay up to 50% or 90% of the costs instead of 70%.`,
+    nl: `Woontoeslag: uit tenzij je een kostenniveau kiest. Er bestaat geen officieel cijfer voor gewone kosten, dus zł 14, zł 18 en zł 24 per m² zijn onze eigen schattingen. We gaan uit van een woning van normale grootte. Je gemeente kan de inkomensgrenzen wijzigen, en tot 50% of 90% van de kosten betalen in plaats van 70%.`,
+    fr: `Aide au logement : désactivée sauf si vous choisissez un niveau de coût. Il n'existe pas de chiffre officiel des coûts habituels : 14, 18 et 24 zł par m² sont nos propres estimations. Nous supposons un logement de taille normale. Votre commune peut changer les plafonds de revenu, et payer jusqu'à 50% ou 90% des frais au lieu de 70%.`,
+  },
+  'gap.benOut': {
+    en: `What a household would get in benefits if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `De steun die een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Les aides qu'un foyer toucherait si personne ne travaillait ne sont pas comptées comme reprises par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
+  },
+  'gap.smallAid': {
+    en: `Other help that stops as pay rises isn't counted. Free school meals end at about zł 1,646 net per person, decided by the town (that limit is only confirmed for older people). Social assistance (zasiłek okresowy) is only for homes under zł 1,010 net alone or zł 823 per person, below a full-time wage for most. The child support fund (up to zł 1,000 per child when the other parent doesn't pay) stops zloty for zloty above zł 1,665 per person. The 2026 heating voucher only covered expensive heating networks.`,
+    nl: `Andere steun die stopt als je meer verdient, telt niet mee. Gratis schoolmaaltijden stoppen rond zł 1.646 netto per persoon, de gemeente beslist (die grens is alleen bevestigd voor ouderen). Sociale bijstand (zasiłek okresowy) is er alleen onder zł 1.010 netto alleen of zł 823 per persoon, voor de meesten minder dan een voltijds loon. Het alimentatiefonds (tot zł 1.000 per kind als de andere ouder niet betaalt) stopt zloty per zloty boven zł 1.665 per persoon. De verwarmingsbon van 2026 gold alleen voor dure warmtenetten.`,
+    fr: `D'autres aides qui s'arrêtent quand le salaire monte ne sont pas comptées. La cantine gratuite s'arrête vers 1 646 zł nets par personne, sur décision de la commune (limite confirmée seulement pour les personnes âgées). L'aide sociale (zasiłek okresowy) ne concerne que les foyers sous 1 010 zł nets seul ou 823 zł par personne, moins qu'un temps plein pour la plupart. Le fonds de pensions alimentaires (jusqu'à 1 000 zł par enfant quand l'autre parent ne paie pas) baisse zloty par zloty au-delà de 1 665 zł par personne. Le bon chauffage 2026 ne visait que les réseaux de chaleur chers.`,
   },
   'gap.accident': {
     en: `Work-accident insurance at 1.67% is the rate for employers with up to 9 insured people. Bigger employers get their own rate, from 0.67% to 3.33%.`,

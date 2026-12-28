@@ -25,8 +25,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     jovem: { none: 0, y1: 1, y2: .75, y5: .5, y8: .25, cap: 55 * IAS },
     munMax: .05,
     // Trabalhador independente, professional services under the regime simplificado (CIRS art. 31).
-    ti: { rate: .214, relevant: .7, ceil: 12 * IAS * 12, min: 20 * 12, coef: .75, ssFree: .1, proof: .15 },
-    abono: { lim: [.5, 1, 1.7, 2.5].map(k => k * 14 * IAS), u3: [190.98, 161.65, 132.07, 88.43], older: [75.13, 75.13, 54.35, 0], single: .5 },
+    ti: { rate: .214, relevant: .7, ceil: 12 * IAS * 12, min: 20 * 12, coef: .75, benefitCoef: .7, ssFree: .1, proof: .15 },
+    abono: { lim: [.5, 1, 1.7, 2.5].map(k => k * 14 * IAS), u3: [190.98, 161.65, 132.07, 88.43], older: [75.13, 75.13, 54.35, 0], single: .5,
+      // Extra for a child under 3 in a home with two children, or with more.
+      u3Two: [64.96, 57.64, 54.35, 39.28], u3More: [106.96, 92.32, 85.76, 55.70] },
+    // Garantia para a infância: tops the abono up to this much a month per child.
+    child: { top: 1528 / 12, lim: .35 * 14 * IAS },
+    // Rendimento social de inserção. A right to less than 5% of the base amount is paid at 5%.
+    rsi: { base: 247.56, adult: .7, child: .5, counted: .8, min: .05 },
   };
   const bracketsFor = region => region === 'mad' ? P.mad : region === 'acor' ? P.brackets.map(([hi, r]) => [hi, r * (1 - P.acorCut)]) : P.brackets;
 
@@ -75,7 +81,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     fgct: 'https://simula.pt/simuladores/simulador_custo_de_funcionario',
     rmmg: 'https://www.sabado.pt/dinheiro/detalhe/subida-do-salario-minimo-para-920-euros-em-2026-publicada-em-diario-da-republica',
     ias: 'https://apcmc.pt/legislacao/ias-para-2026-fixado-em-e-53713/',
-    abono: 'https://www.e-konomista.pt/tabelas-do-abono-de-familia-para-2026/',
+    portaria: 'https://diariodarepublica.pt/dr/detalhe/portaria/60-2026-1038101444',
+    abonoLaw: 'https://cite.gov.pt/documents/14333/163987/DL_70_2010_atual_alt_L15_2011_DL113_2011_DL133_2012_DL_90_2017.pdf/c6987bfe-0002-49cf-aab9-c35becf9b3e8',
+    rsi: 'https://diariodarepublica.pt/dr/detalhe/portaria/71-2026-1049254415',
+    rsiSim: 'https://simula.pt/simuladores/simulador_rsi',
     abonoSs: 'https://www.seg-social.pt/ptss/pssd/documento/cmc1z745z00j4kl2yl81nyy2v',
     ine: 'https://portugal.gov.pt/gc25/comunicacao/noticias/salarios-reais-cresceram-32-em-2025',
     median: 'https://simula.pt/simuladores/simulador_salario_medio',
@@ -122,7 +131,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const flat = (1 - T.coef) * taxedGross, ssx = part * Math.min(T.coef * G, Math.max(0, sf - T.ssFree * G)), ds = flat + ssx;
     const proven = Math.max(P.de, part * sf - ssx), addBack = Math.max(0, T.proof * taxedGross - proven);
     const abat = G > 0 ? mexAbat(G, ds) : 0, base = taxedGross - ds + addBack;
-    return { G, m: G / 12, sf, relevant, flat, ssx, proven, addBack, exempt, taxedGross, de: ds, abat, base, tot: base + exempt, rc: Math.max(0, base - abat), abGross: T.coef * G };
+    return { G, m: G / 12, sf, relevant, flat, ssx, proven, addBack, exempt, taxedGross, de: ds, abat, base, tot: base + exempt, rc: Math.max(0, base - abat), benefitPay: T.benefitCoef * G };
   }
 
   // The +126 € for a child under 3 and the +300 € for a second child can't be combined (art. 78-A n.º 4).
@@ -163,14 +172,29 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return joint.paid <= sep.paid ? { mode: 'joint', ...joint, joint, sep } : { mode: 'sep', ...sep, joint, sep };
   }
 
-  // Monthly abono de família from the household's gross pay, per child; the youngest are the under-3s.
-  function abono(gross, kids, u3, single) {
-    if (!kids) return { m: 0, esc: null, ref: 0 };
-    const ref = gross / (kids + 1), A = P.abono;
+  // Monthly abono de família per household, with the garantia para a infância; the youngest are the under-3s.
+  function abono(income, kids, u3, single) {
+    if (!kids) return { m: 0, top: 0, esc: null, ref: 0 };
+    const ref = income / (kids + 1), A = P.abono;
     const esc = A.lim.findIndex(l => ref <= l);
-    if (esc < 0) return { m: 0, esc: 4, ref };
-    const m = (u3 * A.u3[esc] + (kids - u3) * A.older[esc]) * (single ? 1 + A.single : 1);
-    return { m, esc, ref };
+    if (esc < 0) return { m: 0, top: 0, esc: 4, ref };
+    const k = single ? 1 + A.single : 1, older = A.older[esc] * k;
+    const young = (A.u3[esc] + (kids > 2 ? A.u3More[esc] : kids > 1 ? A.u3Two[esc] : 0)) * k;
+    const top = ref <= P.child.lim ? u3 * Math.max(0, P.child.top - young) + (kids - u3) * Math.max(0, P.child.top - older) : 0;
+    return { m: u3 * young + (kids - u3) * older + top, top, esc, ref };
+  }
+
+  // Monthly rendimento social de inserção. Income tax isn't taken off the pay that counts.
+  function rsi(people, couple, kids) {
+    const R = P.rsi, need = R.base * (1 + (couple ? R.adult : 0) + R.child * kids);
+    const counted = people.reduce((tot, u) => tot + (u.benefitPay ?? R.counted * (u.G - u.ee)), 0) / 12;
+    return { need, counted, m: need > counted ? Math.max(need - counted, R.min * R.base) : 0 };
+  }
+
+  // The abono counts the RSI as income, not the other way round.
+  function benefits(people, couple, kids, u3) {
+    const r = rsi(people, couple, kids), pay = people.reduce((tot, u) => tot + (u.benefitPay ?? u.G), 0);
+    return { rsi: r, ab: abono(pay + 12 * r.m, kids, u3, !couple) };
   }
 
   function incomeTaxes(u, s, env) {
@@ -178,14 +202,16 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const hh = householdTax(u, s, env);
     const without = couple ? householdTax(zero, s, env) : null;
     const state = hh.state - (without ? without.state : 0), mun = hh.mun - (without ? without.mun : 0);
-    let ab = 0, abDet = null;
+    let ab = 0, rs = 0, benDet = null, benWo = null;
     if (s.pa && s.regime !== 'minister') {
-      const kids = s.children, u3 = Math.min(s.under3 || 0, kids), pg = couple ? env.partner.G : 0;
-      const w = abono((u.abGross ?? u.G) + pg, kids, u3, !couple), wo = abono(pg, kids, u3, !couple);
-      ab = 12 * (w.m - (couple ? wo.m : 0));
-      abDet = { ...w, without: couple ? wo : null };
+      const kids = s.children, u3 = Math.min(s.under3 || 0, kids), paid = couple && env.partner.G > 0;
+      benDet = benefits(paid ? [u, env.partner] : [u], couple, kids, u3);
+      // Help for a household without any pay isn't counted as something your job takes away.
+      if (paid) benWo = benefits([env.partner], couple, kids, u3);
+      ab = 12 * (benDet.ab.m - (benWo ? benWo.ab.m : 0));
+      rs = 12 * (benDet.rsi.m - (benWo ? benWo.rsi.m : 0));
     }
-    return { hh, without, state, mun, ab, abDet };
+    return { hh, without, state, mun, ab, rs, benDet, benWo };
   }
 
   // Ministers and MPs: a share of the President's base × 14 plus a representation allowance × 12, taxed as pay;
@@ -200,14 +226,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const net = G - ee - tax.state - tax.mun;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
-    return { G, cost: G + er, net, u, tax, vatShare, regime: 'minister', parts: { er, ee, sf: 0, ir: tax.state, com: tax.mun, ab: 0, vat } };
+    return { G, cost: G + er, net, u, tax, vatShare, regime: 'minister', parts: { er, ee, sf: 0, ir: tax.state, com: tax.mun, rsi: 0, ab: 0, vat } };
   }
 
   function computeFreelance(G, s, env) {
     const u = freelanceSide(G, s.size), tax = incomeTaxes(u, s, env);
-    const net = G - u.sf - tax.state - tax.mun + tax.ab, vatShare = s.vatRate / (100 + s.vatRate);
+    const net = G - u.sf - tax.state - tax.mun + tax.rs + tax.ab, vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
-    return { G, cost: G, net, u, tax, vatShare, regime: 'freelance', parts: { er: 0, ee: 0, sf: u.sf, ir: tax.state, com: tax.mun, ab: -tax.ab, vat } };
+    return { G, cost: G, net, u, tax, vatShare, regime: 'freelance', parts: { er: 0, ee: 0, sf: u.sf, ir: tax.state, com: tax.mun, rsi: -tax.rs, ab: -tax.ab, vat } };
   }
 
   function compute(G, s, env) {
@@ -217,18 +243,18 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     u.m = G / s.factor;
     const tax = incomeTaxes(u, s, env);
     const er = P.ss.er * G;
-    const net = G - u.ee - tax.state - tax.mun + tax.ab;
+    const net = G - u.ee - tax.state - tax.mun + tax.rs + tax.ab;
     const vatShare = s.vatRate / (100 + s.vatRate);
     const vat = s.vat ? Math.max(0, net) * vatShare : 0;
-    return { G, cost: G + er, net, u, tax, vatShare, parts: { er, ee: u.ee, sf: 0, ir: tax.state, com: tax.mun, ab: -tax.ab, vat } };
+    return { G, cost: G + er, net, u, tax, vatShare, parts: { er, ee: u.ee, sf: 0, ir: tax.state, com: tax.mun, rsi: -tax.rs, ab: -tax.ab, vat } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'sf', 'ir', 'com', 'ab', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', ir: 'var(--k-ir)', com: 'var(--k-com)', ab: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'sf', 'ir', 'com', 'rsi', 'ab', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', sf: 'var(--k-ee)', ir: 'var(--k-ir)', com: 'var(--k-com)', rsi: 'var(--k-reg)', ab: 'var(--k-pa)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'ir', 'com', 'ab', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'ir', 'com', 'ab'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'com', 'ab'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'sf', 'ir', 'com', 'rsi', 'ab', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'sf', 'ir', 'com', 'rsi', 'ab'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'ir', 'com', 'rsi', 'ab'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -259,7 +285,17 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       factor14: () => `<h4>${t('tip.monthsPaid', 14)}</h4><p>${t('tip.f14')}</p>`,
       factor12: () => `<h4>${t('tip.monthsPaid', 12)}</h4><p>${t('tip.f12')}</p>`,
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>${sources('joint')}`,
-      paToggle: () => `<h4>${t('comp.ab')}</h4><p>${t('tip.paToggle')}</p>${sources('abono', 'abonoSs')}`,
+      paToggle: () => `<h4>${t('includePa')}</h4><p>${t('tip.paToggle')}</p>${sources('portaria', 'abonoSs', 'rsi', 'rsiSim')}`,
+      rsi: r => {
+        const d = r && r.tax.benDet, o = d && r.tax.benWo;
+        return `<h4>${t('comp.rsi')}</h4><p>${t('tip.rsi')}</p>${d ? `<table>
+          <tr><td>${t('tip.rsiNeed')}</td><td>${eur2(d.rsi.need)}</td></tr>
+          <tr><td>${t('tip.rsiCounted')}</td><td>${eur2(d.rsi.counted)}</td></tr>
+          <tr class="t"><td>${t('tip.rsiMonth')}</td><td>${eur2(d.rsi.m)}</td></tr>
+          ${o && o.rsi.m ? `<tr><td>− ${t('tip.rsiWithout')}</td><td>−${eur2(o.rsi.m)}</td></tr>` : ''}
+          <tr class="t"><td>${t('tip.abYear')}</td><td>${eur(-r.parts.rsi)}</td></tr></table>` : ''}
+          <p class="m">${t('tip.rsiM')}</p>${sources('rsi', 'abonoLaw', 'rsiSim')}`;
+      },
       reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p>${sources('mad', 'acor')}`,
       munRule: () => `<h4>${t('comp.com')}</h4><p>${t('tip.mun')}</p>${sources('mun')}`,
       size: () => `<h4>${t('employerSize')}</h4><p>${t('tip.jovem', eur(P.jovem.cap))}</p>${sources('jovem')}`,
@@ -294,14 +330,15 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         ${r ? `<p>${t('tip.munCalc', num(s.local, 2) + '%', eur(r.tax.hh.liq), eur(r.parts.com), num(5 - s.local, 2) + '%')}</p>` : ''}
         <p class="m">${t('tip.munM')}</p>${sources('mun', 'munCaop')}`,
       ab: r => {
-        const d = r && r.tax.abDet;
+        const d = r && r.tax.benDet && r.tax.benDet.ab, o = d && r.tax.benWo;
         return `<h4>${t('comp.ab')}</h4><p>${t('tip.ab')}</p>${d && s.children ? `<table>
           <tr><td>${t('tip.abRef')}</td><td>${eur(d.ref)}</td></tr>
           <tr><td>${t('tip.abEsc')}</td><td>${d.esc != null && d.esc < 4 ? d.esc + 1 : '5'}</td></tr>
+          ${d.top > .5 ? `<tr><td>${t('tip.abTop')}</td><td>${eur2(d.top)}</td></tr>` : ''}
           <tr class="t"><td>${t('tip.abMonth')}</td><td>${eur2(d.m)}</td></tr>
-          ${d.without ? `<tr><td>− ${t('tip.abWithout')}</td><td>−${eur2(d.without.m)}</td></tr>` : ''}
+          ${o ? `<tr><td>− ${t('tip.abWithout')}</td><td>−${eur2(o.ab.m)}</td></tr>` : ''}
           <tr class="t"><td>${t('tip.abYear')}</td><td>${eur(-r.parts.ab)}</td></tr></table>` : ''}
-          <p class="m">${t('tip.abM')}</p>${sources('abono', 'abonoSs')}`;
+          <p class="m">${t('tip.abM')}</p>${sources('portaria', 'abonoSs', 'abonoLaw')}`;
       },
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
@@ -350,6 +387,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       { op: '−', k: 'ir', label: t('comp.ir'), v: p.ir, tax: p.ir },
       { op: '−', k: 'com', label: `${t('comp.com')} (${num(s.local, 2)}%${c ? ', ' + c.name : ''})`, v: p.com, tax: p.com },
     );
+    if (Math.abs(p.rsi) > .5) L.push({ op: p.rsi < 0 ? '+' : '−', k: 'rsi', label: t('comp.rsi'), v: Math.abs(p.rsi), tax: p.rsi });
     if (Math.abs(p.ab) > .5) L.push({ op: p.ab < 0 ? '+' : '−', k: 'ab', label: t('comp.ab'), v: Math.abs(p.ab), tax: p.ab });
     L.push({ op: '=', k: 'net', label: t(fl ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
     return L;
@@ -370,7 +408,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const next = (m, st) => { const a = at(Math.max(1, m), st), b = at(Math.max(1, m) + step, st); return (lost(b) - lost(a)) / (b.cost - a.cost); };
     // A legal threshold can leave no trace in some households, regions or IRS Jovem years.
     const seen = z => {
-      const st = z.k.startsWith('ab') ? s : noAb;
+      const st = /^(ab|rsi|top)/.test(z.k) ? s : noAb;
       const [m0, m1] = z.band, before = next(m0 - 1.5 * step, st), after = next(m1 + .15 * step, st), all = [after];
       for (let k = 0; k <= 10; k++) all.push(next(m0 + (m1 - m0) * k / 10, st));
       return Math.max(...all.map(v => Math.abs(v - before))) >= .02;
@@ -417,19 +455,28 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       if (!start || Math.abs(m - start) > 2 * step) list.push(point('jovemCap', m, eur(P.jovem.cap), y1));
     }
 
-    const kids = s.children, u3 = Math.min(s.under3 || 0, kids);
-    if (s.pa && kids) P.abono.lim.forEach((lim, i) => {
-      const pg = couple ? env.partner.G : 0, m = (lim * (kids + 1) - pg) / (fl ? P.ti.coef : 1) / yr;
-      const pay = k => k > 3 ? 0 : (u3 * P.abono.u3[k] + (kids - u3) * P.abono.older[k]) * (couple ? 1 : 1 + P.abono.single);
-      if (m > 0 && pay(i) - pay(i + 1) > 1) list.push({ k: 'ab' + (i + 1), kind: 'cliff', band: [m, m], args: [eur(lim), eur(pay(i) - pay(i + 1)), pay(i + 1) ? eur(pay(i + 1)) : null] });
-    });
+    if (s.pa) {
+      const ben = m => at(m).tax.benDet, one = ben(1), two = couple && env.partner.G > 0;
+      const rsiEnd = one.rsi.m > 0 && first(r => r.tax.benDet.rsi.m <= 0);
+      if (rsiEnd) list.push({ k: 'rsi', kind: 'trap', band: [1, rsiEnd], args: [eur(one.rsi.need), num(P.rsi.counted, 2), num(P.ti.benefitCoef, 2), two, fl] });
+      // Just before the drop, so that the next raise crosses it.
+      const drop = test => { const m = s.children && !test({ tax: { benDet: one } }) && first(test); return m ? m - .01 : null; };
+      const less = m => eur(ben(m).ab.m - ben(m + 1).ab.m), left = m => ben(m + 1).ab.m ? eur(ben(m + 1).ab.m) : null;
+      const top = one.ab.top > 1 && drop(r => r.tax.benDet.ab.ref > P.child.lim);
+      if (top) list.push({ k: 'top', kind: 'cliff', band: [top, top], args: [eur(P.child.lim), less(top), eur(P.child.top)] });
+      P.abono.lim.forEach((lim, i) => {
+        const m = drop(r => r.tax.benDet.ab.esc > i);
+        if (m && ben(m).ab.m - ben(m + 1).ab.m > 1) list.push({ k: 'ab' + (i + 1), kind: 'cliff', band: [m, m], args: [eur(lim), less(m), left(m)] });
+      });
+    }
     return list.filter(z => z && seen(z));
   }
 
   return {
-    GAPS: ['next', 'freelance', 'flStart', 'flSocial', 'flClient', 'azores', 'fgct', 'familyExp', 'abono', 'municipal', 'wages', 'repAllowance', 'publicPay', 'notIncl'],
+    GAPS: ['next', 'freelance', 'flStart', 'flSocial', 'flClient', 'azores', 'fgct', 'familyExp', 'abono', 'abonoYear', 'garantia', 'rsi', 'rsiNew', 'benOut', 'benOther', 'municipal', 'wages', 'repAllowance', 'publicPay', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: REGIONS, sizes: SIZES, minRoles: MIN_ROLES, factors: [14, 12], factorDigits: 0, vatStandard: r => ({ mad: 22, acor: 16 })[r] ?? 23,
+    benefits: ['rsi', 'ab'],
     features: { under3: true, pa: true },
     state: { salary: 1500, factor: 14, minRole: 'minister', under3: 0, pa: true, commune: 'Lisboa|Lisboa', region: 'cont', local: 0, vatRate: 23, size: 'none' },
     urlFields: {
@@ -446,12 +493,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     env: s => ({ partner: employeeSide(Math.max(0, s.partnerGross || 0)) }),
     compute,
     own: (p, plain, env) => ({ net: computeOffice(p.lo, plain, env, p.regime).net, allow: 0 }),
-    segLabels: { ab: 'abLost' }, recvLabels: { ab: 'abReceived' },
+    segLabels: { rsi: 'rsiLost', ab: 'abLost' }, recvLabels: { rsi: 'rsiReceived', ab: 'abReceived' },
     polNote: p => 'polNote.' + p.regime,
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'politicalPay',
-    refKeys: ['ss', 'freelance', 'taxable', 'mex', 'deductions', 'mun', 'regions', 'abono', 'vat', 'minister', 'notIncl'],
+    refKeys: ['ss', 'freelance', 'taxable', 'mex', 'deductions', 'mun', 'regions', 'abono', 'rsi', 'vat', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['simp'], keepSizes: true, max: { simp: 200000 }, src: { simp: ['simp', 'simpLimit', 'ssTi'] } },
   };

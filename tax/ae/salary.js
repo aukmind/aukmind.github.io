@@ -5,6 +5,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const REGIONS = ['expat', 'nat', 'natOld'];
   const SIZES = ['private', 'gov'];
   const MIN_ROLES = ['fnc', 'asec', 'usec'];
+  // Shown on the row other countries use for rents: the highest diploma sets the Nafis amount.
+  const DIPLOMAS = ['below', 'secondary', 'diploma', 'bachelor'];
 
   const P = {
     // Federal Decree-Law 57 of 2023, Emiratis first employed from 31 October 2023. Monthly contribution account salary.
@@ -16,6 +18,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     // Freelancer: no tax up to `turnover` a year, then `rate` on profit above `free`. The relief sets the profit to zero.
     ct: { turnover: 1000000, free: 375000, rate: .09, relief: 3000000 },
     brackets: [[INF, 0]],
+    // Nafis for new members since September 2026, a month. `alone`: below secondary school, no partner and no children.
+    naf: { from: 6000, to: 20000, pay: { below: 4000, secondary: 4000, diploma: 5000, bachelor: 6000 }, alone: 3000, child: 600, childTo: 50000 },
   };
 
   const REF_WAGES = [
@@ -40,6 +44,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     vat: 'https://tax.gov.ae/en/taxes/vat.aspx',
     minWage: 'https://taxnews.ey.com/news/2026-0219-uae-raises-minimum-salary-for-emirati-employees-in-the-private-sector-effective-1-january-2026',
     nafis: 'https://www.khaleejtimes.com/uae/nafis-salary-rules-change-september-employees-need-know',
+    nafisGn: 'https://gulfnews.com/uae/3-key-nafis-updates-for-emiratis-working-in-private-sector-from-september-1.500645863',
+    nafisKids: 'https://gulfnews.com/uae/nafis-sets-two-cases-for-emirati-women-in-private-sector-to-receive-child-allowance-1.500657039',
+    welfare: 'https://moce.gov.ae/en/w/social-welfare',
     natural: 'https://mof.gov.ae/wp-content/uploads/2023/05/Cabinet-Decision-No.-49-of-2023.pdf',
     ctRates: 'https://u.ae/en/information-and-services/finance-and-investment/taxation/corporate-tax',
     relief: 'https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/',
@@ -70,6 +77,17 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   // Unemployment insurance (ILOE), paid by the employee. The tier is set on basic salary; here the whole gross counts as basic.
   const iloe = G => G > 0 ? 12 * (G / 12 <= P.iloe.tier ? P.iloe.lo : P.iloe.hi) : 0;
 
+  const nafisOn = s => !!s.pa && s.regime !== 'minister' && s.regime !== 'freelance' && s.region !== 'expat' && s.size === 'private';
+  // Extra pay, the employee's own pension contribution paid for them, and the child allowance.
+  function nafis(G, s, pen) {
+    const n = P.naf, m = G / 12;
+    if (!nafisOn(s) || m < n.from - 1e-6) return null;
+    const inBand = m <= n.to + 1e-6, kids = s.children || 0;
+    const pay = !inBand ? 0 : 12 * (s.rent === 'below' && s.household !== 'joint' && !kids ? n.alone : n.pay[s.rent]);
+    const own = inBand ? pen.ee : 0, child = m <= n.childTo + 1e-6 ? 12 * n.child * kids : 0;
+    return { pay, own, child, total: pay + own + child };
+  }
+
   const withVat = (s, net) => s.vat ? Math.max(0, net) * s.vatRate / (100 + s.vatRate) : 0;
 
   // Office holders are Emiratis in the federal government, under the 2023 law; FNC members pay a flat pension deduction.
@@ -79,14 +97,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const net = G - pen;
     const vat = withVat(s, net);
     return { G, cost: G + er, net, u: { G, pen, role }, regime: 'minister',
-      parts: { er, ee: pen, iloe: 0, ct: 0, vat } };
+      parts: { er, ee: pen, iloe: 0, ct: 0, naf: 0, vat } };
   }
 
   function computeFreelance(G, s) {
     const limit = s.fl === 'relief' ? P.ct.relief : P.ct.turnover, taxed = G > limit;
     const free = Math.min(G, P.ct.free), base = taxed ? G - free : 0, ct = P.ct.rate * base, net = G - ct;
     return { G, cost: G, net, u: { G, m: G / 12, taxed, limit, free, base }, regime: 'freelance',
-      parts: { er: 0, ee: 0, iloe: 0, ct, vat: withVat(s, net) } };
+      parts: { er: 0, ee: 0, iloe: 0, ct, naf: 0, vat: withVat(s, net) } };
   }
 
   function compute(G, s, env) {
@@ -94,18 +112,19 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     if (s.regime === 'minister') return computeMinister(G, s, env);
     const pen = pension(G, s.region, s.size);
     const ui = iloe(G);
-    const net = G - pen.ee - ui;
+    const naf = nafis(G, s, pen), aid = naf ? naf.total : 0;
+    const net = G - pen.ee - ui + aid;
     const vat = withVat(s, net);
-    return { G, cost: G + pen.er, net, u: { G, m: G / s.factor }, pen, ui,
-      parts: { er: pen.er, ee: pen.ee, iloe: ui, ct: 0, vat } };
+    return { G, cost: G + pen.er, net, u: { G, m: G / s.factor }, pen, ui, naf,
+      parts: { er: pen.er, ee: pen.ee, iloe: ui, ct: 0, naf: -aid, vat } };
   }
 
-  const COMP_KEYS = ['er', 'ee', 'iloe', 'ct', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', iloe: 'var(--k-csg)', ct: 'var(--k-ir)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ee', 'iloe', 'ct', 'naf', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ee: 'var(--k-ee)', iloe: 'var(--k-csg)', ct: 'var(--k-ir)', naf: 'var(--k-pa)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
-    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'iloe', 'ct', 'vat'], base: 'cost' },
-    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'iloe', 'ct'], base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'iloe'], base: 'G' },
+    { key: 'full', color: 'var(--c-full)', set: ['er', 'ee', 'iloe', 'ct', 'naf', 'vat'], base: 'cost' },
+    { key: 'work', color: 'var(--c-work)', set: ['er', 'ee', 'iloe', 'ct', 'naf'], base: 'cost' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['ee', 'iloe', 'naf'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -149,6 +168,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           ${tot(t('youPay'), p.ee)}</table>` : `<p>${t('tip.noEeExpat')}</p>`}${sources('gpssa', 'cas')}`;
       },
       iloe: r => `<h4>${t('comp.iloe')}</h4><p>${t('tip.iloe')}</p>${r && r.ui ? `<table>${tot(t('youPay'), r.ui)}</table>` : ''}${sources('iloe')}`,
+      paToggle: () => `<h4>${t('comp.naf')}</h4><p>${t('tip.paToggle', eur(P.naf.from), eur(P.naf.to))}</p>${sources('nafis', 'nafisGn')}`,
+      rent: () => `<h4>${t('rentLevel')}</h4><p>${t('tip.rent')}</p><table>${DIPLOMAS.map(k => row(t('rent.' + k), P.naf.pay[k])).join('')}</table>${sources('nafis', 'nafisGn')}`,
+      naf: r => {
+        const n = r && r.naf;
+        return `<h4>${t('comp.naf')}</h4><p>${t('tip.naf', eur(P.naf.from), eur(P.naf.to), eur(P.naf.child), eur(P.naf.childTo))}</p>${n && n.total ? `<table>
+          ${n.pay ? row(t('tip.nafPay'), n.pay) : ''}${n.own ? row(t('tip.nafOwn'), n.own) : ''}${n.child ? row(t('tip.nafChild'), n.child) : ''}
+          ${tot(t('total'), n.total)}</table>` : ''}${sources('nafis', 'nafisGn', 'nafisKids')}`;
+      },
       vat: r => `<h4>${t('tip.vatH')}</h4>
         <p>${t('tip.vat1', vr(s.vatRate) + '%', eur(100), eur(100 + s.vatRate, 2), eur(s.vatRate, 2))}</p>
         <p>${t('tip.vat2', vr(s.vatRate), vr(100 + s.vatRate), pct(x.vatShare(), 2))}</p>
@@ -186,6 +213,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       { op: '−', k: 'ee', label: t(min ? 'bd.minEe' : 'comp.ee'), v: p.ee, tax: p.ee },
     );
     if (p.iloe > .5) L.push({ op: '−', k: 'iloe', label: t('comp.iloe'), v: p.iloe, tax: p.iloe });
+    if (p.naf < -.5) L.push({ op: '+', k: 'naf', label: t('comp.naf'), v: -p.naf, tax: p.naf });
     L.push({ op: '=', k: 'net', label: t('bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
@@ -197,35 +225,41 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       return [{ k: 'ct', kind: 'cliff', band: at(limit / 12), args: [s.fl, eur(limit), eur(P.ct.rate * (limit - P.ct.free)), eur(P.ct.free), pct(P.ct.rate, 0)] }];
     }
     const law = s.region === 'nat' ? P.gNew : s.region === 'natOld' ? P.gOld : null;
+    const n = P.naf, on = nafisOn(s), pen = m => pension(m * 12, s.region, s.size), got = on && nafis(n.to * 12, s, pen(n.to));
+    const state = s.region === 'nat' && s.size === 'private';
     return [
+      on && { k: 'nafStart', kind: 'relief', band: at(n.from), args: [eur(nafis(n.from * 12, s, pen(n.from)).total / 12), eur(n.from)] },
+      on && { k: 'nafEnd', kind: 'cliff', band: at(n.to), args: [eur(got.pay / 12), eur(got.own / 12), eur(n.to), state && eur(law.govShare * law.govBelow)] },
+      on && s.children > 0 && { k: 'nafKids', kind: 'cliff', band: at(n.childTo), args: [eur(n.child * s.children), eur(n.childTo), s.children] },
       law && { k: 'floor', kind: 'step', band: at(law.min), args: [eur(law.min)] },
-      s.region === 'nat' && s.size === 'private' && { k: 'govShare', kind: 'cliff', band: at(law.govBelow), args: [pct(law.govShare, 1), eur(law.govShare * law.govBelow * 12)] },
+      state && !on && { k: 'govShare', kind: 'cliff', band: at(law.govBelow), args: [pct(law.govShare, 1), eur(law.govShare * law.govBelow * 12)] },
       law && { k: 'cap', kind: 'relief', band: at(law.max[s.size]), args: [eur(law.max[s.size])] },
     ];
   }
 
   return {
-    GAPS: ['law1999', 'cas', 'iloe', 'minWage', 'relief', 'permit', 'flPension', 'scale2012', 'fnc2015', 'noMinisters', 'notIncl'],
+    GAPS: ['law1999', 'cas', 'iloe', 'minWage', 'relief', 'permit', 'flPension', 'scale2012', 'fnc2015', 'noMinisters', 'nafis', 'nafisKids', 'nafisOld', 'welfare', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'AED', nextStep: 500,
     regions: REGIONS, sizes: SIZES, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 5,
-    features: {},
+    benefits: ['naf'], rents: DIPLOMAS,
+    features: { pa: true },
     communes: false,
     local: null,
-    state: { salary: 15000, factor: 12, minRole: 'fnc', commune: '', region: 'expat', local: 0, vatRate: 5, size: 'private' },
+    state: { salary: 15000, factor: 12, minRole: 'fnc', commune: '', region: 'expat', local: 0, vatRate: 5, size: 'private', pa: true, rent: 'diploma' },
     urlFields: {
-      status: ['region', 'str', REGIONS], sector: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES],
+      status: ['region', 'str', REGIONS], sector: ['size', 'str', SIZES], role: ['minRole', 'str', MIN_ROLES], benefits: ['pa', 'bool'], diploma: ['rent', 'str', DIPLOMAS],
     },
     minSalary: role => PAY[role],
     env: () => ({}),
     compute,
     own: (p, plain, env) => ({ net: computeMinister(p.lo, plain, env, p.regime).net, allow: 0 }),
-    segLabels: {}, recvLabels: {},
+    segLabels: { naf: 'nafLost' }, recvLabels: { naf: 'nafReceived' },
     polNote: p => p.regime === 'fnc' ? 'polNote.fnc' : 'polNote.civil',
     polTipNote: p => 'polNote.civil',
     polSrc: p => t('src.pol.' + p.key),
     polNoteLink: 'fahr',
-    refKeys: ['noTax', 'gpssa', 'old', 'iloe', 'vat', 'fl', 'minister', 'notIncl'],
+    refKeys: ['noTax', 'gpssa', 'old', 'iloe', 'nafis', 'vat', 'fl', 'minister', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['relief', 'normal'], max: { relief: P.ct.relief }, taxKeys: ['ct'], noCommune: ['relief', 'normal'], src: { relief: ['relief', 'flCheck'], normal: ['natural', 'ctRates', 'flCheck'] } },
   };

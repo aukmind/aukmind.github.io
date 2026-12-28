@@ -145,9 +145,9 @@ window.TAX_STRINGS = {
     fr: (z) => `Pourquoi une hausse coûte-t-elle bien plus à partir de ${z.from} ?`,
   },
   'zoneBody.floor': {
-    en: (z, floor, min, free) => `Pay below the minimum wage means part-time work, but pension and health contributions are due on at least ${floor} a month. The employer pays what is missing. So below that level a raise is cheap: it replaces contributions the employer already paid. Above it, every extra leu pays the full 35%. The small dip just before ${min} a month comes from the ${free} that is free of tax and contributions once you work full time.`,
-    nl: (z, floor, min, free) => `Een loon onder het minimumloon betekent deeltijds werk, maar op minstens ${floor} per maand zijn pensioen- en gezondheidsbijdragen verschuldigd. De werkgever betaalt wat ontbreekt. Daaronder is opslag dus goedkoop: hij vervangt bijdragen die de werkgever al betaalde. Daarboven betaalt elke extra leu de volle 35%. De kleine dip net vóór ${min} per maand komt van de ${free} zonder belasting en bijdragen zodra je voltijds werkt.`,
-    fr: (z, floor, min, free) => `Une paie sous le salaire minimum correspond à un temps partiel, mais les cotisations retraite et santé sont dues sur au moins ${floor} par mois. L'employeur paie ce qui manque. En dessous, une hausse coûte donc peu : elle remplace des cotisations que l'employeur payait déjà. Au-dessus, chaque leu en plus paie les 35% entiers. Le petit creux juste avant ${min} par mois vient des ${free} sans impôt ni cotisations dès que vous travaillez à temps plein.`,
+    en: (z, floor) => `Pay below the minimum wage means part-time work, but pension and health contributions are due on at least ${floor} a month. The employer pays what is missing. So below that level a raise is cheap: it replaces contributions the employer already paid. Above it, every extra leu pays the full 35%.`,
+    nl: (z, floor) => `Een loon onder het minimumloon betekent deeltijds werk, maar op minstens ${floor} per maand zijn pensioen- en gezondheidsbijdragen verschuldigd. De werkgever betaalt wat ontbreekt. Daaronder is opslag dus goedkoop: hij vervangt bijdragen die de werkgever al betaalde. Daarboven betaalt elke extra leu de volle 35%.`,
+    fr: (z, floor) => `Une paie sous le salaire minimum correspond à un temps partiel, mais les cotisations retraite et santé sont dues sur au moins ${floor} par mois. L'employeur paie ce qui manque. En dessous, une hausse coûte donc peu : elle remplace des cotisations que l'employeur payait déjà. Au-dessus, chaque leu en plus paie les 35% entiers.`,
   },
   'zone.taper': {
     en: `Deduction shrinks`,
@@ -175,9 +175,9 @@ window.TAX_STRINGS = {
     fr: (z) => `Pourquoi le pic à ${z.from} ?`,
   },
   'zoneBody.untaxed': {
-    en: (z, free, loss) => `On a full-time minimum wage, ${free} a month is free of tax and contributions, as long as your gross pay with bonuses stays at or under this limit. Go 1 leu over and you lose it all: about ${loss} less in your pocket each month.`,
-    nl: (z, free, loss) => `Bij een voltijds minimumloon is ${free} per maand vrij van belasting en bijdragen, zolang je brutoloon met bonussen niet boven deze grens gaat. Verdien je 1 leu meer, dan ben je alles kwijt: zo'n ${loss} minder op zak per maand.`,
-    fr: (z, free, loss) => `Avec un salaire minimum à temps plein, ${free} par mois échappent à l'impôt et aux cotisations, tant que votre brut, primes comprises, ne dépasse pas cette limite. Gagnez 1 leu de plus et vous perdez tout : environ ${loss} de moins en poche chaque mois.`,
+    en: (z, free, loss, cap) => `On a full-time minimum wage, ${free} a month is free of tax and contributions. The law gives it only while your base pay is exactly the minimum wage. A raise of 1 leu loses it all: about ${loss} less in your pocket each month. Bonuses don't count as base pay, so with them you keep it up to ${cap} gross.`,
+    nl: (z, free, loss, cap) => `Bij een voltijds minimumloon is ${free} per maand vrij van belasting en bijdragen. De wet geeft dat alleen zolang je basisloon precies het minimumloon is. Met 1 leu opslag ben je alles kwijt: zo'n ${loss} minder op zak per maand. Bonussen tellen niet als basisloon: daarmee behoud je het tot ${cap} bruto.`,
+    fr: (z, free, loss, cap) => `Avec un salaire minimum à temps plein, ${free} par mois échappent à l'impôt et aux cotisations. La loi ne l'accorde que si votre salaire de base est exactement le minimum. Une hausse de 1 leu fait tout perdre : environ ${loss} de moins en poche chaque mois. Les primes ne font pas partie du salaire de base : avec elles, vous le gardez jusqu'à ${cap} brut.`,
   },
   'zone.dedEnd': {
     en: `Deduction ends`,
@@ -492,9 +492,9 @@ window.TAX_STRINGS = {
     fr: `10% sur le salaire que votre société vous verse, après cotisations et déduction personnelle. Les dividendes ont leur propre impôt.`,
   },
   'f.tip.net': {
-    en: (calc) => `What is yours at the end of the year${calc}: your turnover minus every contribution and tax above.`,
-    nl: (calc) => `Wat aan het eind van het jaar van jou is${calc}: je omzet min alle bijdragen en belastingen hierboven.`,
-    fr: (calc) => `Ce qui est à vous à la fin de l'année${calc} : votre chiffre d'affaires moins toutes les cotisations et taxes ci-dessus.`,
+    en: (calc) => `What is yours at the end of the year${calc}: your turnover minus every contribution and tax above, plus the benefits if you count them.`,
+    nl: (calc) => `Wat aan het eind van het jaar van jou is${calc}: je omzet min alle bijdragen en belastingen hierboven, plus de steun als je die meetelt.`,
+    fr: (calc) => `Ce qui est à vous à la fin de l'année${calc} : votre chiffre d'affaires moins toutes les cotisations et taxes ci-dessus, plus les aides si vous les comptez.`,
   },
 
   // Tax components
@@ -532,9 +532,9 @@ window.TAX_STRINGS = {
   },
   'tip.topUp': { en: `Contributions up to a full minimum wage`, nl: `Bijdragen tot een volledig minimumloon`, fr: `Cotisations jusqu'à un salaire minimum complet` },
   'tip.untaxed': {
-    en: (u, min, cap) => `From July to December 2026, ${u} a month of a minimum wage (${min}) has no income tax and no contributions, as long as your base pay is the minimum wage and your gross pay stays at or under ${cap}. Until June it was 300 lei. The employer pays no CAM on it either. Here we apply it to any gross pay between the minimum and that limit, as if the extra were bonuses. Part-time workers don't get it.`,
-    nl: (u, min, cap) => `Van juli tot december 2026 zit er op ${u} per maand van een minimumloon (${min}) geen inkomstenbelasting en geen bijdragen, zolang je basisloon het minimumloon is en je brutoloon niet boven ${cap} gaat. Tot juni was dat 300 lei. Hier passen we het toe op elk brutoloon tussen het minimum en die grens, alsof het verschil bonussen zijn. De werkgever betaalt er ook geen CAM op. Wie deeltijds werkt, krijgt het niet.`,
-    fr: (u, min, cap) => `De juillet à décembre 2026, ${u} par mois d'un salaire minimum (${min}) ne supportent ni impôt ni cotisations, tant que votre salaire de base est le minimum et que votre brut ne dépasse pas ${cap}. Jusqu'en juin, c'était 300 lei. Ici, nous l'appliquons à tout brut entre le minimum et cette limite, comme si l'écart était des primes. L'employeur n'y paie pas non plus la CAM. Les temps partiels n'y ont pas droit.`,
+    en: (u, min, cap) => `From July to December 2026, ${u} a month of a minimum wage (${min}) has no income tax and no contributions, as long as your base pay is the minimum wage and your gross pay stays at or under ${cap}. Until June it was 300 lei. The employer pays no CAM on it either. Here we treat any pay above the minimum as higher base pay, so it is lost right away. Part-time workers don't get it.`,
+    nl: (u, min, cap) => `Van juli tot december 2026 zit er op ${u} per maand van een minimumloon (${min}) geen inkomstenbelasting en geen bijdragen, zolang je basisloon het minimumloon is en je brutoloon niet boven ${cap} gaat. Tot juni was dat 300 lei. Hier zien we elk loon boven het minimum als een hoger basisloon, dus je bent het meteen kwijt. De werkgever betaalt er ook geen CAM op. Wie deeltijds werkt, krijgt het niet.`,
+    fr: (u, min, cap) => `De juillet à décembre 2026, ${u} par mois d'un salaire minimum (${min}) ne supportent ni impôt ni cotisations, tant que votre salaire de base est le minimum et que votre brut ne dépasse pas ${cap}. Jusqu'en juin, c'était 300 lei. Ici, toute paie au-dessus du minimum est vue comme un salaire de base plus élevé : l'avantage est donc perdu tout de suite. L'employeur n'y paie pas non plus la CAM. Les temps partiels n'y ont pas droit.`,
   },
   'tip.cas': {
     en: `Taken from your pay: 25% of your gross pay for the state pension, on all of it. If you were born after 1972, 4.75 points of that go into a private pension fund in your name.`,
@@ -582,9 +582,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation, les médicaments, l'eau, le chauffage et les hôtels ont une TVA plus basse (11%), et les loyers n'en ont pas. La TVA réelle que vous payez est donc sans doute plus basse. Le taux normal est passé de 19% à 21% le 1er août 2025.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus pension (CAS), health (CASS) and income tax, minus any extra tax your pay makes your spouse pay.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min pensioen (CAS), gezondheid (CASS) en inkomstenbelasting, min de extra belasting die je partner door jouw loon betaalt.`,
-    fr: calc => `Ce qui arrive sur votre compte en banque sur l'année${calc}. Salaire brut moins retraite (CAS), santé (CASS) et impôt, moins l'impôt en plus que votre salaire fait payer à votre conjoint.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus pension (CAS), health (CASS) and income tax, minus any extra tax your pay makes your spouse pay, plus the benefits if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min pensioen (CAS), gezondheid (CASS) en inkomstenbelasting, min de extra belasting die je partner door jouw loon betaalt, plus de steun als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte en banque sur l'année${calc}. Salaire brut moins retraite (CAS), santé (CASS) et impôt, moins l'impôt en plus que votre salaire fait payer à votre conjoint, plus les aides si vous les comptez.`,
   },
 
   // Rules used
@@ -600,9 +600,9 @@ window.TAX_STRINGS = {
     fr: { h: `2 · Cotisations salariales`, li: [`Retraite (CAS) <span class="num">25%</span> et santé (CASS) <span class="num">10%</span> de tout le salaire brut.`] },
   },
   'ref.untaxed': {
-    en: { h: `3 · Minimum wage`, li: [`<span class="num">4,325 lei</span> a month from 1 July 2026 (4,050 lei before).`, `Full time only: <span class="num">200 lei</span> of it has no tax or contributions while gross pay ≤ <span class="num">4,600 lei</span> (300 lei until June).`] },
-    nl: { h: `3 · Minimumloon`, li: [`<span class="num">4.325 lei</span> per maand vanaf 1 juli 2026 (eerst 4.050 lei).`, `Alleen voltijds: op <span class="num">200 lei</span> daarvan zit geen belasting of bijdrage zolang het brutoloon ≤ <span class="num">4.600 lei</span> (300 lei tot juni).`] },
-    fr: { h: `3 · Salaire minimum`, li: [`<span class="num">4 325 lei</span> par mois depuis le 1er juillet 2026 (4 050 lei avant).`, `Temps plein seulement : <span class="num">200 lei</span> sans impôt ni cotisations tant que le brut ≤ <span class="num">4 600 lei</span> (300 lei jusqu'en juin).`] },
+    en: { h: `3 · Minimum wage`, li: [`<span class="num">4,325 lei</span> a month from 1 July 2026 (4,050 lei before).`, `Full time only: <span class="num">200 lei</span> of it has no tax or contributions, if base pay is exactly the minimum wage and gross pay with bonuses ≤ <span class="num">4,600 lei</span> (300 lei until June).`] },
+    nl: { h: `3 · Minimumloon`, li: [`<span class="num">4.325 lei</span> per maand vanaf 1 juli 2026 (eerst 4.050 lei).`, `Alleen voltijds: op <span class="num">200 lei</span> daarvan zit geen belasting of bijdrage, als het basisloon precies het minimumloon is en het brutoloon met bonussen ≤ <span class="num">4.600 lei</span> (300 lei tot juni).`] },
+    fr: { h: `3 · Salaire minimum`, li: [`<span class="num">4 325 lei</span> par mois depuis le 1er juillet 2026 (4 050 lei avant).`, `Temps plein seulement : <span class="num">200 lei</span> sans impôt ni cotisations, si le salaire de base est exactement le minimum et le brut avec primes ≤ <span class="num">4 600 lei</span> (300 lei jusqu'en juin).`] },
   },
   'ref.ded': {
     en: { h: `4 · Tax-free amount`, li: [
@@ -627,19 +627,19 @@ window.TAX_STRINGS = {
     fr: { h: `5 · Impôt sur le revenu`, li: [`Un taux unique de <span class="num">10%</span> sur brut − CAS − CASS − montants libres d'impôt, pris chaque mois. Les salariés ne font pas de déclaration annuelle pour leur salaire.`] },
   },
   'ref.pfa': {
-    en: { h: `6 · Freelancer: sole trader (PFA)`, li: [
+    en: { h: `7 · Freelancer: sole trader (PFA)`, li: [
       `Income tax <span class="num">10%</span> on income − CAS − CASS, no personal deduction.`,
       `CAS: 25% of <span class="num">48,600 lei</span> from that income on, 25% of <span class="num">97,200 lei</span> from there on, nothing below.`,
       `CASS: 10% of income, at least <span class="num">2,430 lei</span> and at most <span class="num">29,160 lei</span> a year.`,
       `These limits count in minimum wages of 1 January 2026 (4,050 lei).`,
     ] },
-    nl: { h: `6 · Zelfstandige: eenmanszaak (PFA)`, li: [
+    nl: { h: `7 · Zelfstandige: eenmanszaak (PFA)`, li: [
       `Inkomstenbelasting <span class="num">10%</span> op inkomen − CAS − CASS, zonder persoonlijke aftrek.`,
       `CAS: 25% van <span class="num">48.600 lei</span> vanaf dat inkomen, 25% van <span class="num">97.200 lei</span> vanaf dat bedrag, daaronder niets.`,
       `CASS: 10% van het inkomen, minstens <span class="num">2.430 lei</span> en hoogstens <span class="num">29.160 lei</span> per jaar.`,
       `Deze grenzen tellen in minimumlonen van 1 januari 2026 (4.050 lei).`,
     ] },
-    fr: { h: `6 · Indépendant : PFA`, li: [
+    fr: { h: `7 · Indépendant : PFA`, li: [
       `Impôt de <span class="num">10%</span> sur revenu − CAS − CASS, sans déduction personnelle.`,
       `CAS : 25% de <span class="num">48 600 lei</span> dès ce revenu, 25% de <span class="num">97 200 lei</span> dès celui-ci, rien en dessous.`,
       `CASS : 10% du revenu, au moins <span class="num">2 430 lei</span> et au plus <span class="num">29 160 lei</span> par an.`,
@@ -647,46 +647,46 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.srl': {
-    en: { h: `7 · Freelancer: own company (SRL)`, li: [
+    en: { h: `8 · Freelancer: own company (SRL)`, li: [
       `Up to <span class="num">€100,000</span> of turnover (509,850 lei) and with one full-time employee: <span class="num">1%</span> of turnover. The 3% rate is gone since 2026.`,
       `Otherwise: <span class="num">16%</span> of the profit.`,
       `Dividends: <span class="num">16%</span> tax, plus a yearly health contribution of 2,430, 4,860 or 9,720 lei from 24,300, 48,600 or 97,200 lei of dividends.`,
     ] },
-    nl: { h: `7 · Zelfstandige: eigen bedrijf (SRL)`, li: [
+    nl: { h: `8 · Zelfstandige: eigen bedrijf (SRL)`, li: [
       `Tot <span class="num">€ 100.000</span> omzet (509.850 lei) en met één voltijdse werknemer: <span class="num">1%</span> van de omzet. Het tarief van 3% bestaat sinds 2026 niet meer.`,
       `Anders: <span class="num">16%</span> van de winst.`,
       `Dividend: <span class="num">16%</span> belasting, plus een jaarlijkse gezondheidsbijdrage van 2.430, 4.860 of 9.720 lei vanaf 24.300, 48.600 of 97.200 lei dividend.`,
     ] },
-    fr: { h: `7 · Indépendant : société (SRL)`, li: [
+    fr: { h: `8 · Indépendant : société (SRL)`, li: [
       `Jusqu'à <span class="num">100 000 €</span> de chiffre d'affaires (509 850 lei) et avec un salarié à temps plein : <span class="num">1%</span> du chiffre d'affaires. Le taux de 3% n'existe plus depuis 2026.`,
       `Sinon : <span class="num">16%</span> du bénéfice.`,
       `Dividendes : <span class="num">16%</span> d'impôt, plus une cotisation santé annuelle de 2 430, 4 860 ou 9 720 lei dès 24 300, 48 600 ou 97 200 lei de dividendes.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `8 · VAT on spending`, li: [
+    en: { h: `9 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">21%</span> since 1 August 2025, counted here as if you spent all your net pay.`,
       `The VAT part of a price = price × r / (100 + r). At 21%, that's 21 / 121 = <span class="num">17.36%</span> of what you pay.`,
     ] },
-    nl: { h: `8 · Btw op uitgaven`, li: [
+    nl: { h: `9 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">21%</span> sinds 1 augustus 2025, hier gerekend alsof je je hele nettoloon uitgeeft.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 21% is dat 21 / 121 = <span class="num">17,36%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `8 · TVA sur les dépenses`, li: [
+    fr: { h: `9 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">21%</span> depuis le 1er août 2025, compté ici comme si vous dépensiez tout votre salaire net.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 21%, cela fait 21 / 121 = <span class="num">17,36%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Government and Parliament`, li: [
+    en: { h: `10 · Government and Parliament`, li: [
       `Per month before tax: President <span class="num">24,960 lei</span>, Prime Minister <span class="num">23,920 lei</span>, minister <span class="num">21,840 lei</span>, deputy or senator <span class="num">18,720 lei</span>.`,
       `Taxed like any salary.`,
     ] },
-    nl: { h: `9 · Regering en parlement`, li: [
+    nl: { h: `10 · Regering en parlement`, li: [
       `Per maand vóór belasting: president <span class="num">24.960 lei</span>, premier <span class="num">23.920 lei</span>, minister <span class="num">21.840 lei</span>, volksvertegenwoordiger of senator <span class="num">18.720 lei</span>.`,
       `Belast zoals elk loon.`,
     ] },
-    fr: { h: `9 · Gouvernement et Parlement`, li: [
+    fr: { h: `10 · Gouvernement et Parlement`, li: [
       `Par mois avant impôts : Président <span class="num">24 960 lei</span>, Premier ministre <span class="num">23 920 lei</span>, ministre <span class="num">21 840 lei</span>, député ou sénateur <span class="num">18 720 lei</span>.`,
       `Imposés comme tout salaire.`,
     ] },
@@ -694,15 +694,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `The first half of 2026 (minimum wage 4,050 lei, 300 lei untaxed): we use the rules in force since July for the whole year.`,
-      `Meal vouchers (taxed, with health contribution), voluntary pensions and health insurance (each deductible up to €400 a year), and the income tax exemption for people with a severe disability. Pupils, students and pensioners working part-time don't pay contributions on a full minimum wage.`,
+      `The energy voucher of 50 lei a month and the heating aid, which stop above an income limit too. Meal vouchers (taxed, with health contribution), voluntary pensions and health insurance (each deductible up to €400 a year), and the income tax exemption for people with a severe disability. Pupils, students and pensioners working part-time don't pay contributions on a full minimum wage.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `De eerste helft van 2026 (minimumloon 4.050 lei, 300 lei onbelast): we gebruiken de regels die sinds juli gelden voor het hele jaar.`,
-      `Maaltijdcheques (belast, met gezondheidsbijdrage), vrijwillige pensioenen en ziekteverzekeringen (elk aftrekbaar tot € 400 per jaar), en de vrijstelling van inkomstenbelasting voor mensen met een zware handicap. Scholieren, studenten en gepensioneerden die deeltijds werken, betalen geen bijdragen op een volledig minimumloon.`,
+      `De energiebon van 50 lei per maand en de verwarmingssteun, die ook boven een inkomensgrens stoppen. Maaltijdcheques (belast, met gezondheidsbijdrage), vrijwillige pensioenen en ziekteverzekeringen (elk aftrekbaar tot € 400 per jaar), en de vrijstelling van inkomstenbelasting voor mensen met een zware handicap. Scholieren, studenten en gepensioneerden die deeltijds werken, betalen geen bijdragen op een volledig minimumloon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Le premier semestre 2026 (salaire minimum 4 050 lei, 300 lei non imposés) : nous appliquons les règles en vigueur depuis juillet à toute l'année.`,
-      `Les titres-repas (imposés, avec cotisation santé), les retraites et assurances santé volontaires (déductibles chacune jusqu'à 400 € par an), et l'exonération d'impôt des personnes lourdement handicapées. Élèves, étudiants et retraités à temps partiel ne paient pas les cotisations sur un salaire minimum complet.`,
+      `Le bon d'énergie de 50 lei par mois et l'aide au chauffage, qui s'arrêtent aussi au-delà d'une limite de revenu. Les titres-repas (imposés, avec cotisation santé), les retraites et assurances santé volontaires (déductibles chacune jusqu'à 400 € par an), et l'exonération d'impôt des personnes lourdement handicapées. Élèves, étudiants et retraités à temps partiel ne paient pas les cotisations sur un salaire minimum complet.`,
     ] },
   },
 
@@ -783,9 +783,9 @@ window.TAX_STRINGS = {
     fr: `SRL : les frais de comptable, la réserve légale et l'argent laissé dans la société ne sont pas comptés.`,
   },
   'gap.untaxed': {
-    en: `Between the minimum wage and 4,600 lei, we treat the difference as bonuses. The law only gives the untaxed 200 lei if base pay is exactly the minimum wage.`,
-    nl: `Tussen het minimumloon en 4.600 lei behandelen we het verschil als bonussen. De wet geeft de onbelaste 200 lei alleen als het basisloon precies het minimumloon is.`,
-    fr: `Entre le salaire minimum et 4 600 lei, nous traitons l'écart comme des primes. La loi n'accorde les 200 lei non imposés que si le salaire de base est exactement le minimum.`,
+    en: `The untaxed 200 lei needs base pay of exactly the minimum wage. We treat pay above it as higher base pay. If you are on the minimum wage and the extra is a bonus, you keep the 200 lei up to <span class="num">4,600 lei</span> gross, and take home about 83 lei a month more than shown here.`,
+    nl: `Voor de onbelaste 200 lei moet je basisloon precies het minimumloon zijn. Wij zien een hoger loon als een hoger basisloon. Verdien je het minimumloon en is het verschil een bonus, dan behoud je de 200 lei tot <span class="num">4.600 lei</span> bruto, en hou je zo'n 83 lei per maand meer over dan hier staat.`,
+    fr: `Les 200 lei non imposés exigent un salaire de base égal au minimum. Nous voyons toute paie plus élevée comme un salaire de base plus élevé. Si vous êtes au minimum et que l'écart est une prime, vous gardez les 200 lei jusqu'à <span class="num">4 600 lei</span> brut, et touchez environ 83 lei de plus par mois que ce qui est affiché.`,
   },
   'gap.polPay': {
     en: `The multipliers of politicians' pay come from the law. The 2,080 lei base they apply to comes from the press (Cotidianul).`,
@@ -812,4 +812,164 @@ window.TAX_STRINGS = {
     nl: `Maaltijdcheques, vrijwillige pensioenen en gezondheidsplannen, en de belastingvrijstelling voor mensen met een zware handicap tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
     fr: `Les titres-repas, les retraites et assurances santé volontaires, et l'exonération des personnes lourdement handicapées ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
+
+  // Benefits that shrink with pay
+  'ref.ben': {
+    en: { h: `6 · Benefits for low incomes`, li: [
+      `Income counted per person: the household's take-home pay, minus half of it (at most <span class="num">500 lei</span>), divided by 1 plus 0.5 for each person after the first.`,
+      `Inclusion aid, up to <span class="num">393 lei</span> per person: 393 × that divisor, minus the counted pay. At least <span class="num">50 lei</span> a month.`,
+      `Aid for a couple with 1, 2, 3 or 4 and more children: <span class="num">186, 372, 556 or 741 lei</span> a month up to <span class="num">393 lei</span> per person, <span class="num">145, 288, 431 or 571 lei</span> up to <span class="num">998 lei</span>, nothing above.`,
+      `For a lone parent: <span class="num">227, 451, 675 or 900 lei</span>, then <span class="num">202, 394, 593 or 786 lei</span>. A 10% health contribution comes off all of these.`,
+    ] },
+    nl: { h: `6 · Steun voor lage inkomens`, li: [
+      `Inkomen dat per persoon meetelt: het nettoloon van het gezin, min de helft ervan (hoogstens <span class="num">500 lei</span>), gedeeld door 1 plus 0,5 per persoon na de eerste.`,
+      `Inclusiesteun, tot <span class="num">393 lei</span> per persoon: 393 × die deler, min het meegetelde loon. Minstens <span class="num">50 lei</span> per maand.`,
+      `Steun voor een koppel met 1, 2, 3 of 4 en meer kinderen: <span class="num">186, 372, 556 of 741 lei</span> per maand tot <span class="num">393 lei</span> per persoon, <span class="num">145, 288, 431 of 571 lei</span> tot <span class="num">998 lei</span>, daarboven niets.`,
+      `Voor een alleenstaande ouder: <span class="num">227, 451, 675 of 900 lei</span>, daarna <span class="num">202, 394, 593 of 786 lei</span>. Van al deze bedragen gaat 10% gezondheidsbijdrage af.`,
+    ] },
+    fr: { h: `6 · Aides aux bas revenus`, li: [
+      `Revenu compté par personne : la paie nette du foyer, moins la moitié (au plus <span class="num">500 lei</span>), divisée par 1 plus 0,5 par personne après la première.`,
+      `Aide d'inclusion, jusqu'à <span class="num">393 lei</span> par personne : 393 × ce diviseur, moins la paie comptée. Au moins <span class="num">50 lei</span> par mois.`,
+      `Aide pour un couple avec 1, 2, 3 ou 4 enfants et plus : <span class="num">186, 372, 556 ou 741 lei</span> par mois jusqu'à <span class="num">393 lei</span> par personne, <span class="num">145, 288, 431 ou 571 lei</span> jusqu'à <span class="num">998 lei</span>, rien au-delà.`,
+      `Pour un parent seul : <span class="num">227, 451, 675 ou 900 lei</span>, puis <span class="num">202, 394, 593 ou 786 lei</span>. Une cotisation santé de 10% est retirée de tous ces montants.`,
+    ] },
+  },
+  'comp.ben': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  'benReceived': {
+    en: `+ Benefits for low incomes, paid to the household`,
+    nl: `+ Steun voor lage inkomens, betaald aan het gezin`,
+    fr: `+ Aides aux bas revenus, versées au foyer`,
+  },
+  'benLost': {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  'ben.inc': {
+    en: `Inclusion aid`,
+    nl: `Inclusiesteun`,
+    fr: `Aide d'inclusion`,
+  },
+  'ben.fam': {
+    en: `Aid for families with children`,
+    nl: `Steun voor gezinnen met kinderen`,
+    fr: `Aide aux familles avec enfants`,
+  },
+  'tip.paToggle': {
+    en: `The minimum inclusion income (VMI): inclusion aid for very low incomes, and an extra aid for families with children. They aren't taxes, but you lose them when you earn more. The family aid ends all at once, a little above the minimum wage for many families. Turn it off if you don't get them, for example because you own something on the list of excluded goods.`,
+    nl: `Het minimuminkomen voor inclusie (VMI): inclusiesteun voor heel lage inkomens, en extra steun voor gezinnen met kinderen. Het zijn geen belastingen, maar je verliest ze als je meer verdient. De gezinssteun stopt in één keer, voor veel gezinnen net boven het minimumloon. Zet het uit als je ze niet krijgt, bijvoorbeeld omdat je iets bezit van de lijst met uitgesloten goederen.`,
+    fr: `Le revenu minimum d'inclusion (VMI) : une aide d'inclusion pour les revenus très bas, et une aide en plus pour les familles avec enfants. Ce ne sont pas des impôts, mais vous les perdez en gagnant plus. L'aide aux familles s'arrête d'un coup, un peu au-dessus du salaire minimum pour beaucoup de familles. Désactivez-les si vous n'y avez pas droit, par exemple si vous possédez un bien de la liste exclue.`,
+  },
+  'tip.ben': {
+    en: (low, high) => `Two parts of the minimum inclusion income (VMI). Both look at the take-home pay of the whole household, minus half of it or 500 lei (the smaller of the two), divided over the people in it. Up to ${low} each, you get inclusion aid and the full family aid. Up to ${high}, only a smaller family aid. Above that, nothing.`,
+    nl: (low, high) => `Twee delen van het minimuminkomen voor inclusie (VMI). Ze kijken allebei naar het nettoloon van het hele gezin, min de helft ervan of 500 lei (het kleinste van de twee), verdeeld over de gezinsleden. Tot ${low} per persoon krijg je inclusiesteun en de volle gezinssteun. Tot ${high} alleen een kleinere gezinssteun. Daarboven niets.`,
+    fr: (low, high) => `Deux parties du revenu minimum d'inclusion (VMI). Elles regardent la paie nette de tout le foyer, moins la moitié ou 500 lei (le plus petit des deux), répartie entre ses membres. Jusqu'à ${low} chacun, vous avez l'aide d'inclusion et l'aide familiale entière. Jusqu'à ${high}, seulement une aide familiale réduite. Au-delà, rien.`,
+  },
+  'tip.benM': {
+    en: `You have to apply. The first person counts as 1, each other person as 0.5. Children must go to school. State child allowance is the same at any income and is left out.`,
+    nl: `Je moet de steun aanvragen. De eerste persoon telt als 1, elke andere als 0,5. Kinderen moeten naar school gaan. De gewone kinderbijslag is bij elk inkomen gelijk en telt hier niet mee.`,
+    fr: `Il faut en faire la demande. La première personne compte pour 1, chaque autre pour 0,5. Les enfants doivent aller à l'école. L'allocation d'État pour enfants est la même à tout revenu et n'est pas comptée ici.`,
+  },
+  'tip.benNet': {
+    en: `Household take-home pay, per month`,
+    nl: `Nettoloon van het gezin, per maand`,
+    fr: `Paie nette du foyer, par mois`,
+  },
+  'tip.benPer': {
+    en: n => `Counted per person (÷ ${n})`,
+    nl: n => `Meegeteld per persoon (÷ ${n})`,
+    fr: n => `Compté par personne (÷ ${n})`,
+  },
+  'tip.benCass': {
+    en: `10% health contribution`,
+    nl: `10% gezondheidsbijdrage`,
+    fr: `10% de cotisation santé`,
+  },
+  'tip.benMonth': {
+    en: `Benefits per month`,
+    nl: `Steun per maand`,
+    fr: `Aides par mois`,
+  },
+  'tip.benWithout': {
+    en: `Benefits without your pay`,
+    nl: `Steun zonder jouw loon`,
+    fr: `Aides sans votre salaire`,
+  },
+  'tip.benYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'zone.topup': {
+    en: `Inclusion aid shrinks`,
+    nl: `Inclusiesteun krimpt`,
+    fr: `L'aide d'inclusion baisse`,
+  },
+  'zoneTitle.topup': {
+    en: (z) => `Why do you keep so little up to ${z.to}?`,
+    nl: (z) => `Waarom hou je zo weinig over tot ${z.to}?`,
+    fr: (z) => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, work, end, fam, two) => `Inclusion aid tops up very low pay. Half of your take-home pay doesn't count, up to ${work} a month. Past that, each extra leu you take home cuts the aid by a full leu. At ${z.to} the rest goes at once: ${end} a month${fam ? ', because the family aid drops to its lower amount too' : ''}.${two ? ' Your partner\'s pay counts as well.' : ''}`,
+    nl: (z, work, end, fam, two) => `Inclusiesteun vult heel lage lonen aan. De helft van je nettoloon telt niet mee, tot ${work} per maand. Daarboven gaat er voor elke extra leu netto een hele leu van de steun af. Bij ${z.to} valt de rest in één keer weg: ${end} per maand${fam ? ', want ook de gezinssteun zakt dan naar het lagere bedrag' : ''}.${two ? ' Het loon van je partner telt ook mee.' : ''}`,
+    fr: (z, work, end, fam, two) => `L'aide d'inclusion complète les paies très basses. La moitié de votre paie nette ne compte pas, jusqu'à ${work} par mois. Au-delà, chaque leu net en plus retire un leu entier de l'aide. À ${z.to}, le reste part d'un coup : ${end} par mois${fam ? ", car l'aide aux familles passe aussi à son montant réduit" : ''}.${two ? ' Le salaire de votre partenaire compte aussi.' : ''}`,
+  },
+  'zone.famEnd': {
+    en: `Family aid lost`,
+    nl: `Gezinssteun weg`,
+    fr: `Aide aux familles perdue`,
+  },
+  'zoneTitle.famEnd': {
+    en: (z) => `Why does a raise cost you money at ${z.from}?`,
+    nl: (z) => `Waarom kost opslag je geld bij ${z.from}?`,
+    fr: (z) => `Pourquoi une hausse vous fait-elle perdre de l'argent à ${z.from} ?`,
+  },
+  'zoneBody.famEnd': {
+    en: (z, lost, net, back, two, fl) => `Your household takes home ${net} a month here. That is the limit of the aid for families with children, and it stops at once: ${lost} a month less. ${fl ? 'Earning one leu more' : 'A raise of one leu'} costs you all of it. You are back to the same money in hand at about ${back}.${two ? ' Your partner\'s pay counts too, so you reach the limit at a lower pay.' : ''}`,
+    nl: (z, lost, net, back, two, fl) => `Je gezin houdt hier ${net} netto per maand over. Dat is de grens voor de steun aan gezinnen met kinderen, en die stopt in één keer: ${lost} per maand minder. ${fl ? 'Eén leu meer verdienen' : 'Eén leu opslag'} kost je dat allemaal. Pas rond ${back} hou je weer evenveel over.${two ? ' Het loon van je partner telt mee, dus je bereikt de grens met een lager loon.' : ''}`,
+    fr: (z, lost, net, back, two, fl) => `Votre foyer touche ici ${net} net par mois. C'est la limite de l'aide aux familles avec enfants, et elle s'arrête d'un coup : ${lost} de moins par mois. ${fl ? 'Gagner un leu de plus' : "Une hausse d'un leu"} vous coûte tout cela. Vous retrouvez la même somme en poche vers ${back}.${two ? ' Le salaire de votre partenaire compte aussi : vous atteignez donc la limite plus tôt.' : ''}`,
+  },
+  'src.vmi': {
+    en: `Law 196/2016 on the minimum inclusion income, text of July 2026`,
+    nl: `Wet 196/2016 over het minimuminkomen voor inclusie, tekst van juli 2026`,
+    fr: `Loi 196/2016 sur le revenu minimum d'inclusion, texte de juillet 2026`,
+  },
+  'src.vmiCass': {
+    en: `ANAF: Law 141/2025, health contribution on benefits`,
+    nl: `ANAF: wet 141/2025, gezondheidsbijdrage op steun`,
+    fr: `ANAF : loi 141/2025, cotisation santé sur les aides`,
+  },
+  'gap.benClaim': {
+    en: `Benefits assume you applied, own nothing on the list of excluded goods (a second home, a newer car, savings above a limit) and have children under 18 who go to school. A partner without a job must be registered as a job seeker.`,
+    nl: `De steun gaat ervan uit dat je ze hebt aangevraagd, niets bezit van de lijst met uitgesloten goederen (een tweede woning, een recentere auto, spaargeld boven een grens) en kinderen onder 18 hebt die naar school gaan. Een partner zonder werk moet ingeschreven zijn als werkzoekende.`,
+    fr: `Les aides supposent que vous les avez demandées, que vous ne possédez rien de la liste exclue (une deuxième maison, une voiture récente, une épargne au-dessus d'une limite) et que vos enfants de moins de 18 ans vont à l'école. Un partenaire sans emploi doit être inscrit comme demandeur d'emploi.`,
+  },
+  'gap.benWork': {
+    en: `Benefits look at last month's take-home pay. We use the average month of this year. Someone who already gets inclusion aid and finds a job for at least two years keeps the old amount for six months; we don't count that. For a company owner, we apply the discount for work to the wage only, not to dividends. The law doesn't spell that out.`,
+    nl: `De steun kijkt naar het nettoloon van vorige maand. Wij nemen de gemiddelde maand van dit jaar. Wie al inclusiesteun krijgt en werk vindt voor minstens twee jaar, houdt het oude bedrag zes maanden; dat rekenen we niet mee. Voor een bedrijfseigenaar passen we de korting voor werk alleen op het loon toe, niet op dividend. De wet zegt dat niet letterlijk.`,
+    fr: `Les aides regardent la paie nette du mois précédent. Nous prenons le mois moyen de cette année. Une personne qui reçoit déjà l'aide d'inclusion et trouve un emploi d'au moins deux ans garde l'ancien montant six mois ; nous ne le comptons pas. Pour un propriétaire de société, nous appliquons la remise pour travail au salaire seulement, pas aux dividendes. La loi ne le précise pas.`,
+  },
+  'gap.benCass': {
+    en: `Since August 2025 a 10% health contribution applies to both benefits. We take it off for everyone. We could not confirm if people who already pay it on their wage are spared.`,
+    nl: `Sinds augustus 2025 geldt een gezondheidsbijdrage van 10% op beide soorten steun. Wij trekken die bij iedereen af. We konden niet bevestigen of mensen die ze al op hun loon betalen, vrijgesteld zijn.`,
+    fr: `Depuis août 2025, une cotisation santé de 10% s'applique aux deux aides. Nous la retirons pour tout le monde. Nous n'avons pas pu confirmer si les personnes qui la paient déjà sur leur salaire en sont dispensées.`,
+  },
+  'gap.benEnergy': {
+    en: `Not counted: the electricity voucher of <span class="num">50 lei</span> a month in 2026 (income up to 1,784 lei per person, or 1,940 lei if you live alone), and the heating aid with its energy supplement (up to 1,386 lei per person, or 2,053 lei alone). The heating aid depends on how you heat, and it also shrinks in steps as income rises.`,
+    nl: `Niet meegeteld: de stroombon van <span class="num">50 lei</span> per maand in 2026 (inkomen tot 1.784 lei per persoon, of 1.940 lei als je alleen woont), en de verwarmingssteun met energietoeslag (tot 1.386 lei per persoon, of 2.053 lei alleen). De verwarmingssteun hangt af van hoe je verwarmt, en krimpt ook in stappen als het inkomen stijgt.`,
+    fr: `Non comptés : le bon d'électricité de <span class="num">50 lei</span> par mois en 2026 (revenu jusqu'à 1 784 lei par personne, ou 1 940 lei si vous vivez seul), et l'aide au chauffage avec son supplément énergie (jusqu'à 1 386 lei par personne, ou 2 053 lei seul). L'aide au chauffage dépend de votre mode de chauffage, et baisse aussi par paliers quand le revenu augmente.`,
+  },
+  'gap.benOut': {
+    en: `What a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
+  },
 };
+
+// A freelancer can pass the limit twice, as net pay sometimes drops when turnover rises.
+for (const k of ['zone', 'zoneTitle', 'zoneBody']) window.TAX_STRINGS[`${k}.famEnd2`] = window.TAX_STRINGS[`${k}.famEnd`];

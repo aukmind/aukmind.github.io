@@ -106,17 +106,17 @@ window.TAX_STRINGS = {
   'src.bosaEoy': { en: `BOSA: end-of-year allowance`, nl: `BOSA: eindejaarstoelage`, fr: `BOSA : allocation de fin d'année` },
   'src.dmfaMps': { en: `NSSO: MPs and government members`, nl: `RSZ: parlementsleden en regeringsleden`, fr: `ONSS : parlementaires et membres du gouvernement` },
   'ref.minister': {
-    en: { h: `9 · Ministers and MPs`, li: [
+    en: { h: `10 · Ministers and MPs`, li: [
       `Minister: salary <span class="num">€254 434</span>/yr + holiday pay (€1 545 + 1.1%) + end-of-year bonus (€480 + 2.5%). Only the holiday pay loses 13.07% to social security. The state pays nothing on top.`,
       `Extra money with no tax on it: <span class="num">€392</span>/month for expenses (€785 for the PM and deputy PMs) and <span class="num">€1 962</span>/month for housing.`,
       `MP: <span class="num">€107 888</span>/yr. 8.5% goes to their pension, and the pay is taxed like a self-employed person's profit. They also get 28% extra for expenses with no tax on it: <span class="num">€31 799</span>/yr.`,
     ] },
-    nl: { h: `9 · Ministers en parlementsleden`, li: [
+    nl: { h: `10 · Ministers en parlementsleden`, li: [
       `Minister: wedde <span class="num">€ 254.434</span>/jaar + vakantiegeld (€ 1.545 + 1,1%) + eindejaarstoelage (€ 480 + 2,5%). Alleen van het vakantiegeld gaat 13,07% naar de sociale zekerheid. De staat betaalt niets bovenop.`,
       `Extra geld zonder belasting: <span class="num">€ 392</span>/maand voor onkosten (€ 785 voor de eerste minister en vicepremiers) en <span class="num">€ 1.962</span>/maand voor huisvesting.`,
       `Parlementslid: <span class="num">€ 107.888</span>/jaar. 8,5% gaat naar hun pensioen, en het loon wordt belast zoals de winst van een zelfstandige. Ze krijgen ook 28% extra voor onkosten, zonder belasting: <span class="num">€ 31.799</span>/jaar.`,
     ] },
-    fr: { h: `9 · Ministres et députés`, li: [
+    fr: { h: `10 · Ministres et députés`, li: [
       `Ministre : traitement <span class="num">254 434 €</span>/an + pécule de vacances (1 545 € + 1,1%) + prime de fin d'année (480 € + 2,5%). Seul le pécule perd 13,07% pour la sécurité sociale. L'État ne paie rien en plus.`,
       `De l'argent en plus, sans impôt : <span class="num">392 €</span>/mois pour les frais (785 € pour le Premier et les vice-Premiers) et <span class="num">1 962 €</span>/mois pour le logement.`,
       `Député : <span class="num">107 888 €</span>/an. 8,5% partent dans leur pension, et la rémunération est imposée comme le bénéfice d'un indépendant. Ils reçoivent aussi 28% en plus pour leurs frais, sans impôt : <span class="num">31 799 €</span>/an.`,
@@ -332,9 +332,9 @@ window.TAX_STRINGS = {
     fr: `Certaines choses ont une TVA plus basse : 12% ou 6% (restaurants, alimentation, eau, médicaments). Le loyer n'en a pas. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross salary − employee social security − federal, regional and town tax − special social security contribution.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon − werknemersbijdrage − federale, gewestelijke en gemeentebelasting − bijzondere bijdrage sociale zekerheid.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut − cotisations personnelles − impôts fédéral, régional et communal − cotisation spéciale de sécurité sociale.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross salary − employee social security − federal, regional and town tax − special social security contribution, + benefits for low incomes and − the extra crèche fee if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon − werknemersbijdrage − federale, gewestelijke en gemeentebelasting − bijzondere bijdrage sociale zekerheid, + steun voor lage inkomens en − extra crèchekosten als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut − cotisations personnelles − impôts fédéral, régional et communal − cotisation spéciale de sécurité sociale, + aides aux bas revenus et − frais de crèche en plus si vous les comptez.`,
   },
   'tip.lowCredit': { en: `Credit for low income from self-employment`, nl: `Krediet voor een laag inkomen als zelfstandige`, fr: `Crédit pour petit revenu d'indépendant` },
   'tip.credits': {
@@ -526,15 +526,15 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.vat': {
-    en: { h: `8 · VAT on spending`, li: [
+    en: { h: `9 · VAT on spending`, li: [
       `VAT is the tax included in shop prices. Normal rate <span class="num">21%</span>. We act as if you spend all your net pay. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 21% that's 21 / 121 = <span class="num">17.36%</span> of what you pay.`,
     ] },
-    nl: { h: `8 · Btw op uitgaven`, li: [
+    nl: { h: `9 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">21%</span>. We doen alsof je je hele nettoloon uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 21% is dat 21 / 121 = <span class="num">17,36%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `8 · TVA sur les dépenses`, li: [
+    fr: { h: `9 · TVA sur les dépenses`, li: [
       `La TVA est l'impôt compris dans les prix en magasin. Taux normal <span class="num">21%</span>. Nous faisons comme si vous dépensiez tout votre salaire net. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 21%, cela fait 21 / 121 = <span class="num">17,36%</span> de ce que vous payez.`,
     ] },
@@ -542,14 +542,17 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Perks from your employer (meal vouchers, company car, group pension insurance), personal tax cuts (pension savings, service vouchers, donations), taxes on fuel, alcohol and tobacco, and the special holiday pay rules for manual workers.`,
+      `Help we can't work out from pay alone: cheaper care and transport with the BIM status, rent help, social housing rent, school grants, the social energy rate and the top-up for part-timers who were unemployed. Each of them shrinks or stops as pay goes up.`,
       `The figures are your final tax for the year. The tax taken from your pay each month is only an advance on it.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Extraatjes van je werkgever (maaltijdcheques, bedrijfswagen, groepsverzekering), persoonlijke belastingvoordelen (pensioensparen, dienstencheques, giften), accijnzen op brandstof, alcohol en tabak, en de aparte vakantiegeldregels voor arbeiders.`,
+      `Steun die we niet uit het loon alleen kunnen berekenen: goedkopere zorg en vervoer met de verhoogde tegemoetkoming (BIM), huursteun, de huur van een sociale woning, schooltoeslagen, het sociaal energietarief en de aanvulling voor deeltijders die werkloos waren. Elk ervan krimpt of stopt als het loon stijgt.`,
       `De bedragen zijn je uiteindelijke belasting voor het jaar. De belasting die elke maand van je loon gaat, is daar alleen een voorschot op.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Les avantages de votre employeur (chèques-repas, voiture de société, assurance groupe), les réductions d'impôt personnelles (épargne-pension, titres-services, dons), les taxes sur le carburant, l'alcool et le tabac, et les règles de pécule propres aux ouvriers.`,
+      `Les aides qu'on ne peut pas calculer avec le seul salaire : soins et transports moins chers avec le statut BIM, aide au loyer, loyer d'un logement social, bourses scolaires, tarif social de l'énergie et complément pour les temps partiels qui étaient au chômage. Chacune baisse ou s'arrête quand le salaire monte.`,
       `Les montants sont votre impôt final pour l'année. L'impôt retenu chaque mois sur votre paie n'en est qu'une avance.`,
     ] },
   },
@@ -580,6 +583,196 @@ window.TAX_STRINGS = {
     en: `What you'd pay on what you inherit, by region and relationship →`,
     nl: `Wat je zou betalen op wat je erft, per gewest en verwantschap →`,
     fr: `Ce que vous paieriez sur un héritage, par région et lien de parenté →`,
+  },
+  'opt.care': { en: `Under-3s in a full-time crèche`, nl: `Kinderen onder 3 voltijds in de crèche`, fr: `Enfants de moins de 3 ans en crèche à temps plein` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au ménage` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au ménage` },
+  'comp.care': { en: `Extra crèche fee because of your pay`, nl: `Extra crèchekosten door je loon`, fr: `Frais de crèche en plus à cause de votre salaire` },
+  careLess: { en: `Crèche fee your pay saves the household`, nl: `Crèchekosten die je loon het gezin bespaart`, fr: `Frais de crèche que votre salaire évite au ménage` },
+  'ben.ris': { en: `Leefloon, per month`, nl: `Leefloon, per maand`, fr: `Revenu d'intégration, par mois` },
+  'ben.kid': { en: `Child supplements, per month`, nl: `Kindertoeslagen, per maand`, fr: `Suppléments pour enfants, par mois` },
+  'tip.ben': {
+    en: (n, region) => `${n ? 'Two payments that shrink or stop when pay goes up.' : 'A payment that shrinks when pay goes up.'} The leefloon tops up your household when its net pay is below a minimum.${n ? ` The social supplement (${region}) is extra money per child on top of the normal child benefit. It depends on the yearly income of the household and drops in one go at each limit.` : ''}`,
+    nl: (n, region) => `${n ? 'Twee soorten steun die krimpen of stoppen als het loon stijgt.' : 'Steun die krimpt als het loon stijgt.'} Het leefloon vult aan als het nettoloon van je gezin onder een minimum ligt.${n ? ` De sociale toeslag (${region}) is extra geld per kind, boven op de gewone kinderbijslag. Hij hangt af van het jaarinkomen van het gezin en zakt in één keer bij elke grens.` : ''}`,
+    fr: (n, region) => `${n ? 'Deux aides qui baissent ou s\'arrêtent quand le salaire monte.' : 'Une aide qui baisse quand le salaire monte.'} Le revenu d'intégration (RIS) complète le ménage quand son salaire net est sous un minimum.${n ? ` Le supplément social (${region}) ajoute de l'argent par enfant aux allocations familiales normales. Il dépend du revenu annuel du ménage et baisse d'un coup à chaque limite.` : ''}`,
+  },
+  'tip.benM': {
+    en: (n, keep) => `You have to ask your town's OCMW/CPAS for the leefloon, and it looks at your savings and home too. We assume you have neither, and that ${keep} a month of each net wage doesn't count. That only holds for up to 3 years, if you already got the leefloon when you started the job.${n ? ' The child supplements normally come by themselves. Amounts are for children born since 2020.' : ''}`,
+    nl: (n, keep) => `Het leefloon moet je aanvragen bij het OCMW van je gemeente, dat ook naar je spaargeld en je woning kijkt. We gaan ervan uit dat je geen van beide hebt, en dat ${keep} per maand van elk nettoloon niet meetelt. Dat geldt hoogstens 3 jaar, en alleen als je al een leefloon kreeg toen je begon te werken.${n ? ' De kindertoeslagen komen normaal vanzelf. De bedragen gelden voor kinderen geboren sinds 2020.' : ''}`,
+    fr: (n, keep) => `Le revenu d'intégration se demande au CPAS de votre commune, qui regarde aussi votre épargne et votre logement. Nous supposons que vous n'avez ni l'un ni l'autre, et que ${keep} par mois de chaque salaire net ne comptent pas. Cela vaut 3 ans au maximum, et seulement si vous receviez déjà le revenu d'intégration en commençant à travailler.${n ? ' Les suppléments pour enfants arrivent normalement tout seuls. Montants pour des enfants nés depuis 2020.' : ''}`,
+  },
+  'tip.benNeed': { en: `Minimum for your household, per month`, nl: `Minimum voor je gezin, per maand`, fr: `Minimum pour votre ménage, par mois` },
+  'tip.benCounted': { en: `Net pay that counts, per month`, nl: `Nettoloon dat meetelt, per maand`, fr: `Salaire net pris en compte, par mois` },
+  'tip.benGt': { en: `Gross taxable income of the household, per year`, nl: `Bruto belastbaar inkomen van het gezin, per jaar`, fr: `Revenu brut imposable du ménage, par an` },
+  'tip.benLimit': { en: `Next income limit, per year`, nl: `Volgende inkomensgrens, per jaar`, fr: `Prochaine limite de revenu, par an` },
+  'tip.benWithout': { en: `What the household gets without your pay`, nl: `Wat het gezin krijgt zonder je loon`, fr: `Ce que le ménage reçoit sans votre salaire` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.paToggle': {
+    en: `The leefloon that tops up very low pay, and the extra child benefit for lower incomes. They aren't taxes, but they work like a tax in reverse: they shrink or stop when you earn more, so a raise can bring you nothing. Turn it off if you don't get them.`,
+    nl: `Het leefloon dat een heel laag loon aanvult, en de extra kinderbijslag voor lagere inkomens. Het zijn geen belastingen, maar ze werken als een omgekeerde belasting: ze krimpen of stoppen als je meer verdient, waardoor opslag soms niets oplevert. Zet het uit als je ze niet krijgt.`,
+    fr: `Le revenu d'intégration qui complète un très bas salaire, et le supplément d'allocations familiales pour les revenus plus bas. Ce ne sont pas des impôts, mais ils agissent comme un impôt à l'envers : ils baissent ou s'arrêtent quand vous gagnez plus, et une hausse peut ne rien rapporter. Désactivez-les si vous ne les recevez pas.`,
+  },
+  'tip.care': {
+    en: (vl, n, days, bim) => `${vl ? 'In a crèche that charges by income (Kind en Gezin), the fee per day follows the income of the household.' : `In an ONE crèche, the place is free for families with the status for higher health refunds (BIM). For your household that means a gross taxable income up to ${bim} a year. Above it, the fee follows the monthly net pay of the household.`} We count ${n > 1 ? n + ' children' : 'one child'} for ${days} full days a year, and only the part of the fee that your pay adds. The children are those you entered as under 3, or one if you entered none.`,
+    nl: (vl, n, days, bim) => `${vl ? 'In een crèche met inkomenstarief (Opgroeien, vroeger Kind en Gezin) volgt de prijs per dag het inkomen van het gezin.' : `In een ONE-crèche is de plaats gratis voor gezinnen met de verhoogde tegemoetkoming (BIM). Voor jouw gezin is dat een bruto belastbaar inkomen tot ${bim} per jaar. Daarboven volgt de prijs het nettoloon per maand van het gezin.`} We tellen ${n > 1 ? n + ' kinderen' : 'één kind'} voor ${days} volle dagen per jaar, en alleen het deel van de prijs dat door jouw loon komt. Het zijn de kinderen die je als jonger dan 3 invulde, of één als je er geen invulde.`,
+    fr: (vl, n, days, bim) => `${vl ? 'Dans une crèche au tarif selon le revenu (Opgroeien, en Flandre), le prix par jour suit le revenu du ménage.' : `Dans une crèche ONE, la place est gratuite pour les familles qui ont l'intervention majorée (statut BIM). Pour votre ménage, cela veut dire un revenu brut imposable jusqu'à ${bim} par an. Au-dessus, le prix suit le salaire net mensuel du ménage.`} Nous comptons ${n > 1 ? n + ' enfants' : 'un enfant'} pendant ${days} jours complets par an, et seulement la part du prix due à votre salaire. Ce sont les enfants que vous avez indiqués comme ayant moins de 3 ans, ou un seul si vous n'en avez indiqué aucun.`,
+  },
+  'tip.careM': {
+    en: (pct, max) => `You get ${pct} of the fee back through your taxes, up to ${max} of fee per day and never more than the tax you owe. A single parent on a low income gets up to 75%. The extra tax-free amount for a child under 3 then falls away.`,
+    nl: (pct, max) => `Je krijgt ${pct} van de prijs terug via je belastingen, tot ${max} per dag en nooit meer dan de belasting die je betaalt. Een alleenstaande ouder met een laag inkomen krijgt tot 75%. De extra belastingvrije som voor een kind jonger dan 3 vervalt dan.`,
+    fr: (pct, max) => `Vous récupérez ${pct} du prix par vos impôts, jusqu'à ${max} de frais par jour et jamais plus que l'impôt dû. Un parent seul avec un petit revenu récupère jusqu'à 75%. Le supplément de quotité exemptée pour un enfant de moins de 3 ans disparaît alors.`,
+  },
+  'tip.careDay': { en: `Fee per child per day`, nl: `Prijs per kind per dag`, fr: `Prix par enfant et par jour` },
+  'tip.careYear': {
+    en: n => `Fee per year${n > 1 ? `, ${n} children` : ''}`,
+    nl: n => `Prijs per jaar${n > 1 ? `, ${n} kinderen` : ''}`,
+    fr: n => `Prix par an${n > 1 ? `, ${n} enfants` : ''}`,
+  },
+  'tip.careRelief': { en: `Back through your taxes`, nl: `Terug via je belastingen`, fr: `Récupéré par vos impôts` },
+  'tip.careWithout': { en: `What it would cost without your pay`, nl: `Wat het zonder je loon zou kosten`, fr: `Ce que cela coûterait sans votre salaire` },
+  'tip.careShare': { en: `What your pay adds, per year`, nl: `Wat je loon erbij doet, per jaar`, fr: `Ce que votre salaire ajoute, par an` },
+  'zone.topup': { en: `Leefloon shrinks`, nl: `Leefloon krimpt`, fr: `Le revenu d'intégration baisse` },
+  'zoneTitle.topup': {
+    en: z => `Why do you keep almost nothing up to ${z.to}?`,
+    nl: z => `Waarom hou je bijna niets over tot ${z.to}?`,
+    fr: z => `Pourquoi ne garde-t-on presque rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, kids, joint, keep, need, two, shrinks) => `Below ${z.to}${z.per}, your household's net pay is under the legal minimum of ${need} a month${kids || !joint ? '' : ' for two'}, so the leefloon pays the rest. The first ${keep} net a month of each wage are yours. After that, each extra euro you take home takes a euro off the leefloon. You work more and end up with the same money.${two ? ' Your partner\'s pay counts too.' : ''}${kids ? ' Child benefit doesn\'t count, so you keep that.' : ''}${shrinks ? ' In the last stretch the tax refund for your children shrinks as well, so a raise can leave you with less than before.' : ''} Past ${z.to} the leefloon is gone and a raise brings something again.`,
+    nl: (z, kids, joint, keep, need, two, shrinks) => `Onder ${z.to}${z.per} ligt het nettoloon van je gezin onder het wettelijke minimum van ${need} per maand${kids || !joint ? '' : ' voor twee'}, dus betaalt het leefloon de rest. De eerste ${keep} netto per maand van elk loon zijn voor jou. Daarna gaat er voor elke euro die je meer overhoudt, een euro van het leefloon af. Je werkt meer en houdt evenveel over.${two ? ' Het loon van je partner telt mee.' : ''}${kids ? ' Kinderbijslag telt niet mee, die hou je dus.' : ''}${shrinks ? ' Op het laatste stuk krimpt ook de belastingteruggave voor je kinderen, zodat je na opslag zelfs minder kunt overhouden.' : ''} Voorbij ${z.to} is het leefloon weg en levert opslag weer iets op.`,
+    fr: (z, kids, joint, keep, need, two, shrinks) => `Sous ${z.to}${z.per}, le salaire net de votre ménage est sous le minimum légal de ${need} par mois${kids || !joint ? '' : ' pour deux'}, et le revenu d'intégration paie le reste. Les premiers ${keep} nets par mois de chaque salaire sont à vous. Ensuite, chaque euro net en plus retire un euro de l'aide. Vous travaillez plus et finissez avec la même somme.${two ? ' Le salaire de votre partenaire compte aussi.' : ''}${kids ? ' Les allocations familiales ne comptent pas, vous les gardez.' : ''}${shrinks ? ' Sur la fin, le remboursement d\'impôt pour vos enfants baisse aussi : une hausse peut vous laisser avec moins qu\'avant.' : ''} Après ${z.to}, l'aide a disparu et une hausse rapporte de nouveau.`,
+  },
+  'zone.kidLow': { en: `Child supplement drops`, nl: `Kindertoeslag zakt`, fr: `Le supplément enfants baisse` },
+  'zoneTitle.kidLow': {
+    en: z => `Why does a raise cost you money at ${z.from}?`,
+    nl: z => `Waarom kost opslag je geld bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse vous coûte-t-elle de l'argent à ${z.from} ?`,
+  },
+  'zoneBody.kidLow': {
+    en: (z, loss, year, limit, kids, next, two, bim) => `${two ? 'The income of the two of you' : 'Your household\'s gross taxable income'} passes ${limit} a year here. The social supplement on the child benefit ${next ? 'drops to a lower amount' : 'stops'} in one go: ${loss} a month less, or ${year} a year${kids > 1 ? `, for ${kids} children` : ''}. One euro of pay over the limit is enough. In real life you feel it about two years later, because the office looks at an older tax bill.${bim ? ' This limit is the one for the BIM status at your health fund, which you have to ask for. Without it the supplement already drops at €34 454.' : ''}`,
+    nl: (z, loss, year, limit, kids, next, two, bim) => `${two ? 'Het inkomen van jullie samen' : 'Het bruto belastbaar inkomen van je gezin'} gaat hier over ${limit} per jaar. De sociale toeslag op de kinderbijslag ${next ? 'zakt in één keer naar een lager bedrag' : 'stopt in één keer'}: ${loss} per maand minder, of ${year} per jaar${kids > 1 ? `, voor ${kids} kinderen` : ''}. Eén euro loon boven de grens is genoeg. In het echt voel je het zo'n twee jaar later, omdat de dienst naar een ouder aanslagbiljet kijkt.${bim ? ' Dit is de grens voor de verhoogde tegemoetkoming (BIM) bij je ziekenfonds, die je zelf moet aanvragen. Zonder die status zakt de toeslag al bij € 34.454.' : ''}`,
+    fr: (z, loss, year, limit, kids, next, two, bim) => `${two ? 'Votre revenu à tous les deux' : 'Le revenu brut imposable de votre ménage'} dépasse ici ${limit} par an. Le supplément social des allocations familiales ${next ? 'passe d\'un coup à un montant plus bas' : 's\'arrête d\'un coup'} : ${loss} de moins par mois, soit ${year} par an${kids > 1 ? `, pour ${kids} enfants` : ''}. Un euro de salaire au-dessus de la limite suffit. En réalité, vous le sentez environ deux ans plus tard, car la caisse regarde un avertissement fiscal plus ancien.${bim ? ' C\'est la limite du statut BIM auprès de votre mutualité, qu\'il faut demander. Sans ce statut, le supplément baisse déjà à 34 454 €.' : ''}`,
+  },
+  'zone.kidEnd': { en: `Child supplement stops`, nl: `Kindertoeslag stopt`, fr: `Fin du supplément enfants` },
+  'zoneTitle.kidEnd': {
+    en: z => `Why the spike at ${z.from}?`,
+    nl: z => `Waarom de piek bij ${z.from}?`,
+    fr: z => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.kidEnd': {
+    en: (z, loss, year, limit, kids, next, two, bim) => `${two ? 'The income of the two of you' : 'Your household\'s gross taxable income'} passes ${limit} a year here. The social supplement on the child benefit ${next ? 'drops to a lower amount' : 'stops'} in one go: ${loss} a month less, or ${year} a year${kids > 1 ? `, for ${kids} children` : ''}. One euro of pay over the limit is enough. In real life you feel it about two years later, because the office looks at an older tax bill.`,
+    nl: (z, loss, year, limit, kids, next, two, bim) => `${two ? 'Het inkomen van jullie samen' : 'Het bruto belastbaar inkomen van je gezin'} gaat hier over ${limit} per jaar. De sociale toeslag op de kinderbijslag ${next ? 'zakt in één keer naar een lager bedrag' : 'stopt in één keer'}: ${loss} per maand minder, of ${year} per jaar${kids > 1 ? `, voor ${kids} kinderen` : ''}. Eén euro loon boven de grens is genoeg. In het echt voel je het zo'n twee jaar later, omdat de dienst naar een ouder aanslagbiljet kijkt.`,
+    fr: (z, loss, year, limit, kids, next, two, bim) => `${two ? 'Votre revenu à tous les deux' : 'Le revenu brut imposable de votre ménage'} dépasse ici ${limit} par an. Le supplément social des allocations familiales ${next ? 'passe d\'un coup à un montant plus bas' : 's\'arrête d\'un coup'} : ${loss} de moins par mois, soit ${year} par an${kids > 1 ? `, pour ${kids} enfants` : ''}. Un euro de salaire au-dessus de la limite suffit. En réalité, vous le sentez environ deux ans plus tard, car la caisse regarde un avertissement fiscal plus ancien.`,
+  },
+  'zone.bim': { en: `Free crèche ends`, nl: `Gratis crèche stopt`, fr: `Fin de la crèche gratuite` },
+  'zoneTitle.bim': {
+    en: z => `Why does a raise cost you so much at ${z.from}?`,
+    nl: z => `Waarom kost opslag je zoveel bij ${z.from}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle si cher à ${z.from} ?`,
+  },
+  'zoneBody.bim': {
+    en: (z, loss, limit, kid, kids, two) => `Your household's gross taxable income${two ? ', both pays together,' : ''} passes ${limit} a year here. You lose the BIM status, and with it the free place at an ONE crèche. The bill goes up by ${loss} a month at once${kids > 1 ? ` for ${kids} children` : ''}, after what you get back in taxes.${kid ? ` The social supplement on the child benefit drops at the same point, by another ${kid} a month.` : ''} You also lose the lower fees at the doctor and the pharmacy, which we don't count.`,
+    nl: (z, loss, limit, kid, kids, two) => `Het bruto belastbaar inkomen van je gezin${two ? ', beide lonen samen,' : ''} gaat hier over ${limit} per jaar. Je verliest de verhoogde tegemoetkoming (BIM), en daarmee de gratis plaats in een ONE-crèche. De rekening stijgt in één keer met ${loss} per maand${kids > 1 ? ` voor ${kids} kinderen` : ''}, na wat je via de belastingen terugkrijgt.${kid ? ` De sociale toeslag op de kinderbijslag zakt op hetzelfde punt, met nog eens ${kid} per maand.` : ''} Je verliest ook de lagere tarieven bij de dokter en de apotheek, die we niet meetellen.`,
+    fr: (z, loss, limit, kid, kids, two) => `Le revenu brut imposable de votre ménage${two ? ', les deux salaires ensemble,' : ''} dépasse ici ${limit} par an. Vous perdez le statut BIM, et avec lui la place gratuite en crèche ONE. La facture augmente d'un coup de ${loss} par mois${kids > 1 ? ` pour ${kids} enfants` : ''}, après ce que vous récupérez par les impôts.${kid ? ` Le supplément social des allocations familiales baisse au même endroit, de ${kid} par mois en plus.` : ''} Vous perdez aussi les tarifs réduits chez le médecin et à la pharmacie, que nous ne comptons pas.`,
+  },
+  'zone.careRise': { en: `Crèche discount ends`, nl: `Crèchekorting stopt`, fr: `Fin du tarif réduit de crèche` },
+  'zoneTitle.careRise': {
+    en: z => `Why is the crèche suddenly dearer up to ${z.to}?`,
+    nl: z => `Waarom wordt de crèche plots duurder tot ${z.to}?`,
+    fr: z => `Pourquoi la crèche coûte-t-elle soudain plus jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.careRise': {
+    en: (z, rise, kids) => `On a low income you pay a reduced fee at a crèche that charges by income. That discount disappears over a short stretch: between ${z.from} and ${z.to} the bill grows by ${rise} a month${kids > 1 ? ` for ${kids} children` : ''}, after what you get back in taxes.`,
+    nl: (z, rise, kids) => `Met een laag inkomen betaal je een verlaagd tarief in een crèche met inkomenstarief. Die korting verdwijnt over een kort stuk: tussen ${z.from} en ${z.to} stijgt de rekening met ${rise} per maand${kids > 1 ? ` voor ${kids} kinderen` : ''}, na wat je via de belastingen terugkrijgt.`,
+    fr: (z, rise, kids) => `Avec un petit revenu, vous payez un tarif réduit dans une crèche au tarif selon le revenu. Cette réduction disparaît vite : entre ${z.from} et ${z.to}, la facture augmente de ${rise} par mois${kids > 1 ? ` pour ${kids} enfants` : ''}, après ce que vous récupérez par les impôts.`,
+  },
+  'zone.careFee': { en: `Crèche fee follows your pay`, nl: `Crècheprijs volgt je loon`, fr: `La crèche suit votre salaire` },
+  'zoneTitle.careFee': {
+    en: z => `Why does each raise lose a bit more up to ${z.to}?`,
+    nl: z => `Waarom verlies je bij elke opslag iets meer tot ${z.to}?`,
+    fr: z => `Pourquoi chaque hausse perd-elle un peu plus jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.careFee': {
+    en: (z, vl, max, kids) => `The crèche charges by the ${vl ? 'taxable' : 'net'} income of the household, so a part of each raise goes to the crèche. ${vl ? 'Higher up the fee goes up in small steps, which makes the line jump a little.' : 'The share it takes grows with your income.'} At ${z.to} you reach the highest fee, ${max} a month before taxes${kids > 1 ? ` for ${kids} children` : ''}, and it stops growing.`,
+    nl: (z, vl, max, kids) => `De crèche rekent volgens het ${vl ? 'belastbare' : 'netto-'}inkomen van het gezin, dus gaat een deel van elke opslag naar de crèche. ${vl ? 'Hogerop stijgt de prijs in kleine stappen, waardoor de lijn wat springt.' : 'Het deel dat ze neemt, groeit met je inkomen.'} Bij ${z.to} bereik je de hoogste prijs, ${max} per maand vóór belastingen${kids > 1 ? ` voor ${kids} kinderen` : ''}, en stopt de stijging.`,
+    fr: (z, vl, max, kids) => `La crèche facture selon le revenu ${vl ? 'imposable' : 'net'} du ménage : une part de chaque hausse va donc à la crèche. ${vl ? 'Plus haut, le prix monte par petites marches, ce qui fait un peu sauter la ligne.' : 'La part qu\'elle prend grandit avec votre revenu.'} À ${z.to}, vous atteignez le prix le plus haut, ${max} par mois avant impôts${kids > 1 ? ` pour ${kids} enfants` : ''}, et il n'augmente plus.`,
+  },
+  'src.ris': { en: `UVCW: leefloon amounts, September 2026`, nl: `UVCW: bedragen leefloon, september 2026`, fr: `UVCW : montants du RIS, septembre 2026` },
+  'src.risRules': {
+    en: `Royal decree of 11 July 2002, art. 22, 34 and 35: what pay counts`,
+    nl: `KB van 11 juli 2002, art. 22, 34 en 35: welk loon meetelt`,
+    fr: `AR du 11 juillet 2002, art. 22, 34 et 35 : revenus pris en compte`,
+  },
+  'src.kid_vl': { en: `Vlaanderen.be: social supplement (Groeipakket)`, nl: `Vlaanderen.be: sociale toeslag (Groeipakket)`, fr: `Vlaanderen.be : supplément social (Groeipakket)` },
+  'src.kid_wal': { en: `Parentia: child benefit in Wallonia`, nl: `Parentia: kinderbijslag in Wallonië`, fr: `Parentia : allocations familiales en Wallonie` },
+  'src.kid_bru': { en: `Parentia: child benefit in Brussels`, nl: `Parentia: kinderbijslag in Brussel`, fr: `Parentia : allocations familiales à Bruxelles` },
+  'src.bim': { en: `RIZIV: income limits for higher refunds (BIM)`, nl: `RIZIV: inkomensgrenzen verhoogde tegemoetkoming`, fr: `INAMI : plafonds de l'intervention majorée (BIM)` },
+  'src.careVl': { en: `Opgroeien: crèche fee by income, August 2026`, nl: `Opgroeien: inkomenstarief, augustus 2026`, fr: `Opgroeien : tarif selon le revenu, août 2026` },
+  'src.careOne': { en: `ONE: parents' share of the crèche fee 2026`, nl: `ONE: ouderbijdrage crèche 2026`, fr: `ONE : participation financière des parents 2026` },
+  'src.careTax': { en: `Income Tax Code, art. 145/35: childcare`, nl: `WIB 92, art. 145/35: kinderoppas`, fr: `CIR 92, art. 145/35 : garde d'enfants` },
+  'ref.ben': {
+    en: { h: `8 · Benefits for low incomes`, li: [
+      `Leefloon, per month: at most <span class="num">€911.56</span> for each partner of a couple without children, <span class="num">€1 367.34</span> for a single person, <span class="num">€1 847.89</span> for a household with a child. Net pay comes off, except the first <span class="num">€321.99</span> of each wage and a small extra (€155 to €310 a year).`,
+      `Flanders, per child per month: <span class="num">€76.09</span> up to €42 020 of gross taxable income, <span class="num">€38.53</span> up to €49 024. With 3 children or more: <span class="num">€111.83</span>, then <span class="num">€88.01</span> up to €79 041.`,
+      `Wallonia: <span class="num">€71.15</span> up to €34 454 or with the BIM status, <span class="num">€32.34</span> up to €55 599. More with 3 children or more (€45.28, then €25.87) and for a single parent (€25.87).`,
+      `Brussels, children under 12: <span class="num">€51.74</span> for one child, <span class="num">€90.55</span> each for two, <span class="num">€142.30</span> each for three or more, up to €41 399. Then €32.34 each for two and €93.14 each for three or more, up to €60 096. Up to the first limit, a single parent gets a bit more from the second child on.`,
+      `Crèche, only if you turn it on: Flanders asks <span class="num">€6.68</span> to <span class="num">€37.06</span> a day by taxable income (€4.01 on a low income when every adult works at least half-time). ONE crèches in Wallonia and Brussels are free with the BIM status, then take 3.5% to 24% of net pay in slices, at most <span class="num">€46.84</span> a day.`,
+    ] },
+    nl: { h: `8 · Steun voor lage inkomens`, li: [
+      `Leefloon, per maand: hoogstens <span class="num">€ 911,56</span> voor elke partner van een koppel zonder kinderen, <span class="num">€ 1.367,34</span> voor een alleenstaande, <span class="num">€ 1.847,89</span> voor een gezin met een kind. Het nettoloon gaat eraf, behalve de eerste <span class="num">€ 321,99</span> van elk loon en een klein extraatje (€ 155 tot € 310 per jaar).`,
+      `Vlaanderen, per kind per maand: <span class="num">€ 76,09</span> tot € 42.020 bruto belastbaar inkomen, <span class="num">€ 38,53</span> tot € 49.024. Met 3 kinderen of meer: <span class="num">€ 111,83</span>, daarna <span class="num">€ 88,01</span> tot € 79.041.`,
+      `Wallonië: <span class="num">€ 71,15</span> tot € 34.454 of met de verhoogde tegemoetkoming (BIM), <span class="num">€ 32,34</span> tot € 55.599. Meer met 3 kinderen of meer (€ 45,28, daarna € 25,87) en voor een alleenstaande ouder (€ 25,87).`,
+      `Brussel, kinderen onder 12: <span class="num">€ 51,74</span> voor één kind, <span class="num">€ 90,55</span> per kind voor twee, <span class="num">€ 142,30</span> per kind voor drie of meer, tot € 41.399. Daarna € 32,34 per kind voor twee en € 93,14 per kind voor drie of meer, tot € 60.096. Tot de eerste grens krijgt een alleenstaande ouder iets meer vanaf het tweede kind.`,
+      `Crèche, alleen als je ze aanzet: Vlaanderen vraagt <span class="num">€ 6,68</span> tot <span class="num">€ 37,06</span> per dag volgens het belastbaar inkomen (€ 4,01 met een laag inkomen als elke volwassene minstens halftijds werkt). ONE-crèches in Wallonië en Brussel zijn gratis met de verhoogde tegemoetkoming, en nemen daarna 3,5% tot 24% van het nettoloon in schijven, hoogstens <span class="num">€ 46,84</span> per dag.`,
+    ] },
+    fr: { h: `8 · Aides aux bas revenus`, li: [
+      `Revenu d'intégration (RIS), par mois : au maximum <span class="num">911,56 €</span> pour chaque partenaire d'un couple sans enfant, <span class="num">1 367,34 €</span> pour une personne seule, <span class="num">1 847,89 €</span> pour un ménage avec enfant. Le salaire net est déduit, sauf les premiers <span class="num">321,99 €</span> de chaque salaire et un petit supplément (155 à 310 € par an).`,
+      `Flandre, par enfant et par mois : <span class="num">76,09 €</span> jusqu'à 42 020 € de revenu brut imposable, <span class="num">38,53 €</span> jusqu'à 49 024 €. Avec 3 enfants ou plus : <span class="num">111,83 €</span>, puis <span class="num">88,01 €</span> jusqu'à 79 041 €.`,
+      `Wallonie : <span class="num">71,15 €</span> jusqu'à 34 454 € ou avec le statut BIM, <span class="num">32,34 €</span> jusqu'à 55 599 €. Plus avec 3 enfants ou plus (45,28 €, puis 25,87 €) et pour un parent seul (25,87 €).`,
+      `Bruxelles, enfants de moins de 12 ans : <span class="num">51,74 €</span> pour un enfant, <span class="num">90,55 €</span> chacun pour deux, <span class="num">142,30 €</span> chacun pour trois ou plus, jusqu'à 41 399 €. Puis 32,34 € chacun pour deux et 93,14 € chacun pour trois ou plus, jusqu'à 60 096 €. Jusqu'à la première limite, un parent seul reçoit un peu plus dès le deuxième enfant.`,
+      `Crèche, seulement si vous l'activez : la Flandre demande <span class="num">6,68 €</span> à <span class="num">37,06 €</span> par jour selon le revenu imposable (4,01 € avec un petit revenu si chaque adulte travaille au moins à mi-temps). Les crèches ONE de Wallonie et de Bruxelles sont gratuites avec le statut BIM, puis prennent 3,5% à 24% du salaire net par tranches, au maximum <span class="num">46,84 €</span> par jour.`,
+    ] },
+  },
+  'gap.benSimple': {
+    en: `Benefits assume you ask for all of them, have no savings and no property, and have children born since 2020. Older children can fall under old amounts, and in Brussels children of 12 and over get about €13 a month more. The September 2026 amounts are used for the whole year.`,
+    nl: `De steun gaat ervan uit dat je alles aanvraagt, geen spaargeld en geen eigendom hebt, en kinderen hebt die sinds 2020 geboren zijn. Voor oudere kinderen kunnen oude bedragen gelden, en in Brussel krijgen kinderen vanaf 12 jaar zo'n € 13 per maand meer. De bedragen van september 2026 gelden hier voor het hele jaar.`,
+    fr: `Les aides supposent que vous les demandez toutes, sans épargne ni propriété, avec des enfants nés depuis 2020. Pour les plus âgés, d'anciens montants peuvent s'appliquer, et à Bruxelles les enfants de 12 ans et plus reçoivent environ 13 € par mois de plus. Les montants de septembre 2026 valent ici pour toute l'année.`,
+  },
+  'gap.benRis': {
+    en: `Leefloon: we spread your yearly net pay evenly over 12 months, and count €321.99 of each wage as free. That lasts 3 years at most, and only if you already got the leefloon when you started working. Without it the leefloon ends several hundred euros of gross pay earlier. We count the Flemish job bonus as income, because we found no rule that leaves it out. The €310 a year for families comes from a legal guide: the decree itself can also be read as €280. The government has approved a plan for a new rule that lets more pay count, but we found no sign that it is in force.`,
+    nl: `Leefloon: we spreiden je jaarlijkse nettoloon gelijk over 12 maanden, en laten € 321,99 van elk loon vrij. Dat duurt hoogstens 3 jaar, en alleen als je al een leefloon kreeg toen je begon te werken. Zonder die vrijstelling stopt het leefloon enkele honderden euro's brutoloon eerder. De Vlaamse jobbonus tellen we mee als inkomen, omdat we geen regel vonden die hem vrijstelt. De € 310 per jaar voor gezinnen komt uit een juridische gids: het besluit zelf kan ook als € 280 worden gelezen. De regering keurde een plan goed voor een nieuwe regel waarbij meer loon meetelt, maar we vonden geen teken dat die al geldt.`,
+    fr: `Revenu d'intégration : nous répartissons votre salaire net annuel sur 12 mois, et laissons 321,99 € de chaque salaire hors du calcul. Cela dure 3 ans au maximum, et seulement si vous receviez déjà cette aide en commençant à travailler. Sans cela, l'aide s'arrête plusieurs centaines d'euros de brut plus tôt. Nous comptons le jobbonus flamand comme un revenu, car nous n'avons trouvé aucune règle qui l'exclut. Les 310 € par an pour les familles viennent d'un guide juridique : l'arrêté lui-même peut aussi se lire 280 €. Le gouvernement a approuvé un projet de nouvelle règle qui compterait une plus grande part du salaire, mais nous n'avons trouvé aucun signe qu'elle s'applique déjà.`,
+  },
+  'gap.benCouple': {
+    en: `Couples without children: each partner has their own leefloon. We assume the free part of the wage stays free when only the other partner still gets it. That is not confirmed: if it stops, the leefloon ends about €320 net a month earlier. Benefits also count the pay of a partner you live with without a declaration. If you pick Single for the taxes in that case, turn the benefits off.`,
+    nl: `Koppels zonder kinderen: elke partner heeft een eigen leefloon. We gaan ervan uit dat het vrije deel van het loon vrij blijft als alleen de andere partner nog een leefloon krijgt. Dat is niet bevestigd: valt het weg, dan stopt het leefloon zo'n € 320 netto per maand eerder. De steun telt ook het loon mee van een partner met wie je zonder verklaring samenwoont. Kies je in dat geval Alleenstaand voor de belastingen, zet de steun dan uit.`,
+    fr: `Couples sans enfant : chaque partenaire a son propre revenu d'intégration. Nous supposons que la part libre du salaire reste libre quand seul l'autre partenaire touche encore l'aide. Ce n'est pas confirmé : si elle tombe, l'aide s'arrête environ 320 € nets par mois plus tôt. Les aides comptent aussi le salaire d'un partenaire avec qui vous vivez sans déclaration. Si vous choisissez Seul pour les impôts dans ce cas, désactivez les aides.`,
+  },
+  'gap.benTiming': {
+    en: `The child supplements look at your tax bill of about two years ago. We compare this year's pay with today's limits, so a real raise bites later. In Wallonia we assume you asked your health fund for the BIM status, which keeps the higher amount for longer. It isn't given by itself on a low wage, and many people never ask. If your income falls, ask for a new check.`,
+    nl: `De kindertoeslagen kijken naar je aanslagbiljet van ongeveer twee jaar geleden. Wij vergelijken het loon van dit jaar met de grenzen van nu, dus een echte opslag bijt later. In Wallonië gaan we ervan uit dat je de verhoogde tegemoetkoming (BIM) bij je ziekenfonds hebt aangevraagd, waardoor je het hoge bedrag langer houdt. Die komt niet vanzelf bij een laag loon, en velen vragen ze nooit aan. Daalt je inkomen, vraag dan een nieuwe controle.`,
+    fr: `Les suppléments pour enfants regardent votre avertissement fiscal d'il y a environ deux ans. Nous comparons le salaire de cette année aux limites d'aujourd'hui : une vraie hausse se fait donc sentir plus tard. En Wallonie, nous supposons que vous avez demandé le statut BIM à votre mutualité, qui garde le montant élevé plus longtemps. Il n'arrive pas tout seul avec un bas salaire, et beaucoup ne le demandent jamais. Si votre revenu baisse, demandez un nouvel examen.`,
+  },
+  'gap.benSelf': {
+    en: `Self-employed: the offices divide the net income of a sole trader by 0.8 to compare it with the limits. We found this for the child supplements and use it for the BIM status too. For a company director we compare the pay after social contributions, without the dividends. That is not confirmed.`,
+    nl: `Zelfstandigen: de diensten delen het netto-inkomen van een eenmanszaak door 0,8 om het met de grenzen te vergelijken. Dat vonden we voor de kindertoeslagen, en we gebruiken het ook voor de verhoogde tegemoetkoming. Voor een bedrijfsleider vergelijken we het loon na sociale bijdragen, zonder de dividenden. Dat is niet bevestigd.`,
+    fr: `Indépendants : les caisses divisent le revenu net d'une personne physique par 0,8 pour le comparer aux limites. Nous l'avons trouvé pour les suppléments pour enfants et l'utilisons aussi pour le statut BIM. Pour un dirigeant de société, nous comparons la rémunération après cotisations sociales, sans les dividendes. Ce n'est pas confirmé.`,
+  },
+  'gap.benCare': {
+    en: `Crèche: off until you turn it on. It covers crèches that charge by income (Opgroeien in Flanders, ONE in Wallonia and Brussels), not private ones with a fixed price or Dutch-speaking ones in Brussels. We use the rules for children who start in 2026, full-time. Your real ONE fee follows your pay slip of last November, and the Flemish one your last tax bill. In Flanders we use the lowest fee for working parents (€4.01 a day) up to €22 737 of taxable income.`,
+    nl: `Crèche: uit tot je ze aanzet. Het gaat om crèches die volgens inkomen rekenen (Opgroeien in Vlaanderen, ONE in Wallonië en Brussel), niet om privécrèches met een vaste prijs of Nederlandstalige crèches in Brussel. We gebruiken de regels voor kinderen die in 2026 beginnen, voltijds. De echte ONE-prijs volgt je loonfiche van november vorig jaar, de Vlaamse je laatste aanslagbiljet. In Vlaanderen rekenen we het laagste tarief voor werkende ouders (€ 4,01 per dag) tot € 22.737 belastbaar inkomen.`,
+    fr: `Crèche : désactivée tant que vous ne l'activez pas. Il s'agit des crèches au tarif selon le revenu (ONE en Wallonie et à Bruxelles, Opgroeien en Flandre), pas des crèches privées à prix fixe ni des crèches néerlandophones de Bruxelles. Nous utilisons les règles pour les enfants qui commencent en 2026, à temps plein. Votre vrai tarif ONE suit votre fiche de paie de novembre dernier, le tarif flamand votre dernier avertissement fiscal. En Flandre, nous appliquons le tarif le plus bas pour parents qui travaillent (4,01 € par jour) jusqu'à 22 737 € de revenu imposable.`,
+  },
+  'gap.benOut': {
+    en: `What a household would get if nobody worked (leefloon, unemployment benefit) isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte (leefloon, werkloosheidsuitkering) telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'un ménage toucherait si personne ne travaillait (revenu d'intégration, chômage) n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
+  },
+  'gap.benOther': {
+    en: `Other help stops or shrinks with pay too, and isn't in the figures. The BIM status also gives cheaper care and transport, up to about €28 055 of yearly gross taxable income for one person, plus €5 194 per extra person. Rent help in Flanders (at most about €188 a month + €31 per dependant), Brussels (€190 + €24 per child) and Wallonia (€125 + €20 per child) needs years on the social housing list or priority points, or a move to a better home. Social housing rent in Flanders is about 1/54 of your yearly income per month. School grants shrink with income. The cheaper social energy rate comes with the leefloon. People who were unemployed can get a top-up on part-time pay.`,
+    nl: `Ook andere steun stopt of krimpt als je loon stijgt, en zit niet in de cijfers. De verhoogde tegemoetkoming (BIM) geeft ook goedkopere zorg en vervoer, tot zo'n € 28.055 bruto belastbaar inkomen per jaar voor één persoon, plus € 5.194 per extra persoon. Huursteun in Vlaanderen (hoogstens zo'n € 188 per maand + € 31 per persoon ten laste), Brussel (€ 190 + € 24 per kind) en Wallonië (€ 125 + € 20 per kind) vraagt jaren op de wachtlijst voor een sociale woning of voorrangspunten, of een verhuis naar een betere woning. De huur van een sociale woning in Vlaanderen is per maand zo'n 1/54 van je jaarinkomen. Schooltoeslagen krimpen met het inkomen. Het sociaal energietarief komt met het leefloon. Wie werkloos was, kan een aanvulling op een deeltijds loon krijgen.`,
+    fr: `D'autres aides s'arrêtent ou baissent aussi avec le salaire, et ne sont pas dans les chiffres. Le statut BIM donne aussi des soins et des transports moins chers, jusqu'à environ 28 055 € de revenu brut imposable par an pour une personne, plus 5 194 € par personne en plus. L'aide au loyer en Flandre (au maximum environ 188 € par mois + 31 € par personne à charge), à Bruxelles (190 € + 24 € par enfant) et en Wallonie (125 € + 20 € par enfant) demande des années sur la liste du logement social ou des points de priorité, ou un déménagement vers un meilleur logement. Le loyer d'un logement social en Flandre vaut par mois environ 1/54 de votre revenu annuel. Les bourses scolaires baissent avec le revenu. Le tarif social de l'énergie vient avec le revenu d'intégration. Un ancien chômeur peut recevoir un complément à un salaire à temps partiel.`,
   },
   disclaimer: {
     en: `This is an estimate for orientation only. Your actual tax assessment decides.`,
@@ -637,12 +830,12 @@ window.TAX_STRINGS = {
     fr: `Jobbonus flamand : compté pour les salariés qui habitent en Flandre, avec les limites de la seconde moitié de 2026. Il est versé plus tard que votre salaire. La prime unique pour les salariés qui deviennent indépendants n'est pas comptée.`,
   },
   'gap.employer': { en: `Employer contributions: private-sector rates (19.88% basic + 5.12% wage moderation). Non-profits and public employers pay less. Discounts for hiring certain people (first employees, older workers) are left out.`, nl: `Werkgeversbijdragen: tarieven van de privésector (19,88% basis + 5,12% loonmatiging). Non-profitorganisaties en de overheid betalen minder. Kortingen voor het aanwerven van bepaalde mensen (eerste werknemers, oudere werknemers) zijn niet meegerekend.`, fr: `Cotisations patronales : taux du secteur privé (19,88% de base + 5,12% de modération salariale). Le non-marchand et le secteur public paient moins. Les réductions pour l'embauche de certaines personnes (premiers engagements, travailleurs âgés) ne sont pas prises en compte.` },
-  'gap.couple': { en: `Couples: we treat your partner's income as an employee salary with the same rules. Other income (self-employed, benefits, pension) is not covered.`, nl: `Koppels: we behandelen het inkomen van je partner als een werknemersloon met dezelfde regels. Ander inkomen (zelfstandige, uitkering, pensioen) zit er niet in.`, fr: `Couples : nous traitons le revenu de votre partenaire comme un salaire, avec les mêmes règles. Les autres revenus (indépendant, allocations, pension) ne sont pas couverts.` },
+  'gap.couple': { en: `Couples: we treat your partner's income as an employee salary with the same rules. Other income (self-employed, unemployment benefit, pension) is not covered.`, nl: `Koppels: we behandelen het inkomen van je partner als een werknemersloon met dezelfde regels. Ander inkomen (zelfstandige, uitkering, pensioen) zit er niet in.`, fr: `Couples : nous traitons le revenu de votre partenaire comme un salaire, avec les mêmes règles. Les autres revenus (indépendant, allocations, pension) ne sont pas couverts.` },
   'gap.minister': { en: `Ministers: pay at the March 2025 level (€254 434), taken from the Chamber's summary of the 3 February 2025 circular, not from the circular itself. Press reports say it is not indexed for the rest of the term. We charge no special social security contribution, but this is not confirmed. The government resigned on 12 December 2026 and handles current affairs.`, nl: `Ministers: loon op het peil van maart 2025 (€ 254.434), uit de samenvatting van de Kamer van de omzendbrief van 3 februari 2025, niet uit de omzendbrief zelf. Volgens de pers wordt het de rest van de legislatuur niet geïndexeerd. We rekenen geen bijzondere bijdrage sociale zekerheid aan, maar dat is niet bevestigd. De regering nam op 12 december 2026 ontslag en is in lopende zaken.`, fr: `Ministres : rémunération au niveau de mars 2025 (254 434 €), d'après le résumé par la Chambre de la circulaire du 3 février 2025, pas la circulaire elle-même. Selon la presse, elle n'est plus indexée pour le reste de la législature. Nous ne comptons pas de cotisation spéciale de sécurité sociale, mais ce n'est pas confirmé. Le gouvernement a démissionné le 12 décembre 2026 et gère les affaires courantes.` },
   'gap.mp': { en: `MPs: €107 888 a year, frozen since March 2025 for the rest of the term, without holiday pay and end-of-year bonus. The 28% extra for expenses is treated as untaxed.`, nl: `Kamerleden: € 107.888 per jaar, bevroren sinds maart 2025 voor de rest van de legislatuur, zonder vakantiegeld en eindejaarspremie. De 28% extra voor onkosten wordt als onbelast behandeld.`, fr: `Députés : 107 888 € par an, gelés depuis mars 2025 pour le reste de la législature, sans pécule de vacances ni prime de fin d'année. Les 28% en plus pour les frais sont traités comme non imposés.` },
   'gap.cumuleo': { en: `Public offices and company heads: 2024 totals declared to Cumuleo, all paid roles added up. Ranges come from roles declared only as "between X and Y". Part of the pay may be board fees or go through their own company.`, nl: `Openbare ambten en bedrijfsleiders: totalen van 2024 aangegeven bij Cumuleo, alle betaalde functies samen. De vorken komen van functies die alleen als "tussen X en Y" werden aangegeven. Een deel kan bestuurdersvergoedingen zijn of via hun eigen vennootschap lopen.`, fr: `Fonctions publiques et dirigeants : totaux 2024 déclarés à Cumuleo, toutes fonctions payées additionnées. Les fourchettes viennent de fonctions déclarées seulement comme « entre X et Y ». Une partie peut être des jetons de présence ou passer par leur propre société.` },
   'gap.wages': { en: `Typical pay: from Statbel's 2022 survey. Half of employees earned more than €3 728 a month, and the average was €4 076. Not updated since for price increases.`, nl: `Gangbare lonen: uit de enquête van Statbel van 2022. De helft van de werknemers verdiende meer dan € 3.728 per maand, en het gemiddelde was € 4.076. Sindsdien niet aangepast aan de prijsstijgingen.`, fr: `Salaires courants : tirés de l'enquête Statbel de 2022. La moitié des salariés gagnaient plus de 3 728 € par mois, et la moyenne était de 4 076 €. Pas mis à jour depuis pour la hausse des prix.` },
-  'gap.notIncl': { en: `Employer perks, personal tax cuts and the holiday pay rules for manual workers are left out: see What's not included below.`, nl: `Extraatjes van je werkgever, persoonlijke belastingvoordelen en de vakantiegeldregels voor arbeiders zijn niet meegerekend: zie Wat niet is meegerekend hieronder.`, fr: `Les avantages de l'employeur, les réductions d'impôt personnelles et les règles de pécule des ouvriers ne sont pas inclus : voir Ce qui n'est pas inclus plus bas.` },
+  'gap.notIncl': { en: `Employer perks, personal tax cuts, some benefits and the holiday pay rules for manual workers are left out: see What's not included below.`, nl: `Extraatjes van je werkgever, persoonlijke belastingvoordelen, een deel van de steun en de vakantiegeldregels voor arbeiders zijn niet meegerekend: zie Wat niet is meegerekend hieronder.`, fr: `Les avantages de l'employeur, les réductions d'impôt personnelles, certaines aides et les règles de pécule des ouvriers ne sont pas inclus : voir Ce qui n'est pas inclus plus bas.` },
   'gap.next': {
     en: `Already voted for later: the tax-free amount goes to €12 080 in 2027 and €15 600 by 2030, the marital quotient keeps shrinking, sole traders get a small extra deduction from 2027, and the special social security contribution becomes personal instead of per household from 2028. Not in the figures.`,
     nl: `Al gestemd voor later: de belastingvrije som gaat naar € 12.080 in 2027 en € 15.600 tegen 2030, het huwelijksquotiënt krimpt verder, eenmanszaken krijgen vanaf 2027 een kleine extra aftrek, en de bijzondere bijdrage sociale zekerheid wordt vanaf 2028 per persoon in plaats van per gezin berekend. Niet in de cijfers.`,

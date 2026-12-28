@@ -72,6 +72,8 @@ Give each fork its country, code, currency and `nextStep`, plus what is specific
 All 52 countries were reviewed in December 2026 (one agent per country, 10 at a time), for income year 2026. To do it again:
 
 - Give each agent its folder, this file, and what is specific to the country. It checks every figure against primary sources, then household, freelance, zones and `GAPS`.
+- **Look for what is absent, not only at the figures on the page.** Germany's Kinderzuschlag and Wohngeld sat under "What's not included" while they took 100% of a raise. For each country, list everything whose amount depends on pay: welfare top-ups, rent help, child supplements, daycare fees, health subsidies, tax credits that fade, income limits. Count it when it moves the chart by 5 points or drops by about 50 € a month, and can be worked out from pay, household, children, region and rent. Name it on the page when it can't.
+- Not counted: help with a waiting list or decided case by case, and what a household without any pay would get (see "Out-of-work benefits"). Help few people claim goes behind `rents: ['none', ...]` or an option that is off.
 - When an agent changes `communes.js` by hand, move the change into `update_communes.py` (or `QUIRKS` in `update_ch.py`) and check that a rebuild gives the same file. `US_LATE_LAWS`, `MX_ISN` and `LI_SOURCES` need a look every year.
 - Compulsory savings in your own name (housing fund, pension account) sit in no `ROW_DEFS` set: the page then leaves them out of every tax figure and names them apart in the raise sentence.
 - `shared/update_meta.py` also rewrites pages outside `tax/`: check `git status` after running it.
@@ -115,6 +117,8 @@ The inputs:
 - `urlFields`: `{ param: [stateKey, 'num'|'str'|'bool', allowed?] }` for those fields. Shared ones (salary, per, household, partner, kids, vat, vatrate, regime) are in the shell.
 - `factors` (months-paid options) and `factorDigits`; `regions`, `sizes` and `minRoles` (string keys rendered as `t('region.'+k)` etc.); `vatStandard` (a number, or `region => rate` when a region has its own).
 - `features`: `{ under3?, cadre?, pa?, partsHint? }` turn shell blocks on.
+- `benefits`: the `COMP_KEYS` that are benefits shrinking with pay. A country that counts none gives `noBenefits: '<gap key>'` instead, whose text says why. `tests/model.js` fails without one of the two.
+- `rents: ['none'?, 'low', 'mid', 'high', 'top']` (value `s.rent`, tip `rent`, labels in common strings) and `options: [{ key, show?(s) }]` (switches: value `s[key]`, label `opt.<key>`, tip `<key>`) appear under the benefits switch (`features.pa`, `s.pa`). Add them to `state` and `urlFields`. `showBenefits(s)` hides all of it where it changes nothing (Monaco residents). A commune from `parseCommunes` may carry `rent`: picking it sets `s.rent`, unless that is 'none'.
 - `currency` (ISO code, default `'EUR'`): the `eur`/`eur2` helpers and the input suffixes format with it. `nextStep` (default 100, local currency) is the "next" step on monthly gross.
 - `communes: false` drops the commune picker and skips `communes.js`. `local: null` drops the slider. An empty or missing `regions` or `sizes` hides that row.
 - `local`: `{ label, tip|null, digits, step, range(list, s) => [min, max], notDue(s), hideInMinister }`. This is the slider for the commune-dependent rate; its value is `s.local`.
@@ -211,7 +215,7 @@ The harness is `tests/run.js`. It serves the repo itself, so it needs no other s
 - `node strings.js [cc ...]` is the static half: every key the shells, `i18n.js` and the country modules can ask for (literal keys, and keys built from `regions`, `sizes`, `minRoles`, `REF_WAGES`, `ROW_DEFS`, `SRC`, `refKeys`, `POLITICIANS`, `SOURCES`, `fields`) must exist with en, nl and fr. Shell keys tied to a feature (`under3`, `pa`, communes, `local`) are only required when the country turns it on. It runs in a second, so run it yourself; `npm test` runs it before the browser checks.
 - Generic labels belong in `common.strings.js`; a country file only overrides them. `polAllow` was missing for every country that didn't define its own.
 
-- `node model.js [cc ...] [-v]` runs the model without a browser: NaN, `cost = net + parts`, zones that show nothing, jumps on the curve with no zone, missing strings, for every status, household and 0 or 2 children. `-v` prints each zone's numbers and a few nets. Runs in a second.
+- `node model.js [cc ...] [-v] [--variants]` runs the model without a browser (`--variants` also tries every region, rent level and switch, use it after touching benefits): NaN, `cost = net + parts`, zones that show nothing, jumps on the curve with no zone, missing strings, for every status, household and 0 or 2 children. `-v` prints each zone's numbers and a few nets. Runs in a second.
 - `strings.js` also checks the compare page: its literal keys and the ones it builds from its `v-for` lists, `MARKERS` and `COLS`, against `common.strings.js` and `compare/compare.strings.js`.
 - A full run (or `node run.js compare`) also opens `tax/compare/?c=be,fr,gb,us,jp` (5 rows, no NaN, both charts drawn) and switches gross/net/cost on `be` and `gb` (URL gets `basis=`, the amount changes and comes back).
 - With no country it runs every country in `COUNTRIES` that has a `salary.js`. `--shots` writes full-page screenshots to `tests/shots/` (git-ignored).

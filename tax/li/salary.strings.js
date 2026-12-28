@@ -15,7 +15,6 @@ window.TAX_STRINGS = {
     nl: `Gehuwden en geregistreerde partners worden samen belast, met schijven die dubbel zo breed zijn. Jouw deel is wat het koppel betaalt met jouw inkomen, min wat het zonder zou betalen.`,
     fr: `Les couples mariés et les partenaires enregistrés sont imposés ensemble, avec des tranches deux fois plus larges. Votre part, c'est ce que le couple paie avec votre revenu, moins ce qu'il paierait sans.`,
   },
-  includePa: { en: `Count child allowance (Kinderzulage)`, nl: `Kinderbijslag (Kinderzulage) meetellen`, fr: `Compter les allocations familiales (Kinderzulage)` },
   commune: { en: `Municipality (Gemeinde)`, nl: `Gemeente (Gemeinde)`, fr: `Commune (Gemeinde)` },
   searchCommune: { en: `Search a municipality`, nl: `Zoek een gemeente`, fr: `Rechercher une commune` },
   searchN: { en: n => `Search ${n} municipalities`, nl: n => `Zoek in ${n} gemeenten`, fr: n => `Rechercher parmi ${n} communes` },
@@ -155,6 +154,81 @@ window.TAX_STRINGS = {
     nl: (z, top, r) => `Tot ${top} omzet per jaar mag je ${r} kosten aftrekken zonder bewijs. Eén frank meer en je moet een echte boekhouding voeren en je kosten bewijzen. Deze pagina gaat ervan uit dat je er geen hebt, dus dan betaal je ineens bijdragen, en inkomstenbelasting als je die verschuldigd bent, op je hele omzet.`,
     fr: (z, top, r) => `Jusqu'à ${top} de chiffre d'affaires par an, vous pouvez déduire ${r} de frais sans justificatifs. Un franc de plus et vous devez tenir une vraie comptabilité et prouver vos frais. Cette page suppose que vous n'en avez pas : les cotisations, et l'impôt si vous en devez, portent alors d'un coup sur tout le chiffre d'affaires.`,
   },
+  'zone.sh': {
+    en: `Assistance shrinks`,
+    nl: `Bijstand krimpt`,
+    fr: `L'aide sociale baisse`,
+  },
+  'zoneTitle.sh': {
+    en: z => `Why does a raise bring almost nothing up to ${z.to}?`,
+    nl: z => `Waarom levert opslag bijna niets op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse ne rapporte-t-elle presque rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.sh': {
+    en: z => `Below ${z.to}${z.per}, pay isn't enough for food, rent and health insurance, so social assistance pays the rest. Every extra franc you take home is a franc less from assistance. Working more hours does bring an extra, up to CHF 400 a month for a full-time job, but a raise for the same hours doesn't.`,
+    nl: z => `Onder ${z.to}${z.per} is het loon te laag voor eten, huur en ziekteverzekering, dus betaalt de bijstand de rest. Elke extra frank die je overhoudt, is een frank minder bijstand. Meer uren werken levert wel een toeslag op, tot CHF 400 per maand voor een voltijdse baan, maar opslag voor dezelfde uren niet.`,
+    fr: z => `Sous ${z.to}${z.per}, le salaire ne suffit pas pour la nourriture, le loyer et l'assurance maladie : l'aide sociale paie le reste. Chaque franc net en plus, c'est un franc d'aide en moins. Travailler plus d'heures donne un supplément, jusqu'à CHF 400 par mois à plein temps, mais une hausse à horaire égal n'en donne pas.`,
+  },
+  'zone.shEnd': {
+    en: `Assistance stops`,
+    nl: `Bijstand stopt`,
+    fr: `Fin de l'aide sociale`,
+  },
+  'zoneTitle.shEnd': {
+    en: z => `What do you lose at ${z.from}?`,
+    nl: z => `Wat verlies je bij ${z.from}?`,
+    fr: z => `Que perd-on à ${z.from} ?`,
+  },
+  'zoneBody.shEnd': {
+    en: (z, v) => `From here your household can live without assistance. The extra that assistance pays to people who work stops too: ${v} a year, all at once.`,
+    nl: (z, v) => `Vanaf hier kan je gezin zonder bijstand leven. Ook de toeslag die de bijstand aan werkenden betaalt, stopt dan: ${v} per jaar, in één keer.`,
+    fr: (z, v) => `À partir d'ici, le foyer peut vivre sans aide sociale. Le supplément qu'elle verse aux personnes qui travaillent s'arrête aussi : ${v} par an, d'un coup.`,
+  },
+  'zone.mb': {
+    en: `Rent help drops in steps`,
+    nl: `Huursteun daalt in stappen`,
+    fr: `L'aide au loyer baisse par paliers`,
+  },
+  'zoneTitle.mb': {
+    en: z => `Why the spikes up to ${z.to}?`,
+    nl: z => `Waarom de pieken tot ${z.to}?`,
+    fr: z => `Pourquoi les pics jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.mb': {
+    en: (z, step, two) => `Families with children get help with the rent. The amount depends on the household's gross income and drops each time that income passes another ${step} a year. The raise that crosses a line costs more than CHF 100 a month in rent help, so you can end up with less. Between two lines you keep a normal share.${two ? ' Your partner\'s pay counts too.' : ''}`,
+    nl: (z, step, two) => `Gezinnen met kinderen krijgen huursteun. Het bedrag hangt af van het bruto-inkomen van het gezin en daalt telkens als dat inkomen nog eens ${step} per jaar stijgt. De opslag die een grens overschrijdt, kost meer dan CHF 100 huursteun per maand, dus soms hou je minder over. Tussen twee grenzen hou je een normaal deel.${two ? ' Het loon van je partner telt ook mee.' : ''}`,
+    fr: (z, step, two) => `Les familles avec enfants reçoivent une aide au loyer. Le montant dépend du revenu brut du foyer et baisse chaque fois que ce revenu augmente de ${step} par an. La hausse qui franchit une limite coûte plus de CHF 100 d'aide par mois : on peut finir avec moins. Entre deux limites, vous gardez une part normale.${two ? ' Le salaire de votre partenaire compte aussi.' : ''}`,
+  },
+  'zone.mbEnd': {
+    en: `Rent help stops`,
+    nl: `Huursteun stopt`,
+    fr: `Fin de l'aide au loyer`,
+  },
+  'zoneTitle.mbEnd': {
+    en: z => `Why can earning more leave you with less at ${z.from}?`,
+    nl: z => `Waarom hou je bij ${z.from} minder over als je meer verdient?`,
+    fr: z => `Pourquoi gagner plus laisse-t-il moins à ${z.from} ?`,
+  },
+  'zoneBody.mbEnd': {
+    en: (z, v) => `This is the income limit for rent help. Past it your family gets nothing, and loses ${v} a year at once.`,
+    nl: (z, v) => `Dit is de inkomensgrens voor de huursteun. Erboven krijgt je gezin niets meer, en verliest het in één keer ${v} per jaar.`,
+    fr: (z, v) => `C'est la limite de revenu de l'aide au loyer. Au-delà, votre famille ne reçoit plus rien et perd ${v} par an d'un coup.`,
+  },
+  'zone.pv': {
+    en: `Premium help shrinks`,
+    nl: `Premiesteun krimpt`,
+    fr: `L'aide maladie baisse`,
+  },
+  'zoneTitle.pv': {
+    en: z => `Why does a raise cost a bit more up to ${z.to}?`,
+    nl: z => `Waarom kost opslag iets meer tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle un peu plus jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.pv': {
+    en: (z, v) => `The state pays back part of your health premium: 70% at a low income, falling to 15% just before ${z.to}${z.per}. So each raise costs you a little of that help. At the limit the last ${v} a year goes at once.`,
+    nl: (z, v) => `De staat betaalt een deel van je ziektepremie terug: 70% bij een laag inkomen, dalend tot 15% net voor ${z.to}${z.per}. Elke opslag kost je dus een beetje steun. Aan de grens valt de laatste ${v} per jaar in één keer weg.`,
+    fr: (z, v) => `L'État rembourse une partie de votre prime maladie : 70% à bas revenu, puis de moins en moins, jusqu'à 15% juste avant ${z.to}${z.per}. Chaque hausse vous coûte donc un peu de cette aide. À la limite, les derniers ${v} par an disparaissent d'un coup.`,
+  },
   'zone.taxStart': {
     en: `Income tax starts`,
     nl: `Inkomstenbelasting begint`,
@@ -278,9 +352,9 @@ window.TAX_STRINGS = {
     fr: (g, lim) => `Votre revenu : ${g} par an. Limite : ${lim}.`,
   },
   'f.tip.net': {
-    en: calc => `What is left for you over the year${calc}. That's turnover − contributions − income tax + child allowance (if counted). You still have to pay your health insurance out of it, in full.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Dat is omzet − bijdragen − inkomstenbelasting + kinderbijslag (als die meetelt). Je ziekteverzekering moet je daar nog volledig zelf van betalen.`,
-    fr: calc => `Ce qu'il vous reste sur l'année${calc}. C'est le chiffre d'affaires − les cotisations − l'impôt sur le revenu + les allocations familiales (si comptées). Vous devez encore en payer toute votre assurance maladie.`,
+    en: calc => `What is left for you over the year${calc}. That's turnover − contributions − income tax + child allowance and benefits (if counted). You still have to pay your health insurance out of it, in full.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Dat is omzet − bijdragen − inkomstenbelasting + kinderbijslag en steun (als die meetellen). Je ziekteverzekering moet je daar nog volledig zelf van betalen.`,
+    fr: calc => `Ce qu'il vous reste sur l'année${calc}. C'est le chiffre d'affaires − les cotisations − l'impôt sur le revenu + les allocations familiales et les aides (si comptées). Vous devez encore en payer toute votre assurance maladie.`,
   },
   'f.tip.yoursNoVat': {
     en: `What you keep.`,
@@ -326,10 +400,80 @@ window.TAX_STRINGS = {
     nl: `Gehuwden en geregistreerde partners worden samen belast. Elke schijf is dubbel zo breed als voor een alleenstaande, dus de eerste CHF 31.710 is belastingvrij. Met één inkomen gebruikt het koppel die hele dubbele breedte en betaalt het duidelijk minder. Met twee gelijkaardige inkomens betaalt het koppel ongeveer wat twee alleenstaanden zouden betalen. Je kunt vragen om apart belast te worden, voor minstens vijf jaar, maar dat levert zelden iets op. Ongehuwde koppels doen elk een eigen aangifte.`,
     fr: `Les époux et partenaires enregistrés sont imposés ensemble. Chaque tranche est deux fois plus large que pour une personne seule : les premiers CHF 31 710 sont donc exonérés. Avec un seul revenu, le couple profite de toute cette largeur et paie nettement moins. Avec deux revenus proches, il paie à peu près comme deux personnes seules. Vous pouvez demander une imposition séparée, pour cinq ans au moins, mais c'est rarement avantageux. Les couples non mariés font chacun leur déclaration.`,
   },
-  'tip.kzToggle': {
-    en: `The family fund pays a child allowance for every child of a resident, whatever you earn. It stays the same when your pay changes. So it lowers your overall tax rate, but not the tax on each extra franc you earn.`,
-    nl: `Het gezinsfonds betaalt kinderbijslag voor elk kind van een inwoner, wat je ook verdient. Het bedrag blijft gelijk als je loon verandert. Het verlaagt dus je totale belastingdruk, maar niet de belasting op elke extra frank die je verdient.`,
-    fr: `La caisse familiale verse une allocation pour chaque enfant d'un résident, quel que soit votre salaire. Elle ne change pas avec votre paie. Elle baisse donc votre taux d'imposition global, mais pas l'impôt sur chaque franc gagné en plus.`,
+  'tip.paToggle': {
+    en: `Counts the rent help for families (Mietbeiträge), the help with the health premium (Prämienverbilligung) and social assistance (Sozialhilfe). They shrink when you earn more, so they work like a tax. It also counts the child allowance, which is the same whatever you earn. Turn it off if you don't get these, for example because you have savings.`,
+    nl: `Telt de huursteun voor gezinnen (Mietbeiträge), de steun voor de ziektepremie (Prämienverbilligung) en de bijstand (Sozialhilfe) mee. Ze krimpen als je meer verdient, dus ze werken als een belasting. Het telt ook de kinderbijslag mee, die gelijk blijft wat je ook verdient. Zet het uit als je ze niet krijgt, bijvoorbeeld omdat je spaargeld hebt.`,
+    fr: `Compte l'aide au loyer pour les familles (Mietbeiträge), l'aide pour la prime maladie (Prämienverbilligung) et l'aide sociale (Sozialhilfe). Elles baissent quand vous gagnez plus et agissent donc comme un impôt. Compte aussi les allocations familiales, qui ne dépendent pas du salaire. Désactivez si vous n'y avez pas droit, par exemple parce que vous avez de l'épargne.`,
+  },
+  'tip.rent': {
+    en: rent => `Only used for the benefits. We assume a rent of ${rent} a month for your household, charges included. Social assistance pays the rent as long as it is normal for the place. Rent help for families pays at most 75% of it.`,
+    nl: rent => `Alleen gebruikt voor de steun. We gaan uit van een huur van ${rent} per maand voor je gezin, kosten inbegrepen. De bijstand betaalt de huur zolang die normaal is voor de plaats. De huursteun voor gezinnen betaalt er hoogstens 75% van.`,
+    fr: rent => `Utilisé seulement pour les aides. Nous supposons un loyer de ${rent} par mois pour votre foyer, charges comprises. L'aide sociale paie le loyer tant qu'il est normal pour l'endroit. L'aide au loyer des familles en paie au plus 75%.`,
+  },
+  'comp.ben': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  'benReceived': {
+    en: `+ Benefits for low incomes, paid to the household`,
+    nl: `+ Steun voor lage inkomens, betaald aan het gezin`,
+    fr: `+ Aides aux bas revenus, versées au foyer`,
+  },
+  'benLost': {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  'ben.mb': {
+    en: `Rent help (Mietbeitrag)`,
+    nl: `Huursteun (Mietbeitrag)`,
+    fr: `Aide au loyer (Mietbeitrag)`,
+  },
+  'ben.pv': {
+    en: `Help with the health premium`,
+    nl: `Steun voor de ziektepremie`,
+    fr: `Aide pour la prime maladie`,
+  },
+  'ben.sh': {
+    en: `Social assistance (Sozialhilfe)`,
+    nl: `Bijstand (Sozialhilfe)`,
+    fr: `Aide sociale (Sozialhilfe)`,
+  },
+  'tip.ben': {
+    en: `Three payments from the state. Families with children get help with the rent up to an income limit. People with a modest income get back part of their health premium. If pay, child allowance and those two are still not enough to live on, social assistance pays the rest.`,
+    nl: `Drie betalingen van de staat. Gezinnen met kinderen krijgen huursteun tot een inkomensgrens. Mensen met een bescheiden inkomen krijgen een deel van hun ziektepremie terug. Zijn loon, kinderbijslag en die twee nog te weinig om van te leven, dan betaalt de bijstand de rest.`,
+    fr: `Trois aides de l'État. Les familles avec enfants reçoivent une aide au loyer jusqu'à une limite de revenu. Les revenus modestes récupèrent une partie de leur prime maladie. Si le salaire, les allocations familiales et ces deux aides ne suffisent pas pour vivre, l'aide sociale paie le reste.`,
+  },
+  'tip.benM': {
+    en: `Worked out for a tenant with no savings who has lived in Liechtenstein for at least a year, with the average health premium. You have to apply for each of them.`,
+    nl: `Berekend voor een huurder zonder spaargeld die al minstens een jaar in Liechtenstein woont, met de gemiddelde ziektepremie. Je moet elk ervan zelf aanvragen.`,
+    fr: `Calculé pour un locataire sans épargne qui vit au Liechtenstein depuis au moins un an, avec la prime maladie moyenne. Il faut demander chacune de ces aides.`,
+  },
+  'tip.benNeed': {
+    en: `What the household needs, per month`,
+    nl: `Wat het gezin nodig heeft, per maand`,
+    fr: `Besoins du foyer, par mois`,
+  },
+  'tip.benCounted': {
+    en: `Pay and child allowance that count`,
+    nl: `Loon en kinderbijslag die meetellen`,
+    fr: `Salaire et allocations pris en compte`,
+  },
+  'tip.benMonth': {
+    en: `Benefits per month`,
+    nl: `Steun per maand`,
+    fr: `Aides par mois`,
+  },
+  'tip.benWithout': {
+    en: `What the household would get without your pay`,
+    nl: `Wat het gezin zonder jouw loon zou krijgen`,
+    fr: `Ce que le foyer toucherait sans votre salaire`,
+  },
+  'tip.benYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
   },
   'tip.localRule': {
     en: `Each municipality adds its own tax on top of the national income tax. Its council sets it every year, between 150% and 250% of the national tax. For 2026 all 11 municipalities are at the minimum, 150%. You can set another rate here.`,
@@ -438,9 +582,9 @@ window.TAX_STRINGS = {
     fr: `En réalité, certaines choses ont moins de TVA : 2,6% sur l'alimentation, les livres et les médicaments, 3,8% sur l'hôtellerie, et rien sur le loyer. Nous l'ignorons, la TVA réelle que vous payez est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. That's gross pay − contributions − income tax + child allowance (if counted) + your employer's health insurance contribution.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Dat is brutoloon − bijdragen − inkomstenbelasting + kinderbijslag (als die meetelt) + de bijdrage van je werkgever voor de ziekteverzekering.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est le brut − les cotisations − l'impôt sur le revenu + les allocations familiales (si comptées) + la contribution de votre employeur à l'assurance maladie.`,
+    en: calc => `What reaches your bank account over the year${calc}. That's gross pay − contributions − income tax + child allowance and benefits (if counted) + your employer's health insurance contribution.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Dat is brutoloon − bijdragen − inkomstenbelasting + kinderbijslag en steun (als die meetellen) + de bijdrage van je werkgever voor de ziekteverzekering.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est le brut − les cotisations − l'impôt sur le revenu + les allocations familiales et les aides (si comptées) + la contribution de votre employeur à l'assurance maladie.`,
   },
 
   // Rules used
@@ -553,45 +697,62 @@ window.TAX_STRINGS = {
       `<span class="num">CHF 310</span> par mois par enfant, CHF 360 dès 10 ans ou pour chaque enfant dès le troisième. Les parents seuls touchent CHF 120 de plus par enfant. Pas d'impôt dessus.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `7 · Benefits for low incomes`, li: [
+      `Rent help for families with children, a month: from <span class="num">CHF 806</span> (2 people) to <span class="num">CHF 1,379</span> (6 or more) up to <span class="num">CHF 37,135</span> of gross income a year, less for every <span class="num">CHF 5,305</span> more. It stops above <span class="num">CHF 58,355</span> for 2 people, <span class="num">CHF 68,965</span> for 3, <span class="num">CHF 74,270</span> for 4, <span class="num">CHF 79,575</span> for 5 and <span class="num">CHF 84,880</span> for 6. Child allowance counts as income.`,
+      `Health premium: the state pays <span class="num">70%</span> of your own part up to <span class="num">CHF 26,000</span> of gross income a year (<span class="num">CHF 37,000</span> for a couple), falling to <span class="num">15%</span> at <span class="num">CHF 65,000</span> (<span class="num">CHF 77,000</span>). Nothing above.`,
+      `Social assistance: <span class="num">CHF 1,186</span> a month for one person, <span class="num">CHF 1,815</span> for two, <span class="num">CHF 2,206</span> for three, <span class="num">CHF 2,538</span> for four, + rent, + your part of the health premium, minus net pay and child allowance. Up to <span class="num">CHF 400</span> extra for a full-time job, <span class="num">CHF 700</span> per household.`,
+    ] },
+    nl: { h: `7 · Steun voor lage inkomens`, li: [
+      `Huursteun voor gezinnen met kinderen, per maand: van <span class="num">CHF 806</span> (2 personen) tot <span class="num">CHF 1.379</span> (6 of meer) tot <span class="num">CHF 37.135</span> bruto-inkomen per jaar, minder per <span class="num">CHF 5.305</span> extra. Ze stopt boven <span class="num">CHF 58.355</span> voor 2 personen, <span class="num">CHF 68.965</span> voor 3, <span class="num">CHF 74.270</span> voor 4, <span class="num">CHF 79.575</span> voor 5 en <span class="num">CHF 84.880</span> voor 6. Kinderbijslag telt als inkomen.`,
+      `Ziektepremie: de staat betaalt <span class="num">70%</span> van je eigen deel tot <span class="num">CHF 26.000</span> bruto-inkomen per jaar (<span class="num">CHF 37.000</span> voor een koppel), dalend tot <span class="num">15%</span> bij <span class="num">CHF 65.000</span> (<span class="num">CHF 77.000</span>). Daarboven niets.`,
+      `Bijstand: <span class="num">CHF 1.186</span> per maand voor één persoon, <span class="num">CHF 1.815</span> voor twee, <span class="num">CHF 2.206</span> voor drie, <span class="num">CHF 2.538</span> voor vier, + huur, + jouw deel van de ziektepremie, min nettoloon en kinderbijslag. Tot <span class="num">CHF 400</span> extra voor een voltijdse baan, <span class="num">CHF 700</span> per gezin.`,
+    ] },
+    fr: { h: `7 · Aides aux bas revenus`, li: [
+      `Aide au loyer pour les familles avec enfants, par mois : de <span class="num">CHF 806</span> (2 personnes) à <span class="num">CHF 1 379</span> (6 ou plus) jusqu'à <span class="num">CHF 37 135</span> de revenu brut par an, moins pour chaque tranche de <span class="num">CHF 5 305</span> en plus. Elle s'arrête au-dessus de <span class="num">CHF 58 355</span> pour 2 personnes, <span class="num">CHF 68 965</span> pour 3, <span class="num">CHF 74 270</span> pour 4, <span class="num">CHF 79 575</span> pour 5 et <span class="num">CHF 84 880</span> pour 6. Les allocations familiales comptent comme revenu.`,
+      `Prime maladie : l'État paie <span class="num">70%</span> de votre part jusqu'à <span class="num">CHF 26 000</span> de revenu brut par an (<span class="num">CHF 37 000</span> pour un couple), puis de moins en moins, jusqu'à <span class="num">15%</span> à <span class="num">CHF 65 000</span> (<span class="num">CHF 77 000</span>). Rien au-delà.`,
+      `Aide sociale : <span class="num">CHF 1 186</span> par mois pour une personne, <span class="num">CHF 1 815</span> pour deux, <span class="num">CHF 2 206</span> pour trois, <span class="num">CHF 2 538</span> pour quatre, + loyer, + votre part de la prime maladie, moins le salaire net et les allocations familiales. Jusqu'à <span class="num">CHF 400</span> de plus pour un plein temps, <span class="num">CHF 700</span> par foyer.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `Standard rate <span class="num">8.1%</span>, the same as in Switzerland because the two countries share a customs union. We apply it as if you spent all your net pay.`,
       `The VAT hidden in a price = price × r / (100 + r). At 8.1%, that's <span class="num">7.49%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">8,1%</span>, hetzelfde als in Zwitserland omdat beide landen een douane-unie hebben. We passen het toe alsof je je hele nettoloon uitgeeft.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 8,1% is dat <span class="num">7,49%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">8,1%</span>, le même qu'en Suisse car les deux pays partagent une union douanière. Nous l'appliquons comme si vous dépensiez tout votre salaire net.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 8,1%, cela fait <span class="num">7,49%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Government`, li: [
+    en: { h: `9 · Government`, li: [
       `Head of government <span class="num">CHF 334,020</span> a year, deputy CHF 315,010, councillors <span class="num">CHF 294,640</span>, government secretary CHF 275,630 (each a percentage of the highest civil service salary, class 20).`,
       `Taxed and insured like normal pay. Members of parliament (Landtag) are paid per meeting plus CHF 25,000 for expenses, so they are not shown.`,
     ] },
-    nl: { h: `8 · Regering`, li: [
+    nl: { h: `9 · Regering`, li: [
       `Regeringsleider <span class="num">CHF 334.020</span> per jaar, vicepremier CHF 315.010, regeringsraden <span class="num">CHF 294.640</span>, regeringssecretaris CHF 275.630 (elk een percentage van het hoogste overheidsloon, klasse 20).`,
       `Belast en verzekerd als een gewoon loon. Parlementsleden (Landtag) krijgen een vergoeding per zitting plus CHF 25.000 voor onkosten, dus ze staan er niet op.`,
     ] },
-    fr: { h: `8 · Gouvernement`, li: [
+    fr: { h: `9 · Gouvernement`, li: [
       `Chef du gouvernement <span class="num">CHF 334 020</span> par an, suppléant CHF 315 010, conseillers <span class="num">CHF 294 640</span>, secrétaire du gouvernement CHF 275 630 (chacun un pourcentage du plus haut salaire de la fonction publique, classe 20).`,
       `Imposés et assurés comme un salaire normal. Les députés (Landtag) sont payés par séance plus CHF 25 000 de frais, ils ne figurent donc pas ici.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Health insurance (required, about CHF 361 a month for an adult), insurance for accidents outside work and for sick pay, pension death and disability cover, savings and property (taxed as if they earned 4% a year, added to income), extra work costs, and cross-border workers, who pay 4% taken at source plus 150% instead.`,
+      `Health insurance (required, about CHF 361 a month for an adult; the state's help with it is counted), insurance for accidents outside work and for sick pay, pension death and disability cover, savings and property (taxed as if they earned 4% a year, added to income), extra work costs, and cross-border workers, who pay 4% taken at source plus 150% instead.`,
       `Amounts are the final tax for the year, smoothed out: the tax office rounds taxable income down to the nearest CHF 10. There is no legal minimum wage, so none is shown.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Ziekteverzekering (verplicht, ongeveer CHF 361 per maand voor een volwassene), verzekering voor ongevallen buiten het werk en voor loon bij ziekte, dekking bij overlijden en invaliditeit in het pensioen, spaargeld en bezit (belast alsof ze 4% per jaar opbrengen, bij het inkomen geteld), extra beroepskosten, en grensarbeiders, die in de plaats 4% aan de bron plus 150% betalen.`,
+      `Ziekteverzekering (verplicht, ongeveer CHF 361 per maand voor een volwassene; de steun van de staat telt wel mee), verzekering voor ongevallen buiten het werk en voor loon bij ziekte, dekking bij overlijden en invaliditeit in het pensioen, spaargeld en bezit (belast alsof ze 4% per jaar opbrengen, bij het inkomen geteld), extra beroepskosten, en grensarbeiders, die in de plaats 4% aan de bron plus 150% betalen.`,
       `De bedragen zijn de uiteindelijke belasting voor het jaar, afgevlakt: de belastingdienst rondt het belastbaar inkomen af naar beneden op CHF 10. Er is geen wettelijk minimumloon, dus er wordt er geen getoond.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `L'assurance maladie (obligatoire, environ CHF 361 par mois pour un adulte), l'assurance accidents hors travail et perte de salaire en cas de maladie, la couverture décès et invalidité de la caisse de pension, l'épargne et les biens (imposés comme s'ils rapportaient 4% par an, ajoutés au revenu), les frais de travail en plus, et les frontaliers, qui paient à la place 4% retenus à la source plus 150%.`,
+      `L'assurance maladie (obligatoire, environ CHF 361 par mois pour un adulte ; l'aide de l'État pour la payer est comptée), l'assurance accidents hors travail et perte de salaire en cas de maladie, la couverture décès et invalidité de la caisse de pension, l'épargne et les biens (imposés comme s'ils rapportaient 4% par an, ajoutés au revenu), les frais de travail en plus, et les frontaliers, qui paient à la place 4% retenus à la source plus 150%.`,
       `Les montants sont l'impôt final de l'année, lissé : le fisc arrondit le revenu imposable aux CHF 10 inférieurs. Il n'y a pas de salaire minimum légal, aucun n'est donc affiché.`,
     ] },
   },
@@ -616,6 +777,9 @@ window.TAX_STRINGS = {
     fr: `Gouvernement : rapport 64/2026 sur l'assurance maladie (part employeur)`,
   },
   'src.bpvg': { en: `Occupational Pensions Act (BPVG)`, nl: `Wet op het bedrijfspensioen (BPVG)`, fr: `Loi sur la prévoyance professionnelle (BPVG)` },
+  'src.mbg': { en: `Rent help: income limits and amounts since 2024`, nl: `Huursteun: inkomensgrenzen en bedragen sinds 2024`, fr: `Aide au loyer : limites et montants depuis 2024` },
+  'src.pv': { en: `Health insurance law (KVG), Art. 24b`, nl: `Wet op de ziekteverzekering (KVG), art. 24b`, fr: `Loi sur l'assurance maladie (KVG), art. 24b` },
+  'src.shv': { en: `Social assistance rules (SHV)`, nl: `Regels voor de bijstand (SHV)`, fr: `Règles de l'aide sociale (SHV)` },
   'src.fak': {
     en: `Family Allowances Act (FZEG)`,
     nl: `Wet op de gezinsbijslag (FZEG)`,
@@ -680,6 +844,36 @@ window.TAX_STRINGS = {
     en: `For a couple, we count half of the child allowance as yours, no matter which of you actually gets it.`,
     nl: `Voor een koppel tellen we de helft van de kinderbijslag als de jouwe, wie van jullie hem ook echt krijgt.`,
     fr: `Pour un couple, nous comptons la moitié de l'allocation pour vous, quel que soit celui de vous deux qui la reçoit.`,
+  },
+  'gap.benSimple': {
+    en: `Benefits: worked out for a tenant with no savings who has lived here for at least a year, with children under 16. Savings count as income for rent help and premium help, and have to be used up first for social assistance. Not everyone who can get them applies. Premium help follows last year's pay; we use this year's.`,
+    nl: `Steun: berekend voor een huurder zonder spaargeld die hier al minstens een jaar woont, met kinderen onder 16. Spaargeld telt als inkomen voor de huursteun en de premiesteun, en moet voor de bijstand eerst op. Niet iedereen die er recht op heeft, vraagt ze aan. De premiesteun volgt het loon van vorig jaar; wij gebruiken dat van dit jaar.`,
+    fr: `Aides : calculées pour un locataire sans épargne qui vit ici depuis au moins un an, avec des enfants de moins de 16 ans. L'épargne compte comme un revenu pour l'aide au loyer et l'aide maladie, et doit d'abord être utilisée pour l'aide sociale. Tous les ayants droit ne les demandent pas. L'aide maladie suit le salaire de l'an dernier ; nous prenons celui de cette année.`,
+  },
+  'gap.benRent': {
+    en: `The rents are our own guess: we found no official list of the rents social assistance accepts. A higher rent moves the end of the assistance zone up.`,
+    nl: `De huurbedragen zijn onze eigen schatting: we vonden geen officiële lijst van de huren die de bijstand aanvaardt. Een hogere huur schuift het einde van de bijstandszone op.`,
+    fr: `Les loyers sont notre estimation : nous n'avons pas trouvé de liste officielle des loyers acceptés par l'aide sociale. Un loyer plus élevé repousse la fin de la zone d'aide sociale.`,
+  },
+  'gap.benPv': {
+    en: `The state also pays back 15% to 70% of what you pay yourself for care, from CHF 500 a year. That depends on how often you need care, so it isn't counted.`,
+    nl: `De staat betaalt ook 15% tot 70% terug van wat je zelf voor zorg betaalt, vanaf CHF 500 per jaar. Dat hangt af van hoeveel zorg je nodig hebt, dus het telt niet mee.`,
+    fr: `L'État rembourse aussi 15% à 70% de ce que vous payez vous-même pour les soins, à partir de CHF 500 par an. Cela dépend de vos besoins de soins, ce n'est donc pas compté.`,
+  },
+  'gap.benSh': {
+    en: `Social assistance: the amounts are those of 15 October 2026; we didn't check the ones before. The extra for people who work is a "can", not a right. We count CHF 4,000 a month or more as a full-time job.`,
+    nl: `Bijstand: de bedragen zijn die van 15 oktober 2026; de eerdere hebben we niet nagekeken. De toeslag voor werkenden is een mogelijkheid, geen recht. We tellen CHF 4.000 per maand of meer als voltijds werk.`,
+    fr: `Aide sociale : les montants sont ceux du 15 octobre 2026 ; nous n'avons pas vérifié les précédents. Le supplément pour ceux qui travaillent est une possibilité, pas un droit. Nous comptons CHF 4 000 par mois ou plus comme un plein temps.`,
+  },
+  'gap.benOut': {
+    en: `What a household without any pay would get is not counted as something your job takes away. In a couple where both work, your share is what the benefits are with your pay minus what they would be without it.`,
+    nl: `Wat een gezin zonder enig loon zou krijgen, telt niet als iets dat je baan je afneemt. In een koppel met twee lonen is jouw deel de steun met jouw loon min de steun zonder.`,
+    fr: `Ce que toucherait un foyer sans aucun salaire n'est pas compté comme une perte due à votre emploi. Dans un couple où les deux travaillent, votre part est la différence entre les aides avec et sans votre salaire.`,
+  },
+  'gap.benCare': {
+    en: `Childcare help is not counted. It only pays the part of the cost that would push a family below the assistance level, up to CHF 1,300 a month per child, so it makes the assistance zone longer for parents who pay for care.`,
+    nl: `Steun voor kinderopvang telt niet mee. Die betaalt alleen het deel van de kosten dat een gezin onder het bijstandsniveau zou duwen, tot CHF 1.300 per maand per kind, dus de bijstandszone loopt langer door voor ouders die opvang betalen.`,
+    fr: `L'aide à la garde d'enfants n'est pas comptée. Elle ne paie que la part du coût qui ferait passer la famille sous le niveau de l'aide sociale, jusqu'à CHF 1 300 par mois et par enfant : la zone d'aide sociale est donc plus longue pour les parents qui paient une garde.`,
   },
   'gap.pension': {
     en: `The pension plan is at the legal minimum: 8%, split half and half. Many plans pay more, and the cost of death and disability cover isn't counted.`,

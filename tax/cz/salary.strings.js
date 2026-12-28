@@ -4,9 +4,9 @@ window.TAX_STRINGS = {
   'f.eyebrow': { en: `Czechia · income year 2026 · freelancer`, nl: `Tsjechië · inkomstenjaar 2026 · zelfstandige`, fr: `Tchéquie · revenus 2026 · indépendant` },
   eyebrowMinister: { en: `Czechia · income year 2026 · minister`, nl: `Tsjechië · inkomstenjaar 2026 · minister`, fr: `Tchéquie · revenus 2026 · ministre` },
   lead: {
-    en: `Every tax on a Czech salary in 2026, from what your employer pays to what you can buy: social and health insurance, income tax with its credits, the child tax bonus and VAT.`,
-    nl: `Alle belastingen op een Tsjechisch loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen: sociale en ziekteverzekering, inkomstenbelasting met haar kortingen, de kinderbonus en btw.`,
-    fr: `Tous les prélèvements sur un salaire tchèque en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : assurances sociale et maladie, impôt sur le revenu et ses réductions, bonus pour enfants et TVA.`,
+    en: `Every tax on a Czech salary in 2026, from what your employer pays to what you can buy: social and health insurance, income tax with its credits, the child tax bonus, the benefit for low incomes and VAT.`,
+    nl: `Alle belastingen op een Tsjechisch loon in 2026, van wat je werkgever betaalt tot wat jij ermee kunt kopen: sociale en ziekteverzekering, inkomstenbelasting met haar kortingen, de kinderbonus, de steun voor lage inkomens en btw.`,
+    fr: `Tous les prélèvements sur un salaire tchèque en 2026, de ce que paie votre employeur à ce que vous pouvez acheter : assurances sociale et maladie, impôt sur le revenu et ses réductions, bonus pour enfants, aide aux bas revenus et TVA.`,
   },
   'f.lead': {
     en: `Every tax on a Czech freelancer's turnover in 2026, from what your clients pay to what you can buy: social and health insurance, income tax with its discounts, the child tax bonus and VAT.`,
@@ -16,9 +16,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   'coupleHint': {
-    en: `Married. Each of you is taxed on your own pay, but you choose which parent claims each child's tax discount. If your child is under 3 and one of you earns almost nothing, the other gets an extra tax discount.`,
-    nl: `Getrouwd. Ieder betaalt belasting op het eigen loon, maar jullie kiezen welke ouder de belastingkorting voor elk kind krijgt. Is jullie kind jonger dan 3 en verdient een van jullie bijna niets, dan krijgt de ander een extra belastingkorting.`,
-    fr: `Mariés. Chacun est imposé sur ses propres revenus, mais vous choisissez quel parent reçoit la réduction d'impôt pour chaque enfant. Si votre enfant a moins de 3 ans et que l'un de vous ne gagne presque rien, l'autre a une réduction d'impôt en plus.`,
+    en: `Married. Each of you is taxed on your own pay, but you choose which parent claims each child's tax discount. If your child is under 3 and one of you earns almost nothing, the other gets an extra tax discount. The benefit for low incomes looks at both your pays together.`,
+    nl: `Getrouwd. Ieder betaalt belasting op het eigen loon, maar jullie kiezen welke ouder de belastingkorting voor elk kind krijgt. Is jullie kind jonger dan 3 en verdient een van jullie bijna niets, dan krijgt de ander een extra belastingkorting. De steun voor lage inkomens kijkt naar jullie twee lonen samen.`,
+    fr: `Mariés. Chacun est imposé sur ses propres revenus, mais vous choisissez quel parent reçoit la réduction d'impôt pour chaque enfant. Si votre enfant a moins de 3 ans et que l'un de vous ne gagne presque rien, l'autre a une réduction d'impôt en plus. L'aide aux bas revenus regarde vos deux salaires ensemble.`,
   },
   under3: { en: `of which under 3`, nl: `waarvan jonger dan 3`, fr: `dont moins de 3 ans` },
   fewerUnder3: { en: `fewer under 3`, nl: `een kind jonger dan 3 minder`, fr: `un enfant de moins de 3 ans en moins` },
@@ -124,6 +124,41 @@ window.TAX_STRINGS = {
     en: (z, min, rate) => `Health insurance is always due on at least the minimum wage of ${min} a month. If you earn less, for example part-time, you pay ${rate} yourself on what is missing. So below ${min}, a raise adds no health insurance: it only replaces that top-up. Above it, each extra crown pays health insurance again, half as much for you as for your employer.`,
     nl: (z, min, rate) => `Ziekteverzekering is altijd verschuldigd op minstens het minimumloon van ${min} per maand. Verdien je minder, bijvoorbeeld deeltijds, dan betaal je zelf ${rate} op wat ontbreekt. Onder ${min} komt er bij opslag dus geen ziekteverzekering bij: ze vervangt alleen die bijbetaling. Daarboven betaalt elke extra kroon weer ziekteverzekering, half zoveel voor jou als voor je werkgever.`,
     fr: (z, min, rate) => `L'assurance maladie est toujours due sur au moins le salaire minimum de ${min} par mois. Si vous gagnez moins, par exemple à temps partiel, vous payez vous-même ${rate} sur ce qui manque. Sous ${min}, une hausse n'ajoute donc pas d'assurance maladie : elle remplace ce complément. Au-delà, chaque couronne en plus paie de nouveau l'assurance maladie, deux fois moins pour vous que pour votre employeur.`,
+  },
+  'zone.live': { en: `Living costs help shrinks`, nl: `Steun levensonderhoud krimpt`, fr: `L'aide de base baisse` },
+  'zoneTitle.live': { en: z => `Why do you keep so little up to ${z.to}?`, nl: z => `Waarom hou je zo weinig over tot ${z.to}?`, fr: z => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?` },
+  'zoneBody.live': {
+    en: (z, live, home, job) => `Below ${z.to}${z.per}, the superdávka helps pay for food and other basics. Each extra crown you take home lowers that part by ${live} of a crown, and the housing part by ${home}. The work part gives ${job} back, so you lose about 60 hellers of each crown, on top of insurance and tax.`,
+    nl: (z, live, home, job) => `Onder ${z.to}${z.per} helpt de superdávka met eten en andere basiskosten. Elke extra netto kroon verlaagt dat deel met ${live} van een kroon, en het deel voor wonen met ${home}. Het deel voor werk geeft ${job} terug, dus je verliest zo'n 60 heller per kroon, bovenop verzekeringen en belasting.`,
+    fr: (z, live, home, job) => `Sous ${z.to}${z.per}, la superdávka aide à payer la nourriture et les autres besoins de base. Chaque couronne nette en plus réduit cette part de ${live} d'une couronne, et la part logement de ${home}. La part travail en rend ${job} : vous perdez donc environ 60 haléřs par couronne, en plus des assurances et de l'impôt.`,
+  },
+  'zone.kidUp': { en: `Child part doubles`, nl: `Deel voor kinderen verdubbelt`, fr: `La part enfants double` },
+  'zoneTitle.kidUp': { en: z => `Why does earning more suddenly help at ${z.from}?`, nl: z => `Waarom levert meer verdienen plots iets op bij ${z.from}?`, fr: z => `Pourquoi gagner plus aide-t-il soudain à ${z.from} ?` },
+  'zoneBody.kidUp': {
+    en: (z, low, full, sum) => `Once your household no longer needs help with basic living costs, the superdávka's child part goes from ${low} to ${full} a month per child. That is ${sum} more at once. For a short stretch after that, the work part also grows faster than the housing part shrinks.`,
+    nl: (z, low, full, sum) => `Zodra je gezin geen hulp voor levensonderhoud meer nodig heeft, gaat het kinderdeel van de superdávka van ${low} naar ${full} per maand per kind. Dat is ${sum} in één keer erbij. Kort daarna groeit het deel voor werk ook sneller dan het deel voor wonen krimpt.`,
+    fr: (z, low, full, sum) => `Quand votre foyer n'a plus besoin d'aide pour la vie quotidienne, la part enfants de la superdávka passe de ${low} à ${full} par mois et par enfant. Cela fait ${sum} de plus d'un coup. Juste après, la part travail monte aussi plus vite que la part logement ne baisse.`,
+  },
+  'zone.grow': { en: `Work part grows`, nl: `Deel voor werk groeit`, fr: `La part travail monte` },
+  'zoneTitle.grow': { en: z => `Why is a raise worth more from ${z.from}?`, nl: z => `Waarom is meer omzet hier meer waard vanaf ${z.from}?`, fr: z => `Pourquoi gagner plus rapporte-t-il davantage dès ${z.from} ?` },
+  'zoneBody.grow': {
+    en: (z, floor, job) => `The office counts a full-time freelancer as taking home at least ${floor} a month, even if it is less. So the housing and child parts of the superdávka don't shrink here. The work part looks at what you really earn, and adds ${job} of each extra crown.`,
+    nl: (z, floor, job) => `Het arbeidsbureau rekent voor een voltijdse zelfstandige met minstens ${floor} netto per maand, ook als het minder is. De delen voor wonen en kinderen van de superdávka krimpen hier dus niet. Het deel voor werk kijkt naar wat je echt verdient, en legt er ${job} van elke extra kroon bij.`,
+    fr: (z, floor, job) => `Le bureau du travail compte pour un indépendant à plein temps au moins ${floor} nets par mois, même s'il gagne moins. Les parts logement et enfants de la superdávka ne baissent donc pas ici. La part travail regarde ce que vous gagnez vraiment, et ajoute ${job} de chaque couronne en plus.`,
+  },
+  'zone.fade': { en: `Superdávka runs out`, nl: `De superdávka loopt af`, fr: `La superdávka s'épuise` },
+  'zoneTitle.fade': { en: z => `Why does a raise bring so little up to ${z.to}?`, nl: z => `Waarom levert opslag zo weinig op tot ${z.to}?`, fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?` },
+  'zoneBody.fade': {
+    en: (z, on, two, own, home, more, gone) => `Your household gets the superdávka here, and it shrinks as you take home more. ${on.home ? `The housing part loses ${home} of each extra crown, then ${more}.` : ''}${on.job ? ` The work part shrinks${on.home ? ' at the same time' : ''}.` : ''}${on.kid ? ` The child part shrinks once you take home more than three times the living minimum.` : ''} You pay insurance and income tax on that same crown, and nobody caps the total. At the worst point, a raise loses ${z.peak}.${two ? " Your partner's pay counts too, so the zone starts at a lower pay for you." : ''}${gone.length ? ` ${gone.map(([p, at], i) => `${i ? 'the' : 'The'} ${{ job: 'work', kid: 'child', home: 'housing' }[p]} part is gone at about ${at}`).join(', ')}.` : ''}${own || !on.home ? '' : ' Higher rents make the zone longer.'} Past ${z.to}${z.per} the benefit is gone, and you keep a normal share of each raise again.`,
+    nl: (z, on, two, own, home, more, gone) => `Je gezin krijgt hier de superdávka, en die krimpt als je netto meer overhoudt. ${on.home ? `Het deel voor wonen verliest ${home} van elke extra kroon, daarna ${more}.` : ''}${on.job ? ` Het deel voor werk krimpt${on.home ? ' tegelijk' : ''}.` : ''}${on.kid ? ` Het deel voor kinderen krimpt zodra jullie netto meer dan drie keer het bestaansminimum overhouden.` : ''} Op diezelfde kroon betaal je ook verzekeringen en inkomstenbelasting, en niemand begrenst het totaal. Op het ergste punt gaat ${z.peak} van een opslag verloren.${two ? ' Het loon van je partner telt mee, dus de zone begint voor jou bij een lager loon.' : ''}${gone.length ? ` ${gone.map(([p, at], i) => `${i ? 'het' : 'Het'} deel voor ${{ job: 'werk', kid: 'kinderen', home: 'wonen' }[p]} is weg rond ${at}`).join(', ')}.` : ''}${own || !on.home ? '' : ' Hogere huren maken de zone langer.'} Voorbij ${z.to}${z.per} is de steun weg, en hou je weer een normaal deel van elke opslag.`,
+    fr: (z, on, two, own, home, more, gone) => `Votre foyer touche ici la superdávka, qui baisse quand votre net augmente. ${on.home ? `La part logement perd ${home} de chaque couronne en plus, puis ${more}.` : ''}${on.job ? ` La part travail baisse${on.home ? ' en même temps' : ''}.` : ''}${on.kid ? ` La part enfants baisse dès que votre net dépasse trois fois le minimum vital.` : ''} Sur cette même couronne, vous payez aussi les assurances et l'impôt, et rien ne plafonne le total. Au pire endroit, une hausse perd ${z.peak}.${two ? ' Le salaire de votre partenaire compte aussi, la zone commence donc plus bas pour vous.' : ''}${gone.length ? ` ${gone.map(([p, at], i) => `${i ? 'la' : 'La'} part ${{ job: 'travail', kid: 'enfants', home: 'logement' }[p]} disparaît vers ${at}`).join(', ')}.` : ''}${own || !on.home ? '' : ' Des loyers plus élevés allongent la zone.'} Après ${z.to}${z.per}, l'aide a disparu, et vous gardez de nouveau une part normale de chaque hausse.`,
+  },
+  'zone.jobLost': { en: `Work part lost`, nl: `Deel voor werk weg`, fr: `Part travail perdue` },
+  'zoneTitle.jobLost': { en: z => `What is lost at ${z.from}?`, nl: z => `Wat valt weg bij ${z.from}?`, fr: z => `Que perd-on à ${z.from} ?` },
+  'zoneBody.jobLost': {
+    en: (z, lost) => `The work part of the superdávka is only paid next to another part. At this point your household loses the last crown of the housing part, and the whole work part goes with it: ${lost} a month at once.`,
+    nl: (z, lost) => `Het deel voor werk van de superdávka wordt alleen betaald naast een ander deel. Op dit punt verliest je gezin de laatste kroon van het deel voor wonen, en daarmee verdwijnt ook het hele deel voor werk: ${lost} per maand in één keer.`,
+    fr: (z, lost) => `La part travail de la superdávka n'est versée qu'avec une autre part. Ici, votre foyer perd la dernière couronne de la part logement, et toute la part travail part avec : ${lost} par mois d'un coup.`,
   },
   'zone.taxStart': { en: `Income tax starts`, nl: `Inkomstenbelasting begint`, fr: `Début de l'impôt` },
   'zoneTitle.taxStart': { en: z => `Why the step at ${z.from}?`, nl: z => `Waarom de sprong bij ${z.from}?`, fr: z => `Pourquoi la marche à ${z.from} ?` },
@@ -269,12 +304,47 @@ window.TAX_STRINGS = {
   'tip.minBase': { en: `Minimum base for the year`, nl: `Minimumbasis voor het jaar`, fr: `Base minimale de l'année` },
   'tip.insBase': { en: `Your base for the year`, nl: `Jouw basis voor het jaar`, fr: `Votre base de l'année` },
   'tip.flNet': {
-    en: calc => `What you keep over the year${calc}: turnover − insurance − income tax, plus any tax discount or bonus for children.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}: omzet − verzekeringen − inkomstenbelasting, plus een eventuele korting of bonus voor kinderen.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc} : chiffre d'affaires − assurances − impôt, plus l'éventuelle réduction ou le bonus pour enfants.`,
+    en: calc => `What you keep over the year${calc}: turnover − insurance − income tax, plus any tax discount or bonus for children and the benefit for low incomes.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}: omzet − verzekeringen − inkomstenbelasting, plus een eventuele korting of bonus voor kinderen en de steun voor lage inkomens.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc} : chiffre d'affaires − assurances − impôt, plus l'éventuelle réduction ou le bonus pour enfants et l'aide aux bas revenus.`,
   },
 
   // Tax components
+  'comp.ben': { en: `Benefit for low incomes (superdávka)`, nl: `Steun voor lage inkomens (superdávka)`, fr: `Aide aux bas revenus (superdávka)` },
+  benReceived: { en: `+ Superdávka, paid to the household`, nl: `+ Superdávka, betaald aan het gezin`, fr: `+ Superdávka, versée au foyer` },
+  benLost: { en: `Superdávka your pay costs the household`, nl: `Superdávka die je loon het gezin kost`, fr: `Superdávka que votre salaire fait perdre au foyer` },
+  'rent.own': { en: `You own it`, nl: `Eigen woning`, fr: `Propriétaire` },
+  'rent.top': { en: `Prague`, nl: `Praag`, fr: `Prague` },
+  'ben.home': { en: `Housing part`, nl: `Deel voor wonen`, fr: `Part logement` },
+  'ben.live': { en: `Living costs part`, nl: `Deel voor levensonderhoud`, fr: `Part vie quotidienne` },
+  'ben.kid': { en: `Child part`, nl: `Deel voor kinderen`, fr: `Part enfants` },
+  'ben.job': { en: `Work part`, nl: `Deel voor werk`, fr: `Part travail` },
+  'tip.ben': {
+    en: `The superdávka (state social assistance benefit) replaced four older benefits in October 2025. It has four parts: for housing, for living costs, for children, and an extra for people who work. Each part shrinks when the household takes home more, and stops at a different point.`,
+    nl: `De superdávka (staatssteun voor lage inkomens) verving in oktober 2025 vier oudere uitkeringen. Ze heeft vier delen: voor wonen, voor levensonderhoud, voor kinderen, en een extra voor wie werkt. Elk deel krimpt als het gezin netto meer overhoudt, en stopt op een ander punt.`,
+    fr: `La superdávka (aide sociale de l'État) a remplacé quatre anciennes aides en octobre 2025. Elle a quatre parts : pour le logement, pour la vie quotidienne, pour les enfants, et un supplément pour ceux qui travaillent. Chaque part baisse quand le foyer touche plus en net, et s'arrête à un point différent.`,
+  },
+  'tip.benM': {
+    en: `You have to apply. Not for homes with a lot of savings (over 200,000 crowns alone, 350,000 for four people), a second home for more than 3 years, or more cars than adults. A partner without a job has to be registered at the labour office.`,
+    nl: `Je moet ze aanvragen. Niet voor gezinnen met veel spaargeld (meer dan 200.000 kroon alleen, 350.000 met vier), langer dan 3 jaar een tweede woning, of meer auto's dan volwassenen. Een partner zonder werk moet ingeschreven zijn bij het arbeidsbureau.`,
+    fr: `Il faut la demander. Pas pour les foyers avec beaucoup d'épargne (plus de 200 000 couronnes seul, 350 000 à quatre), une deuxième maison depuis plus de 3 ans, ou plus de voitures que d'adultes. Un partenaire sans emploi doit être inscrit au bureau du travail.`,
+  },
+  'tip.benMin': { en: `Living minimum of the household, per month`, nl: `Bestaansminimum van het gezin, per maand`, fr: `Minimum vital du foyer, par mois` },
+  'tip.benIncome': { en: `Income that counts`, nl: `Inkomen dat meetelt`, fr: `Revenu pris en compte` },
+  'tip.benSupport': { en: `Of which child support`, nl: `Waarvan alimentatie`, fr: `Dont pension alimentaire` },
+  'tip.benWithout': { en: `If you earned nothing, per month`, nl: `Als jij niets verdiende, per maand`, fr: `Sans vos revenus, par mois` },
+  'tip.benMonth': { en: `Superdávka per month`, nl: `Superdávka per maand`, fr: `Superdávka par mois` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.paToggle': {
+    en: `The superdávka isn't a tax, but it works like one in reverse: it shrinks when you earn more. For a family, that can swallow most of a raise well above the median wage. Turn it off if you don't get it, for example because you never applied or because of your savings.`,
+    nl: `De superdávka is geen belasting, maar werkt als een omgekeerde: ze krimpt als je meer verdient. Voor een gezin kan dat het grootste deel van een opslag opslokken, tot ver boven het mediaanloon. Zet het uit als je ze niet krijgt, bijvoorbeeld omdat je ze nooit aanvroeg of door je spaargeld.`,
+    fr: `La superdávka n'est pas un impôt, mais elle agit comme un impôt à l'envers : elle baisse quand vous gagnez plus. Pour une famille, cela peut avaler l'essentiel d'une hausse, bien au-delà du salaire médian. Désactivez-la si vous ne la touchez pas, par exemple faute de l'avoir demandée ou à cause de votre épargne.`,
+  },
+  'tip.rent': {
+    en: (cost, own, lone) => `Only used for the superdávka. ${own ? 'Owners get a fixed amount for upkeep instead of rent, here the one for the Olomouc district.' : 'The law sets the highest rent it counts for each district. Low is Most, average is Olomouc, Prague has its own.'} With the fixed amount for energy, that makes ${cost} a month for your household.${own ? '' : ' We assume your rent is at least that high.'}${lone ? ' A single parent with children under 15 gets the higher limits.' : ''}`,
+    nl: (cost, own, lone) => `Alleen gebruikt voor de superdávka. ${own ? 'Eigenaars krijgen een vast bedrag voor onderhoud in plaats van huur, hier dat van het district Olomouc.' : 'De wet bepaalt per district tot welke huur ze meetelt. Laag is Most, gemiddeld is Olomouc, Praag heeft een eigen bedrag.'} Met het vaste bedrag voor energie is dat ${cost} per maand voor jouw gezin.${own ? '' : ' We gaan ervan uit dat je huur minstens zo hoog is.'}${lone ? ' Een alleenstaande ouder met kinderen onder 15 krijgt de hogere grenzen.' : ''}`,
+    fr: (cost, own, lone) => `Utilisé seulement pour la superdávka. ${own ? 'Les propriétaires ont un montant fixe pour l\'entretien au lieu du loyer, ici celui du district d\'Olomouc.' : 'La loi fixe pour chaque district le loyer maximum pris en compte. Bas correspond à Most, moyens à Olomouc, Prague a le sien.'} Avec le forfait énergie, cela fait ${cost} par mois pour votre foyer.${own ? '' : ' Nous supposons que votre loyer est au moins aussi élevé.'}${lone ? ' Un parent isolé avec des enfants de moins de 15 ans a des plafonds plus élevés.' : ''}`,
+  },
   'comp.er': { en: `Employer insurance`, nl: `Werkgeversbijdragen`, fr: `Cotisations patronales` },
   'comp.ee': { en: `Employee insurance`, nl: `Werknemersbijdragen`, fr: `Cotisations salariales` },
   'comp.ir': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
@@ -296,9 +366,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: (a, lim) => `In Czechia each person is taxed alone. Married parents choose who claims each child, so the discount goes where it is worth most. If you have a child under 3 at home and one of you earns at most ${lim} a year (before tax and before expenses), the other gets ${a} off their tax. Without children, being a couple changes nothing. Here, your tax is the household's tax minus what it would pay if you earned nothing.`,
-    nl: (a, lim) => `In Tsjechië wordt ieder apart belast. Getrouwde ouders kiezen wie elk kind aangeeft, zodat de korting gaat waar ze het meest oplevert. Hebben jullie thuis een kind onder 3 en verdient een van jullie hoogstens ${lim} per jaar (vóór belasting en kosten), dan krijgt de ander ${a} belastingkorting. Zonder kinderen maakt een koppel geen verschil. Hier is jouw belasting die van het gezin min wat het zou betalen als jij niets verdiende.`,
-    fr: (a, lim) => `En Tchéquie, chacun est imposé seul. Les parents mariés choisissent qui déclare chaque enfant, pour que la réduction aille là où elle rapporte le plus. Si vous avez un enfant de moins de 3 ans à la maison et que l'un de vous gagne au plus ${lim} par an (avant impôt et frais), l'autre a ${a} d'impôt en moins. Sans enfant, être en couple ne change rien. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien.`,
+    en: (a, lim) => `In Czechia each person is taxed alone. Married parents choose who claims each child, so the discount goes where it is worth most. If you have a child under 3 at home and one of you earns at most ${lim} a year (before tax and before expenses), the other gets ${a} off their tax. Without children, being a couple changes nothing for the tax, only for the benefit for low incomes. Here, your tax is the household's tax minus what it would pay if you earned nothing.`,
+    nl: (a, lim) => `In Tsjechië wordt ieder apart belast. Getrouwde ouders kiezen wie elk kind aangeeft, zodat de korting gaat waar ze het meest oplevert. Hebben jullie thuis een kind onder 3 en verdient een van jullie hoogstens ${lim} per jaar (vóór belasting en kosten), dan krijgt de ander ${a} belastingkorting. Zonder kinderen maakt een koppel voor de belasting geen verschil, alleen voor de steun voor lage inkomens. Hier is jouw belasting die van het gezin min wat het zou betalen als jij niets verdiende.`,
+    fr: (a, lim) => `En Tchéquie, chacun est imposé seul. Les parents mariés choisissent qui déclare chaque enfant, pour que la réduction aille là où elle rapporte le plus. Si vous avez un enfant de moins de 3 ans à la maison et que l'un de vous gagne au plus ${lim} par an (avant impôt et frais), l'autre a ${a} d'impôt en moins. Sans enfant, être en couple ne change rien à l'impôt, seulement à l'aide aux bas revenus. Ici, votre impôt est celui du foyer moins ce qu'il paierait si vous ne gagniez rien.`,
   },
   'tip.costShort': { en: `Gross salary + what the employer pays on top for social (24.8%) and health (9%) insurance.`, nl: `Brutoloon + wat de werkgever er bovenop betaalt voor sociale (24,8%) en ziekteverzekering (9%).`, fr: `Salaire brut + ce que l'employeur paie en plus pour les assurances sociale (24,8%) et maladie (9%).` },
   'tip.er': {
@@ -383,9 +453,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation, les livres, les médicaments, l'hôtellerie et beaucoup de services sont à 12%, et certaines choses n'ont pas de TVA. Le montant réel est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. Gross − insurance − income tax + the children's tax discount and bonus.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − verzekeringen − inkomstenbelasting + de belastingkorting en bonus voor kinderen.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − assurances − impôt + la réduction et le bonus pour enfants.`,
+    en: calc => `What lands in your bank account over the year${calc}. Gross − insurance − income tax + the children's tax discount and bonus + the benefit for low incomes.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − verzekeringen − inkomstenbelasting + de belastingkorting en bonus voor kinderen + de steun voor lage inkomens.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − assurances − impôt + la réduction et le bonus pour enfants + l'aide aux bas revenus.`,
   },
 
   // Rules used
@@ -447,62 +517,88 @@ window.TAX_STRINGS = {
       `Versée en bonus une fois l'impôt à zéro, sans plafond, si le parent a gagné au moins <span class="num">134 400 Kč</span> en travaillant sur l'année.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `5 · Benefit for low incomes (superdávka)`, li: [
+      `Rules of October to December 2026. Y is the household's take-home pay, M its living minimum: <span class="num">Kč 5,500</span> alone, otherwise <span class="num">Kč 5,000</span> for the first adult, <span class="num">Kč 3,750</span> for the second, <span class="num">Kč 3,050</span> per child aged 6 to 14 (<span class="num">Kč 2,480</span> under 6).`,
+      `Housing: rent up to the district's limit + a fixed amount for energy − <span class="num">30%</span> of Y − <span class="num">10%</span> of what Y has above 2 × M.`,
+      `Living costs: M − <span class="num">70%</span> of Y, up to Y = <span class="num">1.43</span> × M.`,
+      `Children: <span class="num">Kč 500</span> each up to 1.43 × M (<span class="num">Kč 1,000</span> for a single parent), then <span class="num">Kč 1,000</span> up to 3 × M, falling to zero at 4 × M.`,
+      `Work: <span class="num">40%</span> of pay up to Y = 1.6 × M. Above that, the pay counted stops growing, and <span class="num">30%</span> of what Y has above 1.6 × M comes off. Only paid next to another part.`,
+      `Freelancers count for at least <span class="num">Kč 38,000</span> a month (<span class="num">Kč 47,500</span> with the flat-rate tax), whatever they earn.`,
+    ] },
+    nl: { h: `5 · Steun voor lage inkomens (superdávka)`, li: [
+      `Regels van oktober tot december 2026. Y is het nettoloon van het gezin, M het bestaansminimum: <span class="num">Kč 5.500</span> alleen, anders <span class="num">Kč 5.000</span> voor de eerste volwassene, <span class="num">Kč 3.750</span> voor de tweede, <span class="num">Kč 3.050</span> per kind van 6 tot 14 jaar (<span class="num">Kč 2.480</span> onder 6).`,
+      `Wonen: huur tot de grens van het district + een vast bedrag voor energie − <span class="num">30%</span> van Y − <span class="num">10%</span> van wat Y boven 2 × M ligt.`,
+      `Levensonderhoud: M − <span class="num">70%</span> van Y, tot Y = <span class="num">1,43</span> × M.`,
+      `Kinderen: <span class="num">Kč 500</span> per kind tot 1,43 × M (<span class="num">Kč 1.000</span> voor een alleenstaande ouder), dan <span class="num">Kč 1.000</span> tot 3 × M, dalend naar nul bij 4 × M.`,
+      `Werk: <span class="num">40%</span> van het loon tot Y = 1,6 × M. Daarboven groeit het getelde loon niet meer, en gaat er <span class="num">30%</span> af van wat Y boven 1,6 × M ligt. Alleen betaald naast een ander deel.`,
+      `Zelfstandigen tellen voor minstens <span class="num">Kč 38.000</span> per maand (<span class="num">Kč 47.500</span> met de forfaitaire belasting), wat ze ook verdienen.`,
+    ] },
+    fr: { h: `5 · Aide aux bas revenus (superdávka)`, li: [
+      `Règles d'octobre à décembre 2026. Y est le net du foyer, M son minimum vital : <span class="num">5 500 Kč</span> seul, sinon <span class="num">5 000 Kč</span> pour le premier adulte, <span class="num">3 750 Kč</span> pour le deuxième, <span class="num">3 050 Kč</span> par enfant de 6 à 14 ans (<span class="num">2 480 Kč</span> avant 6 ans).`,
+      `Logement : loyer jusqu'au plafond du district + un forfait énergie − <span class="num">30%</span> de Y − <span class="num">10%</span> de ce que Y dépasse 2 × M.`,
+      `Vie quotidienne : M − <span class="num">70%</span> de Y, jusqu'à Y = <span class="num">1,43</span> × M.`,
+      `Enfants : <span class="num">500 Kč</span> chacun jusqu'à 1,43 × M (<span class="num">1 000 Kč</span> pour un parent isolé), puis <span class="num">1 000 Kč</span> jusqu'à 3 × M, en baisse jusqu'à zéro à 4 × M.`,
+      `Travail : <span class="num">40%</span> du salaire jusqu'à Y = 1,6 × M. Au-delà, le salaire compté n'augmente plus, et <span class="num">30%</span> de ce que Y dépasse 1,6 × M est retiré. Versée seulement avec une autre part.`,
+      `Un indépendant compte pour au moins <span class="num">38 000 Kč</span> par mois (<span class="num">47 500 Kč</span> avec l'impôt forfaitaire), quoi qu'il gagne.`,
+    ] },
+  },
   'ref.vat': {
-    en: { h: `5 · VAT on spending`, li: [
+    en: { h: `6 · VAT on spending`, li: [
       `Standard rate <span class="num">21%</span>, applied to all your net pay as if you spent all of it. Lower rate 12%. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 21% that's 21 / 121 = <span class="num">17.36%</span> of what you pay.`,
     ] },
-    nl: { h: `5 · Btw op uitgaven`, li: [
+    nl: { h: `6 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">21%</span>, toegepast op je hele nettoloon alsof je alles uitgeeft. Lager tarief 12%. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw in een prijs = prijs × r / (100 + r). Bij 21% is dat 21 / 121 = <span class="num">17,36%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `5 · TVA sur les dépenses`, li: [
+    fr: { h: `6 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">21%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement. Taux réduit 12%. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 21%, cela fait 21 / 121 = <span class="num">17,36%</span> de ce que vous payez.`,
     ] },
   },
   'ref.fl': {
-    en: { h: `6 · Freelancers`, li: [
+    en: { h: `7 · Freelancers`, li: [
       `60% flat expenses: they stop at <span class="num">Kč 1,200,000</span> a year. Income tax as above on the rest, with the same discounts.`,
       `Social insurance <span class="num">29.2%</span> of 55% of the taxable profit, at least <span class="num">Kč 5,005</span> a month (35% of the average wage, for all of 2026). Health insurance <span class="num">13.5%</span> of 50%, at least <span class="num">Kč 3,306</span>.`,
       `Flat-rate tax, first band: <span class="num">Kč 9,162</span> a month (tax 100, social 5,756, health 3,306), up to 1.5 million Kč a year.`,
     ] },
-    nl: { h: `6 · Zelfstandigen`, li: [
+    nl: { h: `7 · Zelfstandigen`, li: [
       `60% forfaitaire kosten: ze stoppen bij <span class="num">Kč 1.200.000</span> per jaar. Op de rest inkomstenbelasting zoals hierboven, met dezelfde kortingen.`,
       `Sociale verzekering <span class="num">29,2%</span> van 55% van de belastbare winst, minstens <span class="num">Kč 5.005</span> per maand (35% van het gemiddelde loon, voor heel 2026). Ziekteverzekering <span class="num">13,5%</span> van 50%, minstens <span class="num">Kč 3.306</span>.`,
       `Forfaitaire belasting, eerste schijf: <span class="num">Kč 9.162</span> per maand (belasting 100, sociaal 5.756, ziekte 3.306), tot Kč 1,5 miljoen per jaar.`,
     ] },
-    fr: { h: `6 · Indépendants`, li: [
+    fr: { h: `7 · Indépendants`, li: [
       `60% de frais forfaitaires : ils s'arrêtent à <span class="num">1 200 000 Kč</span> par an. Sur le reste, impôt comme ci-dessus, avec les mêmes réductions.`,
       `Assurance sociale <span class="num">29,2%</span> de 55% du bénéfice imposable, au moins <span class="num">5 005 Kč</span> par mois (35% du salaire moyen, pour toute l'année 2026). Assurance maladie <span class="num">13,5%</span> de 50%, au moins <span class="num">3 306 Kč</span>.`,
       `Impôt forfaitaire, première tranche : <span class="num">9 162 Kč</span> par mois (impôt 100, social 5 756, maladie 3 306), jusqu'à 1,5 million Kč par an.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Government and Parliament`, li: [
+    en: { h: `8 · Government and Parliament`, li: [
       `Pay per month from January 2026: Prime Minister <span class="num">Kč 308,700</span>, minister <span class="num">Kč 219,300</span>, MP or senator <span class="num">Kč 115,000</span>. Only the highest office is paid.`,
       `Taxed like pay from a job, with social and health insurance. Fixed tax-free allowances: Kč 39,400, Kč 32,000 and Kč 17,100 a month.`,
     ] },
-    nl: { h: `7 · Regering en parlement`, li: [
+    nl: { h: `8 · Regering en parlement`, li: [
       `Loon per maand vanaf januari 2026: premier <span class="num">Kč 308.700</span>, minister <span class="num">Kč 219.300</span>, parlementslid of senator <span class="num">Kč 115.000</span>. Alleen de hoogste functie wordt betaald.`,
       `Belast zoals loon uit een job, met sociale en ziekteverzekering. Vaste belastingvrije vergoedingen: Kč 39.400, Kč 32.000 en Kč 17.100 per maand.`,
     ] },
-    fr: { h: `7 · Gouvernement et Parlement`, li: [
+    fr: { h: `8 · Gouvernement et Parlement`, li: [
       `Paie mensuelle depuis janvier 2026 : Premier ministre <span class="num">308 700 Kč</span>, ministre <span class="num">219 300 Kč</span>, député ou sénateur <span class="num">115 000 Kč</span>. Seule la fonction la plus haute est payée.`,
       `Imposés comme un salaire, avec assurances sociale et maladie. Indemnités fixes non imposées : 39 400 Kč, 32 000 Kč et 17 100 Kč par mois.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `The state welfare payment (dávka státní sociální pomoci, since October 2025), which depends on housing costs and savings. Parental allowance. Lower insurance for part-timers and working pensioners. Small side-job contracts (DPP, DPČ). Pension savings and other deductions.`,
+      `Parental allowance. Lower insurance for part-timers and working pensioners. Small side-job contracts (DPP, DPČ). Pension savings and other deductions.`,
       `Amounts are the final tax for the year after the yearly tax settlement, assuming the same pay every month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `De staatsuitkering voor sociale bijstand (dávka státní sociální pomoci, sinds oktober 2025), die afhangt van woonkosten en spaargeld. Ouderschapsuitkering. Lagere verzekeringsbijdragen voor deeltijders en werkende gepensioneerden. Kleine bijbaancontracten (DPP, DPČ). Pensioensparen en andere aftrekken.`,
+      `Ouderschapsuitkering. Lagere verzekeringsbijdragen voor deeltijders en werkende gepensioneerden. Kleine bijbaancontracten (DPP, DPČ). Pensioensparen en andere aftrekken.`,
       `De bedragen zijn de definitieve belasting voor het jaar na de jaarlijkse afrekening, met elke maand hetzelfde loon.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `L'aide sociale de l'État (dávka státní sociální pomoci, depuis octobre 2025), qui dépend du logement et de l'épargne. L'allocation parentale. Les cotisations réduites des temps partiels et des retraités qui travaillent. Les petits contrats d'appoint (DPP, DPČ). L'épargne retraite et les autres déductions.`,
+      `L'allocation parentale. Les cotisations réduites des temps partiels et des retraités qui travaillent. Les petits contrats d'appoint (DPP, DPČ). L'épargne retraite et les autres déductions.`,
       `Les montants sont l'impôt définitif de l'année après la régularisation annuelle, avec le même salaire chaque mois.`,
     ] },
   },
@@ -531,6 +627,10 @@ window.TAX_STRINGS = {
   'src.hlthLaw': { en: `Health Insurance Contributions Act`, nl: `Wet op de ziekteverzekeringsbijdragen`, fr: `Loi sur les cotisations d'assurance maladie` },
   'src.flSoc': { en: `ČSSZ: lower minimum for freelancers 2026`, nl: `ČSSZ: lager minimum voor zelfstandigen 2026`, fr: `ČSSZ : minimum réduit des indépendants 2026` },
   'src.pausal': { en: `e15: flat-rate tax bands`, nl: `e15: schijven forfaitaire belasting`, fr: `e15 : tranches de l'impôt forfaitaire` },
+  'src.sdLaw': { en: `Law on the superdávka (151/2025)`, nl: `Wet op de superdávka (151/2025)`, fr: `Loi sur la superdávka (151/2025)` },
+  'src.sdGuide': { en: `Ombudsman: superdávka guide, October 2026`, nl: `Ombudsman: gids superdávka, oktober 2026`, fr: `Médiateur : guide de la superdávka, octobre 2026` },
+  'src.sdRent': { en: `Rent limits per district, October 2026`, nl: `Huurgrenzen per district, oktober 2026`, fr: `Plafonds de loyer par district, octobre 2026` },
+  'src.sdMin': { en: `Living Minimum Act`, nl: `Wet op het bestaansminimum`, fr: `Loi sur le minimum vital` },
   'src.flCalc': { en: `e15: freelance calculator`, nl: `e15: rekentool zelfstandigen`, fr: `e15 : simulateur indépendants` },
 
   // Known gaps
@@ -563,6 +663,41 @@ window.TAX_STRINGS = {
     en: `The median wage (Kč 45,523 a month: half of workers earn more, half less) is from the last quarter of 2025, when year-end bonuses push it up. The statistics office (ČSÚ) has published none since. The average (Kč 50,463) is an early figure for Q3 2026.`,
     nl: `Het mediaanloon (Kč 45.523 per maand: de helft van de werknemers verdient meer, de helft minder) is van het laatste kwartaal van 2025, wanneer eindejaarspremies het optrekken. Het statistiekbureau (ČSÚ) publiceerde er sindsdien geen meer. Het gemiddelde (Kč 50.463) is een voorlopig cijfer voor K3 2026.`,
     fr: `Le salaire médian (45 523 Kč par mois : la moitié des salariés gagne plus, l'autre moitié moins) date du dernier trimestre 2025, gonflé par les primes de fin d'année. L'office statistique (ČSÚ) n'en a plus publié depuis. Le salaire moyen (50 463 Kč) est un chiffre provisoire du T3 2026.`,
+  },
+  'gap.benSimple': {
+    en: `Superdávka: we assume you applied, your savings are under the limit, your children are 6 to 14 (or under 3 if you say so), and a partner without pay is registered at the labour office. Below 1.43 times the living minimum, we also assume you follow the labour office's support plan. Amounts aren't rounded.`,
+    nl: `Superdávka: we gaan ervan uit dat je ze aanvroeg, dat je spaargeld onder de grens blijft, dat je kinderen 6 tot 14 jaar zijn (of onder 3 als je dat aangeeft) en dat een partner zonder loon ingeschreven is bij het arbeidsbureau. Onder 1,43 keer het bestaansminimum volg je ook het steunplan van dat bureau. De bedragen zijn niet afgerond.`,
+    fr: `Superdávka : nous supposons que vous l'avez demandée, que votre épargne est sous le plafond, que vos enfants ont de 6 à 14 ans (ou moins de 3 ans si vous l'indiquez) et qu'un partenaire sans salaire est inscrit au bureau du travail. Sous 1,43 fois le minimum vital, vous suivez aussi le plan d'accompagnement de ce bureau. Les montants ne sont pas arrondis.`,
+  },
+  'gap.benHome': {
+    en: `Superdávka: three districts stand for the whole country (Most, Olomouc, Prague), and owners get the Olomouc amount. If your rent is below your district's limit, only your real rent counts and you get less. Energy is always taken at the fixed amount.`,
+    nl: `Superdávka: drie districten staan voor het hele land (Most, Olomouc, Praag), en eigenaars krijgen het bedrag van Olomouc. Ligt je huur onder de grens van je district, dan telt alleen je echte huur en krijg je minder. Energie telt altijd voor het vaste bedrag.`,
+    fr: `Superdávka : trois districts représentent tout le pays (Most, Olomouc, Prague), et les propriétaires ont le montant d'Olomouc. Si votre loyer est sous le plafond de votre district, seul le vrai loyer compte et vous recevez moins. L'énergie est toujours prise au forfait.`,
+  },
+  'gap.benLone': {
+    en: `Superdávka for a single parent: the office counts child support of <span class="num">Kč 2,500</span> a month for the first child and <span class="num">Kč 1,000</span> for each other one, even when the other parent pays nothing. We do too, without adding it to your net pay. A court can set another amount. Parental allowance also counts as income, but isn't on this page.`,
+    nl: `Superdávka voor een alleenstaande ouder: het bureau telt alimentatie mee van <span class="num">Kč 2.500</span> per maand voor het eerste kind en <span class="num">Kč 1.000</span> voor elk volgend kind, ook als de andere ouder niets betaalt. Wij doen dat ook, zonder het bij je nettoloon te tellen. Een rechter kan een ander bedrag bepalen. De ouderschapsuitkering telt ook als inkomen, maar staat niet op deze pagina.`,
+    fr: `Superdávka d'un parent isolé : le bureau compte une pension alimentaire de <span class="num">2 500 Kč</span> par mois pour le premier enfant et <span class="num">1 000 Kč</span> pour chacun des autres, même si l'autre parent ne paie rien. Nous aussi, sans l'ajouter à votre net. Un juge peut fixer un autre montant. L'allocation parentale compte aussi comme revenu, mais n'est pas sur cette page.`,
+  },
+  'gap.benBonus': {
+    en: `Superdávka: the monthly tax bonus for children isn't counted as income. The law lists what counts and doesn't name the bonus, but we found no official statement. If the office counts it, families with low pay get less, and a raise never costs more than it brings.`,
+    nl: `Superdávka: de maandelijkse belastingbonus voor kinderen telt niet als inkomen. De wet somt op wat meetelt en noemt de bonus niet, maar we vonden geen officiële bevestiging. Telt het bureau hem wel mee, dan krijgen gezinnen met een laag loon minder, en kost opslag nooit meer dan ze opbrengt.`,
+    fr: `Superdávka : le bonus fiscal mensuel pour enfants n'est pas compté comme revenu. La loi liste ce qui compte et ne cite pas ce bonus, mais nous n'avons trouvé aucune confirmation officielle. Si le bureau le compte, les familles à bas salaire reçoivent moins, et une hausse ne coûte jamais plus qu'elle ne rapporte.`,
+  },
+  'gap.benRules': {
+    en: `Superdávka: the rules and rent limits are those of October to December 2026, applied to the whole year. Before that, the living minimum for adults was different and rents went by town size. The limits change again in January 2027. The office looks at the last 3 months, so a raise bites a little later.`,
+    nl: `Superdávka: de regels en huurgrenzen zijn die van oktober tot december 2026, toegepast op het hele jaar. Daarvoor lag het bestaansminimum voor volwassenen anders en hing de huur af van de grootte van de gemeente. De grenzen veranderen opnieuw in januari 2027. Het bureau kijkt naar de laatste 3 maanden, dus opslag bijt iets later.`,
+    fr: `Superdávka : les règles et plafonds de loyer sont ceux d'octobre à décembre 2026, appliqués à toute l'année. Avant, le minimum vital des adultes était différent et le loyer dépendait de la taille de la commune. Les plafonds changent encore en janvier 2027. Le bureau regarde les 3 derniers mois : une hausse se fait sentir un peu plus tard.`,
+  },
+  'gap.benSelf': {
+    en: `Superdávka for a freelancer: the office uses the tax return of an earlier year. We use this year's income. Someone in their first year counts for half the average wage (<span class="num">Kč 23,750</span>) instead of at least <span class="num">Kč 38,000</span>.`,
+    nl: `Superdávka voor een zelfstandige: het bureau gebruikt de belastingaangifte van een eerder jaar. Wij gebruiken het inkomen van dit jaar. Wie net begint, telt voor de helft van het gemiddelde loon (<span class="num">Kč 23.750</span>) in plaats van minstens <span class="num">Kč 38.000</span>.`,
+    fr: `Superdávka d'un indépendant : le bureau utilise la déclaration d'une année passée. Nous utilisons le revenu de cette année. La première année, on compte pour la moitié du salaire moyen (<span class="num">23 750 Kč</span>) au lieu d'au moins <span class="num">38 000 Kč</span>.`,
+  },
+  'gap.benOut': {
+    en: `The superdávka a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `De superdávka die een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `La superdávka qu'un foyer toucherait si personne ne travaillait n'est pas comptée comme reprise par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
   'gap.cnb': {
     en: `Central bank governor: the Kč 782,463 a month before tax comes from Hlídač státu, not from the bank, which only publishes the net amount (6.85 million Kč for 2025).`,

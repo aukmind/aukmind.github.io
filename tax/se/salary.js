@@ -3,7 +3,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const MIN_ROLES = ['minister', 'pm'];
   // The shell's employer-size row is used for the worker's age: it changes both employer fees and personal tax.
   const AGES = ['std', 'youth', 'senior'];
-  const PBB = 59200, IBB = 83400;
+  const RENTS = ['low', 'mid', 'high'];
+  const PBB = 59200, IBB = 83400, INF = Infinity;
 
   const P = {
     pbb: PBB,
@@ -17,6 +18,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     // National averages, used when the rate is set by hand rather than from a municipality.
     begrAvg: .26, kyrkaAvg: 1.06,
     bb: { child: 1250, extra: [0, 0, 150, 730, 1740, 2990] },
+    // Bostadsbidrag for families, monthly. The part of the rent that counts and the amount for children, by number of children (3 or more alike).
+    bo: { from: 1400, to: [6800, 7900, 8600], half: .5, kids: [1500, 2000, 2650], taper: .2, lo: { single: 12500, couple: 6250 }, min: 100 },
+    // Försäkringskassan's average housing cost for 0, 1 and 2 children, then per extra child: small towns, Gothenburg, Stockholm.
+    rent: { low: [6650, 8375, 10525, 2150], mid: [8150, 9525, 11775, 2250], high: [8975, 10625, 13625, 3000] },
+    // Riksnorm, monthly: children aged 7 to 10; a 4-year-old eats lunch at preschool. Shared costs by household size.
+    fs: { single: 3940, couple: 7100, kid: 3820, small: 2720, shared: [1280, 1410, 1790, 2030, 2330, 2640, 2830], more: 190 },
+    // Fee ceiling since July 2026: preschool for the youngest, after-school care for the next two.
+    care: { free: 10000, cap: 61560, rate: [.03, .01, .01] },
     brackets: [[643000, 0], [Infinity, .20]],
   };
 
@@ -58,6 +67,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     rb: 'https://www.riksbank.se/globalassets/media/rapporter/arsredovisning/svenska/arsredovisning-for-sveriges-riksbank-2025.pdf',
     sbab: 'https://www.sbab.se/download/18.521ef89919cdfb3fcbc4ca/1773906586742/Ers%C3%A4ttningsrapport%202025.pdf',
     sveaskog: 'https://www.sveaskog.se/globalassets/om-sveaskog/bolagsstyrning/ny-ersattningsrapport-2025.pdf',
+    bo: 'https://www.forsakringskassan.se/privatperson/familj-och-barn/bostadsbidrag-for-barnfamiljer/ansok-om-bostadsbidrag-for-barnfamiljer',
+    boLaw: 'https://data.riksdagen.se/dokument/sfs-2010-110.html',
+    rents: 'https://www.forsakringskassan.se/download/18.52e39cb919a5da2058ee5/1763649706557/genomsnittlig-och-hogsta-godtagbara-boendekostnad-avseende-ar-2026.pdf',
+    norm: 'https://svenskforfattningssamling.se/sites/default/files/sfs/2025-11/SFS2025-1046.pdf',
+    care: 'https://svenskforfattningssamling.se/sites/default/files/sfs/2026-01/SFS2026-3.pdf',
   };
 
   const pos = v => Math.max(0, v);
@@ -131,6 +145,32 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { month, share, v: 12 * month * share };
   }
 
+  const rentOf = s => { const r = P.rent[s.rent], n = s.children; return n > 2 ? r[2] + (n - 2) * r[3] : r[n]; };
+  const careFee = (pay, kids) => P.care.rate.slice(0, kids).reduce((a, r) => a + r, 0) * pos(Math.min(pay, P.care.cap) - P.care.free);
+  const canWelfare = s => s.regime !== 'freelance' && s.size !== 'senior';
+
+  // Monthly help for a household; each person is { pay, net } a month.
+  function helpFor(people, s) {
+    const n = s.children, k = Math.min(n, 3) - 1, couple = people.length > 1, b = P.bo, w = P.fs, rent = rentOf(s);
+    const pay = people.reduce((a, p) => a + p.pay, 0), net = people.reduce((a, p) => a + p.net, 0);
+    let bo = n ? b.half * pos(Math.min(rent, b.to[k]) - b.from) + b.kids[k] - b.taper * people.reduce((a, p) => a + pos(p.pay - b.lo[couple ? 'couple' : 'single']), 0) : 0;
+    if (bo < b.min) bo = 0;
+    const paidCare = s.care && n > 0, fee = paidCare ? careFee(pay, n) : 0, care = paidCare ? careFee(INF, n) - fee : 0;
+    const size = people.length + n;
+    const need = w[couple ? 'couple' : 'single'] + n * w.kid - (paidCare ? w.kid - w.small : 0) + w.shared[Math.min(size, 7) - 1] + pos(size - 7) * w.more + rent + fee;
+    const fs = s.welfare && canWelfare(s) ? pos(need - net - childBenefit(s).month - bo) : 0;
+    return { bo, care, fs, need, fee, total: bo + care + fs };
+  }
+
+  // As in the other countries, help for a household without any pay isn't counted as something your job takes away.
+  function benefits(me, s, env) {
+    if (!s.pa || s.regime === 'minister') return { v: 0 };
+    const pu = s.household === 'joint' ? env.partner : null;
+    const now = helpFor(pu ? [me, pu] : [me], s);
+    const without = pu && pu.pay > 0 ? helpFor([{ pay: 0, net: 0 }, pu], s).total : 0;
+    return { v: 12 * (now.total - without), now, without };
+  }
+
   function employerFees(G, age) {
     const e = P.er;
     if (age === 'senior') return { er: e.senior * G, youthCut: 0 };
@@ -142,41 +182,49 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const vatOf = (net, s) => s.vat ? pos(net) * s.vatRate / (100 + s.vatRate) : 0;
 
   // Enskild firma: tax and contributions are both worked out on the profit after the standard deduction.
-  function computeFreelance(G, s) {
+  function computeFreelance(G, s, env) {
     const e = P.ega, k = seniorKey(s), off = e.off[k] * G, profit = G - off;
     const cut = k === 'std' && profit > e.cutFrom ? Math.min(e.cutMax, e.cut * profit) : 0;
     const ega = e[k] * profit - cut;
     const u = { ...employeeSide(profit, s.size), G, m: G / 12, off, profit, cut, ega };
     const tax = incomeTaxes(u, s), bb = childBenefit(s);
-    const net = G - ega - u.fee - tax.kom - tax.stat - tax.begr - tax.ps - tax.kyrka + bb.v;
+    const own = G - ega - u.fee - tax.kom - tax.stat - tax.begr - tax.ps - tax.kyrka;
+    const ben = benefits({ pay: profit / 12, net: own / 12 }, s, env), net = own + bb.v + ben.v;
     return {
-      G, cost: G, net, u, tax, bb, youthCut: 0, age: s.size, vatShare: s.vatRate / (100 + s.vatRate), regime: 'freelance',
-      parts: { er: 0, ega, pf: u.fee, kom: tax.kom, stat: tax.stat, fee: tax.begr + tax.ps, kyrka: tax.kyrka, bb: -bb.v, vat: vatOf(net, s) },
+      G, cost: G, net, u, tax, bb, ben, youthCut: 0, age: s.size, vatShare: s.vatRate / (100 + s.vatRate), regime: 'freelance',
+      parts: { er: 0, ega, pf: u.fee, kom: tax.kom, stat: tax.stat, fee: tax.begr + tax.ps, kyrka: tax.kyrka, bb: -bb.v, ben: -ben.v, vat: vatOf(net, s) },
     };
   }
 
-  function compute(G, s) {
-    if (s.regime === 'freelance') return computeFreelance(G, s);
+  // The partner is an employee of standard age.
+  function partnerOf(s) {
+    const G = pos(Number(s.partnerGross) || 0), u = employeeSide(G), tax = incomeTaxes(u, s);
+    return { pay: G / 12, net: (G - u.fee - tax.kom - tax.stat - tax.begr - tax.ps - tax.kyrka) / 12 };
+  }
+
+  function compute(G, s, env) {
+    if (s.regime === 'freelance') return computeFreelance(G, s, env);
     const min = s.regime === 'minister', age = min ? 'std' : s.size;
     const u = employeeSide(G, age);
     u.m = G / (min ? 12 : s.factor);
     const tax = incomeTaxes(u, s), bb = childBenefit(s);
     const { er, youthCut } = G > 0 ? employerFees(G, age) : { er: 0, youthCut: 0 };
     const cost = G + er;
-    const net = G - u.fee - tax.kom - tax.stat - tax.begr - tax.ps - tax.kyrka + bb.v;
+    const own = G - u.fee - tax.kom - tax.stat - tax.begr - tax.ps - tax.kyrka;
+    const ben = benefits({ pay: G / 12, net: own / 12 }, s, env), net = own + bb.v + ben.v;
     const vatShare = s.vatRate / (100 + s.vatRate);
     return {
-      G, cost, net, u, tax, bb, youthCut, age, vatShare, regime: min ? 'minister' : undefined,
-      parts: { er, ega: 0, pf: u.fee, kom: tax.kom, stat: tax.stat, fee: tax.begr + tax.ps, kyrka: tax.kyrka, bb: -bb.v, vat: vatOf(net, s) },
+      G, cost, net, u, tax, bb, ben, youthCut, age, vatShare, regime: min ? 'minister' : undefined,
+      parts: { er, ega: 0, pf: u.fee, kom: tax.kom, stat: tax.stat, fee: tax.begr + tax.ps, kyrka: tax.kyrka, bb: -bb.v, ben: -ben.v, vat: vatOf(net, s) },
     };
   }
 
-  const COMP_KEYS = ['er', 'ega', 'pf', 'kom', 'stat', 'fee', 'kyrka', 'bb', 'vat'];
-  const COMP_COLORS = { er: 'var(--k-er)', ega: 'var(--k-er)', pf: 'var(--k-ee)', kom: 'var(--k-com)', stat: 'var(--k-fed)', fee: 'var(--k-csg)', kyrka: 'var(--k-reg)', bb: 'var(--k-pa)', vat: 'var(--k-vat)' };
+  const COMP_KEYS = ['er', 'ega', 'pf', 'kom', 'stat', 'fee', 'kyrka', 'bb', 'ben', 'vat'];
+  const COMP_COLORS = { er: 'var(--k-er)', ega: 'var(--k-er)', pf: 'var(--k-ee)', kom: 'var(--k-com)', stat: 'var(--k-fed)', fee: 'var(--k-csg)', kyrka: 'var(--k-reg)', bb: 'var(--k-vm)', ben: 'var(--k-pa)', vat: 'var(--k-vat)' };
   const ROW_DEFS = [
     { key: 'full', color: 'var(--c-full)', set: COMP_KEYS, base: 'cost' },
     { key: 'work', color: 'var(--c-work)', set: COMP_KEYS.filter(k => k !== 'vat'), base: 'cost' },
-    { key: 'employee', color: 'var(--c-emp)', set: ['pf', 'kom', 'stat', 'fee', 'kyrka', 'bb'], base: 'G' },
+    { key: 'employee', color: 'var(--c-emp)', set: ['pf', 'kom', 'stat', 'fee', 'kyrka', 'bb', 'ben'], base: 'G' },
   ];
   const BASE_TIP = { cost: 'cost', G: 'gross' };
 
@@ -194,7 +242,18 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       'factor12.11': () => `<h4>${t('tip.monthsPaid', num(12.11, 2))}</h4><p>${t('tip.f1211')}</p>`,
       joint: () => `<h4>${t('tip.jointH')}</h4><p>${t('tip.joint')}</p>`,
       cadre: () => `<h4>${t('cadre')}</h4><p>${t('tip.church', num(feesOf({ ...s }).kyrka, 2) + '%')}</p>${sources('skvData')}`,
-      paToggle: () => `<h4>${t('comp.bb')}</h4><p>${t('tip.bbToggle')}</p>${sources('bb')}`,
+      paToggle: () => `<h4>${t('includePa')}</h4><p>${t('tip.paToggle')}</p><p class="m">${t('tip.bbToggle')}</p>${sources('bo', 'norm', 'bb')}`,
+      rent: () => `<h4>${t('rentLevel')}</h4><p>${t('tip.rent', eur(rentOf(s)))}</p>${sources('rents')}`,
+      welfare: () => `<h4>${t('opt.welfare')}</h4><p>${t('tip.welfare')}</p>${sources('norm')}`,
+      care: () => `<h4>${t('opt.care')}</h4><p>${t('tip.care', eur(careFee(INF, s.children)), eur(P.care.cap))}</p>${sources('care')}`,
+      ben: r => {
+        const b = r && r.ben, d = b && b.now, line = (k, v) => Math.abs(v) > .5 ? `<tr><td>${t(k)}</td><td>${eur(v)}</td></tr>` : '';
+        return `<h4>${t('comp.ben')}</h4><p>${t('tip.ben')}</p>${d ? `<table>
+          ${line('ben.bo', d.bo)}${line('ben.care', d.care)}${line('ben.fs', d.fs)}
+          <tr class="t"><td>${t('tip.benMonth')}</td><td>${eur(d.total)}</td></tr>
+          ${line('tip.benWithout', -b.without)}
+          <tr class="t"><td>${t('tip.benYear')}</td><td>${eur(b.v)}</td></tr></table>` : ''}<p class="m">${t('tip.benM')}</p>${sources('bo', 'boLaw', 'rents', 'norm', 'care')}`;
+      },
       komRule: () => `<h4>${t('comp.kom')}</h4><p>${t('tip.komRule', num(x.localRange()[0], 2) + '%', num(x.localRange()[1], 2) + '%')}</p>${sources('skvData', 'scb')}`,
       size: ageTip,
       gross: r => `<h4>${t('bd.gross')}</h4><p>${r ? t('tip.grossCalc', eur2(r.u.m), num(s.factor, s.factor % 1 ? 2 : 0), eur(r.G)) : ''} ${t('tip.gross')}</p>`,
@@ -308,6 +367,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     L.push({ op: '−', k: 'fee', label: t('comp.fee'), v: p.fee, tax: p.fee });
     if (p.kyrka > 0) L.push({ op: '−', k: 'kyrka', label: `${t('comp.kyrka')} (${num(feesOf(s).kyrka, 2)}%)`, v: p.kyrka, tax: p.kyrka });
     if (r.bb.v > 0) L.push({ op: '+', k: 'bb', label: t('comp.bb'), v: r.bb.v, tax: p.bb });
+    if (Math.abs(p.ben) > .5) L.push({ op: p.ben < 0 ? '+' : '−', k: 'ben', label: t('comp.ben'), v: Math.abs(p.ben), tax: p.ben });
     L.push({ op: '=', k: 'net', label: t(fl ? 'f.yourNetSalary' : 'bd.net'), v: r.net, cls: 'tot' });
     return L;
   }
@@ -316,12 +376,20 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   function zones(x) {
     const s = x.s, fl = s.regime === 'freelance', age = s.regime === 'minister' ? 'std' : s.size, senior = age === 'senior';
     const keep = fl ? 1 - P.ega.off[seniorKey(s)] : 1, ki = s.local / 100, m = v => v / keep / x.months(), at = v => [m(v), m(v)];
-    const first = test => x.firstMonthly(mm => test(compute(mm * x.months(), s)), 0, 1e6) || 0;
+    const first = test => x.firstMonthly(mm => test(compute(mm * x.months(), s, x.env())), 0, 1e6) || 0;
     const covered = first(r => r.u.fee > 0 && r.tax.pfCredit >= r.u.fee - .5), taxed = first(r => r.parts.kom > .5);
-    const month = v => x.fmtM(v, 100) + x.perUnit(), slow = 3.24 * PBB, flat = 8.08 * PBB, fade = [11.16 * PBB, 12.84 * PBB];
+    const month = v => x.fmtM(v, 100) + x.perUnit(), slow = 3.24 * PBB, flat = 8.08 * PBB, shrink = [11.16 * PBB, 12.84 * PBB];
     const slopes = [.3874, .251].map(v => pct(v * ki, 1));
     const cutFull = P.ega.cutMax / P.ega.cut;
+    const help = mm => compute(mm * x.months(), s, x.env()).ben.now, on = s.pa && s.regime !== 'minister', kids = s.children;
+    const topup = on && help(1).fs > 0 ? x.firstMonthly(mm => help(mm).fs <= 0) : 0, past = Math.max(1, topup + 1);
+    const bo = on ? help(past).bo : 0, care = on ? help(past).care : 0, joint = s.household === 'joint', two = joint && s.partnerGross > 0;
+    const fade = bo > 0 && [x.firstMonthly(mm => help(mm).bo < bo - 1, past), x.firstMonthly(mm => help(mm).bo <= 0, past)];
+    const fee = care > 1 && [x.firstMonthly(mm => help(mm).care < care - 1, past), x.firstMonthly(mm => help(mm).care < 1, past)];
     return [
+      topup && { k: 'topup', kind: 'trap', band: [1, topup], args: [bo > 0] },
+      fade && { k: 'fade', kind: 'trap', band: fade, args: [eur(bo), pct(P.bo.taper, 0), eur(P.bo.lo[joint ? 'couple' : 'single']), joint, two] },
+      fee && { k: 'care', kind: 'trap', band: fee, args: [pct(P.care.rate.slice(0, kids).reduce((a, r) => a + r, 0), 0), eur(P.care.cap), two, eur(P.care.free)] },
       { k: 'pension', kind: 'cliff', band: at(P.pf.min), args: [eur(P.pf.r * P.pf.min), eur(P.pf.min), month(covered), fl] },
       fl && !senior && { k: 'cutStart', kind: 'relief', band: [m(P.ega.cutFrom) - 1000, m(P.ega.cutFrom)], args: [eur(P.ega.cutFrom), eur(P.ega.cut * P.ega.cutFrom)] },
       { k: senior ? 'taxStartSenior' : 'taxStart', kind: 'step', band: [taxed, taxed], args: [num(s.local, 2) + '%', fl] },
@@ -331,19 +399,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       !senior && { k: 'creditMax', kind: 'step', band: at(flat), args: [eur(flat), slopes[1], fl] },
       senior && { k: 'seniorMax', kind: 'step', band: at(flat), args: [eur(flat), fl] },
       !senior && { k: 'state', kind: 'step', band: at(P.state.at + .293 * PBB), args: [eur(P.state.at)] },
-      senior && { k: 'seniorFade', kind: 'step', band: at(fade[0]), args: [month(m(fade[1])), eur(P.state.at)] },
-    ];
+      senior && { k: 'seniorFade', kind: 'step', band: at(shrink[0]), args: [month(m(shrink[1])), eur(P.state.at)] },
+    ].filter(z => z && (z.k === 'topup' || z.band[1] > topup));
   }
 
   return {
     P, SRC, REF_WAGES, POLITICIANS,
-    GAPS: ['next', 'schablon', 'flLeft', 'creditOrder', 'rounding', 'youth', 'age', 'church', 'vatFood', 'bb', 'wages', 'minYear', 'minFees', 'corpPay', 'notIncl'], ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
+    GAPS: ['next', 'schablon', 'flLeft', 'creditOrder', 'rounding', 'youth', 'age', 'church', 'vatFood', 'bb', 'benWho', 'benRent', 'benWelfare', 'benCare', 'benYouth', 'benYear', 'benOut', 'wages', 'minYear', 'minFees', 'corpPay', 'notIncl'], ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'SEK', nextStep: 1000,
     regions: [], sizes: AGES, minRoles: MIN_ROLES, factors: [12, 12.11], factorDigits: 2, vatStandard: 25,
     features: { cadre: true, pa: true },
-    state: { salary: 38300, factor: 12, minRole: 'minister', cadre: false, pa: true, commune: '0180', region: '', local: 30.55, vatRate: 25, size: 'std' },
+    benefits: ['ben'], rents: RENTS,
+    options: [{ key: 'welfare', show: canWelfare }, { key: 'care', show: s => s.children > 0 }],
+    state: { salary: 38300, factor: 12, minRole: 'minister', cadre: false, pa: true, rent: 'mid', welfare: true, care: false, commune: '0180', region: '', local: 30.55, vatRate: 25, size: 'std' },
     urlFields: {
-      months: ['factor', 'num', [12, 12.11]], church: ['cadre', 'bool'], bb: ['pa', 'bool'],
+      months: ['factor', 'num', [12, 12.11]], church: ['cadre', 'bool'], bb: ['pa', 'bool'], rent: ['rent', 'str', RENTS], welfare: ['welfare', 'bool'], care: ['care', 'bool'],
       commune: ['commune', 'str'], kom: ['local', 'num'], age: ['size', 'str', AGES], role: ['minRole', 'str', MIN_ROLES],
     },
     local: { label: 'komLabel', tip: 'komRule', digits: 2, step: .01, range: list => list.length ? [Math.min(...list.map(c => c.rate)), Math.max(...list.map(c => c.rate))] : [28.93, 35.65], notDue: () => false, hideInMinister: false },
@@ -355,15 +425,15 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     communeTag: c => `${num(c.rate, 2)}%`,
     communeHint: c => t('komHint', num(c.rate, 2) + '%', num(c.begr, 3) + '%', num(c.kyrka, 2) + '%'),
     minSalary: role => GOV[role],
-    env: () => ({}),
+    env: s => ({ partner: partnerOf(s) }),
     compute,
-    own: (p, plain) => ({ net: compute(p.lo, { ...plain, regime: 'minister' }).net, allow: 0 }),
-    segLabels: {}, recvLabels: { bb: 'bbReceived' },
+    own: (p, plain, env) => ({ net: compute(p.lo, { ...plain, regime: 'minister' }, env).net, allow: 0 }),
+    segLabels: { ben: 'benLost' }, recvLabels: { bb: 'bbReceived', ben: 'benReceived' },
     polNote: p => 'polNote.' + p.regime,
     polTipNote: p => 'polTipNote.' + (p.role || p.key),
     polSrc: p => t('src.' + (p.role || (p.regime === 'mp' ? 'mpPay' : 'minPay'))),
     polNoteLink: 'minPay',
-    refKeys: ['er', 'fl', 'taxable', 'credits', 'fees', 'bb', 'vat', 'minister', 'notIncl'],
+    refKeys: ['er', 'fl', 'taxable', 'credits', 'fees', 'bb', 'vat', 'minister', 'ben', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['firma'], keepSizes: true, src: { firma: ['ega', 'skvPct'] } },
   };

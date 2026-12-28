@@ -183,6 +183,17 @@ window.TAX_STRINGS = {
     nl: (z, b, a, c, top) => `Je belastbaar inkomen komt boven ${b} per jaar. De staatsbelasting op elke extra kroon gaat van ${a} naar ${c}. Met je gemeentebelasting erbij is dat ${top}, het hoogste tarief dat er is.`,
     fr: (z, b, a, c, top) => `Votre revenu imposable dépasse ${b} par an. L'impôt d'État sur chaque couronne en plus passe de ${a} à ${c}. Avec l'impôt de votre commune, cela fait ${top}, le taux le plus haut.`,
   },
+  'zone.hb': { en: `Housing benefit shrinks`, nl: `Huurtoeslag daalt`, fr: `Aide au logement en baisse` },
+  'zoneTitle.hb': {
+    en: (z, lo, rate, two, already) => already ? `Why does a raise cost more up to ${z.to}?` : `Why does a raise cost more between ${z.from} and ${z.to}?`,
+    nl: (z, lo, rate, two, already) => already ? `Waarom kost opslag meer tot ${z.to}?` : `Waarom kost opslag meer tussen ${z.from} en ${z.to}?`,
+    fr: (z, lo, rate, two, already) => already ? `Pourquoi une hausse coûte-t-elle plus jusqu'à ${z.to} ?` : `Pourquoi une hausse coûte-t-elle plus entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.hb': {
+    en: (z, lo, rate, two, already) => `Tenants get housing benefit (húsnæðisbætur). It goes down by ${rate} of the household's income above ${lo} a year, counted before tax but after the 4% pension. You pay that on top of the usual tax, so a raise loses up to ${z.peak}.${two ? already ? ` Your partner's pay is already past that limit, so your very first krona lowers the benefit.` : ` Your partner's pay counts too, so this starts at a lower pay for you.` : ''} At ${z.to} the benefit is gone and the extra ${rate} stops. If you own your home, turn off "I rent my home".`,
+    nl: (z, lo, rate, two, already) => `Huurders krijgen huurtoeslag (húsnæðisbætur). Die daalt met ${rate} van het inkomen van het gezin boven ${lo} per jaar, geteld vóór belasting maar na de 4% pensioen. Dat komt boven op de gewone belasting, dus van opslag verlies je tot ${z.peak}.${two ? already ? ` Het loon van je partner ligt al boven die grens, dus verlaagt je allereerste kroon de toeslag al.` : ` Het loon van je partner telt ook mee, dus begint dit bij een lager loon voor jou.` : ''} Bij ${z.to} is de toeslag op en valt die extra ${rate} weg. Heb je een eigen woning, zet dan "Ik huur mijn woning" uit.`,
+    fr: (z, lo, rate, two, already) => `Les locataires reçoivent une aide au logement (húsnæðisbætur). Elle baisse de ${rate} du revenu du foyer au-delà de ${lo} par an, compté avant impôt mais après les 4% de retraite. Cela s'ajoute à l'impôt habituel : une hausse perd jusqu'à ${z.peak}.${two ? already ? ` Le salaire de votre partenaire dépasse déjà cette limite, donc votre toute première couronne réduit l'aide.` : ` Le salaire de votre partenaire compte aussi, donc cela commence à un salaire plus bas pour vous.` : ''} À ${z.to}, l'aide a disparu et ces ${rate} en plus s'arrêtent. Si vous êtes propriétaire, décochez « Je suis locataire ».`,
+  },
   'zone.fam': {
     en: `Child benefit shrinks`,
     nl: `Kinderbijslag daalt`,
@@ -246,6 +257,33 @@ window.TAX_STRINGS = {
   'comp.kom': { en: `Town income tax (útsvar)`, nl: `Gemeentelijke inkomstenbelasting (útsvar)`, fr: `Impôt communal (útsvar)` },
   'comp.fees': { en: `Broadcasting and elderly care fees`, nl: `Omroep- en ouderenzorgbijdrage`, fr: `Redevances audiovisuel et maisons de retraite` },
   'comp.fam': { en: `Child benefit lost because of your pay`, nl: `Kinderbijslag verloren door je loon`, fr: `Allocations familiales perdues à cause de votre paie` },
+  'comp.hb': { en: `Housing benefit`, nl: `Huurtoeslag`, fr: `Aide au logement` },
+  hbReceived: { en: `+ Housing benefit, paid to the household`, nl: `+ Huurtoeslag, betaald aan het gezin`, fr: `+ Aide au logement, versée au foyer` },
+  hbLost: { en: `Housing benefit lost because of your pay`, nl: `Huurtoeslag verloren door je loon`, fr: `Aide au logement perdue à cause de votre paie` },
+  'opt.tenant': { en: `I rent my home`, nl: `Ik huur mijn woning`, fr: `Je suis locataire` },
+  'tip.paToggle': {
+    en: `Counts two benefits that shrink when you earn more: child benefit (barnabætur) and, for tenants, housing benefit (húsnæðisbætur). We assume you apply for them and have few savings. Turned off, the page only shows taxes and contributions.`,
+    nl: `Telt twee uitkeringen mee die dalen als je meer verdient: de kinderbijslag (barnabætur) en, voor huurders, de huurtoeslag (húsnæðisbætur). We nemen aan dat je ze aanvraagt en weinig spaargeld hebt. Uitgeschakeld toont de pagina alleen belastingen en bijdragen.`,
+    fr: `Compte deux aides qui baissent quand vous gagnez plus : les allocations familiales (barnabætur) et, pour les locataires, l'aide au logement (húsnæðisbætur). On suppose que vous les demandez et que vous avez peu d'épargne. Sans cette option, la page ne montre que les impôts et cotisations.`,
+  },
+  'tip.tenant': {
+    en: `Housing benefit only goes to tenants with a registered lease. Turn this off if you own your home. The rent itself changes nothing here: the benefit can't be more than 75% of it, and normal rents are well above that.`,
+    nl: `Huurtoeslag is er alleen voor huurders met een geregistreerd huurcontract. Zet dit uit als je een eigen woning hebt. De huur zelf verandert hier niets: de toeslag mag hoogstens 75% ervan zijn, en gewone huren liggen daar ruim boven.`,
+    fr: `L'aide au logement est réservée aux locataires avec un bail enregistré. Décochez si vous êtes propriétaire. Le loyer lui-même ne change rien ici : l'aide ne peut pas dépasser 75% du loyer, et les loyers normaux sont bien au-dessus.`,
+  },
+  'tip.hb': {
+    en: `The State helps tenants with the rent. The amount depends on how many people live at home and on the income of all adults there, before tax but after the 4% pension. For a couple, your share is the benefit with your pay minus the benefit without it.`,
+    nl: `De staat helpt huurders met de huur. Het bedrag hangt af van het aantal mensen in huis en van het inkomen van alle volwassenen daar, vóór belasting maar na de 4% pensioen. Bij een koppel is jouw deel de toeslag met jouw loon min de toeslag zonder.`,
+    fr: `L'État aide les locataires à payer le loyer. Le montant dépend du nombre de personnes au foyer et du revenu de tous les adultes, avant impôt mais après les 4% de retraite. En couple, votre part est l'aide avec votre paie moins l'aide sans elle.`,
+  },
+  'tip.hbBase': { en: `Highest benefit for your household`, nl: `Hoogste toeslag voor je gezin`, fr: `Aide maximale pour votre foyer` },
+  'tip.hbNow': { en: `Housing benefit a year`, nl: `Huurtoeslag per jaar`, fr: `Aide au logement par an` },
+  'tip.hbWithout': { en: `without your pay`, nl: `zonder jouw loon`, fr: `sans votre paie` },
+  'tip.hbM': {
+    en: rent => `${rent ? `We assume a rent of at least ${rent} a month, so the 75% limit plays no part. ` : ''}If nobody at home has pay, what you would get isn't counted as lost by working.`,
+    nl: rent => `${rent ? `We nemen een huur van minstens ${rent} per maand aan, dus speelt de grens van 75% geen rol. ` : ''}Heeft niemand in huis loon, dan telt wat je zou krijgen niet als verloren door te werken.`,
+    fr: rent => `${rent ? `On suppose un loyer d'au moins ${rent} par mois, donc la limite de 75% ne joue pas. ` : ''}Si personne n'a de salaire dans le foyer, ce que vous toucheriez n'est pas compté comme perdu en travaillant.`,
+  },
   'er.pen': { en: `Employer pension contribution`, nl: `Pensioenbijdrage werkgever`, fr: `Cotisation retraite patronale` },
   'er.tg': { en: `Tryggingagjald (social security tax)`, nl: `Tryggingagjald (socialezekerheidsbelasting)`, fr: `Tryggingagjald (taxe de sécurité sociale)` },
   'er.rehab': {
@@ -268,9 +306,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: pf => `Each partner is taxed on their own pay. But when one can't use all of their tax discount (${pf} a year), the rest goes to the other. So a couple with one income gets the discount twice. With two incomes, each uses their own. Until 2025 couples could also share tax steps 2 and 3. That ended in 2026. Child benefit depends on both incomes added up.`,
-    nl: pf => `Elke partner wordt op zijn eigen loon belast. Maar kan de ene zijn belastingkorting (${pf} per jaar) niet volledig gebruiken, dan gaat de rest naar de andere. Een koppel met één inkomen krijgt de korting dus twee keer. Met twee inkomens gebruikt elk zijn eigen korting. Tot 2025 konden koppels ook schijf 2 en 3 delen. Dat is in 2026 afgeschaft. De kinderbijslag hangt af van beide inkomens samen.`,
-    fr: pf => `Chaque partenaire est imposé sur sa propre paie. Mais si l'un ne peut pas utiliser toute sa réduction d'impôt (${pf} par an), le reste passe à l'autre. Un couple avec un seul revenu a donc la réduction deux fois. Avec deux revenus, chacun utilise la sienne. Jusqu'en 2025, les couples pouvaient aussi partager les tranches 2 et 3. C'est fini depuis 2026. Les allocations familiales dépendent des deux revenus additionnés.`,
+    en: pf => `Each partner is taxed on their own pay. But when one can't use all of their tax discount (${pf} a year), the rest goes to the other. So a couple with one income gets the discount twice. With two incomes, each uses their own. Until 2025 couples could also share tax steps 2 and 3. That ended in 2026. Child benefit and housing benefit depend on both incomes added up.`,
+    nl: pf => `Elke partner wordt op zijn eigen loon belast. Maar kan de ene zijn belastingkorting (${pf} per jaar) niet volledig gebruiken, dan gaat de rest naar de andere. Een koppel met één inkomen krijgt de korting dus twee keer. Met twee inkomens gebruikt elk zijn eigen korting. Tot 2025 konden koppels ook schijf 2 en 3 delen. Dat is in 2026 afgeschaft. Kinderbijslag en huurtoeslag hangen af van beide inkomens samen.`,
+    fr: pf => `Chaque partenaire est imposé sur sa propre paie. Mais si l'un ne peut pas utiliser toute sa réduction d'impôt (${pf} par an), le reste passe à l'autre. Un couple avec un seul revenu a donc la réduction deux fois. Avec deux revenus, chacun utilise la sienne. Jusqu'en 2025, les couples pouvaient aussi partager les tranches 2 et 3. C'est fini depuis 2026. Les allocations familiales et l'aide au logement dépendent des deux revenus additionnés.`,
   },
   'tip.jointCalc': {
     en: `Your share is what the couple pays with your pay, minus what the couple would pay if you earned nothing. That is because otherwise your unused discount would lower your partner's tax.`,
@@ -347,9 +385,9 @@ window.TAX_STRINGS = {
     fr: `La TVA normale en Islande est de 24%, et 11% sur l'alimentation, les livres, les hôtels et quelques autres choses. Certaines dépenses, comme le loyer et la santé, n'en ont pas. On applique quand même 24% à tout : c'est donc un maximum.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus the 4% pension, minus state tax, minus town tax, minus the two fees, minus any child benefit you lose.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min de 4% pensioen, min staatsbelasting, min gemeentebelasting, min de twee bijdragen, min de kinderbijslag die je verliest.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins les 4% de retraite, moins l'impôt d'État, moins l'impôt communal, moins les deux redevances, moins les allocations perdues.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus the 4% pension, minus state tax, minus town tax, minus the two fees, minus any child benefit you lose, plus or minus housing benefit if you count it.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min de 4% pensioen, min staatsbelasting, min gemeentebelasting, min de twee bijdragen, min de kinderbijslag die je verliest, plus of min de huurtoeslag als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins les 4% de retraite, moins l'impôt d'État, moins l'impôt communal, moins les deux redevances, moins les allocations perdues, plus ou moins l'aide au logement si vous la comptez.`,
   },
   'fl.sole': {
     en: `Sole trader`,
@@ -397,9 +435,9 @@ window.TAX_STRINGS = {
     fr: `La paie que vous vous attribuez, moins la part retraite de 4%, plus le bénéfice. L'impôt de l'État et celui de la commune portent sur ce montant.`,
   },
   'f.tip.net': {
-    en: `Your turnover minus pension, social security tax, state tax, town tax, the two fees and any child benefit you lose.`,
-    nl: `Je omzet min pensioen, socialezekerheidsbelasting, staatsbelasting, gemeentebelasting, de twee bijdragen en de kinderbijslag die je verliest.`,
-    fr: `Votre chiffre d'affaires moins la retraite, la taxe de sécurité sociale, l'impôt d'État, l'impôt communal, les deux redevances et les allocations perdues.`,
+    en: `Your turnover minus pension, social security tax, state tax, town tax, the two fees and any child benefit you lose, plus or minus housing benefit if you count it.`,
+    nl: `Je omzet min pensioen, socialezekerheidsbelasting, staatsbelasting, gemeentebelasting, de twee bijdragen en de kinderbijslag die je verliest, plus of min de huurtoeslag als je die meetelt.`,
+    fr: `Votre chiffre d'affaires moins la retraite, la taxe de sécurité sociale, l'impôt d'État, l'impôt communal, les deux redevances et les allocations perdues, plus ou moins l'aide au logement si vous la comptez.`,
   },
 
   refEyebrow: { en: `Rules used · income year 2026`, nl: `Gebruikte regels · inkomstenjaar 2026`, fr: `Règles utilisées · revenus 2026` },
@@ -535,20 +573,34 @@ window.TAX_STRINGS = {
       `Imposée comme tout salaire. Les frais de déplacement et de logement des députés sont remboursés à part.`,
     ] },
   },
+  'ref.hb': {
+    en: { h: `10 · Housing benefit`, li: [
+      `For tenants, per year for 1 to 6 people at home: <span class="num">kr 609,504</span>, kr 810,641, kr 944,732, kr 1,023,967, kr 1,109,298, kr 1,194,628. At most 75% of the rent.`,
+      `Reduced by <span class="num">11%</span> of household income above kr 6,365,773, kr 8,466,478, kr 9,866,948, kr 10,694,499, kr 11,585,707 or kr 12,476,915. Income is before tax, after the 4% pension.`,
+    ] },
+    nl: { h: `10 · Huurtoeslag`, li: [
+      `Voor huurders, per jaar voor 1 tot 6 mensen in huis: <span class="num">kr 609.504</span>, kr 810.641, kr 944.732, kr 1.023.967, kr 1.109.298, kr 1.194.628. Hoogstens 75% van de huur.`,
+      `Verminderd met <span class="num">11%</span> van het gezinsinkomen boven kr 6.365.773, kr 8.466.478, kr 9.866.948, kr 10.694.499, kr 11.585.707 of kr 12.476.915. Inkomen vóór belasting, na de 4% pensioen.`,
+    ] },
+    fr: { h: `10 · Aide au logement`, li: [
+      `Pour les locataires, par an pour 1 à 6 personnes au foyer : <span class="num">609 504 kr</span>, 810 641 kr, 944 732 kr, 1 023 967 kr, 1 109 298 kr, 1 194 628 kr. Au plus 75% du loyer.`,
+      `Réduite de <span class="num">11%</span> du revenu du foyer au-delà de 6 365 773 kr, 8 466 478 kr, 9 866 948 kr, 10 694 499 kr, 11 585 707 kr ou 12 476 915 kr. Revenu avant impôt, après les 4% de retraite.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Holiday and December bonuses, union fees (about 1%), extra pension savings (up to 4%, not taxed, with 2% added by the employer) and the union funds the employer pays into.`,
-      `Help with loan interest, housing benefit, tax on savings and investment income (22%), and the 6% tax on income of children under 16.`,
+      `Help with loan interest, Reykjavik's extra rent support, welfare from your town, kindergarten fees, tax on savings and investment income (22%), and the 6% tax on income of children under 16.`,
       `The figures are your final tax for the year, not what is taken from each payslip using the average town tax.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Vakantie- en decemberpremie, vakbondsbijdrage (ongeveer 1%), extra pensioensparen (tot 4%, niet belast, met 2% bijgelegd door de werkgever) en de vakbondsfondsen waarin de werkgever stort.`,
-      `Steun voor rente op leningen, huurtoeslag, belasting op spaar- en beleggingsinkomen (22%), en de belasting van 6% op inkomen van kinderen onder 16.`,
+      `Steun voor rente op leningen, de extra huursteun van Reykjavik, bijstand van je gemeente, de prijs van de kleuteropvang, belasting op spaar- en beleggingsinkomen (22%), en de belasting van 6% op inkomen van kinderen onder 16.`,
       `De bedragen zijn je uiteindelijke belasting voor het jaar, niet wat van elke loonstrook gaat volgens de gemiddelde gemeentebelasting.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Primes de vacances et de décembre, cotisation syndicale (environ 1%), épargne retraite en plus (jusqu'à 4%, non imposée, avec 2% ajoutés par l'employeur) et les fonds syndicaux payés par l'employeur.`,
-      `L'aide aux intérêts d'emprunt, l'allocation logement, l'impôt sur l'épargne et les placements (22%), et l'impôt de 6% sur les revenus des enfants de moins de 16 ans.`,
+      `L'aide aux intérêts d'emprunt, l'aide au loyer en plus de Reykjavik, l'aide sociale de la commune, le prix de la garderie, l'impôt sur l'épargne et les placements (22%), et l'impôt de 6% sur les revenus des enfants de moins de 16 ans.`,
       `Les montants sont votre impôt final de l'année, pas ce qui est retenu sur chaque fiche de paie avec l'impôt communal moyen.`,
     ] },
   },
@@ -568,6 +620,9 @@ window.TAX_STRINGS = {
   'src.pwc': { en: `PwC: Iceland, other taxes`, nl: `PwC: IJsland, andere belastingen`, fr: `PwC : Islande, autres impôts` },
   'src.utv': { en: `island.is: broadcasting fee`, nl: `island.is: omroepbijdrage`, fr: `island.is : redevance audiovisuelle` },
   'src.fra': { en: `island.is: elderly fund fee`, nl: `island.is: ouderenfondsbijdrage`, fr: `island.is : fonds pour les aînés` },
+  'src.hb': { en: `island.is: housing benefit`, nl: `island.is: huurtoeslag`, fr: `island.is : aide au logement` },
+  'src.hbPay': { en: `island.is: income that counts for housing benefit`, nl: `island.is: inkomen dat telt voor huurtoeslag`, fr: `island.is : revenus pris en compte pour l'aide au logement` },
+  'src.hbLimits': { en: `Regulation 1200/2016: income limits`, nl: `Reglement 1200/2016: inkomensgrenzen`, fr: `Règlement 1200/2016 : plafonds de revenu` },
   'src.bb': { en: `island.is: child benefit amounts`, nl: `island.is: bedragen kinderbijslag`, fr: `island.is : montants des allocations familiales` },
   'src.vat': { en: `PwC: Iceland, VAT`, nl: `PwC: IJsland, btw`, fr: `PwC : Islande, TVA` },
   'src.wages': { en: `Statistics Iceland: earnings 2025`, nl: `Statistics Iceland: lonen 2025`, fr: `Statistics Iceland : salaires 2025` },
@@ -638,6 +693,31 @@ window.TAX_STRINGS = {
     en: `The page finds the same tax-free wage as the government (kr 239,798 a month at the average town tax). Full take-home pay was not checked against the tax office's calculator, which could not be reached.`,
     nl: `De pagina vindt hetzelfde belastingvrije loon als de regering (kr 239.798 per maand bij de gemiddelde gemeentebelasting). Het volledige nettoloon is niet nagerekend met de rekentool van de belastingdienst, want die was onbereikbaar.`,
     fr: `La page trouve le même salaire non imposable que le gouvernement (239 798 kr par mois avec l'impôt communal moyen). Le net complet n'a pas été vérifié avec le simulateur du fisc, qui était injoignable.`,
+  },
+  'gap.hbTenant': {
+    en: `Housing benefit: we assume a tenant with a registered lease and few savings. It is cut when the household's wealth passes kr 13,900,000, and gone 60% above that. Income of other adults at home, such as children over 18, would count too.`,
+    nl: `Huurtoeslag: we gaan uit van een huurder met een geregistreerd contract en weinig spaargeld. De toeslag daalt als het vermogen van het gezin boven kr 13.900.000 komt, en is weg bij 60% daarboven. Inkomen van andere volwassenen in huis, zoals kinderen boven 18, zou ook meetellen.`,
+    fr: `Aide au logement : on suppose un locataire avec un bail enregistré et peu d'épargne. L'aide baisse quand le patrimoine du foyer dépasse 13 900 000 kr, et disparaît 60% plus haut. Le revenu d'autres adultes au foyer, comme des enfants de plus de 18 ans, compterait aussi.`,
+  },
+  'gap.hbPay': {
+    en: `Housing benefit is paid monthly from an income estimate and corrected after the year ends, so a raise may only cost you later, as money to pay back. The official page counts "taxable income before tax". We take that as pay after the 4% pension, as for income tax, but couldn't confirm it: the law's website refuses automated reading. If the 4% isn't taken off, the benefit shrinks and ends at a pay 4% lower.`,
+    nl: `Huurtoeslag wordt elke maand betaald op basis van een geschat inkomen en na het jaar rechtgezet. Opslag kan je dus pas later iets kosten, als terugbetaling. De officiële pagina telt "belastbaar inkomen vóór belasting". We lezen dat als loon na de 4% pensioen, zoals bij de inkomstenbelasting, maar konden het niet bevestigen: de website met de wet weigert automatisch lezen. Gaat die 4% er niet af, dan daalt en stopt de toeslag bij een loon dat 4% lager ligt.`,
+    fr: `L'aide au logement est versée chaque mois selon un revenu estimé, puis corrigée après la fin de l'année. Une hausse peut donc ne coûter que plus tard, sous forme de remboursement. La page officielle compte le « revenu imposable avant impôt ». On le lit comme la paie après les 4% de retraite, comme pour l'impôt sur le revenu, mais sans confirmation : le site de la loi refuse la lecture automatique. Si ces 4% ne sont pas retirés, l'aide baisse et s'arrête à une paie 4% plus basse.`,
+  },
+  'gap.local': {
+    en: `Help decided by each town isn't counted. Reykjavik adds extra rent support after a social assessment, and it shrinks fast just above the income limit for the full housing benefit. Welfare (fjárhagsaðstoð) in Reykjavik goes up to kr 259,951 a month for one person and kr 415,922 for a couple. Pay comes off it, so very low or part-time pay gains little.`,
+    nl: `Steun waarover elke gemeente zelf beslist, is niet meegeteld. Reykjavik geeft extra huursteun na een sociaal onderzoek, en die daalt snel net boven de inkomensgrens voor de volle huurtoeslag. De bijstand (fjárhagsaðstoð) gaat in Reykjavik tot kr 259.951 per maand voor één persoon en kr 415.922 voor een koppel. Loon gaat ervan af, dus een heel laag of deeltijds loon levert weinig op.`,
+    fr: `Les aides décidées par chaque commune ne sont pas comptées. Reykjavik ajoute une aide au loyer après une évaluation sociale, et elle baisse vite juste au-dessus du plafond de revenu de l'aide au logement complète. L'aide sociale (fjárhagsaðstoð) y va jusqu'à 259 951 kr par mois pour une personne et 415 922 kr pour un couple. Le salaire en est déduit : une paie très basse ou à temps partiel rapporte donc peu.`,
+  },
+  'gap.care': {
+    en: `Kindergarten fees aren't counted: each town sets its own. In Reykjavik, for a child there 8 hours a day, the discount drops in steps as the parents' income rises (at 8 and 13 million kr a year for a single parent, 11 and 18 million for a couple). Each step costs about kr 1,800 to 4,600 a month. New prices start on 1 February 2027.`,
+    nl: `De prijs van de kleuteropvang is niet meegeteld: elke gemeente bepaalt die zelf. In Reykjavik daalt de korting voor een kind dat er 8 uur per dag is in stappen als het inkomen van de ouders stijgt (bij 8 en 13 miljoen kr per jaar voor een alleenstaande ouder, 11 en 18 miljoen voor een koppel). Elke stap kost ongeveer kr 1.800 tot 4.600 per maand. Vanaf 1 februari 2027 gelden nieuwe prijzen.`,
+    fr: `Le prix de la garderie n'est pas compté : chaque commune fixe le sien. À Reykjavik, pour un enfant présent 8 heures par jour, la remise baisse par paliers quand le revenu des parents monte (à 8 et 13 millions de kr par an pour un parent seul, 11 et 18 millions pour un couple). Chaque palier coûte environ 1 800 à 4 600 kr par mois. De nouveaux prix s'appliquent dès le 1er février 2027.`,
+  },
+  'gap.loan': {
+    en: `Homeowners: the State's help with mortgage interest (vaxtabætur) isn't counted. It is your loan interest minus 8.5% of your income, and also depends on what you own, so it can't be worked out here.`,
+    nl: `Eigenaars: de staatssteun voor hypotheekrente (vaxtabætur) is niet meegeteld. Dat is je leningrente min 8,5% van je inkomen, en hangt ook af van je vermogen. We kunnen het hier dus niet berekenen.`,
+    fr: `Propriétaires : l'aide de l'État aux intérêts d'emprunt (vaxtabætur) n'est pas comptée. C'est vos intérêts moins 8,5% de votre revenu, et elle dépend aussi de votre patrimoine : elle ne peut pas être calculée ici.`,
   },
   'gap.famYear': {
     en: `Child benefit and the two flat fees use the amounts paid in 2026. In reality your 2026 income decides what you get and pay in 2027, when those amounts are a bit higher.`,

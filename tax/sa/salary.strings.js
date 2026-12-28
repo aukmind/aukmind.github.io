@@ -10,9 +10,9 @@ window.TAX_STRINGS = {
 
   // Inputs panel
   'coupleHint': {
-    en: `Living together. There is no joint tax, so nothing changes for Saudis or freelancers. For an employed expat, a partner who doesn't work in Saudi Arabia costs a monthly fee.`,
-    nl: `Samenwonend. Er is geen gezamenlijke belasting, dus voor Saudiërs en zelfstandigen verandert er niets. Voor een expat in loondienst kost een partner die niet in Saudi-Arabië werkt elke maand een vergoeding.`,
-    fr: `En couple. Il n'y a pas d'imposition commune : rien ne change pour les Saoudiens ni les indépendants. Pour un expatrié salarié, un partenaire qui ne travaille pas en Arabie saoudite coûte une redevance chaque mois.`,
+    en: `Living together. There is no joint tax. For Saudis, the Citizen Account looks at the pay of both of you. For an employed expat, a partner who doesn't work in Saudi Arabia costs a monthly fee.`,
+    nl: `Samenwonend. Er is geen gezamenlijke belasting. Voor Saudiërs kijkt het Citizen Account naar het loon van jullie allebei. Voor een expat in loondienst kost een partner die niet in Saudi-Arabië werkt elke maand een vergoeding.`,
+    fr: `En couple. Il n'y a pas d'imposition commune. Pour les Saoudiens, le Citizen Account regarde le salaire des deux. Pour un expatrié salarié, un partenaire qui ne travaille pas en Arabie saoudite coûte une redevance chaque mois.`,
   },
   region: { en: `You are`, nl: `Jij bent`, fr: `Vous êtes` },
   'region.expat': { en: `Expat`, nl: `Expat`, fr: `Expatrié` },
@@ -219,14 +219,14 @@ window.TAX_STRINGS = {
     fr: `Bénéfice (tout votre chiffre d'affaires)`,
   },
   'f.tip.joint': {
-    en: `Being a couple changes nothing for a freelancer. Zakat and the 20% tax look only at your own business. A foreigner with Premium Residency pays no monthly fee for family members.`,
-    nl: `Een koppel zijn verandert niets voor een zelfstandige. Zakat en de belasting van 20% kijken enkel naar je eigen zaak. Een buitenlander met Premium Residency betaalt geen maandelijkse vergoeding voor gezinsleden.`,
-    fr: `Être en couple ne change rien pour un indépendant. La zakat et l'impôt de 20% ne regardent que votre propre activité. Un étranger avec la Premium Residency ne paie pas de redevance mensuelle pour sa famille.`,
+    en: `Zakat and the 20% tax look only at your own business. A foreigner with Premium Residency pays no monthly fee for family members. Only the Citizen Account of a Saudi home counts the income of both partners.`,
+    nl: `Zakat en de belasting van 20% kijken enkel naar je eigen zaak. Een buitenlander met Premium Residency betaalt geen maandelijkse vergoeding voor gezinsleden. Alleen het Citizen Account van een Saudisch gezin telt het inkomen van beide partners.`,
+    fr: `La zakat et l'impôt de 20% ne regardent que votre propre activité. Un étranger avec la Premium Residency ne paie pas de redevance mensuelle pour sa famille. Seul le Citizen Account d'un foyer saoudien compte le revenu des deux partenaires.`,
   },
   'f.tip.net': {
-    en: (k => `What you keep over the year: your turnover minus ${k === 'foreign' ? 'the 20% income tax' : k === 'gosi' ? 'zakat and your optional pension' : 'zakat'}.`),
-    nl: (k => `Wat je over het jaar overhoudt: je omzet min ${k === 'foreign' ? 'de 20% inkomstenbelasting' : k === 'gosi' ? 'zakat en je vrijwillige pensioen' : 'zakat'}.`),
-    fr: (k => `Ce qui vous reste sur l'année : votre chiffre d'affaires moins ${k === 'foreign' ? "les 20% d'impôt sur le revenu" : k === 'gosi' ? 'la zakat et votre retraite volontaire' : 'la zakat'}.`),
+    en: (k => `What you keep over the year: your turnover minus ${k === 'foreign' ? 'the 20% income tax' : k === 'gosi' ? 'zakat and your optional pension' : 'zakat'}${k === 'foreign' ? '' : ', plus the Citizen Account if you count it'}.`),
+    nl: (k => `Wat je over het jaar overhoudt: je omzet min ${k === 'foreign' ? 'de 20% inkomstenbelasting' : k === 'gosi' ? 'zakat en je vrijwillige pensioen' : 'zakat'}${k === 'foreign' ? '' : ', plus het Citizen Account als je dat meetelt'}.`),
+    fr: (k => `Ce qui vous reste sur l'année : votre chiffre d'affaires moins ${k === 'foreign' ? "les 20% d'impôt sur le revenu" : k === 'gosi' ? 'la zakat et votre retraite volontaire' : 'la zakat'}${k === 'foreign' ? '' : ', plus le Citizen Account si vous le comptez'}.`),
   },
   chartTitle: { en: `Charges and buying power at each salary level`, nl: `Heffingen en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Charge rate per salary chart`, nl: `Grafiek van het heffingspercentage per loon`, fr: `Graphique du taux de prélèvement par salaire` },
@@ -245,9 +245,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `There is no income tax, so a couple has nothing to share out. For an expat, a partner with no job in Saudi Arabia is listed on your residence permit as a dependant and costs SAR 400 a month. A partner with a salary entered above is not counted.`,
-    nl: `Er is geen inkomstenbelasting, dus een koppel heeft niets te verdelen. Voor een expat staat een partner zonder job in Saudi-Arabië als persoon ten laste op je verblijfsvergunning, en dat kost SAR 400 per maand. Een partner met een loon dat hierboven is ingevuld, telt niet mee.`,
-    fr: `Il n'y a pas d'impôt sur le revenu, donc rien à répartir dans le couple. Pour un expatrié, un partenaire sans emploi en Arabie saoudite figure comme personne à charge sur votre titre de séjour et coûte 400 SAR par mois. Un partenaire dont le salaire est saisi plus haut n'est pas compté.`,
+    en: `There is no income tax, so a couple has nothing to share out. For an expat, a partner with no job in Saudi Arabia is listed on your residence permit as a dependant and costs SAR 400 a month. A partner with a salary entered above is not counted. For Saudis, both salaries count for the Citizen Account.`,
+    nl: `Er is geen inkomstenbelasting, dus een koppel heeft niets te verdelen. Voor een expat staat een partner zonder job in Saudi-Arabië als persoon ten laste op je verblijfsvergunning, en dat kost SAR 400 per maand. Een partner met een loon dat hierboven is ingevuld, telt niet mee. Voor Saudiërs tellen beide lonen mee voor het Citizen Account.`,
+    fr: `Il n'y a pas d'impôt sur le revenu, donc rien à répartir dans le couple. Pour un expatrié, un partenaire sans emploi en Arabie saoudite figure comme personne à charge sur votre titre de séjour et coûte 400 SAR par mois. Un partenaire dont le salaire est saisi plus haut n'est pas compté. Pour les Saoudiens, les deux salaires comptent pour le Citizen Account.`,
   },
   'tip.reg': {
     en: `Saudis pay into GOSI, the state social insurance fund, for their pension and for unemployment insurance (SANED). If you first signed up on or after 3 July 2024, the new Social Insurance Law applies: since 1 July 2026 you and your employer each pay 10% for the pension, and this goes up by 0.5 point every July until 11% in 2028. If you were insured before, it stays at 9%. Expats get no pension. Their employer pays only 2% for accident-at-work insurance and the monthly fee per foreign worker, and must pay a lump sum when the job ends. Citizens of other Gulf countries pay into their own country's scheme (not covered here).`,
@@ -292,9 +292,9 @@ window.TAX_STRINGS = {
     fr: `Le loyer d'un logement n'a pas de TVA. Pour les citoyens saoudiens, l'État paie la TVA sur les soins et l'école privés. La TVA que vous payez vraiment est donc sans doute plus basse qu'affiché.`,
   },
   'tip.net': {
-    en: calc => `What you keep over the year${calc}. Gross − GOSI contributions − family fees for expats.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Bruto − GOSI-bijdragen − vergoeding per gezinslid voor expats.`,
-    fr: calc => `Ce qui vous reste sur l'année${calc}. Brut − cotisations GOSI − redevances familiales des expatriés.`,
+    en: calc => `What you keep over the year${calc}. Gross − GOSI contributions − family fees for expats, + the Citizen Account for Saudis if you count it.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Bruto − GOSI-bijdragen − vergoeding per gezinslid voor expats, + het Citizen Account voor Saudiërs als je dat meetelt.`,
+    fr: calc => `Ce qui vous reste sur l'année${calc}. Brut − cotisations GOSI − redevances familiales des expatriés, + le Citizen Account des Saoudiens si vous le comptez.`,
   },
 
   // Rules used
@@ -367,34 +367,34 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.fl': {
-    en: { h: `6 · Freelancers`, li: [`Saudis: zakat of <span class="num">2.5%</span>, on an estimated base of turnover ÷ 8 + 15% of turnover. At least <span class="num">SAR 500</span> a year.`, `Optional GOSI pension: <span class="num">18%</span> of the income you declare, only if you were insured before 3 July 2024.`, `Foreigners: <span class="num">20%</span> income tax on profit. An ordinary residence permit does not allow freelance work.`, `Clients pay you VAT on top. You pass it on to the tax office, so it is not in your turnover.`] },
-    nl: { h: `6 · Zelfstandigen`, li: [`Saudiërs: zakat van <span class="num">2,5%</span>, op een geschatte basis van omzet ÷ 8 + 15% van de omzet. Minstens <span class="num">SAR 500</span> per jaar.`, `Vrijwillig GOSI-pensioen: <span class="num">18%</span> van het inkomen dat je opgeeft, enkel als je voor 3 juli 2024 verzekerd was.`, `Buitenlanders: <span class="num">20%</span> inkomstenbelasting op de winst. Een gewone verblijfsvergunning laat geen freelancewerk toe.`, `Klanten betalen je de btw bovenop. Je stort ze door aan de belastingdienst, dus ze zit niet in je omzet.`] },
-    fr: { h: `6 · Indépendants`, li: [`Saoudiens : zakat de <span class="num">2,5%</span>, sur une base estimée de chiffre d'affaires ÷ 8 + 15% du chiffre d'affaires. Au moins <span class="num">500 SAR</span> par an.`, `Retraite GOSI volontaire : <span class="num">18%</span> du revenu que vous déclarez, seulement si vous étiez assuré avant le 3 juillet 2024.`, `Étrangers : <span class="num">20%</span> d'impôt sur le bénéfice. Un titre de séjour ordinaire ne permet pas de travailler à son compte.`, `Vos clients paient la TVA en plus. Vous la reversez au fisc : elle n'est pas dans votre chiffre d'affaires.`] },
+    en: { h: `7 · Freelancers`, li: [`Saudis: zakat of <span class="num">2.5%</span>, on an estimated base of turnover ÷ 8 + 15% of turnover. At least <span class="num">SAR 500</span> a year.`, `Optional GOSI pension: <span class="num">18%</span> of the income you declare, only if you were insured before 3 July 2024.`, `Foreigners: <span class="num">20%</span> income tax on profit. An ordinary residence permit does not allow freelance work.`, `Clients pay you VAT on top. You pass it on to the tax office, so it is not in your turnover.`] },
+    nl: { h: `7 · Zelfstandigen`, li: [`Saudiërs: zakat van <span class="num">2,5%</span>, op een geschatte basis van omzet ÷ 8 + 15% van de omzet. Minstens <span class="num">SAR 500</span> per jaar.`, `Vrijwillig GOSI-pensioen: <span class="num">18%</span> van het inkomen dat je opgeeft, enkel als je voor 3 juli 2024 verzekerd was.`, `Buitenlanders: <span class="num">20%</span> inkomstenbelasting op de winst. Een gewone verblijfsvergunning laat geen freelancewerk toe.`, `Klanten betalen je de btw bovenop. Je stort ze door aan de belastingdienst, dus ze zit niet in je omzet.`] },
+    fr: { h: `7 · Indépendants`, li: [`Saoudiens : zakat de <span class="num">2,5%</span>, sur une base estimée de chiffre d'affaires ÷ 8 + 15% du chiffre d'affaires. Au moins <span class="num">500 SAR</span> par an.`, `Retraite GOSI volontaire : <span class="num">18%</span> du revenu que vous déclarez, seulement si vous étiez assuré avant le 3 juillet 2024.`, `Étrangers : <span class="num">20%</span> d'impôt sur le bénéfice. Un titre de séjour ordinaire ne permet pas de travailler à son compte.`, `Vos clients paient la TVA en plus. Vous la reversez au fisc : elle n'est pas dans votre chiffre d'affaires.`] },
   },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `<span class="num">15%</span> since 1 July 2020 (5% from 2018). The page counts it on all your net pay, as if you spent all of it. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 15% that's 15 / 115 = <span class="num">13.04%</span> of what you pay at the till.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `<span class="num">15%</span> sinds 1 juli 2020 (5% vanaf 2018). De pagina rekent ze op je hele nettoloon, alsof je het helemaal uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw die in een prijs zit = prijs × r / (100 + r). Bij 15% is dat 15 / 115 = <span class="num">13,04%</span> van wat je aan de kassa betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `<span class="num">15%</span> depuis le 1er juillet 2020 (5% dès 2018). La page la compte sur tout votre salaire net, comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 15%, cela fait 15 / 115 = <span class="num">13,04%</span> de ce que vous payez en caisse.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `8 · Public offices`, li: [
+    en: { h: `9 · Public offices`, li: [
       `Ministers: about <span class="num">SAR 496,500</span> a year (USD 132,400), reported in 2016 after a 20% pay cut. There is no official figure.`,
       `No income tax. We assume 9% of their pay goes to the civil servants' pension.`,
     ] },
-    nl: { h: `8 · Openbare ambten`, li: [
+    nl: { h: `9 · Openbare ambten`, li: [
       `Ministers: ongeveer <span class="num">SAR 496.500</span> per jaar (USD 132.400), gemeld in 2016 na een loonsverlaging van 20%. Er is geen officieel cijfer.`,
       `Geen inkomstenbelasting. We gaan ervan uit dat 9% van hun loon naar het ambtenarenpensioen gaat.`,
     ] },
-    fr: { h: `8 · Fonctions publiques`, li: [
+    fr: { h: `9 · Fonctions publiques`, li: [
       `Ministres : environ <span class="num">496 500 SAR</span> par an (132 400 USD), rapportés en 2016 après une baisse de 20% de leur paie. Il n'y a pas de chiffre officiel.`,
       `Pas d'impôt sur le revenu. On suppose que 9% de leur paie vont à la retraite des fonctionnaires.`,
     ] },
@@ -402,15 +402,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `The lump sum the employer owes when the job ends (half a month's pay per year for the first five years, a full month per year after). Health insurance that expats must have, and the fees for the iqama, work permit and visa.`,
-      `Citizens of other Gulf countries (their own scheme applies, through GOSI), the pension of other civil servants, and help for Saudis such as Citizen's Account payments or HRDF wage support.`,
+      `Citizens of other Gulf countries (their own scheme applies, through GOSI), the pension of other civil servants, and other help for Saudis, such as HRDF wage support for new hires.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Het eenmalige bedrag dat de werkgever verschuldigd is als de job stopt (een half maandloon per jaar de eerste vijf jaar, daarna een volledig maandloon per jaar). De ziekteverzekering die expats verplicht moeten hebben, en de kosten voor iqama, werkvergunning en visum.`,
-      `Burgers van andere Golfstaten (hun eigen stelsel geldt, via GOSI), het pensioen van andere ambtenaren, en steun voor Saudiërs zoals de Citizen's Account of loonsteun van HRDF.`,
+      `Burgers van andere Golfstaten (hun eigen stelsel geldt, via GOSI), het pensioen van andere ambtenaren, en andere steun voor Saudiërs, zoals loonsteun van HRDF voor nieuwe werknemers.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `La somme que l'employeur doit verser à la fin du contrat (un demi-mois de salaire par an les cinq premières années, un mois entier par an ensuite). L'assurance santé obligatoire des expatriés, et les frais d'iqama, de permis de travail et de visa.`,
-      `Les citoyens des autres pays du Golfe (leur propre régime s'applique, via la GOSI), la retraite des autres fonctionnaires, et les aides aux Saoudiens comme le Citizen's Account ou les aides salariales du HRDF.`,
+      `Les citoyens des autres pays du Golfe (leur propre régime s'applique, via la GOSI), la retraite des autres fonctionnaires, et les autres aides aux Saoudiens, comme les aides salariales du HRDF à l'embauche.`,
     ] },
   },
 
@@ -544,5 +544,217 @@ window.TAX_STRINGS = {
     en: `Left out: the lump sum paid when a job ends, expats' health insurance and permit fees, the schemes for other Gulf citizens, and the rest of "What's not included".`,
     nl: `Niet meegerekend: het eenmalige bedrag bij het einde van een job, de ziekteverzekering en vergunningskosten van expats, de stelsels voor burgers van andere Golfstaten, en de rest van "Wat niet is meegerekend".`,
     fr: `Laissés de côté : la somme versée à la fin d'un contrat, l'assurance santé et les frais de permis des expatriés, les régimes des autres citoyens du Golfe, et le reste de « Ce qui n'est pas inclus ».`,
+  },
+
+  // Citizen Account
+  'includePa': {
+    en: `Count aid for Saudi households`,
+    nl: `Steun voor Saudische gezinnen meetellen`,
+    fr: `Compter les aides aux foyers saoudiens`,
+  },
+  'comp.ca': {
+    en: `Citizen Account`,
+    nl: `Citizen Account`,
+    fr: `Citizen Account`,
+  },
+  'caReceived': {
+    en: `+ Citizen Account, paid to the household`,
+    nl: `+ Citizen Account, betaald aan het gezin`,
+    fr: `+ Citizen Account, versé au foyer`,
+  },
+  'caLost': {
+    en: `Citizen Account your pay costs the household`,
+    nl: `Citizen Account dat je loon het gezin kost`,
+    fr: `Citizen Account que votre salaire fait perdre au foyer`,
+  },
+  'tip.paToggle': {
+    en: `The Citizen Account (Hisab al-Muwatin) is money the State pays every month to Saudi households with a low or middle income. You have to apply for it. It gets smaller as the household earns more, so part of a raise is lost. Expats and foreigners never get it, so this switch changes nothing for them. Saudis can also add the social security pension below.`,
+    nl: `Het Citizen Account (Hisab al-Muwatin) is geld dat de staat elke maand betaalt aan Saudische gezinnen met een laag of gemiddeld inkomen. Je moet het aanvragen. Het wordt kleiner als het gezin meer verdient, dus een deel van je opslag gaat verloren. Expats en buitenlanders krijgen het nooit, dus voor hen verandert deze schakelaar niets. Saudiërs kunnen hieronder ook de sociale bijstand toevoegen.`,
+    fr: `Le Citizen Account (Hisab al-Muwatin) est une somme que l'État verse chaque mois aux foyers saoudiens à revenu bas ou moyen. Il faut la demander. Elle baisse quand le foyer gagne plus : une partie d'une hausse est donc perdue. Les expatriés et les étrangers n'y ont jamais droit : pour eux, ce bouton ne change rien. Les Saoudiens peuvent aussi ajouter l'aide sociale ci-dessous.`,
+  },
+  'tip.ca': {
+    en: floor => `The State works out a full amount for your household: 720 riyals for you, 360 for a partner and 216 for each child under 18. You get all of it up to a certain income. Above that it shrinks, but you still get at least ${floor} a month, until it stops at the limit. The amounts below are per month, except the last line.`,
+    nl: floor => `De staat berekent een volledig bedrag voor je gezin: 720 riyal voor jou, 360 voor een partner en 216 per kind jonger dan 18. Tot een bepaald inkomen krijg je alles. Daarboven krimpt het, maar je krijgt nog minstens ${floor} per maand, tot het bij de grens stopt. De bedragen hieronder zijn per maand, behalve de laatste regel.`,
+    fr: floor => `L'État calcule un montant complet pour votre foyer : 720 riyals pour vous, 360 pour un partenaire et 216 par enfant de moins de 18 ans. Vous touchez tout jusqu'à un certain revenu. Au-delà, il diminue, mais vous gardez au moins ${floor} par mois, jusqu'à la limite où il s'arrête. Les montants ci-dessous sont par mois, sauf la dernière ligne.`,
+  },
+  'tip.caFull': {
+    en: `Full amount`,
+    nl: `Volledig bedrag`,
+    fr: `Montant complet`,
+  },
+  'tip.caFree': {
+    en: `Paid in full up to an income of`,
+    nl: `Volledig betaald tot een inkomen van`,
+    fr: `Versé en entier jusqu'à un revenu de`,
+  },
+  'tip.caLimit': {
+    en: `Stops above an income of`,
+    nl: `Stopt boven een inkomen van`,
+    fr: `S'arrête au-delà d'un revenu de`,
+  },
+  'tip.caIncome': {
+    en: `Income of your household`,
+    nl: `Inkomen van je gezin`,
+    fr: `Revenu de votre foyer`,
+  },
+  'tip.caPaid': {
+    en: `Citizen Account per month`,
+    nl: `Citizen Account per maand`,
+    fr: `Citizen Account par mois`,
+  },
+  'tip.caWithout': {
+    en: `What the household would get without your pay`,
+    nl: `Wat het gezin zonder jouw loon zou krijgen`,
+    fr: `Ce que le foyer toucherait sans votre salaire`,
+  },
+  'tip.caYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'zone.caFade': {
+    en: `Citizen Account shrinks`,
+    nl: `Citizen Account krimpt`,
+    fr: `Le Citizen Account baisse`,
+  },
+  'zoneTitle.caFade': {
+    en: z => `Why does a raise cost so much from ${z.from} to ${z.to}?`,
+    nl: z => `Waarom kost opslag zoveel van ${z.from} tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle si cher de ${z.from} à ${z.to} ?`,
+  },
+  'zoneBody.caFade': {
+    en: (z, full, free, cut, floor, couple, kids, two) => `The State pays your household up to ${full} a month through the Citizen Account. You get all of it while the household earns up to ${free} a month. Above that, each extra riyal takes about ${cut} of a riyal off the aid.${two ? ' Your partner\'s pay counts too, so this starts at a lower pay for you.' : ''} It never goes below ${floor} a month, so past ${z.to}${z.per} a raise costs less again.`,
+    nl: (z, full, free, cut, floor, couple, kids, two) => `De staat betaalt je gezin tot ${full} per maand via het Citizen Account. Je krijgt alles zolang het gezin tot ${free} per maand verdient. Daarboven haalt elke extra riyal ongeveer ${cut} van een riyal van de steun af.${two ? ' Het loon van je partner telt ook mee, dus voor jou begint dit bij een lager loon.' : ''} Het wordt nooit minder dan ${floor} per maand, dus boven ${z.to}${z.per} kost opslag weer minder.`,
+    fr: (z, full, free, cut, floor, couple, kids, two) => `L'État verse jusqu'à ${full} par mois à votre foyer avec le Citizen Account. Vous touchez tout tant que le foyer gagne jusqu'à ${free} par mois. Au-delà, chaque riyal en plus retire environ ${cut} d'un riyal de l'aide.${two ? ' Le salaire de votre partenaire compte aussi : pour vous, cela commence donc à un salaire plus bas.' : ''} Elle ne descend jamais sous ${floor} par mois : au-delà de ${z.to}${z.per}, une hausse coûte donc de nouveau moins.`,
+  },
+  'zone.caEnd': {
+    en: `Citizen Account stops`,
+    nl: `Citizen Account stopt`,
+    fr: `Fin du Citizen Account`,
+  },
+  'zoneTitle.caEnd': {
+    en: z => `Why the jump at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi le saut à ${z.from} ?`,
+  },
+  'zoneBody.caEnd': {
+    en: (z, limit, floor, couple, kids, two) => `The Citizen Account stops when the household earns more than ${limit} a month. One riyal more and the last ${floor} a month is gone at once.${two ? ' That is the pay of both of you together.' : ''} After that, only GOSI and VAT take a share of a raise, or zakat if you work for yourself.`,
+    nl: (z, limit, floor, couple, kids, two) => `Het Citizen Account stopt als het gezin meer dan ${limit} per maand verdient. Eén riyal meer en de laatste ${floor} per maand is in één keer weg.${two ? ' Dat is jullie loon samen.' : ''} Daarna gaat van opslag alleen nog GOSI en btw af, of zakat als je zelfstandige bent.`,
+    fr: (z, limit, floor, couple, kids, two) => `Le Citizen Account s'arrête quand le foyer gagne plus de ${limit} par mois. Un riyal de plus et les derniers ${floor} par mois disparaissent d'un coup.${two ? ' C\'est votre salaire à tous les deux.' : ''} Ensuite, seules la GOSI et la TVA prennent une part d'une hausse, ou la zakat si vous êtes à votre compte.`,
+  },
+  'ref.ca': {
+    en: { h: `6 · Aid for Saudi households`, li: [
+      `Full amount a month: <span class="num">SAR 720</span> for the head of the household, <span class="num">SAR 360</span> for a partner, <span class="num">SAR 216</span> per child under 18.`,
+      `Paid in full while the household earns up to SAR 4,310 + 2,155 for a partner + 1,293 per child. A couple with two children: <span class="num">SAR 9,051</span> a month.`,
+      `Above that it shrinks, never below <span class="num">SAR 400</span>. It stops at SAR 6,857 a month for a single person and SAR 14,399 for a couple with two children.`,
+      `Social security pension, if you switch it on: tops the household up to <span class="num">SAR 1,320</span> + 660 per other person, counting half of the pay and all of the Citizen Account.`,
+    ] },
+    nl: { h: `6 · Steun voor Saudische gezinnen`, li: [
+      `Volledig bedrag per maand: <span class="num">SAR 720</span> voor het gezinshoofd, <span class="num">SAR 360</span> voor een partner, <span class="num">SAR 216</span> per kind jonger dan 18.`,
+      `Volledig betaald zolang het gezin tot SAR 4.310 verdient, + 2.155 voor een partner + 1.293 per kind. Een koppel met twee kinderen: <span class="num">SAR 9.051</span> per maand.`,
+      `Daarboven krimpt het, nooit onder <span class="num">SAR 400</span>. Het stopt bij SAR 6.857 per maand voor een alleenstaande en SAR 14.399 voor een koppel met twee kinderen.`,
+      `Sociale bijstand, als je ze aanzet: vult het gezin aan tot <span class="num">SAR 1.320</span> + 660 per andere persoon. De helft van het loon en het hele Citizen Account tellen mee.`,
+    ] },
+    fr: { h: `6 · Aides aux foyers saoudiens`, li: [
+      `Montant complet par mois : <span class="num">720 SAR</span> pour le chef de famille, <span class="num">360 SAR</span> pour un partenaire, <span class="num">216 SAR</span> par enfant de moins de 18 ans.`,
+      `Versé en entier tant que le foyer gagne jusqu'à 4 310 SAR, + 2 155 pour un partenaire + 1 293 par enfant. Un couple avec deux enfants : <span class="num">9 051 SAR</span> par mois.`,
+      `Au-delà il diminue, jamais sous <span class="num">400 SAR</span>. Il s'arrête à 6 857 SAR par mois pour une personne seule et à 14 399 SAR pour un couple avec deux enfants.`,
+      `Aide sociale, si vous l'activez : complète le revenu du foyer jusqu'à <span class="num">1 320 SAR</span> + 660 par autre personne. La moitié du salaire et tout le Citizen Account comptent.`,
+    ] },
+  },
+  'src.ca': {
+    en: `Ministry of Human Resources: how the Citizen Account is worked out (in Arabic)`,
+    nl: `Ministerie van Human Resources: berekening van het Citizen Account (in het Arabisch)`,
+    fr: `Ministère des Ressources humaines : calcul du Citizen Account (en arabe)`,
+  },
+  'src.caCalc': {
+    en: `Results of the official Citizen Account calculator, December 2026 (in Arabic)`,
+    nl: `Resultaten van de officiële rekentool van het Citizen Account, december 2026 (in het Arabisch)`,
+    fr: `Résultats du calculateur officiel du Citizen Account, décembre 2026 (en arabe)`,
+  },
+  'gap.ca': {
+    en: `The Citizen Account is worked out for a Saudi family in its own home, with children under 18, that applied for it and doesn't own too much. For homes of more than six people we use a maximum of SAR 2,088 a month, stopping at SAR 20,001. That comes from one example of the official calculator for eight people. We didn't find the rule behind it.`,
+    nl: `Het Citizen Account is berekend voor een Saudisch gezin met een eigen woonst en kinderen jonger dan 18, dat het heeft aangevraagd en niet te veel bezit. Voor gezinnen van meer dan zes personen nemen we hoogstens SAR 2.088 per maand, met een stop bij SAR 20.001. Dat komt uit één voorbeeld van de officiële rekentool voor acht personen. De regel erachter vonden we niet.`,
+    fr: `Le Citizen Account est calculé pour une famille saoudienne dans son propre logement, avec des enfants de moins de 18 ans, qui en a fait la demande et ne possède pas trop. Pour les foyers de plus de six personnes, nous prenons au plus 2 088 SAR par mois, avec un arrêt à 20 001 SAR. Cela vient d'un seul exemple du calculateur officiel, pour huit personnes. Nous n'avons pas trouvé la règle.`,
+  },
+  'opt.daman': {
+    en: `Count the social security pension`,
+    nl: `Sociale bijstand meetellen`,
+    fr: `Compter l'aide sociale`,
+  },
+  'comp.dam': {
+    en: `Social security pension`,
+    nl: `Sociale bijstand`,
+    fr: `Aide sociale`,
+  },
+  'damReceived': {
+    en: `+ Social security pension, paid to the household`,
+    nl: `+ Sociale bijstand, betaald aan het gezin`,
+    fr: `+ Aide sociale, versée au foyer`,
+  },
+  'damLost': {
+    en: `Social security pension your pay costs the household`,
+    nl: `Sociale bijstand die je loon het gezin kost`,
+    fr: `Aide sociale que votre salaire fait perdre au foyer`,
+  },
+  'tip.daman': {
+    en: `The State tops up the income of the poorest Saudi households, also when someone works. You have to apply, the State looks at what you own, and someone visits your home. It only matters at low pay, so it is off unless you turn it on.`,
+    nl: `De staat vult het inkomen van de armste Saudische gezinnen aan, ook als er iemand werkt. Je moet het aanvragen, de staat kijkt naar wat je bezit, en er komt iemand bij je thuis langs. Het telt alleen bij een laag loon, dus het staat uit tot je het aanzet.`,
+    fr: `L'État complète le revenu des foyers saoudiens les plus pauvres, même quand quelqu'un travaille. Il faut en faire la demande, l'État regarde ce que vous possédez, et quelqu'un passe chez vous. Cela ne joue qu'avec un petit salaire : c'est donc désactivé tant que vous ne l'activez pas.`,
+  },
+  'tip.dam': {
+    en: `The State sets a minimum for your household: 1,320 riyals a month for you and 660 for each other person. Half of your pay counts, and all of the Citizen Account. The State pays the rest. So each extra riyal you earn takes half a riyal off this aid.`,
+    nl: `De staat legt een minimum vast voor je gezin: 1.320 riyal per maand voor jou en 660 voor elke andere persoon. De helft van je loon telt mee, en het hele Citizen Account. De staat betaalt de rest. Elke extra riyal die je verdient, haalt dus een halve riyal van deze steun af.`,
+    fr: `L'État fixe un minimum pour votre foyer : 1 320 riyals par mois pour vous et 660 pour chaque autre personne. La moitié de votre salaire compte, et tout le Citizen Account. L'État paie le reste. Chaque riyal gagné en plus retire donc un demi-riyal de cette aide.`,
+  },
+  'tip.damLine': {
+    en: `Minimum for your household`,
+    nl: `Minimum voor je gezin`,
+    fr: `Minimum pour votre foyer`,
+  },
+  'tip.damPay': {
+    en: `Half of the household's pay`,
+    nl: `Helft van het loon van het gezin`,
+    fr: `Moitié des salaires du foyer`,
+  },
+  'tip.damPaid': {
+    en: `Social security pension per month`,
+    nl: `Sociale bijstand per maand`,
+    fr: `Aide sociale par mois`,
+  },
+  'zone.dam': {
+    en: `Social aid shrinks`,
+    nl: `Bijstand krimpt`,
+    fr: `L'aide sociale baisse`,
+  },
+  'zoneTitle.dam': {
+    en: z => `Why does a raise cost so much below ${z.to}?`,
+    nl: z => `Waarom kost opslag zoveel onder ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle si cher sous ${z.to} ?`,
+  },
+  'zoneBody.dam': {
+    en: (z, line, half, couple, kids, two) => `The State tops your household up to ${line} a month. It counts ${half} of what you earn and all of the Citizen Account. So half of each raise is taken back from this aid, on top of GOSI if you are employed.${two ? ' Your partner\'s pay counts too.' : ''} Past ${z.to}${z.per} this aid is gone.`,
+    nl: (z, line, half, couple, kids, two) => `De staat vult je gezin aan tot ${line} per maand. Hij telt ${half} van wat je verdient en het hele Citizen Account. De helft van elke opslag verdwijnt dus uit deze steun, bovenop GOSI als je in loondienst bent.${two ? ' Het loon van je partner telt ook mee.' : ''} Boven ${z.to}${z.per} is deze steun weg.`,
+    fr: (z, line, half, couple, kids, two) => `L'État complète le revenu de votre foyer jusqu'à ${line} par mois. Il compte ${half} de ce que vous gagnez et tout le Citizen Account. La moitié de chaque hausse est donc reprise sur cette aide, en plus de la GOSI si vous êtes salarié.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Au-delà de ${z.to}${z.per}, cette aide a disparu.`,
+  },
+  'src.dam': {
+    en: `Ministry of Human Resources: questions about the social security pension (2023, in Arabic)`,
+    nl: `Ministerie van Human Resources: vragen over de sociale bijstand (2023, in het Arabisch)`,
+    fr: `Ministère des Ressources humaines : questions sur l'aide sociale (2023, en arabe)`,
+  },
+  'src.damNow': {
+    en: `Ajel: social security amounts today (in Arabic)`,
+    nl: `Ajel: huidige bedragen van de sociale bijstand (in het Arabisch)`,
+    fr: `Ajel : montants actuels de l'aide sociale (en arabe)`,
+  },
+  'gap.dam': {
+    en: `Social security pension: the ministry's own documents disagree on whether the Citizen Account counts as income. Two answers say yes, two say no. We count it, as recent guides do. If it doesn't count, the aid is bigger and lasts to a higher pay. From January 2027 these homes get SAR 500 a month more, not counted here.`,
+    nl: `Sociale bijstand: de documenten van het ministerie spreken elkaar tegen over de vraag of het Citizen Account als inkomen telt. Twee antwoorden zeggen ja, twee zeggen nee. Wij tellen het mee, zoals recente gidsen. Telt het niet, dan is de steun groter en loopt ze door tot een hoger loon. Vanaf januari 2027 krijgen deze gezinnen SAR 500 per maand extra, hier niet meegeteld.`,
+    fr: `Aide sociale : les documents du ministère se contredisent sur la question de savoir si le Citizen Account compte comme revenu. Deux réponses disent oui, deux disent non. Nous le comptons, comme les guides récents. S'il ne compte pas, l'aide est plus grande et dure jusqu'à un salaire plus élevé. Dès janvier 2027, ces foyers touchent 500 SAR de plus par mois, non comptés ici.`,
+  },
+  'gap.caYear': {
+    en: `The Citizen Account follows your household's income from the months before. We use this year's pay. For a freelancer we count the whole turnover as income. The payments are extended to the end of 2027.`,
+    nl: `Het Citizen Account volgt het inkomen van je gezin uit de maanden ervoor. Wij nemen het loon van dit jaar. Voor een zelfstandige tellen we de hele omzet als inkomen. De betalingen zijn verlengd tot eind 2027.`,
+    fr: `Le Citizen Account suit le revenu de votre foyer des mois précédents. Nous prenons le salaire de cette année. Pour un indépendant, tout le chiffre d'affaires compte comme revenu. Les versements sont prolongés jusqu'à fin 2027.`,
   },
 };

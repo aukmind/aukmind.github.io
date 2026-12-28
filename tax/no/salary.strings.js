@@ -15,9 +15,9 @@ window.TAX_STRINGS = {
   },
 
   coupleHint: {
-    en: `Married or not, in Norway each partner is taxed alone: your partner's pay doesn't change your tax.`,
-    nl: `Getrouwd of niet, in Noorwegen wordt elke partner apart belast: het loon van je partner verandert je belasting niet.`,
-    fr: `Mariés ou non, en Norvège chacun est imposé seul : la paie de votre partenaire ne change pas votre impôt.`,
+    en: `Married or not, in Norway each partner is taxed alone: your partner's pay doesn't change your tax. It does change the benefits you can get.`,
+    nl: `Getrouwd of niet, in Noorwegen wordt elke partner apart belast: het loon van je partner verandert je belasting niet. Het verandert wel de steun die je kunt krijgen.`,
+    fr: `Mariés ou non, en Norvège chacun est imposé seul : la paie de votre partenaire ne change pas votre impôt. Elle change par contre les aides possibles.`,
   },
   region: { en: `Where the employer is (sets its payroll tax)`, nl: `Waar de werkgever zit (bepaalt zijn loonheffing)`, fr: `Lieu de l'employeur (fixe sa cotisation)` },
   'region.z1': { en: `I · 14.1%`, nl: `I · 14,1%`, fr: `I · 14,1%` },
@@ -188,9 +188,9 @@ window.TAX_STRINGS = {
     fr: free => `Un impôt national sur votre bénéfice, avant le montant exonéré. Rien sur les premiers ${free}, puis cinq tranches aux taux croissants, les mêmes que pour un salarié.`,
   },
   'f.tip.net': {
-    en: calc => `What is left for you over the year${calc}. Turnover minus national insurance, minus the bracket tax, minus income tax.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet min volksverzekering, min de schijventaks, min de inkomstenbelasting.`,
-    fr: calc => `Ce qui vous reste sur l'année${calc}. Chiffre d'affaires moins l'assurance nationale, moins l'impôt par tranches, moins l'impôt sur le revenu.`,
+    en: calc => `What is left for you over the year${calc}. Turnover minus national insurance, minus the bracket tax, minus income tax, plus or minus the benefits your profit changes.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet min volksverzekering, min de schijventaks, min de inkomstenbelasting, plus of min de steun die door je winst verandert.`,
+    fr: calc => `Ce qui vous reste sur l'année${calc}. Chiffre d'affaires moins l'assurance nationale, moins l'impôt par tranches, moins l'impôt sur le revenu, plus ou moins les aides que votre bénéfice change.`,
   },
 
   'comp.er': { en: `Employer payroll tax (arbeidsgiveravgift)`, nl: `Loonheffing werkgever (arbeidsgiveravgift)`, fr: `Cotisation patronale (arbeidsgiveravgift)` },
@@ -210,9 +210,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Since 2018, married people are taxed separately, with the same tax-free amount and rates as a single person. Your partner's pay and your children don't change your tax. Child benefit (barnetrygd) is paid whatever you earn, so it is not counted.`,
-    nl: `Sinds 2018 worden getrouwde mensen apart belast, met hetzelfde belastingvrije bedrag en dezelfde tarieven als een alleenstaande. Het loon van je partner en je kinderen veranderen je belasting niet. Kinderbijslag (barnetrygd) wordt betaald wat je ook verdient, dus telt niet mee.`,
-    fr: `Depuis 2018, les personnes mariées sont imposées séparément, avec le même montant exonéré et les mêmes taux qu'une personne seule. La paie de votre partenaire et vos enfants ne changent pas votre impôt. Les allocations familiales (barnetrygd) sont versées quel que soit le revenu : elles ne sont pas comptées.`,
+    en: `Since 2018, married people are taxed separately, with the same tax-free amount and rates as a single person. Your partner's pay and your children don't change your tax, but they do change the benefits for low incomes. Child benefit (barnetrygd) is paid whatever you earn, so it is not counted.`,
+    nl: `Sinds 2018 worden getrouwde mensen apart belast, met hetzelfde belastingvrije bedrag en dezelfde tarieven als een alleenstaande. Het loon van je partner en je kinderen veranderen je belasting niet, maar wel de steun voor lage inkomens. Kinderbijslag (barnetrygd) wordt betaald wat je ook verdient, dus telt niet mee.`,
+    fr: `Depuis 2018, les personnes mariées sont imposées séparément, avec le même montant exonéré et les mêmes taux qu'une personne seule. La paie de votre partenaire et vos enfants ne changent pas votre impôt, mais ils changent les aides aux bas revenus. Les allocations familiales (barnetrygd) sont versées quel que soit le revenu : elles ne sont pas comptées.`,
   },
   'tip.reg': {
     en: free => `Employers pay a tax on wages that depends on where the firm is registered: 14.1% in cities and most of the south, less in the countryside, and 0% in Finnmark and northern Troms (zone V). In zone Ia, the 10.6% rate applies until the firm has saved ${free} a year compared with 14.1%. Here, zone V also means you live there: 18.5% income tax instead of 22%, plus an extra tax-free amount.`,
@@ -271,9 +271,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation est à 15%, les transports, hôtels et cinémas à 12%, et le loyer n'en a pas. On applique quand même 25% à toutes vos dépenses : c'est donc un maximum.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus national insurance, minus the tax on gross pay, minus the 22% income tax.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min volksverzekering, min de belasting op het brutoloon, min de inkomstenbelasting van 22%.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins l'assurance nationale, moins l'impôt sur le brut, moins l'impôt de 22%.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus national insurance, minus the tax on gross pay, minus the 22% income tax, plus or minus the benefits your pay changes.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min volksverzekering, min de belasting op het brutoloon, min de inkomstenbelasting van 22%, plus of min de steun die door je loon verandert.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins l'assurance nationale, moins l'impôt sur le brut, moins l'impôt de 22%, plus ou moins les aides que votre paie change.`,
   },
 
   refEyebrow: { en: `Rules used · income year 2026`, nl: `Gebruikte regels · inkomstenjaar 2026`, fr: `Règles utilisées · revenus 2026` },
@@ -366,14 +366,17 @@ window.TAX_STRINGS = {
     en: { h: `What's not included`, li: [
       `The work pension your employer must pay into (OTP, at least 2% of pay), work accident insurance, union fees, and tax breaks for commuting, childcare (foreldrefradrag) or loan interest.`,
       `Child benefit (barnetrygd) and the cash payment for parents who care for small children at home, both paid whatever you earn. The lower national insurance rate (5.1%) for people under 17 or over 69, and the tax on wealth.`,
+      `The single-parent benefits overgangsstønad and barnetilsyn, discounts on after-school care, and sick pay, disability or unemployment benefit next to work. They also shrink or stop when pay rises.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Het bedrijfspensioen waarin je werkgever moet storten (OTP, minstens 2% van het loon), de verzekering tegen arbeidsongevallen, vakbondsbijdragen, en belastingvoordelen voor woon-werkverkeer, kinderopvang (foreldrefradrag) of rente op leningen.`,
       `Kinderbijslag (barnetrygd) en de uitkering voor ouders die kleine kinderen thuis opvangen, allebei betaald wat je ook verdient. Het lagere tarief voor de volksverzekering (5,1%) voor wie jonger is dan 17 of ouder dan 69, en de vermogensbelasting.`,
+      `De steun voor alleenstaande ouders (overgangsstønad en barnetilsyn), kortingen op naschoolse opvang, en een ziekte-, invaliditeits- of werkloosheidsuitkering naast werk. Ook die krimpen of stoppen als het loon stijgt.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `La retraite professionnelle à laquelle l'employeur doit cotiser (OTP, au moins 2% du salaire), l'assurance accidents du travail, les cotisations syndicales, et les avantages pour les trajets, la garde d'enfants (foreldrefradrag) ou les intérêts d'emprunt.`,
       `Les allocations familiales (barnetrygd) et l'aide aux parents qui gardent de jeunes enfants à la maison, versées quel que soit le revenu. Le taux réduit d'assurance nationale (5,1%) avant 17 ans ou après 69 ans, et l'impôt sur la fortune.`,
+      `Les aides aux parents isolés (overgangsstønad et barnetilsyn), les réductions sur la garderie après l'école, et les indemnités de maladie, d'invalidité ou de chômage à côté d'un travail. Elles baissent ou s'arrêtent aussi quand la paie monte.`,
     ] },
   },
 
@@ -451,5 +454,155 @@ window.TAX_STRINGS = {
     en: `The work pension the employer must pay, child benefit, the tax on wealth and the rest of "What's not included" are left out.`,
     nl: `Het bedrijfspensioen dat de werkgever moet betalen, de kinderbijslag, de vermogensbelasting en de rest van "Wat niet is meegerekend" ontbreken.`,
     fr: `La retraite professionnelle que l'employeur doit payer, les allocations familiales, l'impôt sur la fortune et le reste de « Ce qui n'est pas inclus » sont laissés de côté.`,
+  },
+
+  // Benefits for low incomes
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre paie fait perdre au foyer` },
+  'ben.bo': { en: `Housing support (bostøtte)`, nl: `Woonsteun (bostøtte)`, fr: `Aide au logement (bostøtte)` },
+  'ben.care': { en: `Free kindergarten hours`, nl: `Gratis uren in de kleuteropvang`, fr: `Heures gratuites au jardin d'enfants` },
+  'ben.sh': { en: `Social assistance (sosialhjelp)`, nl: `Bijstand (sosialhjelp)`, fr: `Aide sociale (sosialhjelp)` },
+  'opt.welfare': { en: `Count social assistance (sosialhjelp)`, nl: `Bijstand meetellen (sosialhjelp)`, fr: `Compter l'aide sociale (sosialhjelp)` },
+  'opt.care': { en: `A child in paid kindergarten`, nl: `Een kind in betaalde kleuteropvang`, fr: `Un enfant en jardin d'enfants payant` },
+  'rent.low': { en: `Most towns`, nl: `De meeste`, fr: `La plupart` },
+  'rent.mid': { en: `Mid-size`, nl: `Middelgroot`, fr: `Moyennes` },
+  'rent.high': { en: `Big cities`, nl: `Grote steden`, fr: `Grandes villes` },
+  'rent.top': { en: `Oslo`, nl: `Oslo`, fr: `Oslo` },
+  'tip.benMonth': { en: `Benefits per month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.benWithout': { en: `Without your pay, per month`, nl: `Zonder jouw loon, per maand`, fr: `Sans votre paie, par mois` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.ben': {
+    en: `Help for households with low income. Bostøtte pays part of the housing costs. Sosialhjelp fills the gap when nothing else is enough to live on, and only counts if you switch it on. So do the free kindergarten hours. Each one shrinks or stops when the household earns more.`,
+    nl: `Steun voor gezinnen met een laag inkomen. Bostøtte betaalt een deel van de woonkosten. Sosialhjelp vult aan als al de rest niet genoeg is om van te leven, en telt alleen als je hem aanzet. Dat geldt ook voor de gratis uren in de kleuteropvang. Elk ervan krimpt of stopt als het gezin meer verdient.`,
+    fr: `Des aides pour les foyers à faible revenu. La bostøtte paie une partie du logement. La sosialhjelp complète quand rien d'autre ne suffit pour vivre, et ne compte que si vous l'activez. C'est aussi le cas des heures gratuites au jardin d'enfants. Chacune baisse ou s'arrête quand le foyer gagne plus.`,
+  },
+  'tip.benM': {
+    en: `Calculated for a household with no savings, whose rent is right at the bostøtte limit. You have to apply for each of them.`,
+    nl: `Berekend voor een gezin zonder spaargeld, met een huur precies op de grens van de bostøtte. Je moet elk ervan zelf aanvragen.`,
+    fr: `Calculé pour un foyer sans épargne, avec un loyer juste à la limite de la bostøtte. Il faut demander chacune de ces aides.`,
+  },
+  'tip.paToggle': {
+    en: `Counts bostøtte, the state's help with housing costs. It isn't a tax, but it works like one in reverse: it shrinks when you earn more, and near the end that can take most of a raise. Turn it off if you don't get it, for example because of your savings or because you study.`,
+    nl: `Telt bostøtte mee, de steun van de staat voor woonkosten. Het is geen belasting, maar het werkt als een omgekeerde belasting: de steun krimpt als je meer verdient, en tegen het einde kan dat het grootste deel van een opslag opslokken. Zet het uit als je hem niet krijgt, bijvoorbeeld door je spaargeld of omdat je studeert.`,
+    fr: `Compte la bostøtte, l'aide de l'État pour le logement. Ce n'est pas un impôt, mais elle agit comme un impôt à l'envers : elle baisse quand vous gagnez plus, et vers la fin cela peut avaler presque toute une hausse. Désactivez-la si vous n'y avez pas droit, par exemple à cause de votre épargne ou de vos études.`,
+  },
+  'tip.rent': {
+    en: rent => `Only used for the benefits. Bostøtte has four rent limits. Mid-size: Kristiansand, Lillestrøm, Frogn, Lørenskog, Nordre Follo, Asker, Nesodden, Sola and Sandnes. Big cities: Bergen, Trondheim, Tromsø, Stavanger and Bærum. Oslo has the highest limit, and all other towns the lowest. We assume your rent is right at the limit: ${rent} a month for your household.`,
+    nl: rent => `Alleen gebruikt voor de steun. Bostøtte heeft vier huurgrenzen. Middelgroot: Kristiansand, Lillestrøm, Frogn, Lørenskog, Nordre Follo, Asker, Nesodden, Sola en Sandnes. Grote steden: Bergen, Trondheim, Tromsø, Stavanger en Bærum. Oslo heeft de hoogste grens, alle andere gemeenten de laagste. We gaan uit van een huur precies op de grens: ${rent} per maand voor jouw gezin.`,
+    fr: rent => `Utilisé seulement pour les aides. La bostøtte a quatre limites de loyer. Moyennes : Kristiansand, Lillestrøm, Frogn, Lørenskog, Nordre Follo, Asker, Nesodden, Sola et Sandnes. Grandes villes : Bergen, Trondheim, Tromsø, Stavanger et Bærum. Oslo a la limite la plus haute, et toutes les autres communes la plus basse. Nous supposons un loyer juste à la limite : ${rent} par mois pour votre foyer.`,
+  },
+  'tip.welfare': {
+    en: `Sosialhjelp tops up a household that can't live on its income. Every krone of take-home pay comes off it, so a raise brings nothing until you no longer need it. We use the state's guide amounts for 2026 plus your rent. Your town decides the real amount case by case, savings must be used first, and it is meant for a short time. That is why it is off by default. Children are counted as 6 to 10 years old.`,
+    nl: `Sosialhjelp vult het inkomen aan van een gezin dat er niet van kan leven. Elke kroon nettoloon gaat ervan af, dus opslag levert niets op tot je de steun niet meer nodig hebt. We gebruiken de richtbedragen van de staat voor 2026 plus je huur. Je gemeente beslist het echte bedrag geval per geval, spaargeld moet eerst op, en de steun is bedoeld voor korte tijd. Daarom staat hij standaard uit. Kinderen tellen als 6 tot 10 jaar oud.`,
+    fr: `La sosialhjelp complète le revenu d'un foyer qui ne peut pas en vivre. Chaque couronne nette gagnée en est retirée : une hausse ne rapporte donc rien tant que vous en avez besoin. Nous utilisons les montants indicatifs de l'État pour 2026, plus votre loyer. La commune décide du vrai montant au cas par cas, il faut d'abord utiliser son épargne, et l'aide est prévue pour peu de temps. C'est pourquoi elle est désactivée par défaut. Les enfants sont comptés comme ayant 6 à 10 ans.`,
+  },
+  'tip.care': {
+    en: (limit, v) => `Turn this on if your first child is about 4 and goes to kindergarten at the highest price, kr 1,200 a month. Children aged 2 to 5 get 20 of their 45 hours a week free when the household earns less than ${limit} a year. That saves about ${v} a month, spread over the year. We count that saving. The price you still pay does not come off your net pay. Other children are counted as 6 to 10, and after-school care is left out.`,
+    nl: (limit, v) => `Zet dit aan als je eerste kind ongeveer 4 is en naar de kleuteropvang gaat aan de hoogste prijs, kr 1.200 per maand. Kinderen van 2 tot 5 krijgen 20 van hun 45 uren per week gratis als het gezin minder dan ${limit} per jaar verdient. Dat bespaart ongeveer ${v} per maand, gespreid over het jaar. We tellen die besparing. De prijs die je zelf nog betaalt, gaat niet van je nettoloon af. Andere kinderen tellen als 6 tot 10 jaar, en naschoolse opvang is weggelaten.`,
+    fr: (limit, v) => `Activez ceci si votre premier enfant a environ 4 ans et va au jardin d'enfants au tarif maximal, 1 200 kr par mois. Les enfants de 2 à 5 ans ont 20 de leurs 45 heures par semaine gratuites si le foyer gagne moins de ${limit} par an. Cela économise environ ${v} par mois, répartis sur l'année. Nous comptons cette économie. Le tarif qui reste à payer n'est pas retiré de votre net. Les autres enfants sont comptés comme ayant 6 à 10 ans, et la garderie après l'école est laissée de côté.`,
+  },
+  'zone.topup': { en: `Assistance takes raises`, nl: `Bijstand slokt opslag op`, fr: `L'aide sociale absorbe tout` },
+  'zoneTitle.topup': {
+    en: z => `Why does a raise bring almost nothing up to ${z.to}?`,
+    nl: z => `Waarom levert opslag bijna niets op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse ne rapporte-t-elle presque rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, more) => `Below ${z.to}${z.per}, your household has less than the state's guide amounts plus rent, so social assistance (sosialhjelp) can pay the rest. Each krone you take home is a krone less help. Your town may use other amounts.${more ? ' Past this zone, bostøtte is left, and it keeps shrinking.' : ' Past this zone, you keep a normal share of each raise.'}`,
+    nl: (z, more) => `Onder ${z.to}${z.per} heeft je gezin minder dan de richtbedragen van de staat plus de huur, dus kan bijstand (sosialhjelp) de rest betalen. Elke kroon die je netto overhoudt, is een kroon minder steun. Je gemeente kan andere bedragen gebruiken.${more ? ' Voorbij deze zone blijft de bostøtte over, en die krimpt verder.' : ' Voorbij deze zone hou je een normaal deel van elke opslag.'}`,
+    fr: (z, more) => `Sous ${z.to}${z.per}, votre foyer a moins que les montants indicatifs de l'État plus le loyer : l'aide sociale (sosialhjelp) peut payer le reste. Chaque couronne nette gagnée est une couronne d'aide en moins. Votre commune peut utiliser d'autres montants.${more ? ' Après cette zone, il reste la bostøtte, qui continue de baisser.' : ' Après cette zone, vous gardez une part normale de chaque hausse.'}`,
+  },
+  'zone.fadeStart': { en: `Housing support dips`, nl: `Woonsteun begint te dalen`, fr: `L'aide au logement baisse` },
+  'zoneTitle.fadeStart': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.fadeStart': {
+    en: (z, max, two) => `Up to here you get the full bostøtte: ${max} a month for a rent at the limit. From this point it slowly shrinks as the household earns more.${two ? ' Your partner\'s pay counts too.' : ''}`,
+    nl: (z, max, two) => `Tot hier krijg je de volle bostøtte: ${max} per maand bij een huur op de grens. Vanaf dit punt krimpt hij langzaam als het gezin meer verdient.${two ? ' Het loon van je partner telt mee.' : ''}`,
+    fr: (z, max, two) => `Jusqu'ici, vous touchez toute la bostøtte : ${max} par mois pour un loyer à la limite. À partir de ce point, elle baisse lentement quand le foyer gagne plus.${two ? ' La paie de votre partenaire compte aussi.' : ''}`,
+  },
+  'zone.fade': { en: `Housing support runs out`, nl: `Woonsteun loopt af`, fr: `L'aide au logement s'épuise` },
+  'zoneTitle.fade': {
+    en: z => `Why does a raise bring so little up to ${z.to}?`,
+    nl: z => `Waarom levert opslag zo weinig op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.fade': {
+    en: (z, max, two) => `Here bostøtte shrinks fast, from ${max} a month at the start of this zone to nothing at ${z.to}. It is worked out on pay before tax, and you still pay tax on the same money. Together, a raise loses up to ${z.peak}. A bigger family loses less of each krone, but over a longer stretch.${two ? ' Your partner\'s pay counts too, so the zone starts at a lower pay for you.' : ''} Past ${z.to}${z.per} the support is gone, and you keep a normal share of each raise again.`,
+    nl: (z, max, two) => `Hier krimpt de bostøtte snel, van ${max} per maand aan het begin van deze zone tot niets bij ${z.to}. Hij wordt berekend op het brutoloon, en op hetzelfde geld betaal je ook nog belasting. Samen verliest een opslag tot ${z.peak}. Een groter gezin verliest minder van elke kroon, maar over een langer stuk.${two ? ' Het loon van je partner telt mee, dus de zone begint voor jou bij een lager loon.' : ''} Voorbij ${z.to}${z.per} is de steun weg, en hou je weer een normaal deel van elke opslag.`,
+    fr: (z, max, two) => `Ici, la bostøtte baisse vite, de ${max} par mois au début de cette zone à rien à ${z.to}. Elle se calcule sur la paie avant impôt, et vous payez encore l'impôt sur le même argent. Au total, une hausse perd jusqu'à ${z.peak}. Une grande famille perd moins sur chaque couronne, mais sur une plus longue distance.${two ? ' La paie de votre partenaire compte aussi : la zone commence donc plus bas pour vous.' : ''} Après ${z.to}${z.per}, l'aide a disparu, et vous gardez de nouveau une part normale de chaque hausse.`,
+  },
+  'zone.care': { en: `Free hours stop`, nl: `Gratis uren stoppen`, fr: `Fin des heures gratuites` },
+  'zoneTitle.care': {
+    en: z => `Why does a small raise cost money at ${z.from}?`,
+    nl: z => `Waarom kost een kleine opslag geld bij ${z.from}?`,
+    fr: z => `Pourquoi une petite hausse coûte-t-elle de l'argent à ${z.from} ?`,
+  },
+  'zoneBody.care': {
+    en: (z, limit, v, two) => `When the household earns ${limit} a year or more, the 20 free kindergarten hours stop all at once. That costs about ${v} a month over the year.${two ? ' Your partner\'s pay counts too.' : ''} The town looks at last year's income, so you notice it later.`,
+    nl: (z, limit, v, two) => `Zodra het gezin ${limit} per jaar of meer verdient, stoppen de 20 gratis uren in de kleuteropvang in één keer. Dat kost ongeveer ${v} per maand over het jaar.${two ? ' Het loon van je partner telt mee.' : ''} De gemeente kijkt naar het inkomen van vorig jaar, dus je merkt het later.`,
+    fr: (z, limit, v, two) => `Dès que le foyer gagne ${limit} par an ou plus, les 20 heures gratuites au jardin d'enfants s'arrêtent d'un coup. Cela coûte environ ${v} par mois sur l'année.${two ? ' La paie de votre partenaire compte aussi.' : ''} La commune regarde le revenu de l'an passé : vous le sentez donc plus tard.`,
+  },
+  'ref.ben': {
+    en: { h: `9 · Benefits for low incomes`, li: [
+      `Bostøtte, per month: <span class="num">73.7%</span> × (rent − your own share). The rent counts up to kr 7,686 (1 person), 9,481, 10,498, 11,515 or 12,532 (5 or more), + kr 1,060 in nine mid-size towns, kr 1,590 in five big cities, kr 2,332 in Oslo.`,
+      `Gross household pay is first divided by 1, + 0.13 for a second adult, + 0.15 per child. Your own share is kr 2,215, + 16.44% of the result above kr 11,455, + a further 63.56% above kr 20,440. Under kr 63 nothing is paid.`,
+      `Sosialhjelp (only if switched on), the state's guide amounts per month: kr 8,300 single, kr 13,800 couple, + kr 4,150 per child aged 6 to 10 (kr 4,050 under 6), + rent. Take-home pay and bostøtte come off. Child benefit doesn't.`,
+      `Kindergarten (only if switched on): 20 free hours a week for ages 2 to 5 under kr 692,465 of household income a year. Highest price kr 1,200 a month, 11 months a year.`,
+    ] },
+    nl: { h: `9 · Steun voor lage inkomens`, li: [
+      `Bostøtte, per maand: <span class="num">73,7%</span> × (huur − je eigen deel). De huur telt tot kr 7.686 (1 persoon), 9.481, 10.498, 11.515 of 12.532 (5 of meer), + kr 1.060 in negen middelgrote gemeenten, kr 1.590 in vijf grote steden, kr 2.332 in Oslo.`,
+      `Het brutoloon van het gezin wordt eerst gedeeld door 1, + 0,13 voor een tweede volwassene, + 0,15 per kind. Je eigen deel is kr 2.215, + 16,44% van de uitkomst boven kr 11.455, + nog eens 63,56% boven kr 20.440. Onder kr 63 wordt niets betaald.`,
+      `Sosialhjelp (alleen als je het aanzet), richtbedragen van de staat per maand: kr 8.300 alleen, kr 13.800 als koppel, + kr 4.150 per kind van 6 tot 10 (kr 4.050 onder 6), + huur. Nettoloon en bostøtte gaan eraf. Kinderbijslag niet.`,
+      `Kleuteropvang (alleen als je het aanzet): 20 gratis uren per week van 2 tot 5 jaar, onder kr 692.465 gezinsinkomen per jaar. Hoogste prijs kr 1.200 per maand, 11 maanden per jaar.`,
+    ] },
+    fr: { h: `9 · Aides aux bas revenus`, li: [
+      `Bostøtte, par mois : <span class="num">73,7%</span> × (loyer − votre part). Le loyer compte jusqu'à 7 686 kr (1 personne), 9 481, 10 498, 11 515 ou 12 532 kr (5 ou plus), + 1 060 kr dans neuf communes moyennes, 1 590 kr dans cinq grandes villes, 2 332 kr à Oslo.`,
+      `La paie brute du foyer est d'abord divisée par 1, + 0,13 pour un deuxième adulte, + 0,15 par enfant. Votre part est de 2 215 kr, + 16,44% du résultat au-delà de 11 455 kr, + encore 63,56% au-delà de 20 440 kr. Sous 63 kr, rien n'est versé.`,
+      `Sosialhjelp (si activée), montants indicatifs de l'État par mois : 8 300 kr seul, 13 800 kr en couple, + 4 150 kr par enfant de 6 à 10 ans (4 050 kr avant 6 ans), + loyer. La paie nette et la bostøtte en sont retirées. Pas les allocations familiales.`,
+      `Jardin d'enfants (si activé) : 20 heures gratuites par semaine de 2 à 5 ans, sous 692 465 kr de revenu du foyer par an. Tarif maximal 1 200 kr par mois, 11 mois par an.`,
+    ] },
+  },
+  'src.bo': { en: `NOU 2026: 16, chapter 5: bostøtte rules and rates`, nl: `NOU 2026: 16, hoofdstuk 5: regels en bedragen bostøtte`, fr: `NOU 2026 : 16, chapitre 5 : règles et montants de la bostøtte` },
+  'src.sh': { en: `Storting: guide amounts for sosialhjelp 2026`, nl: `Storting: richtbedragen sosialhjelp 2026`, fr: `Storting : montants indicatifs de la sosialhjelp 2026` },
+  'src.shNav': { en: `NAV: financial social assistance`, nl: `NAV: financiële bijstand`, fr: `NAV : aide sociale financière` },
+  'src.care': { en: `Udir: what parents pay for kindergarten`, nl: `Udir: wat ouders betalen voor de kleuteropvang`, fr: `Udir : ce que paient les parents au jardin d'enfants` },
+  'gap.benWho': {
+    en: `Bostøtte assumes you apply for it and have no savings that count. Net savings count as income, and most students can't get it. It uses the rates of June 2026 for the whole year; those of January to June may differ a little.`,
+    nl: `Bostøtte gaat ervan uit dat je hem aanvraagt en geen spaargeld hebt dat meetelt. Netto spaargeld telt als inkomen, en de meeste studenten krijgen hem niet. De bedragen van juni 2026 gelden hier voor het hele jaar; die van januari tot juni kunnen iets afwijken.`,
+    fr: `La bostøtte suppose que vous la demandez et que vous n'avez pas d'épargne qui compte. L'épargne nette compte comme un revenu, et la plupart des étudiants n'y ont pas droit. Les montants de juin 2026 servent ici pour toute l'année ; ceux de janvier à juin peuvent différer un peu.`,
+  },
+  'gap.benRent': {
+    en: `Your rent is set right at the bostøtte limit. Real rents are often higher. That doesn't change bostøtte, but social assistance would then last up to a higher pay.`,
+    nl: `Je huur staat precies op de grens van de bostøtte. Echte huren liggen vaak hoger. Dat verandert de bostøtte niet, maar bijstand loopt dan door tot een hoger loon.`,
+    fr: `Votre loyer est fixé juste à la limite de la bostøtte. Les vrais loyers sont souvent plus élevés. Cela ne change pas la bostøtte, mais l'aide sociale durerait alors jusqu'à une paie plus haute.`,
+  },
+  'gap.benWelfare': {
+    en: `Social assistance uses the state's guide amounts, as given to parliament before the 2026 budget passed. Towns can use other amounts and pay more for electricity, clothes or medicine. Small children get kr 100 a month less, teenagers kr 1,250 more. Freelancers don't get it here: the town usually asks them to look for other work first.`,
+    nl: `De bijstand gebruikt de richtbedragen van de staat, zoals aan het parlement meegedeeld voordat de begroting van 2026 was goedgekeurd. Gemeenten kunnen andere bedragen gebruiken en meer betalen voor stroom, kleren of medicijnen. Kleine kinderen krijgen kr 100 per maand minder, tieners kr 1.250 meer. Zelfstandigen krijgen hem hier niet: de gemeente vraagt hen meestal eerst ander werk te zoeken.`,
+    fr: `L'aide sociale utilise les montants indicatifs de l'État, tels que donnés au parlement avant le vote du budget 2026. Les communes peuvent en utiliser d'autres et payer plus pour l'électricité, les vêtements ou les médicaments. Les petits enfants reçoivent 100 kr de moins par mois, les adolescents 1 250 kr de plus. Les indépendants ne l'ont pas ici : la commune leur demande en général de chercher d'abord un autre travail.`,
+  },
+  'gap.benCare': {
+    en: `Kindergarten: only one child is counted, at the highest price of kr 1,200. Remote towns charge at most kr 700, and it is free in Finnmark and northern Troms. The limit of kr 692,465 applies from 1 August 2026 (kr 669,050 before) and looks at last year's income. The rule that caps the price at 6% of very low incomes is left out, and so are discounts on after-school care.`,
+    nl: `Kleuteropvang: er telt maar één kind mee, aan de hoogste prijs van kr 1.200. Afgelegen gemeenten vragen hoogstens kr 700, en in Finnmark en Noord-Troms is het gratis. De grens van kr 692.465 geldt vanaf 1 augustus 2026 (daarvoor kr 669.050) en kijkt naar het inkomen van vorig jaar. De regel die de prijs beperkt tot 6% van heel lage inkomens is weggelaten, net als kortingen op naschoolse opvang.`,
+    fr: `Jardin d'enfants : un seul enfant est compté, au tarif maximal de 1 200 kr. Les communes isolées demandent au plus 700 kr, et c'est gratuit dans le Finnmark et le nord du Troms. La limite de 692 465 kr s'applique depuis le 1er août 2026 (669 050 kr avant) et regarde le revenu de l'an passé. La règle qui limite le tarif à 6% des très bas revenus est laissée de côté, comme les réductions sur la garderie après l'école.`,
+  },
+  'gap.benLone': {
+    en: `Single parents: the transition benefit (overgangsstønad) loses 45% of pay above kr 5,689 a month, and the childcare benefit (barnetilsyn) stops above kr 819,294 a year. Both appear to have closed to most new parents since 1 July 2026, so they aren't counted. We couldn't confirm the exact exceptions.`,
+    nl: `Alleenstaande ouders: de overgangsuitkering (overgangsstønad) verliest 45% van het loon boven kr 5.689 per maand, en de steun voor opvang (barnetilsyn) stopt boven kr 819.294 per jaar. Beide lijken sinds 1 juli 2026 gesloten voor de meeste nieuwe ouders, dus tellen ze niet mee. De precieze uitzonderingen konden we niet bevestigen.`,
+    fr: `Parents isolés : l'allocation de transition (overgangsstønad) perd 45% de la paie au-delà de 5 689 kr par mois, et l'aide à la garde (barnetilsyn) s'arrête au-delà de 819 294 kr par an. Les deux semblent fermées à la plupart des nouveaux parents depuis le 1er juillet 2026 : elles ne sont donc pas comptées. Nous n'avons pas pu confirmer les exceptions exactes.`,
+  },
+  'gap.benYear': {
+    en: `Benefits use this year's pay, spread evenly over 12 months. Real bostøtte is set month by month, so a month with extra pay can cancel it for that month.`,
+    nl: `De steun gebruikt het loon van dit jaar, gelijk verdeeld over 12 maanden. Echte bostøtte wordt per maand bepaald, dus een maand met extra loon kan hem voor die maand doen wegvallen.`,
+    fr: `Les aides utilisent la paie de cette année, répartie également sur 12 mois. La vraie bostøtte est fixée mois par mois : un mois avec une paie plus haute peut donc l'annuler pour ce mois.`,
+  },
+  'gap.benOut': {
+    en: `What a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
 };

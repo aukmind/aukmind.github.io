@@ -19,8 +19,9 @@ window.TAX_STRINGS = {
     nl: `Gehuwd. Elke echtgenoot kan apart belast worden, of jullie samen. De pagina neemt wat het minst kost.`,
     fr: `Marié(e). Chaque conjoint peut être imposé seul, ou les deux ensemble. La page prend ce qui coûte le moins.`,
   },
-  includePa: { en: `Count the Working Family Allowance`, nl: `Working Family Allowance meetellen`, fr: `Compter la Working Family Allowance` },
   vatStandard: { en: `(Hong Kong has no VAT or sales tax)`, nl: `(Hongkong heeft geen btw of omzetbelasting)`, fr: `(Hong Kong n'a ni TVA ni taxe sur les ventes)` },
+  'opt.cssa': { en: `Count CSSA (basic income support)`, nl: `CSSA (basisinkomenssteun) meetellen`, fr: `Compter la CSSA (revenu minimum)` },
+  'opt.prh': { en: `I rent public housing`, nl: `Ik huur een sociale woning`, fr: `Je loue un logement public` },
   'refWage.min': { en: `Minimum wage, 44 h a week`, nl: `Minimumloon, 44 u per week`, fr: `Salaire minimum, 44 h par semaine` },
   'refWage.med': { en: `Median, full-time`, nl: `Mediaan, voltijds`, fr: `Médian, temps plein` },
 
@@ -165,6 +166,38 @@ window.TAX_STRINGS = {
   'src.pol.legco': { en: `LegCo: Members' remuneration package (2026)`, nl: `LegCo: vergoedingen van de leden (2026)`, fr: `LegCo : rémunération des membres (2026)` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
+  'zone.cssa': { en: `CSSA shrinks`, nl: `CSSA krimpt`, fr: `La CSSA diminue` },
+  'zoneTitle.cssa': {
+    en: z => `Why does work bring in so little up to ${z.to}?`,
+    nl: z => `Waarom levert werken zo weinig op tot ${z.to}?`,
+    fr: z => `Pourquoi travailler rapporte-t-il si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.cssa': {
+    en: (z, need, keep, last, wfa, two, full) => `CSSA tops your household up to ${need} a month${two ? ', and your partner\'s pay counts too' : ''}. You keep your first ${keep}. From there to ${last}, each extra dollar takes 50 cents off the aid. ${full ? `After that it takes the whole dollar: between ${last} and ${z.to} your household has the same money, whatever you earn. ` : ''}${wfa ? `Past ${z.to}${z.per} the Working Family Allowance pays more than CSSA, so you switch to it and keep your raises again.` : `Past ${z.to}${z.per} the aid is gone and you keep your raises again.`}`,
+    nl: (z, need, keep, last, wfa, two, full) => `CSSA vult het inkomen van je gezin aan tot ${need} per maand${two ? ', en het loon van je partner telt ook mee' : ''}. Je eerste ${keep} hou je. Van daar tot ${last} kost elke extra dollar je 50 cent steun. ${full ? `Daarna kost hij je de hele dollar: tussen ${last} en ${z.to} heeft je gezin evenveel geld, wat je ook verdient. ` : ''}${wfa ? `Voorbij ${z.to}${z.per} levert de Working Family Allowance meer op dan CSSA. Dan stap je over en hou je je opslag weer.` : `Voorbij ${z.to}${z.per} is de steun weg en hou je je opslag weer.`}`,
+    fr: (z, need, keep, last, wfa, two, full) => `La CSSA complète les revenus de votre foyer jusqu'à ${need} par mois${two ? ', et la paie de votre partenaire compte aussi' : ''}. Vous gardez vos premiers ${keep}. De là à ${last}, chaque dollar en plus retire 50 cents d'aide. ${full ? `Ensuite il retire le dollar entier : entre ${last} et ${z.to}, votre foyer a la même somme, quelle que soit votre paie. ` : ''}${wfa ? `Au-delà de ${z.to}${z.per}, la Working Family Allowance paie plus que la CSSA : vous passez à celle-ci et vous gardez de nouveau vos hausses.` : `Au-delà de ${z.to}${z.per}, l'aide a disparu et vous gardez de nouveau vos hausses.`}`,
+  },
+  'zone.prh0': { en: `Rent × 2.5`, nl: `Huur × 2,5`, fr: `Loyer × 2,5` },
+  'zoneTitle.prh0': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.prh0': {
+    en: (z, extra, limit, n, times, out) => `Your household (${n} ${n > 1 ? 'people' : 'person'}) passes ${limit} a month after the MPF, which is 2 times the public housing income limit. From here you pay 2.5 times the normal rent, about ${extra} a month more. You keep the flat, but you no longer get the normal rent.`,
+    nl: (z, extra, limit, n, times, out) => `Je gezin (${n} ${n > 1 ? 'personen' : 'persoon'}) gaat over ${limit} per maand na MPF, 2 keer de inkomensgrens voor sociale woningen. Vanaf hier betaal je 2,5 keer de gewone huur, ongeveer ${extra} per maand meer. Je houdt de woning, maar niet meer de gewone huur.`,
+    fr: (z, extra, limit, n, times, out) => `Votre foyer (${n} ${n > 1 ? 'personnes' : 'personne'}) dépasse ${limit} par mois après MPF, soit 2 fois le plafond de revenu du logement public. À partir d'ici, vous payez 2,5 fois le loyer normal, environ ${extra} de plus par mois. Vous gardez le logement, mais plus le loyer normal.`,
+  },
+  'zone.prh1': { en: `Rent × 3.5`, nl: `Huur × 3,5`, fr: `Loyer × 3,5` },
+  'zoneTitle.prh1': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.prh1': {
+    en: (z, extra, limit, n, times, out) => `Your household (${n} ${n > 1 ? 'people' : 'person'}) passes ${limit} a month after the MPF, which is 3 times the public housing income limit. From here you pay 3.5 times the normal rent, about ${extra} a month more. The next step comes at 4 times the limit.`,
+    nl: (z, extra, limit, n, times, out) => `Je gezin (${n} ${n > 1 ? 'personen' : 'persoon'}) gaat over ${limit} per maand na MPF, 3 keer de inkomensgrens voor sociale woningen. Vanaf hier betaal je 3,5 keer de gewone huur, ongeveer ${extra} per maand meer. De volgende stap komt bij 4 keer de grens.`,
+    fr: (z, extra, limit, n, times, out) => `Votre foyer (${n} ${n > 1 ? 'personnes' : 'personne'}) dépasse ${limit} par mois après MPF, soit 3 fois le plafond de revenu du logement public. À partir d'ici, vous payez 3,5 fois le loyer normal, environ ${extra} de plus par mois. Le palier suivant arrive à 4 fois le plafond.`,
+  },
+  'zone.prh2': { en: `Rent × 4.5`, nl: `Huur × 4,5`, fr: `Loyer × 4,5` },
+  'zoneTitle.prh2': { en: z => `Why the spike at ${z.from}?`, nl: z => `Waarom de piek bij ${z.from}?`, fr: z => `Pourquoi le pic à ${z.from} ?` },
+  'zoneBody.prh2': {
+    en: (z, extra, limit, n, times, out) => `Your household (${n} ${n > 1 ? 'people' : 'person'}) passes ${limit} a month after the MPF, which is 4 times the public housing income limit. From here you pay 4.5 times the normal rent, about ${extra} a month more. If you are still above this in two declarations in a row, you must leave the flat. Above ${out} a month you must leave at once.`,
+    nl: (z, extra, limit, n, times, out) => `Je gezin (${n} ${n > 1 ? 'personen' : 'persoon'}) gaat over ${limit} per maand na MPF, 4 keer de inkomensgrens voor sociale woningen. Vanaf hier betaal je 4,5 keer de gewone huur, ongeveer ${extra} per maand meer. Zit je er bij twee aangiftes na elkaar nog boven, dan moet je de woning verlaten. Boven ${out} per maand moet je meteen weg.`,
+    fr: (z, extra, limit, n, times, out) => `Votre foyer (${n} ${n > 1 ? 'personnes' : 'personne'}) dépasse ${limit} par mois après MPF, soit 4 fois le plafond de revenu du logement public. À partir d'ici, vous payez 4,5 fois le loyer normal, environ ${extra} de plus par mois. Si vous êtes encore au-dessus lors de deux déclarations de suite, vous devez quitter le logement. Au-dessus de ${out} par mois, vous devez partir tout de suite.`,
+  },
   'zone.wfa0': {
     en: `Allowance: 3/4 rate`,
     nl: `Toelage: 3/4`,
@@ -325,9 +358,12 @@ window.TAX_STRINGS = {
     nl: `Profits tax of personal assessment`,
     fr: `Profits tax ou personal assessment`,
   },
-  'comp.wfa': { en: `Working Family Allowance`, nl: `Working Family Allowance`, fr: `Working Family Allowance` },
-  wfaReceived: { en: `+ Working Family Allowance`, nl: `+ Working Family Allowance`, fr: `+ Working Family Allowance` },
-  wfaLost: { en: `Working Family Allowance your pay costs the household`, nl: `Working Family Allowance die je loon het gezin kost`, fr: `Working Family Allowance que votre salaire fait perdre au foyer` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  'ben.wfa': { en: `Working Family Allowance`, nl: `Working Family Allowance`, fr: `Working Family Allowance` },
+  'ben.cssa': { en: `CSSA (basic income support)`, nl: `CSSA (basisinkomenssteun)`, fr: `CSSA (revenu minimum)` },
+  'comp.prh': { en: `Extra rent in public housing`, nl: `Extra huur in een sociale woning`, fr: `Supplément de loyer en logement public` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
   'bd.mpfDed': { en: `MPF deducted from income`, nl: `MPF afgetrokken van het inkomen`, fr: `MPF déduit du revenu` },
   'bd.netIncome': { en: `Net income`, nl: `Netto-inkomen`, fr: `Revenu net` },
   'bd.netIncomeJoint': { en: `Net income of the couple (taxed together)`, nl: `Netto-inkomen van het koppel (samen belast)`, fr: `Revenu net du couple (imposé ensemble)` },
@@ -400,9 +436,9 @@ window.TAX_STRINGS = {
     fr: `Profits tax sur le même bénéfice`,
   },
   'f.tip.net': {
-    en: `Your turnover minus your MPF and tax, plus the Working Family Allowance if you get it. Tax is not taken along the way: you get a bill after the year ends, with an advance for the next one. So set money aside.`,
-    nl: `Je omzet min je MPF en belasting, plus de Working Family Allowance als je die krijgt. Er wordt onderweg geen belasting afgehouden: je krijgt een rekening na het jaar, met een voorschot voor het volgende. Zet dus geld opzij.`,
-    fr: `Votre chiffre d'affaires moins votre MPF et l'impôt, plus la Working Family Allowance si vous y avez droit. Rien n'est retenu en cours de route : vous recevez une facture après la fin de l'année, avec une avance pour la suivante. Mettez donc de l'argent de côté.`,
+    en: `Your turnover minus your MPF and tax, plus the benefits you count, minus any extra public housing rent. Tax is not taken along the way: you get a bill after the year ends, with an advance for the next one. So set money aside.`,
+    nl: `Je omzet min je MPF en belasting, plus de steun die je meetelt, min eventuele extra sociale huur. Er wordt onderweg geen belasting afgehouden: je krijgt een rekening na het jaar, met een voorschot voor het volgende. Zet dus geld opzij.`,
+    fr: `Votre chiffre d'affaires moins votre MPF et l'impôt, plus les aides comptées, moins un éventuel supplément de loyer public. Rien n'est retenu en cours de route : vous recevez une facture après la fin de l'année, avec une avance pour la suivante. Mettez donc de l'argent de côté.`,
   },
 
   // Tooltips
@@ -423,9 +459,34 @@ window.TAX_STRINGS = {
     fr: `Par défaut, chaque conjoint est imposé seul et reçoit le montant exonéré de base. Si l'un n'a pas de revenu, l'autre reçoit le montant pour personne mariée, le double de la base. Le couple peut aussi choisir d'être imposé ensemble : revenus additionnés, un seul montant pour personne mariée et un seul jeu de tranches. La page retient ce qui coûte le moins. Le montant exonéré pour enfants va au conjoint qui y gagne le plus. La Working Family Allowance regarde le revenu de tout le foyer.`,
   },
   'tip.paToggle': {
-    en: `Money paid each month to working households on low income, single people included, with extra for each child. It is not a tax, but it works like one in reverse: it gets smaller in steps as you earn more. The page assumes one full-time worker doing 168 to 191 hours a month. Two workers or a working single parent get the top level. It also assumes every child qualifies and the household's savings are under the limit.`,
-    nl: `Geld dat elke maand naar werkende gezinnen met een laag inkomen gaat, alleenstaanden inbegrepen, met extra per kind. Het is geen belasting, maar werkt als een omgekeerde: het wordt in trappen kleiner naarmate je meer verdient. De pagina gaat uit van één voltijdse werker met 168 tot 191 uur per maand. Twee werkers of een werkende alleenstaande ouder krijgen het hoogste niveau. Ze neemt ook aan dat elk kind meetelt en dat het spaargeld van het gezin onder de grens blijft.`,
-    fr: `Une somme versée chaque mois aux foyers modestes qui travaillent, personnes seules comprises, avec un supplément par enfant. Ce n'est pas un impôt, mais ça marche comme un impôt à l'envers : elle baisse par paliers quand vous gagnez plus. La page suppose un seul actif à temps plein, de 168 à 191 heures par mois. Deux actifs ou un parent seul qui travaille ont le niveau le plus haut. Elle suppose aussi que chaque enfant compte et que l'épargne du foyer reste sous le plafond.`,
+    en: `The Working Family Allowance: money paid each month to working households on low income, single people included, with extra for each child. It is not a tax, but it works like one in reverse: it gets smaller in steps as you earn more. The page assumes one full-time worker doing 168 to 191 hours a month. Two workers or a working single parent get the top level. Every child is assumed to qualify, and your savings to be under the limit. Two switches below add CSSA and the higher rents in public housing.`,
+    nl: `De Working Family Allowance: geld dat elke maand naar werkende gezinnen met een laag inkomen gaat, alleenstaanden inbegrepen, met extra per kind. Het is geen belasting, maar werkt als een omgekeerde: het wordt in trappen kleiner naarmate je meer verdient. De pagina gaat uit van één voltijdse werker met 168 tot 191 uur per maand. Twee werkers of een werkende alleenstaande ouder krijgen het hoogste niveau. We nemen aan dat elk kind meetelt en dat je spaargeld onder de grens blijft. Met twee schakelaars hieronder tel je CSSA en de hogere huur in sociale woningen mee.`,
+    fr: `La Working Family Allowance : une somme versée chaque mois aux foyers modestes qui travaillent, personnes seules comprises, avec un supplément par enfant. Ce n'est pas un impôt, mais ça marche comme un impôt à l'envers : elle baisse par paliers quand vous gagnez plus. La page suppose un seul actif à temps plein, de 168 à 191 heures par mois. Deux actifs ou un parent seul qui travaille ont le niveau le plus haut. On suppose que chaque enfant compte et que votre épargne reste sous le plafond. Deux options ci-dessous ajoutent la CSSA et les loyers plus élevés du logement public.`,
+  },
+  'tip.cssa': {
+    en: (need, keep, last) => `CSSA (Comprehensive Social Security Assistance) fills the gap between your pay and what your household is said to need: ${need} a month here, rent included. The first ${keep} of each person's pay don't count, and only half of the pay from there to ${last}. After that, every extra dollar takes a dollar off the aid. You can't have CSSA and the Working Family Allowance together, so the page uses the larger one. Off by default: fewer than 1,300 working households get it, mostly because the savings limit is low.`,
+    nl: (need, keep, last) => `CSSA (Comprehensive Social Security Assistance) vult het verschil aan tussen je loon en wat je gezin volgens de regels nodig heeft: hier ${need} per maand, huur inbegrepen. De eerste ${keep} van ieders loon tellen niet mee, en van het loon daarna tot ${last} telt maar de helft. Daarboven gaat elke extra dollar van de steun af. CSSA en de Working Family Allowance samen kan niet, dus de pagina neemt de hoogste. Standaard uit: minder dan 1.300 werkende gezinnen krijgen het, vooral omdat je weinig spaargeld mag hebben.`,
+    fr: (need, keep, last) => `La CSSA (Comprehensive Social Security Assistance) comble l'écart entre votre paie et les besoins officiels de votre foyer : ici ${need} par mois, loyer compris. Les premiers ${keep} de la paie de chacun ne comptent pas, et seulement la moitié de la paie de là à ${last}. Ensuite, chaque dollar gagné retire un dollar d'aide. La CSSA et la Working Family Allowance ne se cumulent pas : la page prend la plus élevée. Désactivée par défaut : moins de 1 300 foyers qui travaillent la touchent, surtout parce que l'épargne permise est faible.`,
+  },
+  'tip.prh': {
+    en: rent => `The normal rent of public housing doesn't depend on your pay. But every two years you declare your income. Above 2 times the income limit you pay 2.5 times the rent, above 3 times you pay 3.5 times, above 4 times you pay 4.5 times. Only the extra is counted here, on the average rent of ${rent} a month. Off by default, because waiting for a flat takes years.`,
+    nl: rent => `De gewone huur van een sociale woning hangt niet af van je loon. Maar om de twee jaar geef je je inkomen aan. Boven 2 keer de inkomensgrens betaal je 2,5 keer de huur, boven 3 keer 3,5 keer, boven 4 keer 4,5 keer. Alleen het extra deel telt hier, op de gemiddelde huur van ${rent} per maand. Standaard uit, omdat je jaren op een woning wacht.`,
+    fr: rent => `Le loyer normal d'un logement public ne dépend pas de votre paie. Mais tous les deux ans, vous déclarez vos revenus. Au-dessus de 2 fois le plafond, vous payez 2,5 fois le loyer, au-dessus de 3 fois 3,5 fois, au-dessus de 4 fois 4,5 fois. Seul le supplément est compté ici, sur le loyer moyen de ${rent} par mois. Désactivé par défaut, car l'attente d'un logement dure des années.`,
+  },
+  'tip.prhMonth': { en: `Extra rent per month because of your pay`, nl: `Extra huur per maand door je loon`, fr: `Supplément de loyer par mois dû à votre paie` },
+  'tip.cssaRun': {
+    en: `Your household gets CSSA here, because it pays more than the Working Family Allowance at this pay. You can't have both.`,
+    nl: `Je gezin krijgt hier CSSA, omdat die bij dit loon meer oplevert dan de Working Family Allowance. Allebei kan niet.`,
+    fr: `Votre foyer touche ici la CSSA, car elle rapporte plus que la Working Family Allowance à cette paie. Les deux ne se cumulent pas.`,
+  },
+  'tip.cssaNeed': { en: `What the household needs, per month`, nl: `Wat het gezin nodig heeft, per maand`, fr: `Besoins du foyer, par mois` },
+  'tip.cssaInc': { en: `Household pay after the MPF`, nl: `Gezinsloon na MPF`, fr: `Paie du foyer après MPF` },
+  'tip.cssaKept': { en: `Pay that doesn't count`, nl: `Loon dat niet meetelt`, fr: `Paie non prise en compte` },
+  'tip.cssaMonth': { en: `CSSA per month`, nl: `CSSA per maand`, fr: `CSSA par mois` },
+  'tip.cssaM': {
+    en: `For a household with healthy adults under 60, very little savings, at least a year in Hong Kong, and a rent at or above the CSSA maximum. Pay only starts to be left out after two months on CSSA.`,
+    nl: `Voor een gezin met gezonde volwassenen onder 60, heel weinig spaargeld, minstens een jaar in Hongkong, en een huur op of boven het maximum van CSSA. Een deel van je loon telt pas niet mee na twee maanden CSSA.`,
+    fr: `Pour un foyer d'adultes valides de moins de 60 ans, avec très peu d'épargne, au moins un an à Hong Kong, et un loyer égal ou supérieur au maximum de la CSSA. Une partie de la paie n'est ignorée qu'après deux mois de CSSA.`,
   },
   'tip.costShort': { en: `Gross salary + what your employer puts in your MPF.`, nl: `Brutoloon + wat je werkgever in je MPF stort.`, fr: `Salaire brut + ce que votre employeur verse à votre MPF.` },
   'tip.er': {
@@ -513,9 +574,9 @@ window.TAX_STRINGS = {
     fr: `Hong Kong n'a ni TVA ni taxe sur les ventes : le taux est de 0 par défaut. Seuls le tabac, l'alcool et le carburant portent une taxe en plus, déjà dans le prix en magasin. Déplacez le curseur pour comparer avec un pays à TVA.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus your MPF, minus income tax, plus the Working Family Allowance. Income tax is not taken from each payslip. You get a bill after the year ends, together with an advance for the next year.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min jouw MPF, min inkomstenbelasting, plus de Working Family Allowance. De belasting wordt niet van elk loonbriefje afgehouden. Je krijgt een rekening na afloop van het jaar, samen met een voorschot voor het volgende jaar.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins votre MPF, moins l'impôt, plus la Working Family Allowance. L'impôt n'est pas retenu sur chaque fiche de paie. Vous recevez une facture après la fin de l'année, avec une avance pour l'année suivante.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus your MPF, minus income tax, plus the benefits you count, minus any extra public housing rent. Income tax is not taken from each payslip. You get a bill after the year ends, together with an advance for the next year.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min jouw MPF, min inkomstenbelasting, plus de steun die je meetelt, min eventuele extra sociale huur. De belasting wordt niet van elk loonbriefje afgehouden. Je krijgt een rekening na afloop van het jaar, samen met een voorschot voor het volgende jaar.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut moins votre MPF, moins l'impôt, plus les aides comptées, moins un éventuel supplément de loyer public. L'impôt n'est pas retenu sur chaque fiche de paie. Vous recevez une facture après la fin de l'année, avec une avance pour l'année suivante.`,
   },
 
   // Rules used
@@ -568,18 +629,24 @@ window.TAX_STRINGS = {
       `Depuis le 1er mai 2025, les employeurs ne peuvent plus utiliser leurs versements MPF obligatoires pour payer les indemnités de licenciement ou d'ancienneté liées au travail fait depuis cette date.`,
     ] },
   },
-  'ref.wfa': {
-    en: { h: `4 · Working Family Allowance`, li: [
-      `Per household each month, by hours worked: basic HK$1,150, medium HK$1,380, higher <span class="num">HK$1,610</span>. Plus <span class="num">HK$1,610</span> per child. Households with more income get 3/4 or half.`,
+  'ref.ben': {
+    en: { h: `4 · Benefits for low incomes`, li: [
+      `Working Family Allowance, per household each month, by hours worked: basic HK$1,150, medium HK$1,380, higher <span class="num">HK$1,610</span>. Plus <span class="num">HK$1,610</span> per child. Households with more income get 3/4 or half.`,
       `Income limits for the full amount: HK$12,500 (1 person), HK$16,800 (2), HK$21,000 (3), HK$26,500 (4 and 5), HK$27,600 (6). Half is paid up to HK$17,500, 23,500, 29,400, 37,000 and 38,600.`,
+      `CSSA: what the household needs minus its pay. For a single adult <span class="num">HK$3,055</span>, for a couple with two children HK$9,720, plus rent up to HK$2,555 and HK$6,095. The first <span class="num">HK$1,200</span> of each person's pay and half of the next HK$5,600 don't count.`,
+      `Public housing: the rent is multiplied by 2.5, 3.5 or 4.5 once household income passes 2, 3 or 4 times the limit. Twice the limit is HK$26,460 for one person, HK$64,040 for four.`,
     ] },
-    nl: { h: `4 · Working Family Allowance`, li: [
-      `Per gezin per maand, volgens gewerkte uren: basis HK$ 1.150, midden HK$ 1.380, hoog <span class="num">HK$ 1.610</span>. Plus <span class="num">HK$ 1.610</span> per kind. Gezinnen met meer inkomen krijgen 3/4 of de helft.`,
+    nl: { h: `4 · Steun voor lage inkomens`, li: [
+      `Working Family Allowance, per gezin per maand, volgens gewerkte uren: basis HK$ 1.150, midden HK$ 1.380, hoog <span class="num">HK$ 1.610</span>. Plus <span class="num">HK$ 1.610</span> per kind. Gezinnen met meer inkomen krijgen 3/4 of de helft.`,
       `Inkomensgrenzen voor het volle bedrag: HK$ 12.500 (1 persoon), HK$ 16.800 (2), HK$ 21.000 (3), HK$ 26.500 (4 en 5), HK$ 27.600 (6). De helft wordt betaald tot HK$ 17.500, 23.500, 29.400, 37.000 en 38.600.`,
+      `CSSA: wat het gezin nodig heeft min het loon. Voor één volwassene <span class="num">HK$ 3.055</span>, voor een koppel met twee kinderen HK$ 9.720, plus huur tot HK$ 2.555 en HK$ 6.095. De eerste <span class="num">HK$ 1.200</span> van ieders loon en de helft van de volgende HK$ 5.600 tellen niet mee.`,
+      `Sociale woning: de huur gaat maal 2,5, 3,5 of 4,5 zodra het gezinsinkomen boven 2, 3 of 4 keer de grens komt. Twee keer de grens is HK$ 26.460 voor één persoon, HK$ 64.040 voor vier.`,
     ] },
-    fr: { h: `4 · Working Family Allowance`, li: [
-      `Par foyer et par mois, selon les heures travaillées : basique 1 150 HK$, moyen 1 380 HK$, haut <span class="num">1 610 HK$</span>. Plus <span class="num">1 610 HK$</span> par enfant. Les foyers aux revenus plus élevés touchent 3/4 ou la moitié.`,
+    fr: { h: `4 · Aides aux bas revenus`, li: [
+      `Working Family Allowance, par foyer et par mois, selon les heures travaillées : basique 1 150 HK$, moyen 1 380 HK$, haut <span class="num">1 610 HK$</span>. Plus <span class="num">1 610 HK$</span> par enfant. Les foyers aux revenus plus élevés touchent 3/4 ou la moitié.`,
       `Plafonds de revenu pour le montant plein : 12 500 HK$ (1 personne), 16 800 HK$ (2), 21 000 HK$ (3), 26 500 HK$ (4 et 5), 27 600 HK$ (6). La moitié est versée jusqu'à 17 500, 23 500, 29 400, 37 000 et 38 600 HK$.`,
+      `CSSA : les besoins du foyer moins sa paie. Pour un adulte seul <span class="num">3 055 HK$</span>, pour un couple avec deux enfants 9 720 HK$, plus le loyer jusqu'à 2 555 et 6 095 HK$. Les premiers <span class="num">1 200 HK$</span> de la paie de chacun et la moitié des 5 600 HK$ suivants ne comptent pas.`,
+      `Logement public : le loyer est multiplié par 2,5, 3,5 ou 4,5 dès que le revenu du foyer dépasse 2, 3 ou 4 fois le plafond. Deux fois le plafond, c'est 26 460 HK$ pour une personne, 64 040 HK$ pour quatre.`,
     ] },
   },
   'ref.fl': {
@@ -628,17 +695,20 @@ window.TAX_STRINGS = {
     en: { h: `What's not included`, li: [
       `Costs you can choose to deduct: extra MPF and pension plans (up to HK$60,000), home loan interest or rent (HK$100,000), courses, VHIS health insurance, donations, care homes for the elderly.`,
       `Tax-free amounts for supporting parents, brothers and sisters, for disability, and the extra child amount in the two years after a birth. Any one-off tax cut for 2026/27.`,
-      `Work accident insurance paid by the employer, payments when you leave a job after many years or are laid off, and the savings limit of the Working Family Allowance.`,
+      `Work accident insurance paid by the employer, payments when you leave a job after many years or are laid off.`,
+      `Help that also depends on income: kindergarten fee remission, textbook and travel grants, student loans, medical fee waivers. The one-off bonus of up to HK$45,000 for households that move from CSSA to the Working Family Allowance from October 2026.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Kosten die je mag aftrekken als je wilt: extra MPF en pensioenplannen (tot HK$ 60.000), hypotheekrente of huur (HK$ 100.000), opleidingen, VHIS-ziekteverzekering, giften, rusthuizen voor ouderen.`,
       `Belastingvrije bedragen voor het onderhouden van ouders, broers en zussen, voor een handicap, en het extra kindbedrag in de twee jaar na een geboorte. Een eventuele eenmalige belastingkorting voor 2026/27.`,
-      `De arbeidsongevallenverzekering die de werkgever betaalt, vergoedingen bij vertrek na lange dienst of bij ontslag, en de spaargrens van de Working Family Allowance.`,
+      `De arbeidsongevallenverzekering die de werkgever betaalt, en vergoedingen bij vertrek na lange dienst of bij ontslag.`,
+      `Hulp die ook van je inkomen afhangt: lager kleutergeld, toelagen voor schoolboeken en schoolvervoer, studieleningen, lagere ziekenhuiskosten. De eenmalige bonus tot HK$ 45.000 voor gezinnen die vanaf oktober 2026 van CSSA naar de Working Family Allowance gaan.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Les frais que vous pouvez choisir de déduire : MPF en plus et plans de retraite (jusqu'à 60 000 HK$), intérêts d'emprunt immobilier ou loyer (100 000 HK$), formations, assurance santé VHIS, dons, maison de retraite.`,
       `Les montants exonérés pour parents, frères et sœurs à charge, pour handicap, et le montant enfant majoré des deux années après une naissance. Une éventuelle baisse d'impôt ponctuelle pour 2026/27.`,
-      `L'assurance accidents du travail payée par l'employeur, les indemnités de départ après de longues années ou de licenciement, et le plafond d'épargne de la Working Family Allowance.`,
+      `L'assurance accidents du travail payée par l'employeur, et les indemnités de départ après de longues années ou de licenciement.`,
+      `Les aides qui dépendent aussi du revenu : frais de maternelle réduits, aides aux manuels et au transport scolaires, prêts étudiants, frais médicaux réduits. La prime unique de 45 000 HK$ au plus pour les foyers qui passent de la CSSA à la Working Family Allowance dès octobre 2026.`,
     ] },
   },
 
@@ -672,6 +742,11 @@ window.TAX_STRINGS = {
   'src.mpf': { en: `MPFA: mandatory contributions`, nl: `MPFA: verplichte bijdragen`, fr: `MPFA : cotisations obligatoires` },
   'src.wfa': { en: `WFSFAA: WFA eligibility and income limits`, nl: `WFSFAA: WFA-voorwaarden en inkomensgrenzen`, fr: `WFSFAA : conditions et plafonds de la WFA` },
   'src.wfaNotes': { en: `WFSFAA: WFA guidance notes (8/2026)`, nl: `WFSFAA: WFA-richtlijnen (8/2026)`, fr: `WFSFAA : notice de la WFA (8/2026)` },
+  'src.cssaRates': { en: `SWD: CSSA rates from 1 February 2026`, nl: `SWD: CSSA-bedragen vanaf 1 februari 2026`, fr: `SWD : montants CSSA dès le 1er février 2026` },
+  'src.cssaRent': { en: `SWD: CSSA maximum rent from 1 February 2026`, nl: `SWD: maximale CSSA-huur vanaf 1 februari 2026`, fr: `SWD : loyer maximum CSSA dès le 1er février 2026` },
+  'src.cssaKeep': { en: `SWD: pay that CSSA doesn't count`, nl: `SWD: loon dat CSSA niet meetelt`, fr: `SWD : paie ignorée par la CSSA` },
+  'src.prh': { en: `Housing Authority: income limits, April 2026`, nl: `Housing Authority: inkomensgrenzen, april 2026`, fr: `Housing Authority : plafonds de revenu, avril 2026` },
+  'src.prhRent': { en: `Government: public housing rent from October 2026`, nl: `Overheid: huur sociale woningen vanaf oktober 2026`, fr: `Gouvernement : loyers publics dès octobre 2026` },
   'src.minWage': { en: `Labour Department: minimum wage`, nl: `Labour Department: minimumloon`, fr: `Labour Department : salaire minimum` },
   'src.wages': {
     en: `C&SD: monthly wage distribution (May-June 2025)`,
@@ -754,6 +829,21 @@ window.TAX_STRINGS = {
     en: `The Working Family Allowance is worked out month by month, as if your pay were the same every month. In real life you apply for six months at a time, based on the wages you actually got.`,
     nl: `De Working Family Allowance wordt maand per maand berekend, alsof je loon elke maand hetzelfde is. In werkelijkheid vraag je ze aan per zes maanden, op basis van het loon dat je echt kreeg.`,
     fr: `La Working Family Allowance est calculée mois par mois, comme si la paie était la même chaque mois. En réalité, la demande porte sur six mois, selon les salaires réellement reçus.`,
+  },
+  'gap.cssa': {
+    en: `CSSA is off by default: only about <span class="num">1,260</span> households with low earnings got it in May 2026. When you switch it on, the page assumes almost no savings, healthy adults under 60, a parent at home who counts as family carer, and rent at the CSSA maximum (or the average public rent if you tick public housing). School lunch money and other small extras are left out.`,
+    nl: `CSSA staat standaard uit: in mei 2026 kregen maar ongeveer <span class="num">1.260</span> gezinnen met een laag loon het. Zet je het aan, dan gaat de pagina uit van bijna geen spaargeld, gezonde volwassenen onder 60, een thuisblijvende ouder die als verzorger telt, en huur op het maximum van CSSA (of de gemiddelde sociale huur als je die aanvinkt). Geld voor schoolmaaltijden en andere kleine extra's tellen niet mee.`,
+    fr: `La CSSA est désactivée par défaut : en mai 2026, seuls <span class="num">1 260</span> foyers à bas salaire environ la touchaient. Si vous l'activez, la page suppose presque aucune épargne, des adultes valides de moins de 60 ans, un parent au foyer compté comme aidant, et un loyer au maximum de la CSSA (ou le loyer public moyen si vous cochez le logement public). L'argent des repas scolaires et d'autres petits suppléments sont laissés de côté.`,
+  },
+  'gap.cssaRules': {
+    en: `We found no official text that says whether CSSA looks at pay before or after your own MPF. The page uses pay after the MPF, as the Working Family Allowance does. The rule that ignores part of your pay comes from a 2021 leaflet, the latest one we found.`,
+    nl: `We vonden geen officiële tekst die zegt of CSSA naar je loon voor of na je eigen MPF kijkt. De pagina neemt het loon na MPF, zoals de Working Family Allowance doet. De regel die een deel van je loon niet meetelt, komt uit een folder van 2021, de laatste die we vonden.`,
+    fr: `Nous n'avons trouvé aucun texte officiel qui dise si la CSSA regarde la paie avant ou après votre propre MPF. La page prend la paie après MPF, comme la Working Family Allowance. La règle qui ignore une partie de la paie vient d'une brochure de 2021, la dernière trouvée.`,
+  },
+  'gap.prh': {
+    en: `Public housing: the extra rent is worked out on the average rent for all flats (<span class="num">HK$2,570</span> a month). Larger families often pay more. That average includes rates, a property charge that is not multiplied, so the real step is a little smaller. The step comes after your next declaration, not in the month of the raise. Savings above 100 times the income limit also mean you must leave.`,
+    nl: `Sociale woning: de extra huur is berekend op de gemiddelde huur van alle woningen (<span class="num">HK$ 2.570</span> per maand). Grotere gezinnen betalen vaak meer. In dat gemiddelde zitten rates, een heffing op vastgoed die niet vermenigvuldigd wordt, dus de echte stap is iets kleiner. De stap komt na je volgende aangifte, niet in de maand van de opslag. Ook met spaargeld boven 100 keer de inkomensgrens moet je weg.`,
+    fr: `Logement public : le supplément est calculé sur le loyer moyen de tous les logements (<span class="num">2 570 HK$</span> par mois). Les grandes familles paient souvent plus. Cette moyenne comprend les rates, une taxe foncière qui n'est pas multipliée : le vrai palier est donc un peu plus petit. Il arrive après votre prochaine déclaration, pas le mois de la hausse. Une épargne au-delà de 100 fois le plafond de revenu oblige aussi à partir.`,
   },
   'gap.kids': {
     en: `A single person with children always gets the single parent amount: the page assumes you have sole or main care of them. Children born in the last two years give twice the amount, which is not counted.`,

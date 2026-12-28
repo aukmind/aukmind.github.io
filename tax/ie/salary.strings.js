@@ -26,8 +26,12 @@ window.TAX_STRINGS = {
     fr: `Les enfants ne réduisent pas l'impôt en eux-mêmes. Mais un parent qui reste au foyer et gagne moins de 11 100 € peut obtenir le crédit d'impôt « home carer » (une réduction d'impôt).`,
   },
   cadre: { en: `In auto-enrolment (My Future Fund)`, nl: `In auto-enrolment (My Future Fund)`, fr: `Affilié à l'auto-enrolment (My Future Fund)` },
-  includePa: { en: `Count the Working Family Payment`, nl: `Working Family Payment meetellen`, fr: `Compter le Working Family Payment` },
   vatStandard: { en: `(Irish standard rate is 23%)`, nl: `(het Ierse normale tarief is 23%)`, fr: `(le taux normal irlandais est de 23%)` },
+  'opt.hap': {
+    en: `Rent paid through HAP`,
+    nl: `Huur via HAP`,
+    fr: `Loyer payé via le HAP`,
+  },
 
   // Minister mode
   ministerOn: { en: `💼 I AM A MINISTER`, nl: `💼 IK BEN MINISTER`, fr: `💼 JE SUIS MINISTRE` },
@@ -193,9 +197,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi la marche à ${z.from} ?`,
   },
   'zoneBody.taxStart': {
-    en: (z, yr, couple, two) => two ? `Up to about ${yr} a year, your work adds no income tax to the household: the credits it brings cover it. Above that, each extra euro is taxed at 20%.` : `Up to about ${yr} a year, ${couple ? `the couple's` : `your`} tax credits wipe out the income tax. Above that, each extra euro is taxed at 20%.`,
-    nl: (z, yr, couple, two) => two ? `Tot ongeveer ${yr} per jaar voegt je werk geen inkomstenbelasting toe voor het gezin: de kredieten die het opbrengt, dekken die. Daarboven wordt elke extra euro belast aan 20%.` : `Tot ongeveer ${yr} per jaar vegen ${couple ? `de belastingkredieten van het koppel` : `je belastingkredieten`} de inkomstenbelasting weg. Daarboven wordt elke extra euro belast aan 20%.`,
-    fr: (z, yr, couple, two) => two ? `Jusqu'à environ ${yr} par an, votre travail n'ajoute pas d'impôt au foyer : les crédits qu'il apporte le couvrent. Au-delà, chaque euro de plus est taxé à 20%.` : `Jusqu'à environ ${yr} par an, ${couple ? `les crédits d'impôt du couple` : `vos crédits d'impôt`} effacent l'impôt sur le revenu. Au-delà, chaque euro de plus est taxé à 20%.`,
+    en: (z, yr, couple, two, ofp) => two ? `Up to about ${yr} a year, your work adds no income tax to the household: the credits it brings cover it. Above that, each extra euro is taxed at 20%.` : `Up to about ${yr} a year, ${couple ? `the couple's` : `your`} tax credits wipe out the income tax. Above that, each extra euro is taxed at 20%.${ofp ? ` The One-Parent Family Payment is taxed as well, so your credits run out sooner.` : ''}`,
+    nl: (z, yr, couple, two, ofp) => two ? `Tot ongeveer ${yr} per jaar voegt je werk geen inkomstenbelasting toe voor het gezin: de kredieten die het opbrengt, dekken die. Daarboven wordt elke extra euro belast aan 20%.` : `Tot ongeveer ${yr} per jaar vegen ${couple ? `de belastingkredieten van het koppel` : `je belastingkredieten`} de inkomstenbelasting weg. Daarboven wordt elke extra euro belast aan 20%.${ofp ? ` De One-Parent Family Payment wordt ook belast, dus je kredieten zijn sneller op.` : ''}`,
+    fr: (z, yr, couple, two, ofp) => two ? `Jusqu'à environ ${yr} par an, votre travail n'ajoute pas d'impôt au foyer : les crédits qu'il apporte le couvrent. Au-delà, chaque euro de plus est taxé à 20%.` : `Jusqu'à environ ${yr} par an, ${couple ? `les crédits d'impôt du couple` : `vos crédits d'impôt`} effacent l'impôt sur le revenu. Au-delà, chaque euro de plus est taxé à 20%.${ofp ? ` Le One-Parent Family Payment est imposé aussi : vos crédits s'épuisent donc plus tôt.` : ''}`,
   },
   'zone.band40': { en: `40% rate`, nl: `Tarief van 40%`, fr: `Taux de 40%` },
   'zoneTitle.band40': {
@@ -204,9 +208,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi la marche à ${z.from} ?`,
   },
   'zoneBody.band40': {
-    en: (z, band, who, max) => `${who === 'single' ? `The first ${band} of your income is` : `The first ${band} of the couple's income is`} taxed at 20%. From here, every extra euro is taxed at 40%.${who === 'one' ? ` A partner with their own pay would add up to ${max} to the 20% part.` : who === 'two' ? ` The lower of your two incomes adds at most ${max} to the 20% part, so a second pay is not always taxed at 20%.` : ''}`,
-    nl: (z, band, who, max) => `${who === 'single' ? `De eerste ${band} van je inkomen wordt` : `De eerste ${band} van het inkomen van het koppel wordt`} belast aan 20%. Vanaf hier wordt elke extra euro belast aan 40%.${who === 'one' ? ` Een partner met een eigen loon zou tot ${max} toevoegen aan het deel aan 20%.` : who === 'two' ? ` Het laagste van jullie twee inkomens voegt hoogstens ${max} toe aan het deel aan 20%, dus een tweede loon wordt niet altijd aan 20% belast.` : ''}`,
-    fr: (z, band, who, max) => `${who === 'single' ? `Les premiers ${band} de votre revenu sont taxés` : `Les premiers ${band} du revenu du couple sont taxés`} à 20%. À partir d'ici, chaque euro de plus est taxé à 40%.${who === 'one' ? ` Un partenaire avec son propre salaire ajouterait jusqu'à ${max} à la partie à 20%.` : who === 'two' ? ` Le plus bas de vos deux revenus ajoute au maximum ${max} à la partie à 20% : un second salaire n'est donc pas toujours taxé à 20%.` : ''}`,
+    en: (z, band, who, max, ofp) => `${who === 'single' ? `The first ${band} of your income is` : `The first ${band} of the couple's income is`} taxed at 20%. From here, every extra euro is taxed at 40%.${who === 'one' ? ` A partner with their own pay would add up to ${max} to the 20% part.` : who === 'two' ? ` The lower of your two incomes adds at most ${max} to the 20% part, so a second pay is not always taxed at 20%.` : ofp ? ` What is left of your One-Parent Family Payment counts in that income too.` : ''}`,
+    nl: (z, band, who, max, ofp) => `${who === 'single' ? `De eerste ${band} van je inkomen wordt` : `De eerste ${band} van het inkomen van het koppel wordt`} belast aan 20%. Vanaf hier wordt elke extra euro belast aan 40%.${who === 'one' ? ` Een partner met een eigen loon zou tot ${max} toevoegen aan het deel aan 20%.` : who === 'two' ? ` Het laagste van jullie twee inkomens voegt hoogstens ${max} toe aan het deel aan 20%, dus een tweede loon wordt niet altijd aan 20% belast.` : ofp ? ` Wat overblijft van je One-Parent Family Payment telt ook mee in dat inkomen.` : ''}`,
+    fr: (z, band, who, max, ofp) => `${who === 'single' ? `Les premiers ${band} de votre revenu sont taxés` : `Les premiers ${band} du revenu du couple sont taxés`} à 20%. À partir d'ici, chaque euro de plus est taxé à 40%.${who === 'one' ? ` Un partenaire avec son propre salaire ajouterait jusqu'à ${max} à la partie à 20%.` : who === 'two' ? ` Le plus bas de vos deux revenus ajoute au maximum ${max} à la partie à 20% : un second salaire n'est donc pas toujours taxé à 20%.` : ofp ? ` Ce qui reste de votre One-Parent Family Payment compte aussi dans ce revenu.` : ''}`,
   },
   'zone.usc8': { en: `8% USC`, nl: `USC van 8%`, fr: `USC à 8%` },
   'zoneTitle.usc8': {
@@ -270,20 +274,114 @@ window.TAX_STRINGS = {
     fr: (z, starts) => starts ? `Que se passe-t-il entre ${z.from} et ${z.to} ?` : `Pourquoi une hausse est-elle si taxée jusqu'à ${z.to} ?`,
   },
   'zoneBody.wfp': {
-    en: (z, starts, min) => `${starts ? `From ${z.from} we assume the household works enough hours as employees (38 every two weeks) to get this weekly top-up for families, so the line dips there. ` : `Your partner's job already gives the household this weekly top-up for families. `}Then it shrinks by 60 cents for each extra euro the household takes home. With the other taxes, a raise loses up to ${z.peak}. At ${z.to} only the minimum of ${min} a week is left.`,
-    nl: (z, starts, min) => `${starts ? `Vanaf ${z.from} gaan we ervan uit dat het gezin genoeg uren als werknemer werkt (38 per twee weken) voor deze wekelijkse aanvulling voor gezinnen, dus de lijn duikt daar omlaag. ` : `Door de job van je partner krijgt het gezin deze wekelijkse aanvulling al. `}Daarna krimpt ze met 60 cent per extra euro die het gezin netto overhoudt. Samen met de andere belastingen gaat tot ${z.peak} van opslag verloren. Bij ${z.to} blijft enkel het minimum van ${min} per week over.`,
-    fr: (z, starts, min) => `${starts ? `À partir de ${z.from}, nous supposons que le foyer travaille assez d'heures comme salarié (38 toutes les deux semaines) pour toucher ce complément hebdomadaire pour les familles : la ligne plonge à cet endroit. ` : `L'emploi de votre partenaire donne déjà au foyer ce complément hebdomadaire pour les familles. `}Ensuite, il baisse de 60 centimes par euro net de plus pour le foyer. Avec les autres prélèvements, une hausse perd jusqu'à ${z.peak}. À ${z.to}, il ne reste que le minimum de ${min} par semaine.`,
+    en: (z, starts, min, ofp) => `${starts ? `From ${z.from} we assume the household works enough hours as employees (38 every two weeks) to get this weekly top-up for families, so the line dips there. ` : `Your partner's job already gives the household this weekly top-up for families. `}Then it shrinks by 60 cents for each extra euro the household takes home. With the other taxes, a raise loses up to ${z.peak}. ${ofp ? `Your One-Parent Family Payment shrinks in this zone too, but it counts as income here, so part of that loss is made up. ` : ''}At ${z.to} only the minimum of ${min} a week is left.`,
+    nl: (z, starts, min, ofp) => `${starts ? `Vanaf ${z.from} gaan we ervan uit dat het gezin genoeg uren als werknemer werkt (38 per twee weken) voor deze wekelijkse aanvulling voor gezinnen, dus de lijn duikt daar omlaag. ` : `Door de job van je partner krijgt het gezin deze wekelijkse aanvulling al. `}Daarna krimpt ze met 60 cent per extra euro die het gezin netto overhoudt. Samen met de andere belastingen gaat tot ${z.peak} van opslag verloren. ${ofp ? `Je One-Parent Family Payment krimpt hier ook, maar telt hier als inkomen, dus een deel van dat verlies wordt goedgemaakt. ` : ''}Bij ${z.to} blijft enkel het minimum van ${min} per week over.`,
+    fr: (z, starts, min, ofp) => `${starts ? `À partir de ${z.from}, nous supposons que le foyer travaille assez d'heures comme salarié (38 toutes les deux semaines) pour toucher ce complément hebdomadaire pour les familles : la ligne plonge à cet endroit. ` : `L'emploi de votre partenaire donne déjà au foyer ce complément hebdomadaire pour les familles. `}Ensuite, il baisse de 60 centimes par euro net de plus pour le foyer. Avec les autres prélèvements, une hausse perd jusqu'à ${z.peak}. ${ofp ? `Votre One-Parent Family Payment baisse ici aussi, mais il compte comme revenu : une partie de la perte est donc compensée. ` : ''}À ${z.to}, il ne reste que le minimum de ${min} par semaine.`,
   },
-  'zone.wfpEnd': { en: `Last 20 € a week stop`, nl: `Laatste € 20 per week weg`, fr: `Fin des 20 € par semaine` },
+  'zone.wfpEnd': {
+    en: `Family and fuel help stop`,
+    nl: `Gezins- en energiesteun stopt`,
+    fr: `Fin des aides famille et énergie`,
+  },
   'zoneTitle.wfpEnd': {
     en: z => `Why can a raise leave you with less near ${z.to}?`,
     nl: z => `Waarom kun je met opslag minder overhouden rond ${z.to}?`,
     fr: z => `Pourquoi une hausse peut-elle vous laisser moins vers ${z.to} ?`,
   },
   'zoneBody.wfpEnd': {
-    en: (z, min) => `The Working Family Payment never pays less than ${min} a week. From ${z.from} it stays at that minimum, so a raise is taxed a bit less. At ${z.to} your household goes over the income limit and the last ${min} a week stop at once. With the other taxes, a raise that crosses that point loses up to ${z.peak}.`,
-    nl: (z, min) => `De Working Family Payment is nooit lager dan ${min} per week. Vanaf ${z.from} blijft ze op dat minimum, dus opslag wordt iets minder belast. Bij ${z.to} gaat je gezin over de inkomensgrens en valt de laatste ${min} per week in één keer weg. Samen met de andere belastingen gaat van opslag over dat punt tot ${z.peak} verloren.`,
-    fr: (z, min) => `Le Working Family Payment n'est jamais inférieur à ${min} par semaine. À partir de ${z.from}, il reste à ce minimum : une hausse est donc un peu moins taxée. À ${z.to}, votre foyer dépasse le plafond de revenu et les derniers ${min} par semaine s'arrêtent d'un coup. Avec les autres prélèvements, une hausse qui passe ce point perd jusqu'à ${z.peak}.`,
+    en: (z, min, fuel) => `The Working Family Payment never pays less than ${min} a week. Near its end it stays at that minimum. At ${z.to} your household goes over the income limit and the last ${min} a week stop at once. The Fuel Allowance stops with it: ${fuel} a year for heating, which every home with this payment gets since 2026. With the other taxes, a raise that crosses that point loses up to ${z.peak}. In real life both are fixed for a year, so the loss comes at your next yearly claim.`,
+    nl: (z, min, fuel) => `De Working Family Payment is nooit lager dan ${min} per week. Tegen het einde blijft ze op dat minimum. Bij ${z.to} gaat je gezin over de inkomensgrens en valt de laatste ${min} per week in één keer weg. De Fuel Allowance stopt mee: ${fuel} per jaar voor verwarming, die elk gezin met deze uitkering sinds 2026 krijgt. Samen met de andere belastingen gaat van opslag over dat punt tot ${z.peak} verloren. In werkelijkheid liggen beide een jaar vast, dus het verlies komt bij je volgende jaarlijkse aanvraag.`,
+    fr: (z, min, fuel) => `Le Working Family Payment n'est jamais inférieur à ${min} par semaine. Vers la fin, il reste à ce minimum. À ${z.to}, votre foyer dépasse le plafond de revenu et les derniers ${min} par semaine s'arrêtent d'un coup. Le Fuel Allowance s'arrête avec lui : ${fuel} par an pour le chauffage, que chaque foyer avec cette aide reçoit depuis 2026. Avec les autres prélèvements, une hausse qui passe ce point perd jusqu'à ${z.peak}. En réalité, les deux sont fixés pour un an : la perte arrive à votre prochaine demande annuelle.`,
+  },
+  'zone.ofp': {
+    en: `One-parent payment shrinks`,
+    nl: `Steun alleenstaande ouder krimpt`,
+    fr: `Aide au parent seul en baisse`,
+  },
+  'zoneTitle.ofp': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.ofp': {
+    en: (z, full, free, wfp) => `If you raise a child under 7 on your own, the One-Parent Family Payment gives you up to ${full} a week. Your first ${free} a week of pay don't count, and a little more is let through. Then you lose half of each extra euro.${wfp ? ` In a large part of this zone the Working Family Payment shrinks as well, and you pay income tax, PRSI and USC.` : ` You pay income tax, PRSI and USC on that same euro.`} Together they take up to ${z.peak} of a raise. At ${z.to} the payment is gone.`,
+    nl: (z, full, free, wfp) => `Voed je alleen een kind onder 7 op, dan geeft de One-Parent Family Payment je tot ${full} per week. De eerste ${free} loon per week telt niet, en nog een klein beetje meer wordt doorgelaten. Daarna verlies je de helft van elke extra euro.${wfp ? ` In een groot deel van deze zone krimpt ook de Working Family Payment, en betaal je inkomstenbelasting, PRSI en USC.` : ` Op diezelfde euro betaal je ook inkomstenbelasting, PRSI en USC.`} Samen nemen ze tot ${z.peak} van een opslag. Bij ${z.to} is de uitkering weg.`,
+    fr: (z, full, free, wfp) => `Si vous élevez seul un enfant de moins de 7 ans, le One-Parent Family Payment vous donne jusqu'à ${full} par semaine. Vos ${free} premiers de salaire par semaine ne comptent pas, et un peu plus est toléré. Ensuite, vous perdez la moitié de chaque euro en plus.${wfp ? ` Dans une grande partie de cette zone, le Working Family Payment baisse aussi, et vous payez l'impôt, le PRSI et l'USC.` : ` Sur ce même euro, vous payez aussi l'impôt, le PRSI et l'USC.`} Ensemble, ils prennent jusqu'à ${z.peak} d'une hausse. À ${z.to}, l'aide a disparu.`,
+  },
+  'zone.hap': {
+    en: `Your rent rises with pay`,
+    nl: `Je huur stijgt mee`,
+    fr: `Votre loyer monte aussi`,
+  },
+  'zoneTitle.hap': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.hap': {
+    en: (z, min, two, wfp, limit) => `With HAP the council pays your landlord, and you pay the council a rent that follows your income. In South Dublin that is 12.5% of what the highest earner takes home${two ? ` and 12.5%, up to a limit, of what the other one takes home` : ''}, at least ${min} a week. So each raise also raises your rent.${wfp ? ` Family benefits count as income too.` : ''} Above ${limit} a year of take-home income, you pay 10% more on what goes over it. At ${z.to} you pay the whole rent yourself.`,
+    nl: (z, min, two, wfp, limit) => `Met HAP betaalt de gemeente je huisbaas, en betaal jij de gemeente een huur die je inkomen volgt. In South Dublin is dat 12,5% van wat de grootste verdiener netto overhoudt${two ? ` en 12,5%, tot een grens, van wat de ander netto overhoudt` : ''}, minstens ${min} per week. Elke opslag verhoogt dus ook je huur.${wfp ? ` Gezinssteun telt ook als inkomen.` : ''} Boven ${limit} netto per jaar betaal je 10% extra op wat erboven gaat. Bij ${z.to} betaal je de hele huur zelf.`,
+    fr: (z, min, two, wfp, limit) => `Avec le HAP, la commune paie votre propriétaire, et vous payez à la commune un loyer qui suit votre revenu. À South Dublin, c'est 12,5% du net du plus gros salaire${two ? ` et 12,5%, jusqu'à une limite, du net de l'autre` : ''}, au moins ${min} par semaine. Chaque hausse augmente donc aussi votre loyer.${wfp ? ` Les aides aux familles comptent aussi comme revenu.` : ''} Au-delà de ${limit} nets par an, vous payez 10% de plus sur ce qui dépasse. À ${z.to}, vous payez tout le loyer vous-même.`,
+  },
+  'zone.hapOver': {
+    en: `Higher rent share`,
+    nl: `Hoger huurdeel`,
+    fr: `Part de loyer plus haute`,
+  },
+  'zoneTitle.hapOver': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.hapOver': {
+    en: (z, limit) => `Your household now takes home more than ${limit} a year, the income limit for social housing in Dublin. You keep HAP, but on the part above it South Dublin asks 10% more rent.`,
+    nl: (z, limit) => `Je gezin houdt nu meer dan ${limit} netto per jaar over, de inkomensgrens voor sociale huisvesting in Dublin. Je houdt HAP, maar op het deel erboven vraagt South Dublin 10% meer huur.`,
+    fr: (z, limit) => `Votre foyer a maintenant plus de ${limit} nets par an, le plafond de revenu du logement social à Dublin. Vous gardez le HAP, mais sur la partie au-delà, South Dublin demande 10% de loyer en plus.`,
+  },
+  'zone.hapCap': {
+    en: `Second share is capped`,
+    nl: `Tweede deel begrensd`,
+    fr: `Seconde part plafonnée`,
+  },
+  'zoneTitle.hapCap': {
+    en: z => `Why does it drop at ${z.from}?`,
+    nl: z => `Waarom zakt het bij ${z.from}?`,
+    fr: z => `Pourquoi cela baisse à ${z.from} ?`,
+  },
+  'zoneBody.hapCap': {
+    en: (z, cap) => `As long as you earn less than your partner, you add at most ${cap} a week to the rent the council asks. From here you have reached that, so a raise costs less.`,
+    nl: (z, cap) => `Zolang je minder verdient dan je partner, voeg je hoogstens ${cap} per week toe aan de huur die de gemeente vraagt. Vanaf hier zit je daaraan, dus opslag kost minder.`,
+    fr: (z, cap) => `Tant que vous gagnez moins que votre partenaire, vous ajoutez au maximum ${cap} par semaine au loyer demandé par la commune. À partir d'ici, vous y êtes : une hausse coûte moins.`,
+  },
+  'zone.hapSwap': {
+    en: `You are the main earner`,
+    nl: `Jij verdient het meest`,
+    fr: `Vous gagnez le plus`,
+  },
+  'zoneTitle.hapSwap': {
+    en: z => `Why the step at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi la marche à ${z.from} ?`,
+  },
+  'zoneBody.hapSwap': {
+    en: (z, cap) => `From here you earn more than your partner. The council then counts 12.5% of all your take-home pay for the rent, without a limit. For your partner's pay the limit of ${cap} a week applies instead.`,
+    nl: (z, cap) => `Vanaf hier verdien je meer dan je partner. De gemeente telt dan 12,5% van je hele nettoloon voor de huur, zonder grens. Voor het loon van je partner geldt nu de grens van ${cap} per week.`,
+    fr: (z, cap) => `À partir d'ici, vous gagnez plus que votre partenaire. La commune compte alors 12,5% de tout votre net pour le loyer, sans limite. C'est la part de votre partenaire qui est désormais limitée à ${cap} par semaine.`,
+  },
+  'zone.care': {
+    en: `Childcare subsidy shrinks`,
+    nl: `Opvangsubsidie krimpt`,
+    fr: `Aide à la garde en baisse`,
+  },
+  'zoneTitle.care': {
+    en: z => `Why higher between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom hoger tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi plus élevé entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.care': {
+    en: (z, kids, from, to, lost) => `The National Childcare Scheme pays part of each hour of daycare. The full amount is for homes with up to ${from} a year of net income${kids > 1 ? `, after a discount for having ${kids > 2 ? 'three or more' : 'two'} children` : ''}. Above that it shrinks with each raise, until ${to}. In this zone your household loses ${lost} a year of it bit by bit. Past ${z.to} you keep only the basic 2.14 € an hour that everyone gets.`,
+    nl: (z, kids, from, to, lost) => `Het National Childcare Scheme betaalt een deel van elk uur opvang. Het volle bedrag is voor gezinnen met een netto-inkomen tot ${from} per jaar${kids > 1 ? `, na een korting omdat je ${kids > 2 ? 'drie of meer' : 'twee'} kinderen hebt` : ''}. Daarboven krimpt het met elke opslag, tot ${to}. In deze zone verliest je gezin er stukje bij beetje ${lost} per jaar van. Voorbij ${z.to} hou je alleen de basis van € 2,14 per uur die iedereen krijgt.`,
+    fr: (z, kids, from, to, lost) => `Le National Childcare Scheme paie une partie de chaque heure de garde. Le montant complet est pour les foyers jusqu'à ${from} nets par an${kids > 1 ? `, après une remise pour ${kids > 2 ? 'trois enfants ou plus' : 'deux enfants'}` : ''}. Au-delà, il baisse à chaque hausse, jusqu'à ${to}. Dans cette zone, votre foyer en perd ${lost} par an peu à peu. Après ${z.to}, il ne reste que la base de 2,14 € de l'heure que tout le monde reçoit.`,
   },
   'comp.sf': { en: `PRSI Class S (self-employed)`, nl: `PRSI-klasse S (zelfstandigen)`, fr: `PRSI classe S (indépendants)` },
   'fl.sole': { en: `Sole trader`, nl: `Eenmanszaak`, fr: `Entreprise individuelle` },
@@ -314,26 +412,64 @@ window.TAX_STRINGS = {
     fr: cr => `La première partie de votre revenu est taxée à 20%, le reste à 40%. Ensuite, les crédits d'impôt sont retirés de l'impôt. Au lieu du crédit salarié, vous avez l'earned income credit : 20% de votre revenu, jusqu'à ${cr}. PRSI et USC ne sont pas déductibles.`,
   },
   'tip.wfpSelf': {
-    en: `Freelance work alone gives no right to this payment, because only hours worked as an employee count. If your partner is an employee with enough hours, the household can get it, and what you earn then lowers it.`,
-    nl: `Freelancewerk alleen geeft geen recht op deze uitkering, want alleen uren als werknemer tellen. Is je partner werknemer met genoeg uren, dan kan het gezin ze krijgen, en dan verlaagt jouw inkomen ze.`,
-    fr: `Le travail indépendant seul n'y donne pas droit : seules les heures de travail salarié comptent. Si votre partenaire est salarié avec assez d'heures, le foyer peut le toucher, et vos revenus le font alors baisser.`,
+    en: `Freelance work alone gives no right to the Working Family Payment, because only hours worked as an employee count. If your partner is an employee with enough hours, the household can get it, and what you earn then lowers it. A single parent can get the One-Parent Family Payment while working freelance.`,
+    nl: `Freelancewerk alleen geeft geen recht op de Working Family Payment, want alleen uren als werknemer tellen. Is je partner werknemer met genoeg uren, dan kan het gezin ze krijgen, en dan verlaagt jouw inkomen ze. Een alleenstaande ouder kan de One-Parent Family Payment krijgen naast freelancewerk.`,
+    fr: `Le travail indépendant seul ne donne pas droit au Working Family Payment : seules les heures de travail salarié comptent. Si votre partenaire est salarié avec assez d'heures, le foyer peut le toucher, et vos revenus le font alors baisser. Un parent seul peut toucher le One-Parent Family Payment tout en travaillant à son compte.`,
   },
   'tip.netSelf': {
-    en: calc => `What you keep over the year${calc}. Turnover − PRSI − USC − income tax, with any effect on the Working Family Payment if you count it.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − PRSI − USC − inkomstenbelasting, met het effect op de Working Family Payment als je die meetelt.`,
-    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − PRSI − USC − impôt sur le revenu, avec l'effet sur le Working Family Payment si vous le comptez.`,
+    en: calc => `What you keep over the year${calc}. Turnover − PRSI − USC − income tax, with any effect on benefits if you count them.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − PRSI − USC − inkomstenbelasting, met het effect op de steun als je die meetelt.`,
+    fr: calc => `Ce que vous gardez sur l'année${calc}. Chiffre d'affaires − PRSI − USC − impôt sur le revenu, avec l'effet sur les aides si vous les comptez.`,
   },
   'comp.er': { en: `Employer PRSI`, nl: `Werkgevers-PRSI`, fr: `PRSI patronal` },
   'comp.ee': { en: `Employee PRSI`, nl: `Werknemers-PRSI`, fr: `PRSI salarié` },
   'comp.usc': { en: `Universal Social Charge`, nl: `Universal Social Charge`, fr: `Universal Social Charge` },
   'comp.it': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
-  'comp.wfp': { en: `Working Family Payment`, nl: `Working Family Payment`, fr: `Working Family Payment` },
+  'comp.wfp': {
+    en: `Benefits for families on low pay`,
+    nl: `Steun voor gezinnen met een laag loon`,
+    fr: `Aides aux familles à bas salaire`,
+  },
+  'comp.hap': {
+    en: `Help with rent (HAP)`,
+    nl: `Huursteun (HAP)`,
+    fr: `Aide au loyer (HAP)`,
+  },
+  'comp.care': {
+    en: `Childcare subsidy`,
+    nl: `Steun voor kinderopvang`,
+    fr: `Aide à la garde d'enfants`,
+  },
   'comp.ae': { en: `Auto-enrolment pension savings`, nl: `Pensioensparen via auto-enrolment`, fr: `Épargne retraite auto-enrolment` },
-  wfpReceived: { en: `+ Working Family Payment, from Social Protection`, nl: `+ Working Family Payment, van Social Protection`, fr: `+ Working Family Payment, versé par Social Protection` },
-  'wfpLost': {
-    en: `Working Family Payment your work costs the household`,
-    nl: `Working Family Payment die je werk het gezin kost`,
-    fr: `Working Family Payment que votre travail fait perdre au foyer`,
+  wfpReceived: {
+    en: `+ Family benefits, from Social Protection`,
+    nl: `+ Gezinssteun, van Social Protection`,
+    fr: `+ Aides aux familles, versées par Social Protection`,
+  },
+  wfpLost: {
+    en: `Family benefits your work costs the household`,
+    nl: `Gezinssteun die je werk het gezin kost`,
+    fr: `Aides aux familles que votre travail fait perdre au foyer`,
+  },
+  hapReceived: {
+    en: `+ Rent paid by the council (HAP)`,
+    nl: `+ Huur betaald door de gemeente (HAP)`,
+    fr: `+ Loyer payé par la commune (HAP)`,
+  },
+  hapLost: {
+    en: `Help with rent your work costs the household`,
+    nl: `Huursteun die je werk het gezin kost`,
+    fr: `Aide au loyer que votre travail fait perdre au foyer`,
+  },
+  careReceived: {
+    en: `+ National Childcare Scheme subsidy`,
+    nl: `+ Subsidie van het National Childcare Scheme`,
+    fr: `+ Subvention du National Childcare Scheme`,
+  },
+  careLost: {
+    en: `Childcare subsidy your work costs the household`,
+    nl: `Opvangsubsidie die je werk het gezin kost`,
+    fr: `Subvention de garde que votre travail fait perdre au foyer`,
   },
   'bd.aeEe': { en: `Your auto-enrolment contribution (1.5%)`, nl: `Jouw auto-enrolmentbijdrage (1,5%)`, fr: `Votre cotisation auto-enrolment (1,5%)` },
   'bd.aeEr': { en: `Employer auto-enrolment contribution (1.5%)`, nl: `Auto-enrolmentbijdrage van de werkgever (1,5%)`, fr: `Cotisation auto-enrolment de l'employeur (1,5%)` },
@@ -350,9 +486,39 @@ window.TAX_STRINGS = {
     fr: `Les couples mariés et les partenaires civils sont imposés ensemble. Les premiers 53 000 € sont taxés au taux bas de 20%, plus le plus bas des deux revenus, jusqu'à 35 000 €. Ils ont 4 000 € d'impôt en moins comme couple, et chaque partenaire qui travaille a jusqu'à 2 000 € de plus. Avec des enfants et un partenaire au foyer, le crédit « home carer » (1 950 € d'impôt en moins) peut remplacer ces 35 000 € de plus. Ici, votre impôt = l'impôt du couple − ce que paierait le couple si vous ne gagniez rien. Les couples non mariés sont imposés comme deux célibataires.`,
   },
   'tip.wfpToggle': {
-    en: `Extra money each week for working families with children, paid by the Department of Social Protection. You have to ask for it, and as a couple you must work at least 38 hours every two weeks.`,
-    nl: `Extra geld per week voor werkende gezinnen met kinderen, betaald door het Department of Social Protection. Je moet het aanvragen, en als koppel minstens 38 uur per twee weken werken.`,
-    fr: `De l'argent en plus chaque semaine pour les familles qui travaillent et ont des enfants, versé par le Department of Social Protection. Il faut le demander, et travailler à deux au moins 38 heures toutes les deux semaines.`,
+    en: `Counts the weekly payments for families on low pay: the Working Family Payment, the Fuel Allowance that comes with it, and the One-Parent Family Payment if you raise a child under 7 on your own. You have to ask for them. The Working Family Payment needs at least 38 hours of work every two weeks, partners added up. Without children there is nothing to count, unless you switch on HAP.`,
+    nl: `Telt de wekelijkse uitkeringen voor gezinnen met een laag loon mee: de Working Family Payment, de Fuel Allowance die erbij hoort, en de One-Parent Family Payment als je alleen een kind onder 7 opvoedt. Je moet ze aanvragen. Voor de Working Family Payment moet je minstens 38 uur per twee weken werken, partners samengeteld. Zonder kinderen valt er niets te tellen, tenzij je HAP aanzet.`,
+    fr: `Compte les aides hebdomadaires aux familles à bas salaire : le Working Family Payment, le Fuel Allowance qui va avec, et le One-Parent Family Payment si vous élevez seul un enfant de moins de 7 ans. Il faut les demander. Pour le Working Family Payment, il faut travailler au moins 38 heures toutes les deux semaines, à deux si vous êtes en couple. Sans enfant, il n'y a rien à compter, sauf si vous activez le HAP.`,
+  },
+  'tip.hap': {
+    en: (limit, rent) => `The Housing Assistance Payment (HAP) is for tenants who qualify for social housing. The council pays the landlord and you pay the council a rent that follows your income. Each council sets its own: we use South Dublin's rules from 1 July 2026 (12.5% of take-home income, 2 € a week less per child, at least 35 €) and a rent of ${rent} a month, the normal HAP limit there for your household. To get in, your household must take home less than about ${limit} a year. If you earn more later, you keep it. That is why the chart also shows it at higher pay. Off by default, as most tenants don't have it. Council tenants pay the same share of their income.`,
+    nl: (limit, rent) => `De Housing Assistance Payment (HAP) is voor huurders die recht hebben op een sociale woning. De gemeente betaalt de huisbaas, en jij betaalt de gemeente een huur die je inkomen volgt. Elke gemeente beslist zelf: wij nemen de regels van South Dublin vanaf 1 juli 2026 (12,5% van het netto-inkomen, € 2 per week minder per kind, minstens € 35) en een huur van ${rent} per maand, de gewone HAP-grens daar voor jouw gezin. Om erin te komen moet je gezin minder dan ongeveer ${limit} netto per jaar overhouden. Verdien je later meer, dan hou je het. Daarom toont de grafiek het ook bij hogere lonen. Staat standaard uit, want de meeste huurders hebben het niet. Wie van de gemeente huurt, betaalt hetzelfde deel van zijn inkomen.`,
+    fr: (limit, rent) => `Le Housing Assistance Payment (HAP) est pour les locataires qui ont droit à un logement social. La commune paie le propriétaire, et vous payez à la commune un loyer qui suit votre revenu. Chaque commune fixe ses règles : nous prenons celles de South Dublin depuis le 1er juillet 2026 (12,5% du revenu net, 2 € de moins par semaine et par enfant, au moins 35 €) et un loyer de ${rent} par mois, la limite HAP normale à cet endroit pour votre foyer. Pour y entrer, votre foyer doit avoir moins d'environ ${limit} nets par an. Si vous gagnez plus ensuite, vous le gardez. C'est pourquoi le graphique le montre aussi à des salaires plus élevés. Désactivé par défaut, car la plupart des locataires ne l'ont pas. Les locataires de la commune paient la même part de leur revenu.`,
+  },
+  'tip.hapRent': {
+    en: `Rent for the year`,
+    nl: `Huur voor het jaar`,
+    fr: `Loyer de l'année`,
+  },
+  'tip.hapPays': {
+    en: `What you pay the council`,
+    nl: `Wat jij de gemeente betaalt`,
+    fr: `Ce que vous payez à la commune`,
+  },
+  'tip.care': {
+    en: home => `${home ? `With one parent at home we assume there is no paid daycare, so this changes nothing. Give your partner a salary to see it.` : `We assume your youngest is 1 or 2 and a second child is 3 to 5, both 40 hours a week in registered daycare. The second one also has 15 free preschool hours a week, which don't count here. Other children are at school.`} The National Childcare Scheme pays between 2.14 € and 4.35 € an hour for the youngest, and up to 3.95 € for the second. How much depends on your household's net income, family benefits included. The rules are those since 31 August 2026. The fees you pay yourself are not taken off your net pay.`,
+    nl: home => `${home ? `Met één ouder thuis gaan we ervan uit dat er geen betaalde opvang is, dus dit verandert niets. Geef je partner een loon om het te zien.` : `We gaan ervan uit dat je jongste 1 of 2 is en een tweede kind 3 tot 5, allebei 40 uur per week in erkende opvang. Het tweede heeft ook 15 gratis kleuteruren per week, die hier niet tellen. Andere kinderen zitten op school.`} Het National Childcare Scheme betaalt tussen € 2,14 en € 4,35 per uur voor de jongste, en tot € 3,95 voor de tweede. Hoeveel hangt af van het netto-inkomen van je gezin, gezinssteun inbegrepen. De regels zijn die vanaf 31 augustus 2026. Wat je zelf aan opvang betaalt, gaat niet van je nettoloon af.`,
+    fr: home => `${home ? `Avec un parent au foyer, nous supposons qu'il n'y a pas de garde payante : cela ne change donc rien. Donnez un salaire à votre partenaire pour voir l'effet.` : `Nous supposons que le plus jeune a 1 ou 2 ans et un deuxième enfant 3 à 5 ans, tous deux 40 heures par semaine dans une garde agréée. Le deuxième a aussi 15 heures gratuites de maternelle par semaine, qui ne comptent pas ici. Les autres enfants sont à l'école.`} Le National Childcare Scheme paie entre 2,14 € et 4,35 € de l'heure pour le plus jeune, et jusqu'à 3,95 € pour le deuxième. Le montant dépend du revenu net du foyer, aides aux familles comprises. Les règles sont celles en vigueur depuis le 31 août 2026. Les frais que vous payez vous-même ne sont pas retirés de votre net.`,
+  },
+  'tip.careIncome': {
+    en: `Household net income that counts`,
+    nl: `Netto-inkomen van het gezin dat telt`,
+    fr: `Revenu net du foyer pris en compte`,
+  },
+  'tip.careChild': {
+    en: i => i ? `Second child, per hour × hours` : `Youngest child, per hour × hours`,
+    nl: i => i ? `Tweede kind, per uur × uren` : `Jongste kind, per uur × uren`,
+    fr: i => i ? `Deuxième enfant, par heure × heures` : `Plus jeune enfant, par heure × heures`,
   },
   'tip.aeToggle': {
     en: `Since 1 January 2026, employees aged 23 to 60 who earn over 20 000 € and have no pension through work are signed up automatically to a pension savings plan. You can leave after six months.`,
@@ -398,6 +564,11 @@ window.TAX_STRINGS = {
     fr: `La première partie de votre revenu est taxée à 20%, le reste à 40%. Ensuite, les crédits d'impôt (des montants fixes) sont retirés de l'impôt.`,
   },
   'tip.itIncome': { en: `Taxable income`, nl: `Belastbaar inkomen`, fr: `Revenu imposable` },
+  'tip.itOfp': {
+    en: v => `incl. One-Parent Family Payment ${v}`,
+    nl: v => `incl. One-Parent Family Payment ${v}`,
+    fr: v => `dont One-Parent Family Payment ${v}`,
+  },
   'tip.itHhIncome': { en: `Household taxable income`, nl: `Belastbaar inkomen van het gezin`, fr: `Revenu imposable du foyer` },
   'tip.itBandInc': { en: a => `20% part made bigger by ${a}`, nl: a => `deel aan 20% vergroot met ${a}`, fr: a => `partie à 20% agrandie de ${a}` },
   'tip.itCredits': { en: `Tax credits (money off the tax)`, nl: `Belastingkredieten (korting op de belasting)`, fr: `Crédits d'impôt (réduction d'impôt)` },
@@ -413,13 +584,33 @@ window.TAX_STRINGS = {
   'tip.aeState': { en: `State top-up (0.5%)`, nl: `Aanvulling van de staat (0,5%)`, fr: `Abondement de l'État (0,5%)` },
   'tip.aePot': { en: `Into your pot this year`, nl: `Dit jaar naar je pot`, fr: `Versé sur votre compte cette année` },
   'tip.wfp': {
-    en: `There is an income limit for each family size. You get 60% of the gap between that limit and your household's weekly pay after tax, USC, PRSI and pension contributions. At least 20 € a week if you qualify. Child Benefit is not counted as income.`,
-    nl: `Er is een inkomensgrens voor elke gezinsgrootte. Je krijgt 60% van het verschil tussen die grens en het weekloon van je gezin na belasting, USC, PRSI en pensioenbijdragen. Minstens € 20 per week als je in aanmerking komt. Kinderbijslag telt niet als inkomen.`,
-    fr: `Il y a un plafond de revenu pour chaque taille de famille. Vous recevez 60% de l'écart entre ce plafond et le salaire hebdomadaire du foyer après impôt, USC, PRSI et cotisations retraite. Au moins 20 € par semaine si vous y avez droit. Les allocations familiales ne comptent pas comme revenu.`,
+    en: `Working Family Payment: there is an income limit for each family size. You get 60% of the gap between that limit and your household's weekly pay after tax, USC, PRSI and pension contributions, and at least 20 € a week if you qualify. Each home that gets it also gets the Fuel Allowance, 38 € a week in 28 weeks of the year. One-Parent Family Payment: 254 € a week + 58 € per child, minus half of your weekly pay above 180.20 €. It is for single parents with a child under 7. You can get both. Child Benefit is not counted as income.`,
+    nl: `Working Family Payment: er is een inkomensgrens voor elke gezinsgrootte. Je krijgt 60% van het verschil tussen die grens en het weekloon van je gezin na belasting, USC, PRSI en pensioenbijdragen, en minstens € 20 per week als je in aanmerking komt. Elk gezin dat ze krijgt, krijgt ook de Fuel Allowance, € 38 per week in 28 weken van het jaar. One-Parent Family Payment: € 254 per week + € 58 per kind, min de helft van je weekloon boven € 180,20. Die is voor alleenstaande ouders met een kind onder 7. Je kunt beide krijgen. Kinderbijslag telt niet als inkomen.`,
+    fr: `Working Family Payment : il y a un plafond de revenu pour chaque taille de famille. Vous recevez 60% de l'écart entre ce plafond et le salaire hebdomadaire du foyer après impôt, USC, PRSI et cotisations retraite, et au moins 20 € par semaine si vous y avez droit. Chaque foyer qui le reçoit a aussi le Fuel Allowance, 38 € par semaine pendant 28 semaines par an. One-Parent Family Payment : 254 € par semaine + 58 € par enfant, moins la moitié de votre salaire hebdomadaire au-delà de 180,20 €. Il est pour les parents seuls avec un enfant de moins de 7 ans. On peut avoir les deux. Les allocations familiales ne comptent pas comme revenu.`,
+  },
+  'tip.ofpWeek': {
+    en: `One-Parent Family Payment a week`,
+    nl: `One-Parent Family Payment per week`,
+    fr: `One-Parent Family Payment par semaine`,
   },
   'tip.wfpLimit': { en: n => `Weekly limit, ${n} child${n > 1 ? 'ren' : ''}`, nl: n => `Weekgrens, ${n} kind${n > 1 ? 'eren' : ''}`, fr: n => `Plafond hebdomadaire, ${n} enfant${n > 1 ? 's' : ''}` },
   'tip.wfpNet': { en: `Household net pay a week`, nl: `Nettoloon van het gezin per week`, fr: `Salaire net du foyer par semaine` },
+  'tip.wfpNetOfp': {
+    en: `Net pay and One-Parent Family Payment a week`,
+    nl: `Nettoloon en One-Parent Family Payment per week`,
+    fr: `Salaire net et One-Parent Family Payment par semaine`,
+  },
   'tip.wfpMin': { en: m => `minimum ${m}`, nl: m => `minimum ${m}`, fr: m => `minimum ${m}` },
+  'tip.fuel': {
+    en: `Fuel Allowance for the year`,
+    nl: `Fuel Allowance voor het jaar`,
+    fr: `Fuel Allowance sur l'année`,
+  },
+  'tip.helpWithout': {
+    en: `Yearly help if you earned nothing`,
+    nl: `Steun per jaar als jij niets verdiende`,
+    fr: `Aides de l'année si vous ne gagniez rien`,
+  },
   'tip.wfpWithout': { en: `Paid a week if you earned nothing`, nl: `Per week betaald als jij niets verdiende`, fr: `Versé par semaine si vous ne gagniez rien` },
   'tip.wfpYear': { en: `Your share for the year`, nl: `Jouw deel voor het jaar`, fr: `Votre part sur l'année` },
   'tip.wfpHours': {
@@ -433,9 +624,9 @@ window.TAX_STRINGS = {
     fr: `Certaines choses ont une TVA plus basse : 13,5%, 9% ou 0% (énergie, restauration, la plupart des aliments, vêtements pour enfants, livres). Le loyer n'en a pas. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross − PRSI − USC − income tax − pension savings, + Working Family Payment if you count it.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − PRSI − USC − inkomstenbelasting − pensioensparen, + Working Family Payment als je die meetelt.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − PRSI − USC − impôt sur le revenu − épargne retraite, + Working Family Payment si vous le comptez.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross − PRSI − USC − income tax − pension savings, + benefits if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − PRSI − USC − inkomstenbelasting − pensioensparen, + steun als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − PRSI − USC − impôt sur le revenu − épargne retraite, + les aides si vous les comptez.`,
   },
 
   refEyebrow: {
@@ -506,17 +697,37 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.wfp': {
-    en: { h: `5 · Working Family Payment`, li: [
-      `Weekly net income limits: 765 € (1 child), 866 €, 967 €, 1 058 €, 1 184 €, 1 300 €, 1 436 €, 1 532 € (8 or more).`,
-      `Pays 60% of the gap, at least 20 € a week. You must work 38 hours every two weeks; here we take that as 19 hours a week at the minimum wage.`,
+    en: { h: `5 · Benefits for families on low pay`, li: [
+      `Working Family Payment, weekly net income limits: 765 € (1 child), 866 €, 967 €, 1 058 €, 1 184 €, 1 300 €, 1 436 €, 1 532 € (8 or more). Pays 60% of the gap, at least 20 € a week.`,
+      `You must work 38 hours every two weeks; here we take that as 19 hours a week at the minimum wage.`,
+      `Fuel Allowance: <span class="num">38 €</span> a week for 28 weeks for each home with a Working Family Payment.`,
+      `One-Parent Family Payment, youngest child under 7: <span class="num">254 €</span> a week + <span class="num">58 €</span> per child. Weekly pay after PRSI: the first <span class="num">165 €</span> don't count, half of the rest does, and <span class="num">7.60 €</span> of that half is let through. Taxed as income, without USC or PRSI, and counted as income for the Working Family Payment.`,
     ] },
-    nl: { h: `5 · Working Family Payment`, li: [
-      `Wekelijkse netto-inkomensgrenzen: € 765 (1 kind), € 866, € 967, € 1.058, € 1.184, € 1.300, € 1.436, € 1.532 (8 of meer).`,
-      `Betaalt 60% van het verschil, minstens € 20 per week. Je moet 38 uur per twee weken werken; hier nemen we dat als 19 uur per week aan het minimumloon.`,
+    nl: { h: `5 · Steun voor gezinnen met een laag loon`, li: [
+      `Working Family Payment, wekelijkse netto-inkomensgrenzen: € 765 (1 kind), € 866, € 967, € 1.058, € 1.184, € 1.300, € 1.436, € 1.532 (8 of meer). Betaalt 60% van het verschil, minstens € 20 per week.`,
+      `Je moet 38 uur per twee weken werken; hier nemen we dat als 19 uur per week aan het minimumloon.`,
+      `Fuel Allowance: <span class="num">€ 38</span> per week in 28 weken voor elk gezin met een Working Family Payment.`,
+      `One-Parent Family Payment, jongste kind onder 7: <span class="num">€ 254</span> per week + <span class="num">€ 58</span> per kind. Weekloon na PRSI: de eerste <span class="num">€ 165</span> telt niet, de helft van de rest wel, en <span class="num">€ 7,60</span> van die helft wordt doorgelaten. Belast als inkomen, zonder USC of PRSI, en telt als inkomen voor de Working Family Payment.`,
     ] },
-    fr: { h: `5 · Working Family Payment`, li: [
-      `Plafonds de revenu net par semaine : 765 € (1 enfant), 866 €, 967 €, 1 058 €, 1 184 €, 1 300 €, 1 436 €, 1 532 € (8 ou plus).`,
-      `Verse 60% de l'écart, au moins 20 € par semaine. Il faut travailler 38 heures toutes les deux semaines ; ici, nous prenons 19 heures par semaine au salaire minimum.`,
+    fr: { h: `5 · Aides aux familles à bas salaire`, li: [
+      `Working Family Payment, plafonds de revenu net par semaine : 765 € (1 enfant), 866 €, 967 €, 1 058 €, 1 184 €, 1 300 €, 1 436 €, 1 532 € (8 ou plus). Verse 60% de l'écart, au moins 20 € par semaine.`,
+      `Il faut travailler 38 heures toutes les deux semaines ; ici, nous prenons 19 heures par semaine au salaire minimum.`,
+      `Fuel Allowance : <span class="num">38 €</span> par semaine pendant 28 semaines pour chaque foyer avec un Working Family Payment.`,
+      `One-Parent Family Payment, plus jeune enfant de moins de 7 ans : <span class="num">254 €</span> par semaine + <span class="num">58 €</span> par enfant. Salaire hebdomadaire après PRSI : les premiers <span class="num">165 €</span> ne comptent pas, la moitié du reste compte, et <span class="num">7,60 €</span> de cette moitié sont tolérés. Imposé comme un revenu, sans USC ni PRSI, et compté comme revenu pour le Working Family Payment.`,
+    ] },
+  },
+  'ref.help': {
+    en: { h: `Help with rent and childcare (off by default)`, li: [
+      `HAP, South Dublin from 1 July 2026: you pay <span class="num">12.5%</span> of the highest earner's take-home income + <span class="num">12.5%</span> of a second one's, up to <span class="num">40 €</span> a week, minus <span class="num">2 €</span> per child, at least <span class="num">35 €</span>. <span class="num">10%</span> more on income above <span class="num">40 000 €</span> a year (single) or <span class="num">42 000 €</span> (couple) + <span class="num">1 000 €</span> per child. The council pays the rest of the rent.`,
+      `National Childcare Scheme since 31 August 2026, per hour: <span class="num">2.14 €</span> + up to <span class="num">2.21 €</span> (age 1 or 2) or <span class="num">1.81 €</span> (age 3 to 5) more. That extra is full up to <span class="num">34 000 €</span> of net household income and gone at <span class="num">68 000 €</span>. First take off <span class="num">5 500 €</span> with two children, <span class="num">11 000 €</span> with three or more.`,
+    ] },
+    nl: { h: `Steun voor huur en kinderopvang (standaard uit)`, li: [
+      `HAP, South Dublin vanaf 1 juli 2026: je betaalt <span class="num">12,5%</span> van het netto-inkomen van de grootste verdiener + <span class="num">12,5%</span> van dat van een tweede, tot <span class="num">€ 40</span> per week, min <span class="num">€ 2</span> per kind, minstens <span class="num">€ 35</span>. <span class="num">10%</span> meer op inkomen boven <span class="num">€ 40.000</span> per jaar (alleenstaand) of <span class="num">€ 42.000</span> (koppel) + <span class="num">€ 1.000</span> per kind. De gemeente betaalt de rest van de huur.`,
+      `National Childcare Scheme sinds 31 augustus 2026, per uur: <span class="num">€ 2,14</span> + tot <span class="num">€ 2,21</span> (1 of 2 jaar) of <span class="num">€ 1,81</span> (3 tot 5 jaar) extra. Dat extra deel is volledig tot <span class="num">€ 34.000</span> netto-inkomen van het gezin en weg bij <span class="num">€ 68.000</span>. Trek eerst <span class="num">€ 5.500</span> af met twee kinderen, <span class="num">€ 11.000</span> met drie of meer.`,
+    ] },
+    fr: { h: `Aides au loyer et à la garde (désactivées par défaut)`, li: [
+      `HAP, South Dublin depuis le 1er juillet 2026 : vous payez <span class="num">12,5%</span> du revenu net du plus gros salaire + <span class="num">12,5%</span> de celui d'un second, jusqu'à <span class="num">40 €</span> par semaine, moins <span class="num">2 €</span> par enfant, au moins <span class="num">35 €</span>. <span class="num">10%</span> de plus sur le revenu au-delà de <span class="num">40 000 €</span> par an (seul) ou <span class="num">42 000 €</span> (couple) + <span class="num">1 000 €</span> par enfant. La commune paie le reste du loyer.`,
+      `National Childcare Scheme depuis le 31 août 2026, par heure : <span class="num">2,14 €</span> + jusqu'à <span class="num">2,21 €</span> (1 ou 2 ans) ou <span class="num">1,81 €</span> (3 à 5 ans) de plus. Ce supplément est entier jusqu'à <span class="num">34 000 €</span> de revenu net du foyer et disparaît à <span class="num">68 000 €</span>. Retirez d'abord <span class="num">5 500 €</span> avec deux enfants, <span class="num">11 000 €</span> avec trois ou plus.`,
     ] },
   },
   'ref.ae': {
@@ -568,15 +779,15 @@ window.TAX_STRINGS = {
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Tax credits for rent and mortgage interest, medical costs, pension payments outside the automatic plan, perks from your employer, Child Benefit (the same at any pay), the lower USC for medical card holders and people over 70.`,
+      `Tax credits for rent and mortgage interest, medical costs, pension payments outside the automatic plan, perks from your employer, Child Benefit (the same at any pay), the medical card, the Back to School allowance, benefits for a partner looking for work, the lower USC for medical card holders and people over 70.`,
       `The figures are your final tax for the year, not what is taken from your pay week by week.`,
     ] },
     nl: { h: `Wat niet meegerekend is`, li: [
-      `Belastingkredieten voor huur en hypotheekrente, medische kosten, pensioenstortingen buiten het automatische plan, extraatjes van je werkgever, kinderbijslag (gelijk bij elk loon), de lagere USC voor houders van een medische kaart en 70-plussers.`,
+      `Belastingkredieten voor huur en hypotheekrente, medische kosten, pensioenstortingen buiten het automatische plan, extraatjes van je werkgever, kinderbijslag (gelijk bij elk loon), de medische kaart, de Back to School-toelage, uitkeringen voor een partner die werk zoekt, de lagere USC voor houders van een medische kaart en 70-plussers.`,
       `De bedragen zijn je uiteindelijke belasting voor het jaar, niet wat er week na week van je loon afgaat.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Crédits d'impôt pour loyer et intérêts d'emprunt, frais médicaux, versements retraite hors plan automatique, avantages de l'employeur, allocations familiales (identiques à tout salaire), l'USC réduite pour les titulaires d'une carte médicale et les plus de 70 ans.`,
+      `Crédits d'impôt pour loyer et intérêts d'emprunt, frais médicaux, versements retraite hors plan automatique, avantages de l'employeur, allocations familiales (identiques à tout salaire), la carte médicale, l'aide Back to School, les allocations d'un partenaire qui cherche du travail, l'USC réduite pour les titulaires d'une carte médicale et les plus de 70 ans.`,
       `Les montants sont votre impôt final de l'année, pas ce qui est retenu sur votre paie semaine après semaine.`,
     ] },
   },
@@ -606,6 +817,51 @@ window.TAX_STRINGS = {
     nl: `gov.ie: hoe WFP wordt beslist`,
     fr: `gov.ie : comment le WFP est attribué`,
   },
+  'src.hapLimit': {
+    en: `S.I. 56/2017: HAP rent limits`,
+    nl: `S.I. 56/2017: HAP-huurgrenzen`,
+    fr: `S.I. 56/2017 : limites de loyer HAP`,
+  },
+  'src.hapRent': {
+    en: `South Dublin: rent scheme 2026`,
+    nl: `South Dublin: huurregeling 2026`,
+    fr: `South Dublin : barème des loyers 2026`,
+  },
+  'src.ncsRates': {
+    en: `S.I. 378/2019: childcare subsidy per hour`,
+    nl: `S.I. 378/2019: opvangsubsidie per uur`,
+    fr: `S.I. 378/2019 : subvention de garde par heure`,
+  },
+  'src.ncs': {
+    en: `S.I. 418/2026: childcare income limits`,
+    nl: `S.I. 418/2026: inkomensgrenzen voor opvang`,
+    fr: `S.I. 418/2026 : plafonds de revenu pour la garde`,
+  },
+  'src.fuel': {
+    en: `One Family: changes for 2026`,
+    nl: `One Family: wijzigingen voor 2026`,
+    fr: `One Family : changements pour 2026`,
+  },
+  'src.ofpTax': {
+    en: `Revenue: taxable welfare payments`,
+    nl: `Revenue: belastbare uitkeringen`,
+    fr: `Revenue : aides imposables`,
+  },
+  'src.ofpRates': {
+    en: `INOU: benefit rates 2026`,
+    nl: `INOU: uitkeringsbedragen 2026`,
+    fr: `INOU : montants des aides 2026`,
+  },
+  'src.ofpPay': {
+    en: `S.I. 397/2026: how pay counts for it`,
+    nl: `S.I. 397/2026: hoe loon daarvoor telt`,
+    fr: `S.I. 397/2026 : prise en compte du salaire`,
+  },
+  'src.ofp': {
+    en: `Social Welfare Consolidation Act: One-Parent Family Payment`,
+    nl: `Social Welfare Consolidation Act: One-Parent Family Payment`,
+    fr: `Social Welfare Consolidation Act : One-Parent Family Payment`,
+  },
   'src.minWage': { en: `Low Pay Commission: minimum wage 2026`, nl: `Low Pay Commission: minimumloon 2026`, fr: `Low Pay Commission : salaire minimum 2026` },
   'src.cso': { en: `CSO: earnings 2025`, nl: `CSO: lonen 2025`, fr: `CSO : salaires 2025` },
   'src.vat': { en: `Revenue: VAT rates`, nl: `Revenue: btw-tarieven`, fr: `Revenue : taux de TVA` },
@@ -627,15 +883,40 @@ window.TAX_STRINGS = {
     nl: `Zelfstandige met een partner in loondienst en kinderen: de Working Family Payment is berekend op je inkomen na belasting, PRSI en USC, zoals een loon. Hoe het departement een freelance-inkomen precies berekent, is niet bevestigd.`,
     fr: `Indépendant avec un partenaire salarié et des enfants : le Working Family Payment est calculé sur votre revenu après impôt, PRSI et USC, comme un salaire. La méthode exacte du Department pour un revenu d'indépendant n'est pas confirmée.`,
   },
+  'gap.benOut': {
+    en: `What a home would get if nobody worked isn't counted as taken away by your job. Only the difference between two working situations is. All benefits assume you apply for them and have no savings that count.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt. Alle steun gaat ervan uit dat je ze aanvraagt en geen spaargeld hebt dat meetelt.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est. Toutes les aides supposent que vous les demandez et n'avez pas d'épargne qui compte.`,
+  },
   'gap.wfpHours': {
     en: `Working Family Payment needs 38 hours of work every two weeks. The page assumes you meet this once the household earns 19 hours a week at the minimum wage; it doesn't know your real hours.`,
     nl: `De Working Family Payment vereist 38 uur werk per twee weken. De pagina gaat ervan uit dat je daaraan voldoet zodra het gezin 19 uur per week aan minimumloon verdient; je echte uren kent ze niet.`,
     fr: `Le Working Family Payment exige 38 heures de travail toutes les deux semaines. La page suppose que c'est le cas dès que le foyer gagne 19 heures par semaine au salaire minimum ; elle ne connaît pas vos vraies heures.`,
   },
   'gap.wfpAssess': {
-    en: `Working Family Payment: worked out from this year's net pay. In real life it is based on your average pay when you apply, and then fixed for 52 weeks. We also take your automatic pension savings off that income; not confirmed.`,
-    nl: `Working Family Payment: berekend op het nettoloon van dit jaar. In werkelijkheid hangt het af van je gemiddelde loon bij de aanvraag, en ligt het dan 52 weken vast. We trekken ook je automatische pensioensparen van dat inkomen af; niet bevestigd.`,
-    fr: `Working Family Payment : calculé sur le salaire net de cette année. En réalité, il dépend de votre salaire moyen au moment de la demande, puis reste fixe 52 semaines. Nous retirons aussi votre épargne retraite automatique de ce revenu ; non confirmé.`,
+    en: `Working Family Payment: worked out from this year's net pay. In real life it is based on your average pay when you apply, and then fixed for 52 weeks. The Fuel Allowance is counted as a full season of 28 weeks and stops at the same point. The Department rounds the payment up to a whole euro; we don't.`,
+    nl: `Working Family Payment: berekend op het nettoloon van dit jaar. In werkelijkheid hangt het af van je gemiddelde loon bij de aanvraag, en ligt het dan 52 weken vast. De Fuel Allowance telt als een vol seizoen van 28 weken en stopt op hetzelfde punt. Het departement rondt de uitkering naar boven af op een hele euro; wij niet.`,
+    fr: `Working Family Payment : calculé sur le salaire net de cette année. En réalité, il dépend de votre salaire moyen au moment de la demande, puis reste fixe 52 semaines. Le Fuel Allowance est compté pour une saison entière de 28 semaines et s'arrête au même point. Le Department arrondit l'aide à l'euro supérieur ; pas nous.`,
+  },
+  'gap.ofp': {
+    en: `Single parent: we assume your youngest child is under 7, all children are under 12 and no child support comes in. Then you can get the One-Parent Family Payment. With a youngest child of 7 to 13, there is the Jobseeker's Transitional Payment instead: same amounts, but not together with the Working Family Payment. That is not worked out here. The law cuts the payment in steps of 2.50 €; we use a smooth line. It normally looks at last year's pay; we use this year's. The rules come from the law itself, because we could not read the Department's own rate tables.`,
+    nl: `Alleenstaande ouder: we gaan ervan uit dat je jongste kind onder 7 is, dat alle kinderen onder 12 zijn en dat er geen alimentatie binnenkomt. Dan kun je de One-Parent Family Payment krijgen. Is je jongste 7 tot 13, dan is er de Jobseeker's Transitional Payment: zelfde bedragen, maar niet samen met de Working Family Payment. Die is hier niet uitgewerkt. De wet verlaagt de uitkering in stappen van € 2,50; wij nemen een vloeiende lijn. Normaal telt het loon van vorig jaar; wij nemen dat van dit jaar. De regels komen uit de wet zelf, want de tabellen van het departement konden we niet lezen.`,
+    fr: `Parent seul : nous supposons que le plus jeune a moins de 7 ans, que tous les enfants ont moins de 12 ans et qu'il n'y a pas de pension alimentaire. Vous pouvez alors toucher le One-Parent Family Payment. Si le plus jeune a 7 à 13 ans, il y a le Jobseeker's Transitional Payment : mêmes montants, mais pas avec le Working Family Payment. Il n'est pas calculé ici. La loi réduit l'aide par paliers de 2,50 € ; nous utilisons une ligne continue. Elle regarde normalement le salaire de l'an dernier ; nous prenons celui de cette année. Les règles viennent de la loi elle-même, car nous n'avons pas pu lire les barèmes du Department.`,
+  },
+  'gap.hap': {
+    en: `HAP: off by default. Rules of South Dublin only; Dublin City, Fingal and other councils ask between about 12% and 18%, and we could not read Dublin City's own scheme. The rent is the normal limit from 2017 for Dublin; councils may go up to 35% higher, and any rent above the limit is yours to pay. We split a couple's income tax in proportion to their pay, and add family benefits to the highest earner.`,
+    nl: `HAP: staat standaard uit. Alleen de regels van South Dublin; Dublin City, Fingal en andere gemeenten vragen tussen ongeveer 12% en 18%, en de regeling van Dublin City zelf konden we niet lezen. De huur is de gewone grens van 2017 voor Dublin; gemeenten mogen tot 35% hoger gaan, en huur boven de grens betaal je zelf. We verdelen de inkomstenbelasting van een koppel volgens hun loon, en tellen gezinssteun bij de grootste verdiener.`,
+    fr: `HAP : désactivé par défaut. Règles de South Dublin seulement ; Dublin City, Fingal et d'autres communes demandent entre environ 12% et 18%, et nous n'avons pas pu lire le barème de Dublin City. Le loyer est la limite normale de 2017 pour Dublin ; les communes peuvent aller jusqu'à 35% au-dessus, et tout loyer au-delà de la limite est à votre charge. Nous partageons l'impôt d'un couple selon les salaires, et ajoutons les aides aux familles au plus gros revenu.`,
+  },
+  'gap.care': {
+    en: `Childcare: off by default. We use the income limits in force since 31 August 2026 for the whole year; before that they were 26 000 € and 60 000 €, so the subsidy was smaller. The law counts welfare payments as income and doesn't list the Working Family Payment or the One-Parent Family Payment as exceptions, so we count both; not confirmed by the scheme itself. The scheme looks at last year's or recent income; we use this year's.`,
+    nl: `Kinderopvang: staat standaard uit. We gebruiken de inkomensgrenzen vanaf 31 augustus 2026 voor het hele jaar; daarvoor waren het € 26.000 en € 60.000, dus was de subsidie lager. De wet telt uitkeringen als inkomen en noemt de Working Family Payment en de One-Parent Family Payment niet als uitzondering, dus tellen we beide mee; niet bevestigd door de regeling zelf. De regeling kijkt naar het inkomen van vorig jaar of van recent; wij nemen dat van dit jaar.`,
+    fr: `Garde d'enfants : désactivée par défaut. Nous appliquons à toute l'année les plafonds en vigueur depuis le 31 août 2026 ; avant, c'était 26 000 € et 60 000 €, donc la subvention était plus basse. La loi compte les aides sociales comme revenu et ne cite ni le Working Family Payment ni le One-Parent Family Payment comme exceptions : nous comptons donc les deux ; non confirmé par le régime lui-même. Il regarde le revenu de l'an dernier ou récent ; nous prenons celui de cette année.`,
+  },
+  'gap.otherHelp': {
+    en: `Left out, but they also end or shrink as pay rises: the medical card and GP visit card (their limits depend on your rent, childcare and travel costs), the Back to School allowance (160 € or 285 € per child a year, up to an income limit), and the Jobseeker's Allowance of a partner without work. If your partner gets that, a raise can cost the home a lot more than the graph shows.`,
+    nl: `Weggelaten, maar ze stoppen of krimpen ook als je loon stijgt: de medische kaart en de huisartsenkaart (hun grenzen hangen af van je huur, opvang en reiskosten), de Back to School-toelage (€ 160 of € 285 per kind per jaar, tot een inkomensgrens), en de Jobseeker's Allowance van een partner zonder werk. Krijgt je partner die, dan kan een opslag het gezin veel meer kosten dan de grafiek toont.`,
+    fr: `Laissés de côté, mais ils s'arrêtent ou baissent aussi quand le salaire monte : la carte médicale et la carte de médecin (leurs plafonds dépendent du loyer, de la garde et des trajets), l'aide Back to School (160 € ou 285 € par enfant et par an, sous un plafond de revenu), et le Jobseeker's Allowance d'un partenaire sans emploi. Si votre partenaire le touche, une hausse peut coûter bien plus au foyer que ne le montre le graphique.`,
   },
   'gap.ministerPension': {
     en: `Ministers and TDs: treated as members from before 2013 (6% pension contribution plus the standard public-pay levy). Members who joined later pay a different rate, and which one each person pays isn't public.`,

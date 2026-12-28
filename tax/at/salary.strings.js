@@ -14,7 +14,7 @@ window.TAX_STRINGS = {
     nl: `Getrouwd, geregistreerd, of meer dan een half jaar samenwonend. Ieder betaalt belasting op het eigen inkomen. Zonder kinderen verandert een koppel niets. Met kinderen worden de kinderkortingen gedeeld, en een koppel met één inkomen krijgt een extra korting.`,
     fr: `Mariés, partenaires enregistrés, ou en couple depuis plus de la moitié de l'année. Chacun est imposé sur ses propres revenus. Sans enfant, vivre en couple ne change rien. Avec enfants, les réductions pour enfants sont partagées, et un couple qui vit sur un seul revenu a un crédit en plus.`,
   },
-  region: { en: `Federal state (employer)`, nl: `Deelstaat (werkgever)`, fr: `Land (employeur)` },
+  region: { en: `Federal state`, nl: `Deelstaat`, fr: `Land` },
   'region.b': { en: `Burgenland`, nl: `Burgenland`, fr: `Burgenland` },
   'region.k': { en: `Carinthia`, nl: `Karinthië`, fr: `Carinthie` },
   'region.noe': { en: `Lower Austria`, nl: `Neder-Oostenrijk`, fr: `Basse-Autriche` },
@@ -150,9 +150,9 @@ window.TAX_STRINGS = {
     fr: `En Autriche, chacun est imposé seul, donc vos taux ne se mélangent pas avec ceux de votre partenaire. Il n'y a quelque chose à partager qu'avec des enfants. La réduction Familienbonus Plus va à l'un de vous, ou moitié-moitié. Le crédit de soutien unique va à celui qui a le revenu le plus élevé, si l'autre a au plus 7 411 € de revenu par an. Le complément enfant est pour les couples qui paient très peu d'impôt. Ici, votre impôt est celui du couple moins ce qu'il paierait si vous ne gagniez rien. Un crédit que votre partenaire perd parce que vous travaillez compte donc comme votre impôt.`,
   },
   'tip.reg': {
-    en: `Tax and social insurance are the same in all of Austria. The state where your employer is based sets only one thing: a small extra the employer pays to the business chamber (Zuschlag zum Dienstgeberbeitrag), from 0.31% in Upper Austria to 0.40% in Burgenland, on all wages.`,
-    nl: `Belasting en sociale verzekering zijn overal in Oostenrijk gelijk. De deelstaat waar je werkgever gevestigd is, bepaalt maar één ding: een kleine extra die de werkgever aan de kamer van koophandel betaalt (Zuschlag zum Dienstgeberbeitrag), van 0,31% in Opper-Oostenrijk tot 0,40% in Burgenland, op alle lonen.`,
-    fr: `L'impôt et les assurances sociales sont les mêmes dans toute l'Autriche. Le Land du siège de votre employeur ne fixe qu'une chose : un petit supplément que l'employeur paie à la chambre économique (Zuschlag zum Dienstgeberbeitrag), de 0,31% en Haute-Autriche à 0,40% au Burgenland, sur tous les salaires.`,
+    en: `Tax and social insurance are the same in all of Austria. The state where your employer is based sets one thing: a small extra the employer pays to the business chamber (Zuschlag zum Dienstgeberbeitrag), from 0.31% in Upper Austria to 0.40% in Burgenland, on all wages.`,
+    nl: `Belasting en sociale verzekering zijn overal in Oostenrijk gelijk. De deelstaat waar je werkgever gevestigd is, bepaalt één ding: een kleine extra die de werkgever aan de kamer van koophandel betaalt (Zuschlag zum Dienstgeberbeitrag), van 0,31% in Opper-Oostenrijk tot 0,40% in Burgenland, op alle lonen.`,
+    fr: `L'impôt et les assurances sociales sont les mêmes dans toute l'Autriche. Le Land du siège de votre employeur fixe une chose : un petit supplément que l'employeur paie à la chambre économique (Zuschlag zum Dienstgeberbeitrag), de 0,31% en Haute-Autriche à 0,40% au Burgenland, sur tous les salaires.`,
   },
   'tip.costShort': { en: `Gross salary + what the employer pays on top for insurance + taxes on wages.`, nl: `Brutoloon + wat de werkgever er bovenop betaalt voor verzekeringen + belastingen op lonen.`, fr: `Salaire brut + ce que l'employeur paie en plus pour les assurances + taxes sur les salaires.` },
   'tip.er': {
@@ -271,9 +271,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation, les loyers et les livres sont à 10%, et certains aliments de base à 4,9% depuis juillet 2026. Le montant réel est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. Gross − contributions − income tax − the tax on the 13th and 14th months, as the final tax for the year.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − bijdragen − inkomstenbelasting − de belasting op de 13de en 14de maand, volgens de definitieve belasting voor het jaar.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − impôt − l'impôt sur les 13e et 14e mois, selon l'impôt définitif de l'année.`,
+    en: calc => `What lands in your bank account over the year${calc}. Gross − contributions − income tax − the tax on the 13th and 14th months, as the final tax for the year, + benefits for low incomes if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − bijdragen − inkomstenbelasting − de belasting op de 13de en 14de maand, volgens de definitieve belasting voor het jaar, + steun voor lage inkomens als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − impôt − l'impôt sur les 13e et 14e mois, selon l'impôt définitif de l'année, + les aides aux bas revenus si vous les comptez.`,
   },
   'tip.costM': {
     en: `The taxes on wages go to the family fund, the business chamber and the town.`,
@@ -384,18 +384,38 @@ window.TAX_STRINGS = {
       `Comptés avec les seules assurances maladie et retraite, et le même impôt que les salariés.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `9 · Benefits for low incomes`, li: [
+      `Social assistance fills your pay up to an amount set by your Land. Most start from <span class="num">1 229.89 €</span> a month for a single adult (Styria <span class="num">1 168.40 €</span>) and <span class="num">70%</span> of it for each partner, plus <span class="num">12%</span> to <span class="num">32%</span> per child. The share meant for housing is cut if your rent is lower.`,
+      `Vienna: <span class="num">1 229.89 €</span>, <span class="num">860.92 €</span> for each partner and <span class="num">332.07 €</span> per child, plus the part of the rent this doesn't cover, up to a limit. You get this or Wohnbeihilfe, whichever is higher.`,
+      `Rent help (Wohnbeihilfe, or Wohnunterstützung in Styria): the rent up to a limit, minus the part your Land says you can pay yourself. That part grows with your pay. Counted in every Land except Lower Austria and Tyrol.`,
+      `Kinderzuschlag, in all of Austria: <span class="num">61.60 €</span> a month per child for a single parent or a single earner with at most <span class="num">27 317.90 €</span> of yearly income.`,
+    ] },
+    nl: { h: `9 · Steun voor lage inkomens`, li: [
+      `De sociale bijstand vult je loon aan tot een bedrag dat je deelstaat bepaalt. De meeste vertrekken van <span class="num">€ 1.229,89</span> per maand voor een alleenstaande (Stiermarken <span class="num">€ 1.168,40</span>) en <span class="num">70%</span> daarvan voor elke partner, plus <span class="num">12%</span> tot <span class="num">32%</span> per kind. Het deel voor wonen daalt als je huur lager is.`,
+      `Wenen: <span class="num">€ 1.229,89</span>, <span class="num">€ 860,92</span> voor elke partner en <span class="num">€ 332,07</span> per kind, plus het deel van de huur dat dit niet dekt, tot een grens. Je krijgt dit of Wohnbeihilfe, het hoogste van de twee.`,
+      `Huursteun (Wohnbeihilfe, of Wohnunterstützung in Stiermarken): de huur tot een grens, min het deel dat je volgens je deelstaat zelf kunt betalen. Dat deel groeit met je loon. Meegeteld in elke deelstaat behalve Neder-Oostenrijk en Tirol.`,
+      `Kinderzuschlag, in heel Oostenrijk: <span class="num">€ 61,60</span> per maand per kind voor een alleenstaande ouder of alleenverdiener met hoogstens <span class="num">€ 27.317,90</span> jaarinkomen.`,
+    ] },
+    fr: { h: `9 · Aides aux bas revenus`, li: [
+      `L'aide sociale complète votre salaire jusqu'à un montant fixé par votre Land. La plupart partent de <span class="num">1 229,89 €</span> par mois pour une personne seule (Styrie <span class="num">1 168,40 €</span>) et de <span class="num">70%</span> de ce montant par partenaire, plus <span class="num">12%</span> à <span class="num">32%</span> par enfant. La part prévue pour le logement baisse si votre loyer est plus bas.`,
+      `Vienne : <span class="num">1 229,89 €</span>, <span class="num">860,92 €</span> par partenaire et <span class="num">332,07 €</span> par enfant, plus la part du loyer que cela ne couvre pas, jusqu'à une limite. Vous touchez cette aide ou la Wohnbeihilfe, la plus élevée des deux.`,
+      `Aide au loyer (Wohnbeihilfe, ou Wohnunterstützung en Styrie) : le loyer jusqu'à une limite, moins la part que vous pouvez payer vous-même selon votre Land. Cette part augmente avec le salaire. Comptée partout sauf en Basse-Autriche et au Tyrol.`,
+      `Kinderzuschlag, dans toute l'Autriche : <span class="num">61,60 €</span> par mois et par enfant pour un parent isolé ou un couple à un seul salaire, avec au plus <span class="num">27 317,90 €</span> de revenu annuel.`,
+    ] },
+  },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Tax breaks for commuting (Pendlerpauschale, Pendlereuro), church contribution (paid directly, not through your payslip), union fees, tax breaks on overtime and bonuses, Vienna's fee per employee, perks like a company car.`,
-      `Child benefit and the child tax credit paid with it (paid whatever you earn), and help that depends on income. Austria has no minimum wage set by law: sector agreements set it. The tax taken each month can differ slightly from the final tax for the year.`,
+      `Child benefit and the child tax credit paid with it (paid whatever you earn), and some smaller help that depends on income: no prescription fees and lower health costs, heating grants, reduced daycare fees, one-off help. Austria has no minimum wage set by law: sector agreements set it. The tax taken each month can differ slightly from the final tax for the year.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Belastingvoordelen voor woon-werkverkeer (Pendlerpauschale, Pendlereuro), kerkbijdrage (rechtstreeks betaald, niet via je loonstrook), vakbondsbijdrage, belastingvoordelen op overuren en premies, de Weense heffing per werknemer, voordelen zoals een auto van de zaak.`,
-      `Kinderbijslag en de kinderkorting die er samen mee wordt betaald (wat je ook verdient), en steun die van je inkomen afhangt. Oostenrijk heeft geen wettelijk minimumloon: cao's leggen het vast. De belasting die elke maand afgaat, kan licht verschillen van de definitieve belasting voor het jaar.`,
+      `Kinderbijslag en de kinderkorting die er samen mee wordt betaald (wat je ook verdient), en enkele kleinere vormen van steun die van je inkomen afhangen: vrijstelling van voorschriftkosten, stookkostentoelagen, lagere kosten voor kinderopvang, eenmalige hulp. Oostenrijk heeft geen wettelijk minimumloon: cao's leggen het vast. De belasting die elke maand afgaat, kan licht verschillen van de definitieve belasting voor het jaar.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Les avantages fiscaux pour les trajets (Pendlerpauschale, Pendlereuro), la contribution à l'Église (payée directement, pas par la fiche de paie), les cotisations syndicales, les avantages sur les heures supplémentaires et les primes, la taxe viennoise par salarié, les avantages comme une voiture de société.`,
-      `Les allocations familiales et le crédit pour enfant versé avec elles (quel que soit le salaire), et les aides qui dépendent du revenu. L'Autriche n'a pas de salaire minimum légal : les conventions collectives le fixent. L'impôt retenu chaque mois peut différer légèrement de l'impôt définitif de l'année.`,
+      `Les allocations familiales et le crédit pour enfant versé avec elles (quel que soit le salaire), et quelques aides plus petites qui dépendent du revenu : dispense de frais d'ordonnance, aides au chauffage, garde d'enfants à tarif réduit, aides ponctuelles. L'Autriche n'a pas de salaire minimum légal : les conventions collectives le fixent. L'impôt retenu chaque mois peut différer légèrement de l'impôt définitif de l'année.`,
     ] },
   },
 
@@ -660,9 +680,9 @@ window.TAX_STRINGS = {
     fr: `Quand vos crédits dépassent votre impôt, le fisc vous verse le crédit de soutien unique ou de parent isolé. Le remboursement de cotisations est réservé aux salariés.`,
   },
   'tip.netFl': {
-    en: calc => `What is left of your turnover after your SVS contributions and income tax${calc}. If you really have expenses, they still come out of this.`,
-    nl: calc => `Wat er van je omzet overblijft na je SVS-bijdragen en inkomstenbelasting${calc}. Heb je echte kosten, dan gaan die hier nog af.`,
-    fr: calc => `Ce qui reste de votre chiffre d'affaires après vos cotisations SVS et l'impôt${calc}. Si vous avez de vrais frais, ils sont encore à payer avec cela.`,
+    en: calc => `What is left of your turnover after your SVS contributions and income tax${calc}, + benefits for low incomes if you count them. If you really have expenses, they still come out of this.`,
+    nl: calc => `Wat er van je omzet overblijft na je SVS-bijdragen en inkomstenbelasting${calc}, + steun voor lage inkomens als je die meetelt. Heb je echte kosten, dan gaan die hier nog af.`,
+    fr: calc => `Ce qui reste de votre chiffre d'affaires après vos cotisations SVS et l'impôt${calc}, + les aides aux bas revenus si vous les comptez. Si vous avez de vrais frais, ils sont encore à payer avec cela.`,
   },
   'ref.fl': {
     en: { h: `8 · Freelancer`, li: [
@@ -691,9 +711,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi le saut à ${z.from} ?`,
   },
   'zoneBody.side': {
-    en: (z, ee, uv) => `Up to this pay it is a small side job (geringfügig). You pay no contributions, and your employer pays ${uv} for accidents. One euro more, and both of you pay normal contributions on the whole salary. For you that is ${ee} on monthly pay. Part of yours comes back once a year as negative tax.`,
-    nl: (z, ee, uv) => `Tot dit loon is het een kleine bijbaan (geringfügig). Jij betaalt geen bijdragen en je werkgever ${uv} voor ongevallen. Eén euro meer, en jullie betalen allebei de gewone bijdragen op het hele loon. Voor jou is dat ${ee} van het maandloon. Een deel van jouw bijdragen krijg je één keer per jaar terug als negatieve belasting.`,
-    fr: (z, ee, uv) => `Jusqu'à ce salaire, c'est un petit emploi d'appoint (geringfügig). Vous ne payez aucune cotisation, et votre employeur ${uv} pour les accidents. Un euro de plus, et vous payez tous deux les cotisations normales sur tout le salaire. Pour vous, c'est ${ee} du salaire mensuel. Une partie des vôtres revient une fois par an en impôt négatif.`,
+    en: (z, ee, uv, covered) => `Up to this pay it is a small side job (geringfügig). You pay no contributions, and your employer pays ${uv} for accidents. One euro more, and both of you pay normal contributions on the whole salary. For you that is ${ee} on monthly pay. Part of yours comes back once a year as negative tax.${covered ? ' While your pay is topped up by social assistance, the top-up rises to make up for your part.' : ''}`,
+    nl: (z, ee, uv, covered) => `Tot dit loon is het een kleine bijbaan (geringfügig). Jij betaalt geen bijdragen en je werkgever ${uv} voor ongevallen. Eén euro meer, en jullie betalen allebei de gewone bijdragen op het hele loon. Voor jou is dat ${ee} van het maandloon. Een deel van jouw bijdragen krijg je één keer per jaar terug als negatieve belasting.${covered ? ' Zolang de sociale bijstand je loon aanvult, stijgt die mee om jouw deel goed te maken.' : ''}`,
+    fr: (z, ee, uv, covered) => `Jusqu'à ce salaire, c'est un petit emploi d'appoint (geringfügig). Vous ne payez aucune cotisation, et votre employeur ${uv} pour les accidents. Un euro de plus, et vous payez tous deux les cotisations normales sur tout le salaire. Pour vous, c'est ${ee} du salaire mensuel. Une partie des vôtres revient une fois par an en impôt négatif.${covered ? ' Tant que l\'aide sociale complète votre salaire, elle augmente pour compenser votre part.' : ''}`,
   },
   'zone.partner': {
     en: `Partner loses a credit`,
@@ -706,9 +726,9 @@ window.TAX_STRINGS = {
     fr: z => `Pourquoi le couple perd-il de l'argent à ${z.from} ?`,
   },
   'zoneBody.partner': {
-    en: (z, drop, lim) => `While your taxable income is at most ${lim} a year, your partner counts as the single earner and gets a credit for the children. Above it, the credit is gone at once: ${drop} a year. It counts here as tax on your work.`,
-    nl: (z, drop, lim) => `Zolang je belastbaar inkomen hoogstens ${lim} per jaar is, telt je partner als alleenverdiener en krijgt die een korting voor de kinderen. Daarboven valt de korting in één keer weg: ${drop} per jaar. Ze telt hier als belasting op jouw werk.`,
-    fr: (z, drop, lim) => `Tant que votre revenu imposable ne dépasse pas ${lim} par an, votre partenaire compte comme soutien unique et reçoit un crédit pour les enfants. Au-delà, il disparaît d'un coup : ${drop} par an. Il compte ici comme un impôt sur votre travail.`,
+    en: (z, drop, lim) => `While your taxable income is at most ${lim} a year, your partner counts as the single earner and gets a credit for the children, and with a low income the Kinderzuschlag too. Above it, all of that is gone at once: ${drop} a year. It counts here as tax on your work.`,
+    nl: (z, drop, lim) => `Zolang je belastbaar inkomen hoogstens ${lim} per jaar is, telt je partner als alleenverdiener en krijgt die een korting voor de kinderen, en bij een laag inkomen ook de Kinderzuschlag. Daarboven valt dat alles in één keer weg: ${drop} per jaar. Ze telt hier als belasting op jouw werk.`,
+    fr: (z, drop, lim) => `Tant que votre revenu imposable ne dépasse pas ${lim} par an, votre partenaire compte comme soutien unique et reçoit un crédit pour les enfants, et avec un bas revenu aussi le Kinderzuschlag. Au-delà, tout disparaît d'un coup : ${drop} par an. Cela compte ici comme un impôt sur votre travail.`,
   },
   'zone.kmb': {
     en: `Child top-up shrinks`,
@@ -905,4 +925,210 @@ window.TAX_STRINGS = {
     nl: (z, c) => `SVS-bijdragen zijn alleen verschuldigd op een basis tot ${c} per jaar. Eenmaal daar groeien ze niet meer, en blijft op extra omzet alleen inkomstenbelasting over.`,
     fr: (z, c) => `Les cotisations SVS ne sont dues que sur une base allant jusqu'à ${c} par an. Une fois atteinte, elles n'augmentent plus, et seul l'impôt reste sur le chiffre d'affaires en plus.`,
   },
+
+  // Benefits for low incomes
+  'comp.ben': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  'benReceived': {
+    en: `+ Benefits for low incomes, paid to the household`,
+    nl: `+ Steun voor lage inkomens, betaald aan het gezin`,
+    fr: `+ Aides aux bas revenus, versées au foyer`,
+  },
+  'benLost': {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  'tip.paToggle': {
+    en: `Counts what your Land pays when income is low: social assistance that tops up your pay, and help with the rent. It also counts the Kinderzuschlag, paid in all of Austria to single parents and single earners. Turn it off if you don't apply for them or can't get them.`,
+    nl: `Telt wat je deelstaat betaalt bij een laag inkomen: sociale bijstand die je loon aanvult, en hulp bij de huur. Ook de Kinderzuschlag telt mee, die in heel Oostenrijk naar alleenstaande ouders en alleenverdieners gaat. Zet het uit als je ze niet aanvraagt of niet kunt krijgen.`,
+    fr: `Compte ce que votre Land verse quand le revenu est bas : une aide sociale qui complète le salaire, et une aide au loyer. Compte aussi le Kinderzuschlag, versé dans toute l'Autriche aux parents isolés et aux couples à un seul salaire. Désactivez si vous ne les demandez pas ou n'y avez pas droit.`,
+  },
+  'tip.regBen': {
+    en: (soc, aid) => `We assume you live in that state too. It then also decides your benefits: ${soc} and ${aid} are counted by its rules.`,
+    nl: (soc, aid) => `We nemen aan dat je ook in die deelstaat woont. Dan bepaalt die ook je steun: ${soc} en ${aid} tellen mee volgens de regels daar.`,
+    fr: (soc, aid) => `Nous supposons que vous habitez aussi dans ce Land. Il décide alors aussi de vos aides : ${soc} et ${aid} sont comptées selon ses règles.`,
+  },
+  'tip.regNoAid': {
+    en: soc => `We assume you live in that state too. It then also decides your benefits: ${soc} is counted by its rules. Its rent help is only for subsidised flats, so it isn't counted.`,
+    nl: soc => `We nemen aan dat je ook in die deelstaat woont. Dan bepaalt die ook je steun: ${soc} telt mee volgens de regels daar. De huursteun is er alleen voor gesubsidieerde woningen en telt dus niet mee.`,
+    fr: soc => `Nous supposons que vous habitez aussi dans ce Land. Il décide alors aussi de vos aides : la ${soc} est comptée selon ses règles. Son aide au loyer est réservée aux logements subventionnés, elle n'est donc pas comptée.`,
+  },
+  'tip.rent': {
+    en: (rent, m2, low, mid, high) => `Only used for the benefits. We assume a rented home of ${m2} m² for your household, at ${rent} a month with running costs. Low is ${low} per m², average ${mid} (the average paid in Austria in 2026) and high ${high}.`,
+    nl: (rent, m2, low, mid, high) => `Alleen gebruikt voor de steun. We nemen een huurwoning van ${m2} m² voor je gezin, aan ${rent} per maand met servicekosten. Laag is ${low} per m², gemiddeld ${mid} (wat men in Oostenrijk in 2026 gemiddeld betaalt) en hoog ${high}.`,
+    fr: (rent, m2, low, mid, high) => `Utilisé seulement pour les aides. Nous supposons un logement loué de ${m2} m² pour votre foyer, à ${rent} par mois charges comprises. Bas : ${low} par m², moyen : ${mid} (la moyenne payée en Autriche en 2026), élevé : ${high}.`,
+  },
+  'tip.ben': {
+    en: (soc, aid) => `${soc} fills the gap when your take-home pay is below what your Land says you need. Above that, ${aid} helps with the rent, less and less as your pay rises. You never get the full amount of both.`,
+    nl: (soc, aid) => `${soc} vult het gat als je nettoloon lager is dan wat je volgens je deelstaat nodig hebt. Daarboven helpt ${aid} met de huur, steeds minder naarmate je loon stijgt. Je krijgt nooit allebei volledig.`,
+    fr: (soc, aid) => `La ${soc} comble l'écart quand votre net est sous ce dont vous avez besoin selon votre Land. Au-dessus, la ${aid} aide pour le loyer, de moins en moins quand le salaire monte. Vous ne touchez jamais les deux en entier.`,
+  },
+  'tip.benOne': {
+    en: soc => `${soc} fills the gap when your take-home pay is below what your Land says you need.`,
+    nl: soc => `${soc} vult het gat als je nettoloon lager is dan wat je volgens je deelstaat nodig hebt.`,
+    fr: soc => `La ${soc} comble l'écart quand votre net est sous ce dont vous avez besoin selon votre Land.`,
+  },
+  'tip.benKz': {
+    en: (m, lim) => `Single parents and single earners also get the Kinderzuschlag, ${m} a month per child, as long as their yearly income is at most ${lim}.`,
+    nl: (m, lim) => `Alleenstaande ouders en alleenverdieners krijgen ook de Kinderzuschlag, ${m} per maand per kind, zolang hun jaarinkomen hoogstens ${lim} is.`,
+    fr: (m, lim) => `Les parents isolés et les couples à un seul salaire touchent aussi le Kinderzuschlag, ${m} par mois et par enfant, tant que leur revenu annuel ne dépasse pas ${lim}.`,
+  },
+  'tip.benM': {
+    en: `Calculated for a tenant with few savings, adults of 25 or older and children aged 6 to 9. You have to apply for the help from the Land. The Kinderzuschlag comes on its own.`,
+    nl: `Berekend voor een huurder met weinig spaargeld, volwassenen van 25 of ouder en kinderen van 6 tot 9 jaar. De steun van de deelstaat moet je aanvragen. De Kinderzuschlag komt vanzelf.`,
+    fr: `Calculé pour un locataire avec peu d'épargne, des adultes de 25 ans ou plus et des enfants de 6 à 9 ans. Les aides du Land sont à demander. Le Kinderzuschlag arrive tout seul.`,
+  },
+  'tip.benNeed': {
+    en: `What the household needs, per month`,
+    nl: `Wat het gezin nodig heeft, per maand`,
+    fr: `Besoins du foyer, par mois`,
+  },
+  'tip.benCounted': {
+    en: `Take-home pay that counts`,
+    nl: `Nettoloon dat meetelt`,
+    fr: `Salaire net pris en compte`,
+  },
+  'tip.benMonth': {
+    en: `Benefits per month`,
+    nl: `Steun per maand`,
+    fr: `Aides par mois`,
+  },
+  'tip.benYear': {
+    en: `Your share, per year`,
+    nl: `Jouw deel, per jaar`,
+    fr: `Votre part, par an`,
+  },
+  'zone.topup': {
+    en: `Pay topped up`,
+    nl: `Loon aangevuld`,
+    fr: `Salaire complété`,
+  },
+  'zoneTitle.topup': {
+    en: z => `Why does a raise bring almost nothing up to ${z.to}?`,
+    nl: z => `Waarom levert opslag bijna niets op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse ne rapporte-t-elle presque rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, soc, keep, share, most, sz, two) => `Below ${z.to}${z.per}, ${two ? 'your two pays together are' : 'the pay is'} less than what your Land says the household needs, so ${soc} pays the rest. ${keep ? `The first ${keep} a month of your take-home pay is yours to keep. After that, each` : share ? `As a single parent you keep ${share} of your take-home pay, up to ${most} a month. Of the rest, each` : 'Each'} extra euro you take home is taken off that top-up, so your household has no more to spend.${sz ? ' Only your 13th and 14th months stay yours in full.' : ''} At the worst point, a raise loses ${z.peak}.`,
+    nl: (z, soc, keep, share, most, sz, two) => `Onder ${z.to}${z.per} ${two ? 'zijn jullie twee lonen samen' : 'is het loon'} lager dan wat het gezin volgens je deelstaat nodig heeft, dus betaalt ${soc} de rest. ${keep ? `De eerste ${keep} nettoloon per maand mag je houden. Daarna gaat elke` : share ? `Als alleenstaande ouder houd je ${share} van je nettoloon, tot ${most} per maand. Van de rest gaat elke` : 'Elke'} extra euro nettoloon ${keep || share ? '' : 'gaat '}van die aanvulling af, dus heeft je gezin niet meer te besteden.${sz ? ' Alleen je 13de en 14de maand blijven helemaal van jou.' : ''} Op het ergste punt kost opslag ${z.peak}.`,
+    fr: (z, soc, keep, share, most, sz, two) => `Sous ${z.to}${z.per}, ${two ? 'vos deux salaires réunis sont inférieurs' : 'le salaire est inférieur'} à ce dont le foyer a besoin selon votre Land, et la ${soc} paie le reste. ${keep ? `Vous gardez les premiers ${keep} de net par mois. Ensuite, chaque` : share ? `Comme parent isolé, vous gardez ${share} de votre net, jusqu'à ${most} par mois. Sur le reste, chaque` : 'Chaque'} euro net en plus est retiré de ce complément : votre foyer n'a donc pas plus à dépenser.${sz ? ' Seuls vos 13e et 14e mois restent entièrement à vous.' : ''} Au pire endroit, une hausse perd ${z.peak}.`,
+  },
+  'zone.swap': {
+    en: `Rent help jumps in`,
+    nl: `Huursteun springt in`,
+    fr: `L'aide au loyer arrive`,
+  },
+  'zoneTitle.swap': {
+    en: z => `Why is the household better off right after ${z.from}?`,
+    nl: z => `Waarom is het gezin beter af net na ${z.from}?`,
+    fr: z => `Pourquoi le foyer est-il plus à l'aise juste après ${z.from} ?`,
+  },
+  'zoneBody.swap': {
+    en: (z, soc, aid, jump) => `Up to here your household lives on pay plus ${soc}. From here it can get ${aid} instead, which is about ${jump} a month more at this pay. The jump comes all at once.`,
+    nl: (z, soc, aid, jump) => `Tot hier leeft je gezin van loon plus ${soc}. Vanaf hier kan het ${aid} krijgen, en dat is bij dit loon zo'n ${jump} per maand meer. De sprong komt in één keer.`,
+    fr: (z, soc, aid, jump) => `Jusqu'ici, votre foyer vit du salaire et de la ${soc}. À partir d'ici, il peut toucher la ${aid} à la place, soit environ ${jump} de plus par mois à ce salaire. Le saut se fait d'un coup.`,
+  },
+  'zone.aid': {
+    en: `Rent help shrinks`,
+    nl: `Huursteun krimpt`,
+    fr: `L'aide au loyer baisse`,
+  },
+  'zoneTitle.aid': {
+    en: z => `Why does a raise bring so little between ${z.from} and ${z.to}?`,
+    nl: z => `Waarom levert opslag zo weinig op tussen ${z.from} en ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle si peu entre ${z.from} et ${z.to} ?`,
+  },
+  'zoneBody.aid': {
+    en: (z, aid, most, faster, two) => `${aid} helps your household with the rent, up to ${most} a month here. The more you take home, the more rent your Land expects you to pay yourself, so the help shrinks${faster ? ', faster and faster' : ''}.${two ? ' Your partner\'s pay counts too.' : ''} You pay contributions and tax on the same euro, and nobody caps the total. At the worst point, a raise loses ${z.peak}. Past ${z.to}${z.per} the help is gone, and you keep a normal share of each raise again.`,
+    nl: (z, aid, most, faster, two) => `${aid} helpt je gezin met de huur, hier tot ${most} per maand. Hoe meer je netto verdient, hoe meer huur je volgens je deelstaat zelf kunt betalen, dus krimpt de steun${faster ? ', en steeds sneller' : ''}.${two ? ' Het loon van je partner telt ook mee.' : ''} Op diezelfde euro betaal je bijdragen en belasting, en niemand begrenst het totaal. Op het ergste punt kost opslag ${z.peak}. Voorbij ${z.to}${z.per} is de steun weg en houd je weer een normaal deel van elke opslag.`,
+    fr: (z, aid, most, faster, two) => `La ${aid} aide votre foyer à payer le loyer, jusqu'à ${most} par mois ici. Plus votre net monte, plus votre Land estime que vous pouvez payer vous-même, et l'aide baisse${faster ? ', de plus en plus vite' : ''}.${two ? ' Le salaire de votre partenaire compte aussi.' : ''} Vous payez cotisations et impôt sur ce même euro, et personne ne plafonne le total. Au pire endroit, une hausse perd ${z.peak}. Au-delà de ${z.to}${z.per}, l'aide a disparu et vous gardez de nouveau une part normale de chaque hausse.`,
+  },
+  'zone.kz': {
+    en: `Child supplement lost`,
+    nl: `Kinderzuschlag weg`,
+    fr: `Kinderzuschlag perdu`,
+  },
+  'zoneTitle.kz': {
+    en: z => `Why does the household lose money at ${z.from}?`,
+    nl: z => `Waarom verliest het gezin geld bij ${z.from}?`,
+    fr: z => `Pourquoi le foyer perd-il de l'argent à ${z.from} ?`,
+  },
+  'zoneBody.kz': {
+    en: (z, year, lim) => `The Kinderzuschlag is all or nothing. Up to ${lim} of yearly income you get it for each child. One euro more, and the whole ${year} a year is gone. It is paid the year after, from July, so you notice the loss later.`,
+    nl: (z, year, lim) => `De Kinderzuschlag is alles of niets. Tot ${lim} jaarinkomen krijg je die voor elk kind. Eén euro meer, en de hele ${year} per jaar is weg. Hij wordt het jaar erna betaald, vanaf juli, dus merk je het verlies pas later.`,
+    fr: (z, year, lim) => `Le Kinderzuschlag, c'est tout ou rien. Jusqu'à ${lim} de revenu annuel, vous le touchez pour chaque enfant. Un euro de plus, et les ${year} par an disparaissent. Il est versé l'année suivante, à partir de juillet : la perte se voit donc plus tard.`,
+  },
+  'gap.benSimple': {
+    en: `Benefits assume you apply for everything, rent your home, have less than about 7 000 € of savings, are 25 or older, have the right to help in Austria (citizen, EU worker or long-term resident) and live in the state chosen above. A single parent is counted without child support. If the other parent could pay, offices may count that money even when it doesn't come, and pay less.`,
+    nl: `Steun gaat ervan uit dat je alles aanvraagt, huurt, minder dan zo'n € 7.000 spaargeld hebt, 25 of ouder bent, in Oostenrijk recht op steun hebt (burger, EU-werknemer of langdurig ingezeten) en in de gekozen deelstaat woont. Een alleenstaande ouder wordt zonder alimentatie gerekend. Kan de andere ouder betalen, dan kan de dienst dat geld toch meetellen, ook als het niet komt, en minder betalen.`,
+    fr: `Les aides supposent que vous les demandez toutes, que vous êtes locataire, avec moins d'environ 7 000 € d'épargne, 25 ans ou plus, un droit aux aides en Autriche (citoyen, travailleur de l'UE ou résident de longue durée), et que vous habitez le Land choisi. Un parent isolé est compté sans pension alimentaire. Si l'autre parent pouvait payer, l'administration peut compter cet argent même s'il n'arrive pas, et verser moins.`,
+  },
+  'gap.benRent': {
+    en: `The rent for the benefits is our assumption: 50 m² for one person, 70 m² for two and 10 m² for each person more, at 7.50 €, 10.50 € or 14 € per m². Of that, 2.80 € is running costs. Outside Vienna we add 1.70 € per m² for heating and power, the flat amount Vorarlberg uses. For Salzburg we take the rent limits of the city, for Tyrol those of Innsbruck.`,
+    nl: `De huur voor de steun is onze aanname: 50 m² voor één persoon, 70 m² voor twee en 10 m² voor elke persoon meer, aan € 7,50, € 10,50 of € 14 per m². Daarvan is € 2,80 servicekosten. Buiten Wenen tellen we € 1,70 per m² bij voor verwarming en stroom, het vaste bedrag van Vorarlberg. Voor Salzburg nemen we de huurgrenzen van de stad, voor Tirol die van Innsbruck.`,
+    fr: `Le loyer retenu pour les aides est notre hypothèse : 50 m² pour une personne, 70 m² pour deux et 10 m² par personne en plus, à 7,50 €, 10,50 € ou 14 € par m². Dont 2,80 € de charges. Hors de Vienne, nous ajoutons 1,70 € par m² pour le chauffage et l'électricité, le forfait du Vorarlberg. Pour Salzbourg, nous prenons les plafonds de loyer de la ville, pour le Tyrol ceux d'Innsbruck.`,
+  },
+  'gap.benLand': {
+    en: `Rent help in Lower Austria and Tyrol is only for subsidised flats, so it isn't counted. Tyrol and some of its towns also help tenants of private flats (Mietzinsbeihilfe), with limits that differ by town: not counted either. In Burgenland and Styria there is no legal right to rent help, but a fixed formula. In Burgenland, extra money for a high rent on top of social assistance is decided case by case and left out.`,
+    nl: `Huursteun in Neder-Oostenrijk en Tirol is er alleen voor gesubsidieerde woningen en telt dus niet mee. Tirol en sommige gemeenten helpen ook huurders van privéwoningen (Mietzinsbeihilfe), met grenzen per gemeente: ook niet meegeteld. In Burgenland en Stiermarken heb je geen wettelijk recht op huursteun, maar er is wel een vaste formule. Extra geld voor een hoge huur boven op de bijstand wordt in Burgenland per geval beslist en is weggelaten.`,
+    fr: `L'aide au loyer de Basse-Autriche et du Tyrol est réservée aux logements subventionnés : elle n'est pas comptée. Le Tyrol et certaines communes aident aussi les locataires du privé (Mietzinsbeihilfe), avec des limites propres à chaque commune : pas compté non plus. Au Burgenland et en Styrie, l'aide au loyer n'est pas un droit, mais suit une formule fixe. Au Burgenland, le supplément pour un loyer élevé en plus de l'aide sociale se décide au cas par cas et n'est pas compté.`,
+  },
+  'gap.benPay': {
+    en: `Take-home pay for the benefits is monthly pay after contributions and wage tax, without the Familienbonus (we assume you claim it with your yearly tax return) and without the yearly refund. Vienna, Salzburg and Burgenland leave the 13th and 14th months out of social assistance. The other Länder count them, and we spread them over the year. Where the law counts them in the month they arrive, you may get a little more over the year. Real benefits follow your pay with a delay, and offices round differently.`,
+    nl: `Het nettoloon voor de steun is het maandloon na bijdragen en loonbelasting, zonder de Familienbonus (we nemen aan dat je die met je jaaraangifte aanvraagt) en zonder de jaarlijkse terugbetaling. Wenen, Salzburg en Burgenland laten de 13de en 14de maand buiten de bijstand. De andere deelstaten tellen ze mee, en wij spreiden ze over het jaar. Waar de wet ze meetelt in de maand dat ze komen, kun je over het jaar iets meer krijgen. Echte steun volgt je loon met vertraging, en diensten ronden anders af.`,
+    fr: `Le net retenu pour les aides est le salaire mensuel après cotisations et impôt, sans le Familienbonus (nous supposons que vous le demandez avec la déclaration annuelle) et sans le remboursement annuel. Vienne, Salzbourg et le Burgenland laissent les 13e et 14e mois hors de l'aide sociale. Les autres Länder les comptent, et nous les étalons sur l'année. Là où la loi les compte le mois où ils arrivent, vous pouvez toucher un peu plus sur l'année. Les vraies aides suivent le salaire avec retard, et les arrondis diffèrent.`,
+  },
+  'gap.benStart': {
+    en: `Someone who starts a job while on social assistance may keep up to 35% of the pay for at most 12 months (less in some Länder, nothing in Vienna). We show the situation after that. Two lasting exceptions are counted: Salzburg lets each worker keep 221.38 € a month (110.69 € for at most 20 hours a week, not shown), and Tyrol lets a single parent keep 35%.`,
+    nl: `Wie met een job begint terwijl hij bijstand krijgt, mag tot 35% van het loon houden, hoogstens 12 maanden (minder in sommige deelstaten, niets in Wenen). Wij tonen de situatie daarna. Twee blijvende uitzonderingen tellen mee: in Salzburg houdt elke werkende € 221,38 per maand (€ 110,69 bij hoogstens 20 uur per week, niet getoond), en in Tirol houdt een alleenstaande ouder 35%.`,
+    fr: `Qui commence un emploi en touchant l'aide sociale peut garder jusqu'à 35% du salaire pendant 12 mois au plus (moins dans certains Länder, rien à Vienne). Nous montrons la situation d'après. Deux exceptions durables sont comptées : à Salzbourg, chaque travailleur garde 221,38 € par mois (110,69 € jusqu'à 20 heures par semaine, non montré), et au Tyrol, un parent isolé garde 35%.`,
+  },
+  'gap.benWien': {
+    en: `Vienna's rent help counts at most <span class="num">8.76 €</span> per m². That is the city's standard rent since April 2026 (6.74 €) plus 2 € for running costs, which the law raises by the same percentage. We worked out that last step ourselves. It was 8.67 € from January to March.`,
+    nl: `De Weense huursteun telt hoogstens <span class="num">€ 8,76</span> per m². Dat is de standaardhuur van de stad sinds april 2026 (€ 6,74) plus € 2 voor servicekosten, die de wet met hetzelfde percentage verhoogt. Die laatste stap hebben we zelf berekend. Van januari tot maart was het € 8,67.`,
+    fr: `L'aide au loyer de Vienne compte au plus <span class="num">8,76 €</span> par m². C'est le loyer de référence de la ville depuis avril 2026 (6,74 €) plus 2 € de charges, que la loi augmente du même pourcentage. Nous avons calculé cette dernière étape nous-mêmes. C'était 8,67 € de janvier à mars.`,
+  },
+  'gap.benSalzburg': {
+    en: `Rent help in Salzburg and Burgenland goes down in steps, so the line there looks like a saw. Salzburg takes another 1% off for young families: not counted. Styria counts child benefit as income: we take 148 € a month per child (aged 3 to 9) plus the extra for several children. Carinthia must raise its income steps for rent help with prices each year. We found no such rule for 2026, so we use the steps in the law (from 1 000 €).`,
+    nl: `De huursteun in Salzburg en Burgenland daalt in stappen, dus lijkt de lijn daar op een zaag. Salzburg trekt voor jonge gezinnen nog 1% af: niet meegeteld. Stiermarken telt kinderbijslag als inkomen: we nemen € 148 per maand per kind (3 tot 9 jaar) plus de toeslag voor meerdere kinderen. Karinthië moet de inkomensschijven voor zijn huursteun elk jaar met de prijzen verhogen. Voor 2026 vonden we zo'n regel niet, dus nemen we de schijven uit de wet (vanaf € 1.000).`,
+    fr: `L'aide au loyer de Salzbourg et du Burgenland baisse par paliers : la courbe y ressemble à une scie. Salzbourg retire encore 1% pour les jeunes familles : non compté. La Styrie compte les allocations familiales comme revenu : nous prenons 148 € par mois et par enfant (3 à 9 ans) plus le supplément pour plusieurs enfants. La Carinthie doit relever chaque année les tranches de revenu de son aide au loyer avec les prix. Nous n'avons pas trouvé de règle pour 2026 et prenons donc les tranches de la loi (dès 1 000 €).`,
+  },
+  'gap.benVbg': {
+    en: `Vorarlberg only pays rent help if the household has at least one full-time job (part-time is fine for single parents). We assume full-time at any pay, so at very low pay the help shown may not be paid.`,
+    nl: `Vorarlberg betaalt alleen huursteun als het gezin minstens één voltijdse job heeft (deeltijds mag voor alleenstaande ouders). We nemen bij elk loon voltijds aan, dus bij een heel laag loon krijg je de getoonde steun misschien niet.`,
+    fr: `Le Vorarlberg ne verse l'aide au loyer que si le foyer a au moins un emploi à temps plein (le temps partiel suffit pour un parent isolé). Nous supposons un temps plein à tout salaire : avec un très bas salaire, l'aide montrée peut ne pas être versée.`,
+  },
+  'gap.benKz': {
+    en: `The Kinderzuschlag for 2026 income is paid from July 2027. We use the 2026 amount (<span class="num">61.60 €</span>, 63.70 € in 2027) and the limit for 2026 income (<span class="num">27 317.90 €</span>). What you got during 2026 depended on your 2024 and 2025 income.`,
+    nl: `De Kinderzuschlag voor het inkomen van 2026 wordt vanaf juli 2027 betaald. We nemen het bedrag van 2026 (<span class="num">€ 61,60</span>, € 63,70 in 2027) en de grens voor het inkomen van 2026 (<span class="num">€ 27.317,90</span>). Wat je tijdens 2026 kreeg, hing af van je inkomen van 2024 en 2025.`,
+    fr: `Le Kinderzuschlag pour les revenus 2026 est versé à partir de juillet 2027. Nous prenons le montant de 2026 (<span class="num">61,60 €</span>, 63,70 € en 2027) et la limite pour les revenus 2026 (<span class="num">27 317,90 €</span>). Ce que vous avez reçu en 2026 dépendait de vos revenus 2024 et 2025.`,
+  },
+  'gap.benOut': {
+    en: `What a home without any pay would get isn't counted as something your job takes away. With two pays, we compare the benefits with your pay to those with only your partner's.`,
+    nl: `Wat een gezin zonder loon zou krijgen, telt niet als iets wat je job wegneemt. Bij twee lonen vergelijken we de steun mét jouw loon met die met alleen het loon van je partner.`,
+    fr: `Ce que toucherait un foyer sans aucun salaire n'est pas compté comme retiré par votre emploi. Avec deux salaires, nous comparons les aides avec votre salaire à celles avec le seul salaire de votre partenaire.`,
+  },
+  'src.kz': { en: `EStG §104: Kinderzuschlag`, nl: `EStG §104: Kinderzuschlag`, fr: `EStG §104 : Kinderzuschlag` },
+  'src.rents': { en: `Statistik Austria: rents 2026`, nl: `Statistik Austria: huren 2026`, fr: `Statistik Austria : loyers 2026` },
+  'src.socB': { en: `Burgenland: Höchstsatzverordnung`, nl: `Burgenland: Höchstsatzverordnung`, fr: `Burgenland : Höchstsatzverordnung` },
+  'src.socK': { en: `Kärnten: Sozialhilfegesetz`, nl: `Kärnten: Sozialhilfegesetz`, fr: `Kärnten : Sozialhilfegesetz` },
+  'src.socNoe': { en: `Niederösterreich: Richtsatzverordnung`, nl: `Niederösterreich: Richtsatzverordnung`, fr: `Niederösterreich : Richtsatzverordnung` },
+  'src.socOoe': { en: `Oberösterreich: Sozialhilfe-Ausführungsgesetz`, nl: `Oberösterreich: Sozialhilfe-Ausführungsgesetz`, fr: `Oberösterreich : Sozialhilfe-Ausführungsgesetz` },
+  'src.socS': { en: `Salzburg: Richtsätze 2026`, nl: `Salzburg: Richtsätze 2026`, fr: `Salzburg : Richtsätze 2026` },
+  'src.socSt': { en: `Steiermark: Sozialunterstützungsgesetz`, nl: `Steiermark: Sozialunterstützungsgesetz`, fr: `Steiermark : Sozialunterstützungsgesetz` },
+  'src.socT': { en: `Tirol: Mindestsicherungsgesetz`, nl: `Tirol: Mindestsicherungsgesetz`, fr: `Tirol : Mindestsicherungsgesetz` },
+  'src.socV': { en: `Vorarlberg: Sozialleistungsgesetz`, nl: `Vorarlberg: Sozialleistungsgesetz`, fr: `Vorarlberg : Sozialleistungsgesetz` },
+  'src.socW': { en: `Wien: Mindestsicherung 2026`, nl: `Wien: Mindestsicherung 2026`, fr: `Wien : Mindestsicherung 2026` },
+  'src.aidB': { en: `Burgenland: Wohnbeihilfe`, nl: `Burgenland: Wohnbeihilfe`, fr: `Burgenland : Wohnbeihilfe` },
+  'src.aidK': { en: `Kärnten: Wohnbeihilfegesetz`, nl: `Kärnten: Wohnbeihilfegesetz`, fr: `Kärnten : Wohnbeihilfegesetz` },
+  'src.aidOoe': { en: `Oberösterreich: Wohnbeihilfe`, nl: `Oberösterreich: Wohnbeihilfe`, fr: `Oberösterreich : Wohnbeihilfe` },
+  'src.aidS': { en: `Salzburg: Wohnbeihilfe`, nl: `Salzburg: Wohnbeihilfe`, fr: `Salzburg : Wohnbeihilfe` },
+  'src.aidSt': { en: `Steiermark: Wohnunterstützung`, nl: `Steiermark: Wohnunterstützung`, fr: `Steiermark : Wohnunterstützung` },
+  'src.aidV': { en: `Vorarlberg: Wohnbeihilfe 2026`, nl: `Vorarlberg: Wohnbeihilfe 2026`, fr: `Vorarlberg : Wohnbeihilfe 2026` },
+  'src.aidW': { en: `Wien: Wohnbeihilfegesetz`, nl: `Wien: Wohnbeihilfegesetz`, fr: `Wien : Wohnbeihilfegesetz` },
+  'tip.benWithout': { en: `What the household would get if you earned nothing`, nl: `Wat het gezin zou krijgen als jij niets verdiende`, fr: `Ce que le foyer toucherait si vous ne gagniez rien` },
 };

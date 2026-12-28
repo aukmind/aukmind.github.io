@@ -371,9 +371,9 @@ window.TAX_STRINGS = {
     fr: (p, d) => `Votre bénéfice est de ${p}, mais vous êtes imposé comme si vous gagniez ${d}.`,
   },
   'tip.netFl': {
-    en: c => `What you keep over the year${c}. Turnover minus EFKA contributions minus income tax.`,
-    nl: c => `Wat je over het jaar overhoudt${c}. Omzet min EFKA-bijdragen min inkomstenbelasting.`,
-    fr: c => `Ce que vous gardez sur l'année${c}. Chiffre d'affaires moins cotisations EFKA moins impôt sur le revenu.`,
+    en: c => `What you keep over the year${c}. Turnover minus EFKA contributions minus income tax, plus the benefits if you count them.`,
+    nl: c => `Wat je over het jaar overhoudt${c}. Omzet min EFKA-bijdragen min inkomstenbelasting, plus de steun als je die meetelt.`,
+    fr: c => `Ce que vous gardez sur l'année${c}. Chiffre d'affaires moins cotisations EFKA moins impôt sur le revenu, plus les aides si vous les comptez.`,
   },
 
 
@@ -398,9 +398,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Married and civil partners fill in one tax form together, but the tax is worked out for each person on their own income. Your partner's pay does not change your tax. Both parents get the lower rates for the children they support, and each parent who is an employee gets the bigger tax cut. One difference for freelancers: a single parent's minimum taxable income is cut in half, a couple's is not.`,
-    nl: `Getrouwden en partners met samenlevingscontract vullen samen één aangifte in, maar de belasting wordt voor elk apart berekend op het eigen inkomen. Het loon van je partner verandert jouw belasting niet. Beide ouders krijgen de lagere tarieven voor de kinderen die ze onderhouden, en elke ouder die werknemer is, krijgt de grotere korting. Eén verschil voor zelfstandigen: het minimale belastbare inkomen van een alleenstaande ouder wordt gehalveerd, dat van een koppel niet.`,
-    fr: `Les époux et partenaires civils remplissent une seule déclaration, mais l'impôt est calculé pour chacun sur son propre revenu. Le salaire de votre partenaire ne change pas votre impôt. Les deux parents ont les taux réduits pour les enfants à charge, et chaque parent salarié a la réduction plus élevée. Une différence pour les indépendants : le revenu imposable minimum d'un parent seul est divisé par deux, pas celui d'un couple.`,
+    en: `Married and civil partners fill in one tax form together, but the tax is worked out for each person on their own income. Your partner's pay does not change your tax, but it does count for benefits. Both parents get the lower rates for the children they support, and each parent who is an employee gets the bigger tax cut. One difference for freelancers: a single parent's minimum taxable income is cut in half, a couple's is not.`,
+    nl: `Getrouwden en partners met samenlevingscontract vullen samen één aangifte in, maar de belasting wordt voor elk apart berekend op het eigen inkomen. Het loon van je partner verandert jouw belasting niet, maar telt wel mee voor de steun. Beide ouders krijgen de lagere tarieven voor de kinderen die ze onderhouden, en elke ouder die werknemer is, krijgt de grotere korting. Eén verschil voor zelfstandigen: het minimale belastbare inkomen van een alleenstaande ouder wordt gehalveerd, dat van een koppel niet.`,
+    fr: `Les époux et partenaires civils remplissent une seule déclaration, mais l'impôt est calculé pour chacun sur son propre revenu. Le salaire de votre partenaire ne change pas votre impôt, mais il compte pour les aides. Les deux parents ont les taux réduits pour les enfants à charge, et chaque parent salarié a la réduction plus élevée. Une différence pour les indépendants : le revenu imposable minimum d'un parent seul est divisé par deux, pas celui d'un couple.`,
   },
   'tip.reg': {
     en: `Since 2026, young people pay less income tax. Up to age 25: 0% on the first €20,000 of taxable income. From 26 to 30: 9% instead of 20% on the part between €10,000 and €20,000. Above that, the normal rates apply. Social contributions (EFKA) and VAT stay the same.`,
@@ -456,9 +456,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation, les médicaments, les livres et certains services ont une TVA plus basse (13% ou 6%), les loyers n'en ont pas et certaines îles de l'Égée paient 30% de moins. La TVA réelle que vous payez est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus EFKA contributions minus income tax.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min EFKA-bijdragen min inkomstenbelasting.`,
-    fr: calc => `Ce qui arrive sur votre compte en banque sur l'année${calc}. Salaire brut moins cotisations EFKA moins impôt sur le revenu.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross pay minus EFKA contributions minus income tax, plus the benefits if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon min EFKA-bijdragen min inkomstenbelasting, plus de steun als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte en banque sur l'année${calc}. Salaire brut moins cotisations EFKA moins impôt sur le revenu, plus les aides si vous les comptez.`,
   },
 
   // Rules used
@@ -512,33 +512,33 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.vat': {
-    en: { h: `7 · VAT on spending`, li: [
+    en: { h: `8 · VAT on spending`, li: [
       `VAT is the tax hidden in shop prices. Normal rate <span class="num">24%</span>, counted here as if you spent all your net pay.`,
       `The VAT part of a price = price × r / (100 + r). At 24%, that's 24 / 124 = <span class="num">19.35%</span> of what you pay.`,
     ] },
-    nl: { h: `7 · Btw op uitgaven`, li: [
+    nl: { h: `8 · Btw op uitgaven`, li: [
       `Btw is de belasting die in winkelprijzen zit. Normaal tarief <span class="num">24%</span>, hier gerekend alsof je je hele nettoloon uitgeeft.`,
       `Het btw-deel van een prijs = prijs × r / (100 + r). Bij 24% is dat 24 / 124 = <span class="num">19,35%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `7 · TVA sur les dépenses`, li: [
+    fr: { h: `8 · TVA sur les dépenses`, li: [
       `La TVA est la taxe cachée dans les prix. Taux normal <span class="num">24%</span>, compté ici comme si vous dépensiez tout votre salaire net.`,
       `La part de TVA dans un prix = prix × r / (100 + r). À 24%, cela fait 24 / 124 = <span class="num">19,35%</span> de ce que vous payez.`,
     ] },
   },
   'ref.freelance': {
-    en: { h: `8 · Freelancers`, li: [
+    en: { h: `9 · Freelancers`, li: [
       `EFKA contributions are a fixed amount: <span class="num">€260.77</span> a month in the cheapest class (€250.77 for pension and health, €10 for unemployment), up to <span class="num">€685.87</span> in the highest. They come off your income before tax.`,
       `Same tax scale as employees, without the tax cut for employees.`,
       `You are taxed on at least <span class="num">€12,880</span> (€920 × 14), even if you earned less. Nothing for the first three years, one third in year four, two thirds in year five, and 10% more for every three years after the sixth, up to three times. Half for single parents, large families and small villages.`,
       `From 2026, sole traders with clean tax records no longer get extra minimum income for their staff or for a turnover above the average of their trade (law 5355/2026).`,
     ] },
-    nl: { h: `8 · Zelfstandigen`, li: [
+    nl: { h: `9 · Zelfstandigen`, li: [
       `EFKA-bijdragen zijn een vast bedrag: <span class="num">€ 260,77</span> per maand in de goedkoopste klasse (€ 250,77 voor pensioen en gezondheid, € 10 voor werkloosheid), tot <span class="num">€ 685,87</span> in de hoogste. Ze gaan van je inkomen af vóór de belasting.`,
       `Dezelfde belastingschaal als werknemers, zonder de belastingkorting voor werknemers.`,
       `Je wordt belast op minstens <span class="num">€ 12.880</span> (€ 920 × 14), ook als je minder verdiende. Niets in de eerste drie jaar, een derde in jaar vier, twee derde in jaar vijf, en 10% extra per drie jaar na het zesde, tot drie keer. De helft voor alleenstaande ouders, grote gezinnen en kleine dorpen.`,
       `Vanaf 2026 krijgen eenmanszaken die fiscaal in orde zijn geen extra minimuminkomen meer voor hun personeel of voor een omzet boven het gemiddelde van hun sector (wet 5355/2026).`,
     ] },
-    fr: { h: `8 · Indépendants`, li: [
+    fr: { h: `9 · Indépendants`, li: [
       `Les cotisations EFKA sont un montant fixe : <span class="num">260,77 €</span> par mois dans la classe la moins chère (250,77 € pour la retraite et la santé, 10 € pour le chômage), jusqu'à <span class="num">685,87 €</span> dans la plus haute. Elles sont déduites avant l'impôt.`,
       `Même barème que les salariés, sans la réduction réservée aux salariés.`,
       `Vous êtes imposé sur au moins <span class="num">12 880 €</span> (920 € × 14), même si vous avez gagné moins. Rien les trois premières années, un tiers la quatrième, deux tiers la cinquième, et 10% de plus tous les trois ans après la sixième, trois fois au plus. La moitié pour les parents seuls, les familles nombreuses et les petits villages.`,
@@ -546,30 +546,30 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Government and Parliament`, li: [
+    en: { h: `10 · Government and Parliament`, li: [
       `In 2026, per month before tax: the President of the Republic <span class="num">€11,561</span>, the prime minister about <span class="num">€8,250</span>, ministers without a seat <span class="num">€7,583</span>, deputy ministers <span class="num">€6,741</span>, MPs <span class="num">€5,135</span> base pay plus money for expenses. Paid 12 times a year.`,
       `Taxed like any salary.`,
     ] },
-    nl: { h: `9 · Regering en parlement`, li: [
+    nl: { h: `10 · Regering en parlement`, li: [
       `In 2026, per maand vóór belasting: de president van de Republiek <span class="num">€ 11.561</span>, de premier ongeveer <span class="num">€ 8.250</span>, ministers zonder zetel <span class="num">€ 7.583</span>, onderministers <span class="num">€ 6.741</span>, parlementsleden <span class="num">€ 5.135</span> basisloon plus geld voor onkosten. 12 keer per jaar betaald.`,
       `Belast zoals elk loon.`,
     ] },
-    fr: { h: `9 · Gouvernement et Parlement`, li: [
+    fr: { h: `10 · Gouvernement et Parlement`, li: [
       `En 2026, par mois avant impôts : le président de la République <span class="num">11 561 €</span>, le Premier ministre environ <span class="num">8 250 €</span>, ministres sans siège <span class="num">7 583 €</span>, vice-ministres <span class="num">6 741 €</span>, députés <span class="num">5 135 €</span> d'indemnité de base plus de l'argent pour les frais. Versés 12 fois par an.`,
       `Imposés comme tout salaire.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `Child benefit (depends on family income), special rates for hard and unhealthy jobs (BAE), the card spending rule (spend 30% of your income by card, or pay a 22% fine on what's missing), the deduction for certain services paid by card (30% of the spending, up to €5,000), the rent refund, and tax breaks for small islands and border areas.`,
+      `The heating allowance, the cheap electricity rate for low incomes and city nursery fees, which depend on your fuel, your area or your child's age. Special rates for hard and unhealthy jobs (BAE), the card spending rule (spend 30% of your income by card, or pay a 22% fine on what's missing), the deduction for certain services paid by card (30% of the spending, up to €5,000), and tax breaks for small islands and border areas.`,
       `The amounts are the tax for the whole year, with the same pay at every payment. The €920 minimum wage applies from April 2026.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `Kinderbijslag (hangt af van het gezinsinkomen), speciale tarieven voor zwaar en ongezond werk (BAE), de kaartregel (30% van je inkomen met de kaart uitgeven, anders 22% boete op wat ontbreekt), de aftrek voor bepaalde diensten betaald met de kaart (30% van de uitgaven, tot € 5.000), de huurterugbetaling en belastingvoordelen voor kleine eilanden en grensgebieden.`,
+      `De verwarmingstoelage, het goedkope stroomtarief voor lage inkomens en de prijs van stadscrèches, die afhangen van je brandstof, je buurt of de leeftijd van je kind. Speciale tarieven voor zwaar en ongezond werk (BAE), de kaartregel (30% van je inkomen met de kaart uitgeven, anders 22% boete op wat ontbreekt), de aftrek voor bepaalde diensten betaald met de kaart (30% van de uitgaven, tot € 5.000) en belastingvoordelen voor kleine eilanden en grensgebieden.`,
       `De bedragen zijn de belasting voor het hele jaar, met hetzelfde loon bij elke betaling. Het minimumloon van € 920 geldt vanaf april 2026.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Les allocations familiales (selon les revenus du foyer), les taux spéciaux des métiers durs et insalubres (BAE), la règle de la carte (dépenser 30% de son revenu par carte, sinon une amende de 22% sur ce qui manque), la déduction pour certains services payés par carte (30% des dépenses, 5 000 € au plus), le remboursement de loyer et les avantages fiscaux des petites îles et zones frontalières.`,
+      `L'aide au chauffage, le tarif social d'électricité et le prix des crèches municipales, qui dépendent de votre énergie, de votre lieu de vie ou de l'âge de l'enfant. Les taux spéciaux des métiers durs et insalubres (BAE), la règle de la carte (dépenser 30% de son revenu par carte, sinon une amende de 22% sur ce qui manque), la déduction pour certains services payés par carte (30% des dépenses, 5 000 € au plus) et les avantages fiscaux des petites îles et zones frontalières.`,
       `Les montants sont l'impôt de toute l'année, avec le même salaire à chaque versement. Le salaire minimum de 920 € s'applique depuis avril 2026.`,
     ] },
   },
@@ -684,8 +684,221 @@ window.TAX_STRINGS = {
     fr: `Les seuils sans impôt correspondent au tableau 2026 de Taxheaven pour chaque nombre d'enfants, et le salaire minimum de 920 € donne environ 772 € par mois, proche des 770 € annoncés par la presse. Nous n'avons pas utilisé de simulateur officiel.`,
   },
   'gap.notIncl': {
-    en: `Child benefit, special rates for hard jobs, the card spending rule and island tax breaks are left out. See "What's not included" below.`,
-    nl: `Kinderbijslag, speciale tarieven voor zwaar werk, de kaartregel en belastingvoordelen voor eilanden tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
-    fr: `Les allocations familiales, les taux spéciaux des métiers durs, la règle de la carte et les avantages fiscaux des îles ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
+    en: `The heating allowance, the cheap electricity rate, special rates for hard jobs, the card spending rule and island tax breaks are left out. See "What's not included" below.`,
+    nl: `De verwarmingstoelage, het goedkope stroomtarief, speciale tarieven voor zwaar werk, de kaartregel en belastingvoordelen voor eilanden tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
+    fr: `L'aide au chauffage, le tarif social d'électricité, les taux spéciaux des métiers durs, la règle de la carte et les avantages fiscaux des îles ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
+  },
+
+  // Benefits that shrink with pay
+  'ref.ben': {
+    en: { h: `7 · Benefits for low incomes`, li: [
+      `Income here means the household's yearly pay after EFKA contributions, before tax.`,
+      `Child benefit: divide income by 1, plus 0.5 for a partner and 0.25 per child (0.5 for a lone parent's first child). Up to <span class="num">€6,000</span>: <span class="num">€70</span> a month for each of the first two children. Up to <span class="num">€10,000</span>: <span class="num">€42</span>. Up to <span class="num">€15,000</span>: <span class="num">€28</span>. Double from the third child.`,
+      `Housing benefit for tenants: <span class="num">€70</span> a month, plus <span class="num">€35</span> for each other person, at most <span class="num">€210</span>. Nothing above an income of <span class="num">€7,000</span> plus <span class="num">€3,500</span> for each other person, at most <span class="num">€21,000</span>. A lone parent's first child counts double.`,
+      `Rent refund: one month of rent each November, up to <span class="num">€800</span> plus <span class="num">€50</span> per child. Limits: <span class="num">€25,000</span> single, <span class="num">€35,000</span> plus <span class="num">€5,000</span> per child for a couple, <span class="num">€39,000</span> plus <span class="num">€5,000</span> per child after the first for a lone parent.`,
+      `Guaranteed minimum income: up to <span class="num">€216</span> a month, plus <span class="num">€108</span> per other adult and <span class="num">€54</span> per child. <span class="num">80%</span> of pay after contributions and all child benefit come off.`,
+    ] },
+    nl: { h: `7 · Steun voor lage inkomens`, li: [
+      `Inkomen betekent hier het jaarloon van het gezin na EFKA-bijdragen, vóór belasting.`,
+      `Kinderbijslag: deel het inkomen door 1, plus 0,5 voor een partner en 0,25 per kind (0,5 voor het eerste kind van een alleenstaande ouder). Tot <span class="num">€ 6.000</span>: <span class="num">€ 70</span> per maand voor elk van de eerste twee kinderen. Tot <span class="num">€ 10.000</span>: <span class="num">€ 42</span>. Tot <span class="num">€ 15.000</span>: <span class="num">€ 28</span>. Het dubbele vanaf het derde kind.`,
+      `Huurtoelage: <span class="num">€ 70</span> per maand, plus <span class="num">€ 35</span> per extra persoon, hoogstens <span class="num">€ 210</span>. Niets boven een inkomen van <span class="num">€ 7.000</span> plus <span class="num">€ 3.500</span> per extra persoon, hoogstens <span class="num">€ 21.000</span>. Het eerste kind van een alleenstaande ouder telt dubbel.`,
+      `Huurteruggave: één maand huur elke november, tot <span class="num">€ 800</span> plus <span class="num">€ 50</span> per kind. Grenzen: <span class="num">€ 25.000</span> alleenstaand, <span class="num">€ 35.000</span> plus <span class="num">€ 5.000</span> per kind voor een koppel, <span class="num">€ 39.000</span> plus <span class="num">€ 5.000</span> per kind na het eerste voor een alleenstaande ouder.`,
+      `Gegarandeerd minimuminkomen: tot <span class="num">€ 216</span> per maand, plus <span class="num">€ 108</span> per extra volwassene en <span class="num">€ 54</span> per kind. <span class="num">80%</span> van het loon na bijdragen en alle kinderbijslag gaan eraf.`,
+    ] },
+    fr: { h: `7 · Aides aux bas revenus`, li: [
+      `Le revenu désigne ici la paie annuelle du foyer après cotisations EFKA, avant impôt.`,
+      `Allocation pour enfants : divisez le revenu par 1, plus 0,5 pour un partenaire et 0,25 par enfant (0,5 pour le premier enfant d'un parent seul). Jusqu'à <span class="num">6 000 €</span> : <span class="num">70 €</span> par mois pour chacun des deux premiers enfants. Jusqu'à <span class="num">10 000 €</span> : <span class="num">42 €</span>. Jusqu'à <span class="num">15 000 €</span> : <span class="num">28 €</span>. Le double dès le troisième enfant.`,
+      `Aide au logement des locataires : <span class="num">70 €</span> par mois, plus <span class="num">35 €</span> par autre personne, au plus <span class="num">210 €</span>. Rien au-delà d'un revenu de <span class="num">7 000 €</span> plus <span class="num">3 500 €</span> par autre personne, au plus <span class="num">21 000 €</span>. Le premier enfant d'un parent seul compte double.`,
+      `Remboursement de loyer : un mois de loyer chaque novembre, jusqu'à <span class="num">800 €</span> plus <span class="num">50 €</span> par enfant. Limites : <span class="num">25 000 €</span> pour une personne seule, <span class="num">35 000 €</span> plus <span class="num">5 000 €</span> par enfant pour un couple, <span class="num">39 000 €</span> plus <span class="num">5 000 €</span> par enfant après le premier pour un parent seul.`,
+      `Revenu minimum garanti : jusqu'à <span class="num">216 €</span> par mois, plus <span class="num">108 €</span> par autre adulte et <span class="num">54 €</span> par enfant. On retire <span class="num">80%</span> de la paie après cotisations et toute l'allocation pour enfants.`,
+    ] },
+  },
+  'comp.ben': {
+    en: `Benefits for low incomes`,
+    nl: `Steun voor lage inkomens`,
+    fr: `Aides aux bas revenus`,
+  },
+  'benReceived': {
+    en: `+ Benefits for low incomes, paid to the household`,
+    nl: `+ Steun voor lage inkomens, betaald aan het gezin`,
+    fr: `+ Aides aux bas revenus, versées au foyer`,
+  },
+  'benLost': {
+    en: `Benefits your pay costs the household`,
+    nl: `Steun die je loon het gezin kost`,
+    fr: `Aides que votre salaire fait perdre au foyer`,
+  },
+  'ben.child': {
+    en: `Child benefit (A21)`,
+    nl: `Kinderbijslag (A21)`,
+    fr: `Allocation pour enfants (A21)`,
+  },
+  'ben.house': {
+    en: `Housing benefit`,
+    nl: `Huurtoelage`,
+    fr: `Aide au logement`,
+  },
+  'ben.gmi': {
+    en: `Guaranteed minimum income`,
+    nl: `Gegarandeerd minimuminkomen`,
+    fr: `Revenu minimum garanti`,
+  },
+  'ben.refund': {
+    en: `One month of rent back`,
+    nl: `Eén maand huur terug`,
+    fr: `Un mois de loyer remboursé`,
+  },
+  'tip.paToggle': {
+    en: `Child benefit, the housing benefit for tenants, one month of rent back each November, and the guaranteed minimum income. They aren't taxes, but you lose them when you earn more, often all at once. Turn it off if you don't get them, for example because of your savings or property.`,
+    nl: `Kinderbijslag, de huurtoelage, één maand huur terug elke november, en het gegarandeerd minimuminkomen. Het zijn geen belastingen, maar je verliest ze als je meer verdient, vaak in één keer. Zet het uit als je ze niet krijgt, bijvoorbeeld door je spaargeld of vastgoed.`,
+    fr: `L'allocation pour enfants, l'aide au logement des locataires, un mois de loyer remboursé chaque novembre et le revenu minimum garanti. Ce ne sont pas des impôts, mais vous les perdez en gagnant plus, souvent d'un seul coup. Désactivez-les si vous n'y avez pas droit, par exemple à cause de votre épargne ou de vos biens.`,
+  },
+  'tip.rent': {
+    en: (rent, none) => none ? `You don't rent, or you get no help with it. The housing benefit and the rent refund are then left out.` : `Only used for the housing benefit and the rent refund. We assume your household pays ${rent} a month. This is our own round figure, not an official one. Pick "No rent help" if you own your home.`,
+    nl: (rent, none) => none ? `Je huurt niet, of je krijgt er geen hulp voor. De huurtoelage en de teruggave van huur tellen dan niet mee.` : `Alleen gebruikt voor de huurtoelage en de teruggave van huur. We gaan ervan uit dat je gezin ${rent} per maand betaalt. Dat is ons eigen ronde cijfer, geen officieel. Kies "Geen huursteun" als je eigenaar bent.`,
+    fr: (rent, none) => none ? `Vous n'êtes pas locataire, ou vous n'avez pas d'aide. L'aide au logement et le remboursement de loyer ne sont alors pas comptés.` : `Utilisé seulement pour l'aide au logement et le remboursement de loyer. Nous supposons que votre foyer paie ${rent} par mois. C'est notre propre chiffre rond, pas un chiffre officiel. Choisissez « Sans aide au loyer » si vous êtes propriétaire.`,
+  },
+  'tip.ben': {
+    en: `Four payments that look at the income of the whole household. Child benefit goes down in three steps. The housing benefit and the rent refund stop at once when you pass their limit. The guaranteed minimum income tops up very low pay.`,
+    nl: `Vier betalingen die naar het inkomen van het hele gezin kijken. De kinderbijslag daalt in drie stappen. De huurtoelage en de teruggave van huur stoppen in één keer als je boven hun grens gaat. Het gegarandeerd minimuminkomen vult heel lage lonen aan.`,
+    fr: `Quatre aides qui regardent le revenu de tout le foyer. L'allocation pour enfants baisse en trois marches. L'aide au logement et le remboursement de loyer s'arrêtent d'un coup quand vous dépassez leur limite. Le revenu minimum garanti complète les salaires très bas.`,
+  },
+  'tip.benM': {
+    en: `Calculated for a tenant with little savings and no property. The rent refund comes by itself, the others only if you apply.`,
+    nl: `Berekend voor een huurder met weinig spaargeld en zonder vastgoed. De teruggave van huur komt vanzelf, de rest moet je zelf aanvragen.`,
+    fr: `Calculé pour un locataire avec peu d'épargne et sans bien immobilier. Le remboursement de loyer arrive tout seul, les autres aides sont à demander.`,
+  },
+  'tip.benIncome': {
+    en: `Household income after contributions`,
+    nl: `Gezinsinkomen na bijdragen`,
+    fr: `Revenu du foyer après cotisations`,
+  },
+  'tip.benHome': {
+    en: `Benefits for the household`,
+    nl: `Steun voor het gezin`,
+    fr: `Aides pour le foyer`,
+  },
+  'tip.benWithout': {
+    en: `Benefits without your pay`,
+    nl: `Steun zonder jouw loon`,
+    fr: `Aides sans votre salaire`,
+  },
+  'tip.benYours': {
+    en: `Your share`,
+    nl: `Jouw deel`,
+    fr: `Votre part`,
+  },
+  'zone.topup': {
+    en: `Minimum income shrinks`,
+    nl: `Minimuminkomen krimpt`,
+    fr: `Le revenu minimum baisse`,
+  },
+  'zoneTitle.topup': {
+    en: (z) => `Why do you keep so little up to ${z.to}?`,
+    nl: (z) => `Waarom hou je zo weinig over tot ${z.to}?`,
+    fr: (z) => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, cut, kids, fl) => `Below ${z.to}${z.per}, the guaranteed minimum income tops up your pay. It counts ${cut} of what is left after EFKA contributions${kids ? ', and all of your child benefit' : ''}. So most of each extra euro comes off the benefit.${fl ? '' : ' This is part-time pay: a full-time minimum wage is above it.'}`,
+    nl: (z, cut, kids, fl) => `Onder ${z.to}${z.per} vult het gegarandeerd minimuminkomen je loon aan. Het telt ${cut} mee van wat er na EFKA-bijdragen overblijft${kids ? ', en je hele kinderbijslag' : ''}. Het grootste deel van elke extra euro gaat dus van de steun af.${fl ? '' : ' Dit zijn deeltijdlonen: een voltijds minimumloon ligt erboven.'}`,
+    fr: (z, cut, kids, fl) => `Sous ${z.to}${z.per}, le revenu minimum garanti complète votre paie. Il compte ${cut} de ce qui reste après les cotisations EFKA${kids ? ", et toute l'allocation pour enfants" : ''}. La plus grande partie de chaque euro en plus est donc retirée de l'aide.${fl ? '' : " Il s'agit de temps partiels : un salaire minimum à temps plein est au-dessus."}`,
+  },
+  'zone.house': {
+    en: `Housing benefit lost`,
+    nl: `Huurtoelage weg`,
+    fr: `Aide au logement perdue`,
+  },
+  'zoneTitle.house': {
+    en: (z) => `Why does a raise cost you money at ${z.from}?`,
+    nl: (z) => `Waarom kost opslag je geld bij ${z.from}?`,
+    fr: (z) => `Pourquoi une hausse vous fait-elle perdre de l'argent à ${z.from} ?`,
+  },
+  'zoneBody.house': {
+    en: (z, limit, two, back, house, child) => `Your household's yearly income after contributions passes ${limit} here. The housing benefit of ${house} a month stops at once.${child ? ` Child benefit drops by ${child} a month at the same point.` : ''} One euro more in pay costs you all of it. You are back to the same money in hand at about ${back}.${two ? ' Your partner\'s pay counts too, so you reach the limit at a lower pay.' : ''} If you own your home, pick "No rent help" and this disappears.`,
+    nl: (z, limit, two, back, house, child) => `Het jaarinkomen van je gezin na bijdragen gaat hier boven ${limit}. De huurtoelage van ${house} per maand stopt in één keer.${child ? ` De kinderbijslag zakt op hetzelfde punt met ${child} per maand.` : ''} Eén euro meer loon kost je dat allemaal. Pas rond ${back} hou je weer evenveel over.${two ? ' Het loon van je partner telt mee, dus je bereikt de grens met een lager loon.' : ''} Ben je eigenaar, kies dan "Geen huursteun" en dit verdwijnt.`,
+    fr: (z, limit, two, back, house, child) => `Le revenu annuel de votre foyer après cotisations dépasse ici ${limit}. L'aide au logement de ${house} par mois s'arrête d'un coup.${child ? ` L'allocation pour enfants baisse de ${child} par mois au même moment.` : ''} Un euro de salaire en plus vous coûte tout cela. Vous retrouvez la même somme en poche vers ${back}.${two ? ' Le salaire de votre partenaire compte aussi : vous atteignez donc la limite plus tôt.' : ''} Si vous êtes propriétaire, choisissez « Sans aide au loyer » et cela disparaît.`,
+  },
+  'zone.child1': {
+    en: `Child benefit drops`,
+    nl: `Kinderbijslag zakt`,
+    fr: `L'allocation enfants baisse`,
+  },
+  'zoneTitle.child1': {
+    en: (z) => `Why the jump at ${z.from}?`,
+    nl: (z) => `Waarom de sprong bij ${z.from}?`,
+    fr: (z) => `Pourquoi le saut à ${z.from} ?`,
+  },
+  'zoneBody.child1': {
+    en: (z, limit, two, back, was, now) => `Child benefit has three steps. Your household's yearly income after contributions passes ${limit} here, so the benefit goes from ${was} a month to ${now}. You lose the difference at once. You are back to the same money in hand at about ${back}.${two ? ' Your partner\'s pay counts too, so you reach the limit at a lower pay.' : ''}`,
+    nl: (z, limit, two, back, was, now) => `De kinderbijslag heeft drie trappen. Het jaarinkomen van je gezin na bijdragen gaat hier boven ${limit}, dus de bijslag gaat van ${was} per maand naar ${now}. Het verschil ben je in één keer kwijt. Rond ${back} hou je weer evenveel over.${two ? ' Het loon van je partner telt mee, dus je bereikt de grens met een lager loon.' : ''}`,
+    fr: (z, limit, two, back, was, now) => `L'allocation pour enfants a trois paliers. Le revenu annuel de votre foyer après cotisations dépasse ici ${limit} : l'allocation passe de ${was} par mois à ${now}. Vous perdez la différence d'un coup. Vous retrouvez la même somme en poche vers ${back}.${two ? ' Le salaire de votre partenaire compte aussi : vous atteignez donc la limite plus tôt.' : ''}`,
+  },
+  'zone.refund': {
+    en: `Rent refund lost`,
+    nl: `Huurteruggave weg`,
+    fr: `Remboursement de loyer perdu`,
+  },
+  'zoneTitle.refund': {
+    en: (z) => `Why the peak at ${z.from}?`,
+    nl: (z) => `Waarom de piek bij ${z.from}?`,
+    fr: (z) => `Pourquoi le pic à ${z.from} ?`,
+  },
+  'zoneBody.refund': {
+    en: (z, limit, two, back, sum) => `Each November the state gives tenants one month of rent back. It stops at once when the household's yearly income after contributions passes ${limit}. You lose ${sum} a year here, and are back to the same money in hand at about ${back}.${two ? ' Your partner\'s pay counts too.' : ''}`,
+    nl: (z, limit, two, back, sum) => `Elke november geeft de staat huurders één maand huur terug. Dat stopt in één keer als het jaarinkomen van het gezin na bijdragen boven ${limit} gaat. Je verliest hier ${sum} per jaar, en houdt rond ${back} weer evenveel over.${two ? ' Het loon van je partner telt mee.' : ''}`,
+    fr: (z, limit, two, back, sum) => `Chaque novembre, l'État rembourse un mois de loyer aux locataires. Cela s'arrête d'un coup quand le revenu annuel du foyer après cotisations dépasse ${limit}. Vous perdez ici ${sum} par an, et retrouvez la même somme en poche vers ${back}.${two ? ' Le salaire de votre partenaire compte aussi.' : ''}`,
+  },
+  'src.house': {
+    en: `OPEKA: housing benefit`,
+    nl: `OPEKA: huurtoelage`,
+    fr: `OPEKA : aide au logement`,
+  },
+  'src.child': {
+    en: `Child benefit 2026: amounts and examples`,
+    nl: `Kinderbijslag 2026: bedragen en voorbeelden`,
+    fr: `Allocation pour enfants 2026 : montants et exemples`,
+  },
+  'src.childScale': {
+    en: `OECD: benefits in Greece`,
+    nl: `OESO: uitkeringen in Griekenland`,
+    fr: `OCDE : prestations en Grèce`,
+  },
+  'src.refund': {
+    en: `Rent refund 2026: amounts and limits`,
+    nl: `Huurteruggave 2026: bedragen en grenzen`,
+    fr: `Remboursement de loyer 2026 : montants et limites`,
+  },
+  'src.gmi': {
+    en: `OECD: guaranteed minimum income`,
+    nl: `OESO: gegarandeerd minimuminkomen`,
+    fr: `OCDE : revenu minimum garanti`,
+  },
+  'gap.benClaim': {
+    en: `Benefits assume you applied for all of them, own no property, have little in the bank, have lived in Greece for at least five years, and support children under 18 who go to school. Different rules for large families, disability or foster children are left out.`,
+    nl: `De steun gaat ervan uit dat je alles hebt aangevraagd, geen vastgoed bezit, weinig op de bank hebt, minstens vijf jaar in Griekenland woont, en kinderen onder 18 hebt die naar school gaan. Aparte regels voor grote gezinnen, handicap of pleegkinderen tellen niet mee.`,
+    fr: `Les aides supposent que vous les avez toutes demandées, que vous n'avez pas de bien immobilier et peu d'argent en banque, que vous vivez en Grèce depuis au moins cinq ans, et que vos enfants ont moins de 18 ans et vont à l'école. Les règles propres aux familles nombreuses, au handicap ou aux enfants placés ne sont pas comptées.`,
+  },
+  'gap.benYear': {
+    en: `Benefits look at the income on your last tax return. We use this year's pay, so in real life you lose them one or two years after the raise. The housing benefit counts income after contributions, as OPEKA says. For child benefit we follow the OECD on this. For the rent refund we found no exact text and use the same income.`,
+    nl: `De steun kijkt naar het inkomen op je laatste belastingaangifte. Wij nemen het loon van dit jaar, dus in het echt verlies je de steun één of twee jaar na de opslag. De huurtoelage telt het inkomen na bijdragen, zegt OPEKA. Voor de kinderbijslag volgen we daarin de OESO. Voor de huurteruggave vonden we geen exacte tekst en nemen we hetzelfde inkomen.`,
+    fr: `Les aides regardent le revenu de votre dernière déclaration. Nous prenons la paie de cette année : en réalité, vous les perdez un ou deux ans après la hausse. L'aide au logement compte le revenu après cotisations, dit l'OPEKA. Pour l'allocation enfants, nous suivons l'OCDE sur ce point. Pour le remboursement de loyer, nous n'avons pas trouvé de texte exact et prenons le même revenu.`,
+  },
+  'gap.benRent': {
+    en: `The rents are our own round figures: <span class="num">€400</span> for one person, €450 for two, €500 for three, €600 for four and €50 per person more. Low is 30% less, high 40% more. Only the rent refund depends much on them.`,
+    nl: `De huurprijzen zijn onze eigen ronde cijfers: <span class="num">€ 400</span> voor één persoon, € 450 voor twee, € 500 voor drie, € 600 voor vier en € 50 per persoon meer. Laag is 30% minder, hoog 40% meer. Alleen de huurteruggave hangt er sterk van af.`,
+    fr: `Les loyers sont nos propres chiffres ronds : <span class="num">400 €</span> pour une personne, 450 € pour deux, 500 € pour trois, 600 € pour quatre et 50 € par personne en plus. Bas : 30% de moins. Élevé : 40% de plus. Seul le remboursement de loyer en dépend vraiment.`,
+  },
+  'gap.benGmi': {
+    en: `The guaranteed minimum income ignores 20% of pay in our calculation. That is the rule the OECD describes for 2024. The government announced 30% and higher amounts, but in December 2026 the old amounts were still paid. It is really fixed for six months at a time.`,
+    nl: `Het gegarandeerd minimuminkomen telt in onze berekening 20% van het loon niet mee. Dat is de regel die de OESO voor 2024 beschrijft. De regering kondigde 30% en hogere bedragen aan, maar in december 2026 golden de oude bedragen nog. In het echt ligt het telkens zes maanden vast.`,
+    fr: `Le revenu minimum garanti ignore 20% du salaire dans notre calcul. C'est la règle décrite par l'OCDE pour 2024. Le gouvernement a annoncé 30% et des montants plus élevés, mais en décembre 2026 les anciens montants étaient toujours versés. En réalité, il est fixé pour six mois à la fois.`,
+  },
+  'gap.benOut': {
+    en: `What a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
 };
+
+// The three steps of child benefit read the same.
+for (const k of ['zone', 'zoneTitle', 'zoneBody']) for (const n of [2, 3]) window.TAX_STRINGS[`${k}.child${n}`] = window.TAX_STRINGS[`${k}.child1`];

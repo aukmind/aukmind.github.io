@@ -9,12 +9,16 @@ window.TAX_STRINGS = {
   },
 
   // Inputs panel
-  coupleHint: {
-    en: `Living together. Nothing on this page depends on the household: there is no income tax and no joint return.`,
-    nl: `Samenwonend. Niets op deze pagina hangt af van het gezin: er is geen inkomstenbelasting en geen gezamenlijke aangifte.`,
-    fr: `En couple. Rien sur cette page ne dépend du foyer : il n'y a ni impôt sur le revenu ni déclaration commune.`,
+  'coupleHint': {
+    en: `Living together. There is no income tax and no joint return, so your partner's pay changes nothing here.`,
+    nl: `Samenwonend. Er is geen inkomstenbelasting en geen gezamenlijke aangifte, dus het loon van je partner verandert hier niets.`,
+    fr: `En couple. Il n'y a ni impôt sur le revenu ni déclaration commune : le salaire de votre partenaire ne change rien ici.`,
   },
-  includePa: { en: `Count benefits`, nl: `Uitkeringen meetellen`, fr: `Compter les prestations` },
+  'includePa': {
+    en: `Count Nafis extra pay (Emiratis in private jobs)`,
+    nl: `Nafis-extra's meetellen (Emirati's in de privésector)`,
+    fr: `Compter le complément Nafis (Émiriens du privé)`,
+  },
   region: { en: `You are`, nl: `Jij bent`, fr: `Vous êtes` },
   'region.expat': { en: `Expat`, nl: `Expat`, fr: `Expatrié` },
   'region.nat': { en: `Emirati, hired since Oct 2023`, nl: `Emirati, sinds okt. 2023`, fr: `Émirien, depuis oct. 2023` },
@@ -205,9 +209,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `There is no income tax, so being a couple changes nothing. What each partner pays depends only on their own pay and on whether they are an Emirati or an expat.`,
-    nl: `Er is geen inkomstenbelasting, dus samenwonen verandert niets. Wat elke partner betaalt, hangt enkel af van het eigen loon en of die Emirati of expat is.`,
-    fr: `Il n'y a pas d'impôt sur le revenu, donc être en couple ne change rien. Ce que paie chacun dépend seulement de sa propre paie et du fait d'être émirien ou expatrié.`,
+    en: `There is no income tax, so being a couple changes almost nothing. What each partner pays depends only on their own pay and on whether they are an Emirati or an expat. One exception: without a secondary school diploma, Nafis pays more if you are married or have children.`,
+    nl: `Er is geen inkomstenbelasting, dus samenwonen verandert bijna niets. Wat elke partner betaalt, hangt enkel af van het eigen loon en of die Emirati of expat is. Eén uitzondering: zonder diploma secundair betaalt Nafis meer als je getrouwd bent of kinderen hebt.`,
+    fr: `Il n'y a pas d'impôt sur le revenu, donc être en couple ne change presque rien. Ce que paie chacun dépend seulement de sa propre paie et du fait d'être émirien ou expatrié. Une exception : sans diplôme du secondaire, Nafis paie plus si vous êtes marié ou avez des enfants.`,
   },
   'tip.reg': {
     en: `Only Emiratis pay into the federal pension fund (GPSSA). If your first job started on or after 31 October 2023, Federal Decree-Law 57 of 2023 applies: you pay 11% and your employer 15%. If you were insured before, the 1999 law still applies: you pay 5%, your employer 15%, and less of your pay counts. Expats have no pension: instead they get a lump sum when they leave the job (end-of-service gratuity). People from other Gulf countries pay into their own country's scheme. Abu Dhabi has its own fund.`,
@@ -258,9 +262,9 @@ window.TAX_STRINGS = {
     fr: `Il n'y a pas de TVA sur les loyers d'habitation, ni sur les soins de base et l'enseignement. La TVA que vous payez vraiment est donc souvent plus basse. Dubaï ajoute aussi une taxe de 5% au loyer des locataires expatriés (housing fee), non comptée ici.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. That's your gross, minus your pension contribution, minus the unemployment insurance.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Dat is je bruto, min je pensioenbijdrage, min de werkloosheidsverzekering.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est votre brut, moins votre cotisation retraite, moins l'assurance chômage.`,
+    en: calc => `What lands in your bank account over the year${calc}. That's your gross, minus your pension contribution, minus the unemployment insurance, plus Nafis if you get it and count it.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Dat is je bruto, min je pensioenbijdrage, min de werkloosheidsverzekering, plus Nafis als je dat krijgt en meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. C'est votre brut, moins votre cotisation retraite, moins l'assurance chômage, plus Nafis si vous y avez droit et le comptez.`,
   },
 
   // Rules used
@@ -313,46 +317,46 @@ window.TAX_STRINGS = {
     ] },
   },
   'ref.vat': {
-    en: { h: `5 · VAT on spending`, li: [
+    en: { h: `6 · VAT on spending`, li: [
       `Usual rate <span class="num">5%</span> since 2018. We count it on all your take-home pay, as if you spent it all. Move the slider to try other rates.`,
       `How much of a price is VAT: price × r / (100 + r). At 5% that's 5 / 105 = <span class="num">4.76%</span> of what you pay.`,
     ] },
-    nl: { h: `5 · Btw op uitgaven`, li: [
+    nl: { h: `6 · Btw op uitgaven`, li: [
       `Gewoon tarief <span class="num">5%</span> sinds 2018. We rekenen het op je hele nettoloon, alsof je alles uitgeeft. Verschuif de regelaar om andere tarieven te proberen.`,
       `Hoeveel van een prijs btw is: prijs × r / (100 + r). Bij 5% is dat 5 / 105 = <span class="num">4,76%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `5 · TVA sur les dépenses`, li: [
+    fr: { h: `6 · TVA sur les dépenses`, li: [
       `Taux habituel <span class="num">5%</span> depuis 2018. On l'applique à tout votre salaire net, comme si vous dépensiez tout. Déplacez le curseur pour essayer d'autres taux.`,
       `La part de TVA dans un prix : prix × r / (100 + r). À 5%, cela fait 5 / 105 = <span class="num">4,76%</span> de ce que vous payez.`,
     ] },
   },
   'ref.fl': {
-    en: { h: `6 · Freelancers`, li: [
+    en: { h: `7 · Freelancers`, li: [
       `Turnover up to <span class="num">AED 1 million</span> a year: no tax. Above: <span class="num">9%</span> on profit over <span class="num">AED 375,000</span>.`,
       `Small business relief: no tax up to <span class="num">AED 3 million</span> of turnover, for tax years ending by 31 December 2029. You ask for it on your return.`,
       `No compulsory pension or unemployment insurance. You charge VAT once your turnover passes AED 375,000 a year. Your clients pay it on top.`,
     ] },
-    nl: { h: `6 · Zelfstandigen`, li: [
+    nl: { h: `7 · Zelfstandigen`, li: [
       `Omzet tot <span class="num">AED 1 miljoen</span> per jaar: geen belasting. Daarboven: <span class="num">9%</span> op de winst boven <span class="num">AED 375.000</span>.`,
       `Vrijstelling voor kleine ondernemingen: geen belasting tot <span class="num">AED 3 miljoen</span> omzet, voor belastingjaren die eindigen tot en met 31 december 2029. Je vraagt ze aan op je aangifte.`,
       `Geen verplicht pensioen of werkloosheidsverzekering. Je rekent btw aan zodra je omzet boven AED 375.000 per jaar komt. Je klanten betalen die bovenop.`,
     ] },
-    fr: { h: `6 · Indépendants`, li: [
+    fr: { h: `7 · Indépendants`, li: [
       `Chiffre d'affaires jusqu'à <span class="num">1 million d'AED</span> par an : pas d'impôt. Au-delà : <span class="num">9%</span> sur le bénéfice au-dessus de <span class="num">375 000 AED</span>.`,
       `Allègement pour petites entreprises : pas d'impôt jusqu'à <span class="num">3 millions d'AED</span> de chiffre d'affaires, pour les exercices clos jusqu'au 31 décembre 2029. Vous le demandez dans votre déclaration.`,
       `Pas de retraite ni d'assurance chômage obligatoires. Vous facturez la TVA dès que votre chiffre d'affaires dépasse 375 000 AED par an. Vos clients la paient en plus.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Public offices`, li: [
+    en: { h: `8 · Public offices`, li: [
       `Federal undersecretary <span class="num">AED 131,250</span> a month, assistant undersecretary <span class="num">AED 107,000</span>, extras included (2012 pay table). FNC member <span class="num">AED 50,000</span> (press report, 2015). Ministers: not published.`,
       `No income tax. Civil servants pay 11% into their pension, FNC members AED 2,000 a month.`,
     ] },
-    nl: { h: `7 · Openbare ambten`, li: [
+    nl: { h: `8 · Openbare ambten`, li: [
       `Federale ondersecretaris <span class="num">AED 131.250</span> per maand, adjunct-ondersecretaris <span class="num">AED 107.000</span>, extra's inbegrepen (loontabel van 2012). Lid FNC <span class="num">AED 50.000</span> (persbericht, 2015). Ministers: niet bekendgemaakt.`,
       `Geen inkomstenbelasting. Ambtenaren betalen 11% aan hun pensioen, FNC-leden AED 2.000 per maand.`,
     ] },
-    fr: { h: `7 · Fonctions publiques`, li: [
+    fr: { h: `8 · Fonctions publiques`, li: [
       `Sous-secrétaire fédéral <span class="num">131 250 AED</span> par mois, sous-secrétaire adjoint <span class="num">107 000 AED</span>, primes comprises (grille de 2012). Membre du CNF <span class="num">50 000 AED</span> (presse, 2015). Ministres : non publié.`,
       `Pas d'impôt sur le revenu. Les fonctionnaires versent 11% à leur retraite, les membres du CNF 2 000 AED par mois.`,
     ] },
@@ -360,15 +364,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `The lump sum expats get from their employer when they leave (end-of-service gratuity), the health insurance Dubai employers must pay, and visa and work permit fees.`,
-      `Nafis, the government's extra pay for Emiratis in the private sector who earn AED 6,000 to 20,000 a month. Since September 2026 new members get AED 4,000 to 6,000 a month depending on their diploma, plus AED 600 per child. Below secondary school it can be AED 3,000. The pension rules of Abu Dhabi (ADPF) and of Sharjah's private sector. Dubai's 5% fee on expat rent.`,
+      `Federal social welfare for Emirati families with a low income, and the help with housing, food, fuel and power that comes with it. The other Nafis payments, for wives of Emiratis and children of Emirati mothers. The pension rules of Abu Dhabi (ADPF) and of Sharjah's private sector. Dubai's 5% fee on expat rent.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Het eenmalige bedrag dat expats van hun werkgever krijgen als ze vertrekken (eindeloonvergoeding), de ziekteverzekering die werkgevers in Dubai moeten betalen, en kosten voor visum en werkvergunning.`,
-      `Nafis, het extra loon van de overheid voor Emirati's in de privésector die AED 6.000 tot 20.000 per maand verdienen. Sinds september 2026 krijgen nieuwe leden AED 4.000 tot 6.000 per maand volgens hun diploma, plus AED 600 per kind. Zonder diploma secundair kan het AED 3.000 zijn. De pensioenregels van Abu Dhabi (ADPF) en van de privésector in Sharjah. De heffing van 5% op expat-huur in Dubai.`,
+      `De federale bijstand voor Emirati-gezinnen met een laag inkomen, en de hulp voor wonen, eten, brandstof en stroom die erbij hoort. De andere Nafis-betalingen, voor echtgenotes van Emirati's en kinderen van Emirati-moeders. De pensioenregels van Abu Dhabi (ADPF) en van de privésector in Sharjah. De heffing van 5% op expat-huur in Dubai.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `La somme que les expatriés reçoivent de leur employeur en partant (indemnité de fin de service), l'assurance santé que les employeurs de Dubaï doivent payer, et les frais de visa et de permis de travail.`,
-      `Nafis, le complément versé par l'État aux Émiriens du privé qui gagnent 6 000 à 20 000 AED par mois. Depuis septembre 2026, les nouveaux inscrits reçoivent 4 000 à 6 000 AED par mois selon leur diplôme, plus 600 AED par enfant. Sans diplôme du secondaire, cela peut être 3 000 AED. Les règles de retraite d'Abou Dhabi (ADPF) et du privé à Charjah. La taxe de 5% sur le loyer des expatriés à Dubaï.`,
+      `L'aide sociale fédérale aux familles émiriennes à bas revenu, et l'aide au logement, à l'alimentation, au carburant et à l'électricité qui va avec. Les autres versements Nafis, pour les épouses d'Émiriens et les enfants de mères émiriennes. Les règles de retraite d'Abou Dhabi (ADPF) et du privé à Charjah. La taxe de 5% sur le loyer des expatriés à Dubaï.`,
     ] },
   },
 
@@ -452,8 +456,177 @@ window.TAX_STRINGS = {
     fr: `On ne sait pas ce que gagnent les ministres : ils ne sont donc pas montrés.`,
   },
   'gap.notIncl': {
-    en: `Left out: the lump sum expats get when they leave, health insurance, visa fees, Nafis extra pay, other emirates' pension rules and Dubai's housing fee. See "What's not included".`,
-    nl: `Niet meegerekend: het eenmalige bedrag dat expats krijgen als ze vertrekken, ziekteverzekering, visumkosten, Nafis-extra's, pensioenregels van andere emiraten en de woonheffing van Dubai. Zie "Wat niet is meegerekend".`,
-    fr: `Non comptés : la somme que les expatriés reçoivent en partant, l'assurance maladie, les frais de visa, les compléments Nafis, les règles de retraite des autres émirats et la taxe de logement de Dubaï. Voir « Ce qui n'est pas inclus ».`,
+    en: `Left out: the lump sum expats get when they leave, health insurance, visa fees, federal social welfare, other emirates' pension rules and Dubai's housing fee. See "What's not included".`,
+    nl: `Niet meegerekend: het eenmalige bedrag dat expats krijgen als ze vertrekken, ziekteverzekering, visumkosten, de federale bijstand, pensioenregels van andere emiraten en de woonheffing van Dubai. Zie "Wat niet is meegerekend".`,
+    fr: `Non comptés : la somme que les expatriés reçoivent en partant, l'assurance maladie, les frais de visa, l'aide sociale fédérale, les règles de retraite des autres émirats et la taxe de logement de Dubaï. Voir « Ce qui n'est pas inclus ».`,
+  },
+
+  // Nafis
+  'comp.naf': {
+    en: `Nafis support`,
+    nl: `Nafis-steun`,
+    fr: `Aide Nafis`,
+  },
+  'nafReceived': {
+    en: `+ Nafis, paid by the government`,
+    nl: `+ Nafis, betaald door de overheid`,
+    fr: `+ Nafis, versé par l'État`,
+  },
+  'nafLost': {
+    en: `Nafis support lost`,
+    nl: `Verloren Nafis-steun`,
+    fr: `Aide Nafis perdue`,
+  },
+  'rentLevel': {
+    en: `Your highest diploma`,
+    nl: `Je hoogste diploma`,
+    fr: `Votre plus haut diplôme`,
+  },
+  'rent.below': {
+    en: `Less`,
+    nl: `Lager`,
+    fr: `Moins`,
+  },
+  'rent.secondary': {
+    en: `Secondary`,
+    nl: `Secundair`,
+    fr: `Secondaire`,
+  },
+  'rent.diploma': {
+    en: `Diploma`,
+    nl: `Diploma`,
+    fr: `Diplôme`,
+  },
+  'rent.bachelor': {
+    en: `Bachelor`,
+    nl: `Bachelor`,
+    fr: `Licence`,
+  },
+  'tip.paToggle': {
+    en: (from, to) => `Nafis is extra pay from the government for Emiratis who work for a private company or a bank. You register for it, and your pay has to be ${from} to ${to} a month. It is not for expats, government staff or freelancers, so this switch changes nothing for them.`,
+    nl: (from, to) => `Nafis is extra loon van de overheid voor Emirati's die bij een privébedrijf of een bank werken. Je schrijft je ervoor in, en je loon moet tussen ${from} en ${to} per maand liggen. Het is niet voor expats, overheidspersoneel of zelfstandigen, dus voor hen verandert deze schakelaar niets.`,
+    fr: (from, to) => `Nafis est un complément de salaire versé par l'État aux Émiriens qui travaillent dans une entreprise privée ou une banque. Il faut s'inscrire, et gagner de ${from} à ${to} par mois. Ce n'est pas pour les expatriés, les agents publics ou les indépendants : pour eux, ce bouton ne change rien.`,
+  },
+  'tip.rent': {
+    en: `Only used for Nafis: your diploma sets the extra pay. "Diploma" means a college diploma below a bachelor's degree. Without a secondary school diploma you get AED 4,000 if you are married or have children, and AED 3,000 if not. The most you can get per month:`,
+    nl: `Enkel gebruikt voor Nafis: je diploma bepaalt het extra loon. "Diploma" is een hoger diploma onder een bachelor. Zonder diploma secundair krijg je AED 4.000 als je getrouwd bent of kinderen hebt, en anders AED 3.000. Het hoogste bedrag per maand:`,
+    fr: `Utilisé seulement pour Nafis : votre diplôme fixe le complément. « Diplôme » désigne un diplôme supérieur en dessous de la licence. Sans diplôme du secondaire, vous touchez 4 000 AED si vous êtes marié ou avez des enfants, 3 000 AED sinon. Le maximum par mois :`,
+  },
+  'tip.naf': {
+    en: (from, to, child, kidsTo) => `Three payments for Emiratis in private jobs. With pay of ${from} to ${to} a month, you get extra pay set by your diploma, and the government pays your own pension contribution. With pay up to ${kidsTo}, you also get ${child} a month per child. Above each limit, the payment stops all at once.`,
+    nl: (from, to, child, kidsTo) => `Drie betalingen voor Emirati's in de privésector. Met een loon van ${from} tot ${to} per maand krijg je extra loon volgens je diploma, en betaalt de overheid jouw eigen pensioenbijdrage. Met een loon tot ${kidsTo} krijg je ook ${child} per maand per kind. Boven elke grens stopt de betaling in één keer.`,
+    fr: (from, to, child, kidsTo) => `Trois versements pour les Émiriens du privé. Avec un salaire de ${from} à ${to} par mois, vous touchez un complément selon votre diplôme, et l'État paie votre propre cotisation retraite. Avec un salaire jusqu'à ${kidsTo}, vous touchez aussi ${child} par mois et par enfant. Au-delà de chaque limite, le versement s'arrête d'un coup.`,
+  },
+  'tip.nafPay': {
+    en: `Extra pay for your diploma`,
+    nl: `Extra loon voor je diploma`,
+    fr: `Complément selon votre diplôme`,
+  },
+  'tip.nafOwn': {
+    en: `Your pension contribution, paid for you`,
+    nl: `Jouw pensioenbijdrage, voor jou betaald`,
+    fr: `Votre cotisation retraite, payée pour vous`,
+  },
+  'tip.nafChild': {
+    en: `Child allowance`,
+    nl: `Kinderbijslag`,
+    fr: `Allocation pour enfants`,
+  },
+  'zone.nafStart': {
+    en: `Nafis starts`,
+    nl: `Nafis begint`,
+    fr: `Début de Nafis`,
+  },
+  'zoneTitle.nafStart': {
+    en: z => `Why does it drop at ${z.from}?`,
+    nl: z => `Waarom daalt het bij ${z.from}?`,
+    fr: z => `Pourquoi la baisse à ${z.from} ?`,
+  },
+  'zoneBody.nafStart': {
+    en: (z, amt, from) => `Emiratis in private jobs get Nafis support from the government once they earn ${from} a month. With your choices that is ${amt} a month, all at once. Below ${from} there is nothing: that is also the lowest pay allowed for Emiratis in private jobs.`,
+    nl: (z, amt, from) => `Emirati's in de privésector krijgen Nafis-steun van de overheid zodra ze ${from} per maand verdienen. Met jouw keuzes is dat ${amt} per maand, in één keer. Onder ${from} is er niets: dat is ook het laagste loon dat mag voor Emirati's in de privésector.`,
+    fr: (z, amt, from) => `Les Émiriens du privé touchent l'aide Nafis de l'État dès qu'ils gagnent ${from} par mois. Avec vos choix, cela fait ${amt} par mois, d'un coup. Sous ${from}, il n'y a rien : c'est aussi le salaire le plus bas autorisé pour les Émiriens du privé.`,
+  },
+  'zone.nafEnd': {
+    en: `Nafis stops`,
+    nl: `Nafis stopt`,
+    fr: `Fin de Nafis`,
+  },
+  'zoneTitle.nafEnd': {
+    en: z => `Why does a raise past ${z.from} cost so much?`,
+    nl: z => `Waarom kost opslag boven ${z.from} zoveel?`,
+    fr: z => `Pourquoi une hausse au-delà de ${z.from} coûte-t-elle si cher ?`,
+  },
+  'zoneBody.nafEnd': {
+    en: (z, pay, own, to, gov) => `Nafis is only for pay up to ${to} a month. One dirham more and you lose ${pay} a month of extra pay. You also start to pay your own pension contribution, ${own} a month, which Nafis paid until then. So you take home much less than before the raise.${gov ? ` Your employer pays more too: the government stops paying its ${gov} a month of the employer\'s contribution.` : ''}`,
+    nl: (z, pay, own, to, gov) => `Nafis is enkel voor een loon tot ${to} per maand. Eén dirham meer en je verliest ${pay} per maand aan extra loon. Je betaalt dan ook zelf je pensioenbijdrage, ${own} per maand, die Nafis tot dan betaalde. Je houdt dus veel minder over dan voor de opslag.${gov ? ` Ook je werkgever betaalt meer: de overheid stopt met haar ${gov} per maand voor de werkgeversbijdrage.` : ''}`,
+    fr: (z, pay, own, to, gov) => `Nafis ne vaut que pour un salaire jusqu'à ${to} par mois. Un dirham de plus et vous perdez ${pay} de complément par mois. Vous payez aussi désormais votre propre cotisation retraite, ${own} par mois, que Nafis payait jusque-là. Il vous reste donc bien moins qu'avant la hausse.${gov ? ` Votre employeur paie plus aussi : l\'État cesse de payer ses ${gov} par mois de la cotisation patronale.` : ''}`,
+  },
+  'zone.nafKids': {
+    en: `Child allowance stops`,
+    nl: `Kinderbijslag stopt`,
+    fr: `Fin de l'allocation`,
+  },
+  'zoneTitle.nafKids': {
+    en: z => `Why the jump at ${z.from}?`,
+    nl: z => `Waarom de sprong bij ${z.from}?`,
+    fr: z => `Pourquoi le saut à ${z.from} ?`,
+  },
+  'zoneBody.nafKids': {
+    en: (z, amt, to, n) => `The Nafis child allowance is only paid up to a salary of ${to} a month. One dirham more and it is all gone: ${amt} a month for ${n === 1 ? 'your child' : `your ${n} children`}.`,
+    nl: (z, amt, to, n) => `De kinderbijslag van Nafis wordt alleen betaald tot een loon van ${to} per maand. Eén dirham meer en alles is weg: ${amt} per maand voor ${n === 1 ? 'je kind' : `je ${n} kinderen`}.`,
+    fr: (z, amt, to, n) => `L'allocation pour enfants de Nafis n'est versée que jusqu'à un salaire de ${to} par mois. Un dirham de plus et tout disparaît : ${amt} par mois pour ${n === 1 ? 'votre enfant' : `vos ${n} enfants`}.`,
+  },
+  'ref.nafis': {
+    en: { h: `5 · Nafis, Emiratis in private jobs`, li: [
+      `Pay of <span class="num">AED 6,000</span> to <span class="num">AED 20,000</span> a month: up to AED 6,000 a month extra with a bachelor's degree, AED 5,000 with a diploma, AED 4,000 with secondary school. Below that, AED 4,000 with a partner or children, AED 3,000 without.`,
+      `In the same pay range, the government also pays your own pension contribution.`,
+      `Children: <span class="num">AED 600</span> a month each, with pay up to <span class="num">AED 50,000</span>.`,
+    ] },
+    nl: { h: `5 · Nafis, Emirati's in de privésector`, li: [
+      `Loon van <span class="num">AED 6.000</span> tot <span class="num">AED 20.000</span> per maand: tot AED 6.000 per maand extra met een bachelor, AED 5.000 met een diploma, AED 4.000 met secundair onderwijs. Daaronder AED 4.000 met een partner of kinderen, AED 3.000 zonder.`,
+      `Bij hetzelfde loon betaalt de overheid ook jouw eigen pensioenbijdrage.`,
+      `Kinderen: <span class="num">AED 600</span> per maand per kind, met een loon tot <span class="num">AED 50.000</span>.`,
+    ] },
+    fr: { h: `5 · Nafis, Émiriens du privé`, li: [
+      `Salaire de <span class="num">6 000 AED</span> à <span class="num">20 000 AED</span> par mois : jusqu'à 6 000 AED de plus par mois avec une licence, 5 000 AED avec un diplôme, 4 000 AED avec le secondaire. En dessous, 4 000 AED avec un partenaire ou des enfants, 3 000 AED sinon.`,
+      `Dans la même fourchette, l'État paie aussi votre propre cotisation retraite.`,
+      `Enfants : <span class="num">600 AED</span> par mois chacun, avec un salaire jusqu'à <span class="num">50 000 AED</span>.`,
+    ] },
+  },
+  'src.nafisGn': {
+    en: `Gulf News: Nafis amounts and limits from September 2026`,
+    nl: `Gulf News: Nafis-bedragen en grenzen vanaf september 2026`,
+    fr: `Gulf News : montants et limites Nafis depuis septembre 2026`,
+  },
+  'src.nafisKids': {
+    en: `Gulf News: Nafis child allowance`,
+    nl: `Gulf News: Nafis-kinderbijslag`,
+    fr: `Gulf News : allocation pour enfants Nafis`,
+  },
+  'src.welfare': {
+    en: `Ministry of Community Empowerment: social welfare`,
+    nl: `Ministerie van Community Empowerment: bijstand`,
+    fr: `Ministère de l'Autonomisation communautaire : aide sociale`,
+  },
+  'gap.nafis': {
+    en: `Nafis amounts are the most a new member can get since September 2026. The official wording is "up to", and nobody publishes when you get less. The amounts come from the press. We count your own pension contribution as paid in full from AED 6,000 to 20,000. We found no source for how many years that lasts.`,
+    nl: `De Nafis-bedragen zijn het hoogste wat een nieuw lid sinds september 2026 kan krijgen. Officieel staat er "tot", en nergens staat wanneer je minder krijgt. De bedragen komen uit de pers. We tellen je eigen pensioenbijdrage als volledig betaald van AED 6.000 tot 20.000. Hoeveel jaar dat duurt, vonden we niet.`,
+    fr: `Les montants Nafis sont le maximum pour un nouvel inscrit depuis septembre 2026. Le texte officiel dit « jusqu'à », et rien ne dit quand on touche moins. Les montants viennent de la presse. Nous comptons votre cotisation retraite comme payée en entier de 6 000 à 20 000 AED. Nous n'avons pas trouvé combien d'années cela dure.`,
+  },
+  'gap.nafisKids': {
+    en: `The Nafis child allowance is counted for every child. It isn't paid if your partner works for the government. A mother married to an Emirati only gets it if her husband has died or can't earn. The AED 50,000 limit comes from one newspaper.`,
+    nl: `De Nafis-kinderbijslag telt hier voor elk kind. Ze wordt niet betaald als je partner bij de overheid werkt. Een moeder die met een Emirati getrouwd is, krijgt ze alleen als haar man overleden is of niets kan verdienen. De grens van AED 50.000 komt uit één krant.`,
+    fr: `L'allocation Nafis est comptée pour chaque enfant. Elle n'est pas versée si votre partenaire travaille pour l'État. Une mère mariée à un Émirien ne la touche que si son mari est décédé ou ne peut pas gagner sa vie. La limite de 50 000 AED vient d'un seul journal.`,
+  },
+  'gap.nafisOld': {
+    en: `People who joined Nafis before mid-August 2026 keep more for a while: their extra pay drops by AED 500 every six months until it reaches the new amount. With pay of AED 20,000 to 30,000 it drops to zero the same way. We show the new rules.`,
+    nl: `Wie voor half augustus 2026 bij Nafis kwam, houdt een tijd meer: het extra loon daalt elke zes maanden met AED 500 tot het nieuwe bedrag. Met een loon van AED 20.000 tot 30.000 daalt het op dezelfde manier tot nul. We tonen de nieuwe regels.`,
+    fr: `Les inscrits à Nafis avant la mi-août 2026 gardent plus pendant un temps : leur complément baisse de 500 AED tous les six mois jusqu'au nouveau montant. Avec un salaire de 20 000 à 30 000 AED, il baisse de la même façon jusqu'à zéro. Nous montrons les nouvelles règles.`,
+  },
+  'gap.welfare': {
+    en: `Federal social welfare is not counted. It is for Emirati families whose income is under a line of AED 5,000 to 13,000 a month for the head of the family, depending on age, plus AED 3,500 for a wife, AED 2,400 for the first child and less for the next ones. It is at least AED 800 a month. It probably tops the family up to that line, so below it a raise could bring you almost nothing. We found that rule spelled out only for Abu Dhabi, and we don't know if Nafis counts as income, so we left it out.`,
+    nl: `De federale bijstand is niet meegeteld. Die is voor Emirati-gezinnen met een inkomen onder een grens van AED 5.000 tot 13.000 per maand voor het gezinshoofd, volgens leeftijd, plus AED 3.500 voor een echtgenote, AED 2.400 voor het eerste kind en minder voor de volgende. Het is minstens AED 800 per maand. Waarschijnlijk vult ze het gezin aan tot die grens, dus daaronder kan opslag je bijna niets opleveren. We vonden die regel enkel voor Abu Dhabi uitgeschreven, en we weten niet of Nafis als inkomen telt. Daarom lieten we ze weg.`,
+    fr: `L'aide sociale fédérale n'est pas comptée. Elle s'adresse aux familles émiriennes dont le revenu est sous un seuil de 5 000 à 13 000 AED par mois pour le chef de famille, selon l'âge, plus 3 500 AED pour une épouse, 2 400 AED pour le premier enfant et moins pour les suivants. Elle est d'au moins 800 AED par mois. Elle complète sans doute le revenu jusqu'à ce seuil : en dessous, une hausse pourrait donc ne presque rien vous rapporter. Nous n'avons trouvé cette règle écrite que pour Abou Dhabi, et nous ne savons pas si Nafis compte comme revenu. Nous l'avons donc laissée de côté.`,
   },
 };

@@ -19,6 +19,12 @@ window.TAX_STRINGS = {
   'region.none': { en: `Standard`, nl: `Standaard`, fr: `Standard` },
   'region.lone': { en: `Single parent (150% relief)`, nl: `Alleenstaande ouder (150% korting)`, fr: `Parent isolé (abattement 150%)` },
   vatStandard: { en: `(Ukraine's standard rate is 20%)`, nl: `(het Oekraïense normale tarief is 20%)`, fr: `(le taux normal ukrainien est de 20%)` },
+  'opt.bsd': { en: `Count basic social assistance`, nl: `Sociale basissteun meetellen`, fr: `Compter l'aide sociale de base` },
+  rentLevel: { en: `Housing subsidy, by utility bills`, nl: `Woonsubsidie, volgens energiekosten`, fr: `Aide au logement, selon les charges` },
+  'rent.none': { en: `None`, nl: `Geen`, fr: `Aucune` },
+  'rent.low': { en: `Low`, nl: `Laag`, fr: `Basses` },
+  'rent.mid': { en: `Average`, nl: `Gemiddeld`, fr: `Moyennes` },
+  'rent.high': { en: `High`, nl: `Hoog`, fr: `Élevées` },
 
   // Minister mode
   ministerOn: { en: `💼 I AM A MINISTER`, nl: `💼 IK BEN MINISTER`, fr: `💼 JE SUIS MINISTRE` },
@@ -103,6 +109,28 @@ window.TAX_STRINGS = {
   'src.pol.naftogaz': { en: `TSN: Koretskyi's declaration`, nl: `TSN: aangifte van Koretskyj`, fr: `TSN : déclaration de Koretskyi` },
   chartTitle: { en: `Tax and buying power at each salary level`, nl: `Belasting en koopkracht per loonniveau`, fr: `Prélèvements et pouvoir d'achat à chaque niveau de salaire` },
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
+  'zone.bsd': { en: `Assistance shrinks`, nl: `Steun krimpt`, fr: `L'aide diminue` },
+  'zoneTitle.bsd': {
+    en: z => `Why does work bring in nothing up to ${z.to}?`,
+    nl: z => `Waarom levert werken niets op tot ${z.to}?`,
+    fr: z => `Pourquoi travailler ne rapporte-t-il rien jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.bsd': {
+    en: (z, need, two, full, min, more) => `Basic social assistance tops your household up to ${need} a month. It counts all pay after tax, from the first hryvnia${two ? ', your partner\'s too' : ''}. So each hryvnia you take home takes one off the aid, and your household has the same ${need} whatever you earn here.${full ? ` That includes a full-time job at the minimum wage of ${min}.` : ''} Past ${z.to}${z.per} the aid is gone${more ? ', and only the housing subsidy is left to lose' : ' and you keep your raises again'}.`,
+    nl: (z, need, two, full, min, more) => `De sociale basissteun vult het inkomen van je gezin aan tot ${need} per maand. Al het loon na belasting telt mee, vanaf de eerste hryvnja${two ? ', ook dat van je partner' : ''}. Elke hryvnja die je overhoudt, gaat dus van de steun af, en je gezin heeft dezelfde ${need}, wat je hier ook verdient.${full ? ` Dat geldt ook voor een voltijdse baan aan het minimumloon van ${min}.` : ''} Voorbij ${z.to}${z.per} is de steun weg${more ? ', en valt alleen de woonsubsidie nog te verliezen' : ' en hou je je opslag weer'}.`,
+    fr: (z, need, two, full, min, more) => `L'aide sociale de base complète les revenus de votre foyer jusqu'à ${need} par mois. Elle compte toute la paie après impôts, dès la première hryvnia${two ? ', celle de votre partenaire aussi' : ''}. Chaque hryvnia nette retire donc une hryvnia d'aide, et votre foyer a les mêmes ${need}, quelle que soit votre paie ici.${full ? ` Cela vaut aussi pour un temps plein au salaire minimum de ${min}.` : ''} Au-delà de ${z.to}${z.per}, l'aide a disparu${more ? ', et il ne reste que l\'aide au logement à perdre' : ' et vous gardez de nouveau vos hausses'}.`,
+  },
+  'zone.sub': { en: `Housing subsidy shrinks`, nl: `Woonsubsidie krimpt`, fr: `L'aide au logement diminue` },
+  'zoneTitle.sub': {
+    en: z => `Why does a raise cost more up to ${z.to}?`,
+    nl: z => `Waarom kost opslag meer tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse coûte-t-elle plus jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.sub': {
+    en: (z, bill, after, two) => `The housing subsidy pays the part of your utility bills above your own share. We assume bills of ${bill} a month. Your share is a percentage of household pay after tax, and that percentage itself goes up as you earn more. So you lose twice, and more with every raise.${after ? ' Here basic social assistance has just ended, so only the subsidy is left to lose.' : ''}${two ? ' Your partner\'s pay counts too.' : ''} Past ${z.to}${z.per} your share covers the whole bill and the subsidy is gone.`,
+    nl: (z, bill, after, two) => `De woonsubsidie betaalt het deel van je energie- en waterkosten boven je eigen aandeel. We rekenen met ${bill} kosten per maand. Je aandeel is een percentage van het gezinsloon na belasting, en dat percentage stijgt zelf ook als je meer verdient. Je verliest dus dubbel, en meer bij elke opslag.${after ? ' De sociale basissteun is hier net gestopt, dus alleen de subsidie valt nog te verliezen.' : ''}${two ? ' Het loon van je partner telt ook mee.' : ''} Voorbij ${z.to}${z.per} dekt je aandeel de hele rekening en is de subsidie weg.`,
+    fr: (z, bill, after, two) => `L'aide au logement paie la partie de vos charges (énergie, eau) au-dessus de votre propre part. On suppose ${bill} de charges par mois. Votre part est un pourcentage de la paie du foyer après impôts, et ce pourcentage monte lui aussi quand vous gagnez plus. Vous perdez donc deux fois, et davantage à chaque hausse.${after ? ' L\'aide sociale de base vient de s\'arrêter ici : il ne reste que l\'aide au logement à perdre.' : ''}${two ? ' La paie de votre partenaire compte aussi.' : ''} Au-delà de ${z.to}${z.per}, votre part couvre toute la facture et l'aide a disparu.`,
+  },
   'zone.psp': { en: `Tax relief lost`, nl: `Belastingkorting weg`, fr: `Abattement perdu` },
   'zoneTitle.psp': { en: (z, lim) => `Why the peak at ${lim}?`, nl: (z, lim) => `Waarom de piek bij ${lim}?`, fr: (z, lim) => `Pourquoi le pic à ${lim} ?` },
   'zoneBody.psp': {
@@ -164,14 +192,14 @@ window.TAX_STRINGS = {
     fr: (k, m) => `Un impôt en plus pour la guerre. ${k === 'g3' ? `Le groupe 3 paie 1% du chiffre d'affaires` : `Le groupe 2 paie un montant fixe de ${m} par mois (10% du salaire minimum)`}, et non les 5% des salariés.`,
   },
   'f.tip.joint': {
-    en: `Your partner changes nothing: these taxes only look at your own business. The tax social benefit for children only exists for wages.`,
-    nl: `Je partner verandert niets: deze belastingen kijken alleen naar je eigen zaak. De sociale belastingkorting voor kinderen bestaat alleen voor lonen.`,
-    fr: `Votre conjoint ne change rien : ces impôts ne regardent que votre propre activité. L'abattement social pour enfants n'existe que pour les salaires.`,
+    en: `Your partner changes nothing about these taxes: they only look at your own business. The tax social benefit for children only exists for wages.`,
+    nl: `Je partner verandert niets aan deze belastingen: ze kijken alleen naar je eigen zaak. De sociale belastingkorting voor kinderen bestaat alleen voor lonen.`,
+    fr: `Votre conjoint ne change rien à ces impôts : ils ne regardent que votre propre activité. L'abattement social pour enfants n'existe que pour les salaires.`,
   },
   'f.tip.net': {
-    en: `Your turnover − the social contribution − the single tax − the military levy.`,
-    nl: `Je omzet − de sociale bijdrage − de enige belasting − de militaire heffing.`,
-    fr: `Votre chiffre d'affaires − la cotisation sociale − l'impôt unique − la contribution militaire.`,
+    en: `Your turnover − the social contribution − the single tax − the military levy, + the benefits you switch on.`,
+    nl: `Je omzet − de sociale bijdrage − de enige belasting − de militaire heffing, + de steun die je aanzet.`,
+    fr: `Votre chiffre d'affaires − la cotisation sociale − l'impôt unique − la contribution militaire, + les aides que vous activez.`,
   },
 
   // Tax components
@@ -183,6 +211,11 @@ window.TAX_STRINGS = {
   'comp.psp': { en: `Tax social benefit`, nl: `Sociale belastingkorting`, fr: `Abattement social` },
   pspReceived: { en: `+ Tax social benefit`, nl: `+ Sociale belastingkorting`, fr: `+ Abattement social` },
   pspLost: { en: `Tax social benefit lost`, nl: `Verloren sociale belastingkorting`, fr: `Abattement social perdu` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'ben.bsd': { en: `Basic social assistance`, nl: `Sociale basissteun`, fr: `Aide sociale de base` },
+  'ben.sub': { en: `Housing subsidy`, nl: `Woonsubsidie`, fr: `Aide au logement` },
   'bd.taxableUa': { en: `Pay that income tax is counted on`, nl: `Loon waarop inkomstenbelasting telt`, fr: `Salaire soumis à l'impôt sur le revenu` },
 
   // Tooltips
@@ -193,9 +226,9 @@ window.TAX_STRINGS = {
   },
   'tip.jointH': { en: `Couples`, nl: `Koppels`, fr: `Couples` },
   'tip.joint': {
-    en: `Ukraine taxes each person on their own; couples don't file together, so your partner's pay doesn't change your tax. One detail with two or more children: both parents can ask for the tax social benefit, but only one of them gets the higher pay limit (₴4,660 per child). For the other it stays at ₴4,660. We give the higher limit to you.`,
-    nl: `Oekraïne belast iedereen apart; koppels doen geen gezamenlijke aangifte, dus het loon van je partner verandert niets aan jouw belasting. Eén detail bij twee of meer kinderen: beide ouders kunnen de sociale belastingkorting vragen, maar slechts één krijgt de hogere loongrens (₴ 4.660 per kind). Voor de andere blijft ze op ₴ 4.660. Wij geven de hogere grens aan jou.`,
-    fr: `L'Ukraine impose chaque personne séparément ; les couples ne font pas de déclaration commune, donc le salaire de votre conjoint ne change rien à votre impôt. Un détail avec deux enfants ou plus : les deux parents peuvent demander l'abattement social, mais un seul a le plafond de salaire plus haut (4 660 ₴ par enfant). Pour l'autre, il reste à 4 660 ₴. Nous donnons le plafond haut à vous.`,
+    en: `Ukraine taxes each person on their own; couples don't file together, so your partner's pay doesn't change your tax. It does count for the benefits you can switch on. One detail with two or more children: both parents can ask for the tax social benefit, but only one of them gets the higher pay limit (₴4,660 per child). For the other it stays at ₴4,660. We give the higher limit to you.`,
+    nl: `Oekraïne belast iedereen apart; koppels doen geen gezamenlijke aangifte, dus het loon van je partner verandert niets aan jouw belasting. Voor de steun die je kunt aanzetten, telt het wel mee. Eén detail bij twee of meer kinderen: beide ouders kunnen de sociale belastingkorting vragen, maar slechts één krijgt de hogere loongrens (₴ 4.660 per kind). Voor de andere blijft ze op ₴ 4.660. Wij geven de hogere grens aan jou.`,
+    fr: `L'Ukraine impose chaque personne séparément ; les couples ne font pas de déclaration commune, donc le salaire de votre conjoint ne change rien à votre impôt. Il compte en revanche pour les aides que vous pouvez activer. Un détail avec deux enfants ou plus : les deux parents peuvent demander l'abattement social, mais un seul a le plafond de salaire plus haut (4 660 ₴ par enfant). Pour l'autre, il reste à 4 660 ₴. Nous donnons le plafond haut à vous.`,
   },
   'tip.reg': {
     en: amt => `Single mothers and fathers, widows and widowers, and legal guardians get a bigger tax social benefit: 150%, so ${amt} a month for each child under 18, starting from the first child. It only applies while monthly pay stays under the limit times the number of children. Divorced parents don't get it.`,
@@ -238,15 +271,47 @@ window.TAX_STRINGS = {
     nl: `Ze verlaagt de militaire heffing niet. Verdien je meer dan de grens, dan ben je ze helemaal kwijt. Bij een voltijdse baan helpt ze dus vooral ouders van twee of meer kinderen.`,
     fr: `Il ne baisse pas la contribution militaire. Gagnez plus que le plafond et vous le perdez en entier. Avec un temps plein, il aide donc surtout les parents de deux enfants ou plus.`,
   },
+  'tip.paToggle': {
+    en: `Two benefits you can add below. Basic social assistance (bazova sotsialna dopomoha) tops up households on low pay. The housing subsidy (zhytlova subsydiia) pays part of the utility bills. They aren't taxes, but they shrink when you earn more. Both start switched off, because you have to apply and most working households don't get them. The tax social benefit is always counted: your employer applies it.`,
+    nl: `Twee soorten steun die je hieronder kunt meetellen. De sociale basissteun (bazova sotsialna dopomoha) vult het inkomen van gezinnen met een laag loon aan. De woonsubsidie (zjytlova soebsydija) betaalt een deel van je energie- en waterkosten. Het zijn geen belastingen, maar ze krimpen als je meer verdient. Beide staan eerst uit, omdat je ze moet aanvragen en de meeste werkende gezinnen ze niet krijgen. De sociale belastingkorting telt altijd mee: je werkgever past ze toe.`,
+    fr: `Deux aides que vous pouvez ajouter ci-dessous. L'aide sociale de base (bazova sotsialna dopomoha) complète les revenus des foyers à bas salaire. L'aide au logement (jytlova soubsydiia) paie une partie des charges. Ce ne sont pas des impôts, mais elles baissent quand vous gagnez plus. Les deux sont désactivées au départ, car il faut les demander et la plupart des foyers qui travaillent ne les touchent pas. L'abattement social est toujours compté : votre employeur l'applique.`,
+  },
+  'tip.bsd': {
+    en: need => `Your household gets ${need} a month minus all its pay after tax: ₴4,500 for you and for each child under 18, and ₴3,150 for a partner. No part of your pay is left out. Off by default: about 22,000 families had it in June 2026. You can't have more than ₴100,000 in savings, a second home or a second recent car. Every adult must work, study, care for someone or be registered as looking for work.`,
+    nl: need => `Je gezin krijgt ${need} per maand min al het loon na belasting: ₴ 4.500 voor jou en voor elk kind onder 18, en ₴ 3.150 voor een partner. Er is geen deel van je loon dat niet meetelt. Standaard uit: in juni 2026 kregen ongeveer 22.000 gezinnen het. Je mag niet meer dan ₴ 100.000 spaargeld hebben, geen tweede woning en geen tweede recente auto. Elke volwassene moet werken, studeren, voor iemand zorgen of ingeschreven zijn als werkzoekende.`,
+    fr: need => `Votre foyer reçoit ${need} par mois moins toute sa paie après impôts : 4 500 ₴ pour vous et pour chaque enfant de moins de 18 ans, et 3 150 ₴ pour un partenaire. Aucune partie de la paie n'est ignorée. Désactivée par défaut : environ 22 000 familles la touchaient en juin 2026. Il ne faut pas plus de 100 000 ₴ d'épargne, ni second logement, ni deuxième voiture récente. Chaque adulte doit travailler, étudier, s'occuper d'un proche ou être inscrit comme demandeur d'emploi.`,
+  },
+  'tip.rent': {
+    en: bill => `The housing subsidy pays the utility bills above your own share. The share depends on household pay after tax per person. Low stands for bills without heating, high for a winter month, average for the whole year, from a press example for a flat in Kyiv. Larger households get larger bills here.${bill ? ` For yours: ${bill} a month.` : ''} About one family in four gets the subsidy, mostly pensioners, so it is off by default.`,
+    nl: bill => `De woonsubsidie betaalt de energie- en waterkosten boven je eigen aandeel. Dat aandeel hangt af van het gezinsloon na belasting per persoon. Laag staat voor kosten zonder verwarming, hoog voor een wintermaand, gemiddeld voor het hele jaar, volgens een voorbeeld in de pers voor een flat in Kyiv. Grotere gezinnen krijgen hier hogere kosten.${bill ? ` Voor jouw gezin: ${bill} per maand.` : ''} Ongeveer één gezin op vier krijgt de subsidie, vooral gepensioneerden, dus ze staat standaard uit.`,
+    fr: bill => `L'aide au logement paie les charges au-dessus de votre propre part. Cette part dépend de la paie du foyer après impôts, par personne. Basses : charges sans chauffage ; élevées : un mois d'hiver ; moyennes : toute l'année, d'après un exemple de presse pour un appartement à Kyiv. Les foyers plus grands ont ici des charges plus élevées.${bill ? ` Pour le vôtre : ${bill} par mois.` : ''} Environ une famille sur quatre la touche, surtout des retraités : elle est donc désactivée par défaut.`,
+  },
+  'tip.ben': {
+    en: `Help for households with low pay, per month. Basic social assistance fills the gap up to a fixed amount per person. The housing subsidy pays the utility bills above your own share.`,
+    nl: `Hulp voor gezinnen met een laag loon, per maand. De sociale basissteun vult aan tot een vast bedrag per persoon. De woonsubsidie betaalt de energie- en waterkosten boven je eigen aandeel.`,
+    fr: `Aides aux foyers à bas salaire, par mois. L'aide sociale de base complète jusqu'à un montant fixe par personne. L'aide au logement paie les charges au-dessus de votre propre part.`,
+  },
+  'tip.benPay': { en: `Household pay that counts, after tax`, nl: `Gezinsloon dat meetelt, na belasting`, fr: `Paie du foyer prise en compte, après impôts` },
+  'tip.benNeed': { en: `Amount set for your household`, nl: `Bedrag vastgelegd voor je gezin`, fr: `Montant fixé pour votre foyer` },
+  'tip.subBill': { en: `Utility bills we assume`, nl: `Energie- en waterkosten die we aannemen`, fr: `Charges supposées` },
+  'tip.subOwn': { en: r => `Your own share, ${r} of income`, nl: r => `Je eigen aandeel, ${r} van het inkomen`, fr: r => `Votre propre part, ${r} du revenu` },
+  'tip.benMonth': { en: `Benefits per month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.benWithout': { en: `Same, without your pay`, nl: `Zelfde, zonder jouw loon`, fr: `Idem, sans votre paie` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'f.tip.benPay': {
+    en: (n, amount) => `A sole trader on the single tax is counted as earning ${n} minimum wages (${amount} a month), whatever the real turnover. So these benefits don't change when you earn more.`,
+    nl: (n, amount) => `Een zelfstandige met de enige belasting telt mee voor ${n} minimumlonen (${amount} per maand), wat de echte omzet ook is. Deze steun verandert dus niet als je meer verdient.`,
+    fr: (n, amount) => `Un entrepreneur à l'impôt unique est compté comme gagnant ${n} salaires minimums (${amount} par mois), quel que soit son vrai chiffre d'affaires. Ces aides ne changent donc pas quand vous gagnez plus.`,
+  },
   'tip.vatM': {
     en: `Some things have lower VAT: medicines and some medical goods 7%, some farm products 14%. Many housing and social services have no VAT at all. So the real VAT you pay is likely lower than shown here.`,
     nl: `Sommige dingen hebben minder btw: geneesmiddelen en sommige medische producten 7%, sommige landbouwproducten 14%. Veel woon- en sociale diensten hebben helemaal geen btw. De btw die je echt betaalt, ligt dus waarschijnlijk lager dan hier.`,
     fr: `Certaines choses ont moins de TVA : médicaments et certains produits médicaux 7%, certains produits agricoles 14%. Beaucoup de services de logement et sociaux n'ont pas de TVA du tout. La TVA que vous payez vraiment est donc sans doute plus basse qu'ici.`,
   },
   'tip.net': {
-    en: calc => `The money that reaches your bank account over the year${calc}. That's gross pay − 18% income tax − 5% military levy, + the tax social benefit if you get it.`,
-    nl: calc => `Het geld dat over het jaar op je rekening komt${calc}. Dat is brutoloon − 18% inkomstenbelasting − 5% militaire heffing, + de sociale belastingkorting als je ze krijgt.`,
-    fr: calc => `L'argent qui arrive sur votre compte sur l'année${calc}. C'est le salaire brut − 18% d'impôt − 5% de contribution militaire, + l'abattement social si vous y avez droit.`,
+    en: calc => `The money that reaches your bank account over the year${calc}. That's gross pay − 18% income tax − 5% military levy, + the tax social benefit if you get it, + the benefits you switch on.`,
+    nl: calc => `Het geld dat over het jaar op je rekening komt${calc}. Dat is brutoloon − 18% inkomstenbelasting − 5% militaire heffing, + de sociale belastingkorting als je ze krijgt, + de steun die je aanzet.`,
+    fr: calc => `L'argent qui arrive sur votre compte sur l'année${calc}. C'est le salaire brut − 18% d'impôt − 5% de contribution militaire, + l'abattement social si vous y avez droit, + les aides que vous activez.`,
   },
 
   // Rules used
@@ -280,76 +345,90 @@ window.TAX_STRINGS = {
       `Deux enfants ou plus de moins de 18 ans : 1 664 ₴ par enfant, et le plafond devient 4 660 ₴ × le nombre d'enfants. Parents isolés : 2 496 ₴ par enfant, même plafond. Gagnez plus que le plafond et vous le perdez en entier.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `5 · Benefits that shrink with pay (off by default)`, li: [
+      `Basic social assistance: <span class="num">₴4,500</span> for the applicant and for each child under 18, <span class="num">₴3,150</span> for another adult, minus all household pay after tax. A trial that runs until mid-2027.`,
+      `Housing subsidy: utility bills within the norm minus your own share. The share is <span class="num">15% × (income per person ÷ ₴3,209) ÷ 2</span> of household income after tax.`,
+    ] },
+    nl: { h: `5 · Steun die krimpt met je loon (standaard uit)`, li: [
+      `Sociale basissteun: <span class="num">₴ 4.500</span> voor de aanvrager en voor elk kind onder 18, <span class="num">₴ 3.150</span> voor een andere volwassene, min al het gezinsloon na belasting. Een proef die loopt tot midden 2027.`,
+      `Woonsubsidie: energie- en waterkosten binnen de norm min je eigen aandeel. Dat aandeel is <span class="num">15% × (inkomen per persoon ÷ ₴ 3.209) ÷ 2</span> van het gezinsinkomen na belasting.`,
+    ] },
+    fr: { h: `5 · Aides qui baissent avec la paie (désactivées par défaut)`, li: [
+      `Aide sociale de base : <span class="num">4 500 ₴</span> pour le demandeur et pour chaque enfant de moins de 18 ans, <span class="num">3 150 ₴</span> pour un autre adulte, moins toute la paie du foyer après impôts. Un essai qui dure jusqu'à mi-2027.`,
+      `Aide au logement : charges dans la norme moins votre propre part. Cette part vaut <span class="num">15% × (revenu par personne ÷ 3 209 ₴) ÷ 2</span> du revenu du foyer après impôts.`,
+    ] },
+  },
   'ref.fl': {
-    en: { h: `5 · Sole traders (FOP)`, li: [
+    en: { h: `6 · Sole traders (FOP)`, li: [
       `Group 3: single tax <span class="num">5%</span> of turnover (3% if registered for VAT) and military levy <span class="num">1%</span>. Turnover up to ₴10,091,049 a year.`,
       `Group 2: single tax up to <span class="num">₴1,729.40</span> and military levy <span class="num">₴864.70</span> a month, both fixed. Turnover up to ₴7,211,598 a year.`,
       `Both: own social contribution of at least <span class="num">₴1,902.34</span> a month. Turnover above the limit is taxed at 15%, and you must then leave the scheme.`,
     ] },
-    nl: { h: `5 · Zelfstandigen (FOP)`, li: [
+    nl: { h: `6 · Zelfstandigen (FOP)`, li: [
       `Groep 3: enige belasting <span class="num">5%</span> van de omzet (3% voor btw-plichtigen) en militaire heffing <span class="num">1%</span>. Omzet tot ₴ 10.091.049 per jaar.`,
       `Groep 2: enige belasting tot <span class="num">₴ 1.729,40</span> en militaire heffing <span class="num">₴ 864,70</span> per maand, allebei vast. Omzet tot ₴ 7.211.598 per jaar.`,
       `Allebei: eigen sociale bijdrage van minstens <span class="num">₴ 1.902,34</span> per maand. Omzet boven de grens wordt aan 15% belast, en dan moet je het stelsel verlaten.`,
     ] },
-    fr: { h: `5 · Entrepreneurs individuels (FOP)`, li: [
+    fr: { h: `6 · Entrepreneurs individuels (FOP)`, li: [
       `Groupe 3 : impôt unique <span class="num">5%</span> du chiffre d'affaires (3% si assujetti à la TVA) et contribution militaire <span class="num">1%</span>. Jusqu'à 10 091 049 ₴ de chiffre d'affaires par an.`,
       `Groupe 2 : impôt unique jusqu'à <span class="num">1 729,40 ₴</span> et contribution militaire <span class="num">864,70 ₴</span> par mois, tous deux fixes. Jusqu'à 7 211 598 ₴ de chiffre d'affaires par an.`,
       `Les deux : cotisation sociale personnelle d'au moins <span class="num">1 902,34 ₴</span> par mois. Le chiffre d'affaires au-dessus de la limite est imposé à 15%, et il faut alors quitter le régime.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `6 · VAT on spending`, li: [
+    en: { h: `7 · VAT on spending`, li: [
       `Standard rate <span class="num">20%</span>. We apply it to all your take-home pay, as if you spent it all.`,
       `How much of a price is VAT: price × r / (100 + r). At 20% that's 20 / 120 = <span class="num">16.67%</span> of what you pay.`,
     ] },
-    nl: { h: `6 · Btw op uitgaven`, li: [
+    nl: { h: `7 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">20%</span>. We passen het toe op je hele nettoloon, alsof je alles uitgeeft.`,
       `Hoeveel van een prijs btw is: prijs × r / (100 + r). Bij 20% is dat 20 / 120 = <span class="num">16,67%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `6 · TVA sur les dépenses`, li: [
+    fr: { h: `7 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">20%</span>. Nous l'appliquons à tout votre salaire net, comme si vous le dépensiez entièrement.`,
       `Part de TVA dans un prix : prix × r / (100 + r). À 20%, cela fait 20 / 120 = <span class="num">16,67%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `7 · Government and Parliament`, li: [
+    en: { h: `8 · Government and Parliament`, li: [
       `Prime Minister and deputy Prime Ministers <span class="num">₴157,105</span> before tax in November 2026. Ministers ₴1.73 to 1.79 million a year (2025). MP base pay ₴33,280 a month. President ₴336,000 a year.`,
       `Taxed like any salary.`,
     ] },
-    nl: { h: `7 · Regering en parlement`, li: [
+    nl: { h: `8 · Regering en parlement`, li: [
       `Premier en vicepremiers <span class="num">₴ 157.105</span> vóór belasting in november 2026. Ministers ₴ 1,73 tot 1,79 miljoen per jaar (2025). Basisloon parlementslid ₴ 33.280 per maand. President ₴ 336.000 per jaar.`,
       `Belast zoals elk loon.`,
     ] },
-    fr: { h: `7 · Gouvernement et Parlement`, li: [
+    fr: { h: `8 · Gouvernement et Parlement`, li: [
       `Premier ministre et vice-Premiers ministres <span class="num">157 105 ₴</span> avant impôts en novembre 2026. Ministres 1,73 à 1,79 million ₴ par an (2025). Traitement de base d'un député 33 280 ₴ par mois. Président 336 000 ₴ par an.`,
       `Imposés comme tout salaire.`,
     ] },
   },
   'ref.war': {
-    en: { h: `8 · Wartime changes`, li: [
+    en: { h: `9 · Wartime changes`, li: [
       `Martial law since 24 February 2022. The military levy went up from 1.5% to 5% on 1 December 2024. A law of April 2026 keeps it for three more years after the year martial law ends.`,
       `Soldiers' pay has its own rules (1.5% military levy, some pay tax-free). We don't show it here.`,
     ] },
-    nl: { h: `8 · Oorlogsmaatregelen`, li: [
+    nl: { h: `9 · Oorlogsmaatregelen`, li: [
       `Staat van beleg sinds 24 februari 2022. De militaire heffing ging op 1 december 2024 van 1,5% naar 5%. Een wet van april 2026 houdt ze tot drie jaar na het jaar waarin de staat van beleg eindigt.`,
       `Het loon van militairen heeft eigen regels (1,5% militaire heffing, deels belastingvrij). Dat tonen we hier niet.`,
     ] },
-    fr: { h: `8 · Mesures de guerre`, li: [
+    fr: { h: `9 · Mesures de guerre`, li: [
       `Loi martiale depuis le 24 février 2022. La contribution militaire est passée de 1,5% à 5% le 1er décembre 2024. Une loi d'avril 2026 la maintient pendant trois ans après l'année où finira la loi martiale.`,
       `La solde des militaires a ses propres règles (contribution de 1,5%, une partie non imposée). Nous ne la montrons pas ici.`,
     ] },
   },
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
-      `The yearly tax refund (podatkova znyzhka) you can claim for mortgage interest, school fees or IVF. The bigger benefit for disabled people and Chernobyl victims. Child benefits and family aid. And the minimum pay of 2.5 minimum wages that companies must pay so their staff can be kept out of the military draft (mobilisation).`,
+      `The yearly tax refund (podatkova znyzhka) you can claim for mortgage interest, school fees or IVF. The bigger benefit for disabled people and Chernobyl victims. Payments that don't follow your pay, such as those for a birth or for large families. And the minimum pay of 2.5 minimum wages that companies must pay so their staff can be kept out of the military draft (mobilisation).`,
       `Sole traders in group 1 (market stalls), or on the general system (18% + 5% + 22% of profit). All amounts are the tax for the whole year, with the same pay every month at one employer.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
-      `De jaarlijkse belastingteruggave (podatkova znyzhka) die je kunt vragen voor hypotheekrente, studiekosten of ivf. De grotere korting voor personen met een handicap en slachtoffers van Tsjernobyl. Kinderbijslag en gezinssteun. En het loon van 2,5 minimumlonen dat bedrijven moeten betalen om hun personeel uit de legerdienst (mobilisatie) te houden.`,
+      `De jaarlijkse belastingteruggave (podatkova znyzhka) die je kunt vragen voor hypotheekrente, studiekosten of ivf. De grotere korting voor personen met een handicap en slachtoffers van Tsjernobyl. Betalingen die niet van je loon afhangen, zoals bij een geboorte of voor grote gezinnen. En het loon van 2,5 minimumlonen dat bedrijven moeten betalen om hun personeel uit de legerdienst (mobilisatie) te houden.`,
       `Zelfstandigen in groep 1 (marktkramen), of in het algemene stelsel (18% + 5% + 22% van de winst). Alle bedragen zijn de belasting voor het hele jaar, met elke maand hetzelfde loon bij één werkgever.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
-      `Le remboursement d'impôt annuel (podatkova znyzhka) que l'on peut demander pour les intérêts d'emprunt, les frais d'études ou une FIV. L'abattement plus grand pour les personnes handicapées et les victimes de Tchernobyl. Les allocations et aides familiales. Et le salaire de 2,5 salaires minimums que les entreprises doivent payer pour garder leur personnel hors de la mobilisation militaire.`,
+      `Le remboursement d'impôt annuel (podatkova znyzhka) que l'on peut demander pour les intérêts d'emprunt, les frais d'études ou une FIV. L'abattement plus grand pour les personnes handicapées et les victimes de Tchernobyl. Les aides qui ne dépendent pas de la paie, comme à la naissance ou pour les familles nombreuses. Et le salaire de 2,5 salaires minimums que les entreprises doivent payer pour garder leur personnel hors de la mobilisation militaire.`,
       `Les entrepreneurs individuels du groupe 1 (étals de marché) ou au régime général (18% + 5% + 22% du bénéfice). Tous les montants sont l'impôt de l'année entière, avec le même salaire chaque mois chez un seul employeur.`,
     ] },
   },
@@ -371,6 +450,16 @@ window.TAX_STRINGS = {
   'src.psp': { en: `DTKT: tax social benefit for children 2026`, nl: `DTKT: sociale belastingkorting voor kinderen 2026`, fr: `DTKT : abattement social pour enfants 2026` },
   'src.pspTwo': { en: `24 Kanal: the limit for each parent 2026`, nl: `24 Kanal: de grens per ouder 2026`, fr: `24 Kanal : le plafond de chaque parent 2026` },
   'src.pspLone': { en: `DTKT: benefit for single parents 2026`, nl: `DTKT: korting voor alleenstaande ouders 2026`, fr: `DTKT : abattement des parents isolés 2026` },
+  'src.bsd': {
+    en: `Sud.ua: basic social assistance, ministry examples`,
+    nl: `Sud.ua: sociale basissteun, voorbeelden van het ministerie`,
+    fr: `Sud.ua : aide sociale de base, exemples du ministère`,
+  },
+  'src.bsdRules': { en: `Buhgalter: text of decree 371 (2025)`, nl: `Buhgalter: tekst van besluit 371 (2025)`, fr: `Buhgalter : texte du décret 371 (2025)` },
+  'src.bsdIncome': { en: `DTKT: what pay counts for the assistance`, nl: `DTKT: welk loon meetelt voor de steun`, fr: `DTKT : la paie prise en compte pour l'aide` },
+  'src.sub': { en: `ICTV: housing subsidy formula 2026`, nl: `ICTV: formule woonsubsidie 2026`, fr: `ICTV : formule de l'aide au logement 2026` },
+  'src.subBill': { en: `TSN: housing subsidy, examples for 2026-27`, nl: `TSN: woonsubsidie, voorbeelden voor 2026-27`, fr: `TSN : aide au logement, exemples 2026-27` },
+  'src.fopPay': { en: `Buhplatforma: how sole traders are counted`, nl: `Buhplatforma: hoe zelfstandigen meetellen`, fr: `Buhplatforma : comment les indépendants sont comptés` },
   'src.minWage': { en: `Ligazakon: minimum wage 2026`, nl: `Ligazakon: minimumloon 2026`, fr: `Ligazakon : salaire minimum 2026` },
   'src.avgWage': { en: `Derzhstat via Slovo i Dilo: average wage, October 2026`, nl: `Derzhstat via Slovo i Dilo: gemiddeld loon, oktober 2026`, fr: `Derzhstat via Slovo i Dilo : salaire moyen, octobre 2026` },
   'src.vat': { en: `Tax Code: VAT rates`, nl: `Belastingwetboek: btw-tarieven`, fr: `Code des impôts : taux de TVA` },
@@ -408,6 +497,26 @@ window.TAX_STRINGS = {
     nl: `De sociale belastingkorting wordt elke maand getoetst. Wij gaan uit van elke maand hetzelfde loon. In het echt verlies je de korting in een maand waarin een premie je boven de grens brengt.`,
     fr: `L'abattement social est vérifié chaque mois. Nous supposons le même salaire chaque mois. En vrai, un mois où une prime vous fait passer au-dessus du plafond perd l'abattement ce mois-là.`,
   },
+  'gap.bsd': {
+    en: `Basic social assistance is off by default, because few get it: about <span class="num">22,000</span> families in June 2026. It is a trial until mid-2027. A law signed in October 2026 makes it permanent, but sources disagree on the start date. We assume you meet all conditions, that a partner without pay has a valid reason not to work, and that children are under 18.`,
+    nl: `De sociale basissteun staat standaard uit, omdat weinig gezinnen ze krijgen: ongeveer <span class="num">22.000</span> in juni 2026. Het is een proef tot midden 2027. Een wet van oktober 2026 maakt ze blijvend, maar bronnen spreken elkaar tegen over de startdatum. We nemen aan dat je aan alle voorwaarden voldoet, dat een partner zonder loon een geldige reden heeft om niet te werken, en dat kinderen jonger dan 18 zijn.`,
+    fr: `L'aide sociale de base est désactivée par défaut, car peu de foyers la touchent : environ <span class="num">22 000</span> familles en juin 2026. C'est un essai jusqu'à mi-2027. Une loi signée en octobre 2026 la rend permanente, mais les sources se contredisent sur la date de début. On suppose que vous remplissez toutes les conditions, qu'un partenaire sans paie a une raison valable de ne pas travailler, et que les enfants ont moins de 18 ans.`,
+  },
+  'gap.bsdRules': {
+    en: `We read the 2025 text of the decree, not the version changed in November 2026. It leaves out no part of your pay. The aid is fixed for six months on the pay of the three months before, so a raise bites later. Sole traders are counted at a fixed income (two or three minimum wages), whatever they earn; that comes from an accounting site.`,
+    nl: `We lazen de tekst van het besluit uit 2025, niet de versie die in november 2026 is aangepast. Al je loon telt mee. De steun ligt zes maanden vast op basis van het loon van de drie maanden ervoor, dus een opslag bijt pas later. Zelfstandigen tellen mee voor een vast inkomen (twee of drie minimumlonen), wat ze ook verdienen; dat komt van een boekhoudsite.`,
+    fr: `Nous avons lu le texte du décret de 2025, pas la version modifiée en novembre 2026. Toute la paie y est comptée. L'aide est fixée pour six mois d'après la paie des trois mois précédents : une hausse se fait donc sentir plus tard. Les indépendants sont comptés à un revenu fixe (deux ou trois salaires minimums), quel que soit leur gain ; cela vient d'un site comptable.`,
+  },
+  'gap.sub': {
+    en: `The housing subsidy uses made-up bills. A Kyiv pensioner's flat costs ₴1,318 a month in summer and ₴3,852 in winter; we grow that with the floor space the rules allow per person. Your own bills can be very different. A flat that is too large, unpaid bills, a recent car or savings above ₴100,000 rule you out.`,
+    nl: `De woonsubsidie rekent met geschatte kosten. De flat van een gepensioneerde in Kyiv kost ₴ 1.318 per maand in de zomer en ₴ 3.852 in de winter; dat laten we meegroeien met de oppervlakte die de regels per persoon toestaan. Jouw kosten kunnen heel anders zijn. Met een te grote woning, onbetaalde rekeningen, een recente auto of meer dan ₴ 100.000 spaargeld krijg je niets.`,
+    fr: `L'aide au logement utilise des charges estimées. L'appartement d'un retraité à Kyiv coûte 1 318 ₴ par mois en été et 3 852 ₴ en hiver ; on augmente ce montant selon la surface admise par personne. Vos charges peuvent être très différentes. Un logement trop grand, des factures impayées, une voiture récente ou plus de 100 000 ₴ d'épargne vous excluent.`,
+  },
+  'gap.subRules': {
+    en: `The housing subsidy really follows pay from months earlier, January to June for the winter. The page uses this year's pay. With both benefits on, we count basic social assistance as income for the subsidy. We found no text that confirms it.`,
+    nl: `De woonsubsidie volgt eigenlijk het loon van maanden eerder, januari tot juni voor de winter. De pagina neemt het loon van dit jaar. Staan beide aan, dan tellen we de sociale basissteun mee als inkomen voor de subsidie. We vonden geen tekst die dat bevestigt.`,
+    fr: `L'aide au logement suit en fait la paie de mois plus anciens, de janvier à juin pour l'hiver. La page prend la paie de cette année. Si les deux aides sont activées, on compte l'aide sociale de base comme un revenu pour l'aide au logement. Aucun texte trouvé ne le confirme.`,
+  },
   'gap.avgWage': {
     en: `The average wage (₴33,502) is the figure from Derzhstat, the statistics office, for October 2026 alone, as reported in the press. There's no median line (the pay that half of workers earn more than): we found no recent official figure.`,
     nl: `Het gemiddelde loon (₴ 33.502) is het cijfer van Derzhstat, het statistiekbureau, voor alleen oktober 2026, zoals de pers het meldde. Er is geen lijn voor het mediaanloon (het loon waarboven de helft van de werknemers zit): we vonden geen recent officieel cijfer.`,
@@ -434,8 +543,8 @@ window.TAX_STRINGS = {
     fr: `Pour le président (2025), le gouverneur précédent de la Banque nationale (2024) et le dirigeant précédent de Naftogaz (2025), nous utilisons ce qu'ils ont déclaré pour une année passée, pas une grille officielle 2026. La rémunération chez Naftogaz couvre 7,5 mois, ramenée à une année entière. Nous n'avons trouvé aucun chiffre pour les intérimaires actuels de ces deux postes.`,
   },
   'gap.notIncl': {
-    en: `Tax refunds, special benefits and family aid are not counted. See "What's not included".`,
-    nl: `Belastingteruggaven, bijzondere kortingen en gezinssteun tellen niet mee. Zie "Wat niet is meegerekend".`,
-    fr: `Les remboursements d'impôt, avantages spéciaux et aides familiales ne sont pas comptés. Voir « Ce qui n'est pas inclus ».`,
+    en: `Tax refunds, special tax relief and family payments are not counted. See "What's not included".`,
+    nl: `Belastingteruggaven, bijzondere kortingen en gezinstoelagen tellen niet mee. Zie "Wat niet is meegerekend".`,
+    fr: `Les remboursements d'impôt, avantages fiscaux spéciaux et allocations familiales ne sont pas comptés. Voir « Ce qui n'est pas inclus ».`,
   },
 };

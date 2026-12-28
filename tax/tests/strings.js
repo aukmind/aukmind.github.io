@@ -26,6 +26,7 @@ const GATED = {
   communesError: C => C.communes !== false,
   setByCommune: C => C.communes !== false,
   region: C => C.regions && C.regions.length,
+  rentLevel: C => C.rents,
   employerSize: C => C.sizes && C.sizes.length,
   lowest: C => C.local,
   highest: C => C.local,
@@ -68,6 +69,8 @@ function check(cc) {
     if (page === 'salary') {
       for (const k of C.regions || []) need('region.' + k, 'regions');
       for (const k of C.sizes || []) need('size.' + k, 'sizes');
+      for (const k of C.rents || []) need('rent.' + k, 'rents');
+      for (const o of C.options || []) need('opt.' + o.key, 'options');
       for (const k of C.minRoles || []) need('minRole.' + k, 'minRoles');
       for (const r of C.REF_WAGES || []) need('refWage.' + r.key, 'REF_WAGES');
       for (const d of C.ROW_DEFS || []) { need('row.' + d.key, 'ROW_DEFS'); need('rowDesc.' + d.key, 'ROW_DEFS'); need('base.' + d.base, 'ROW_DEFS'); }

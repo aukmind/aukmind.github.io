@@ -9,11 +9,10 @@ window.TAX_STRINGS = {
   },
   salaryPh: { en: `e.g. 45000`, nl: `bv. 45000`, fr: `p. ex. 45000` },
   coupleHint: {
-    en: `Married. Couples who are not married are taxed as two single people.`,
-    nl: `Gehuwd. Koppels die niet gehuwd zijn, worden belast als twee alleenstaanden.`,
-    fr: `Mariés. Les couples non mariés sont imposés comme deux personnes seules.`,
+    en: `Married. Couples who are not married are taxed as two single people, but benefits look at both incomes.`,
+    nl: `Gehuwd. Koppels die niet gehuwd zijn, worden belast als twee alleenstaanden, maar de steun kijkt naar beide inkomens.`,
+    fr: `Mariés. Les couples non mariés sont imposés comme deux personnes seules, mais les aides regardent les deux revenus.`,
   },
-  includePa: { en: `Member of the Church of Denmark`, nl: `Lid van de Deense Volkskerk`, fr: `Membre de l'Église du Danemark` },
   commune: { en: `Municipality (kommune)`, nl: `Gemeente (kommune)`, fr: `Commune (kommune)` },
   searchCommune: { en: `Search a municipality`, nl: `Zoek een gemeente`, fr: `Rechercher une commune` },
   searchN: { en: n => `Search ${n} municipalities`, nl: n => `Zoek in ${n} gemeenten`, fr: n => `Rechercher parmi ${n} communes` },
@@ -263,9 +262,9 @@ window.TAX_STRINGS = {
     fr: `Le Danemark a un taux unique de 25%. Le loyer, la santé et les transports publics n'ont pas de TVA. Nous l'ignorons ici, la TVA que vous payez vraiment est donc sans doute plus basse.`,
   },
   'tip.net': {
-    en: calc => `What reaches your bank account over the year${calc}. Gross salary − ATP − labour market contribution − state, municipal and church tax − child benefits you lose.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon − ATP − arbeidsmarktbijdrage − rijks-, gemeente- en kerkbelasting − kinderbijslag die je verliest.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut − ATP − contribution au marché du travail − impôts d'État, communal et d'Église − allocations familiales perdues.`,
+    en: calc => `What reaches your bank account over the year${calc}. Gross salary − ATP − labour market contribution − state, municipal and church tax − child benefits you lose, + or − the benefits your pay changes.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Brutoloon − ATP − arbeidsmarktbijdrage − rijks-, gemeente- en kerkbelasting − kinderbijslag die je verliest, + of − de steun die door je loon verandert.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Salaire brut − ATP − contribution au marché du travail − impôts d'État, communal et d'Église − allocations familiales perdues, + ou − les aides que votre salaire change.`,
   },
 
   refEyebrow: { en: `Rules used · income year 2026`, nl: `Gebruikte regels · inkomstenjaar 2026`, fr: `Règles utilisées · revenus 2026` },
@@ -374,16 +373,22 @@ window.TAX_STRINGS = {
     en: { h: `What's not included`, li: [
       `Pension through work (usually 12% to 17% of pay, partly paid by you, and not taxed), work accident insurance, union and unemployment insurance fees, the deduction for travel to work, income from savings and taxes on property.`,
       `The one-off 2026 family check with no tax on it, which is based on 2025 income.`,
+      `Extra child payments for single parents (børnetilskud): kr 6,964 a year per child + kr 7,096 per home. They don't change with your pay.`,
+      `Student grants (SU), unemployment benefit next to part-time work, and money for medicine or children's activities for people on kontanthjælp. These can also shrink when you earn more.`,
       `The figures are your final tax for the year, not the tax taken from your pay each month.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Pensioen via het werk (meestal 12% tot 17% van het loon, deels door jou betaald, en niet belast), verzekering voor arbeidsongevallen, bijdragen aan vakbond en werkloosheidskas, aftrek voor woon-werkverkeer, inkomen uit spaargeld en belastingen op vastgoed.`,
       `De eenmalige onbelaste gezinscheque van 2026, die op het inkomen van 2025 gebaseerd is.`,
+      `Extra kindergeld voor alleenstaande ouders (børnetilskud): kr 6.964 per jaar per kind + kr 7.096 per gezin. Dat verandert niet met je loon.`,
+      `Studiebeurzen (SU), een werkloosheidsuitkering naast deeltijds werk, en geld voor medicijnen of activiteiten van kinderen bij kontanthjælp. Ook die kunnen krimpen als je meer verdient.`,
       `De bedragen zijn je uiteindelijke belasting voor het jaar, niet de belasting die elke maand van je loon gaat.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `Retraite par le travail (en général 12% à 17% du salaire, en partie payée par vous, et non imposée), assurance accidents du travail, cotisations syndicales et de caisse de chômage, déduction pour trajets, revenus de l'épargne et impôts sur les biens.`,
       `Le chèque familles ponctuel de 2026, sans impôt, calculé sur les revenus 2025.`,
+      `Les versements en plus pour les parents isolés (børnetilskud) : 6 964 kr par an et par enfant + 7 096 kr par foyer. Ils ne changent pas avec le salaire.`,
+      `Les bourses d'études (SU), le chômage à côté d'un temps partiel, et l'argent pour les médicaments ou les activités des enfants des personnes à la kontanthjælp. Ils peuvent aussi baisser quand vous gagnez plus.`,
       `Les montants sont votre impôt final de l'année, pas la retenue de chaque mois.`,
     ] },
   },
@@ -423,7 +428,11 @@ window.TAX_STRINGS = {
   'gap.childAge': { en: `Every child gets the child benefit amount for ages 7 to 14 (13,368 kr. a year). Children under 7 get more, up to 21,480 kr. a year.`, nl: `Elk kind krijgt de kinderbijslag voor 7 tot 14 jaar (13.368 kr. per jaar). Kinderen onder 7 krijgen meer, tot 21.480 kr. per jaar.`, fr: `Chaque enfant reçoit le montant d'allocations des 7 à 14 ans (13 368 kr. par an). Les moins de 7 ans touchent davantage, jusqu'à 21 480 kr. par an.` },
   'gap.senior': { en: `The extra deduction for workers close to the state pension age is not included.`, nl: `De extra aftrek voor werknemers dicht bij de pensioenleeftijd zit er niet in.`, fr: `La déduction en plus pour les salariés proches de l'âge de la retraite n'est pas incluse.` },
   'gap.erFunds': { en: `Employer charges assume a full-time job in the private sector: full ATP and fixed amounts per full-time employee, with the office rate for work illness insurance (457 kr.). Other sectors pay other rates.`, nl: `De werkgeverslasten gaan uit van een voltijdse job in de privésector: volledige ATP en vaste bedragen per voltijdse werknemer, met het kantoortarief voor de verzekering tegen beroepsziekten (457 kr.). Andere sectoren betalen andere tarieven.`, fr: `Les charges patronales supposent un emploi à temps plein dans le privé : ATP complète et montants fixes par salarié à temps plein, au taux bureau de l'assurance maladies du travail (457 kr.). D'autres secteurs paient d'autres taux.` },
-  'gap.notIncl': { en: `Pension through work, union and unemployment insurance fees, the travel-to-work deduction and the 2026 family check are left out. See "What's not included".`, nl: `Pensioen via het werk, bijdragen aan vakbond en werkloosheidskas, de aftrek voor woon-werkverkeer en de gezinscheque van 2026 zijn weggelaten. Zie "Wat niet is meegerekend".`, fr: `Retraite par le travail, cotisations syndicales et de caisse de chômage, déduction pour trajets et chèque familles 2026 sont laissés de côté. Voir « Ce qui n'est pas inclus ».` },
+  'gap.notIncl': {
+    en: `Pension through work, union and unemployment insurance fees, the travel-to-work deduction, the 2026 family check, student grants (SU), and small extras for people on kontanthjælp are left out. See "What's not included".`,
+    nl: `Pensioen via het werk, bijdragen aan vakbond en werkloosheidskas, de aftrek voor woon-werkverkeer, de gezinscheque van 2026, studiebeurzen (SU) en kleine extra's bij kontanthjælp zijn weggelaten. Zie "Wat niet is meegerekend".`,
+    fr: `Retraite par le travail, cotisations syndicales et de caisse de chômage, déduction pour trajets, chèque familles 2026, bourses d'études (SU) et petits suppléments de la kontanthjælp sont laissés de côté. Voir « Ce qui n'est pas inclus ».`,
+  },
 
   // Zones
   'zone.taxStart': {
@@ -619,9 +628,9 @@ window.TAX_STRINGS = {
     fr: `Pour un indépendant, le « salaire » est votre bénéfice. L'administration applique ces déductions d'elle-même.`,
   },
   'f.tip.net': {
-    en: calc => `What is left for you over the year${calc}. Turnover − Barsel.dk − labour market contribution − state, municipal and church tax − child benefits you lose.`,
-    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − Barsel.dk − arbeidsmarktbijdrage − rijks-, gemeente- en kerkbelasting − kinderbijslag die je verliest.`,
-    fr: calc => `Ce qu'il vous reste sur l'année${calc}. Chiffre d'affaires − Barsel.dk − contribution au marché du travail − impôts d'État, communal et d'Église − allocations familiales perdues.`,
+    en: calc => `What is left for you over the year${calc}. Turnover − Barsel.dk − labour market contribution − state, municipal and church tax − child benefits you lose, + or − the benefits your profit changes.`,
+    nl: calc => `Wat je over het jaar overhoudt${calc}. Omzet − Barsel.dk − arbeidsmarktbijdrage − rijks-, gemeente- en kerkbelasting − kinderbijslag die je verliest, + of − de steun die door je winst verandert.`,
+    fr: calc => `Ce qu'il vous reste sur l'année${calc}. Chiffre d'affaires − Barsel.dk − contribution au marché du travail − impôts d'État, communal et d'Église − allocations familiales perdues, + ou − les aides que votre bénéfice change.`,
   },
 
   'tip.joint': {
@@ -709,5 +718,134 @@ window.TAX_STRINGS = {
     en: `We checked the tax on 45,000 kr. a month in Copenhagen against the calculator of loen.dk, and it matches. We couldn't reach the calculator of the Danish tax agency (SKAT). The freelancer's rates match the 2026 sheet of Jyske Bank; the full result was worked out by hand.`,
     nl: `We hebben de belasting op 45.000 kr. per maand in Kopenhagen vergeleken met de rekentool van loen.dk, en die klopt. De rekentool van de Deense belastingdienst (SKAT) konden we niet bereiken. De tarieven voor zelfstandigen kloppen met het blad 2026 van Jyske Bank; het volledige resultaat is met de hand nagerekend.`,
     fr: `Nous avons comparé l'impôt sur 45 000 kr. par mois à Copenhague avec le simulateur de loen.dk, et il correspond. Nous n'avons pas pu joindre celui de l'administration fiscale danoise (SKAT). Les taux des indépendants correspondent à la fiche 2026 de Jyske Bank ; le résultat complet a été recalculé à la main.`,
+  },
+
+  // Benefits for low incomes
+  cadre: { en: `Member of the Church of Denmark`, nl: `Lid van de Deense Volkskerk`, fr: `Membre de l'Église du Danemark` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'ben.ka': { en: `Kontanthjælp (welfare)`, nl: `Kontanthjælp (bijstand)`, fr: `Kontanthjælp (aide sociale)` },
+  'ben.kaTax': { en: `Tax on kontanthjælp`, nl: `Belasting op kontanthjælp`, fr: `Impôt sur la kontanthjælp` },
+  'ben.boli': { en: `Rent help (boligsikring)`, nl: `Huursteun (boligsikring)`, fr: `Aide au loyer (boligsikring)` },
+  'ben.care': { en: `Daycare discount (økonomisk friplads)`, nl: `Korting op de opvang (økonomisk friplads)`, fr: `Réduction sur la garde (økonomisk friplads)` },
+  'opt.welfare': { en: `We already get welfare (kontanthjælp)`, nl: `We krijgen al bijstand (kontanthjælp)`, fr: `Nous touchons déjà l'aide sociale (kontanthjælp)` },
+  'tip.benMonth': { en: `Benefits per month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.benWithout': { en: `Without your pay`, nl: `Zonder jouw loon`, fr: `Sans votre salaire` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.ben': {
+    en: `Help for households with low income. Boligsikring pays part of the rent. Økonomisk friplads makes daycare cheaper. Kontanthjælp is welfare for people without enough work. The last two only count if you switch them on. Each one shrinks when the household earns more.`,
+    nl: `Steun voor gezinnen met een laag inkomen. Boligsikring betaalt een deel van de huur. Økonomisk friplads maakt de opvang goedkoper. Kontanthjælp is bijstand voor wie te weinig werk heeft. De laatste twee tellen alleen als je ze aanzet. Elk ervan krimpt als het gezin meer verdient.`,
+    fr: `Des aides pour les foyers à faible revenu. Le boligsikring paie une partie du loyer. L'økonomisk friplads rend la garde moins chère. La kontanthjælp est l'aide sociale pour ceux qui n'ont pas assez de travail. Les deux dernières ne comptent que si vous les activez. Chacune baisse quand le foyer gagne plus.`,
+  },
+  'tip.benM': {
+    en: `Calculated for tenants with little savings. You have to apply for each of them.`,
+    nl: `Berekend voor huurders met weinig spaargeld. Je moet elk ervan zelf aanvragen.`,
+    fr: `Calculé pour des locataires avec peu d'épargne. Il faut demander chacune de ces aides.`,
+  },
+  'tip.paToggle': {
+    en: `Counts rent help (boligsikring), which tenants with low income can ask for. It isn't a tax, but it works like one in reverse: it shrinks when you earn more. Turn it off if you own your home or have a lot of savings.`,
+    nl: `Telt de huursteun (boligsikring) mee, die huurders met een laag inkomen kunnen aanvragen. Het is geen belasting, maar het werkt als een omgekeerde belasting: de steun krimpt als je meer verdient. Zet het uit als je eigenaar bent of veel spaargeld hebt.`,
+    fr: `Compte l'aide au loyer (boligsikring), que les locataires à faible revenu peuvent demander. Ce n'est pas un impôt, mais elle agit comme un impôt à l'envers : elle baisse quand vous gagnez plus. Désactivez-la si vous êtes propriétaire ou si vous avez beaucoup d'épargne.`,
+  },
+  'tip.rent': {
+    en: (rent, cap) => `Only used for rent help. We assume ${rent} a month without heating${cap ? `, but the law counts no more than ${cap} for your household` : ''}. That is the average price per m² of non-profit homes in 2026, for 65 m² plus 20 m² per extra person. Low is southern and northern Denmark, average is the whole country, high is the capital region.`,
+    nl: (rent, cap) => `Alleen gebruikt voor de huursteun. We rekenen met ${rent} per maand zonder verwarming${cap ? `, maar de wet telt voor jouw gezin hoogstens ${cap} mee` : ''}. Dat is de gemiddelde prijs per m² van sociale woningen in 2026, voor 65 m² plus 20 m² per extra persoon. Laag is Zuid- en Noord-Denemarken, gemiddeld is het hele land, hoog is de hoofdstadregio.`,
+    fr: (rent, cap) => `Utilisé seulement pour l'aide au loyer. Nous comptons ${rent} par mois sans chauffage${cap ? `, mais la loi ne retient pas plus de ${cap} pour votre foyer` : ''}. C'est le prix moyen au m² des logements sociaux en 2026, pour 65 m² plus 20 m² par personne en plus. Bas : sud et nord du Danemark. Moyens : tout le pays. Élevés : région de la capitale.`,
+  },
+  'tip.care': {
+    en: price => `Turn this on if you pay for daycare. We assume a first child of 4 in kindergarten, a second of 8 and any others of 10 in after-school care. The full price would be about ${price} a month, with half price for every child after the first. Your town charges less when you earn less. We count that discount, but the price you still pay does not come off your net pay.`,
+    nl: price => `Zet dit aan als je voor opvang betaalt. We gaan uit van een eerste kind van 4 in de kleuteropvang, een tweede van 8 en eventuele andere van 10 in de naschoolse opvang. De volle prijs is dan ongeveer ${price} per maand, met halve prijs voor elk kind na het eerste. Je gemeente rekent minder als je minder verdient. We tellen die korting mee, maar de prijs die je zelf nog betaalt, gaat niet van je nettoloon af.`,
+    fr: price => `Activez ceci si vous payez une garde. Nous supposons un premier enfant de 4 ans au jardin d'enfants, un deuxième de 8 ans et les autres de 10 ans en garderie après l'école. Le plein tarif serait d'environ ${price} par mois, à moitié prix pour chaque enfant après le premier. La commune demande moins quand vous gagnez moins. Nous comptons cette réduction, mais le prix qui reste à payer n'est pas retiré de votre net.`,
+  },
+  'tip.welfare': {
+    en: (keep, taper) => `For people who already get kontanthjælp and find some work, for example part time. You can't start getting it just because your pay is low. The first ${keep} a month that each of you earns doesn't count. After that, ${taper} of the pay comes off the help. We use the higher rate, for people over 30 or with enough past work. Savings must be almost nil.`,
+    nl: (keep, taper) => `Voor wie al kontanthjælp krijgt en wat werk vindt, bijvoorbeeld deeltijds. Een laag loon alleen geeft er geen recht op. De eerste ${keep} per maand die elk van jullie verdient, telt niet mee. Daarna gaat ${taper} van het loon van de steun af. We gebruiken het hoge tarief, voor wie ouder is dan 30 of genoeg gewerkt heeft. Je mag bijna geen spaargeld hebben.`,
+    fr: (keep, taper) => `Pour ceux qui touchent déjà la kontanthjælp et trouvent un peu de travail, par exemple à temps partiel. Un salaire bas ne suffit pas pour y avoir droit. Les ${keep} premiers gagnés par chacun chaque mois ne comptent pas. Ensuite, ${taper} du salaire est retiré de l'aide. Nous utilisons le taux élevé, pour les plus de 30 ans ou ceux qui ont assez travaillé. Il faut n'avoir presque pas d'épargne.`,
+  },
+  'zone.topup': { en: `Welfare shrinks`, nl: `Bijstand krimpt`, fr: `L'aide sociale baisse` },
+  'zoneTitle.topup': {
+    en: z => `Why do you keep so little up to ${z.to}?`,
+    nl: z => `Waarom hou je zo weinig over tot ${z.to}?`,
+    fr: z => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, keep, taper, joint, kids) => `Your household still gets kontanthjælp here. The first ${keep} of your pay each month is yours. After that, every extra krone takes ${taper} of itself off the help. Near the end, help and pay together reach a cap, and then the whole krone goes. At the worst point, a raise loses ${z.peak}. Past ${z.to}${z.per} the welfare is gone.${joint && kids ? ' Couples on kontanthjælp also get much less rent help, so this zone hides most of that.' : ''}`,
+    nl: (z, keep, taper, joint, kids) => `Je gezin krijgt hier nog kontanthjælp. De eerste ${keep} van je loon per maand is voor jou. Daarna gaat van elke extra kroon ${taper} van de steun af. Tegen het einde bereiken steun en loon samen een plafond, en dan verdwijnt de hele kroon. Op het ergste punt gaat ${z.peak} van een opslag verloren. Voorbij ${z.to}${z.per} is de bijstand weg.${joint && kids ? ' Koppels met kontanthjælp krijgen ook veel minder huursteun, dus deze zone verbergt daar het grootste deel van.' : ''}`,
+    fr: (z, keep, taper, joint, kids) => `Votre foyer touche encore la kontanthjælp ici. Les ${keep} premiers de votre salaire mensuel sont à vous. Ensuite, chaque couronne en plus retire ${taper} de sa valeur à l'aide. Vers la fin, l'aide et le salaire atteignent ensemble un plafond, et c'est alors toute la couronne qui part. Au pire endroit, une hausse perd ${z.peak}. Après ${z.to}${z.per}, l'aide sociale a disparu.${joint && kids ? " Les couples à la kontanthjælp ont aussi une aide au loyer bien plus faible : cette zone en cache donc la plus grande partie." : ''}`,
+  },
+  'zone.fade': { en: `Rent help runs out`, nl: `Huursteun loopt af`, fr: `L'aide au loyer s'épuise` },
+  'zoneTitle.fade': {
+    en: z => `Why does a raise bring less up to ${z.to}?`,
+    nl: z => `Waarom levert opslag minder op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle moins jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.fade': {
+    en: (z, max, taper, min, kids, two) => `Tenants with low income get boligsikring, up to ${max} a month here. It loses ${taper} of what the household earns above a limit, counted before income tax. You pay income tax on the same money. When less than ${min} a month would be left, nothing is paid at all, so the last bit goes in one go and a raise there loses up to ${z.peak}.${kids ? '' : ' Without children the help is small, so it is gone quickly.'}${two ? ' Your partner\'s pay already used up part of the help, so only your first kroner count here.' : ''} Past ${z.to}${z.per} it is gone.`,
+    nl: (z, max, taper, min, kids, two) => `Huurders met een laag inkomen krijgen boligsikring, hier tot ${max} per maand. Er gaat ${taper} af van wat het gezin boven een grens verdient, geteld vóór inkomstenbelasting. Op hetzelfde geld betaal je ook belasting. Zou er minder dan ${min} per maand overblijven, dan wordt er niets betaald. Het laatste stuk valt dus in één keer weg, en een opslag verliest daar tot ${z.peak}.${kids ? '' : ' Zonder kinderen is de steun klein, dus is hij snel op.'}${two ? ' Het loon van je partner heeft al een deel van de steun opgebruikt, dus tellen hier alleen je eerste kronen.' : ''} Voorbij ${z.to}${z.per} is de steun weg.`,
+    fr: (z, max, taper, min, kids, two) => `Les locataires à faible revenu touchent le boligsikring, ici jusqu'à ${max} par mois. Il perd ${taper} de ce que le foyer gagne au-delà d'un seuil, compté avant l'impôt sur le revenu. Sur le même argent, vous payez aussi l'impôt. S'il restait moins de ${min} par mois, rien n'est versé : la dernière part disparaît donc d'un coup, et une hausse y perd jusqu'à ${z.peak}.${kids ? '' : " Sans enfant, l'aide est petite et disparaît vite."}${two ? ' Le salaire de votre partenaire a déjà consommé une partie de l\'aide : seules vos premières couronnes comptent ici.' : ''} Après ${z.to}${z.per}, elle a disparu.`,
+  },
+  'zone.care': { en: `Daycare gets dearer`, nl: `Opvang wordt duurder`, fr: `La garde coûte plus` },
+  'zoneTitle.care': {
+    en: z => `Why does daycare cost more from ${z.from} to ${z.to}?`,
+    nl: z => `Waarom kost de opvang meer van ${z.from} tot ${z.to}?`,
+    fr: z => `Pourquoi la garde coûte-t-elle plus de ${z.from} à ${z.to} ?`,
+  },
+  'zoneBody.care': {
+    en: (z, max, two) => `At low income your town takes up to ${max} a month off the price of daycare. That discount drops by a small step each time the household earns a bit more, and it is gone at ${z.to}${z.per}.${two ? ' Your partner\'s pay counts too, so you start with only part of the discount.' : ''} After that you pay the full price, whatever you earn.`,
+    nl: (z, max, two) => `Bij een laag inkomen haalt je gemeente tot ${max} per maand van de prijs van de opvang af. Die korting daalt met een klein stapje telkens als het gezin wat meer verdient, en is op bij ${z.to}${z.per}.${two ? ' Het loon van je partner telt mee, dus je begint met maar een deel van de korting.' : ''} Daarna betaal je de volle prijs, wat je ook verdient.`,
+    fr: (z, max, two) => `Avec un faible revenu, la commune retire jusqu'à ${max} par mois du prix de la garde. Cette réduction baisse d'un petit cran chaque fois que le foyer gagne un peu plus, et disparaît à ${z.to}${z.per}.${two ? ' Le salaire de votre partenaire compte aussi : vous ne partez qu\'avec une partie de la réduction.' : ''} Ensuite, vous payez le plein tarif, quel que soit le revenu.`,
+  },
+  'ref.ben': {
+    en: { h: `10 · Benefits for low incomes`, li: [
+      `Boligsikring, per year: <span class="num">60%</span> of the rent − <span class="num">18%</span> of household income above kr 171,500 (+ kr 45,200 for each child from the 2nd to the 4th). Income is counted after the labour market contribution and before other taxes. You always pay kr 28,900 yourself.`,
+      `At most kr 50,760 a year, or 25% more with 4 children. Without children, at most 15% of the rent. Under kr 3,720 nothing is paid. The rent counts up to kr 96,200, + 5% per child for up to 4 children.`,
+      `Økonomisk friplads (only if switched on): free daycare up to kr 218,100 of household income, then 5% of the price, + 1 point for every kr 4,836. Limits go up by kr 7,000 for each child after the first and by kr 76,317 for a single parent.`,
+      `Kontanthjælp (only if switched on): kr 13,060 a month per adult, + kr 2,909 for a parent, + kr 1,712 for a single parent or kr 1,141 for a single person without children. It is taxed. The first kr 2,700 of pay doesn't count, then 65% comes off. Help and pay together stop at kr 22,041 per adult. Couples get at most kr 379 each in rent help.`,
+    ] },
+    nl: { h: `10 · Steun voor lage inkomens`, li: [
+      `Boligsikring, per jaar: <span class="num">60%</span> van de huur − <span class="num">18%</span> van het gezinsinkomen boven kr 171.500 (+ kr 45.200 voor elk kind van het 2e tot het 4e). Het inkomen telt na de arbeidsmarktbijdrage en vóór andere belastingen. Je betaalt altijd kr 28.900 zelf.`,
+      `Hoogstens kr 50.760 per jaar, of 25% meer met 4 kinderen. Zonder kinderen hoogstens 15% van de huur. Onder kr 3.720 wordt niets betaald. De huur telt tot kr 96.200, + 5% per kind voor hoogstens 4 kinderen.`,
+      `Økonomisk friplads (alleen als je het aanzet): gratis opvang tot kr 218.100 gezinsinkomen, daarna 5% van de prijs, + 1 punt per kr 4.836. De grenzen stijgen met kr 7.000 voor elk kind na het eerste en met kr 76.317 voor een alleenstaande ouder.`,
+      `Kontanthjælp (alleen als je het aanzet): kr 13.060 per maand per volwassene, + kr 2.909 voor een ouder, + kr 1.712 voor een alleenstaande ouder of kr 1.141 voor een alleenstaande zonder kinderen. Er gaat belasting af. De eerste kr 2.700 loon telt niet mee, daarna gaat 65% eraf. Steun en loon samen stoppen bij kr 22.041 per volwassene. Koppels krijgen elk hoogstens kr 379 huursteun.`,
+    ] },
+    fr: { h: `10 · Aides aux bas revenus`, li: [
+      `Boligsikring, par an : <span class="num">60%</span> du loyer − <span class="num">18%</span> du revenu du foyer au-delà de 171 500 kr (+ 45 200 kr pour chaque enfant du 2e au 4e). Le revenu est compté après la contribution au marché du travail et avant les autres impôts. Vous payez toujours 28 900 kr vous-même.`,
+      `Au plus 50 760 kr par an, ou 25% de plus avec 4 enfants. Sans enfant, au plus 15% du loyer. Sous 3 720 kr, rien n'est versé. Le loyer compte jusqu'à 96 200 kr, + 5% par enfant pour 4 enfants au plus.`,
+      `Økonomisk friplads (si activée) : garde gratuite jusqu'à 218 100 kr de revenu du foyer, puis 5% du prix, + 1 point tous les 4 836 kr. Les seuils montent de 7 000 kr par enfant après le premier et de 76 317 kr pour un parent isolé.`,
+      `Kontanthjælp (si activée) : 13 060 kr par mois et par adulte, + 2 909 kr pour un parent, + 1 712 kr pour un parent isolé ou 1 141 kr pour une personne seule sans enfant. Elle est imposée. Les 2 700 premières couronnes de salaire ne comptent pas, puis 65% est retiré. L'aide et le salaire s'arrêtent ensemble à 22 041 kr par adulte. En couple, l'aide au loyer est limitée à 379 kr chacun.`,
+    ] },
+  },
+  'src.boli': { en: `Boligstøtteloven (law on rent help), §§ 14 and 22 to 23`, nl: `Boligstøtteloven (wet op de huursteun), §§ 14 en 22 tot 23`, fr: `Boligstøtteloven (loi sur l'aide au loyer), §§ 14 et 22 à 23` },
+  'src.boliRates': { en: `Retsinformation: rent help rates for 2026`, nl: `Retsinformation: bedragen huursteun 2026`, fr: `Retsinformation : montants 2026 de l'aide au loyer` },
+  'src.rents': { en: `Landsbyggefonden: rent statistics 2026`, nl: `Landsbyggefonden: huurcijfers 2026`, fr: `Landsbyggefonden : loyers 2026` },
+  'src.friplads': { en: `Retsinformation: daycare discount scale for 2026`, nl: `Retsinformation: schaal korting opvang 2026`, fr: `Retsinformation : barème 2026 de la réduction de garde` },
+  'src.fripladsKk': { en: `City of Copenhagen: daycare discount`, nl: `Stad Kopenhagen: korting op de opvang`, fr: `Ville de Copenhague : réduction de garde` },
+  'src.ka': { en: `Aktivloven § 31: pay while on kontanthjælp`, nl: `Aktivloven § 31: loon naast kontanthjælp`, fr: `Aktivloven § 31 : salaire et kontanthjælp` },
+  'src.kaRates': { en: `Ministry of Employment: rates for 2026`, nl: `Ministerie van Werk: bedragen 2026`, fr: `Ministère de l'Emploi : montants 2026` },
+  'gap.benWho': {
+    en: `Rent help assumes you rent, ask for it, and have savings under 902,600 kr. More savings count as income. Size limits on the home (65 m² + 20 m² per extra person) are taken as met. Couples where both are under 30 get a higher income limit, which isn't counted.`,
+    nl: `De huursteun gaat ervan uit dat je huurt, de steun aanvraagt en minder dan 902.600 kr. spaargeld hebt. Meer spaargeld telt als inkomen. We nemen aan dat de woning binnen de grens blijft (65 m² + 20 m² per extra persoon). Koppels onder de 30 hebben een hogere inkomensgrens, die niet is meegeteld.`,
+    fr: `L'aide au loyer suppose que vous louez, que vous la demandez et que votre épargne est sous 902 600 kr. Au-delà, l'épargne compte comme un revenu. Nous supposons que le logement respecte la limite de taille (65 m² + 20 m² par personne en plus). Les couples où les deux ont moins de 30 ans ont un seuil de revenu plus haut, non compté.`,
+  },
+  'gap.benRent': {
+    en: `The rent is worked out from average prices per m² in non-profit housing (852, 960 and 1,059 kr. a year). Private rents are often higher. Then the help is larger and shrinks up to a higher pay, unless your rent already passes the legal limit.`,
+    nl: `De huur is berekend met gemiddelde prijzen per m² van sociale woningen (852, 960 en 1.059 kr. per jaar). Privéhuren liggen vaak hoger. Dan is de steun groter en loopt hij door tot een hoger loon, tenzij je huur al boven de wettelijke grens zit.`,
+    fr: `Le loyer est calculé avec les prix moyens au m² du logement social (852, 960 et 1 059 kr. par an). Les loyers privés sont souvent plus élevés. L'aide est alors plus grande et baisse jusqu'à un salaire plus haut, sauf si votre loyer dépasse déjà la limite légale.`,
+  },
+  'gap.benCare': {
+    en: `Every town sets its own daycare prices. We use 2,300 kr. a month for kindergarten, our own estimate between Copenhagen and smaller towns, and the 2024 national averages for after-school care (1,850 kr. at 8, 909 kr. at 10). We only saw those averages in search results, as the source page refused to open. The discount moves in steps of 1%; we draw it as a smooth line.`,
+    nl: `Elke gemeente bepaalt zelf de prijs van de opvang. We rekenen met 2.300 kr. per maand voor de kleuteropvang, onze eigen schatting tussen Kopenhagen en kleinere gemeenten, en met de landelijke gemiddelden van 2024 voor naschoolse opvang (1.850 kr. op 8 jaar, 909 kr. op 10 jaar). Die gemiddelden zagen we alleen in zoekresultaten, want de bronpagina ging niet open. De korting verandert in stapjes van 1%; wij tekenen een vloeiende lijn.`,
+    fr: `Chaque commune fixe ses prix de garde. Nous prenons 2 300 kr. par mois pour le jardin d'enfants, notre propre estimation entre Copenhague et des communes plus petites, et les moyennes nationales de 2024 pour la garderie après l'école (1 850 kr. à 8 ans, 909 kr. à 10 ans). Nous n'avons vu ces moyennes que dans des résultats de recherche, la page source refusant de s'ouvrir. La réduction change par crans de 1% ; nous traçons une ligne continue.`,
+  },
+  'gap.benKa': {
+    en: `Kontanthjælp is off by default, because low pay alone gives no right to it. Someone who hasn't had it for 2 months loses the whole pay from it, without the 2,700 kr. or the 35% kept. For couples, the law doesn't say clearly how the 22,041 kr. cap works. We use two caps added together. Freelancers don't get it here.`,
+    nl: `Kontanthjælp staat standaard uit, omdat een laag loon alleen er geen recht op geeft. Wie het 2 maanden niet kreeg, ziet het hele loon ervan afgaan, zonder de 2.700 kr. of de 35% die je anders houdt. Voor koppels zegt de wet niet duidelijk hoe het plafond van 22.041 kr. werkt. Wij tellen twee plafonds samen. Zelfstandigen krijgen het hier niet.`,
+    fr: `La kontanthjælp est désactivée par défaut, car un salaire bas ne suffit pas pour y avoir droit. Celui qui ne l'a pas touchée depuis 2 mois voit tout son salaire déduit, sans les 2 700 kr. ni les 35% gardés. Pour les couples, la loi ne dit pas clairement comment marche le plafond de 22 041 kr. Nous additionnons deux plafonds. Les indépendants ne l'ont pas ici.`,
+  },
+  'gap.benOut': {
+    en: `What a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is. Help is based on this year's pay, spread evenly over 12 months.`,
+    nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt. De steun volgt het loon van dit jaar, gelijk verdeeld over 12 maanden.`,
+    fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est. Les aides suivent le salaire de cette année, réparti également sur 12 mois.`,
   },
 };

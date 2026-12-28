@@ -226,8 +226,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     if (!s.pa || s.regime === 'minister') return { ben: 0, benDet: null, benWo: null };
     const couple = s.household === 'joint', pu = couple ? env.partner : null, paid = pu && pu.G > 0;
     const due = (h) => h.est + h.soli + tax.kRate * h.sb;
-    const benDet = benefits(paid ? [u, pu] : [u], due(tax.hh), couple, s.children, s.size);
-    const benWo = paid ? benefits([pu], due(tax.wo), couple, s.children, s.size) : { total: 0, gs: 0, kiz: 0, wg: 0 };
+    const benDet = benefits(paid ? [u, pu] : [u], due(tax.hh), couple, s.children, s.rent);
+    const benWo = paid ? benefits([pu], due(tax.wo), couple, s.children, s.rent) : { total: 0, gs: 0, kiz: 0, wg: 0 };
     return { ben: 12 * (benDet.total - benWo.total), benDet, benWo };
   }
 
@@ -315,7 +315,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       reg: () => `<h4>${t('region')}</h4><p>${t('tip.reg')}</p>${sources('pv', 'kist')}`,
       cadre: () => `<h4>${t('comp.kist')}</h4><p>${t('tip.cadre')}</p>${sources('kist')}`,
       paToggle: () => `<h4>${t('comp.ben')}</h4><p>${t('tip.paToggle')}</p>${sources('gs', 'kiz', 'wg')}`,
-      size: () => `<h4>${t('employerSize')}</h4><p>${t('tip.size', eur(benefits([], 0, s.household === 'joint', s.children, s.size).warm))}</p>${sources('wgRent')}`,
+      rent: () => `<h4>${t('rentLevel')}</h4><p>${t('tip.rent', eur(benefits([], 0, s.household === 'joint', s.children, s.rent).warm))}</p>${sources('wgRent')}`,
       ben: r => {
         const d = r && r.tax.benDet, o = d && r.tax.benWo;
         return `<h4>${t('comp.ben')}</h4><p>${t('tip.ben')}</p>${d ? `<table>
@@ -471,13 +471,14 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   return {
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
-    regions: REGIONS, sizes: RENTS, minRoles: MIN_ROLES, factors: [12, 13], factorDigits: 0, vatStandard: 19,
+    regions: REGIONS, sizes: [], rents: RENTS, minRoles: MIN_ROLES, factors: [12, 13], factorDigits: 0, vatStandard: 19,
+    benefits: ['ben'],
     features: { cadre: true, pa: true },
     communes: false,
     local: null,
-    state: { salary: 4000, factor: 12, minRole: 'minister', cadre: false, pa: true, commune: '', region: 'other', local: 0, vatRate: 19, size: 'mid' },
+    state: { salary: 4000, factor: 12, minRole: 'minister', cadre: false, pa: true, commune: '', region: 'other', local: 0, vatRate: 19, size: '', rent: 'mid' },
     urlFields: {
-      church: ['cadre', 'bool'], region: ['region', 'str', REGIONS], benefits: ['pa', 'bool'], rent: ['size', 'str', RENTS], role: ['minRole', 'str', MIN_ROLES], months: ['factor', 'num', [12, 13]],
+      church: ['cadre', 'bool'], region: ['region', 'str', REGIONS], benefits: ['pa', 'bool'], rent: ['rent', 'str', RENTS], role: ['minRole', 'str', MIN_ROLES], months: ['factor', 'num', [12, 13]],
     },
     minSalary: role => GOV[role],
     env: s => ({ partner: employee(Math.max(0, Number(s.partnerGross) || 0), s.region, s.children) }),
@@ -491,6 +492,6 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     refKeys: ['er', 'ee', 'midi', 'freelance', 'ir', 'kids', 'ben', 'soli', 'vat', 'minister', 'notIncl'],
     GAPS: ['b11', 'govPay', 'polInsurance', 'nagel', 'palla', 'payroll', 'zusatz', 'kindergeld', 'singleParent', 'pvKids', 'benSimple', 'benRent', 'benTax', 'benOut', 'evenPay', 'church', 'minijob', 'flHealth', 'flPension', 'flTrade', 'next', 'notIncl'],
     tips, breakdown, zones,
-    freelance: { keepSizes: true, kinds: ['frei'], src: { frei: ['self', 'selfMin', 'trade', 'tariff'] } },
+    freelance: { kinds: ['frei'], src: { frei: ['self', 'selfMin', 'trade', 'tariff'] } },
   };
 };
