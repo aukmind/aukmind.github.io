@@ -1,11 +1,11 @@
-# Next: aukpdf.js 1.1.0
+# Next: aukpdf.js after 1.2.0
 
-Updated 2026-12-28. What is left to do on [aukpdf.js](https://github.com/aukmind/aukpdf.js), our fork of pdf.js, before `pdfmerge/` and `image/` can move from 1.0.0 to 1.1.0. Written so that a session on another machine can take over with only the two repositories.
+Updated 2026-12-28. What is left to do on [aukpdf.js](https://github.com/aukmind/aukpdf.js), our fork of pdf.js, now that `pdfmerge/` and `image/` use 1.2.0. Written so that a session on another machine can take over with only the two repositories.
 
 ## State
 - Fork: everything is on `main`, there is no other branch of ours. Plain pdf.js to compare with: commit `94483ba72`, in the same repository.
 - Handled: all pending PRs up to #22865, all pending issues up to #22853, and a review of the whole project (1187 findings, all settled).
-- Site: `pdfmerge/` and `image/` use 1.0.0, set in `shared/pdfjs.js` and in the preloads of the `index.html` files. 1.1.0 isn't released: the download named in the README of the fork doesn't exist yet.
+- Site: `pdfmerge/` and `image/` use 1.2.0, set in `shared/pdfjs.js` and in the preload of `pdfmerge/index.html`. 1.1.0 was only tagged, without a release. Only the forms and measure browser tests of `pdfmerge/` were run with 1.2.0.
 
 ## Rules
 - The public API stays the one of pdf.js: only optional additions.
@@ -17,12 +17,12 @@ Updated 2026-12-28. What is left to do on [aukpdf.js](https://github.com/aukmind
 - Short command output, short reports.
 
 ## To do, in this order
-1. **Viewer race, not solved**: viewer_spec "URL parameters ... must highlight an area" fails about 1 in 12 with 4 or 5 copies side by side. tracemonkey.pdf, hash `page=2&highlight=10,30,300,320`, then `zoomIn()`. Good: page 2, scale 0.782, scrollTop 1121. Bad after the zoom: page 3, scale 0.9, scrollTop 1910. Waiting for the scroll does not help. Suspects: `_location` and `#staleLocation` (91df937de), `#centerVisiblePages`, app.js applying the initial position again once all pages are loaded. Prove the cause, fix it, then 30 runs, 5 side by side.
-2. **Tests of the fork** on the final code: API and types against plain, all unit specs in Chrome and Node.js, all integration specs. Last run, before the last three commits: 8,086 tests, 8 failures. The race above is the only one not fixed.
+1. **Viewer race, maybe solved** by c86497c99 (it passed 8 runs out of 8, 3 to 5 side by side): viewer_spec "URL parameters ... must highlight an area" fails about 1 in 12 with 4 or 5 copies side by side. tracemonkey.pdf, hash `page=2&highlight=10,30,300,320`, then `zoomIn()`. Good: page 2, scale 0.782, scrollTop 1121. Bad after the zoom: page 3, scale 0.9, scrollTop 1910. Waiting for the scroll does not help. Suspects: `_location` and `#staleLocation` (91df937de), `#centerVisiblePages`, app.js applying the initial position again once all pages are loaded. Prove the cause, fix it, then 30 runs, 5 side by side.
+2. **Tests of the fork** on the final code: API and types against plain, all unit specs in Chrome and Node.js, all integration specs. Last run, before the last three commits: 8,086 tests, 8 failures. The race above is the only one not fixed. On the code of 1.2.0, display_utils_spec "should follow all the changes of the transform" fails in Chrome (-0 instead of 0), and api_spec has no full run.
 3. **Tests of the site** with the new build: copy the site, let `shared/pdfjs.js` and the preloads point to a `minified-legacy` build of the fork (with `cmaps`, `standard_fonts`, `wasm` and `iccs` from `build/generic/web`), then `npm test` in `pdfmerge/` and `image/`, and `npm run test:corpora` in `pdfmerge/` (downloads about 5,100 PDFs).
 4. **Page pictures**: first page of every PDF of the test suite, ours against plain. Look at what differs, with poppler (`pdftoppm`) as referee. Known and wanted: thin lines are sharper.
 5. **Performance**, see below.
-6. **Release 1.1.0**, when asked: note the files changed since (a line under the license header), keep the README wording ("Handled all pending PRs up to X", "Handled all pending issues up to Y"), tag, attach the build, check the files on jsDelivr, then switch the site and run its tests again.
+6. **Next release**, when asked: note the files changed since (a line under the license header), keep the README wording ("Handled all pending PRs up to X", "Handled all pending issues up to Y"), tag, attach the build, check the files on jsDelivr, then switch the site and run its tests again.
 
 Known differences from plain, on purpose: the automatic font size of multiline fields is a bit smaller, so two expectations of plain's annotation_spec (1.48 and 1.49 Tf) don't hold. Not done: XFA `matchTemplate` with a minimum of 1, it needs the XFA specification.
 

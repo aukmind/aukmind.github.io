@@ -1,7 +1,7 @@
 // aukpdf.js, our fork of pdf.js (github.com/aukmind/aukpdf.js), one version for every app here. Importing this file downloads it, so import() it where it's rarely needed.
-const BASE = 'https://cdn.jsdelivr.net/gh/aukmind/aukpdf.js@v1.0.0/';
+const BASE = 'https://cdn.jsdelivr.net/gh/aukmind/aukpdf.js@v1.2.0/';
 
-import * as pdfjs from 'https://cdn.jsdelivr.net/gh/aukmind/aukpdf.js@v1.0.0/legacy/build/pdf.min.mjs';
+import * as pdfjs from 'https://cdn.jsdelivr.net/gh/aukmind/aukpdf.js@v1.2.0/legacy/build/pdf.min.mjs';
 
 pdfjs.GlobalWorkerOptions.workerSrc = `${BASE}legacy/build/pdf.worker.min.mjs`;
 
