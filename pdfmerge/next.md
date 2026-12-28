@@ -3,7 +3,7 @@
 Updated 2026-12-28. What is left to do on [aukpdf.js](https://github.com/aukmind/aukpdf.js), our fork of pdf.js, before `pdfmerge/` and `image/` can move from 1.0.0 to 1.1.0. Written so that a session on another machine can take over with only the two repositories.
 
 ## State
-- Fork: all work is on branch `next`. `main` is the same code plus the rename, README, changelog and change notices. Plain pdf.js to compare with: commit `94483ba72`, in the same repository.
+- Fork: everything is on `main`, there is no other branch of ours. Plain pdf.js to compare with: commit `94483ba72`, in the same repository.
 - Handled: all pending PRs up to #22865, all pending issues up to #22853, and a review of the whole project (1187 findings, all settled).
 - Site: `pdfmerge/` and `image/` use 1.0.0, set in `shared/pdfjs.js` and in the preloads of the `index.html` files. 1.1.0 isn't released: the download named in the README of the fork doesn't exist yet.
 
@@ -11,8 +11,8 @@ Updated 2026-12-28. What is left to do on [aukpdf.js](https://github.com/aukmind
 - The public API stays the one of pdf.js: only optional additions.
 - Nothing is posted on mozilla/pdf.js.
 - Prove a bug before fixing it, with a test that fails first. Every failing test is a bug. Simple is faster.
-- One commit per cause on `next`, linear. Our own commits end with `Co-Authored-By: Puffin <puffin@aukmind.com>`, commits by upstream authors don't.
-- Push, release or change `main` only when asked.
+- One commit per cause on `main`, linear, no fixup commits. Our own commits end with `Co-Authored-By: Puffin <puffin@aukmind.com>`, commits by upstream authors don't.
+- Push or release only when asked.
 - Never run or import `test/test.mjs`: it installs browsers and removes others. Tests with their own runner need a Chromium and the PDFs of `test/pdfs` (the `.link` files are downloads).
 - Short command output, short reports.
 
@@ -22,17 +22,17 @@ Updated 2026-12-28. What is left to do on [aukpdf.js](https://github.com/aukmind
 3. **Tests of the site** with the new build: copy the site, let `shared/pdfjs.js` and the preloads point to a `minified-legacy` build of the fork (with `cmaps`, `standard_fonts`, `wasm` and `iccs` from `build/generic/web`), then `npm test` in `pdfmerge/` and `image/`, and `npm run test:corpora` in `pdfmerge/` (downloads about 5,100 PDFs).
 4. **Page pictures**: first page of every PDF of the test suite, ours against plain. Look at what differs, with poppler (`pdftoppm`) as referee. Known and wanted: thin lines are sharper.
 5. **Performance**, see below.
-6. **Release 1.1.0**, when asked: put the commits "Rename the fork", "Say in the README and a changelog what was handled" and "Note the files changed" on top of the final `next` as `main`, keep the README wording ("Handled all pending PRs up to X", "Handled all pending issues up to Y"), tag, attach the build, check the files on jsDelivr, then switch the site and run its tests again.
+6. **Release 1.1.0**, when asked: note the files changed since (a line under the license header), keep the README wording ("Handled all pending PRs up to X", "Handled all pending issues up to Y"), tag, attach the build, check the files on jsDelivr, then switch the site and run its tests again.
 
 Known differences from plain, on purpose: the automatic font size of multiline fields is a bit smaller, so two expectations of plain's annotation_spec (1.48 and 1.49 Tf) don't hold. Not done: XFA `matchTemplate` with a minimum of 1, it needs the XFA specification.
 
 ## Performance
 Goal: nothing slower than plain pdf.js, measured. What is slower gets its cause found and fixed, one commit per cause with the numbers in the message, then measured again. No fix, test or feature is lost for speed.
-- **Set up**: Node.js 24, a worktree of `next` and one of `94483ba72`, `npm ci`, then `npx gulp generic` in each, without TESTING (about 10 s). The result is in `build/generic/build`.
+- **Set up**: Node.js 24, a worktree of `main` and one of `94483ba72`, `npm ci`, then `npx gulp generic` in each, without TESTING (about 10 s). The result is in `build/generic/build`.
 - **How**: one page load per timing, both versions in turns, first draw of page 1, once with `disableWorkerRendering: true` and once with false, at least 9 runs, compare medians and minimums. Under 3% is noise until 20 runs say otherwise. One browser at a time. Cloud machines are shared too: repeat what differs.
 - **PDFs**: the 62 `test/pdfs/perf_*.pdf` first, then real ones.
 
-First results, `next` 66343c15e against plain, ms, a busy 12 core desktop (main thread / worker):
+First results, 66343c15e against plain, ms, a busy 12 core desktop (main thread / worker):
 | PDF | Plain | Ours | Runs |
 | --- | --- | --- | --- |
 | perf_text_type3_vector | 134 / 134 | 182 / 173 | 9, slower for real, probably several causes (446857195, halfway: 1.16 times, end: about 1.4) |
