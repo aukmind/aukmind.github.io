@@ -15,6 +15,12 @@ window.TAX_STRINGS = {
     fr: `Mariés ou partenaires enregistrés. Vous êtes imposés ensemble : vos revenus sont additionnés puis coupés en deux, ce qui baisse surtout l'impôt quand un seul de vous travaille. Les enfants comptent pour vous deux.`,
   },
   cadre: { en: `Church member (Kirchensteuer)`, nl: `Lid van een kerk (Kirchensteuer)`, fr: `Membre d'une Église (Kirchensteuer)` },
+  includePa: { en: `Count benefits for low incomes`, nl: `Steun voor lage inkomens meetellen`, fr: `Compter les aides aux bas revenus` },
+  employerSize: { en: `Rents where you live`, nl: `Huurprijzen waar je woont`, fr: `Loyers là où vous habitez` },
+  'size.low': { en: `Low`, nl: `Laag`, fr: `Bas` },
+  'size.mid': { en: `Average`, nl: `Gemiddeld`, fr: `Moyens` },
+  'size.high': { en: `High`, nl: `Hoog`, fr: `Élevés` },
+  'size.top': { en: `Very high`, nl: `Zeer hoog`, fr: `Très élevés` },
   region: { en: `Federal state`, nl: `Deelstaat`, fr: `Land` },
   'region.other': { en: `Other states`, nl: `Andere deelstaten`, fr: `Autres Länder` },
   'region.bybw': { en: `Bavaria, Baden-Württ.`, nl: `Beieren, Baden-Württ.`, fr: `Bavière, Bade-Wurt.` },
@@ -119,6 +125,47 @@ window.TAX_STRINGS = {
   chartAria: { en: `Tax rate per salary chart`, nl: `Grafiek van het belastingtarief per loon`, fr: `Graphique du taux de prélèvement par salaire` },
 
   // Zones
+  'zone.topup': {
+    en: `Grundsicherung shrinks`,
+    nl: `Grundsicherung krimpt`,
+    fr: `Grundsicherung en baisse`,
+  },
+  'zoneTitle.topup': {
+    en: z => `Why do you keep so little up to ${z.to}?`,
+    nl: z => `Waarom hou je zo weinig over tot ${z.to}?`,
+    fr: z => `Pourquoi garde-t-on si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.topup': {
+    en: (z, kids) => `Below ${z.to}${z.per}, the pay isn't enough to live on, so Grundsicherung (called Bürgergeld until July 2026) pays the rest. The first 100 € a month you earn are yours. After that, each extra euro takes 70 to 90 cents off the benefit, then the whole euro once you earn ${kids ? '1 500' : '1 200'} €.${kids ? ' Past the end of this zone, Kinderzuschlag and Wohngeld take over, and they shrink more slowly at first.' : ''}`,
+    nl: (z, kids) => `Onder ${z.to}${z.per} is het loon te laag om van te leven, dus betaalt de Grundsicherung (tot juli 2026 Bürgergeld) de rest. De eerste € 100 per maand die je verdient, zijn voor jou. Daarna gaat er per extra euro 70 tot 90 cent van de steun af, en de hele euro vanaf een loon van € ${kids ? '1.500' : '1.200'}.${kids ? ' Voorbij deze zone nemen Kinderzuschlag en Wohngeld het over, en die krimpen eerst trager.' : ''}`,
+    fr: (z, kids) => `Sous ${z.to}${z.per}, le salaire ne suffit pas pour vivre, et la Grundsicherung (appelée Bürgergeld jusqu'en juillet 2026) paie le reste. Les 100 premiers euros gagnés par mois sont à vous. Ensuite, chaque euro en plus retire 70 à 90 centimes de l'aide, puis l'euro entier dès ${kids ? '1 500' : '1 200'} € de salaire.${kids ? ' Après cette zone, le Kinderzuschlag et le Wohngeld prennent le relais, et ils baissent moins vite au début.' : ''}`,
+  },
+  'zone.fade': {
+    en: `Benefits run out`,
+    nl: `De steun loopt af`,
+    fr: `Les aides s'épuisent`,
+  },
+  'zoneTitle.fade': {
+    en: z => `Why does a raise bring so little up to ${z.to}?`,
+    nl: z => `Waarom levert opslag zo weinig op tot ${z.to}?`,
+    fr: z => `Pourquoi une hausse rapporte-t-elle si peu jusqu'à ${z.to} ?`,
+  },
+  'zoneBody.fade': {
+    en: (z, kids, max, cut, two, kizEnd) => `${kids ? `Your household gets two benefits here. Kinderzuschlag is up to ${max} a month for your children, and loses ${cut} of each extra euro you take home. Wohngeld helps with the rent, and shrinks as your pay before tax rises.` : 'Wohngeld helps your household with the rent, and shrinks as your pay before tax rises.'} You pay contributions and income tax on that same euro, and nobody caps the total. At the worst point, a raise loses ${z.peak}. Higher rents make it worse, as Wohngeld is then larger and lasts longer.${two ? ' Your partner\'s pay counts too, so the zone starts at a lower pay for you.' : ''}${kizEnd ? ` At about ${kizEnd} the Kinderzuschlag is gone and only Wohngeld is left to lose.` : ''} Past ${z.to}${z.per} the benefits are gone, and you keep a normal share of each raise again.`,
+    nl: (z, kids, max, cut, two, kizEnd) => `${kids ? `Je gezin krijgt hier twee soorten steun. Kinderzuschlag is tot ${max} per maand voor je kinderen, en verliest ${cut} van elke extra euro die je netto overhoudt. Wohngeld helpt met de huur, en krimpt als je brutoloon stijgt.` : 'Wohngeld helpt je gezin met de huur, en krimpt als je brutoloon stijgt.'} Op diezelfde euro betaal je ook bijdragen en inkomstenbelasting, en niemand begrenst het totaal. Op het ergste punt gaat ${z.peak} van een opslag verloren. Hogere huren maken het erger, want dan is het Wohngeld groter en loopt het langer door.${two ? ' Het loon van je partner telt mee, dus de zone begint voor jou bij een lager loon.' : ''}${kizEnd ? ` Rond ${kizEnd} is de Kinderzuschlag weg en valt alleen nog Wohngeld te verliezen.` : ''} Voorbij ${z.to}${z.per} is de steun weg, en hou je weer een normaal deel van elke opslag.`,
+    fr: (z, kids, max, cut, two, kizEnd) => `${kids ? `Votre foyer reçoit ici deux aides. Le Kinderzuschlag va jusqu'à ${max} par mois pour vos enfants, et perd ${cut} de chaque euro net en plus. Le Wohngeld aide à payer le loyer, et baisse quand votre brut augmente.` : 'Le Wohngeld aide votre foyer à payer le loyer, et baisse quand votre brut augmente.'} Sur ce même euro, vous payez aussi les cotisations et l'impôt, et rien ne plafonne le total. Au pire endroit, une hausse perd ${z.peak}. Des loyers plus élevés aggravent les choses : le Wohngeld est alors plus gros et dure plus longtemps.${two ? ' Le salaire de votre partenaire compte aussi, la zone commence donc plus bas pour vous.' : ''}${kizEnd ? ` Vers ${kizEnd}, le Kinderzuschlag a disparu et il ne reste que le Wohngeld à perdre.` : ''} Après ${z.to}${z.per}, les aides ont disparu, et vous gardez de nouveau une part normale de chaque hausse.`,
+  },
+  'zone.taxWg': { en: `Tax starts, Wohngeld jumps`, nl: `Belasting begint, Wohngeld springt`, fr: `L'impôt commence, le Wohngeld saute` },
+  'zoneTitle.taxWg': {
+    en: z => `Why does earning more suddenly help at ${z.from}?`,
+    nl: z => `Waarom levert meer verdienen plots iets op bij ${z.from}?`,
+    fr: z => `Pourquoi gagner plus aide-t-il soudain à ${z.from} ?`,
+  },
+  'zoneBody.taxWg': {
+    en: (z, jump, cut) => `Your household starts to pay income tax here. Wohngeld then ignores another ${cut} of your income, whether you owe one euro of tax or thousands. So the benefit jumps up by about ${jump} a month at once, more than the first euros of tax. After that, income tax adds to what each raise costs you.`,
+    nl: (z, jump, cut) => `Je gezin begint hier inkomstenbelasting te betalen. Het Wohngeld telt dan nog eens ${cut} van je inkomen niet mee, of je nu één euro belasting betaalt of duizenden. De steun springt dus in één keer zo'n ${jump} per maand omhoog, meer dan de eerste euro's belasting. Daarna komt de inkomstenbelasting bij wat elke opslag je kost.`,
+    fr: (z, jump, cut) => `Votre foyer commence ici à payer l'impôt sur le revenu. Le Wohngeld ignore alors ${cut} de plus de votre revenu, que vous deviez un euro d'impôt ou des milliers. L'aide augmente donc d'un coup d'environ ${jump} par mois, plus que les premiers euros d'impôt. Ensuite, l'impôt s'ajoute à ce que chaque hausse vous coûte.`,
+  },
   'zone.mini': {
     en: `End of the minijob`,
     nl: `Einde van de minijob`,
@@ -333,6 +380,36 @@ window.TAX_STRINGS = {
   'comp.ir': { en: `Income tax`, nl: `Inkomstenbelasting`, fr: `Impôt sur le revenu` },
   'comp.soli': { en: `Solidarity surcharge`, nl: `Solidariteitstoeslag`, fr: `Contribution de solidarité` },
   'comp.kist': { en: `Church tax`, nl: `Kerkbelasting`, fr: `Impôt d'Église` },
+  'comp.ben': { en: `Benefits for low incomes`, nl: `Steun voor lage inkomens`, fr: `Aides aux bas revenus` },
+  benReceived: { en: `+ Benefits for low incomes, paid to the household`, nl: `+ Steun voor lage inkomens, betaald aan het gezin`, fr: `+ Aides aux bas revenus, versées au foyer` },
+  benLost: { en: `Benefits your pay costs the household`, nl: `Steun die je loon het gezin kost`, fr: `Aides que votre salaire fait perdre au foyer` },
+  'ben.gs': { en: `Grundsicherung`, nl: `Grundsicherung`, fr: `Grundsicherung` },
+  'ben.kiz': { en: `Kinderzuschlag`, nl: `Kinderzuschlag`, fr: `Kinderzuschlag` },
+  'ben.wg': { en: `Wohngeld`, nl: `Wohngeld`, fr: `Wohngeld` },
+  'tip.ben': {
+    en: `Three payments for households with low income. Grundsicherung (Bürgergeld until July 2026) fills the gap when pay isn't enough to live on. Above that, Kinderzuschlag adds money for children and Wohngeld helps with the rent. You get either the first one or the other two, never all three.`,
+    nl: `Drie betalingen voor gezinnen met een laag inkomen. Grundsicherung (Bürgergeld tot juli 2026) vult aan als het loon te laag is om van te leven. Daarboven geeft Kinderzuschlag geld voor de kinderen en helpt Wohngeld met de huur. Je krijgt de eerste, of de twee andere, nooit alle drie.`,
+    fr: `Trois aides pour les foyers à faible revenu. La Grundsicherung (Bürgergeld jusqu'en juillet 2026) complète un salaire trop bas pour vivre. Au-dessus, le Kinderzuschlag verse de l'argent pour les enfants et le Wohngeld aide à payer le loyer. On touche soit la première, soit les deux autres, jamais les trois.`,
+  },
+  'tip.benM': {
+    en: `Calculated for a tenant whose rent is right at the Wohngeld limit for the place, with no savings and children aged 6 to 13. You have to apply for each of them.`,
+    nl: `Berekend voor een huurder met een huur precies op de Wohngeld-grens van de plaats, zonder spaargeld en met kinderen van 6 tot 13 jaar. Je moet elk ervan zelf aanvragen.`,
+    fr: `Calculé pour un locataire dont le loyer est juste à la limite du Wohngeld de l'endroit, sans épargne, avec des enfants de 6 à 13 ans. Il faut demander chacune de ces aides.`,
+  },
+  'tip.benNeed': { en: `What the household needs, per month`, nl: `Wat het gezin nodig heeft, per maand`, fr: `Besoins du foyer, par mois` },
+  'tip.benCounted': { en: `Take-home pay that counts`, nl: `Nettoloon dat meetelt`, fr: `Salaire net pris en compte` },
+  'tip.benMonth': { en: `Benefits per month`, nl: `Steun per maand`, fr: `Aides par mois` },
+  'tip.benYear': { en: `Your share, per year`, nl: `Jouw deel, per jaar`, fr: `Votre part, par an` },
+  'tip.paToggle': {
+    en: `Grundsicherung (Bürgergeld until July 2026), Kinderzuschlag and Wohngeld. They aren't taxes, but they work like a tax in reverse: they shrink when you earn more. For families, that can swallow a whole raise. Turn it off if you don't get them, for example because of your savings.`,
+    nl: `Grundsicherung (Bürgergeld tot juli 2026), Kinderzuschlag en Wohngeld. Het zijn geen belastingen, maar ze werken als een omgekeerde belasting: ze krimpen als je meer verdient. Voor gezinnen kan dat een hele opslag opslokken. Zet het uit als je ze niet krijgt, bijvoorbeeld door je spaargeld.`,
+    fr: `Grundsicherung (Bürgergeld jusqu'en juillet 2026), Kinderzuschlag et Wohngeld. Ce ne sont pas des impôts, mais elles agissent comme un impôt à l'envers : elles baissent quand vous gagnez plus. Pour une famille, cela peut avaler toute une hausse. Désactivez-les si vous n'y avez pas droit, par exemple à cause de votre épargne.`,
+  },
+  'tip.size': {
+    en: warm => `Only used for the benefits. Germany sorts every town into seven rent levels (Mietenstufen). Low is level I, average III, high V and very high VII. We assume your rent is right at the Wohngeld limit for that level: ${warm} a month for your household, heating included.`,
+    nl: warm => `Alleen gebruikt voor de steun. Duitsland deelt elke gemeente in bij één van zeven huurniveaus (Mietenstufen). Laag is niveau I, gemiddeld III, hoog V en zeer hoog VII. We gaan uit van een huur precies op de Wohngeld-grens van dat niveau: ${warm} per maand voor jouw gezin, verwarming inbegrepen.`,
+    fr: warm => `Utilisé seulement pour les aides. L'Allemagne classe chaque commune dans l'un des sept niveaux de loyer (Mietenstufen). Bas correspond au niveau I, moyens au III, élevés au V et très élevés au VII. Nous supposons un loyer juste à la limite du Wohngeld pour ce niveau : ${warm} par mois pour votre foyer, chauffage compris.`,
+  },
   'bd.erSv': { en: `Employer social insurance`, nl: `Sociale verzekering werkgever`, fr: `Assurances sociales employeur` },
   'bd.miniSv': { en: `Minijob flat contributions (13% + 15%)`, nl: `Forfaitaire minijobbijdragen (13% + 15%)`, fr: `Cotisations forfaitaires minijob (13% + 15%)` },
   'bd.miniTax': { en: `Minijob flat tax (2%)`, nl: `Forfaitaire minijobbelasting (2%)`, fr: `Impôt forfaitaire minijob (2%)` },
@@ -474,9 +551,9 @@ window.TAX_STRINGS = {
     fr: `L'alimentation, les livres et les transports publics sont à 7%, et les loyers n'ont pas de TVA. Le montant réel est donc plus bas.`,
   },
   'tip.net': {
-    en: calc => `What lands in your bank account over the year${calc}. Gross − contributions − income tax − Soli − church tax, as the final tax for the year.`,
-    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − bijdragen − inkomstenbelasting − Soli − kerkbelasting, volgens de definitieve belasting voor het jaar.`,
-    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − impôt − Soli − impôt d'Église, selon l'impôt définitif de l'année.`,
+    en: calc => `What lands in your bank account over the year${calc}. Gross − contributions − income tax − Soli − church tax, as the final tax for the year, + benefits for low incomes if you count them.`,
+    nl: calc => `Wat er over het jaar op je rekening komt${calc}. Bruto − bijdragen − inkomstenbelasting − Soli − kerkbelasting, volgens de definitieve belasting voor het jaar, + steun voor lage inkomens als je die meetelt.`,
+    fr: calc => `Ce qui arrive sur votre compte sur l'année${calc}. Brut − cotisations − impôt − Soli − impôt d'Église, selon l'impôt définitif de l'année, + aides aux bas revenus si vous les comptez.`,
   },
 
   // Rules used
@@ -568,44 +645,64 @@ window.TAX_STRINGS = {
       `Ou <span class="num">9 756 €</span> par enfant retirés du revenu imposé d'un couple (moitié pour un parent isolé), si cela rapporte plus que le Kindergeld.`,
     ] },
   },
+  'ref.ben': {
+    en: { h: `7 · Benefits for low incomes`, li: [
+      `Grundsicherung: <span class="num">563 €</span> a month for a single adult, <span class="num">506 €</span> for each partner, <span class="num">390 €</span> per child aged 6 to 13, + rent and heating, + <span class="num">25 €</span> per child. A single parent gets <span class="num">12%</span> to <span class="num">60%</span> more. Kindergeld and pay come off.`,
+      `Of each earner's gross pay, this part doesn't count: the first <span class="num">100 €</span>, <span class="num">20%</span> up to <span class="num">520 €</span>, <span class="num">30%</span> up to <span class="num">1 000 €</span>, <span class="num">10%</span> up to <span class="num">1 200 €</span> (<span class="num">1 500 €</span> with children).`,
+      `Kinderzuschlag: up to <span class="num">297 €</span> a month per child, from <span class="num">900 €</span> of gross pay (<span class="num">600 €</span> for a single parent). It loses <span class="num">45%</span> of the counted pay above what the parents need for themselves.`,
+      `Wohngeld: <span class="num">1.15 × (M − (a + b × M + c × Y) × Y)</span>. M is the rent up to a limit, Y the gross pay minus work expenses and minus <span class="num">10%</span> each for income tax, health and pension. Nothing below <span class="num">10 €</span> a month.`,
+    ] },
+    nl: { h: `7 · Steun voor lage inkomens`, li: [
+      `Grundsicherung: <span class="num">€ 563</span> per maand voor een alleenstaande, <span class="num">€ 506</span> per partner, <span class="num">€ 390</span> per kind van 6 tot 13 jaar, + huur en verwarming, + <span class="num">€ 25</span> per kind. Een alleenstaande ouder krijgt <span class="num">12%</span> tot <span class="num">60%</span> meer. Kindergeld en loon gaan eraf.`,
+      `Van elk brutoloon telt dit deel niet mee: de eerste <span class="num">€ 100</span>, <span class="num">20%</span> tot <span class="num">€ 520</span>, <span class="num">30%</span> tot <span class="num">€ 1.000</span>, <span class="num">10%</span> tot <span class="num">€ 1.200</span> (<span class="num">€ 1.500</span> met kinderen).`,
+      `Kinderzuschlag: tot <span class="num">€ 297</span> per maand per kind, vanaf <span class="num">€ 900</span> brutoloon (<span class="num">€ 600</span> voor een alleenstaande ouder). Er gaat <span class="num">45%</span> af van het meegetelde loon boven wat de ouders zelf nodig hebben.`,
+      `Wohngeld: <span class="num">1,15 × (M − (a + b × M + c × Y) × Y)</span>. M is de huur tot een grens, Y het brutoloon min beroepskosten en min telkens <span class="num">10%</span> voor inkomstenbelasting, ziekte en pensioen. Niets onder <span class="num">€ 10</span> per maand.`,
+    ] },
+    fr: { h: `7 · Aides aux bas revenus`, li: [
+      `Grundsicherung : <span class="num">563 €</span> par mois pour un adulte seul, <span class="num">506 €</span> par partenaire, <span class="num">390 €</span> par enfant de 6 à 13 ans, + loyer et chauffage, + <span class="num">25 €</span> par enfant. Un parent isolé reçoit <span class="num">12%</span> à <span class="num">60%</span> de plus. Le Kindergeld et le salaire sont déduits.`,
+      `De chaque salaire brut, cette part ne compte pas : les premiers <span class="num">100 €</span>, <span class="num">20%</span> jusqu'à <span class="num">520 €</span>, <span class="num">30%</span> jusqu'à <span class="num">1 000 €</span>, <span class="num">10%</span> jusqu'à <span class="num">1 200 €</span> (<span class="num">1 500 €</span> avec enfants).`,
+      `Kinderzuschlag : jusqu'à <span class="num">297 €</span> par mois et par enfant, dès <span class="num">900 €</span> de brut (<span class="num">600 €</span> pour un parent isolé). Il perd <span class="num">45%</span> du salaire pris en compte au-delà des besoins propres des parents.`,
+      `Wohngeld : <span class="num">1,15 × (M − (a + b × M + c × Y) × Y)</span>. M est le loyer jusqu'à une limite, Y le brut moins les frais professionnels et moins <span class="num">10%</span> chacun pour l'impôt, la santé et la retraite. Rien sous <span class="num">10 €</span> par mois.`,
+    ] },
+  },
   'ref.soli': {
-    en: { h: `7 · Soli and church tax`, li: [
+    en: { h: `8 · Soli and church tax`, li: [
       `Soli: <span class="num">5.5%</span> of the income tax, if that tax is more than <span class="num">20 350 €</span> (<span class="num">40 700 €</span> for a couple). It grows in at 11.9% of the part above.`,
       `Church tax: <span class="num">8%</span> (Bavaria, Baden-Württemberg) or <span class="num">9%</span> of income tax, for church members only.`,
     ] },
-    nl: { h: `7 · Soli en kerkbelasting`, li: [
+    nl: { h: `8 · Soli en kerkbelasting`, li: [
       `Soli: <span class="num">5,5%</span> van de inkomstenbelasting, als die belasting hoger is dan <span class="num">€ 20.350</span> (<span class="num">€ 40.700</span> voor een koppel). Hij loopt op met 11,9% van het deel erboven.`,
       `Kerkbelasting: <span class="num">8%</span> (Beieren, Baden-Württemberg) of <span class="num">9%</span> van de inkomstenbelasting, alleen voor kerkleden.`,
     ] },
-    fr: { h: `7 · Soli et impôt d'Église`, li: [
+    fr: { h: `8 · Soli et impôt d'Église`, li: [
       `Soli : <span class="num">5,5%</span> de l'impôt sur le revenu, si cet impôt dépasse <span class="num">20 350 €</span> (<span class="num">40 700 €</span> pour un couple). Il monte à 11,9% de la part au-delà.`,
       `Impôt d'Église : <span class="num">8%</span> (Bavière, Bade-Wurtemberg) ou <span class="num">9%</span> de l'impôt, pour les seuls membres.`,
     ] },
   },
   'ref.vat': {
-    en: { h: `8 · VAT on spending`, li: [
+    en: { h: `9 · VAT on spending`, li: [
       `Standard rate <span class="num">19%</span>, applied to all your net pay as if you spent all of it. Use the slider to try other rates.`,
       `The VAT hidden in a price = price × r / (100 + r). At 19% that's 19 / 119 = <span class="num">15.97%</span> of what you pay.`,
     ] },
-    nl: { h: `8 · Btw op uitgaven`, li: [
+    nl: { h: `9 · Btw op uitgaven`, li: [
       `Normaal tarief <span class="num">19%</span>, toegepast op je hele nettoloon alsof je alles uitgeeft. Gebruik de schuifregelaar om andere tarieven te proberen.`,
       `De btw in een prijs = prijs × r / (100 + r). Bij 19% is dat 19 / 119 = <span class="num">15,97%</span> van wat je betaalt.`,
     ] },
-    fr: { h: `8 · TVA sur les dépenses`, li: [
+    fr: { h: `9 · TVA sur les dépenses`, li: [
       `Taux normal <span class="num">19%</span>, appliqué à tout votre salaire net comme si vous le dépensiez entièrement. Utilisez le curseur pour essayer d'autres taux.`,
       `La TVA cachée dans un prix = prix × r / (100 + r). À 19%, cela fait 19 / 119 = <span class="num">15,97%</span> de ce que vous payez.`,
     ] },
   },
   'ref.minister': {
-    en: { h: `9 · Government and Bundestag`, li: [
+    en: { h: `10 · Government and Bundestag`, li: [
       `MP pay <span class="num">11 833.47 €</span> a month (the July 2026 rise was cancelled). Chancellor <span class="num">5/3</span> and ministers <span class="num">4/3</span> of civil-service grade B11, parliamentary state secretaries 75% of a minister. Each also keeps half the MP pay.`,
       `No social insurance. Only income tax, Soli and church tax.`,
     ] },
-    nl: { h: `9 · Regering en Bundestag`, li: [
+    nl: { h: `10 · Regering en Bundestag`, li: [
       `Parlementsloon <span class="num">€ 11.833,47</span> per maand (de verhoging van juli 2026 werd geschrapt). Bondskanselier <span class="num">5/3</span> en ministers <span class="num">4/3</span> van ambtenarenschaal B11, parlementaire staatssecretarissen 75% van een minister. Elk houdt ook de helft van het parlementsloon.`,
       `Geen sociale verzekering. Alleen inkomstenbelasting, Soli en kerkbelasting.`,
     ] },
-    fr: { h: `9 · Gouvernement et Bundestag`, li: [
+    fr: { h: `10 · Gouvernement et Bundestag`, li: [
       `Indemnité de député <span class="num">11 833,47 €</span> par mois (la hausse de juillet 2026 a été annulée). Chancelier <span class="num">5/3</span> et ministres <span class="num">4/3</span> du grade B11 de la fonction publique, secrétaires d'État parlementaires 75% d'un ministre. Chacun garde aussi la moitié de l'indemnité de député.`,
       `Pas d'assurances sociales. Seulement l'impôt sur le revenu, le Soli et l'impôt d'Église.`,
     ] },
@@ -613,15 +710,15 @@ window.TAX_STRINGS = {
   'ref.notIncl': {
     en: { h: `What's not included`, li: [
       `Work-accident insurance, and the employer's payments for sick pay and maternity (U1, U2), which depend on the sector and the health fund. Company pensions. Perks like a company car.`,
-      `Help for low incomes that depends on your rent and savings (Bürgergeld top-ups, Kinderzuschlag, Wohngeld). Private health insurance. Amounts are the final tax for the year; the tax taken from each monthly payslip can differ slightly.`,
+      `What low-income families save on daycare, school trips and the broadcasting fee. Private health insurance. Amounts are the final tax for the year; the tax taken from each monthly payslip can differ slightly.`,
     ] },
     nl: { h: `Wat niet is meegerekend`, li: [
       `Verzekering tegen arbeidsongevallen, en de betalingen van de werkgever voor loon bij ziekte en moederschap (U1, U2), die afhangen van de sector en het ziekenfonds. Bedrijfspensioenen. Voordelen zoals een auto van de zaak.`,
-      `Steun voor lage inkomens die afhangt van je huur en spaargeld (aanvulling via Bürgergeld, Kinderzuschlag, Wohngeld). Privéziekteverzekering. De bedragen zijn de definitieve belasting voor het jaar; de belasting die elke maand van je loon gaat, kan licht verschillen.`,
+      `Wat gezinnen met een laag inkomen besparen op kinderopvang, schoolreizen en de omroepbijdrage. Privéziekteverzekering. De bedragen zijn de definitieve belasting voor het jaar; de belasting die elke maand van je loon gaat, kan licht verschillen.`,
     ] },
     fr: { h: `Ce qui n'est pas inclus`, li: [
       `L'assurance accidents du travail, et les versements de l'employeur pour la paie en cas de maladie et de maternité (U1, U2), qui dépendent du secteur et de la caisse. Les retraites d'entreprise. Les avantages comme une voiture de société.`,
-      `Les aides aux bas revenus qui dépendent du loyer et de l'épargne (complément Bürgergeld, Kinderzuschlag, Wohngeld). L'assurance santé privée. Les montants sont l'impôt définitif de l'année ; l'impôt retenu chaque mois sur la fiche de paie peut différer légèrement.`,
+      `Ce que les familles à faible revenu économisent sur la garde, les voyages scolaires et la redevance audiovisuelle. L'assurance santé privée. Les montants sont l'impôt définitif de l'année ; l'impôt retenu chaque mois sur la fiche de paie peut différer légèrement.`,
     ] },
   },
 
@@ -641,6 +738,12 @@ window.TAX_STRINGS = {
   'src.vorsorge': { en: `EStG §10: deductible contributions`, nl: `EStG §10: aftrekbare bijdragen`, fr: `EStG §10 : cotisations déductibles` },
   'src.kfb': { en: `EStG §32: child allowances`, nl: `EStG §32: kinderaftrek`, fr: `EStG §32 : abattements pour enfants` },
   'src.kg': { en: `EStG §66: Kindergeld`, nl: `EStG §66: Kindergeld`, fr: `EStG §66 : Kindergeld` },
+  'src.gs': { en: `SGB II §11b: what pay counts`, nl: `SGB II §11b: welk loon meetelt`, fr: `SGB II §11b : salaire pris en compte` },
+  'src.gsRates': { en: `SGB XII: standard rates 2026`, nl: `SGB XII: basisbedragen 2026`, fr: `SGB XII : montants de base 2026` },
+  'src.kiz': { en: `BKGG §6a: Kinderzuschlag`, nl: `BKGG §6a: Kinderzuschlag`, fr: `BKGG §6a : Kinderzuschlag` },
+  'src.kizGuide': { en: `Familienkasse: Kinderzuschlag guide 2026`, nl: `Familienkasse: gids Kinderzuschlag 2026`, fr: `Familienkasse : guide Kinderzuschlag 2026` },
+  'src.wg': { en: `WoGG §19: Wohngeld formula`, nl: `WoGG §19: formule Wohngeld`, fr: `WoGG §19 : formule du Wohngeld` },
+  'src.wgRent': { en: `WoGG: rent limits`, nl: `WoGG: huurgrenzen`, fr: `WoGG : plafonds de loyer` },
   'src.entl': { en: `EStG §24b: single parents`, nl: `EStG §24b: alleenstaande ouders`, fr: `EStG §24b : parents isolés` },
   'src.soli': { en: `SolZG: Soli`, nl: `SolZG: Soli`, fr: `SolZG : Soli` },
   'src.kist': { en: `EKD: church tax`, nl: `EKD: kerkbelasting`, fr: `EKD : impôt d'Église` },
@@ -710,6 +813,26 @@ window.TAX_STRINGS = {
     nl: `Zorgverzekering: elk kind telt mee voor de korting van <span class="num">0,25%</span> per kind vanaf het tweede, alsof ze allemaal jonger zijn dan 25.`,
     fr: `Assurance dépendance : chaque enfant compte pour la réduction de <span class="num">0,25%</span> par enfant dès le deuxième, comme s'ils avaient tous moins de 25 ans.`,
   },
+  'gap.benSimple': {
+    en: `Benefits assume you apply for everything you can get, have no savings that count, and have children aged 6 to 13. Younger children get <span class="num">33 €</span> a month less in Grundsicherung, teenagers <span class="num">81 €</span> more. Kindergeld is counted in full for a single parent, without any child support.`,
+    nl: `De steun gaat ervan uit dat je alles aanvraagt waar je recht op hebt, geen spaargeld hebt dat meetelt, en kinderen van 6 tot 13 jaar hebt. Jongere kinderen krijgen <span class="num">€ 33</span> per maand minder Grundsicherung, tieners <span class="num">€ 81</span> meer. Voor een alleenstaande ouder telt het volle Kindergeld, zonder alimentatie.`,
+    fr: `Les aides supposent que vous demandez tout ce à quoi vous avez droit, sans épargne qui compte, avec des enfants de 6 à 13 ans. Les plus jeunes reçoivent <span class="num">33 €</span> par mois de moins en Grundsicherung, les adolescents <span class="num">81 €</span> de plus. Pour un parent isolé, le Kindergeld est compté en entier, sans pension alimentaire.`,
+  },
+  'gap.benRent': {
+    en: `Benefits: your rent is set at the Wohngeld limit for the rent level you pick, and heating at the fixed Wohngeld amount. Grundsicherung then covers all of it. With a lower rent you get less, and the zone where a raise brings little is shorter.`,
+    nl: `Steun: je huur staat op de Wohngeld-grens van het gekozen huurniveau, en de verwarming op het vaste bedrag van het Wohngeld. De Grundsicherung dekt dat dan volledig. Met een lagere huur krijg je minder, en is de zone waar opslag weinig oplevert korter.`,
+    fr: `Aides : votre loyer est fixé à la limite du Wohngeld pour le niveau choisi, et le chauffage au forfait du Wohngeld. La Grundsicherung couvre alors le tout. Avec un loyer plus bas, vous recevez moins, et la zone où une hausse rapporte peu est plus courte.`,
+  },
+  'gap.benTax': {
+    en: `Wohngeld takes 10% off your income if you owe income tax. We look at the final tax for the year, so Wohngeld jumps up a little where that tax starts. The office may look at the tax on your payslip instead. Amounts aren't rounded, and real benefits are fixed for 6 to 12 months or more, so a raise often bites later.`,
+    nl: `Wohngeld trekt 10% van je inkomen af als je inkomstenbelasting moet betalen. Wij kijken naar de definitieve belasting van het jaar, dus het Wohngeld springt iets omhoog waar die begint. De dienst kijkt misschien naar de belasting op je loonstrook. De bedragen zijn niet afgerond, en echte steun ligt 6 tot 12 maanden of langer vast, dus een opslag bijt vaak pas later.`,
+    fr: `Le Wohngeld retire 10% de votre revenu si vous devez de l'impôt. Nous regardons l'impôt définitif de l'année : le Wohngeld remonte donc un peu là où cet impôt commence. L'administration peut regarder plutôt l'impôt de la fiche de paie. Les montants ne sont pas arrondis, et les vraies aides sont fixées pour 6 à 12 mois ou plus : une hausse se fait souvent sentir plus tard.`,
+  },
+  'gap.benOut': {
+    en: `The Grundsicherung a household would get if nobody worked isn't counted as something your job takes away. Only the difference between two working situations is.`,
+    nl: `De Grundsicherung die een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
+    fr: `La Grundsicherung qu'un foyer toucherait si personne ne travaillait n'est pas comptée comme reprise par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
+  },
   'gap.evenPay': {
     en: `Contributions assume the same pay every month. A 13th month paid in one go can change them near the upper limits and in the transition zone.`,
     nl: `De bijdragen gaan uit van elke maand hetzelfde loon. Een dertiende maand in één keer kan ze veranderen rond de bovengrenzen en in de overgangszone.`,
@@ -746,8 +869,8 @@ window.TAX_STRINGS = {
     fr: `Dès 2027 : salaire minimum à <span class="num">14,60 €</span>, limite du minijob à <span class="num">633 €</span>, plafonds de cotisation à <span class="num">76 500 €</span> (maladie) et <span class="num">106 200 €</span> (retraite). Une réforme de l'impôt sur le revenu est aussi prévue, mais nous n'avons pas trouvé de vote final.`,
   },
   'gap.notIncl': {
-    en: `Work-accident insurance, the U1 and U2 payments, help for low incomes and private health insurance are left out: see "What's not included" below.`,
-    nl: `Ongevallenverzekering, de betalingen U1 en U2, steun voor lage inkomens en privéziekteverzekering zijn weggelaten: zie "Wat niet is meegerekend" hieronder.`,
-    fr: `L'assurance accidents du travail, les versements U1 et U2, les aides aux bas revenus et l'assurance santé privée sont laissés de côté : voir « Ce qui n'est pas inclus » plus bas.`,
+    en: `Work-accident insurance, the U1 and U2 payments, free daycare for low incomes and private health insurance are left out: see "What's not included" below.`,
+    nl: `Ongevallenverzekering, de betalingen U1 en U2, gratis kinderopvang voor lage inkomens en privéziekteverzekering zijn weggelaten: zie "Wat niet is meegerekend" hieronder.`,
+    fr: `L'assurance accidents du travail, les versements U1 et U2, la garde gratuite pour les bas revenus et l'assurance santé privée sont laissés de côté : voir « Ce qui n'est pas inclus » plus bas.`,
   },
 };
