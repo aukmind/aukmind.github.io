@@ -1154,7 +1154,7 @@ const app = Vue.createApp({
     const MIN_SPAN = 400 * SCALE;
     // Up to the best-paid public office in the list, in monthly gross.
     const xLimit = () => Math.ceil((POLITICIANS.length ? Math.max(...POLITICIANS.map(p => p.hi)) : 180000 * SCALE) / s.factor * 1.04 / (1000 * SCALE)) * 1000 * SCALE;
-    const view = { min: 0, max: 0, custom: false };
+    const view = { min: 0, max: 0, custom: false, y: null };
     const defaultView = () => ({ min: 0, max: Math.max(5000 * SCALE, annualGross.value / months.value + 1000 * SCALE) });
     function setView(min, max) {
       const lim = xLimit(), span = Math.min(lim, Math.max(MIN_SPAN, max - min));
@@ -1375,7 +1375,10 @@ const app = Vue.createApp({
             },
             scales: {
               x: { type: 'linear', min: xMin, max: xMax, ticks: { color: muted, callback: tickFmt, maxTicksLimit: narrow ? 6 : 10 }, grid: { color: line }, title: { display: true, text: xTitle, color: muted, font: { family: cssVar('--sans'), size: 12.5, weight: '600' } } },
-              y: { min: 0, max: 100, ticks: { color: muted, callback: v => v + '%', stepSize: narrow ? 20 : 10 }, grid: { color: line }, title: { display: !narrow, text: yTitle, color: muted, font: { family: cssVar('--sans'), size: 12.5, weight: '600' } } },
+              y: { min: 0, max: 100, afterBuildTicks: ax => {
+                const step = ax.options.ticks.stepSize, first = Math.ceil(ax.min / step);
+                ax.ticks = Array.from({ length: Math.floor(ax.max / step) - first + 1 }, (_, i) => ({ value: (first + i) * step }));
+              }, ticks: { color: muted, callback: v => v + '%', stepSize: narrow ? 20 : 10 }, grid: { color: line }, title: { display: !narrow, text: yTitle, color: muted, font: { family: cssVar('--sans'), size: 12.5, weight: '600' } } },
             },
             plugins: {
               legend: { display: false },
@@ -1410,8 +1413,11 @@ const app = Vue.createApp({
       // Averages explode near zero pay, where benefits dwarf the salary: those points don't set the scale.
       // A cliff is a few points wide: it runs off the chart instead of squashing the rest.
       const ys = out.flatMap(d => { const low = med * .3 * (monthly ? 1 : months.value), seen = d.data.filter(p => p.x >= low), v = (seen.length > 20 ? seen : d.data).map(p => p.y).sort((a, b) => a - b), cut = Math.floor(v.length * .03); return v.slice(cut, v.length - cut); });
-      chart.options.scales.y.min = Math.max(-100, Math.min(0, Math.floor(Math.min(...ys) / 10) * 10));
-      chart.options.scales.y.max = Math.min(150, Math.max(100, Math.ceil(Math.max(...ys) / 5) * 5));
+      const auto = { min: Math.max(-100, Math.min(0, Math.floor(Math.min(...ys) / 10) * 10)), max: Math.min(150, Math.max(100, Math.ceil(Math.max(...ys) / 5) * 5)) };
+      // How far a drag can go: the raise lines. Averages near zero pay have no useful end.
+      const marg = out.filter(d => d.kind === 'marg').flatMap(d => d.data.map(p => p.y));
+      chart.$yEnds = [Math.min(auto.min, ...marg) - 10, Math.max(auto.max, ...marg) + 10];
+      Object.assign(chart.options.scales.y, view.y || auto);
       chart.update('none');
       if (docked() && !panning) pinReadout(userX);
     }
@@ -1505,12 +1511,12 @@ const app = Vue.createApp({
       setView(centerM - (centerM - view.min) * k, centerM + (view.max - centerM) * k);
       redrawSoon();
     }
-    function resetZoom() { view.custom = false; draw(); }
+    function resetZoom() { view.custom = false; view.y = null; draw(); }
 
-    // Drag to pan, pinch (two fingers) or ctrl+wheel to zoom; only the x axis moves.
+    // Drag to pan, pinch (two fingers) or ctrl+wheel to zoom the x axis.
     function bindPanZoom(canvas) {
       const ptrs = new Map();
-      let start = null;
+      let start = null, down = 0;
       const valAt = clientX => {
         const a = chart.chartArea, r = canvas.getBoundingClientRect();
         const f = (clientX - r.left - a.left) / (a.right - a.left);
@@ -1519,11 +1525,12 @@ const app = Vue.createApp({
       const snapshot = () => {
         const xs = [...ptrs.values()];
         const mid = xs.reduce((t, x) => t + x, 0) / xs.length;
-        start = { view: { ...view }, mid, midVal: valAt(mid), dist: xs.length > 1 ? Math.abs(xs[0] - xs[1]) : 0 };
+        const { min, max } = chart.scales.y;
+        start = { view: { ...view }, y: { min, max }, down, mid, midVal: valAt(mid), dist: xs.length > 1 ? Math.abs(xs[0] - xs[1]) : 0 };
       };
       canvas.addEventListener('pointerdown', e => {
         if (e.pointerType === 'mouse' && e.button !== 0) return;
-        ptrs.set(e.pointerId, e.clientX);
+        ptrs.set(e.pointerId, e.clientX); down = e.clientY;
         canvas.setPointerCapture(e.pointerId);
         snapshot();
       });
@@ -1538,10 +1545,17 @@ const app = Vue.createApp({
           return;
         }
         if (xs.length === 1) {
-          const dx = xs[0] - start.mid;
-          if (Math.abs(dx) < 4 && !canvas.classList.contains('panning')) return;
+          const dx = xs[0] - start.mid, dy = e.clientY - start.down;
+          if (Math.hypot(dx, dy) < 4 && !canvas.classList.contains('panning')) return;
           canvas.classList.add('panning');
-          setView(start.view.min - dx * perPx, start.view.max - dx * perPx);
+          // The first few pixels up or down don't count, so a sideways drag keeps the automatic height.
+          if (Math.abs(dy) > 12) start.free = true;
+          if (start.free) {
+            const { min, max } = start.y, [lo, hi] = chart.$yEnds, move = dy * (max - min) / (a.bottom - a.top);
+            const by = Math.max(Math.min(0, lo - min), Math.min(Math.max(0, hi - max), move));
+            view.y = { min: min + by, max: max + by };
+          }
+          if (Math.abs(dx) >= 4) setView(start.view.min - dx * perPx, start.view.max - dx * perPx);
         } else {
           const dist = Math.abs(xs[0] - xs[1]) || 1, mid = (xs[0] + xs[1]) / 2;
           const k = start.dist / dist;
