@@ -11,6 +11,7 @@ import { RotateTool } from './components/rotate.js';
 import { CropTool } from './components/crop.js';
 import { AdjustTool } from './components/adjust.js';
 import { AnnotateTool } from './components/annotate.js';
+import { MeasureTool } from './components/measure.js';
 import { BlurTool } from './components/blur.js';
 import { MetadataTool } from './components/metadata.js';
 import { WatermarkTool } from './components/watermark.js';
@@ -26,6 +27,7 @@ const TOOL_VIEWS = {
     crop: () => h(CropTool),
     rotate: () => h(RotateTool),
     adjust: () => h(AdjustTool),
+    measure: () => h(MeasureTool),
     annotate: () => h(AnnotateTool),
     blur: () => h(BlurTool),
     metadata: () => h(MetadataTool),

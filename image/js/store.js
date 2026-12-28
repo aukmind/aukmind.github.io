@@ -1,6 +1,7 @@
 import { TOOLS } from './tools.js';
 import { createEngine, THUMB_SIZE } from './img/decode.js';
 import { outputGeometry } from './img/render.js';
+import { splitMeasures } from './img/ops.js';
 import { FORMATS, outputName, uniqueNames, formatSize, baseName } from './img/encode.js';
 import { isSvg, svgToPng } from './img/svg.js';
 import { isPdf, pdfToImages, imagesToPdf } from './img/pdf.js';
@@ -217,7 +218,7 @@ export function createStore(message) {
             const early = item.thumb;
             Object.assign(item, {
                 width: r.width, height: r.height, originalWidth: r.originalWidth, originalHeight: r.originalHeight,
-                heif: r.heif, rotated: r.rotated, opaque: !!r.opaque, proxy: r.proxy ? markRaw(r.proxy) : null,
+                dpi: item.dpi ?? r.dpi ?? null, heif: r.heif, rotated: r.rotated, opaque: !!r.opaque, proxy: r.proxy ? markRaw(r.proxy) : null,
                 thumb: URL.createObjectURL(r.thumb), thumbBlob: markRaw(r.thumb), status: 'ready',
             });
             if (r.proxy) writeStored('image.heic', true);
@@ -308,7 +309,7 @@ export function createStore(message) {
 
         // Files join the end in the order they came; PDFs are expanded into one image per page.
         async addFiles(list) {
-            const files = [];
+            const files = []; // { file, dpi, measure }
             let skipped = 0;
             for (const file of list) {
                 if (isPdf(file)) {
@@ -316,8 +317,8 @@ export function createStore(message) {
                     if (pages) files.push(...pages);
                 } else if (isSvg(file)) {
                     const png = await svgToPng(file).catch(() => null);
-                    png ? files.push(png) : message.error(`${file.name} isn't an SVG this browser can draw`);
-                } else if (isImageFile(file)) files.push(file);
+                    png ? files.push({ file: png }) : message.error(`${file.name} isn't an SVG this browser can draw`);
+                } else if (isImageFile(file)) files.push({ file });
                 else skipped++;
             }
             if (skipped) message.warning(`Skipped ${plural(skipped, 'file')}: not an image`);
@@ -325,16 +326,17 @@ export function createStore(message) {
             const first = !state.images.length;
             // After "Close all" the history is still undoable, so adding must be a step too.
             if (!first || undoStack.length) snapshot('Add');
-            const items = files.map(file => reactive({
+            const items = files.map(({ file, dpi = null, measure = null }) => reactive({
                 id: `i${nextId++}`, name: file.name, file: markRaw(file), size: file.size, kind: sourceKind(file),
                 status: 'loading', width: 0, height: 0, originalWidth: 0, originalHeight: 0,
-                heif: false, rotated: false, opaque: false, proxy: null, ops: markRaw([]), meta: null, thumb: null, thumbBlob: null,
+                heif: false, rotated: false, opaque: false, proxy: null, dpi, ops: markRaw(measure ? [measure] : []), meta: null, thumb: null, thumbBlob: null,
             }));
             state.images.push(...items);
+            for (const item of items) if (item.ops.length) savedState.set(item, { ops: item.ops, meta: null }); // measures read from a PDF aren't a change
             // First file first: the top of the grid fills in before the bottom.
             items.forEach((item, i) => prepare(item, 1 + (items.length - i) / (items.length + 1)));
             if (!state.toolChosen) store.setTool('convert');
-            const what = files.length === 1 ? files[0].name : plural(files.length, 'image');
+            const what = files.length === 1 ? files[0].file.name : plural(files.length, 'image');
             if (first) message.success(`Opened ${what}`);
             else store.undoNotice(`Added ${what}`);
             return items;
@@ -456,7 +458,8 @@ export function createStore(message) {
 
         // Saved without touching a pixel: only its metadata is swapped.
         savesAsIs(item) {
-            return !item.ops.length && !item.proxy && !!CLEANERS[item.kind] && store.formatFor(item) === item.kind;
+            const untouched = item.ops.every(op => op.type === 'measure' && !op.items.length); // a scale alone draws nothing
+            return untouched && !item.proxy && !!CLEANERS[item.kind] && store.formatFor(item) === item.kind;
         },
 
         // The file with its metadata replaced by `tiff`. Null when it isn't what its name says or can't be parsed.
@@ -496,6 +499,8 @@ export function createStore(message) {
             // Two at a time, as many as there are workers; they come back in order.
             const results = await mapLimit(items, 2, async (item) => {
                 const format = forPdf ? (item.kind === 'png' ? 'png' : 'jpeg') : store.formatFor(item);
+                // A PDF gets the measures as annotations instead of pixels, so they can still be changed there.
+                const { base: ops, last: measure } = forPdf ? splitMeasures(item.ops, item.width, item.height) : { base: item.ops, last: null };
                 const tags = forPdf ? {} : await store.tagsToWrite(item);
                 const carries = carriesMeta(format);
                 if (Object.keys(tags).length && !carries) unwritable++;
@@ -510,7 +515,7 @@ export function createStore(message) {
                     const room = maxBytes && Math.max(1, maxBytes - (exif ? exif.length + 12 : 0));
                     let r;
                     try {
-                        r = await engine.render(imageFor(item, s.highest), item.ops, { format, quality: maxBytes ? 0.95 : s.quality / 100, maxBytes: room }, { fonts: await fontsFor(item.ops) });
+                        r = await engine.render(imageFor(item, s.highest), ops, { format, quality: maxBytes ? 0.95 : s.quality / 100, maxBytes: room }, { fonts: await fontsFor(ops) });
                     } catch (err) {
                         // One unreadable image doesn't cost the rest of the batch.
                         console.error(err);
@@ -525,7 +530,7 @@ export function createStore(message) {
                     else if (r.shrunk) message.info(`${item.name} was made ${width}×${height} to stay under ${formatSize(maxBytes)}`);
                 }
                 progress?.(++done / items.length);
-                return { item, name: outputName(item.name, format), blob, width, height };
+                return { item, name: outputName(item.name, format), blob, width, height, measure };
             });
             const out = results.filter(Boolean);
             if (unwritable) message.warning(`${plural(unwritable, 'file')} saved without the metadata you kept: only JPG and PNG can carry it`);

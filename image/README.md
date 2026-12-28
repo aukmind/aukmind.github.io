@@ -1,6 +1,6 @@
 # Image Toolbox
 
-Every image tool, private by design: convert (HEIC → JPG included), compress, resize, crop, rotate, adjust, annotate, blur, edit metadata and watermark photos — in the browser, on phones first. Nothing is uploaded.
+Every image tool, private by design: convert (HEIC → JPG included), compress, resize, crop, rotate, adjust, measure, annotate, blur, edit metadata and watermark photos — in the browser, on phones first. Nothing is uploaded.
 
 Served as a static page under `aukmind.github.io/image/`. No build step: Vue 3 + naive-ui from CDNs, ES modules as-is.
 
@@ -14,6 +14,7 @@ Served as a static page under `aukmind.github.io/image/`. No build step: Vue 3 +
 | Edit | Crop | Photo by photo, free or fixed shapes, straighten by up to 15°, "Crop & next", same box for all |
 | | Rotate | Turn or mirror one photo or the selection |
 | | Adjust | Brightness, contrast, saturation, warmth, black & white — exact live preview |
+| | Measure | Set the scale from a known length (or a ratio and the print resolution), then measure distances and areas, combine areas, CSV. Drawn into saved photos, live and editable in a PDF |
 | | Annotate | Text, arrows, lines, boxes, circles, drawing, highlighter, device and added fonts |
 | Privacy | Blur | Boxes or circles that blur or pixelate |
 | | Metadata | View, keep, remove and edit tags (bulk over the selection); a remembered default for unedited photos |
@@ -39,4 +40,4 @@ Runs everything with Node's built-in runner: the pure modules (HEIF parser, rend
 
 ## Libraries (CDN, pinned)
 
-Vue 3.5, naive-ui 2.45, Sortable 1.15; loaded on first use: libheif-js 1.19 (HEIC fallback), exifr 7.1 (reading metadata), pdf.js 6.5 (PDF pages in, from `/shared/pdfjs.js`), pdf-lib 1.17 (PDF out), JSZip 3.10.
+Vue 3.5, naive-ui 2.45, Sortable 1.15; loaded on first use: libheif-js 1.19 (HEIC fallback), exifr 7.1 (reading metadata), pdf.js 6.5 (PDF pages in, from `/shared/pdfjs.js`), pdf-lib 1.17 (PDF out, and measures in), clipper2-ts 3.0 (combining areas), JSZip 3.10.

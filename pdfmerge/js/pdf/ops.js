@@ -3,6 +3,7 @@ import { renderPageToCanvas, canvasToBytes, releaseCanvas, openPdf, closePdf, dr
 import { fontBytes, loadFontkit } from './fonts.js';
 import { tidy } from './tidy.js';
 import { rearrange, appendPages, blankPage, dropUnreachable } from './structure.js';
+import { writeMeasures, flattenMeasures, keepScales, copyDocumentScale, copyPageScale } from '../../../shared/measure/pdf.js';
 
 const { PDFDocument, PDFName, PDFString, StandardFonts, BlendMode, degrees, rgb } = PDFLib;
 
@@ -78,7 +79,11 @@ export async function composePages(handler, name, pages, options) {
 // Keeps the base document's own structure (outline, form) and adds every page of the others after it.
 export async function appendDocuments(handler, base, names) {
     const out = await handler.freshDoc(base);
-    for (const name of names) await appendPages(out, await handler.freshDoc(name));
+    for (const name of names) {
+        const src = await handler.freshDoc(name);
+        keepScales(src, out);
+        await appendPages(out, src);
+    }
     dropUnreachable(out);
     return out.save();
 }
@@ -241,6 +246,15 @@ export async function drawAnnotations(doc, elements, assets) {
     return doc.save();
 }
 
+// flatten: also draws the measures into the pages, for good.
+export async function saveMeasures(doc, geometries, state, { flatten = false } = {}) {
+    await writeMeasures(doc, geometries, state);
+    if (flatten) flattenMeasures(doc, geometries);
+    await doc.flush(); // a font not written yet would look like a missing one
+    dropUnreachable(doc);
+    return doc.save();
+}
+
 // Marks pages made from an image, so they can be rebuilt with other options; survives copyPages.
 const IMAGE_TAG = PDFName.of('PdfEditorImage');
 
@@ -295,6 +309,7 @@ async function pageToImagePage(out, canvas, geom) {
     const page = out.addPage([geom.width, geom.height]);
     page.drawImage(image, { x: 0, y: 0, width: geom.width, height: geom.height });
     if (geom.userUnit > 0 && geom.userUnit !== 1) page.node.set(PDFName.of('UserUnit'), out.context.obj(geom.userUnit)); // same size on paper
+    return page;
 }
 
 // Pages with boxes become flat images so the covered text is gone, not just hidden.
@@ -304,6 +319,7 @@ export async function redact(handler, name, boxesByPage, { flattenAll = false } 
     const keep = [];
     for (let i = 0; i < count; i++) if (!flattenAll && !boxesByPage.has(i + 1)) keep.push(i);
     const src = await copySource(handler, name, new Set(keep));
+    const pages = handler.doc(name).getPages();
     const out = await PDFDocument.create();
     const copied = new Map((await out.copyPages(src, keep)).map((page, i) => [keep[i], page]));
 
@@ -318,8 +334,11 @@ export async function redact(handler, name, boxesByPage, { flattenAll = false } 
         for (const r of boxesByPage.get(i + 1) || []) {
             ctx.fillRect(r.x * canvas.width, r.y * canvas.height, r.w * canvas.width, r.h * canvas.height);
         }
-        await pageToImagePage(out, canvas, handler.geometry(name, i + 1));
+        const geom = handler.geometry(name, i + 1);
+        const page = await pageToImagePage(out, canvas, geom);
+        copyPageScale(pages[i], geom, page, geometryOfPage(page));
     }
+    copyDocumentScale(handler.doc(name), out);
     await out.flush();
     dropUnreachable(out);
     return out.save();

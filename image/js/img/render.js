@@ -4,7 +4,9 @@
 //
 // Ops: rotate {deg} (quarter turns) · straighten {deg} (small turn, corners cut off, same proportions) · flip {axis: 'h'|'v'} · crop {x,y,w,h} · resize {mode: 'percent'|'pixels'|'longest', percent, width, height, lock, side}
 //      adjust {brightness, contrast, saturation, warmth, grayscale} · blur {rects (shape: 'rect'|'ellipse'), kind: 'blur'|'pixelate', strength}
-//      annotate {elements} · watermark {text, image, opacity, angle, size, tile, lines, spacing, position, color, font, bold}
+//      annotate {elements} · measure {width, height, dpi, scale, items} (see /shared/measure; in pixels of width × height) · watermark {text, image, opacity, angle, size, tile, lines, spacing, position, color, font, bold}
+
+import { drawMeasures } from '../../../shared/measure/draw.js';
 
 const clampByte = (v) => (v < 0 ? 0 : v > 255 ? 255 : v);
 const round = (v) => Math.max(1, Math.round(v));
@@ -492,7 +494,8 @@ export function renderOps(source, ops, { baseWidth, baseHeight, makeCanvas, targ
         else if (op.type === 'annotate') {
             const ctx = own().getContext('2d');
             for (const el of op.elements || []) drawElement(ctx, el, canvas.width, canvas.height, fonts);
-        } else if (op.type === 'watermark') canvas = watermark(own(), op, fonts);
+        } else if (op.type === 'measure') drawMeasures(own().getContext('2d'), op, canvas.width, canvas.height);
+        else if (op.type === 'watermark') canvas = watermark(own(), op, fonts);
     }
     const size = target === 'output' ? geo : fitSize(geo.width, geo.height, target.maxSide, target.maxPixels);
     return { canvas: scaleTo(canvas, size.width, size.height, makeCanvas), width: size.width, height: size.height };

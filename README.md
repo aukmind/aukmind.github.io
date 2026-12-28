@@ -24,6 +24,7 @@ Static GitHub Pages site, no build step. One repo: the landing page, `tools.html
 | `zoom.js` | `usePinchZoom` |
 | `unsaved.js` | `useLeaveGuard` — ask before leaving with unsaved work |
 | `load.js` | `loadScript`, `once` |
+| `measure/` | the Measure tool of `pdfmerge/` and `image/`: units, geometry, snapping, drawing, PDF annotations, editor, `measure.css` |
 | `handoff.js` | `sendHandoff`, `takeHandoff` — pass files between tools via IndexedDB |
 
 Shared modules expect Vue and naive-ui as globals (CDN `<script>` tags), so tool entry scripts must be `type="module"`.

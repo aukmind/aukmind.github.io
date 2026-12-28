@@ -299,7 +299,7 @@ export const ImageStage = defineComponent({
                 <div class="stage__page image-stage__page" :style="{ width: boxWidth + 'px', aspectRatio: aspect }">
                     <img v-if="url" :src="url" class="stage__img" draggable="false" alt=""/>
                     <div v-else class="stage__spin"><n-spin/></div>
-                    <slot :width="boxWidth"></slot>
+                    <slot :width="boxWidth" :url="url"></slot>
                 </div>
             </div>
             <div class="stage__zoom" role="group" aria-label="Zoom">
@@ -351,21 +351,22 @@ export function useImageStepper() {
 // - load(last) refills the draft when the photo changes, or on Apply or Undo;
 // - `shown`: base + the draft op, a moment after the draft stops changing (`draft` is watched; `paused` holds it);
 // - apply(list, summary) replaces the op (or removes it when toOp() is null); applyCurrent also moves to the next photo.
-export function useOpEditor(type, { load, toOp, draft, paused = null, delay = 80 }) {
+// split(item, ops) finds the op being edited, for a tool whose op doesn't have to be the last one.
+export function useOpEditor(type, { load, toOp, draft, paused = null, delay = 80, split = (item, ops) => splitLast(ops, type) }) {
     const store = inject('store');
     const stepper = useImageStepper();
     const { items, index, current, go } = stepper;
-    const parts = computed(() => (current.value ? splitLast(current.value.ops, type) : { base: [], last: null }));
+    const parts = computed(() => (current.value ? split(current.value, current.value.ops) : { base: [], last: null }));
     // Work on a photo isn't lost by moving on: it's applied (one undo step) when you leave the photo, the tool, or save.
     const dirtyOn = (item) => {
         if (!item || !store.state.images.includes(item)) return false;
-        const { last } = splitLast(item.ops, type);
+        const { last } = split(item, item.ops);
         return JSON.stringify(toOp()) !== JSON.stringify(last);
     };
     const settle = (item) => dirtyOn(item) && apply([item], `Edited ${item.name}`);
     watch([current, () => parts.value.last], (now, [before] = []) => {
         if (before && before !== current.value) settle(before);
-        load(parts.value.last);
+        load(parts.value.last, current.value, parts.value.base);
     }, { immediate: true });
     const pending = { onStage: true, dirty: () => dirtyOn(current.value), apply: () => settle(current.value) };
     store.setDraft(pending);
@@ -392,7 +393,7 @@ export function useOpEditor(type, { load, toOp, draft, paused = null, delay = 80
     const apply = (list, summary) => {
         const op = toOp();
         return store.edit(list, (item, ops) => {
-            const { base } = splitLast(ops, type);
+            const { base } = split(item, ops);
             return op ? [...base, op] : base;
         }, summary);
     };

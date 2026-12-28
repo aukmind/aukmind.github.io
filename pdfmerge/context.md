@@ -25,8 +25,11 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 - **Fill form → Preview draws the real output**: `fillForm` runs on a copy and pdf.js renders it (`PageStage`'s `source`), so it can't differ from the download.
 - **Undo with unapplied work** writes that work first and then undoes it, so Redo brings it back. Closing a document can be undone with its whole history.
 - **To PDF's pictures live in the store** and survive switching tools; leaving the page warns until the PDF is made.
-- **Zoom in the page stage** (Crop, Edit, Sign, Redact): ctrl/⌘ + wheel (trackpad pinch), Safari gesture events, two-finger touch pinch (two fingers also move the zoomed page) and a −/%/+ pill; the page re-renders at the zoomed resolution (capped at 36 MP). Browser zoom is intercepted on the stage because it only stretched a low-res render.
+- **Zoom in the page stage** (Crop, Edit, Measure, Sign, Redact): ctrl/⌘ + wheel (trackpad pinch), Safari gesture events, two-finger touch pinch (two fingers also move the zoomed page) and a −/%/+ pill; the page re-renders at the zoomed resolution (capped at 36 MP). Browser zoom is intercepted on the stage because it only stretched a low-res render.
 - **A pinch starts as a one-finger drag.** `startDrag` ends with a null point when the second finger lands: put back whatever the drag began (item, undo step, armed tool), and place things on release, not on touch. Ignore pointers that aren't `isPrimary`. `tests/touch.browser.test.mjs` covers every tool with a page stage.
+- **Measure keeps measures alive.** They are saved as locked, printing measurement annotations: other readers show them, this tool (and the image toolbox) can change them again. Applying is one document edit; inside the tool every step has its own undo, and once those run out Ctrl+Z undoes the document's last edit. "Draw in for good" flattens them.
+- **Measure has a document scale, and pages can have their own.** Changing one recomputes every value. Without a scale values are paper sizes, and the button says "Set scale". Scales are kept as a ratio to paper, so `UserUnit` is counted.
+- **Combined areas follow their sources.** Deleting a source leaves the result as it was. Copying a result gives a fixed shape. Totals are per kind, so an area and the union it's in never add up.
 - **Header is one row**: tool icon, name and hint on the left, document on the right; slim 52 px app bar.
 - **Compare** compares the document with its version before your changes, or a PDF picked inside the tool (never appended).
 - **Tools live in a right rail**, labelled icons, grouped like iLovePDF except Watermark (user wants it under Security): Organize / Edit (Edit, Crop, Page numbers, Fill form) / Convert (Compress, From PDF, To PDF) / Security (Protect, Sign, Redact, Watermark, Compare). Every icon keeps a visible label ("clearer than Adobe").
@@ -48,16 +51,24 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
   - `output(label, name, fn)` — new file → download.
   - `run(label, fn)` — serialises long operations, busy state, error toasts (translates pdf-lib "cannot encode" font errors).
   - thumbnail queue (`thumb()`), per-file caches keyed by name.
-- `js/tools.js` — registry: `group`, `needs` (`doc` | `none`), `accepts: 'images'`, `keepsState` (stay mounted across in-place edits: Organize, Crop, Protect). The Protect tool's id stays `security` so links keep working; `#protect` maps to it.
+- `js/tools.js` — registry: `group`, `needs` (`doc` | `none`), `accepts: 'images'`, `keepsState` (stay mounted across in-place edits: Organize, Crop, Measure, Protect). The Protect tool's id stays `security` so links keep working; `#protect` maps to it.
 - `js/pdf/handler.js` — loads files (status `ok` | `locked` | `broken`), caches the pdf-lib parse (`doc()`, read-only) and pdf.js document, geometry, text runs; `replace()`/`undo()` keep the version stack; `generation` invalidates in-flight thumbnails.
 - `js/pdf/ops.js` — pdf-lib operations (compose/merge, stamps, crop, annotations, forms, images → PDF, redact, repair). `geometry.js` maps display coordinates (top-left, /Rotate applied, normalized) to PDF space. `qpdf.js` wraps qpdf-wasm (encrypt/decrypt only).
 - `js/components/` — one file per tool; `shared.js` holds the page grid, page stage, selection bar, drag/resize helpers, `useObjectUrls`, `useSortable`.
 - `/shared/` at the site root (shared with `/image/`): `icons.js`, `options.js`, `fonts.js` (FontSelect takes the built-ins as a prop; `components/fonts.js` passes the PDF fonts), `zoom.js` (ctrl/⌘ + wheel, Safari gestures, two-finger touch pinch). Deploy `/shared/` before the apps that use it.
+- `/shared/measure/` is the Measure tool of both apps; each app's `components/measure.js` only says where measures are kept. `units.js` (scales, text to length and back), `shapes.js` (geometry), `snap.js`, `clip.js` (Clipper2, fetched when areas are first combined), `draw.js` (one look for SVG, canvas and PDF), `pdf.js` (read, write, flatten), `editor.js` (Vue: `useMeasures`, layer, panels). Positions are in the page's own units as seen, top-left origin. The model is replaced on every change, never mutated.
+- **How a measure is stored**: `Line`, `PolyLine`, `Polygon`, `Square` or `Circle` with `/IT`, `/Measure`, `/Contents`, `/NM` and an appearance. The geometry is read from the standard keys. A private `/AukmindMeasure` dict holds the rest: `V` (version), `Type` (`aukmind/measure_2d_circle` and so on), `Name`, `Size`, `Tag`, `Sources` (their `/NM`) and `Rings` (points per outline; holes and separate parts are joined into the one outline `/Vertices` allows). The page's scale is a `/VP` viewport with the same key (`Own` when it isn't the document's), the document's is `/AukmindMeasure` in the catalog.
 - `#import` takes files another app on the site left through `/shared/handoff.js` (e.g. the image toolbox's "Open in PDF Editor") and loads them; hand-offs older than 10 minutes are dropped.
 - Tools remount when the document or its revision changes (`viewKey` in `main.js`) unless `keepsState`.
 
 ## Traps already hit
 
+- **Measures another version wrote, or damaged ones, are left alone**: `readMeasures` skips them, so they are neither hidden, replaced nor deleted.
+- **A document's scale lives in its catalog**, which page copies leave behind: anything that builds a document from pages (append, Redact) must call `keepScales`, `copyDocumentScale` or `copyPageScale`.
+- **A duplicated page has annotations with the same `/NM`**: ids are only trusted within a page, `readMeasures` renames the copies.
+- **The Measure stage hides saved measures** through pdf.js's annotation storage (`hideAnnotations` in `/shared/pdfjs.js`); a render without `HIDING` shows them.
+- **Image options rebuild image pages from the original picture**, so what was drawn or measured on them goes.
+- **`dropUnreachable` before `flush()` drops fonts pdf-lib hasn't written yet.**
 - **pdf.js takes ownership of the buffer** it is given; always pass a fresh copy and share one load per document (`_pdf()`).
 - **pdf-lib `getPage(i)` walks the whole page tree** — O(N). Call `getPages()` once; geometry is cached per document.
 - **Reordering edits the original in place** (`structure.js` `rearrange`): a fresh document would lose the form, bookmarks and metadata. pdf-lib writes every object it parsed, so deleted pages must be blanked, unhooked (fields, bookmarks, structure tree) and swept with `dropUnreachable`, or their contents stay in the file.
@@ -92,7 +103,7 @@ A PDF toolbox served as a static page under `aukmind.github.io/pdfmerge/`. Every
 ## Running and testing
 
 - Serve the site root so `/shared/` resolves: `cd aukmind.github.io && python3 -m http.server`, open `/pdfmerge/`.
-- `npm test` runs unit tests (ranges, geometry, markdown, forms) and headless browser tests (`forms.browser`, `app.browser`; helpers in `tests/browser.mjs`, PDFs built in `tests/fixtures.mjs`). `npm run test:unit` skips the browser. A bug fixed here gets a test that fails without the fix.
+- `npm test` runs unit tests (ranges, geometry, markdown, forms, measures) and headless browser tests (`forms.browser`, `app.browser`, `measure.browser`; helpers in `tests/browser.mjs`, PDFs built in `tests/fixtures.mjs`). `npm run test:unit` skips the browser. A bug fixed here gets a test that fails without the fix.
 - `npm run test:corpora` runs public PDF suites (`tests/corpora.mjs`, pinned commits) through `tests/torture-page.js`: open, save, delete, duplicate, append, number, crop, compress, redact, fill, lock, each compared with the original. Don't edit `js/` during a run, the files are served live. Files that fail for a known reason are in `tests/corpora-known.json`; new breakage found there gets a small handmade PDF in `tidy.test.mjs`. No PDF is stored in the repo, and never use personal ones.
 - Browser checks are done with the Claude-in-Chrome tools in a dedicated tab (the user may be using another tab of the same window — never drive theirs). Stub `window.saveAs` to capture downloads instead of writing files.
 

@@ -5,6 +5,7 @@ import { OrganizeTool } from './components/organize.js';
 import { WatermarkTool } from './components/watermark.js';
 import { CropTool } from './components/crop.js';
 import { AnnotateTool } from './components/annotate.js';
+import { MeasureTool } from './components/measure.js';
 import { FormsTool } from './components/forms.js';
 import { CompareTool } from './components/compare.js';
 import { ConvertTool } from './components/convert.js';
@@ -27,6 +28,7 @@ const TOOL_VIEWS = {
     watermark: () => h(WatermarkTool),
     crop: () => h(CropTool),
     edit: () => h(AnnotateTool, { mode: 'edit' }),
+    measure: () => h(MeasureTool),
     sign: () => h(AnnotateTool, { mode: 'sign' }),
     redact: () => h(AnnotateTool, { mode: 'redact' }),
     forms: () => h(FormsTool),

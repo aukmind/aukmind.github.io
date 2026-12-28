@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Image Toolbox: convert HEIC, compress, resize, crop, blur</title>
     <link rel="canonical" href="https://aukmind.com/image/">
-    <meta name="description" content="Convert HEIC to JPG, compress, resize, crop, rotate, adjust, annotate, blur and watermark photos, entirely in your browser. Nothing is uploaded.">
+    <meta name="description" content="Convert HEIC to JPG, compress, resize, crop, rotate, adjust, measure, annotate, blur and watermark photos, entirely in your browser. Nothing is uploaded.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Aukmind">
     <meta property="og:title" content="Image Toolbox">
-    <meta property="og:description" content="Convert HEIC to JPG, compress, resize, crop, rotate, adjust, annotate, blur and watermark photos, entirely in your browser. Nothing is uploaded.">
+    <meta property="og:description" content="Convert HEIC to JPG, compress, resize, crop, rotate, adjust, measure, annotate, blur and watermark photos, entirely in your browser. Nothing is uploaded.">
     <meta property="og:url" content="https://aukmind.com/image/">
     <meta property="og:image" content="https://aukmind.com/android-chrome-512x512.png">
     <meta name="twitter:card" content="summary">
@@ -47,6 +47,15 @@
     <link rel="modulepreload" href="js/components/crop.js">
     <link rel="modulepreload" href="js/img/crop.js">
     <link rel="modulepreload" href="js/components/adjust.js">
+    <link rel="modulepreload" href="js/components/measure.js">
+    <link rel="modulepreload" href="/shared/options.js">
+    <link rel="modulepreload" href="/shared/measure/units.js">
+    <link rel="modulepreload" href="/shared/measure/shapes.js">
+    <link rel="modulepreload" href="/shared/measure/draw.js">
+    <link rel="modulepreload" href="/shared/measure/snap.js">
+    <link rel="modulepreload" href="/shared/measure/clip.js">
+    <link rel="modulepreload" href="/shared/measure/pdf.js">
+    <link rel="modulepreload" href="/shared/measure/editor.js">
     <link rel="modulepreload" href="js/components/annotate.js">
     <link rel="modulepreload" href="js/components/blur.js">
     <link rel="modulepreload" href="js/components/metadata.js">
@@ -56,6 +65,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/shared/theme.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="/shared/measure/measure.css">
     <link rel="stylesheet" href="/shared/phone.css">
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>

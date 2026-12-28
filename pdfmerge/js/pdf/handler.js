@@ -2,7 +2,7 @@ import { geometryOfPage } from './geometry.js';
 import { imageTagOf } from './ops.js';
 import { mapLimit } from '../util.js';
 import { tidy } from './tidy.js';
-import { pdfjs, PDF_OPTIONS } from '/shared/pdfjs.js';
+import { pdfjs, PDF_OPTIONS, hideAnnotations, HIDING } from '/shared/pdfjs.js';
 
 
 const STUCK_AFTER = globalThis.pdfStuckAfter ?? 90_000; // tests don't wait that long
@@ -255,8 +255,12 @@ export class PDFHandler {
     }
 
     // Caller owns the returned URL.
-    async renderUrl(name, pageNumber, scale) {
-        return this._withPage(name, pageNumber, page => renderPageUrl(page, scale));
+    // hide: annotations (pdf-lib refs) to leave out, for a tool that draws them itself.
+    async renderUrl(name, pageNumber, scale, { hide = null } = {}) {
+        return this._withPage(name, pageNumber, async (page) => {
+            if (hide?.length) hideAnnotations(await this._pdf(name), hide);
+            return renderPageUrl(page, scale, hide?.length ? HIDING : {});
+        });
     }
 
     async renderCanvas(name, pageNumber, scale) {
@@ -448,19 +452,19 @@ export function viewportOf(page, { scale = 1, ...options } = {}) {
     return page.getViewport({ scale: scale / (page.userUnit || 1), ...options });
 }
 
-export async function renderPageToCanvas(page, scale) {
+export async function renderPageToCanvas(page, scale, options = {}) {
     const full = viewportOf(page);
     const viewport = viewportOf(page, { scale: Math.min(scale, MAX_CANVAS_SIDE / Math.max(full.width, full.height), Math.sqrt(MAX_CANVAS_AREA / (full.width * full.height))) });
     const canvas = document.createElement('canvas');
     canvas.width = Math.ceil(viewport.width);
     canvas.height = Math.ceil(viewport.height);
-    await page.render({ canvasContext: canvas.getContext('2d'), viewport, background: 'white' }).promise;
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport, background: 'white', ...options }).promise;
     return canvas;
 }
 
 // Caller owns the returned URL.
-export async function renderPageUrl(page, scale) {
-    const canvas = await renderPageToCanvas(page, scale);
+export async function renderPageUrl(page, scale, options) {
+    const canvas = await renderPageToCanvas(page, scale, options);
     const blob = await canvasToBlob(canvas, 'image/jpeg', 0.92);
     releaseCanvas(canvas);
     return URL.createObjectURL(blob);

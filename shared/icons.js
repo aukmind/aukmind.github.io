@@ -38,6 +38,7 @@ export const ICONS = {
     share: 'M18 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 22a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4',
     flipH: 'M12 3v18M8 7L3 12l5 5V7zM16 7l5 5-5 5V7z',
     flipV: 'M3 12h18M7 8l5-5 5 5H7zM7 16l5 5 5-5H7z',
+    ruler: 'M3 17L17 3l4 4L7 21zM7 13l2 2M10 10l3 3M13 7l2 2',
     crop: 'M6 2v14a2 2 0 0 0 2 2h14M2 6h14a2 2 0 0 1 2 2v14',
     sliders: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6',
     info: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 16v-4M12 8h.01',

@@ -28,6 +28,16 @@ export function headerSize(b) {
     return null;
 }
 
+// Pixels per inch when a JPEG or PNG says so (scanners do), else null; 72 is what programs write when they don't know.
+export function densityOf(b) {
+    let dpi = null;
+    if (b[0] === 0xff && b[1] === 0xd8 && text(b, 6, 4) === 'JFIF') dpi = ((b[14] << 8) | b[15]) * ({ 1: 1, 2: 2.54 }[b[13]] || 0);
+    if (b[0] === 0x89) for (let p = 8; p + 17 <= b.length && text(b, p + 4, 4) !== 'IDAT'; p += 12 + u32be(b, p)) {
+        if (text(b, p + 4, 4) === 'pHYs' && b[p + 16] === 1) dpi = Math.round(u32be(b, p + 8) * 0.0254);
+    }
+    return dpi > 1 && dpi !== 72 ? dpi : null;
+}
+
 // GIF with a loop block, WebP with the animation flag, or PNG with an acTL chunk (which comes before the pixels).
 export function isAnimated(b) {
     if (b.length < 30) return false;
