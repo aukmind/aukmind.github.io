@@ -34,8 +34,11 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     surcharge: { vl: .33257, wal: .33257, bru: .32591 },
     // Monthly amounts since 1 September 2026: one of a couple, single, with a child. extra is a year.
     ris: { max: [911.56, 1367.34, 1847.89], keep: 321.99, extra: [155, 250, 310] },
-    // Child benefit everyone gets, per child a month, since 1 September 2026. Brussels: up to 11 years old.
+    // Child benefit everyone gets, per child a month, since 1 September 2026: minors (Brussels: up to 11 years old), then from 18.
     kidBase: { vl: 190.66, wal: 200.51, bru: 194.04 },
+    kidBase18: { vl: 190.66, wal: 213.44, bru: 206.98 },
+    // The most the CPAS takes off an adult child's leefloon for child benefit.
+    kidRisCut: 240,
     // Yearly gross taxable income limits and monthly amount per child; big: 3 children or more.
     kidSup: {
       vl: [{ to: 42020.32, few: 76.09, big: 111.83 }, { to: 49023.71, bigTo: 79041.20, few: 38.53, big: 88.01 }],
@@ -123,6 +126,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     vat: 'https://news.belgium.be/nl/hervorming-van-bepaalde-btw-tarieven',
     vatGuide: 'https://www.accountable.eu/nl-be/blog/btw-tarieven-belgie/',
     ris: 'https://www.uvcw.be/aide-sociale/etudes/art-3768',
+    risAdult: 'https://www.mi-is.be/fr/reglementations/circulaire-du-16-janvier-2026-relative-la-modification-de-larticle-34-de-larrete',
     risRules: 'https://www.ejustice.just.fgov.be/cgi_loi/change_lg.pl?language=nl&la=N&cn=2002071138&table_name=wet',
     kid_vl: 'https://www.vlaanderen.be/vlaams-groeipakket/toeslagen/sociale-toeslag',
     kid_wal: 'https://www.parentia.be/fr/wallonie/allocations-familiales/montants/nouveau-systeme',
@@ -241,8 +245,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const b = P.bim, lone = s.household !== 'joint' && s.children > 0, more = s.children + (s.household === 'joint' ? 1 : 0);
     return lone ? b.lone + more * b.loneMore : b.base + more * b.more;
   };
+  // Children of 18 and over can have their own leefloon.
+  const adults = s => Math.min(+s.kids18 || 0, s.children), minors = s => s.children - adults(s);
   // Children in a crèche: those under 3, or one if none is filled in.
-  const careKids = s => s.pa && s.care && s.children > 0 ? Math.min(s.children, Math.max(1, s.under3)) : 0;
+  const careKids = s => s.pa && s.care && minors(s) > 0 ? Math.min(minors(s), Math.max(1, s.under3)) : 0;
   const careFree = (gt, s) => s.region !== 'vl' && gt <= bimLimit(s);
 
   // Child supplement per month for the household. In Wallonia the BIM status gives the first amount too.
@@ -278,9 +284,16 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { day, year: n * day * c.days };
   }
 
+  // Leefloon of the adult children, a month (circular of 16 January 2026): each has the cohabitant rate, less their child benefit
+  // and their part of what the parents have above that rate each. The free part of a wage only counts while the parent has a leefloon.
+  function adultChildRis(n, supplement, parents, heads, s) {
+    const R = P.ris, rate = R.max[0], own = Math.min(P.kidRisCut, P.kidBase18[s.region] + supplement) + Math.max(0, parents - heads * rate) / n;
+    return own < rate ? n * (rate - Math.max(0, own - R.extra[0] / 12)) : 0;
+  }
+
   // What a household gets a month, and what the crèche costs it a year. people: cash after contributions, gross taxable, net taxable.
   function household(people, tax, bbsz, s) {
-    const R = P.ris, couple = s.household === 'joint', kids = s.children > 0, cat = kids ? 2 : couple ? 0 : 1;
+    const R = P.ris, couple = s.household === 'joint', kids = minors(s) > 0, n18 = adults(s), cat = kids ? 2 : couple || n18 ? 0 : 1;
     const state = tax.tax * (1 - P.autonomy) * (1 + P.surcharge[s.region]), town = 1 + s.local / 100;
     const gt = people.reduce((a, p) => a + p.gt, 0), kidRefund = tax.kidRefund ?? tax.refund;
     const cash = people.reduce((a, p) => a + p.cash + p.credit, 0) - state * town - bbsz + tax.refund - kidRefund;
@@ -288,10 +301,10 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const kept = people.reduce((a, p) => a + Math.min(R.keep, p.cash / 12), 0);
     const counted = Math.max(0, (cash + people.reduce((a, p) => a + p.job, 0)) / 12 - kept);
     const ris = s.regime !== 'freelance' && counted < need ? need - Math.max(0, counted - R.extra[cat] / 12) : 0;
-    const kid = kidSupplement(gt, s), fee = careFee(people, gt, cash, s), c = P.care;
+    const kid = kidSupplement(gt, s), kidRis = n18 && s.regime !== 'freelance' ? adultChildRis(n18, kid / s.children, (ris ? counted : counted + kept) + ris, couple ? 2 : 1, s) : 0, fee = careFee(people, gt, cash, s), c = P.care;
     const spent = careKids(s) * c.days * Math.min(fee.day, c.reliefDay);
     const relief = Math.min(c.relief * spent, state) * town + (tax.low || 0) * c.reliefLone * spent;
-    return { ris, kid, total: ris + kid, need, counted, kept, gt, limits: kidLimits(s), fee: fee.year, day: fee.day, relief, care: fee.year - relief };
+    return { ris, kid, kidRis, total: ris + kid + kidRis, need, counted, kept, gt, limits: kidLimits(s), fee: fee.year, day: fee.day, relief, care: fee.year - relief };
   }
 
   // Your share = the household with your pay − without it. A household without any pay isn't something your job takes away.
@@ -524,6 +537,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
         ${r ? `<table>${r.u.credit > .5 ? `<tr><td>${t(s.regime === 'freelance' ? 'tip.lowCredit' : 'tip.fwb')}</td><td>${eur(r.u.credit)}</td></tr>` : ''}
           ${Math.abs(r.pit.refund) > .5 ? `<tr><td>${t('tip.childRefund')}</td><td>${eur(r.pit.refund)}</td></tr>` : ''}
           <tr class="t"><td>${t('total')}</td><td>${eur(r.credits)}</td></tr></table>` : ''}${s.regime === 'freelance' ? sources('lowCredit', 'code') : sources('fwb', 'code')}`,
+      kids18: () => `<h4>${t('opt.kids18')}</h4><p>${t('tip.kids18', eur(P.ris.max[0], 2), eur(P.kidRisCut))}</p>${sources('risAdult', 'ris')}`,
       paToggle: () => `<h4>${t('comp.ben')}</h4><p>${t('tip.paToggle')}</p>${sources('ris', 'risRules', 'kid_' + s.region)}`,
       ben: r => {
         const d = r && r.own && r.own.hh, o = d && r.own.wo, n = s.children, tier = d ? d.limits.findIndex(to => d.gt <= to) : -1, fl = s.regime === 'freelance';
@@ -531,11 +545,12 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           ${fl ? '' : `<tr><td>${t('tip.benNeed')}</td><td>${eur(d.need)}</td></tr>
           <tr><td>${t('tip.benCounted')}</td><td>${eur(d.counted)}</td></tr>
           <tr class="t"><td>${t('ben.ris')}</td><td>${eur(d.ris)}</td></tr>`}
+          ${d.kidRis > .5 ? `<tr class="t"><td>${t('ben.kidRis', adults(s))}</td><td>${eur(d.kidRis)}</td></tr>` : ''}
           ${n ? `<tr><td>${t('tip.benGt')}</td><td>${eur(d.gt)}</td></tr>
           ${tier >= 0 ? `<tr><td>${t('tip.benLimit')}</td><td>${eur(d.limits[tier])}</td></tr>` : ''}
           <tr class="t"><td>${t('ben.kid')}</td><td>${eur(d.kid)}</td></tr>` : ''}
           ${o && o.total > .5 ? `<tr><td>− ${t('tip.benWithout')}</td><td>−${eur(o.total)}</td></tr>` : ''}
-          <tr class="t"><td>${t('tip.benYear')}</td><td>${eur(-r.parts.ben)}</td></tr></table>` : ''}<p class="m">${t('tip.benM', n, eur(P.ris.keep), fl)}</p>${sources(...(fl ? [] : ['ris', 'risRules']), ...(n ? ['kid_' + s.region, 'kidBase_' + s.region] : []), ...(n && s.region === 'wal' ? ['bim'] : []))}`;
+          <tr class="t"><td>${t('tip.benYear')}</td><td>${eur(-r.parts.ben)}</td></tr></table>` : ''}<p class="m">${t('tip.benM', n, eur(P.ris.keep), fl)}</p>${sources(...(fl ? [] : ['ris', 'risRules', ...(adults(s) ? ['risAdult'] : [])]), ...(n ? ['kid_' + s.region, 'kidBase_' + s.region] : []), ...(n && s.region === 'wal' ? ['bim'] : []))}`;
       },
       care: r => {
         const d = r && r.own && careKids(s) ? r.own.hh : null, vl = s.region === 'vl';
@@ -681,12 +696,15 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const risEnd = s.pa && hh(.01).ris > 0 ? x.firstMonthly(m => hh(m).ris <= 0) : 0;
     const refund = m => { const { pit } = run(m); return pit.joint ? pit.withYou.refund : pit.kidRefund; };
     const Zb = [];
-    if (risEnd > 100) Zb.push(area('topup', 'trap', x.firstMonthly(m => hh(m).kept >= P.ris.keep * (two ? 2 : 1) - .01), risEnd, [s.children, joint, eur(P.ris.keep), eur(hh(.01).need), two, refund(risEnd * .7) > refund(risEnd) + 10]));
+    if (risEnd > 100) Zb.push(area('topup', 'trap', x.firstMonthly(m => hh(m).kept >= P.ris.keep * (two ? 2 : 1) - .01), risEnd, [minors(s), joint, eur(P.ris.keep), eur(hh(.01).need), two, refund(risEnd * .7) > refund(risEnd) + 10]));
+    const kid0 = s.pa ? hh(.01).kidRis : 0, kidRisEnd = kid0 > 1 ? x.firstMonthly(m => hh(m).kidRis <= 0) : 0;
+    const kidRisFrom = kidRisEnd ? x.firstMonthly(m => hh(m).kidRis < hh(Math.max(.01, risEnd - 1)).kidRis - 1, risEnd ? risEnd - 1 : 0) : 0;
+    if (kidRisEnd > kidRisFrom + 50) Zb.push(area('kidRis', 'trap', kidRisFrom, kidRisEnd, [adults(s), eur(P.ris.max[0]), joint, risEnd > 0, eur(P.ris.keep)]));
     const limits = s.pa && s.children ? kidLimits(s) : [], bim = bimLimit(s), feeKids = careKids(s), vlg = s.region === 'vl';
     const bimAt = feeKids && !vlg ? cross(d => d.gt > bim) : null;
     let kidBim = 0;
     limits.forEach((to, i) => {
-      const m = cross(d => d.gt > to), loss = m == null ? 0 : hh(m - .5).kid - hh(m + .5).kid;
+      const m = cross(d => d.gt > to), both = d => d.kid + d.kidRis, loss = m == null ? 0 : both(hh(m - .5)) - both(hh(m + .5));
       if (loss < 1) return;
       if (bimAt != null && Math.abs(to - bim) < 1) { kidBim = loss; return; }
       const next = kidSupplement(to + 1, s);
@@ -706,7 +724,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const work = m => { const a = run(m), b = run(m + 100); return (b.cost - b.net - a.cost + a.net) / (b.cost - a.cost); };
     const cap = joint && !two ? npiAt(P.mqMax / P.mqPct) : null;
     if (cap && work(cap + 15) - work(cap - 150) > .02) Z.push(point('mqCap', 'step', cap, [eur(P.mqMax)]));
-    if (!joint && s.children > 0) Z.push(area('parent', risEnd > npiAt(P.lowParent.full) - 200 ? 'step' : 'trap', npiAt(P.lowParent.full), npiAt(P.lowParent.end), [eur(P.lowParent.max)]));
+    if (!joint && s.children > 0) Z.push(area('parent', Math.max(risEnd, kidRisEnd) > npiAt(P.lowParent.full) - 200 ? 'step' : 'trap', npiAt(P.lowParent.full), npiAt(P.lowParent.end), [eur(P.lowParent.max)]));
     // The extra starts all at once, so the raise that crosses this line brings money in.
     const kidsIn = !joint && s.children > 0 ? npiAt(P.lowParent.min) : null;
     if (kidsIn) Z.push(area('parentIn', 'relief', Math.max(0, kidsIn - 100), kidsIn, [eur(P.lowParent.max), eur(P.lowParent.min)]));
@@ -736,21 +754,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
       );
     }
     // The leefloon absorbs whatever starts and ends below its end.
-    return [...Zb, ...Z.filter(z => !z || z.band[1] >= risEnd)];
+    return [...Zb, ...Z.filter(z => !z || z.band[1] >= Math.max(risEnd, kidRisEnd))];
   }
 
   return {
-    benParts: r => ({ ben: r.own && r.own.hh && [r.own.hh, r.own.wo, 12, { ris: t('benName.ris'), kid: t('benName.kid') }] }),
-    fixedBenefits: s => s.children ? [[t('benName.base'), 12 * s.children * P.kidBase[s.region]]] : [],
-    GAPS: ['next', 'communeRates', 'bbsz', 'workBonus', 'partTime', 'jobbonus', 'employer', 'cent', 'couple', 'flSole', 'flFund', 'flBv', 'flDividend', 'company', 'minister', 'mp', 'cumuleo', 'wages', 'benSimple', 'benBase', 'benRis', 'benCouple', 'benTiming', 'benSelf', 'benCare', 'benOut', 'benOther', 'notIncl'],
+    benParts: (r, s) => ({ ben: r.own && r.own.hh && [r.own.hh, r.own.wo, 12, { ris: t('benName.ris'), kidRis: t('benName.kidRis', adults(s)), kid: t('benName.kid') }] }),
+    fixedBenefits: s => s.children ? [[t('benName.base'), 12 * (minors(s) * P.kidBase[s.region] + adults(s) * P.kidBase18[s.region])]] : [],
+    GAPS: ['next', 'communeRates', 'bbsz', 'workBonus', 'partTime', 'jobbonus', 'employer', 'cent', 'couple', 'flSole', 'flFund', 'flBv', 'flDividend', 'company', 'minister', 'mp', 'cumuleo', 'wages', 'benSimple', 'benBase', 'benRis', 'benAdult', 'benCouple', 'benTiming', 'benSelf', 'benCare', 'benOut', 'benOther', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: REGIONS, sizes: SIZES, minRoles: ['minister', 'pm'], factors: [12, 13.85, 13.92], factorDigits: 2, vatStandard: 21,
     features: { under3: true, pa: true }, benefits: ['ben', 'care'],
-    options: [{ key: 'care', show: s => s.children > 0 }],
-    state: { salary: 3800, factor: 13.92, minRole: 'minister', under3: 0, commune: 'Antwerpen', region: 'vl', local: 7, vatRate: 21, size: 'small', pa: true, care: false },
+    options: [{ key: 'kids18', max: s => s.children, show: s => s.children > 0 && s.regime !== 'freelance' }, { key: 'care', show: s => minors(s) > 0 }],
+    state: { salary: 3800, factor: 13.92, minRole: 'minister', under3: 0, commune: 'Antwerpen', region: 'vl', local: 7, vatRate: 21, size: 'small', pa: true, care: false, kids18: 0 },
     urlFields: {
       months: ['factor', 'num', [12, 13.85, 13.92]], under3: ['under3', 'num'],
-      commune: ['commune', 'str'], region: ['region', 'str', REGIONS], benefits: ['pa', 'bool'], care: ['care', 'bool'], communal: ['local', 'num'],
+      commune: ['commune', 'str'], region: ['region', 'str', REGIONS], benefits: ['pa', 'bool'], care: ['care', 'bool'], adults: ['kids18', 'num'], communal: ['local', 'num'],
       size: ['size', 'str', SIZES], role: ['minRole', 'str', ['minister', 'pm']],
     },
     local: { label: 'communalLabel', tip: null, digits: 1, step: .1, range: list => list.length ? [Math.min(...list.map(c => c.rate)), Math.max(...list.map(c => c.rate))] : [0, 12], notDue: () => false, hideInMinister: false },

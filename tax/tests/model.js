@@ -41,7 +41,7 @@ function variantsOf({ C, communes }) {
     ...(C.regions || []).map(region => ({ region })),
     ...[...new Map(communes.filter(c => c.region && !(C.regions || []).includes(c.region)).map(c => [c.region, c])).values()].map(c => ({ commune: c.id })),
     ...(C.rents || []).map(rent => ({ rent })),
-    ...on.map(k => ({ [k]: !C.state[k] })),
+    ...(C.options || []).flatMap(o => o.max ? [{ [o.key]: 1 }, { [o.key]: 2 }] : [{ [o.key]: !C.state[o.key] }]),
     ...(on.length ? [{ ...all(true), ...(C.rents ? { rent: C.rents[C.rents.length - 1] } : {}) }] : [])];
 }
 
