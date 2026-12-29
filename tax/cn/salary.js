@@ -360,6 +360,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: (r, s) => ({ ben: r.b && r.b.aid && [r.b.aid, r.b.aidWo, 12, { total: programOf(s) === 'rentsub' ? t('ben.rentsub') : t('ben.dibao') }] }),
     GAPS: ['check', 'halfYear', 'inj', 'child', 'rent', 'flBase', 'flVat', 'flAssess', 'flHf', 'aid', 'dibao', 'rentsub', 'leaders', 'cmcc', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'CNY', nextStep: 1000,

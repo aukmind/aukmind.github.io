@@ -469,6 +469,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   };
 
   return {
+    benParts: r => ({ ben: r.tax && r.tax.benDet && [r.tax.benDet, r.tax.benWo, 12, { imv: 'Ingreso mínimo vital', child: t('ben.child').replace('+ ', '') }] }),
     GAPS: ['voted', 'budget', 'next', 'flReta', 'flScheme', 'atep', 'minBase', 'ministerSs', 'govPay', 'congreso', 'publicCos', 'regionalLate', 'crossCheck', 'jointAmounts', 'singleParent', 'benSimple', 'benYear', 'benFl', 'benOut', 'benOther', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

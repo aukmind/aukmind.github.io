@@ -384,6 +384,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => { const f = d => d && { ...d, gmi: 12 * d.gmi }; return { ben: r.help && r.help.det && [f(r.help.det), f(r.help.wo), 1, { child: t('benName.child'), lone: t('benName.lone'), gmi: t('benName.gmi') }] }; },
     GAPS: ['benAmounts', 'benGmi', 'benYear', 'nursery', 'dedUse', 'familyIncome', 'flBase', 'flDeduct', 'ltd', 'si13', 'next', 'deductions', 'wages', 'minWage', 'official13', 'officialTax', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

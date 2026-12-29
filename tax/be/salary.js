@@ -34,6 +34,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     surcharge: { vl: .33257, wal: .33257, bru: .32591 },
     // Monthly amounts since 1 September 2026: one of a couple, single, with a child. extra is a year.
     ris: { max: [911.56, 1367.34, 1847.89], keep: 321.99, extra: [155, 250, 310] },
+    // Child benefit everyone gets, per child a month, since 1 September 2026. Brussels: up to 11 years old.
+    kidBase: { vl: 190.66, wal: 200.51, bru: 194.04 },
     // Yearly gross taxable income limits and monthly amount per child; big: 3 children or more.
     kidSup: {
       vl: [{ to: 42020.32, few: 76.09, big: 111.83 }, { to: 49023.71, bigTo: 79041.20, few: 38.53, big: 88.01 }],
@@ -125,6 +127,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     kid_vl: 'https://www.vlaanderen.be/vlaams-groeipakket/toeslagen/sociale-toeslag',
     kid_wal: 'https://www.parentia.be/fr/wallonie/allocations-familiales/montants/nouveau-systeme',
     kid_bru: 'https://www.parentia.be/fr/brussels/allocations-familiales/montants/nouveau-systeme',
+    kidBase_vl: 'https://www.vlaanderen.be/vlaams-groeipakket/bedragen-en-betaaldata',
+    kidBase_wal: 'https://www.famiwal.be/vos-allocations-familiales/vos-allocations-familiales-de-base',
+    kidBase_bru: 'https://famiris.brussels/fr/faq/paiements-allocations-familiales/montants-allocations-familiales/',
     bim: 'https://www.inami.fgov.be/nl/thema-s/verzorging-kosten-en-terugbetaling/financiele-toegankelijkheid/verhoogde-tegemoetkoming-grensbedragen-van-de-inkomsten',
     careVl: 'https://publicaties.vlaanderen.be/view-file/86705',
     careOne: 'https://berchem.brussels/wp-content/uploads/2026/02/PFP-circulaire.pdf',
@@ -282,7 +287,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     const need = R.max[cat] * (couple && !kids ? 2 : 1);
     const kept = people.reduce((a, p) => a + Math.min(R.keep, p.cash / 12), 0);
     const counted = Math.max(0, (cash + people.reduce((a, p) => a + p.job, 0)) / 12 - kept);
-    const ris = counted < need ? need - Math.max(0, counted - R.extra[cat] / 12) : 0;
+    const ris = s.regime !== 'freelance' && counted < need ? need - Math.max(0, counted - R.extra[cat] / 12) : 0;
     const kid = kidSupplement(gt, s), fee = careFee(people, gt, cash, s), c = P.care;
     const spent = careKids(s) * c.days * Math.min(fee.day, c.reliefDay);
     const relief = Math.min(c.relief * spent, state) * town + (tax.low || 0) * c.reliefLone * spent;
@@ -521,16 +526,16 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
           <tr class="t"><td>${t('total')}</td><td>${eur(r.credits)}</td></tr></table>` : ''}${s.regime === 'freelance' ? sources('lowCredit', 'code') : sources('fwb', 'code')}`,
       paToggle: () => `<h4>${t('comp.ben')}</h4><p>${t('tip.paToggle')}</p>${sources('ris', 'risRules', 'kid_' + s.region)}`,
       ben: r => {
-        const d = r && r.own && r.own.hh, o = d && r.own.wo, n = s.children, tier = d ? d.limits.findIndex(to => d.gt <= to) : -1;
-        return `<h4>${t('comp.ben')}</h4><p>${t('tip.ben', n, t('region.' + s.region))}</p>${d ? `<table>
-          <tr><td>${t('tip.benNeed')}</td><td>${eur(d.need)}</td></tr>
+        const d = r && r.own && r.own.hh, o = d && r.own.wo, n = s.children, tier = d ? d.limits.findIndex(to => d.gt <= to) : -1, fl = s.regime === 'freelance';
+        return `<h4>${t('comp.ben')}</h4><p>${t('tip.ben', n, t('region.' + s.region), fl)}</p>${d ? `<table>
+          ${fl ? '' : `<tr><td>${t('tip.benNeed')}</td><td>${eur(d.need)}</td></tr>
           <tr><td>${t('tip.benCounted')}</td><td>${eur(d.counted)}</td></tr>
-          <tr class="t"><td>${t('ben.ris')}</td><td>${eur(d.ris)}</td></tr>
+          <tr class="t"><td>${t('ben.ris')}</td><td>${eur(d.ris)}</td></tr>`}
           ${n ? `<tr><td>${t('tip.benGt')}</td><td>${eur(d.gt)}</td></tr>
           ${tier >= 0 ? `<tr><td>${t('tip.benLimit')}</td><td>${eur(d.limits[tier])}</td></tr>` : ''}
           <tr class="t"><td>${t('ben.kid')}</td><td>${eur(d.kid)}</td></tr>` : ''}
           ${o && o.total > .5 ? `<tr><td>− ${t('tip.benWithout')}</td><td>−${eur(o.total)}</td></tr>` : ''}
-          <tr class="t"><td>${t('tip.benYear')}</td><td>${eur(-r.parts.ben)}</td></tr></table>` : ''}<p class="m">${t('tip.benM', n, eur(P.ris.keep))}</p>${sources('ris', 'risRules', ...(n ? ['kid_' + s.region] : []), ...(n && s.region === 'wal' ? ['bim'] : []))}`;
+          <tr class="t"><td>${t('tip.benYear')}</td><td>${eur(-r.parts.ben)}</td></tr></table>` : ''}<p class="m">${t('tip.benM', n, eur(P.ris.keep), fl)}</p>${sources(...(fl ? [] : ['ris', 'risRules']), ...(n ? ['kid_' + s.region, 'kidBase_' + s.region] : []), ...(n && s.region === 'wal' ? ['bim'] : []))}`;
       },
       care: r => {
         const d = r && r.own && careKids(s) ? r.own.hh : null, vl = s.region === 'vl';
@@ -735,7 +740,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
-    GAPS: ['next', 'communeRates', 'bbsz', 'workBonus', 'partTime', 'jobbonus', 'employer', 'cent', 'couple', 'flSole', 'flFund', 'flBv', 'flDividend', 'company', 'minister', 'mp', 'cumuleo', 'wages', 'benSimple', 'benRis', 'benCouple', 'benTiming', 'benSelf', 'benCare', 'benOut', 'benOther', 'notIncl'],
+    benParts: r => ({ ben: r.own && r.own.hh && [r.own.hh, r.own.wo, 12, { ris: t('benName.ris'), kid: t('benName.kid') }] }),
+    fixedBenefits: s => s.children ? [[t('benName.base'), 12 * s.children * P.kidBase[s.region]]] : [],
+    GAPS: ['next', 'communeRates', 'bbsz', 'workBonus', 'partTime', 'jobbonus', 'employer', 'cent', 'couple', 'flSole', 'flFund', 'flBv', 'flDividend', 'company', 'minister', 'mp', 'cumuleo', 'wages', 'benSimple', 'benBase', 'benRis', 'benCouple', 'benTiming', 'benSelf', 'benCare', 'benOut', 'benOther', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: REGIONS, sizes: SIZES, minRoles: ['minister', 'pm'], factors: [12, 13.85, 13.92], factorDigits: 2, vatStandard: 21,
     features: { under3: true, pa: true }, benefits: ['ben', 'care'],

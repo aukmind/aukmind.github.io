@@ -103,8 +103,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   function benefits(pay, net, s, env) {
     if (!s.pa || s.regime === 'minister') return { v: 0 };
     const pu = env.partner;
-    const now = helpFor(pay + pu.pay, net + pu.net, s), without = pu.pay > 0 ? helpFor(pu.pay, pu.net, s).total : 0;
-    return { v: 12 * (now.total - without), now, without };
+    const now = helpFor(pay + pu.pay, net + pu.net, s), wo = pu.pay > 0 ? helpFor(pu.pay, pu.net, s) : null, without = wo ? wo.total : 0;
+    return { v: 12 * (now.total - without), now, wo, without };
   }
 
   function partnerOf(s) {
@@ -243,6 +243,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => ({ ben: r.ben && r.ben.now && [r.ben.now, r.ben.wo, 12, { bo: t('ben.bo'), care: t('ben.care'), sh: t('ben.sh') }] }),
     GAPS: ['noCheck', 'maxRate', 'zone1a', 'freelance', 'youth', 'next', 'benWho', 'benRent', 'benWelfare', 'benCare', 'benLone', 'benYear', 'benOut', 'polYear', 'nbim', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'NOK', nextStep: 1000,

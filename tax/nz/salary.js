@@ -375,6 +375,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: (r, s) => { const f = h => h && { main: h.main - h.tax, as: h.as }; return { ben: r.cr && r.cr.hh && [f(r.cr.hh), f(r.cr.wo), 1, { main: s.household !== 'joint' && s.children ? t('tip.benSole') : t('tip.benJob'), as: t('tip.benRent') }] }; },
     GAPS: ['noCheck', 'esct', 'kiwiSaver', 'iwtc', 'ben', 'as', 'mftc', 'wff', 'best', 'care', 'boost', 'cards', 'flAcc', 'flDeduct', 'flOther', 'next', 'polPay', 'polSuper', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'NZD', nextStep: 200,

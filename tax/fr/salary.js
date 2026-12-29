@@ -713,6 +713,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => r.tax && r.tax.ben ? { pa: [r.tax.ben, r.tax.wo, 12, { rsa: 'RSA', pa: 'Prime d\'activité' }], fam: [r.tax.ben, r.tax.wo, 12, { af: t('ben.af'), cf: t('ben.cf'), ars: t('benName.ars') }] } : {},
     GAPS: ['lf', 'next', 'rgdu', 'atmp', 'vm', 'pa', 'rsa', 'al', 'alZone', 'fam', 'benYear', 'benCouple', 'css', 'care', 'paFl', 'kids', 'cehr', 'micro', 'ei', 'sasu', 'flOther', 'ministers', 'parl', 'companies', 'amf', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: REGIONS, sizes: SIZES, rents: RENTS, minRoles: MIN_ROLES, factors: [12, 13, 14], factorDigits: 0, vatStandard: 20,

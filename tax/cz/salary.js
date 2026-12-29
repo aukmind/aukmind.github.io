@@ -185,8 +185,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     if (!s.pa || s.regime === 'minister') return { ben: 0, det: null, without: 0 };
     const pu = s.household === 'joint' && env.partner.G > 0 ? env.partner : null;
     const det = superdavka([{ u, tax: tax.hh.me }, ...(pu ? [{ u: pu, tax: tax.hh.them }] : [])], s);
-    const without = pu ? superdavka([{ u: pu, tax: tax.wo.them }], s).total : 0;
-    return { ben: 12 * (det.total - without), det, without };
+    const detWo = pu ? superdavka([{ u: pu, tax: tax.wo.them }], s) : null, without = detWo ? detWo.total : 0;
+    return { ben: 12 * (det.total - without), det, detWo, without };
   }
 
   function compute(G, s, env) {
@@ -414,6 +414,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   return {
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
+    benParts: r => ({ ben: r.tax && r.tax.det && [r.tax.det, r.tax.detWo, 12, { home: t('benName.home'), live: t('benName.live'), kid: t('benName.kid'), job: t('benName.job') }] }),
     GAPS: ['next', 'median', 'healthMin', 'flScope', 'flBand', 'flLow', 'spouseIncome', 'married', 'kidsSplit', 'ztpp', 'benSimple', 'benHome', 'benLone', 'benBonus', 'benRules', 'benSelf', 'benOut', 'cnb', 'cez', 'polIns', 'notIncl'],
     benefits: ['ben'], rents: RENTS,
     currency: 'CZK', nextStep: STEP,

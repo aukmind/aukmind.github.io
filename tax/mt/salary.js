@@ -377,6 +377,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => ({ ben: r.tax && r.tax.det && [r.tax.det, r.tax.detWo, 1, { ca: 'Children\'s Allowance', sup: 'Supplementary Allowance', hb: t('ben.hb') }] }),
     GAPS: ['y2027', 'selfMain', 'selfPart', 'soleParent', 'childRates', 'iwbBands', 'iwbSteps', 'iwbYear', 'benKids', 'benBase', 'supRates', 'hbRule', 'hbTaper', 'benOut', 'acol', 'bonuses', 'born1962', 'wages', 'govPay', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR',

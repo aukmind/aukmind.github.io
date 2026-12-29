@@ -335,6 +335,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => { const f = d => d && { gmi: d.gmi, home: (d.winter + d.summer) / 2 }; return { ben: r.tax && r.tax.benDet && [f(r.tax.benDet), f(r.tax.benWo), 12, { gmi: t('tip.benGmi'), home: t('benName.home') }] }; },
     GAPS: ['benSimple', 'benSeason', 'benCosts', 'benOut', 'next27', 'snBase', 'flSn', 'band33', 'sn', 'flExpenses', 'flBase', 'mun', 'patent', 'erMin', 'spouse', 'wages', 'mpExtra', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

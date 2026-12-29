@@ -200,8 +200,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     if (!s.pa) return { v: 0 };
     const pu = s.household === 'joint' ? env.partner : null;
     const now = helpFor(pu ? [u, pu] : [u], s);
-    const without = pu && pu.G > 0 ? helpFor([employeeSide(0, s), pu], s).total : 0;
-    return { v: now.total - without, now, without };
+    const wo = pu && pu.G > 0 ? helpFor([employeeSide(0, s), pu], s) : null, without = wo ? wo.total : 0;
+    return { v: now.total - without, now, wo, without };
   }
 
   function finish(G, u, tax, fam, s, er, allow, regime, ben = { v: 0 }) {
@@ -434,6 +434,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   return {
     P, SRC, REF_WAGES, POLITICIANS,
+    benParts: r => { const f = d => d && { ...d, ka: d.ka - d.kaTax }; return { ben: r.ben && r.ben.now && [f(r.ben.now), f(r.ben.wo), 1, { ka: t('ben.ka'), boli: t('ben.boli'), care: t('ben.care') }] }; },
     GAPS: ['y2027', 'flBarsel', 'flVso', 'flCover', 'polAm', 'mpOld', 'minNew', 'nbSplit', 'orsted', 'wages', 'childAge', 'benWho', 'benRent', 'benCare', 'benKa', 'benOut', 'senior', 'erFunds', 'noCheck', 'notIncl'],
     ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'DKK', nextStep: 1000,

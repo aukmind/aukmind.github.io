@@ -490,6 +490,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'bming',
     refKeys: ['er', 'ee', 'midi', 'freelance', 'ir', 'kids', 'ben', 'soli', 'vat', 'minister', 'notIncl'],
+    benParts: r => ({ ben: r.tax && r.tax.benDet && [r.tax.benDet, r.tax.benWo, 12, { gs: t('ben.gs'), kiz: t('ben.kiz'), wg: t('ben.wg') }] }),
     GAPS: ['b11', 'govPay', 'polInsurance', 'nagel', 'palla', 'payroll', 'zusatz', 'kindergeld', 'singleParent', 'pvKids', 'benSimple', 'benRent', 'benTax', 'benOut', 'evenPay', 'church', 'minijob', 'flHealth', 'flPension', 'flTrade', 'next', 'notIncl'],
     tips, breakdown, zones,
     freelance: { kinds: ['frei'], src: { frei: ['self', 'selfMin', 'trade', 'tariff'] } },

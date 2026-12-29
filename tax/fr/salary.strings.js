@@ -1,4 +1,5 @@
 window.TAX_STRINGS = {
+  'benName.ars': { en: 'School allowance (ARS)', nl: 'Schooltoelage (ARS)', fr: 'Allocation de rentrée (ARS)' },
   title: { en: `French Buying Power`, nl: `Franse koopkracht`, fr: `Pouvoir d'achat en France` },
   eyebrow: { en: `France · income year 2026 · private-sector employee`, nl: `Frankrijk · inkomstenjaar 2026 · werknemer in de privésector`, fr: `France · revenus 2026 · salarié du privé` },
   eyebrowMinister: { en: `France · income year 2026 · member of government`, nl: `Frankrijk · inkomstenjaar 2026 · regeringslid`, fr: `France · revenus 2026 · membre du gouvernement` },

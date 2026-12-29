@@ -805,6 +805,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   return {
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
+    benParts: r => ({ ben: r.ben && r.ben.w && [r.ben.w, r.ben.wo, 1, { aid: t('ben.aid'), fam: t('ben.fam'), ipv: t('ben.ipv') }] }),
     GAPS: ['president', 'fcPension', 'parl', 'companies', 'genevaMin', 'nbu', 'fak', 'estvFit', 'premiums', 'rent', 'benSimple', 'benIncome', 'benRegion', 'benRent', 'benAid', 'benOut', 'benNone', 'benLeft', 'perHead', 'church', 'flBase', 'flScale', 'flLeft', 'reform', 'y2027', 'notIncl'],
     currency: 'CHF', nextStep: 100,
     regions: CANTONS, sizes: AGES, minRoles: MIN_ROLES, factors: [12, 13], factorDigits: 0, vatStandard: 8.1,

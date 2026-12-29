@@ -448,6 +448,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => r.tax && r.tax.ben ? { pa: [r.tax.ben, r.tax.wo, 12, { rsa: 'RSA', pa: 'Prime d\'activité' }] } : {},
     GAPS: ['noCheck', 'octRates', 'cgcs', 'frBill', 'frRule', 'benFr', 'benFam', 'benMc', 'flBase', 'flFr', 'flIsb', 'msPay', 'msPension', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

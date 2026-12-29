@@ -514,6 +514,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => { const f = d => d && { cra: d.cra ? d.cra.v : 0, sh: d.sh }; return { ben: r.ben && r.ben.now && [f(r.ben.now), f(r.ben.wo), 12, { cra: t('ben.cra'), sh: t('ben.sh') }] }; },
     GAPS: ['basicReform', 'next', 'insRates', 'bonusSplit', 'minWage', 'census', 'termEnd', 'dietNhi', 'dietAllow', 'flNhi', 'flNp', 'flBiz', 'flVat', 'flCompany', 'soloCredit', 'wall', 'cra', 'sh', 'shOut', 'nursery', 'check', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'JPY', nextStep: 15000,

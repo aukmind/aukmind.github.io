@@ -477,6 +477,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => { const f = d => d && { ofp: 52 * d.ofp, wfp: 52 * d.wfp, fuel: d.fuel }; return { wfp: r.tax && r.tax.det && [f(r.tax.det), f(r.tax.det.wo), 1, { ofp: 'One-Parent Family Payment', wfp: 'Working Family Payment', fuel: 'Fuel Allowance' }] }; },
     GAPS: ['benOut', 'wfpHours', 'wfpAssess', 'ofp', 'hap', 'care', 'otherHelp', 'self', 'selfWfp', 'ministerPension', 'cabinetReturn', 'tdRate', 'prsiSteady', 'autoEnrol', 'wages', 'publicCos', 'budget2027', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR',

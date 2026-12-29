@@ -1,4 +1,7 @@
 window.TAX_STRINGS = {
+  'benName.child': { en: 'Child benefit', nl: 'Kinderbijslag', fr: 'Allocation pour enfants' },
+  'benName.lone': { en: 'Single-parent allowance', nl: 'Toelage voor alleenstaande ouders', fr: 'Allocation parent isolé' },
+  'benName.gmi': { en: 'Guaranteed minimum income', nl: 'Gegarandeerd minimuminkomen', fr: 'Revenu minimum garanti' },
   title: { en: `Cypriot Buying Power`, nl: `Cypriotische koopkracht`, fr: `Pouvoir d'achat à Chypre` },
   eyebrow: { en: `Cyprus · income year 2026 · employee`, nl: `Cyprus · inkomstenjaar 2026 · werknemer`, fr: `Chypre · revenus 2026 · salarié` },
   eyebrowMinister: { en: `Cyprus · income year 2026 · state officer`, nl: `Cyprus · inkomstenjaar 2026 · staatsambt`, fr: `Chypre · revenus 2026 · haut responsable public` },

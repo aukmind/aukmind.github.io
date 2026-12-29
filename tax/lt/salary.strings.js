@@ -1,4 +1,6 @@
 window.TAX_STRINGS = {
+  'benName.social': { en: 'Social benefit', nl: 'Sociale uitkering', fr: 'Aide sociale' },
+  'benName.rent': { en: 'Rent help', nl: 'Huursteun', fr: 'Aide au loyer' },
   title: { en: `Lithuanian Buying Power`, nl: `Litouwse koopkracht`, fr: `Pouvoir d'achat en Lituanie` },
   eyebrow: { en: `Lithuania · income 2026 · employee`, nl: `Litouwen · inkomen 2026 · werknemer`, fr: `Lituanie · revenus 2026 · salarié` },
   'f.eyebrow': {

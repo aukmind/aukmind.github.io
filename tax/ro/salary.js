@@ -365,6 +365,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => { const f = d => d && { inc: d.inc * d.total / (d.inc + d.fam || 1), fam: d.fam * d.total / (d.inc + d.fam || 1) }; return { ben: r.b && r.b.on && [f(r.b.on), f(r.b.wo), 12, { inc: t('ben.inc'), fam: t('ben.fam') }] }; },
     GAPS: ['halfYear', 'next', 'untaxed', 'benClaim', 'benWork', 'benCass', 'benEnergy', 'benOut', 'polPay', 'draft', 'wages', 'school', 'pfa', 'srlSetup', 'srlLimit', 'srlOut', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'RON', nextStep: 500,

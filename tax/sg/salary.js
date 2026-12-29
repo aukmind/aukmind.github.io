@@ -427,6 +427,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => ({ ben: r.b && [r.b, null, 1, { wis: 'Workfare', gstv: 'GST Voucher' }] }),
     GAPS: ['flTiming', 'flExpenses', 'flOther', 'mothers', 'workfare', 'gstv', 'care', 'rebate', 'next', 'polPay', 'polCpf', 'partner', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'SGD', nextStep: 150,

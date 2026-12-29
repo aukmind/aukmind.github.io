@@ -151,7 +151,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     if (!s.pa) return null;
     const partner = s.household === 'joint' ? env.partnerG : 0;
     const now = benefits(mine, partner, s, cc), wo = partner ? benefits(0, partner, s, s.region === 'old' ? childCredit(s.children) : 0) : { work: 0, child: 0 };
-    return { ...now, partner, without: wo.work + wo.child, v: now.work + now.child - wo.work - wo.child };
+    return { ...now, partner, wo, without: wo.work + wo.child, v: now.work + now.child - wo.work - wo.child };
   }
 
   const medianFor = n => P.wel.median[Math.min(n, 7) - 1] + Math.max(0, n - 7) * P.wel.medianMore;
@@ -167,8 +167,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
   function livingOf(mine, s, env) {
     if (!s.pa) return null;
-    const partner = s.household === 'joint' ? env.partnerG : 0, now = living((mine + partner) / 12, s), without = partner ? living(partner / 12, s).total : 0;
-    return { ...now, without, v: 12 * (now.total - without) };
+    const partner = s.household === 'joint' ? env.partnerG : 0, now = living((mine + partner) / 12, s), wo = partner ? living(partner / 12, s) : null, without = wo ? wo.total : 0;
+    return { ...now, wo, without, v: 12 * (now.total - without) };
   }
 
   const yearPension = (m, rate, caps, mins) => rate * caps.reduce((a, cap, i) => a + 6 * Math.max(mins ? mins[i] : 0, Math.min(m, cap)), 0);
@@ -421,6 +421,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => ({ ben: r.u.ben && [r.u.ben, r.u.ben.wo, 1, { work: t('tip.benWork'), child: t('benName.child') }], wel: r.u.wel && [r.u.wel, r.u.wel.wo, 12, { live: t('wel.live'), house: t('wel.house'), edu: t('wel.edu'), solo: t('wel.solo') }] }),
     GAPS: ['check', 'yearEnd', 'ben', 'wel', 'welCount', 'welAid', 'welYoung', 'welDuru', 'welOut', 'flRate', 'flBooks', 'flHealth', 'flIns', 'flPension', 'flVat', 'next', 'acc', 'wages', 'mp', 'polPen', 'childShare', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'KRW', nextStep: STEP,

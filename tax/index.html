@@ -24,8 +24,8 @@
 :root{
   --bg:#f3f5f8; --surface:#ffffff; --sunk:#e9edf3; --ink:#152033; --muted:#5d6879; --line:#d8dee8;
   --accent:#2446b8; --accent-soft:#e3e9fb; --tip-bg:#152033; --tip-ink:#eef2f8; --tip-muted:#aab5c6; --tip-link:#9db4ff;
-  --c-full:#c8403a; --c-work:#2f55d4; --c-emp:#178a66; --c-power:#8a5cd6; --w-min:#d98200; --w-med:#0e97ad; --w-avg:#a8572b; --pol:#6d5a8c; --corp:#2b7a78;
-  --k-er:#4f5fd8; --k-ee:#2f9bd0; --k-vat:#b03a7a; --k-net:#2d9a67;
+  --c-full:#c8403a; --c-work:#2f55d4; --c-emp:#178a66; --c-power:#8a5cd6; --c-ben:#d1338c; --w-min:#d98200; --w-med:#0e97ad; --w-avg:#a8572b; --pol:#6d5a8c; --corp:#2b7a78;
+  --k-er:#4f5fd8; --k-ee:#2f9bd0; --k-vat:#8c6239; --k-net:#2d9a67;
   --k-fed:#d9482f; --k-reg:#f07a4a; --k-com:#f2aa55; --k-bbsz:#b99a1c;
   --k-vm:#8a7fe0; --k-csg:#b99a1c; --k-ir:#d9482f; --k-pa:#e98ab8;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -37,14 +37,14 @@
     color-scheme:dark;
     --bg:#0f141c; --surface:#171e2a; --sunk:#1f2836; --ink:#e7ecf4; --muted:#9aa6b8; --line:#2b3546;
     --accent:#8aa6ff; --accent-soft:#233154; --tip-bg:#e7ecf4; --tip-ink:#152033; --tip-muted:#4d5869; --tip-link:#2446b8;
-    --c-full:#f0726b; --c-work:#7f9cff; --c-emp:#4cc79c; --c-power:#b79bf0; --w-min:#f5b041; --w-med:#4fc6d8; --w-avg:#e0925f; --pol:#b6a3d6; --corp:#6cc5bf;
+    --c-full:#f0726b; --c-work:#7f9cff; --c-emp:#4cc79c; --c-power:#b79bf0; --c-ben:#f58ac6; --w-min:#f5b041; --w-med:#4fc6d8; --w-avg:#e0925f; --pol:#b6a3d6; --corp:#6cc5bf;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0f141c; --surface:#171e2a; --sunk:#1f2836; --ink:#e7ecf4; --muted:#9aa6b8; --line:#2b3546;
   --accent:#8aa6ff; --accent-soft:#233154; --tip-bg:#e7ecf4; --tip-ink:#152033; --tip-muted:#4d5869; --tip-link:#2446b8;
-  --c-full:#f0726b; --c-work:#7f9cff; --c-emp:#4cc79c; --c-power:#b79bf0; --w-min:#f5b041; --w-med:#4fc6d8; --w-avg:#e0925f; --pol:#b6a3d6; --corp:#6cc5bf;
+  --c-full:#f0726b; --c-work:#7f9cff; --c-emp:#4cc79c; --c-power:#b79bf0; --c-ben:#f58ac6; --w-min:#f5b041; --w-med:#4fc6d8; --w-avg:#e0925f; --pol:#b6a3d6; --corp:#6cc5bf;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;margin:0}
@@ -130,6 +130,14 @@ details.more[open] summary{margin-bottom:12px}
 .switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
 .switch input:checked{background:var(--accent)}
 .switch input:checked::after{transform:translateX(16px)}
+.ben-sw input:checked{background:var(--c-ben)}
+.ben-key{display:flex;align-items:baseline;gap:7px;margin:8px 0 0;font-size:13px;color:var(--muted)}
+.ben-key i{flex:none;width:12px;height:12px;border-radius:3px;background:var(--c-ben);opacity:.55}
+.rates .keep.ben{color:var(--c-ben)}
+.from-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin:6px 0 14px;font-size:13px}
+.from-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.from-key b{font-family:var(--mono);font-weight:500}
+.bar.from{height:14px}
 
 .results{display:flex;flex-direction:column;gap:18px;min-width:0}
 .tbl-wrap{overflow-x:auto}
@@ -165,6 +173,7 @@ td:first-child{font-family:var(--sans)}
 .chart-head h2,.panel h2{font-size:17px;margin:0;font-weight:600}
 .chart-box{position:relative;height:420px}
 .trap-note{margin-top:14px;padding:12px 14px;border-radius:8px;background:color-mix(in srgb,var(--c-full) 9%,transparent);font-size:13.5px;line-height:1.55;max-width:95ch}
+.trap-note.zone-ben{background:color-mix(in srgb,var(--c-ben) 9%,transparent)}
 .trap-note summary{cursor:pointer;font-weight:700}
 .trap-note .znum{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--ink);color:var(--surface);font:600 11px var(--mono)}
 .trap-note .zfacts{margin:0 0 6px;font:500 12.5px var(--mono);color:var(--muted)}
@@ -181,6 +190,14 @@ td:first-child{font-family:var(--sans)}
 .chart-tip .ct-sub{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12.5px}
 .chart-tip .ct-sub b{font-family:var(--mono);font-weight:500;color:var(--ink)}
 .chart-tip .ct-sub:last-of-type{margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.chart-tip .ct-sub.ben{padding-left:10px;font-size:12px}
+.chart-tip .ct-sub.ben.sum{padding-left:0;font-size:12.5px}
+.chart-tip .ben,.chart-tip .ben b,.chart-tip .ben td{color:var(--c-ben)}
+.chart-tip section{margin-top:8px;padding-top:6px;border-top:1px solid var(--line);max-width:340px;font-size:12.5px}
+.chart-tip section .ct-sub:last-of-type{margin:0;padding-bottom:0;border:0}
+.chart-tip section p{margin:4px 0 0;color:var(--muted);font-size:12px}
+#netTip .ct-sub:last-child{margin-bottom:0;padding-bottom:0;border-bottom:0}
+#netTip .ct-note{max-width:220px;margin-top:6px;color:var(--muted);font-size:12px}
 .chart-tip table{border-collapse:collapse;width:auto}
 .chart-tip th{font-size:10.5px;padding:0 0 4px 14px;border:0;text-align:left}
 .chart-tip td{padding:3px 0 3px 14px;border:0;font-size:13px;text-align:left;white-space:nowrap}
@@ -223,6 +240,7 @@ td:first-child{font-family:var(--sans)}
   .chart-panel .chart-head{display:contents}
   .chart-panel .chart-head > div:first-child{order:0;margin-bottom:10px}
   .chart-panel .chart-box{order:1}
+  .chart-panel .ben-key{order:2}
   .chart-panel .ref-legend{order:2}
   .chart-panel .zoom-hint{order:2;text-align:left}
   .chart-panel .pol-acc{order:2}
@@ -387,7 +405,7 @@ header{position:relative}
       </div>
 
       <div class="field" v-if="hasBenefits">
-        <label class="switch"><input type="checkbox" v-model="s.pa"> <span v-tip.panel="'paToggle'">{{ t('includePa') }}</span></label>
+        <label class="switch ben-sw"><input type="checkbox" v-model="s.pa"> <span v-tip.panel="'paToggle'">{{ t('includePa') }}</span></label>
       </div>
       <div class="field" v-if="benefitsOn && C.rents">
         <div class="lbl">{{ t('rentLevel') }}</div>
@@ -468,7 +486,7 @@ header{position:relative}
                 <td><div class="name" :style="{'--dot':r.color}" v-tip.left="'row-'+r.key"><span class="sw"></span><div><b>{{ tf('row.' + r.key) }}</b><small>{{ tf('rowDesc.' + r.key) }}</small></div></div></td>
                 <template v-if="cur">
                   <td :data-label="t('thAvg')"><span class="rate">{{ pct(r.avg) }}</span><div class="keep">{{ t(r.set.includes('vat') ? 'afterTaxVat' : 'afterTax', eur(r.base - r.tax)) }}</div></td>
-                  <td :data-label="tf('thNext', eur(NEXT_STEP))"><span class="rate">{{ pct(r.marg) }}</span><div class="keep">{{ t('youKeepNext', eur(Math.max(0, NEXT_STEP * (1 - r.marg)))) }}</div></td>
+                  <td :data-label="tf('thNext', eur(NEXT_STEP))"><span class="rate">{{ pct(r.marg) }}</span><div class="keep">{{ t('youKeepNext', eur(Math.max(0, NEXT_STEP * (1 - r.marg)))) }}</div><div class="keep ben" v-if="benefitsOn && r.benMarg > .005">{{ t('benOfWhich', pct(r.benMarg)) }}</div></td>
                   <td v-tip="'row-'+r.key" :data-label="t('thTaxYear')">{{ eur(r.tax) }}</td>
                   <td v-tip="r.baseKey" :data-label="t('thBaseYear')">{{ eur(r.base) }}<div class="keep">{{ r.baseName }}</div></td>
                 </template>
@@ -482,7 +500,12 @@ header{position:relative}
       <div class="panel" v-if="cur">
         <div class="row" style="justify-content:space-between;margin-bottom:12px">
           <h2>{{ tf('whereGoes', eur(cur.cost)) }}</h2>
+          <label class="switch ben-sw" v-if="hasBenefits"><input type="checkbox" v-model="s.pa"> <span v-tip="'paToggle'">{{ t('includePa') }}</span></label>
         </div>
+        <template v-if="barFrom.length">
+          <div class="bar from" role="img" :aria-label="t('benFrom')"><div v-for="q in barFrom" :key="q.id" :style="{width:q.w+'%',background:q.color}"></div></div>
+          <div class="from-key"><span class="hint">{{ t('benFrom') }}</span><span v-for="q in barFrom" :key="q.id"><i :style="{background:q.color}"></i>{{ q.label }} <b>{{ eur(q.v) }}</b></span></div>
+        </template>
         <div class="bar">
           <div v-for="seg in barSegs" :key="seg.k" :style="{width:seg.w+'%',background:seg.color}" v-tip="seg.k"></div>
         </div>
@@ -490,7 +513,7 @@ header{position:relative}
           <table class="bd split">
             <thead><tr><th style="text-align:left">{{ t('thGoesTo') }}</th><th>{{ t('thPerYear') }}</th><th class="c-share">{{ tf('thShare') }}</th><th class="c-cum">{{ t('thCum') }}</th></tr></thead>
             <tbody>
-              <tr v-for="seg in splitRows" :key="seg.k" :class="seg.cls">
+              <tr v-for="seg in splitRows" :key="seg.id || seg.k" :class="seg.cls">
                 <td class="lab" v-tip="seg.k"><span v-if="seg.child" class="indent">↳</span><i class="dot" :style="{background:seg.color}"></i>{{ seg.label }}</td>
                 <td v-tip="seg.k">{{ eur(seg.v) }}</td>
                 <td class="c-share">{{ pct(seg.share) }}<span class="cum-inline" v-if="seg.cum != null">Σ {{ pct(seg.cum) }}</span></td>
@@ -500,6 +523,7 @@ header{position:relative}
           </table>
         </div>
 
+        <p class="hint" v-for="q in fixedBen" :key="q.label">{{ t('benFixedNote', q.label, eur(q.v / 12), eur((cur.net + fixedSum) / 12)) }}</p>
         <div class="callout" style="margin-top:16px" v-if="!minister" v-html="raiseHtml"></div>
 
         <div class="tbl-wrap sit" v-if="!minister && situations.length > 1">
@@ -531,9 +555,9 @@ header{position:relative}
     <div class="chart-head">
       <div>
         <h2>{{ tf('chartTitle') }}</h2>
-
       </div>
       <div class="row">
+        <label class="switch ben-sw" v-if="hasBenefits"><input type="checkbox" v-model="s.pa"> <span v-tip="'paToggle'">{{ t('includePa') }}</span></label>
         <div class="chips">
           <button v-for="r in rowDefs" :key="r.key" class="chip" :class="{on:s.show[r.key]}" :style="{'--dot':r.color}" @click="s.show[r.key]=!s.show[r.key]" v-tip.above.hover="'chip-'+r.key"><i></i>{{ tf('row.' + r.key) }}</button>
           <button class="chip" :class="{on:s.show.power}" style="--dot:var(--c-power)" @click="s.show.power=!s.show.power" v-tip.above.hover="'chip-power'"><i></i>{{ t('buyingPower') }}</button>
@@ -553,6 +577,7 @@ header{position:relative}
     <div class="chart-box"><canvas id="chart" :aria-label="t('chartAria')"></canvas>
       <button v-for="h in heads" :key="h.i" type="button" :class="['head', POLITICIANS[h.i].kind]" :style="{left: h.x + 'px', top: h.top + 'px'}" v-tip="'pol-' + h.i" :aria-label="polName(POLITICIANS[h.i])">{{ h.initials }}</button><div id="chartTip" class="chart-tip" hidden></div></div>
     <div class="hint zoom-hint">{{ t('zoomHint') }}</div>
+    <div class="ben-key" v-if="benefitsOn"><i></i><span>{{ t('benKey') }}</span></div>
     <div class="ref-legend" v-if="!freelance"><span v-for="r in refLegend" :key="r.label"><i :style="{background: r.color}"></i>{{ r.label }}</span></div>
     <details class="more pol-acc" v-if="!freelance">
       <summary>{{ t('salaryPoints') }}</summary>
@@ -565,7 +590,7 @@ header{position:relative}
       </div>
     </details>
     <div id="chartReadout" class="chart-tip chart-readout" hidden></div>
-    <details v-for="z in zoneNotes" :key="z.k" class="trap-note" :class="'zone-' + z.kind">
+    <details v-for="z in zoneNotes" :key="z.k" class="trap-note" :class="z.ben ? 'zone-ben' : 'zone-' + z.kind">
       <summary><span class="znum">{{ z.n }}</span> {{ z.title }}</summary>
       <p class="zfacts">{{ z.facts }}</p>
       <span v-html="z.body"></span>
@@ -576,6 +601,7 @@ header{position:relative}
     <div class="chart-head">
       <div><h2>{{ t('ngTitle') }}</h2><p class="hint">{{ t(hasFreelance ? 'ngLeadFl' : 'ngLead') }}</p></div>
       <div class="row">
+        <label class="switch ben-sw" v-if="hasBenefits"><input type="checkbox" v-model="s.pa"> <span v-tip="'paToggle'">{{ t('includePa') }}</span></label>
         <div class="chips">
           <button v-for="l in ngLines" :key="l.k" type="button" class="chip" :class="{on: !ngHidden[l.k]}" :style="{'--dot': l.color}" @click="ngHidden[l.k] = !ngHidden[l.k]"><i></i>{{ l.label }}</button>
         </div>
@@ -646,6 +672,16 @@ const hasFreelance = !!(C.freelance && C.freelance.kinds.length);
 const monthsOf = s => s.regime === 'freelance' ? 12 : s.factor;
 
 const sumSet = (r, set) => set.reduce((tot, k) => tot + r.parts[k], 0);
+const BEN = C.benefits || [], benSum = r => -sumSet(r, BEN);
+// What your pay adds to (or takes from) each benefit, a year, under the name people know it by.
+function benItems(r, st) {
+  const named = C.benParts ? C.benParts(r, st) : {};
+  return BEN.flatMap(k => {
+    if (!named[k]) return [{ id: k, k, label: t('comp.' + k), v: -r.parts[k] }];
+    const [now, wo, times, names] = named[k];
+    return Object.entries(names).map(([i, label]) => ({ id: k + '.' + i, k, label, v: times * ((now[i] || 0) - (wo && wo[i] || 0)) }));
+  });
+}
 // "Next" rate = tax on the next 100 (local currency) of monthly gross, so thresholds don't show as one-unit spikes.
 const NEXT_STEP = C.nextStep || 100;
 // Euro-sized constants below are multiplied by this for other currencies.
@@ -654,8 +690,11 @@ function rates(G, def, s, env) {
   const r = compute(G, s, env);
   const b = compute(G + NEXT_STEP * monthsOf(s), s, env);
   const base = r[def.base];
-  const dBase = b[def.base] - base;
+  const dBase = b[def.base] - base, ben = def.set.filter(k => BEN.includes(k));
   return {
+    // The part of both rates that comes from benefits: lost ones add to the rate, received ones take off it.
+    benAvg: base > 0 ? sumSet(r, ben) / base : 0,
+    benMarg: dBase > 0 ? (sumSet(b, ben) - sumSet(r, ben)) / dBase : 0,
     tax: sumSet(r, def.set), base,
     avg: base > 0 ? sumSet(r, def.set) / base : 0,
     marg: dBase > 0 ? (sumSet(b, def.set) - sumSet(r, def.set)) / dBase : 0,
@@ -952,23 +991,24 @@ const app = Vue.createApp({
     // Zones: stretches of the curve that need a word. The country says where and why; every rate shown
     // in the text is read off the model here, so the words can't drift from the line.
     const workDef = ROW_DEFS.find(d => d.key === 'work') || ROW_DEFS[0];
-    const nextAt = m => rates(Math.max(1, m) * months.value, workDef, s, env.value).marg;
+    const ratesAt = m => rates(Math.max(1, m) * months.value, workDef, s, env.value), nextAt = m => ratesAt(m).marg;
     const KEEP = NEXT_STEP * 1.5;
     const zoneList = computed(() => {
       if (minister.value || !C.zones) return [];
       return C.zones(x).filter(z => z && z.band[1] >= z.band[0]).sort((a, b) => a.band[0] - b.band[0]).map((z, i) => {
         const [m0, m1] = z.band, inside = [];
         // The raise that jumps over a cliff starts just before it.
-        if (z.kind === 'cliff') for (let k = 1; k <= 8; k++) inside.push(nextAt(m0 - NEXT_STEP * k / 8));
-        for (let k = 0; k <= 40; k++) inside.push(nextAt(m0 + (m1 - m0) * k / 40));
+        if (z.kind === 'cliff') for (let k = 1; k <= 8; k++) inside.push(ratesAt(m0 - NEXT_STEP * k / 8));
+        for (let k = 0; k <= 40; k++) inside.push(ratesAt(m0 + (m1 - m0) * k / 40));
+        const top = inside.reduce((a, b) => b.marg > a.marg ? b : a);
         const f = { from: fmtM(m0, Math.max(1, NEXT_STEP / 1000)), to: fmtM(m1, Math.max(1, NEXT_STEP / 1000)), per: perUnit(), point: m1 - m0 < NEXT_STEP / 10,
-          peak: pct(Math.max(...inside), 0), low: pct(Math.min(...inside), 0), before: pct(nextAt(m0 - KEEP), 0), after: pct(nextAt(m1 + KEEP / 10), 0) };
-        return { ...z, n: i + 1, f };
+          peak: pct(top.marg, 0), low: pct(Math.min(...inside.map(q => q.marg)), 0), before: pct(nextAt(m0 - KEEP), 0), after: pct(nextAt(m1 + KEEP / 10), 0) };
+        return { ...z, n: i + 1, f, ben: benefitsOn.value && ['trap', 'cliff'].includes(z.kind) && inside.some(q => q.benMarg > .02 && q.benMarg > q.marg / 2) };
       });
     });
     const zoneNotes = computed(() => zoneList.value.map(z => {
       const a = [z.f, ...(z.args || [])];
-      return { k: z.k, kind: z.kind, n: z.n, title: t('zoneTitle.' + z.k, ...a), body: t('zoneBody.' + z.k, ...a), facts: t(z.kind === 'relief' && !z.f.point ? 'zoneFactsRelief' : !z.f.point ? (z.band[0] < NEXT_STEP ? 'zoneFactsLow' : 'zoneFacts') : z.kind === 'cliff' ? 'zoneFactsCliff' : 'zoneFactsAt', z.f) };
+      return { k: z.k, kind: z.kind, ben: z.ben, n: z.n, title: t('zoneTitle.' + z.k, ...a), body: t('zoneBody.' + z.k, ...a), facts: t(z.kind === 'relief' && !z.f.point ? 'zoneFactsRelief' : !z.f.point ? (z.band[0] < NEXT_STEP ? 'zoneFactsLow' : 'zoneFacts') : z.kind === 'cliff' ? 'zoneFactsCliff' : 'zoneFactsAt', z.f) };
     }));
 
     // The same money from whoever pays, in the other situations this country knows.
@@ -997,10 +1037,25 @@ const app = Vue.createApp({
     const isTax = k => ROW_DEFS[0].set.includes(k) || !COMP_KEYS.includes(k);
     // A benefit the household receives is paid on top, so the bar spans employer cost + benefits.
     const received = r => COMP_KEYS.filter(k => r.parts[k] < -.5).map(k => ({ k, v: -r.parts[k] }));
+    const colorOf = k => benefitsOn.value && BEN.includes(k) ? 'var(--c-ben)' : COMP_COLORS[k];
+    const receivedNamed = r => received(r).flatMap(({ k, v }) => {
+      const items = benefitsOn.value && BEN.includes(k) ? benItems(r, s).filter(q => q.k === k && Math.abs(q.v) > .5) : [];
+      if (!items.length || items.some(q => q.v < 0)) return [{ id: k, k, v, label: tf(C.recvLabels?.[k] || 'comp.' + k), color: colorOf(k) }];
+      return items.map((q, i) => ({ ...q, color: `color-mix(in srgb, var(--c-ben) ${Math.max(40, 100 - 25 * i)}%, var(--surface))` }));
+    });
+    const barFrom = computed(() => {
+      const r = cur.value, got = r && benefitsOn.value ? receivedNamed(r) : [];
+      if (!got.some(q => BEN.includes(q.k))) return [];
+      const all = [{ id: 'cost', label: freelance.value ? tf('basis.gross') : t('ctCost'), v: r.cost, color: 'var(--muted)' }, ...got], total = all.reduce((a, q) => a + q.v, 0);
+      return all.map(q => ({ ...q, w: q.v / total * 100 }));
+    });
+    // Paid whatever you earn: it moves no rate, but it is money the household has.
+    const fixedBen = computed(() => benefitsOn.value && C.fixedBenefits ? C.fixedBenefits(s).map(([label, v]) => ({ label, v })) : []);
+    const fixedSum = computed(() => fixedBen.value.reduce((a, q) => a + q.v, 0));
     const barSegs = computed(() => {
       const r = cur.value; if (!r) return [];
       const total = r.cost + received(r).reduce((tot, x) => tot + x.v, 0);
-      const segs = COMP_KEYS.map(k => ({ k, v: r.parts[k], tax: isTax(k), label: tf(C.segLabels?.[k] || 'comp.' + k), color: COMP_COLORS[k] }));
+      const segs = COMP_KEYS.map(k => ({ k, v: r.parts[k], tax: isTax(k), label: tf(C.segLabels?.[k] || 'comp.' + k), color: colorOf(k) }));
       const used = segs.reduce((tot, x) => tot + Math.max(0, x.v), 0);
       segs.push({ k: 'yours', v: Math.max(0, total - used), label: tf(s.vat ? 'goodsYouGet' : 'yourNetPay'), color: 'var(--k-net)' });
       let cum = 0;
@@ -1014,7 +1069,7 @@ const app = Vue.createApp({
     const splitRows = computed(() => {
       const r = cur.value; if (!r) return [];
       const rows = barSegs.value.filter(x => x.k !== 'vat' && x.k !== 'yours');
-      for (const { k, v } of received(r)) rows.push({ k, label: tf(C.recvLabels?.[k] || 'comp.' + k), v, share: v / r.cost, cum: null, color: COMP_COLORS[k], cls: 'sub' });
+      for (const q of receivedNamed(r)) rows.push({ ...q, share: q.v / r.cost, cum: null, cls: 'sub' });
       if (!s.vat) return rows.concat(barSegs.value.filter(x => x.k === 'yours').map(x => ({ ...x, label: tf('yourNetSalary') })));
       const vat = barSegs.value.find(x => x.k === 'vat');
       const goods = barSegs.value.find(x => x.k === 'yours');
@@ -1036,9 +1091,11 @@ const app = Vue.createApp({
         saved: COMP_KEYS.filter(k => !isTax(k)).reduce((x, k) => x + b.parts[k] - a.parts[k], 0) / (b.cost - a.cost),
       };
     });
+    // Share of the next raise that goes into lost benefits rather than tax.
+    const benLost = computed(() => benefitsOn.value && rows.value[0]?.benMarg || 0);
     const raiseHtml = computed(() => {
       const r = raise.value; if (r.cost == null) return '';
-      return tf('raise', { h: eur(NEXT_STEP), cost: eur(r.cost), net: eur(r.net), afterVat: s.vat ? eur(r.afterVat) : null, taxShare: pct(r.taxShare), saved: r.saved > .005 ? pct(r.saved) : null });
+      return tf('raise', { h: eur(NEXT_STEP), cost: eur(r.cost), net: eur(r.net), afterVat: s.vat ? eur(r.afterVat) : null, taxShare: pct(r.taxShare), saved: r.saved > .005 ? pct(r.saved) : null }) + (benLost.value > .005 ? ' ' + t('raiseBen', pct(benLost.value)) : '');
     });
 
     const breakdown = computed(() => {
@@ -1161,6 +1218,8 @@ const app = Vue.createApp({
       min = Math.min(Math.max(0, min), lim - span);
       Object.assign(view, { min, max: min + span, custom: true });
     }
+    // The benefit area hangs under the first tax line on screen, or on buying power when no tax line is.
+    const benRow = computed(() => rowDefs.value.find(d => s.show[d.key]));
     function series() {
       const monthly = s.period === 'month';
       const userX = monthly ? annualGross.value / months.value : annualGross.value;
@@ -1180,6 +1239,19 @@ const app = Vue.createApp({
         const color = cssVar(d.color.slice(4, -1)), label = tf('row.' + d.key);
         if (s.lines !== 'avg') out.push({ series: label, kind: 'marg', label: label + ' · ' + t('nextEur', eur(NEXT_STEP)), data: marg, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0, tension: 0 });
         if (s.lines !== 'marg') out.push({ series: label, kind: 'avg', label: label + ' · ' + t('average'), data: avg, borderColor: color, backgroundColor: color, borderWidth: 1.6, borderDash: [6, 4], pointRadius: 0, tension: .2 });
+      }
+      // The gap between a rate and the same rate without its benefits, filled: help you lose, not tax.
+      if (benefitsOn.value) {
+        const def = benRow.value, kind = s.lines === 'avg' || (!def && s.lines === 'both') ? 'avg' : 'marg', d = def || rowDefs.value[0];
+        const target = out.findIndex(o => o.kind === kind);
+        if (target >= 0 || s.show.power) {
+          const col = cssVar('--c-ben'), data = pts.map(x => {
+            const r = rates(monthly ? x * months.value : x, d, s, env.value), tax = kind === 'avg' ? r.avg - r.benAvg : r.marg - r.benMarg;
+            return { x, y: (def ? tax : 1 - tax) * 100 };
+          });
+          out.push({ kind: 'ben', data, borderWidth: 0, borderColor: col, backgroundColor: col, pointRadius: 0, pointHoverRadius: 0, order: 10, tension: kind === 'avg' ? .2 : 0,
+            fill: { target: target >= 0 ? target : out.length + 1, above: col + '4d', below: col + '4d' } });
+        }
       }
       if (s.show.power) {
         // Buying power = 100% − full tax (work tax when VAT is off).
@@ -1206,7 +1278,7 @@ const app = Vue.createApp({
           const p0 = scales.x.getPixelForValue(z.band[0]), p1 = scales.x.getPixelForValue(z.band[1]);
           const x0 = Math.max(a.left, p0), x1 = Math.min(a.right, p1);
           if (x1 < a.left || x0 > a.right) continue;
-          const col = cssVar(z.kind === 'trap' || z.kind === 'cliff' ? '--c-full' : '--c-work');
+          const col = cssVar(z.ben ? '--c-ben' : z.kind === 'trap' || z.kind === 'cliff' ? '--c-full' : '--c-work');
           ctx.save();
           ctx.fillStyle = ctx.strokeStyle = col;
           ctx.globalAlpha = .08; ctx.fillRect(x0, a.top, Math.max(1, x1 - x0), a.bottom - a.top);
@@ -1322,6 +1394,7 @@ const app = Vue.createApp({
       const rowsBy = new Map();
       for (const p of tt.dataPoints) {
         const ds = p.dataset;
+        if (ds.kind === 'ben') continue;
         if (!rowsBy.has(ds.series)) rowsBy.set(ds.series, { color: ds.borderColor });
         rowsBy.get(ds.series)[ds.kind] = p.parsed.y;
       }
@@ -1331,12 +1404,27 @@ const app = Vue.createApp({
       const monthly = s.period === 'month', per = t(monthly ? 'unit.month' : 'unit.year');
       const r = compute(monthly ? x * months.value : x, s, env.value);
       const unit = v => eur(monthly ? v / months.value : v);
+      let inNet = '', spread = '', share = '', after = '';
+      if (benefitsOn.value) {
+        const G = r.G, items = benItems(r, s), next = benItems(compute(G + NEXT_STEP * months.value, s, env.value), s), q = rates(G, benRow.value || rowDefs.value[0], s, env.value);
+        const sub = (label, v, cls = ' ben') => `<div class="ct-sub${cls}"><span>${esc(label)}</span><b>${v}</b></div>`, signed = v => (v < 0 ? '−' : '+') + eur(Math.abs(v));
+        const got = items.filter(i => Math.abs(i.v) > 6 * SCALE);
+        if (got.length === 1) inNet = sub(t('benInOne', got[0].label), unit(got[0].v), ' ben sum');
+        else if (got.length) inNet = sub(t('benIn'), unit(benSum(r)), ' ben sum') + got.map(i => sub(i.label, unit(i.v))).join('');
+        // Benefits come 12 times a year, pay 13 or 14: say why the monthly amounts look smaller than the official ones.
+        if (inNet && monthly && months.value !== 12) spread = ` (${t('benSpread', num(months.value, C.factorDigits || 0))})`;
+        if (fixedBen.value.length) inNet += fixedBen.value.map(i => sub('+ ' + t('benFixed', i.label), unit(i.v))).join('') + sub(t('benInHand'), unit(r.net + fixedSum.value), '');
+        if (Math.abs(q.benMarg) > .005 || Math.abs(q.benAvg) > .005) share = `<tr class="ben"><td class="ct-name">↳ ${t('benShare')}</td>${hasM ? `<td>${pct(q.benMarg)}</td>` : ''}${hasA ? `<td>${pct(q.benAvg)}</td>` : ''}</tr>`;
+        const was = Object.fromEntries(items.map(i => [i.id, i])), is = Object.fromEntries(next.map(i => [i.id, i]));
+        const moves = Object.values({ ...is, ...was }).map(i => ({ label: i.label, v: ((is[i.id]?.v || 0) - (was[i.id]?.v || 0)) / 12 })).filter(i => Math.abs(i.v) >= .5 * SCALE);
+        if (moves.length) after = `<section><b>${t('benNext', eur(NEXT_STEP))}</b>${moves.map(i => sub(i.label, signed(i.v))).join('')}${q.benMarg > .1 ? `<p>${t('benNotTax')}</p>` : ''}</section>`;
+      }
       el.innerHTML = `<div class="ct-title">${tf('ctGross', eur(x), per)}</div>
         ${freelance.value ? '' : `<div class="ct-sub"><span>${t('ctCost')}</span><b>${unit(r.cost)}</b></div>`}
-        <div class="ct-sub"><span>${t('ctNet')}</span><b>${unit(r.net)}</b></div>
+        <div class="ct-sub"><span>${t('ctNet')}${spread}</span><b>${unit(r.net)}</b></div>${inNet}
         <table><thead><tr><th></th>${hasM ? `<th>${t('nextEur', eur(NEXT_STEP))}</th>` : ''}${hasA ? `<th>${t('average')}</th>` : ''}</tr></thead><tbody>
-        ${[...rowsBy].map(([name, r]) => `<tr><td class="ct-name">${esc(name)}</td>${hasM ? cell(r.marg, r.color, false) : ''}${hasA ? cell(r.avg, r.color, true) : ''}</tr>`).join('')}
-        </tbody></table>`;
+        ${[...rowsBy].map(([name, r], i) => `<tr><td class="ct-name">${esc(name)}</td>${hasM ? cell(r.marg, r.color, false) : ''}${hasA ? cell(r.avg, r.color, true) : ''}</tr>${i || !benRow.value ? '' : share}`).join('')}
+        </tbody></table>${after}`;
       el.hidden = false;
       if (dock) return;
       const box = c.canvas.parentNode, w = el.offsetWidth, h = el.offsetHeight;
@@ -1408,11 +1496,11 @@ const app = Vue.createApp({
         const pl = polPlacement(p);
         return pl ? { x: unitOf(pl.eq), from: unitOf(p.lo) } : { x: unitOf((p.lo + p.hi) / 2), from: null };
       });
-      chart.$zones = zoneList.value.map(z => ({ n: z.n, kind: z.kind, label: t('zone.' + z.k), band: z.band.map(v => monthly ? v : v * months.value) }));
+      chart.$zones = zoneList.value.map(z => ({ n: z.n, kind: z.kind, ben: z.ben, label: t('zone.' + z.k), band: z.band.map(v => monthly ? v : v * months.value) }));
       // Benefits like the French prime d'activité can push rates below 0% and buying power above 100%.
       // Averages explode near zero pay, where benefits dwarf the salary: those points don't set the scale.
       // A cliff is a few points wide: it runs off the chart instead of squashing the rest.
-      const ys = out.flatMap(d => { const low = med * .3 * (monthly ? 1 : months.value), seen = d.data.filter(p => p.x >= low), v = (seen.length > 20 ? seen : d.data).map(p => p.y).sort((a, b) => a - b), cut = Math.floor(v.length * .03); return v.slice(cut, v.length - cut); });
+      const ys = out.filter(d => d.kind !== 'ben').flatMap(d => { const low = med * .3 * (monthly ? 1 : months.value), seen = d.data.filter(p => p.x >= low), v = (seen.length > 20 ? seen : d.data).map(p => p.y).sort((a, b) => a - b), cut = Math.floor(v.length * .03); return v.slice(cut, v.length - cut); });
       const auto = { min: Math.max(-100, Math.min(0, Math.floor(Math.min(...ys) / 10) * 10)), max: Math.min(150, Math.max(100, Math.ceil(Math.max(...ys) / 5) * 5)) };
       // How far a drag can go: the raise lines. Averages near zero pay have no useful end.
       const marg = out.filter(d => d.kind === 'marg').flatMap(d => d.data.map(p => p.y));
@@ -1424,8 +1512,11 @@ const app = Vue.createApp({
 
     // Net to gross: what it takes to put a given net pay in someone's account.
     const ngHidden = reactive({});
+    const ngBen = computed(() => !!C.features.pa && s.pa && (!C.showBenefits || C.showBenefits({ ...s, regime: 'employee' })));
+    const benGot = r => Math.max(0, benSum(r));
     const ngLines = computed(() => [
       { k: 'gross', label: t('basis.gross'), color: 'var(--c-emp)' }, { k: 'cost', label: t('basis.cost'), color: 'var(--c-work)' },
+      ...(ngBen.value ? [{ k: 'ben', label: t('benGet'), color: 'var(--c-ben)' }] : []),
       ...(hasFreelance ? C.freelance.kinds.map((fl, i) => ({ k: 'f_' + fl, fl, label: C.freelance.kinds.length > 1 ? t('fl.' + fl) : t('ngFl'), color: ['var(--c-power)', 'var(--w-min)', 'var(--w-med)', 'var(--c-full)'][i % 4] })) : []),
     ]);
     const ngEnv = computed(() => {
@@ -1437,12 +1528,16 @@ const app = Vue.createApp({
     const ngUnit = computed(() => s.period === 'month' ? 12 : 1);
     function ngAt(net) {
       const u = ngUnit.value, { emp, fl } = ngEnv.value, G = invert(net * u, 'net', emp.st, emp.e);
-      const out = { net, gross: G / u, cost: compute(G, emp.st, emp.e).cost / u };
+      // Benefits without any pay can already be above the net asked for: no pay gives that net.
+      const below = (st, e) => compute(.01, st, e).net > net * u + 1;
+      const low = below(emp.st, emp.e), out = { net, low, gross: low ? null : G / u, cost: low ? null : compute(G, emp.st, emp.e).cost / u, ben: benGot(compute(low ? .01 : G, emp.st, emp.e)) / u };
       for (const [k, q] of Object.entries(fl)) {
         const R = invert(net * u, 'net', q.st, q.e);
         // A scheme with a turnover limit can't reach every net.
         const lim = C.freelance.max?.[k];
-        out['f_' + k] = lim && R > lim ? null : R / u;
+        const under = below(q.st, q.e);
+        if (under) out.low = true;
+        out['f_' + k] = under || lim && R > lim ? null : R / u;
       }
       return out;
     }
@@ -1468,11 +1563,11 @@ const app = Vue.createApp({
         const top = Math.min(invert(ngMax.value * u, 'net', st, e), limit || Infinity), out = ys.map(() => []);
         let best = -Infinity;
         // Past a cliff net falls: the cheapest way to a given net is the one already drawn.
-        for (let i = 0; i <= N; i++) { const r = compute(Math.max(1, top * i / N), st, e); if (r.net <= best) continue; best = r.net; ys.forEach((y, j) => out[j].push({ x: r.net / u, y: r[y] / u })); }
+        for (let i = 0; i <= N; i++) { const r = compute(Math.max(1, top * i / N), st, e); if (r.net <= best) continue; best = r.net; ys.forEach((y, j) => out[j].push({ x: r.net / u, y: (y === 'ben' ? benGot(r) : r[y]) / u })); }
         return out;
       };
-      const [gross, cost] = walk(emp.st, emp.e, 0, ['G', 'cost']);
-      const curves = { gross, cost, ...Object.fromEntries(Object.entries(fl).map(([k, q]) => ['f_' + k, walk(q.st, q.e, C.freelance.max?.[k], ['G'])[0]])) };
+      const [gross, cost, ben] = walk(emp.st, emp.e, 0, ['G', 'cost', 'ben']);
+      const curves = { gross, cost, ben, ...Object.fromEntries(Object.entries(fl).map(([k, q]) => ['f_' + k, walk(q.st, q.e, C.freelance.max?.[k], ['G'])[0]])) };
       const muted = cssVar('--muted'), line = cssVar('--line'), per = t(s.period === 'month' ? 'unit.month' : 'unit.year');
       const tick = v => eurK(v, v % 100 ? 2 : v % 1000 ? 1 : 0);
       const datasets = ngLines.value.filter(l => !ngHidden[l.k]).map(l => ({ k: l.k, label: l.label, data: curves[l.k], borderColor: cssVar(l.color.slice(4, -1)), backgroundColor: cssVar(l.color.slice(4, -1)), borderDash: l.dash, borderWidth: 2.2, pointRadius: 0 }));
@@ -1497,7 +1592,7 @@ const app = Vue.createApp({
       const p = tt.dataPoints?.[0];
       if (!tt.opacity || !p) { el.hidden = true; return; }
       const r = ngAt(Math.max(1, c.scales.x.getValueForPixel(c.$mx ?? tt.caretX))), per = t(s.period === 'month' ? 'unit.month' : 'unit.year');
-      el.innerHTML = `<div class="ct-title">${t('ngWantAt', eur(r.net), per)}</div>` + ngLines.value.filter(l => !ngHidden[l.k]).map(l => `<div class="ct-sub"><span>${esc(l.label)}</span><b>${r[l.k] == null ? '–' : eur(r[l.k])}</b></div>`).join('');
+      el.innerHTML = `<div class="ct-title">${t('ngWantAt', eur(r.net), per)}</div>` + ngLines.value.filter(l => !ngHidden[l.k]).map(l => `<div class="ct-sub"><span>${esc(l.label)}</span><b>${r[l.k] == null ? '–' : eur(r[l.k])}</b></div>`).join('') + (r.low ? `<div class="ct-note">${t('ngLow')}</div>` : '');
       el.hidden = false;
       const box = c.canvas.parentNode, w = el.offsetWidth;
       let left = tt.caretX + 16; if (left + w > box.clientWidth) left = tt.caretX - w - 16;
@@ -1619,7 +1714,7 @@ const app = Vue.createApp({
     return { shareState, shareLink, C, country, TaxI18n,
       money, moneyIn, moneyOut, basis, setBasis, compareHref, s, setPeriod, communes, commune, communeLabel, communesError, localRange, hasCommunes, hasRegions, vatStd, partsHint,
       combo, comboList, filtered, shown, openCombo, moveHi, pickCommune,
-      annualGross, hasBenefits, benefitsOn, vatShare, zoneNotes, rowDefs, rows, cur, barSegs, splitRows, raiseHtml, breakdown,
+      annualGross, hasBenefits, benefitsOn, barFrom, fixedBen, fixedSum, vatShare, zoneNotes, rowDefs, rows, cur, barSegs, splitRows, raiseHtml, breakdown,
       heads, POLITICIANS, polName, minister, toggleMinister, setMinRole, tipHtml, tipPos, tipEl, keepTip, hideTipSoon, allSources, refSections, refLegend, polLegend, showPolitician, link,
       freelance, employee, hasFreelance, flOver, months, tf, setStatus, home, homes, homeNote, setHome, situations, signedEur, ngLines, ngHidden, ngRows,
       eur, sym, num, int, pct, vr, NEXT_STEP, t, lang, LANGS, setLang, zoomBy, resetZoom,

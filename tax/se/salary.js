@@ -167,8 +167,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     if (!s.pa || s.regime === 'minister') return { v: 0 };
     const pu = s.household === 'joint' ? env.partner : null;
     const now = helpFor(pu ? [me, pu] : [me], s);
-    const without = pu && pu.pay > 0 ? helpFor([{ pay: 0, net: 0 }, pu], s).total : 0;
-    return { v: 12 * (now.total - without), now, without };
+    const wo = pu && pu.pay > 0 ? helpFor([{ pay: 0, net: 0 }, pu], s) : null, without = wo ? wo.total : 0;
+    return { v: 12 * (now.total - without), now, wo, without };
   }
 
   function employerFees(G, age) {
@@ -405,6 +405,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   return {
     P, SRC, REF_WAGES, POLITICIANS,
+    benParts: r => ({ ben: r.ben && r.ben.now && [r.ben.now, r.ben.wo, 12, { bo: t('ben.bo'), care: t('ben.care'), fs: t('ben.fs') }] }),
     GAPS: ['next', 'schablon', 'flLeft', 'creditOrder', 'rounding', 'youth', 'age', 'church', 'vatFood', 'bb', 'benWho', 'benRent', 'benWelfare', 'benCare', 'benYouth', 'benYear', 'benOut', 'wages', 'minYear', 'minFees', 'corpPay', 'notIncl'], ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'SEK', nextStep: 1000,
     regions: [], sizes: AGES, minRoles: MIN_ROLES, factors: [12, 12.11], factorDigits: 2, vatStandard: 25,

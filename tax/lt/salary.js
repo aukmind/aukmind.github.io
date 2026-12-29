@@ -314,6 +314,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => ({ ben: r.help && r.help.det && [r.help.det, r.help.wo, 12, { social: t('benName.social'), help: t('benName.rent') }] }),
     GAPS: ['benSimple', 'benRent', 'benHeat', 'next', 'flCosts', 'flOther', 'flStart', 'floor', 'fam', 'accident', 'wages', 'polPay', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

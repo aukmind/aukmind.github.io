@@ -630,6 +630,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     polSrc: p => t('src.pol.' + (p.role || p.key)),
     polNoteLink: 'mpPay',
     refKeys: ['er', 'ee', 'irpef', 'cuneo', 'reg', 'com', 'ben', 'freelance', 'vat', 'minister', 'notIncl'],
+    benParts: r => ({ ben: r.h && r.h.ben && [r.h.ben, r.h.ben.without, 1, { adi: t('ben.adi'), auu: t('benName.auu') }] }),
     GAPS: ['next', 'fl', 'forfOut', 'dependent', 'auu', 'benYear', 'adiWho', 'adiStart', 'benOut', 'flIsee', 'mamme', 'mat', 'inail', 'sector', 'kids', 'comuni', 'tech', 'wages', 'sim', 'notIncl'],
     tips, breakdown, zones,
     freelance: { taxKeys: ['sost'], kinds: ['forf', 'ord'], max: { forf: P.forf.max }, src: { forf: ['forf', 'gs'], ord: ['gs', 'detAut', 'lb2026'] } },

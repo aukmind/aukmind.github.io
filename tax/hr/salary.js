@@ -184,7 +184,8 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     let ben = null;
     if (s.pa && !min) {
       ben = minimum(s, left - hh.u.tax + netOf(hh), couple);
-      ben.without = Gp > 0 ? minimum(s, netOf(hh0), couple).total : 0;
+      ben.wo = Gp > 0 ? minimum(s, netOf(hh0), couple) : null;
+      ben.without = ben.wo ? ben.wo.total : 0;
       ben.v = 12 * (ben.total - ben.without);
     }
     const cost = G + c.er;
@@ -379,6 +380,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => ({ zmn: r.ben && [r.ben, r.ben.wo, 12, { zmn: t('zmn.zmn'), home: t('zmn.home'), energy: t('zmn.energy') }] }),
     GAPS: ['next', 'seniority', 'polBase', 'areas', 'dz', 'zmn', 'zmnLone', 'zmnFl', 'zmnOut', 'kinder', 'hiRate', 'flScope', 'flCosts', 'flDz', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

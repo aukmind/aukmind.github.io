@@ -499,6 +499,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   return {
     P, SRC, REF_WAGES,
+    benParts: r => ({ uc: r.tax && r.tax.ucDet && [r.tax.ucDet, r.tax.ucWo, 12, { uc: 'Universal Credit', scp: 'Scottish Child Payment', ctr: 'Council Tax Reduction' }] }),
     GAPS: ['sole', 'ltd', 'ltdOut', 'ucOutOfWork', 'ucSimple', 'ucRent', 'ucFloor', 'ctr', 'childcare', 'otherHelp', 'ma', 'employer', 'nlwHours', 'ashe', 'mpPension', 'exchequerPension', 'ministerClaimed', 'networkRail', 'next', 'notIncl'],
     POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'GBP',

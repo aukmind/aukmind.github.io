@@ -25,8 +25,8 @@
 :root{
   --bg:#f3f5f8; --surface:#ffffff; --sunk:#e9edf3; --ink:#152033; --muted:#5d6879; --line:#d8dee8;
   --accent:#2446b8; --accent-soft:#e3e9fb; --tip-bg:#152033; --tip-ink:#eef2f8; --tip-muted:#aab5c6; --tip-link:#9db4ff;
-  --c-full:#c8403a; --c-work:#2f55d4; --c-emp:#178a66; --c-power:#8a5cd6; --w-min:#d98200; --w-med:#0e97ad; --w-avg:#a8572b; --pol:#6d5a8c; --corp:#2b7a78;
-  --k-er:#4f5fd8; --k-ee:#2f9bd0; --k-vat:#b03a7a; --k-net:#2d9a67;
+  --c-full:#c8403a; --c-work:#2f55d4; --c-emp:#178a66; --c-power:#8a5cd6; --c-ben:#d1338c; --w-min:#d98200; --w-med:#0e97ad; --w-avg:#a8572b; --pol:#6d5a8c; --corp:#2b7a78;
+  --k-er:#4f5fd8; --k-ee:#2f9bd0; --k-vat:#8c6239; --k-net:#2d9a67;
   --k-fed:#d9482f; --k-reg:#f07a4a; --k-com:#f2aa55; --k-bbsz:#b99a1c;
   --k-vm:#8a7fe0; --k-csg:#b99a1c; --k-ir:#d9482f; --k-pa:#e98ab8; --k-sav:#c9a227;
   --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -38,14 +38,14 @@
     color-scheme:dark;
     --bg:#0f141c; --surface:#171e2a; --sunk:#1f2836; --ink:#e7ecf4; --muted:#9aa6b8; --line:#2b3546;
     --accent:#8aa6ff; --accent-soft:#233154; --tip-bg:#e7ecf4; --tip-ink:#152033; --tip-muted:#4d5869; --tip-link:#2446b8;
-    --c-full:#f0726b; --c-work:#7f9cff; --c-emp:#4cc79c; --c-power:#b79bf0; --w-min:#f5b041; --w-med:#4fc6d8; --w-avg:#e0925f; --pol:#b6a3d6; --corp:#6cc5bf;
+    --c-full:#f0726b; --c-work:#7f9cff; --c-emp:#4cc79c; --c-power:#b79bf0; --c-ben:#f58ac6; --w-min:#f5b041; --w-med:#4fc6d8; --w-avg:#e0925f; --pol:#b6a3d6; --corp:#6cc5bf;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0f141c; --surface:#171e2a; --sunk:#1f2836; --ink:#e7ecf4; --muted:#9aa6b8; --line:#2b3546;
   --accent:#8aa6ff; --accent-soft:#233154; --tip-bg:#e7ecf4; --tip-ink:#152033; --tip-muted:#4d5869; --tip-link:#2446b8;
-  --c-full:#f0726b; --c-work:#7f9cff; --c-emp:#4cc79c; --c-power:#b79bf0; --w-min:#f5b041; --w-med:#4fc6d8; --w-avg:#e0925f; --pol:#b6a3d6; --corp:#6cc5bf;
+  --c-full:#f0726b; --c-work:#7f9cff; --c-emp:#4cc79c; --c-power:#b79bf0; --c-ben:#f58ac6; --w-min:#f5b041; --w-med:#4fc6d8; --w-avg:#e0925f; --pol:#b6a3d6; --corp:#6cc5bf;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.5;margin:0}
@@ -109,6 +109,7 @@ table.cmp th.sorted{color:var(--ink)}
 table.cmp td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);white-space:nowrap}
 table.cmp td:first-child{font-family:var(--sans)}
 table.cmp td small{display:block;color:var(--muted);font-size:11.5px}
+table.cmp td small.ben{color:var(--c-ben)}
 table.cmp a{color:var(--ink);text-decoration:none}
 table.cmp a:hover{color:var(--accent)}
 table.cmp tr.hl td{background:var(--accent-soft)}
@@ -211,6 +212,9 @@ button[title],a[title]{cursor:pointer}
       <div class="ctl"><span class="lbl lbl-row"><label for="kids">{{ t('kids') }}</label><tip-i :tip="t('info.kids')"></tip-i></span>
         <input id="kids" class="num" style="width:5em" type="number" min="0" max="6" v-model.number="s.kids">
       </div>
+      <div class="ctl"><span class="lbl lbl-row">{{ t('benTitle') }}<tip-i :tip="t('info.ben')"></tip-i></span>
+        <label class="mk"><input type="checkbox" v-model="s.ben" style="accent-color:var(--c-ben)"> {{ t('includePa') }}</label>
+      </div>
     </div>
     <div class="row" style="margin-top:12px" v-if="!fl">
       <span class="lbl hint lbl-row">{{ t('markers') }}<tip-i :tip="t('markerNote')"></tip-i></span>
@@ -274,7 +278,7 @@ button[title],a[title]{cursor:pointer}
           <td><a :href="countryHref(r.cc)" :title="t('openCountry', r.name)"><span :style="{color: color(r.cc)}">●</span> {{ FLAGS[r.cc] }} {{ r.name }}</a></td>
           <td v-if="!fl">{{ eur(r.cost) }}</td>
           <td>{{ eur(r.G) }}<small v-if="r.cur !== money.cur()">{{ fmtLocal(r.Gl, r.cur) }}</small></td>
-          <td>{{ eur(r.net) }}</td>
+          <td>{{ eur(r.net) }}<small v-if="s.ben && r.ben > r.net * .005" class="ben">{{ t('benShort', eur(r.ben)) }}</small></td>
           <td>{{ pct(r.avg) }}</td>
           <td>{{ pct(r.next) }}</td>
           <td>{{ pct(r.power) }}</td>
@@ -343,8 +347,8 @@ const MCOLS = [{ k: 'name', label: 'thCountry' }, { k: 'medG', label: 'thMedGros
 const COLS = [{ k: 'name', label: 'thCountry' }, { k: 'cost', label: 'thCost', tip: 'basisTip.cost' }, { k: 'G', label: 'thGross', tip: 'info.colGross' }, { k: 'net', label: 'thNet', tip: 'info.colNet' },
   { k: 'avg', label: 'thAvg', tip: 'info.colAvg' }, { k: 'next', label: 'thNext', tip: 'info.colNext' }, { k: 'power', label: 'thPower', tip: 'metricTip.power' }];
 const BUCKETS = [{ k: 'net', color: '--k-net', tip: 'bucketTip.net' }, { k: 'sav', color: '--k-sav', tip: 'bucketTip.sav' }, { k: 'vat', color: '--k-vat', tip: 'bucketTip.vat' },
-  { k: 'ir', color: '--k-ir', tip: 'bucketTip.ir' }, { k: 'ee', color: '--k-ee', tip: 'bucketTip.ee' }, { k: 'er', color: '--k-er', tip: 'bucketTip.er' }];
-const bucketLabel = k => ({ net: t('bucket.net'), sav: t('bucket.sav'), vat: t('bucket.vat'), ir: t('bucket.ir'), ee: t('bucket.ee'), er: t('bucket.er') })[k];
+  { k: 'ir', color: '--k-ir', tip: 'bucketTip.ir' }, { k: 'ben', color: '--c-ben', tip: 'bucketTip.ben' }, { k: 'ee', color: '--k-ee', tip: 'bucketTip.ee' }, { k: 'er', color: '--k-er', tip: 'bucketTip.er' }];
+const bucketLabel = k => ({ net: t('bucket.net'), sav: t('bucket.sav'), vat: t('bucket.vat'), ir: t('bucket.ir'), ben: t('bucket.ben'), ee: t('bucket.ee'), er: t('bucket.er') })[k];
 // Employee-side lines that are social contributions; the rest of the employee side is income tax or a benefit.
 const CONTRIB = new Set(['ee', 'sf', 'csg', 'bbsz', 'dep', 'pen', 'am', 'bvg', 'bpvg', 'vv', 'pf', 'nfz', 'mio1', 'mio2', 'cas', 'cass', 'ii', 'p2', 'sp', 'hlt', 'ei', 'iloe', 'acc', 'hc', 'ml']);
 const NOT_CONTRIB = { ca: ['sp'], sa: ['dep'] };
@@ -391,6 +395,7 @@ function stateFor(L, o) {
   // The second income is the country's own middle salary.
   const ref = k => (C.REF_WAGES || []).find(w => w.key === k), mid = ref('med') || ref('avg') || ref('min');
   s.partnerGross = o.household === 'two' && mid ? mid.m * s.factor : 0;
+  if (C.features && C.features.pa) s.pa = s.pa && o.ben;
   if (o.status === 'freelance') { s.regime = 'freelance'; s.fl = C.freelance.kinds[0]; s.factor = 12; }
   if (C.features && C.features.under3 && s.under3 > s.children) s.under3 = s.children;
   const c = L.communes && L.communes.find(x => x.id === s.commune);
@@ -413,16 +418,18 @@ function measure(L, s, env, G, scope) {
     power: powerOf(r),
   };
 }
+const benOf = (L, r) => (L.C.benefits || []).reduce((a, k) => a - (r.parts[k] || 0), 0);
 // Where the employer cost goes, from the country's own lines; what no row counts is compulsory savings.
 function bucketsOf(L, r, freelance) {
   const rows = Object.fromEntries(L.C.ROW_DEFS.map(d => [d.key, new Set(d.set)]));
   const emp = rows.employee || new Set(), taxed = new Set([...(rows.full || []), ...(rows.work || [])]);
   const vat = r.parts.vat || 0;
-  const b = { net: r.net - vat, sav: 0, vat, ir: 0, ee: 0, er: 0 };
+  const b = { net: r.net - vat, sav: 0, vat, ir: 0, ben: 0, ee: 0, er: 0 };
   for (const k of L.C.COMP_KEYS) {
     if (k === 'vat') continue;
     const v = r.parts[k] || 0;
-    if (emp.has(k)) b[CONTRIB.has(k) && !(NOT_CONTRIB[L.cc] || []).includes(k) ? 'ee' : 'ir'] += v;
+    if ((L.C.benefits || []).includes(k)) b.ben += v;
+    else if (emp.has(k)) b[CONTRIB.has(k) && !(NOT_CONTRIB[L.cc] || []).includes(k) ? 'ee' : 'ir'] += v;
     // A freelancer pays everything: what isn't an employee line is their own contribution, or a tax the country names.
     else if (taxed.has(k)) b[!freelance ? 'er' : (L.C.freelance.taxKeys || []).includes(k) ? 'ir' : 'ee'] += v;
     else b.sav += v;
@@ -460,6 +467,7 @@ const app = Vue.createApp({
       household: q.get('household') === 'joint' ? 'one' : pick('household', ['single', 'one', 'two'], 'single'),
       status: pick('status', ['employee', 'freelance'], 'employee'),
       kids: Math.min(6, Math.max(0, numQ('kids', 0))),
+      ben: q.get('benefits') !== '0',
       marks: q.has('marks') ? q.get('marks').split(',').filter(k => MARKERS.some(m => m.k === k)) : DEF_MARKS,
       y2: pick('y2', ['G', 'cost'], 'cost'),
       amount: numQ('amount', defAmount(per0)),
@@ -507,6 +515,7 @@ const app = Vue.createApp({
       if (!same(sel.value, DEFAULT_SEL)) out.set('c', sel.value.length === ALL.length ? 'all' : ALL.filter(c => sel.value.includes(c)).join(','));
       for (const [k, d] of Object.entries(DEF)) if (s[k] !== d) out.set(k, s[k]);
       if (!same(s.marks, DEF_MARKS)) out.set('marks', s.marks.join(','));
+      if (!s.ben) out.set('benefits', '0');
       if (!s.desc) out.set('asc', '1');
       if (!s.mdesc) out.set('masc', '1');
       document.title = t('title');
@@ -599,7 +608,7 @@ const app = Vue.createApp({
       return { L, Gl, m: measure(L, st, env, Gl, s.scope) };
     }));
     const table = computed(() => {
-      const rows = rowsAt.value.map(({ L, Gl, m }) => ({ cc: L.cc, name: nameOf(L.cc), cur: L.cur, Gl: Gl / perF.value, G: eurOf(Gl, L.cur), net: eurOf(m.r.net, L.cur), cost: eurOf(m.r.cost, L.cur), avg: m.avg, next: m.next, power: m.power }));
+      const rows = rowsAt.value.map(({ L, Gl, m }) => ({ cc: L.cc, name: nameOf(L.cc), cur: L.cur, Gl: Gl / perF.value, G: eurOf(Gl, L.cur), net: eurOf(m.r.net, L.cur), ben: eurOf(benOf(L, m.r), L.cur), cost: eurOf(m.r.cost, L.cur), avg: m.avg, next: m.next, power: m.power }));
       const k = s.sort, dir = s.desc ? -1 : 1;
       return rows.sort((a, b) => (k === 'name' ? a.name.localeCompare(b.name, lang.value) : a[k] - b[k]) * dir);
     });
@@ -641,6 +650,9 @@ const app = Vue.createApp({
     const countryHref = cc => {
       const p = new URLSearchParams({ lang: lang.value });
       if (money.shown.value) p.set('currency', money.shown.value);
+      // Each country names its own benefits switch in the URL.
+      const f = !s.ben && ready[cc] && Object.entries(ready[cc].C.urlFields || {}).find(([, [k]]) => k === 'pa');
+      if (f) p.set(f[0], '0');
       return `../${cc}/?${p}`;
     };
 
@@ -731,7 +743,9 @@ const app = Vue.createApp({
     // Net pay at an x on the first chart, in the display currency and period.
     function netAt(cc, x) {
       const a = active.value.find(e => e.L.cc === cc), G = a && grossFor(a.L, a.s, a.env, toLocal(x, a.L.cur), s.basis);
-      return G > 0 ? eur(money.fromShown(toShown(a.L.C.compute(G, a.s, a.env).net, a.L.cur))) : '';
+      if (!(G > 0)) return '';
+      const r = a.L.C.compute(G, a.s, a.env), show = v => eur(money.fromShown(toShown(v, a.L.cur))), ben = benOf(a.L, r);
+      return show(r.net) + (ben > r.net * .005 ? ` (${t('benShort', show(ben))})` : '');
     }
     function lineLeave(n) {
       const ch = n === 1 ? ch1 : ch2;

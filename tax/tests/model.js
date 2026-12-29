@@ -69,11 +69,17 @@ function check(cc, over = {}) {
     };
     nets[where] = [.6, 1, 2].map(k => at(med * k).net);
     // Every key a row or the bar can show must be a finite number, and cost must equal net plus what is taken.
-    for (const k of [.2, .5, 1, 2, 5, 20]) {
+    for (const k of [.02, .1, .2, .5, 1, 2, 5, 20]) {
       const r = at(med * k), all = C.COMP_KEYS.map(x => r.parts[x]);
       if (![r.G, r.cost, r.net, ...all].every(Number.isFinite)) { errors.add(`${where}: not a number at ${eur(med * k)}`); break; }
       const off = r.cost - r.net - C.COMP_KEYS.filter(x => x !== 'vat').reduce((x, y) => x + r.parts[y], 0);
       if (Math.abs(off) > 1) errors.add(`${where}: cost − net − parts = ${eur(off)} at ${eur(med * k)}`);
+      // The named benefits must add up to the part they explain.
+      for (const [p, d] of Object.entries(C.benParts ? C.benParts(r, s) : {})) if (d) {
+        const [now, wo, times, names] = d, sum = Object.keys(names).reduce((a, i) => a + times * ((now[i] || 0) - (wo && wo[i] || 0)), 0);
+        if (!(Math.abs(sum + r.parts[p]) <= 1)) errors.add(`${where}: benParts.${p} adds up to ${eur(sum)}, not ${eur(-r.parts[p])}, at ${eur(med * k)}`);
+        if (Object.values(names).some(n => !n)) errors.add(`benParts.${p}: a name is missing`);
+      }
       if (regime === 'freelance' && Math.abs(r.G - med * k * months) > .01) errors.add(`${where}: G isn't the turnover passed in`);
     }
     if (!C.zones) { errors.add('no zones()'); continue; }

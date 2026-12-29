@@ -463,6 +463,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   const classOf = s => s.household === 'joint' ? 2 : s.children > 0 ? '1a' : 1;
 
   return {
+    benParts: r => ({ ben: r.tax && r.tax.benDet && [r.tax.benDet, r.tax.benWo, 12, { revis: t('ben.revis'), avc: t('ben.avc'), energy: t('ben.energy'), sl: t('ben.sl') }] }),
     GAPS: ['next', 'reform', 'govPoints', 'mpPoints', 'govSocial', 'bank', 'mutual', 'accident', 'yearAvg', 'cic', 'class1a', 'flLow', 'flIcc', 'flVat', 'flPlan', 'benSimple', 'benIndex', 'benRevis', 'benRent', 'benNoPay', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR',

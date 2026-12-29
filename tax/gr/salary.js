@@ -296,6 +296,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => { const f = b => b && { ...b, refund: b.refund / 12 }; return { ben: r.b && r.b.on && [f(r.b.on), f(r.b.wo), 12, { child: t('ben.child'), house: t('ben.house'), gmi: t('ben.gmi'), refund: t('ben.refund') }] }; },
     GAPS: ['next', 'flClass', 'flYears', 'flClients', 'flCosts', 'polPay', 'mpAllow', 'polEfka', 'spouses', 'phase', 'benClaim', 'benYear', 'benRent', 'benGmi', 'benOut', 'wages', 'netCheck', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

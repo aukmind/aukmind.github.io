@@ -1,4 +1,5 @@
 window.TAX_STRINGS = {
+  'benName.child': { en: 'Child benefit', nl: 'Kinderbonus', fr: 'Prime enfant' },
   title: { en: `South Korean Buying Power`, nl: `Zuid-Koreaanse koopkracht`, fr: `Pouvoir d'achat en Corée du Sud` },
   eyebrow: { en: `South Korea · income 2026 · employee`, nl: `Zuid-Korea · inkomen 2026 · werknemer`, fr: `Corée du Sud · revenus 2026 · salarié` },
   eyebrowMinister: { en: `South Korea · income 2026 · minister`, nl: `Zuid-Korea · inkomen 2026 · minister`, fr: `Corée du Sud · revenus 2026 · ministre` },

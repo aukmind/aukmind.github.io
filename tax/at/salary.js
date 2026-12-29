@@ -614,6 +614,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     tips, breakdown, zones,
     freelance: { kinds: ['gew', 'kons', 'klein'], noCommune: ['gew', 'kons', 'klein'], max: Object.fromEntries(Object.entries(P.fl).map(([k, v]) => [k, v[2]])),
       src: { gew: ['flat17', 'svs'], kons: ['flat17', 'advice'], klein: ['klein', 'svs'] } },
+    benParts: (r, s) => ({ ben: r.tax && r.tax.benDet && [r.tax.benDet, r.tax.benWo, 12, { soc: NAMES[s.region][0], ...(NAMES[s.region][1] ? { aid: NAMES[s.region][1] } : {}), kz: 'Kinderzuschlag' }] }),
     GAPS: ['flSvs', 'flFlat', 'flSmall', 'assessment', 'kidsAge', 'household', 'benSimple', 'benRent', 'benLand', 'benPay', 'benStart', 'benWien', 'benSalzburg', 'benVbg', 'benKz', 'benOut', 'sz', 'gering', 'refWages', 'polPay', 'polSv', 'next', 'notIncl'],
   };
 };

@@ -1,4 +1,8 @@
 window.TAX_STRINGS = {
+  'benName.home': { en: 'Superdávka, housing', nl: 'Superdávka, wonen', fr: 'Superdávka, logement' },
+  'benName.live': { en: 'Superdávka, living costs', nl: 'Superdávka, levensonderhoud', fr: 'Superdávka, vie courante' },
+  'benName.kid': { en: 'Superdávka, children', nl: 'Superdávka, kinderen', fr: 'Superdávka, enfants' },
+  'benName.job': { en: 'Superdávka, work', nl: 'Superdávka, werk', fr: 'Superdávka, travail' },
   title: { en: `Czech Buying Power`, nl: `Tsjechische koopkracht`, fr: `Pouvoir d'achat en Tchéquie` },
   eyebrow: { en: `Czechia · income year 2026 · employee`, nl: `Tsjechië · inkomstenjaar 2026 · werknemer`, fr: `Tchéquie · revenus 2026 · salarié` },
   'f.eyebrow': { en: `Czechia · income year 2026 · freelancer`, nl: `Tsjechië · inkomstenjaar 2026 · zelfstandige`, fr: `Tchéquie · revenus 2026 · indépendant` },

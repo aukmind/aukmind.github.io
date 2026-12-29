@@ -1,4 +1,5 @@
 window.TAX_STRINGS = {
+  'benName.auu': { en: 'Assegno unico (child benefit)', nl: 'Assegno unico (kinderbijslag)', fr: 'Assegno unico (enfants)' },
   title: { en: `Italian Buying Power`, nl: `Italiaanse koopkracht`, fr: `Pouvoir d'achat en Italie` },
   eyebrow: { en: `Italy · income year 2026 · private-sector employee`, nl: `Italië · inkomstenjaar 2026 · werknemer in de privésector`, fr: `Italie · revenus 2026 · salarié du privé` },
   'f.eyebrow': { en: `Italy · income year 2026 · freelancer`, nl: `Italië · inkomstenjaar 2026 · zelfstandige`, fr: `Italie · revenus 2026 · indépendant` },

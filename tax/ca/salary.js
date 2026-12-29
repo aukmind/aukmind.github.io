@@ -674,6 +674,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: (r, s) => { const h = r.tax && r.tax.hh && r.tax.hh.ben, name = k => t(k === 'child' || k === 'credit' || k === 'social' ? `ben.${k}.${s.region}` : 'ben.' + k); return { ben: h && [h, s.household === 'joint' && s.partnerGross > 0 ? r.tax.wo.ben : null, 1, Object.fromEntries(['cgeb', 'child', 'credit', 'prime', 'solid', 'shelter', 'assist', 'social'].filter(k => h[k] > .5 || (r.tax.wo.ben || h)[k] > .5).map(k => [k, name(k)]))] }; },
     GAPS: ['noCheck', 'freelance', 'payrollTax', 'nunavut', 'cwbProv', 'lowRed', 'ccbYear', 'benSimple', 'benAmounts', 'benRent', 'benAsk', 'benOut', 'next', 'minWage', 'avgWage', 'mpPension', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'CAD', nextStep: 150,

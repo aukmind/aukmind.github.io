@@ -351,6 +351,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => ({ ben: r.ben && r.ben.w && [r.ben.w, r.ben.wo, 1, { mb: t('ben.mb'), pv: t('ben.pv'), sh: t('ben.sh') }] }),
     GAPS: ['communes2026', 'noCheck', 'freelance', 'freelanceCover', 'spouse', 'kidAge', 'kzSplit', 'benSimple', 'benRent', 'benPv', 'benSh', 'benOut', 'benCare', 'pension', 'healthEr', 'insDed', 'median', 'govPay', 'noLandtag', 'next', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'CHF', nextStep: 100,

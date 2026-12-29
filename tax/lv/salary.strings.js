@@ -1,4 +1,5 @@
 window.TAX_STRINGS = {
+  'benName.home': { en: 'Housing benefit', nl: 'Woontoelage', fr: 'Aide au logement' },
   title: { en: `Latvian Buying Power`, nl: `Letse koopkracht`, fr: `Pouvoir d'achat en Lettonie` },
   eyebrow: { en: `Latvia · income year 2026 · employee`, nl: `Letland · inkomstenjaar 2026 · werknemer`, fr: `Lettonie · revenus 2026 · salarié` },
   eyebrowMinister: { en: `Latvia · income year 2026 · minister`, nl: `Letland · inkomstenjaar 2026 · minister`, fr: `Lettonie · revenus 2026 · ministre` },

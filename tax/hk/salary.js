@@ -466,6 +466,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   return {
+    benParts: r => ({ ben: r.tax && r.tax.benDet && [r.tax.benDet, r.tax.benWo, 12, { total: r.tax.benDet.cssa ? t('ben.cssa') : t('ben.wfa') }] }),
     GAPS: ['check', 'sole', 'soleOut', 'oneOff', 'child2', 'mpfNext', 'kids', 'wfaHours', 'wfaLimits', 'wfaYear', 'cssa', 'cssaRules', 'prh', 'doublePay', 'wages', 'paoPay', 'legco', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'HKD', nextStep: NEXT,
