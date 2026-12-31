@@ -17,7 +17,7 @@ Updated 2026-12-28. What is left to do on [aukpdf.js](https://github.com/aukmind
 - Short command output, short reports.
 
 ## To do, in this order
-1. **Viewer race, maybe solved** by c86497c99 (it passed 8 runs out of 8, 3 to 5 side by side): viewer_spec "URL parameters ... must highlight an area" fails about 1 in 12 with 4 or 5 copies side by side. tracemonkey.pdf, hash `page=2&highlight=10,30,300,320`, then `zoomIn()`. Good: page 2, scale 0.782, scrollTop 1121. Bad after the zoom: page 3, scale 0.9, scrollTop 1910. Waiting for the scroll does not help. Suspects: `_location` and `#staleLocation` (91df937de), `#centerVisiblePages`, app.js applying the initial position again once all pages are loaded. Prove the cause, fix it, then 30 runs, 5 side by side.
+1. **Viewer race, maybe solved** by 0eb64d461 (it passed 8 runs out of 8, 3 to 5 side by side): viewer_spec "URL parameters ... must highlight an area" fails about 1 in 12 with 4 or 5 copies side by side. tracemonkey.pdf, hash `page=2&highlight=10,30,300,320`, then `zoomIn()`. Good: page 2, scale 0.782, scrollTop 1121. Bad after the zoom: page 3, scale 0.9, scrollTop 1910. Waiting for the scroll does not help. Suspects: `_location` and `#staleLocation` (9a45ea91a), `#centerVisiblePages`, app.js applying the initial position again once all pages are loaded. Prove the cause, fix it, then 30 runs, 5 side by side.
 2. **Tests of the fork** on the final code: API and types against plain, all unit specs in Chrome and Node.js, all integration specs. Last run, before the last three commits: 8,086 tests, 8 failures. The race above is the only one not fixed. On the code of 1.2.0, display_utils_spec "should follow all the changes of the transform" fails in Chrome (-0 instead of 0), and api_spec has no full run.
 3. **Tests of the site** with the new build: copy the site, let `shared/pdfjs.js` and the preloads point to a `minified-legacy` build of the fork (with `cmaps`, `standard_fonts`, `wasm` and `iccs` from `build/generic/web`), then `npm test` in `pdfmerge/` and `image/`, and `npm run test:corpora` in `pdfmerge/` (downloads about 5,100 PDFs).
 4. **Page pictures**: first page of every PDF of the test suite, ours against plain. Look at what differs, with poppler (`pdftoppm`) as referee. Known and wanted: thin lines are sharper.
@@ -32,10 +32,10 @@ Goal: nothing slower than plain pdf.js, measured. What is slower gets its cause 
 - **How**: one page load per timing, both versions in turns, first draw of page 1, once with `disableWorkerRendering: true` and once with false, at least 9 runs, compare medians and minimums. Under 3% is noise until 20 runs say otherwise. One browser at a time. Cloud machines are shared too: repeat what differs.
 - **PDFs**: the 62 `test/pdfs/perf_*.pdf` first, then real ones.
 
-First results, 66343c15e against plain, ms, a busy 12 core desktop (main thread / worker):
+First results, 4c5c8f840 against plain, ms, a busy 12 core desktop (main thread / worker):
 | PDF | Plain | Ours | Runs |
 | --- | --- | --- | --- |
-| perf_text_type3_vector | 134 / 134 | 182 / 173 | 9, slower for real, probably several causes (446857195, halfway: 1.16 times, end: about 1.4) |
+| perf_text_type3_vector | 134 / 134 | 182 / 173 | 9, slower for real, probably several causes (01f5e62a4, halfway: 1.16 times, end: about 1.4) |
 | perf_text_type3_bitmap | 192 / 180 | 229 / 246 | 9, slower for real |
 | perf_images_flate_predictor | 147 / 163 | 160 / 175 | 9, but its CPU profile shows no slowdown |
 | perf_codecs_legacy_filters | 81 / 76 | 94 / 69 | 9, unclear |
@@ -45,7 +45,7 @@ First results, 66343c15e against plain, ms, a busy 12 core desktop (main thread 
 | perf_codecs_jpeg_cmyk | 1256 / 1082 | 1069 / 892 | 4 |
 | perf_images_scan_gray | 221 / 267 | 174 / 224 | 4 |
 
-Type 3 after these numbers: one cause fixed in 7625e9627 (pushed), clipping to a box with four lines instead of a rectangle. CPU time against plain: vector 1.63 to 1.13, bitmap 1.95 to 1.18 (8 draws). The rest is open, suspects: `rawFillPath`, the state copy on each save, reading the transform.
+Type 3 after these numbers: one cause fixed in 7d0e22b9f (pushed), clipping to a box with four lines instead of a rectangle. CPU time against plain: vector 1.63 to 1.13, bitmap 1.95 to 1.18 (8 draws). The rest is open, suspects: `rawFillPath`, the state copy on each save, reading the transform.
 All 62 together, both modes: 44.0 s against 33.6 s, nearly all of it from the transfer functions page. Size, gzip, not minified: pdf.mjs 183 to 201 KB, pdf.worker.mjs 541 to 577 KB.
 Everything but drawing, first 240 PDFs of the suite, 3 runs, busy machine, summed minimums in ms, plain/ours: open 295/290, text 2443/2276, annotations 605/609, operator list 3521/3597, save 772/744, extractPages 1500/1545. To check: operator list of bug1199237 (100/342 warm, but 797/646 with a fresh worker), saving 22060_A1_01_Plans (15/27) and bug1199237 (3.4/15.4), extractPages (5 to 10% in 3 of 4 files), opening tracemonkey by ranges (110/139). Growth of the bundles: annotations and forms 11.5 KB, XFA 10, editors 8, viewer 7, other core 6.6, bounding boxes 4; nothing needless found.
 Not measured yet: real PDFs in the viewer (scroll, zoom, thumbnails, find), later pages, redraw after a zoom, XFA alone, memory and leaks, Mozilla's `test/benchmarks`, the other 1200 PDFs.
