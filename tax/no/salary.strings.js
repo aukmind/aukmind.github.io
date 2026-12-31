@@ -605,4 +605,41 @@ window.TAX_STRINGS = {
     nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
     fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Oslo's own guide amounts for 2026; each town sets its own and decides case by case. Child benefit comes on top. The rent help shown is the state scheme (bostøtte) at the Oslo rent limit; social assistance can cover the rest of a reasonable rent.`,
+    nl: `Richtbedragen van Oslo voor 2026; elke gemeente kiest haar eigen bedragen en beslist per geval. Kinderbijslag komt erbovenop. De huurhulp is de staatsregeling (bostøtte) bij de huurgrens van Oslo; de bijstand kan de rest van een redelijke huur betalen.`,
+    fr: `Montants indicatifs d'Oslo pour 2026 ; chaque commune fixe les siens et décide au cas par cas. Les allocations familiales s'ajoutent. L'aide au loyer est celle de l'État (bostøtte) au plafond de loyer d'Oslo ; l'aide sociale peut couvrir le reste d'un loyer raisonnable.`,
+  },
+  'social.unemployment': {
+    en: `There is no minimum number of months: you need NOK 204,824 of pay in the last 12 months, or NOK 409,647 in 36. Two years is for pay of at least NOK 273,098 a year, below that it is one year. Taxable.`,
+    nl: `Er is geen minimumaantal maanden: je moet NOK 204.824 verdiend hebben in de laatste 12 maanden, of NOK 409.647 in 36. Twee jaar geldt bij een loon van minstens NOK 273.098 per jaar, daaronder is het één jaar. Belastbaar.`,
+    fr: `Pas de nombre de mois minimum : il faut avoir gagné 204 824 NOK sur les 12 derniers mois, ou 409 647 NOK sur 36. Deux ans valent pour un salaire d'au moins 273 098 NOK par an, un an en dessous. Imposable.`,
+  },
+  'social.child': {
+    en: `Families in Finnmark, northern Troms and Svalbard get NOK 512 more per child.`,
+    nl: `Gezinnen in Finnmark, Noord-Troms en Spitsbergen krijgen NOK 512 extra per kind.`,
+    fr: `Les familles du Finnmark, du nord du Troms et du Svalbard reçoivent 512 NOK de plus par enfant.`,
+  },
+  'social.leave': {
+    en: `One scheme of 49 weeks at full pay, up to NOK 819,294 a year. The mother must take 3 weeks before and 6 after the birth. Of the 40 shared weeks, 9 more are reserved for her and 15 for the father. The two weeks off at birth are unpaid by law. Or 61 weeks at 80%.`,
+    nl: `Eén regeling van 49 weken met vol loon, tot NOK 819.294 per jaar. De moeder moet 3 weken voor en 6 weken na de geboorte nemen. Van de 40 gedeelde weken zijn er nog 9 voor haar en 15 voor de vader. De twee weken vrij bij de geboorte zijn wettelijk onbetaald. Of 61 weken aan 80%.`,
+    fr: `Un seul congé de 49 semaines à plein salaire, jusqu'à 819 294 NOK par an. La mère doit prendre 3 semaines avant et 6 après la naissance. Sur les 40 semaines partagées, 9 autres lui sont réservées et 15 le sont au père. Les deux semaines à la naissance ne sont pas payées par la loi. Ou 61 semaines à 80 %.`,
+  },
+  'social.sick': {
+    en: `Full pay from the first day, up to NOK 819,294 a year. The employer pays the first 16 days, then the state. You must have worked there for at least four weeks.`,
+    nl: `Vol loon vanaf de eerste dag, tot NOK 819.294 per jaar. De werkgever betaalt de eerste 16 dagen, daarna de staat. Je moet er minstens vier weken werken.`,
+    fr: `Plein salaire dès le premier jour, jusqu'à 819 294 NOK par an. L'employeur paie les 16 premiers jours, puis l'État. Il faut y travailler depuis au moins quatre semaines.`,
+  },
+  'social.pension': {
+    en: `The floor is for someone born in 1960, who turns 67 in 2027, after 40 years of living in Norway; with fewer years it is lower. With enough pension built up you can stop from 62.`,
+    nl: `De bodem geldt voor iemand geboren in 1960, die in 2027 67 wordt, na 40 jaar wonen in Noorwegen; met minder jaren is hij lager. Met genoeg opgebouwd pensioen kan je vanaf 62 stoppen.`,
+    fr: `Le plancher vaut pour une personne née en 1960, qui a 67 ans en 2027, après 40 ans de résidence en Norvège ; il baisse avec moins d'années. Avec assez de droits, on peut partir dès 62 ans.`,
+  },
+  'social.health': {
+    en: `All residents are covered. You pay part of each doctor's visit until a yearly ceiling of a little over NOK 3,000, then nothing; a hospital stay is free.`,
+    nl: `Alle inwoners zijn gedekt. Je betaalt een deel van elk doktersbezoek tot een jaarplafond van iets meer dan NOK 3.000, daarna niets; een ziekenhuisopname is gratis.`,
+    fr: `Tous les résidents sont couverts. On paie une part de chaque visite jusqu'à un plafond annuel d'un peu plus de 3 000 NOK, puis rien ; l'hospitalisation est gratuite.`,
+  },
 };

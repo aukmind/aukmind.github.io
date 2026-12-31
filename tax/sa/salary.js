@@ -256,7 +256,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'الضمان الاجتماعي المطور (Daman)', single: 1820, couple: 2480, couple2: 3800, housing: 'none', housingSingle: null, from: '2027-01', src: ['https://www.hrsd.gov.sa/media-center/news/الضمان-الاجتماعي-توسع-نوعي', 'https://sabq.org/article/dya1veu', 'https://ajel.sa/guide/social-security/increase-500', 'https://www.hrsd.gov.sa/sites/default/files/2023-03/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A6%D9%84%D8%A9%20%D8%A7%D9%84%D8%B4%D8%A7%D8%A6%D8%B9%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%B6%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%20%D8%A7%D9%84%D9%85%D8%B7%D9%88%D8%B1_0.pdf'] },
+    unemployment: { name: 'ساند (SANED)', rate: 60, base: 'gross', rateLater: 50, laterFrom: 4, min: 2000, max: 9000, atMedian: 6662, months: 12, needMonths: 12, needWithin: 36, from: '2024-07', src: ['https://misa.gov.sa/app/uploads/2025/07/Social-Insurance-Law.pdf', 'https://www.issa.int/sites/default/files/documents/2025-10/Saudi%20Arabia.pdf'] },
+    child: { name: 'حساب المواطن (Citizen Account)', one: 400, two: 932, tested: true, until: 18, from: '2026-01', src: ['https://www.hrsd.gov.sa/sites/default/files/2022-08/%D9%85%D9%82%D8%AF%D8%A7%D8%B1%20%D8%A7%D9%84%D8%AF%D8%B9%D9%85%20%D8%A7%D9%84%D9%85%D9%82%D8%AF%D9%85%20%D9%85%D9%86%20%D8%AE%D9%84%D8%A7%D9%84%20%D8%AD%D8%B3%D8%A7%D8%A8%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86.pdf', 'https://www.capsulaa.sa/saudi-arabia-services/%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9-%D8%AD%D8%B3%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B7%D9%86-%D8%A7%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF-%D8%AA/', 'https://saudigazette.com.sa/article/666535/saudi-arabia/king-salman-extends-citizen-account-program-and-additional-support-for-a-full-year'] },
+    leave: { motherWeeks: 12, motherPay: 100, fatherWeeks: 0.4, fatherPay: 100, sharedWeeks: 0, sharedPay: 0, from: '2025-07', src: ['https://www.clydeco.com/en/insights/2025/04/ksa-labour-law-amendments-leave-entitlement', 'https://misa.gov.sa/app/uploads/2025/07/Social-Insurance-Law.pdf', 'https://noqta.tn/en/blog/saudi-maternity-leave-article-151-gosi-2026'], fatherReserved: 0.4 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 12.9, maxWeeks: 12.9, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Saudi%20Arabia.pdf'] },
+    pension: { ageMen: 58, ageWomen: 58, floor: 1820, minFull: 1983.75, from: '2027-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Saudi%20Arabia.pdf', 'https://misa.gov.sa/app/uploads/2025/07/Social-Insurance-Law.pdf', 'https://ajel.sa/guide/social-security/amount', 'https://sabq.org/article/dya1veu'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['child.one', 'child.two'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['noCheck', 'newGosi', 'base', 'levy', 'dependants', 'flZakat', 'flGosi', 'flForeign', 'minPay', 'minPension', 'wages', 'ca', 'caYear', 'dam', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'SAR', nextStep: 400,

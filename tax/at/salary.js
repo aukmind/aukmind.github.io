@@ -592,7 +592,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return list.filter(z => !['svsMin', 'taxStart', 'av', 'b30', 'b40', 'szStart'].includes(z.k) || seen(z.band));
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Wiener Mindestsicherung', single: 1270.48, couple: 1778.68, couple2: 2464.74, housing: 'separate', housingSingle: 360.47, from: '2027-01', src: ['https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000740', 'https://www.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20251219_72/LGBLA_WI_20251219_72.pdf', 'https://ogd.ris.bka.gv.at/Dokumente/LgblAuth/LGBLA_WI_20261210_54/LGBLA_WI_20261210_54.html'] },
+    unemployment: { name: 'Arbeitslosengeld', rate: 55, base: 'net', rateLater: null, laterFrom: null, min: null, max: 2338, atMedian: 1729, months: 7, needMonths: 12, needWithin: 24, from: '2027-01', src: ['https://www.ams.at/arbeitsuchende/arbeitslos-was-tun/geld-vom-ams/arbeitslosengeld', 'https://www.ams.at/arbeitsuchende/arbeitslos-was-tun/massgebliche-werte', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10008407', 'https://wien.arbeiterkammer.at/beratung/arbeitundrecht/arbeitslosigkeit/Arbeitslosengeld.html', 'https://ogd.ris.bka.gv.at/Dokumente/Bundesnormen/NOR40283048/NOR40283048.html', 'https://ogd.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_260/BGBLA_2026_II_260.html'] },
+    child: { name: 'Familienbeihilfe + Kinderabsetzbetrag', one: 218.9, two: 455, tested: false, until: 18, from: '2027-01', src: ['https://www.bundeskanzleramt.gv.at/agenda/familie/familienbeihilfe/basisinformation-zur-familienbeihilfe/familienbeihilfenbetraege.html'] },
+    leave: { motherWeeks: 16, motherPay: 69, fatherWeeks: 4, fatherPay: 35, sharedWeeks: 53, sharedPay: 51, from: '2027-01', src: ['https://www.oegk.at/wochengeld', 'https://www.oesterreich.gv.at/de/themen/familie_und_partnerschaft/finanzielle-unterstuetzungen/Seite.080623', 'https://www.bundeskanzleramt.gv.at/agenda/familie/kinderbetreuungsgeld/basisinformationen-kinderbetreuungsgeld/einkommensabhaengiges-kinderbetreuungsgeld.html'], fatherReserved: 13 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 8, maxWeeks: 52, from: '2026-01', src: ['https://wien.arbeiterkammer.at/beratung/arbeitundrecht/krankheitundpflege/krankheit/Geld_bei_Krankheit.html', 'https://www.oegk.at/krankengeld', 'https://www.usp.gv.at/gesundheit-sicherheit/krankenstand/entgeltfortzahlung.html'] },
+    pension: { ageMen: 65, ageWomen: 61.5, floor: 1270.48, minFull: 1750.93, from: '2027-01', src: ['https://www.sozialministerium.gv.at/Themen/Soziales/Sozialversicherung/Pensionsversicherung/Pensionsarten/Alterspension.html', 'https://www.sozialministerium.gv.at/Themen/Soziales/Sozialversicherung/Pensionsversicherung/Ausgleichszulage-und-Pensionsbonus.html', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrW&Gesetzesnummer=20000740', 'https://ogd.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2026_II_386/BGBLA_2026_II_386.html'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['unemployment.max', 'unemployment.atMedian'],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: REGIONS, sizes: [], minRoles: MIN_ROLES, factors: [14, 12], factorDigits: 0, vatStandard: 20,
     features: { pa: true }, benefits: ['ben'], rents: RENTS,

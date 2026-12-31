@@ -815,4 +815,41 @@ window.TAX_STRINGS = {
     nl: `Alleen Peking en Shanghai zijn gedekt. Andere steden ontbreken, sociale verzekering gebruikt het loon van dit jaar in plaats van vorig jaar, en de rest van "Wat niet is meegerekend" ontbreekt ook.`,
     fr: `Seules Pékin et Shanghai sont couvertes. Les autres villes manquent, l'assurance sociale utilise la paie de cette année au lieu de l'an passé, et le reste de « Ce qui n'est pas inclus » est aussi laissé de côté.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Beijing, for people registered there (hukou). Children get 25% extra, which is included. Amounts differ a lot between cities and regions. The rent help is a maximum.`,
+    nl: `Peking, voor wie er officieel ingeschreven is (hukou). Kinderen krijgen 25% extra, dat zit in het bedrag. De bedragen verschillen sterk per stad en regio. De huurhulp is een maximum.`,
+    fr: `Pékin, pour les personnes qui y sont enregistrées (hukou). Les enfants ont 25 % de plus, déjà compris. Les montants varient beaucoup selon la ville et la région. L'aide au loyer est un maximum.`,
+  },
+  'social.unemployment': {
+    en: `Beijing: a flat amount that depends on years insured, not on the wage. It comes to 18% of the average wage. No newer amount than September 2025 was found.`,
+    nl: `Peking: een vast bedrag dat afhangt van de verzekerde jaren, niet van het loon. Het komt neer op 18% van het gemiddelde loon. Er is geen recenter bedrag gevonden dan dat van september 2025.`,
+    fr: `Pékin : un montant fixe qui dépend des années d'assurance, pas du salaire. Il représente 18 % du salaire moyen. Aucun montant plus récent que celui de septembre 2025 n'a été trouvé.`,
+  },
+  'social.child': {
+    en: `The national benefit is 3,600 yuan a year per child, but only until age 3, so nothing for children of 5 and 8.`,
+    nl: `De nationale toelage is 3.600 yuan per jaar per kind, maar alleen tot 3 jaar, dus niets voor kinderen van 5 en 8.`,
+    fr: `L'allocation nationale est de 3 600 yuans par an et par enfant, mais seulement jusqu'à 3 ans : rien donc pour des enfants de 5 et 8 ans.`,
+  },
+  'social.leave': {
+    en: `Beijing: 158 days for the mother (98 of them national law) and 15 days for the father. The other 6 weeks are 5 working days a year for each parent until the child is 3, and can't be passed on.`,
+    nl: `Peking: 158 dagen voor de moeder (waarvan 98 volgens de nationale wet) en 15 dagen voor de vader. De andere 6 weken zijn 5 werkdagen per jaar voor elke ouder tot het kind 3 is, en zijn niet overdraagbaar.`,
+    fr: `Pékin : 158 jours pour la mère (dont 98 selon la loi nationale) et 15 jours pour le père. Les 6 autres semaines sont 5 jours ouvrables par an pour chaque parent jusqu'aux 3 ans de l'enfant, et ne se transfèrent pas.`,
+  },
+  'social.sick': {
+    en: `Beijing: the employer pays what the contract says, but at least 80% of the minimum wage (2,032 yuan). That floor is 17% of the average wage, and contracts can give more. The protected time runs from 3 months for newcomers to 24 months after 20 years with the same employer.`,
+    nl: `Peking: de werkgever betaalt wat in het contract staat, maar minstens 80% van het minimumloon (2.032 yuan). Die bodem is 17% van het gemiddelde loon, en contracten kunnen meer geven. De beschermde periode gaat van 3 maanden voor nieuwkomers tot 24 maanden na 20 jaar bij dezelfde werkgever.`,
+    fr: `Pékin : l'employeur paie ce que prévoit le contrat, mais au moins 80 % du salaire minimum (2 032 yuans). Ce plancher vaut 17 % du salaire moyen, et les contrats peuvent donner plus. La période protégée va de 3 mois pour un nouveau à 24 mois après 20 ans chez le même employeur.`,
+  },
+  'social.pension': {
+    en: `The ages rise a little every few months, to 63 for men and 55 or 58 for women. Women in the group that used to retire at 55 go at about 55 and 5 months at the start of 2027. The floor is Beijing's minimum income plus 25% from age 60. A welfare pension (913 yuan in 2025) counts towards it.`,
+    nl: `De leeftijden stijgen om de paar maanden een beetje, tot 63 voor mannen en 55 of 58 voor vrouwen. Vrouwen uit de groep die vroeger op 55 stopte, gaan begin 2027 met ongeveer 55 jaar en 5 maanden. De bodem is het minimuminkomen van Peking plus 25% vanaf 60 jaar. Een sociaal pensioen (913 yuan in 2025) telt daarin mee.`,
+    fr: `Les âges montent un peu tous les quelques mois, jusqu'à 63 ans pour les hommes et 55 ou 58 ans pour les femmes. Les femmes du groupe qui partait à 55 ans partent vers 55 ans et 5 mois début 2027. Le plancher est le revenu minimum de Pékin plus 25 % dès 60 ans. Une pension sociale (913 yuans en 2025) y est comptée.`,
+  },
+  'social.health': {
+    en: `Employees are insured through work, others can join a residents' scheme. In Beijing an employee pays the first 1,800 yuan of outpatient care a year, then 10% to 30% up to 20,000 yuan.`,
+    nl: `Werknemers zijn verzekerd via het werk, anderen kunnen bij een stelsel voor inwoners aansluiten. In Peking betaalt een werknemer de eerste 1.800 yuan aan consultaties per jaar zelf, daarna 10% tot 30% tot 20.000 yuan.`,
+    fr: `Les salariés sont assurés par le travail, les autres peuvent rejoindre un régime pour résidents. À Pékin, un salarié paie les premiers 1 800 yuans de consultations par an, puis de 10 % à 30 % jusqu'à 20 000 yuans.`,
+  },
 };

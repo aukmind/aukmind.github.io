@@ -921,4 +921,41 @@ window.TAX_STRINGS = {
     nl: `We gaan uit van kinderen van 7 tot 13 jaar. Voor Bolsa Família brengt een kind jonger dan 7 R$ 173 per maand op in plaats van R$ 58. Gezinnen met kleine kinderen verliezen dus meer bij elke stap.`,
     fr: `Les enfants sont supposés avoir de 7 à 13 ans. Pour la Bolsa Família, un enfant de moins de 7 ans rapporte 173 R$ par mois au lieu de 58 R$ : les familles avec de jeunes enfants perdent donc plus à chaque palier.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `A household gets R$ 164 per person and at least R$ 691 in all, so one person and a couple get the same. The family amount already includes the child parts (R$ 173 under 7, R$ 58 from 7); places depend on the budget, so there can be a wait.`,
+    nl: `Een huishouden krijgt R$ 164 per persoon en minstens R$ 691 in totaal, dus een alleenstaande en een koppel krijgen evenveel. In het gezinsbedrag zitten de kinderdelen al (R$ 173 onder 7 jaar, R$ 58 vanaf 7); de plaatsen hangen af van het budget, dus er kan een wachttijd zijn.`,
+    fr: `Un ménage reçoit 164 R$ par personne et au moins 691 R$ en tout : une personne seule et un couple touchent donc autant. Le montant familial comprend déjà les parts enfant (173 R$ avant 7 ans, 58 R$ ensuite) ; les places dépendent du budget, d'où une attente possible.`,
+  },
+  'social.unemployment': {
+    en: `80% holds only up to R$ 2,222 of pay; above that you keep half of the rest, so the average wage gets about 69%. The dismissed worker also gets the savings the employer paid into the FGTS account. The minimum is the 2027 minimum wage; the other amounts are the 2026 scale, updated during January.`,
+    nl: `80% geldt alleen tot R$ 2.222 loon; daarboven krijg je de helft van de rest, dus het gemiddelde loon komt op ongeveer 69%. De ontslagen werknemer krijgt ook het spaargeld dat de werkgever op de FGTS-rekening stortte. Het minimum is het minimumloon van 2027; de andere bedragen volgen de schaal van 2026, die in januari wordt aangepast.`,
+    fr: `Les 80 % ne valent que jusqu'à 2 222 R$ de salaire ; au-delà, on garde la moitié du reste, soit environ 69 % au salaire moyen. Le salarié licencié récupère aussi l'épargne versée par l'employeur sur le compte FGTS. Le minimum est le salaire minimum de 2027 ; les autres montants suivent le barème de 2026, révisé en janvier.`,
+  },
+  'social.child': {
+    en: `Nothing at the average wage: the family allowance of R$ 67.54 per child stops above R$ 1,980.38 of monthly pay. Poor families get child amounts through Bolsa Família instead.`,
+    nl: `Niets bij het gemiddelde loon: de gezinstoelage van R$ 67,54 per kind stopt boven R$ 1.980,38 maandloon. Arme gezinnen krijgen kinderbedragen via Bolsa Família.`,
+    fr: `Rien au salaire moyen : l'allocation de 67,54 R$ par enfant s'arrête au-delà de 1 980,38 R$ de salaire mensuel. Les familles pauvres reçoivent des montants par enfant via Bolsa Família.`,
+  },
+  'social.leave': {
+    en: `120 days for the mother and 10 for the father, up from 5 before 2027. The father gets 15 days in 2028 and 20 in 2029, the last step only if the state meets its budget target.`,
+    nl: `120 dagen voor de moeder en 10 voor de vader, tegen 5 voor 2027. De vader krijgt 15 dagen in 2028 en 20 in 2029, die laatste stap alleen als de staat zijn begrotingsdoel haalt.`,
+    fr: `120 jours pour la mère et 10 pour le père, contre 5 avant 2027. Le père aura 15 jours en 2028 et 20 en 2029, cette dernière étape seulement si l'État atteint son objectif budgétaire.`,
+  },
+  'social.sick': {
+    en: `The employer pays full wages for 15 days, then social security pays 91% of the average insured pay for as long as its doctors confirm the illness. The average counts older, lower wages too, so it is often less than 91% of the last wage.`,
+    nl: `De werkgever betaalt 15 dagen het volle loon, daarna betaalt de sociale zekerheid 91% van het gemiddelde verzekerde loon zolang haar artsen de ziekte bevestigen. Oudere, lagere lonen tellen mee, dus het is vaak minder dan 91% van het laatste loon.`,
+    fr: `L'employeur paie le salaire entier pendant 15 jours, puis la sécurité sociale verse 91 % du salaire assuré moyen tant que ses médecins confirment la maladie. Les anciens salaires, plus bas, comptent aussi : c'est souvent moins de 91 % du dernier salaire.`,
+  },
+  'social.pension': {
+    en: `Both amounts equal the minimum wage. The floor (BPC) starts at 65 for men and women, needs a household income of at most a quarter of the minimum wage per person, and has no 13th month; the pension has one.`,
+    nl: `Beide bedragen zijn gelijk aan het minimumloon. De bodem (BPC) begint op 65 voor mannen en vrouwen, vraagt een gezinsinkomen van hoogstens een kwart van het minimumloon per persoon en kent geen 13e maand; het pensioen wel.`,
+    fr: `Les deux montants égalent le salaire minimum. Le plancher (BPC) commence à 65 ans pour tous, exige un revenu du ménage d'au plus un quart du salaire minimum par personne et n'a pas de 13e mois ; la pension en a un.`,
+  },
+  'social.health': {
+    en: `Everyone in the country can use the public service (SUS) free of charge, hospital included; many people also pay for private insurance to avoid the waits.`,
+    nl: `Iedereen in het land kan gratis naar de openbare dienst (SUS), ook in het ziekenhuis; veel mensen betalen daarnaast een privéverzekering om wachttijden te vermijden.`,
+    fr: `Toute personne présente dans le pays peut se soigner gratuitement au service public (SUS), hôpital compris ; beaucoup paient en plus une assurance privée pour éviter l'attente.`,
+  },
 };

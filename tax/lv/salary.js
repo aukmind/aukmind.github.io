@@ -334,7 +334,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'garantētais minimālais ienākums (GMI)', single: 207, couple: 352, couple2: 642, housing: 'separate', housingSingle: null, from: '2027-01', src: ['https://lvportals.lv/dienaskartiba/398546-izmainas-socialaja-joma-2027-gada-2026', 'https://lvportals.lv/skaidrojumi/395187-ari-saja-apkures-sezona-pieaugs-majokla-pabalsta-apmers-2026', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'bezdarbnieka pabalsts', rate: 50, base: 'gross', rateLater: 37.5, laterFrom: 3, min: null, max: 4388, atMedian: 780.5, months: 8, needMonths: 12, needWithin: 16, from: '2026-01', src: ['https://www.vsaa.gov.lv/lv/pakalpojumi/bezdarbnieka-pabalsts', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'ģimenes valsts pabalsts', one: 25, two: 100, tested: false, until: 16, from: '2027-01', src: ['https://www.vsaa.gov.lv/lv/pakalpojumi/gimenes-valsts-pabalsts', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 18, motherPay: 80, fatherWeeks: 2, fatherPay: 80, sharedWeeks: 48, sharedPay: 60, from: '2026-01', src: ['https://www.vsaa.gov.lv/lv/pakalpojumi/maternitates-pabalsts', 'https://www.vsaa.gov.lv/lv/pakalpojumi/paternitates-pabalsts', 'https://www.vsaa.gov.lv/lv/pakalpojumi/vecaku-pabalsts', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 10.7 },
+    sick: { pay: 77, waitDays: 1, employerWeeks: 1.3, maxWeeks: 26, from: '2026-01', src: ['https://www.vsaa.gov.lv/lv/pakalpojumi/slimibas-pabalsts', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 207, minFull: 377.6, from: '2027-01', src: ['https://lvportals.lv/skaidrojumi/398562-2027-gada-pieaugs-minimalas-pensijas-valsts-sociala-nodrosinajuma-pabalsti-un-atlidzibas-2026', 'https://www.vsaa.gov.lv/lv/pakalpojumi/vecuma-pensija', 'https://www.vsaa.gov.lv/lv/media/7490/download?attachment', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['unemployment.max', 'leave.sharedWeeks'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => { const f = d => d && { gmi: d.gmi, home: (d.winter + d.summer) / 2 }; return { ben: r.tax && r.tax.benDet && [f(r.tax.benDet), f(r.tax.benWo), 12, { gmi: t('tip.benGmi'), home: t('benName.home') }] }; },
     GAPS: ['benSimple', 'benSeason', 'benCosts', 'benOut', 'next27', 'snBase', 'flSn', 'band33', 'sn', 'flExpenses', 'flBase', 'mun', 'patent', 'erMin', 'spouse', 'wages', 'mpExtra', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

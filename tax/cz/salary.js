@@ -412,7 +412,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'dávka státní sociální pomoci (superdávka)', single: P.sd.min.single, couple: 8750, couple2: 14280, housing: 'separate', housingSingle: 13809, from: '2027-01', src: ['https://www.epravo.cz/_dataPublic/sbirky/2026/Sb_2026_284_PZZ.pdf', 'https://www.zakonyprolidi.cz/cs/2025-151', 'https://www.zakonyprolidi.cz/cs/2006-110'] },
+    unemployment: { name: 'podpora v nezaměstnanosti', rate: 80, base: 'net', rateLater: 50, laterFrom: 3, min: null, max: 40307, atMedian: 28780, months: 5, needMonths: 12, needWithin: 24, from: '2027-01', src: ['https://www.novinky.cz/clanek/ekonomika-zmeny-2027-podpory-v-nezamestnanosti-prekroci-40-tisic-pak-je-ceka-prudky-pad-40614899', 'https://mpsv.gov.cz/prehledne-zmeny-z-gesce-mpsv-od-1-ledna-2027-vyssi-rodicovsky-prispevek-rust-duchodu-i-minimalni-mzdy', 'https://mpsv.gov.cz/zmeny-v-podpore-v-nezamestnanosti-posili-jistotu-lidi-pri-hledani-prace-a-prispeji-k-rustu-mezd', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'bonus na dítě (superdávka)', one: 683, two: 2000, tested: true, until: 26, from: '2026-10', src: ['https://www.zakonyprolidi.cz/cs/2025-151', 'https://www.zakonyprolidi.cz/cs/2006-110'] },
+    leave: { motherWeeks: 28, motherPay: 70, fatherWeeks: 2, fatherPay: 70, sharedWeeks: 134, sharedPay: 28, from: '2027-01', src: ['https://mpsv.gov.cz/prehledne-zmeny-z-gesce-mpsv-od-1-ledna-2027-vyssi-rodicovsky-prispevek-rust-duchodu-i-minimalni-mzdy', 'https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2027', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://mpsv.gov.cz/nemocenske-pojisteni'], fatherReserved: 2 },
+    sick: { pay: 54, waitDays: 0, employerWeeks: 2, maxWeeks: 54, from: '2027-01', src: ['https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2027', 'https://mpsv.gov.cz/nemocenske-pojisteni', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 64.5, ageWomen: 64.5, floor: P.sd.min.single, minFull: 10340, from: '2027-01', src: ['https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2027', 'https://zpravy.kurzy.cz/879393-kdo-pujde-do-duchodu-v-roce-2027-prehled-rocniku-a-kalkulacka-duchodoveho-veku/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.zakonyprolidi.cz/cs/2025-151'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['child.one', 'child.two', 'unemployment.max', 'unemployment.atMedian'],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     benParts: r => ({ ben: r.tax && r.tax.det && [r.tax.det, r.tax.detWo, 12, { home: t('benName.home'), live: t('benName.live'), kid: t('benName.kid'), job: t('benName.job') }] }),
     GAPS: ['next', 'median', 'healthMin', 'flScope', 'flBand', 'flLow', 'spouseIncome', 'married', 'kidsSplit', 'ztpp', 'benSimple', 'benHome', 'benLone', 'benBonus', 'benRules', 'benSelf', 'benOut', 'cnb', 'cez', 'polIns', 'notIncl'],

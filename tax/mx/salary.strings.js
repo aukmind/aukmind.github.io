@@ -628,4 +628,41 @@ window.TAX_STRINGS = {
     nl: `Er wordt geen aparte steun meegeteld, omdat we er geen vonden die het loon volgt. De werksubsidie voor lage lonen (subsidio para el empleo) is een verlaging van je inkomstenbelasting. Die zit al in de getoonde belasting, net als de sprong waar ze stopt. Schoolbeurzen zoals Rita Cetina kijken niet naar het loon, voor zover we vonden. Voor de steun aan kinderen van werkende moeders spreken de bedragen in de pers elkaar tegen, en we vonden geen inkomensgrens.`,
     fr: `Aucune aide à part n'est comptée, car nous n'en avons trouvé aucune qui suive le salaire. L'aide à l'emploi pour les bas salaires (subsidio para el empleo) est une baisse de votre impôt sur le revenu. Elle est déjà dans l'impôt affiché, tout comme le saut là où elle s'arrête. Les bourses scolaires comme Rita Cetina ne regardent pas le salaire, d'après ce que nous avons trouvé. Pour l'aide aux enfants de mères qui travaillent, les montants de la presse se contredisent et nous n'avons trouvé aucun plafond de revenu.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `There is no last-resort income for adults of working age. Cash aid goes to set groups: people over 65, women from 60, people with a disability, pupils and young trainees.`,
+    nl: `Er is geen laatste vangnet voor volwassenen op werkleeftijd. Geld gaat naar vaste groepen: 65-plussers, vrouwen vanaf 60, mensen met een handicap, scholieren en jongeren in opleiding.`,
+    fr: `Il n'existe pas de revenu de dernier recours pour les adultes en âge de travailler. Les aides visent des groupes précis : plus de 65 ans, femmes dès 60 ans, personnes handicapées, élèves et jeunes en formation.`,
+  },
+  'social.unemployment': {
+    en: `There is no national unemployment insurance. Mexico City runs its own aid of 3,566 pesos a month for at most 3 months, open only during short sign-up rounds.`,
+    nl: `Er is geen nationale werkloosheidsverzekering. Mexico-Stad heeft een eigen hulp van 3.566 peso per maand voor hoogstens 3 maanden, alleen tijdens korte inschrijfrondes.`,
+    fr: `Il n'y a pas d'assurance chômage nationale. La ville de Mexico a sa propre aide de 3 566 pesos par mois pendant 3 mois au plus, ouverte seulement lors de courtes périodes d'inscription.`,
+  },
+  'social.child': {
+    en: `There is no child benefit. State-school pupils can get a grant instead: a primary pupil gets 2,500 pesos once a year for school supplies, which is not counted here.`,
+    nl: `Er is geen kinderbijslag. Leerlingen van openbare scholen kunnen wel een beurs krijgen: in de lagere school 2.500 peso per jaar voor schoolspullen, hier niet meegeteld.`,
+    fr: `Il n'y a pas d'allocation familiale. Les élèves des écoles publiques peuvent recevoir une bourse : 2 500 pesos une fois par an en primaire pour les fournitures, non comptés ici.`,
+  },
+  'social.leave': {
+    en: `Only for employees registered with social security (IMSS); undeclared workers, a large group in Mexico, get nothing. The father has 5 working days, paid by the employer.`,
+    nl: `Alleen voor werknemers die bij de sociale zekerheid (IMSS) zijn aangegeven; wie niet is aangegeven, een grote groep in Mexico, krijgt niets. De vader heeft 5 werkdagen, betaald door de werkgever.`,
+    fr: `Seulement pour les salariés déclarés à la sécurité sociale (IMSS) ; les travailleurs non déclarés, nombreux au Mexique, ne reçoivent rien. Le père a 5 jours ouvrables, payés par l'employeur.`,
+  },
+  'social.sick': {
+    en: `Social security pays 60% of insured pay from the fourth day; the employer owes nothing by law. The 52 weeks can be extended to 78.`,
+    nl: `De sociale zekerheid betaalt 60% van het verzekerde loon vanaf de vierde dag; de werkgever hoeft wettelijk niets te betalen. De 52 weken kunnen tot 78 verlengd worden.`,
+    fr: `La sécurité sociale verse 60 % du salaire assuré dès le quatrième jour ; la loi n'impose rien à l'employeur. Les 52 semaines peuvent être portées à 78.`,
+  },
+  'social.pension': {
+    en: `Everyone over 65 gets the floor, 6,400 pesos every two months, on top of any other pension; women get 1,550 a month from 60. The minimum pension shown is for people first insured before July 1997; the minimum for later workers depends on age, wage and weeks paid in. The floor normally rises in January; the 2027 amount was not published yet.`,
+    nl: `Iedereen boven 65 krijgt de bodem, 6.400 peso per twee maanden, bovenop elk ander pensioen; vrouwen krijgen vanaf 60 1.550 per maand. Het getoonde minimumpensioen geldt voor wie voor juli 1997 verzekerd was; voor latere werknemers hangt het af van leeftijd, loon en gewerkte weken. De bodem stijgt gewoonlijk in januari; het bedrag voor 2027 was nog niet bekend.`,
+    fr: `Toute personne de plus de 65 ans reçoit le plancher, 6 400 pesos tous les deux mois, en plus de toute autre pension ; les femmes ont 1 550 par mois dès 60 ans. La pension minimale indiquée vaut pour les assurés d'avant juillet 1997 ; pour les autres, elle dépend de l'âge, du salaire et des semaines cotisées. Le plancher augmente d'habitude en janvier ; le montant de 2027 n'était pas encore publié.`,
+  },
+  'social.health': {
+    en: `Registered employees and their families use the hospitals of social security (IMSS) at no charge; others can use free public services, though many people pay private doctors themselves.`,
+    nl: `Aangegeven werknemers en hun gezin gaan gratis naar de ziekenhuizen van de sociale zekerheid (IMSS); anderen kunnen naar gratis openbare diensten, al betalen veel mensen zelf een privédokter.`,
+    fr: `Les salariés déclarés et leur famille sont soignés sans frais dans les hôpitaux de la sécurité sociale (IMSS) ; les autres ont accès à des services publics gratuits, mais beaucoup paient eux-mêmes un médecin privé.`,
+  },
 };

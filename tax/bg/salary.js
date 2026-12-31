@@ -280,7 +280,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return out;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'месечна социална помощ', single: 219.29, couple: 265.8, couple2: 531.6, housing: 'none', housingSingle: null, from: '2027-01', src: ['https://kik-info.com/normativna-baza/pravilnici/0X-13038592/', 'https://www.mlsp.government.bg/uploads/68/zhizneno-ravnishche/liniya-na-bednost-za-2027-g-podpisana-1.pdf'] },
+    unemployment: { name: 'парично обезщетение за безработица', rate: 60, base: 'gross', rateLater: null, laterFrom: null, min: 273, max: 1275.96, atMedian: 862.8, months: 6, needMonths: 12, needWithin: 18, from: '2027-01', src: ['https://kik-info.com/normativna-baza/kodeksi/kso/', 'https://kik-info.com/novini/novini-i-akcenti/Ot-01082026-Osigurovki-MOD-TZPB-bolnichni.208156.php', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://kik-info.com/novini/novini-i-akcenti/2027-Osigurovki-MRZ-MOD-TZPB-bolnichni-oblekcheniya.209049.php'] },
+    child: { name: 'месечни помощи за отглеждане на дете', one: 24, two: 65, tested: true, until: 18, from: '2027-01', src: ['https://kik-info.com/normativna-baza/darzhaven-vestnik/2026/115', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 58.6, motherPay: 78, fatherWeeks: 2.1, fatherPay: 78, sharedWeeks: 60.8, sharedPay: 31.3, fatherReserved: 10.8, from: '2027-01', src: ['https://kik-info.com/normativna-baza/kodeksi/kso/', 'https://kik-info.com/novini/novini-i-akcenti/Ot-01082026-Osigurovki-MOD-TZPB-bolnichni.208156.php', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://kik-info.com/novini/novini-i-akcenti/2027-Osigurovki-MRZ-MOD-TZPB-bolnichni-oblekcheniya.209049.php'] },
+    sick: { pay: 77, waitDays: 0, employerWeeks: 0.4, maxWeeks: null, from: '2026-01', src: ['https://kik-info.com/normativna-baza/kodeksi/kso/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 64.83, ageWomen: 62.67, floor: 183.81, minFull: 347.51, from: '2027-01', src: ['https://trudipravo.bg/?p=139715', 'https://kik-info.com/novini/novini-i-akcenti/Ot-01082026-Osigurovki-MOD-TZPB-bolnichni.208156.php', 'https://bnrnews.bg/en/post/494109/social-old-age-pension-in-bulgaria-will-rise-to-euro18381-from-july-1', 'https://www.nssi.bg/wp-content/uploads/NOI_buletin_2_2026.pdf', 'https://kik-info.com/novini/novini-i-akcenti/2027-Osigurovki-MRZ-MOD-TZPB-bolnichni-oblekcheniya.209049.php'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.single', 'minIncome.couple', 'minIncome.couple2'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => { const f = b => b && { ...b, heat: b.heat / 12 }; return { ben: r.b && r.b.on && [f(r.b.on), f(r.b.wo), 12, { child: t('ben.child'), aid: t('ben.aid'), heat: t('ben.heat') }] }; },
     GAPS: ['next', 'polPay', 'polIns', 'wages', 'ceiling', 'benClaim', 'benYear', 'benHeat', 'benSelf', 'benOut', 'tzpb', 'flKinds', 'flFinal', 'eood', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

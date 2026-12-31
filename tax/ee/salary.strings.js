@@ -570,4 +570,41 @@ window.TAX_STRINGS = {
     nl: `Gezinsbijslagen, aftrek voor vrijwillig pensioensparen en opleiding, belastingvoordelen bij handicap en andere uitzonderingen op de sociale belasting tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
     fr: `Les allocations familiales, les déductions pour épargne retraite volontaire et formation, les avantages liés au handicap et les autres exceptions à la taxe sociale ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `This is what must be left after housing costs: the same benefit also pays rent and heating, up to a limit set by each town. The family amount includes child benefit, which counts as income.`,
+    nl: `Dit moet overblijven na de woonkosten: dezelfde uitkering betaalt ook huur en verwarming, tot een grens die elke gemeente kiest. In het gezinsbedrag zit de kinderbijslag, die als inkomen telt.`,
+    fr: `C'est ce qui doit rester après les frais de logement : la même aide paie aussi le loyer et le chauffage, jusqu'à une limite fixée par chaque commune. Le montant familial comprend les allocations familiales, comptées comme revenu.`,
+  },
+  'social.unemployment': {
+    en: `The drop to 40% comes after 100 days. Seven months is for 5 to 10 years of work, ten months from 10 years, and longer when unemployment is high. Pay above three times the average wage doesn't count. If you quit yourself, you get none of this. Taxable.`,
+    nl: `De daling tot 40% komt na 100 dagen. Zeven maanden geldt voor 5 tot 10 jaar werk, tien maanden vanaf 10 jaar, en langer bij hoge werkloosheid. Loon boven drie keer het gemiddelde telt niet mee. Wie zelf ontslag neemt, krijgt dit niet. Belastbaar.`,
+    fr: `La baisse à 40 % vient après 100 jours. Sept mois valent pour 5 à 10 ans de travail, dix mois dès 10 ans, et plus quand le chômage est élevé. Le salaire au-delà de trois fois la moyenne ne compte pas. Rien de tout cela en cas de démission. Imposable.`,
+  },
+  'social.child': {
+    en: `From the third child it is €100, and a family with three to six children gets €450 a month on top.`,
+    nl: `Vanaf het derde kind is het € 100, en een gezin met drie tot zes kinderen krijgt er € 450 per maand bij.`,
+    fr: `100 € dès le troisième enfant, et une famille de trois à six enfants reçoit 450 € de plus par mois.`,
+  },
+  'social.leave': {
+    en: `The shared part is 475 days, and no part of it is reserved for one parent. Paid up to €4,038 a month for a birth in 2027. It can be used until the child is 3.`,
+    nl: `Het gedeelde deel is 475 dagen, en geen deel ervan is voorbehouden aan één ouder. Betaald tot € 4.038 per maand bij een geboorte in 2027. Het kan tot het kind 3 is.`,
+    fr: `La partie partagée dure 475 jours, dont aucun n'est réservé à un parent. Payée jusqu'à 4 038 € par mois pour une naissance en 2027. À prendre avant les 3 ans de l'enfant.`,
+  },
+  'social.sick': {
+    en: `Nothing for the first three days, then 70%: the employer pays days 4 to 8, the health fund after that, up to about €135 a day. A short illness costs you much more than the average shown.`,
+    nl: `Niets voor de eerste drie dagen, daarna 70%: de werkgever betaalt dag 4 tot 8, daarna het ziekenfonds, tot ongeveer € 135 per dag. Een korte ziekte kost je veel meer dan het gemiddelde laat zien.`,
+    fr: `Rien les trois premiers jours, puis 70 % : l'employeur paie du 4e au 8e jour, ensuite la caisse maladie, jusqu'à environ 135 € par jour. Une maladie courte coûte bien plus que ne le montre la moyenne.`,
+  },
+  'social.pension': {
+    en: `The floor is the national pension; it needs some years of living in Estonia. The age is 65 years and 1 month in 2027.`,
+    nl: `De bodem is het volkspensioen; je moet er enkele jaren in Estland voor gewoond hebben. De leeftijd is in 2027 65 jaar en 1 maand.`,
+    fr: `Le plancher est la pension nationale ; il faut avoir vécu quelques années en Estonie. L'âge est de 65 ans et 1 mois en 2027.`,
+  },
+  'social.health': {
+    en: `Workers are insured through their employer's social tax; children and pensioners are covered too, but someone without work or registration may not be. A specialist visit costs up to €20.`,
+    nl: `Werknemers zijn verzekerd via de sociale belasting van hun werkgever; kinderen en gepensioneerden ook, maar wie geen werk heeft en niet ingeschreven is soms niet. Een bezoek aan een specialist kost tot € 20.`,
+    fr: `Les salariés sont assurés par la taxe sociale de l'employeur ; enfants et retraités aussi, mais une personne sans emploi ni inscription peut ne pas l'être. Une visite chez un spécialiste coûte jusqu'à 20 €.`,
+  },
 };

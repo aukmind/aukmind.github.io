@@ -547,4 +547,41 @@ window.TAX_STRINGS = {
     nl: `Belastingteruggaven, bijzondere kortingen en gezinstoelagen tellen niet mee. Zie "Wat niet is meegerekend".`,
     fr: `Les remboursements d'impôt, avantages fiscaux spéciaux et allocations familiales ne sont pas comptés. Voir « Ce qui n'est pas inclus ».`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `A trial scheme until mid-2027 that few families use so far. Children count at 100% of the base, so they are in the amount for the couple with two children. Help with housing is a separate subsidy for utility bills, not rent.`,
+    nl: `Een proefregeling tot midden 2027 die nog weinig gezinnen gebruiken. Kinderen tellen voor 100% van het basisbedrag en zitten dus in het bedrag voor het koppel met twee kinderen. Hulp voor wonen is een aparte toelage voor energie en water, niet voor huur.`,
+    fr: `Un régime d'essai jusqu'à mi-2027 que peu de familles utilisent encore. Les enfants comptent pour 100 % du montant de base et sont donc inclus dans le montant du couple avec deux enfants. L'aide au logement est une subvention à part pour les charges, pas pour le loyer.`,
+  },
+  'social.unemployment': {
+    en: `Wartime rules: at most the minimum wage and at most 90 days. The amount is halved from day 46, in the middle of the second month. At the average wage the ceiling applies.`,
+    nl: `Oorlogsregels: hoogstens het minimumloon en hoogstens 90 dagen. Het bedrag wordt gehalveerd vanaf dag 46, midden in de tweede maand. Bij het gemiddelde loon geldt het plafond.`,
+    fr: `Règles de guerre : au plus le salaire minimum et au plus 90 jours. Le montant est réduit de moitié dès le 46e jour, au milieu du deuxième mois. Au salaire moyen, le plafond s'applique.`,
+  },
+  'social.child': {
+    en: `There is no monthly benefit for children of 5 or 8. Money goes to babies: ₴50,000 once at birth, ₴7,000 a month in the first year, then ₴8,000 a month for childcare up to age 3 if the parent works full time.`,
+    nl: `Er is geen maandelijkse bijslag voor kinderen van 5 of 8. Het geld gaat naar baby's: eenmalig ₴50.000 bij de geboorte, ₴7.000 per maand in het eerste jaar, daarna ₴8.000 per maand voor opvang tot 3 jaar als de ouder voltijds werkt.`,
+    fr: `Il n'y a pas d'allocation mensuelle pour des enfants de 5 ou 8 ans. L'argent va aux bébés : 50 000 ₴ une fois à la naissance, 7 000 ₴ par mois la première année, puis 8 000 ₴ par mois pour la garde jusqu'à 3 ans si le parent travaille à temps plein.`,
+  },
+  'social.leave': {
+    en: `Shared part: a flat ₴7,000 a month from the end of maternity leave to the first birthday, about 21% of the average wage. Leave can last until age 3, but the rest is without this pay.`,
+    nl: `Gedeeld deel: een vast bedrag van ₴7.000 per maand van het einde van het moederschapsverlof tot de eerste verjaardag, ongeveer 21% van het gemiddelde loon. Het verlof kan tot 3 jaar duren, maar de rest is zonder dit bedrag.`,
+    fr: `Partie partagée : un forfait de 7 000 ₴ par mois de la fin du congé de maternité au premier anniversaire, environ 21 % du salaire moyen. Le congé peut durer jusqu'aux 3 ans, mais le reste est sans ce versement.`,
+  },
+  'social.sick': {
+    en: `The rate depends on years of insurance: 50% under 3 years, 60% from 3 to 5, 70% from 5 to 8, 100% above 8. The employer pays the first 5 days, the Pension Fund the rest.`,
+    nl: `Het percentage hangt af van de verzekerde jaren: 50% onder 3 jaar, 60% van 3 tot 5, 70% van 5 tot 8, 100% boven 8. De werkgever betaalt de eerste 5 dagen, het Pensioenfonds de rest.`,
+    fr: `Le taux dépend des années d'assurance : 50 % sous 3 ans, 60 % de 3 à 5, 70 % de 5 à 8, 100 % au-delà de 8. L'employeur paie les 5 premiers jours, le Fonds de pension le reste.`,
+  },
+  'social.pension': {
+    en: `Retiring at 60 takes 34 years of insurance; with 24 years it is 63, with 15 years 65. The minimum pension is for people of 65 and over who no longer work, with 35 years (men) or 30 years (women). The floor is the state aid from 65; until mid-2027 a trial scheme can lift it to ₴2,385.`,
+    nl: `Stoppen op 60 vraagt 34 verzekerde jaren; met 24 jaar is het 63, met 15 jaar 65. Het minimumpensioen is voor wie 65 of ouder is en niet meer werkt, met 35 jaar (mannen) of 30 jaar (vrouwen). De bodem is de staatshulp vanaf 65; tot midden 2027 kan een proefregeling die optrekken tot ₴2.385.`,
+    fr: `Partir à 60 ans demande 34 ans d'assurance ; avec 24 ans c'est 63 ans, avec 15 ans 65 ans. La pension minimale vaut dès 65 ans pour ceux qui ne travaillent plus, avec 35 ans (hommes) ou 30 ans (femmes). Le plancher est l'aide d'État dès 65 ans ; jusqu'à mi-2027, un régime d'essai peut le porter à 2 385 ₴.`,
+  },
+  'social.health': {
+    en: `All residents are covered by the tax-funded medical guarantee programme once they sign up with a family doctor; patients pay for most medicines and for care outside the programme.`,
+    nl: `Alle inwoners vallen onder het medische garantieprogramma, betaald uit belastingen, zodra ze zich inschrijven bij een huisarts; patiënten betalen de meeste geneesmiddelen en zorg buiten het programma zelf.`,
+    fr: `Tous les résidents sont couverts par le programme de garanties médicales, financé par l'impôt, dès leur inscription chez un médecin de famille ; les patients paient la plupart des médicaments et les soins hors programme.`,
+  },
 };

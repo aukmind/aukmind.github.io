@@ -743,4 +743,41 @@ window.TAX_STRINGS = {
     nl: `Uitkeringen, contractvormen en aftrekken die niet meetellen, staan onder "Wat niet is meegerekend".`,
     fr: `Les aides, types de contrat et déductions laissés de côté sont listés sous « Ce qui n'est pas inclus ».`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Only for people who work, look for work or cannot work, and who follow their support plan. Rent help is another part of the same benefit: at most 13,809 of rent for one person in Prague, plus energy costs. Children add a bonus of 500 each.`,
+    nl: `Alleen voor wie werkt, werk zoekt of niet kan werken, en het begeleidingsplan volgt. Huurhulp is een ander deel van dezelfde uitkering: hoogstens 13.809 huur voor één persoon in Praag, plus energiekosten. Per kind komt er 500 bij.`,
+    fr: `Seulement pour qui travaille, cherche un emploi ou ne peut pas travailler, et suit son plan d'aide. L'aide au loyer est une autre partie de la même prestation : au plus 13 809 de loyer pour une personne à Prague, plus l'énergie. Chaque enfant ajoute 500.`,
+  },
+  'social.unemployment': {
+    en: `80% of net pay for 2 months, 50% for 2 more, then 40%. It lasts longer from age 52. Leaving the job yourself without a good reason cuts it to 45%. A cut of the first rate to 65% passed the lower house in December 2026 and is not law yet.`,
+    nl: `80% van het nettoloon gedurende 2 maanden, 50% de volgende 2, daarna 40%. Vanaf 52 jaar duurt het langer. Wie zonder goede reden zelf ontslag neemt, krijgt 45%. Een verlaging van het eerste percentage naar 65% is in december 2026 door het lagerhuis goedgekeurd en is nog geen wet.`,
+    fr: `80 % du salaire net pendant 2 mois, 50 % les 2 suivants, puis 40 %. La durée est plus longue dès 52 ans. Une démission sans bonne raison ramène le taux à 45 %. Une baisse du premier taux à 65 % a été votée par la chambre basse en décembre 2026, mais n'est pas encore une loi.`,
+  },
+  'social.child': {
+    en: `Up to 1,000 per child, less once income passes 3 times the living minimum and nothing above 4 times. Both parents must work or be registered as looking for work. It replaced the old child allowance; up to 26 for students, otherwise until compulsory school ends.`,
+    nl: `Tot 1.000 per kind, minder zodra het inkomen boven 3 keer het bestaansminimum komt en niets boven 4 keer. Beide ouders moeten werken of als werkzoekende ingeschreven zijn. Dit verving de oude kinderbijslag; tot 26 jaar voor studenten, anders tot het einde van de leerplicht.`,
+    fr: `Jusqu'à 1 000 par enfant, moins dès que le revenu dépasse 3 fois le minimum vital et rien au-delà de 4 fois. Les deux parents doivent travailler ou être inscrits comme demandeurs d'emploi. Cela remplace l'ancienne allocation ; jusqu'à 26 ans pour les étudiants, sinon jusqu'à la fin de l'école obligatoire.`,
+  },
+  'social.leave': {
+    en: `Parental allowance is a fixed total of 400,000 per child born from January 2027, spread as the parents like until age 3. Shown here over the full period; taken faster it pays much more per month. No part is reserved for one parent.`,
+    nl: `De ouderschapsuitkering is een vast totaal van 400.000 per kind geboren vanaf januari 2027, naar keuze gespreid tot 3 jaar. Hier over de hele periode; wie ze sneller opneemt, krijgt per maand veel meer. Geen deel is voorbehouden aan één ouder.`,
+    fr: `L'allocation parentale est un total fixe de 400 000 par enfant né dès janvier 2027, étalé au choix jusqu'à 3 ans. Ici sur toute la période ; prise plus vite, elle paie bien plus par mois. Aucune part n'est réservée à un parent.`,
+  },
+  'social.sick': {
+    en: `60% of a reduced base: only 90% of a normal wage counts, and less of a high one. The rate rises to 66% after 30 days and 72% after 60.`,
+    nl: `60% van een verlaagde basis: slechts 90% van een gewoon loon telt mee, en minder van een hoog loon. Het tarief stijgt naar 66% na 30 dagen en 72% na 60.`,
+    fr: `60 % d'une base réduite : seuls 90 % d'un salaire normal comptent, et moins pour un salaire élevé. Le taux passe à 66 % après 30 jours et 72 % après 60.`,
+  },
+  'social.pension': {
+    en: `This age is for people born in the second half of 1962; it is 64 years and 8 months for those born in 1963. Women who raised 2 children can retire at 63 years and 8 months, with more children earlier. The lowest pension needs 35 years of insurance. Without a pension, the superdávka pays 5,500 plus housing costs.`,
+    nl: `Deze leeftijd geldt voor wie in de tweede helft van 1962 geboren is; voor wie in 1963 geboren is, is het 64 jaar en 8 maanden. Vrouwen die 2 kinderen opvoedden mogen met 63 jaar en 8 maanden, met meer kinderen vroeger. Voor het laagste pensioen zijn 35 verzekeringsjaren nodig. Zonder pensioen betaalt de superdávka 5.500 plus woonkosten.`,
+    fr: `Cet âge vaut pour les personnes nées au second semestre 1962 ; il est de 64 ans et 8 mois pour celles nées en 1963. Les femmes ayant élevé 2 enfants partent à 63 ans et 8 mois, plus tôt avec plus d'enfants. La pension la plus basse demande 35 ans d'assurance. Sans pension, la superdávka verse 5 500 plus le logement.`,
+  },
+  'social.health': {
+    en: `Every resident is insured; doctor and hospital are free, an emergency visit costs 90, and co-payments on covered medicines stop at 5,000 a year.`,
+    nl: `Elke inwoner is verzekerd; arts en ziekenhuis zijn gratis, een spoedbezoek kost 90, en de eigen bijdrage voor vergoede geneesmiddelen stopt bij 5.000 per jaar.`,
+    fr: `Tout résident est assuré ; médecin et hôpital sont gratuits, une visite aux urgences coûte 90, et la part payée sur les médicaments remboursés s'arrête à 5 000 par an.`,
+  },
 };

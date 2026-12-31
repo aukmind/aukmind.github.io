@@ -295,7 +295,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return out;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Ελάχιστο Εγγυημένο Εισόδημα (guaranteed minimum income)', single: P.gmi.first, couple: 324, couple2: 432, housing: 'separate', housingSingle: 70, from: '2026-11', src: ['https://taxrevenue.gr/elaxisto-engyimeno-eisodima-dekemvrios-2026/', 'https://opeka.gr/stegasi/epidoma-stegasis/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'τακτική επιδότηση ανεργίας', rate: 37, base: 'flat', rateLater: null, laterFrom: null, min: 282.5, max: 565, atMedian: 565, months: 12, needMonths: 8, needWithin: 24, from: '2026-04', src: ['https://www.dypa.gov.gr/anergia-kai-paroxes-asfalishs-misthwtwn', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.epiruspost.gr/neo-epidoma-anergias-2027-oi-allages-se-po/'] },
+    child: { name: 'επίδομα παιδιού (A21)', one: 28, two: 84, tested: true, until: 18, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 25.7, motherPay: 87, fatherWeeks: 2.8, fatherPay: 100, sharedWeeks: 47.6, sharedPay: 61, from: '2026-04', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.taxheaven.gr/circulars/54615/19794-14-07-2026'], fatherReserved: 11.5 },
+    sick: { pay: 95, waitDays: 0, employerWeeks: 4.3, maxWeeks: 103, from: '2026-01', src: ['https://www.kepea.gr/katavoli-epidomatos-astheneias-apo-ton-oikeio-asfalistiko-forea-me-parallili-ypochreosi-tou-ergodoti-gia-pliromi-tou-misthoy', 'https://www.taxheaven.gr/circulars/51852/egkyklios-e-efka-1-2026', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 418.95, minFull: null, from: '2026-01', src: ['https://www.powergame.gr/ikonomia/1255823/opeka-poio-epidoma-afxanetai-sta-418-evro/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.odigostoupoliti.eu/ethniki-syntaksi-meta-tin-afksisi-apo-1-ianouariou-2027/', 'https://www.alfavita.gr/oikonomia/573933_horis-ensima-sta-67-poso-anebainei-epidoma-toy-opeka-2027'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['pension.floor', 'child.one'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => { const f = b => b && { ...b, refund: b.refund / 12 }; return { ben: r.b && r.b.on && [f(r.b.on), f(r.b.wo), 12, { child: t('ben.child'), house: t('ben.house'), gmi: t('ben.gmi'), refund: t('ben.refund') }] }; },
     GAPS: ['next', 'flClass', 'flYears', 'flClients', 'flCosts', 'polPay', 'mpAllow', 'polEfka', 'spouses', 'phase', 'benClaim', 'benYear', 'benRent', 'benGmi', 'benOut', 'wages', 'netCheck', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

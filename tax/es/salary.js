@@ -468,7 +468,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return { net: compute(p.lo, { ...plain, regime: 'minister' }, env).net, allow: 0 };
   };
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'ingreso mínimo vital', single: 837.08, couple: 1088.21, couple2: 1590.46, housing: 'none', housingSingle: null, from: '2027-01', src: ['https://www.boe.es/buscar/act.php?id=BOE-A-2021-21007', 'https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://boe.es/buscar/pdf/2026/BOE-A-2026-26373-consolidado.pdf'] },
+    unemployment: { name: 'prestación contributiva por desempleo', rate: 70, base: 'gross', rateLater: 60, laterFrom: 7, min: 560, max: 1225, atMedian: 1225, months: 20, needMonths: 12, needWithin: 72, from: '2026-01', src: ['https://www.sepe.es/HomeSepe/prestaciones-desempleo/Cuantias-anuales.html', 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'complemento de ayuda para la infancia', one: P.imv.child.mid, two: 138, tested: true, until: 18, from: '2026-01', src: ['https://inclusion.gob.es/web/inclusion/que-es-el-capi', 'https://www.boe.es/buscar/act.php?id=BOE-A-2021-21007', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 19, motherPay: 100, fatherWeeks: 19, fatherPay: 100, sharedWeeks: 0, sharedPay: 0, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 19 },
+    sick: { pay: 59, waitDays: 3, employerWeeks: 1.7, maxWeeks: 78, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 837.08, minFull: 1188.83, from: '2027-01', src: ['https://www.boe.es/buscar/act.php?id=BOE-A-2026-2548', 'https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://boe.es/buscar/pdf/2026/BOE-A-2026-26373-consolidado.pdf', 'https://www.lamoncloa.gob.es/serviciosdeprensa/notasprensa/inclusion/Paginas/2026/171226-revalorizacion-pensiones.aspx'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.tax && r.tax.benDet && [r.tax.benDet, r.tax.benWo, 12, { imv: 'Ingreso mínimo vital', child: t('ben.child').replace('+ ', '') }] }),
     GAPS: ['voted', 'budget', 'next', 'flReta', 'flScheme', 'atep', 'minBase', 'ministerSs', 'govPay', 'congreso', 'publicCos', 'regionalLate', 'crossCheck', 'jointAmounts', 'singleParent', 'benSimple', 'benYear', 'benFl', 'benOut', 'benOther', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

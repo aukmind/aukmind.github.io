@@ -673,4 +673,41 @@ window.TAX_STRINGS = {
     nl: `De centen van CPF zijn niet afgerond zoals op een loonstrook. Bijdragen aan zelfhulpgroepen, tarieven voor nieuwe PR's, andere belastingvrije bedragen, niet-inwoners en de rest van "Wat niet is meegerekend" ontbreken.`,
     fr: `Les centimes du CPF ne sont pas arrondis comme sur une fiche de paie. Les dons aux associations d'entraide, les taux des nouveaux RP, les autres montants exonérés, les non-résidents et le reste de « Ce qui n'est pas inclus » sont laissés de côté.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `There is no fixed amount: help is decided case by case and for a limited time. Only people on Long-Term Assistance, who can't work any more, get fixed rates: SG$760 alone, SG$1,250 for two and SG$2,230 for four.`,
+    nl: `Er is geen vast bedrag: de hulp wordt per geval bepaald en is tijdelijk. Alleen wie Long-Term Assistance krijgt en niet meer kan werken, heeft vaste bedragen: SG$ 760 alleen, SG$ 1.250 voor twee en SG$ 2.230 voor vier.`,
+    fr: `Il n'y a pas de montant fixe : l'aide est décidée au cas par cas et pour un temps limité. Seuls les bénéficiaires de la Long-Term Assistance, qui ne peuvent plus travailler, ont des montants fixes : 760 SG$ seul, 1 250 SG$ à deux et 2 230 SG$ à quatre.`,
+  },
+  'social.unemployment': {
+    en: `Not an insurance: up to SG$6,000 over 6 months, SG$1,500 in the first month and less after that. Only for people who lost their job and earned SG$5,000 or less on average: above that there is nothing. Each payment requires job search points.`,
+    nl: `Geen verzekering: tot SG$ 6.000 over 6 maanden, SG$ 1.500 in de eerste maand en daarna minder. Alleen voor wie zijn baan verloor en gemiddeld SG$ 5.000 of minder verdiende: daarboven is er niets. Voor elke betaling zijn punten voor het zoeken naar werk nodig.`,
+    fr: `Ce n'est pas une assurance : jusqu'à 6 000 SG$ sur 6 mois, 1 500 SG$ le premier mois puis moins. Seulement pour ceux qui ont perdu leur emploi et gagnaient 5 000 SG$ ou moins en moyenne : au-dessus, rien. Chaque versement exige des points de recherche d'emploi.`,
+  },
+  'social.child': {
+    en: `SG$400 every 6 months until age 6 and a half, so nothing for the child of 8. Most of the SG$11,000 is paid in the first 18 months. Not counted: a one-off SG$500 credit per child in July 2026.`,
+    nl: `SG$ 400 om de 6 maanden tot 6,5 jaar, dus niets voor het kind van 8. Het grootste deel van de SG$ 11.000 wordt in de eerste 18 maanden betaald. Niet meegeteld: een eenmalig tegoed van SG$ 500 per kind in juli 2026.`,
+    fr: `400 SG$ tous les 6 mois jusqu'à 6 ans et demi, donc rien pour l'enfant de 8 ans. La plus grande partie des 11 000 SG$ est versée dans les 18 premiers mois. Non compté : un crédit unique de 500 SG$ par enfant en juillet 2026.`,
+  },
+  'social.leave': {
+    en: `For a child who is a Singapore citizen. The state refunds the employer at most SG$2,500 a week. None of the shared weeks is reserved: they are split 5 and 5 unless the parents choose otherwise.`,
+    nl: `Voor een kind met de Singaporese nationaliteit. De staat betaalt de werkgever hoogstens SG$ 2.500 per week terug. Geen van de gedeelde weken is voorbehouden: ze worden 5 en 5 verdeeld, tenzij de ouders anders kiezen.`,
+    fr: `Pour un enfant citoyen de Singapour. L'État rembourse à l'employeur au plus 2 500 SG$ par semaine. Aucune des semaines partagées n'est réservée : elles sont réparties 5 et 5, sauf autre choix des parents.`,
+  },
+  'social.sick': {
+    en: `The employer pays sick leave, but only for 14 days a year, or 60 if hospital care is needed. 64% is 14 paid days out of 22 in the first month. With a hospital stay the whole month is paid.`,
+    nl: `De werkgever betaalt het ziekteverlof, maar slechts 14 dagen per jaar, of 60 als ziekenhuiszorg nodig is. 64% staat voor 14 betaalde dagen op 22 in de eerste maand. Bij een ziekenhuisopname is de hele maand betaald.`,
+    fr: `L'employeur paie le congé de maladie, mais seulement 14 jours par an, ou 60 si des soins hospitaliers sont nécessaires. 64 % correspond à 14 jours payés sur 22 le premier mois. En cas d'hospitalisation, tout le mois est payé.`,
+  },
+  'social.pension': {
+    en: `65 is when monthly payments from your own CPF savings can start. An employer can retire you at 64. The floor is SG$760 of ComCare plus SG$430 a quarter of Silver Support, for someone who can no longer work and has little family support.`,
+    nl: `65 is de leeftijd waarop de maandelijkse uitkering uit je eigen CPF-spaargeld kan beginnen. Een werkgever mag je op 64 met pensioen sturen. De bodem is SG$ 760 ComCare plus SG$ 430 per kwartaal Silver Support, voor wie niet meer kan werken en weinig steun van familie heeft.`,
+    fr: `65 ans est l'âge où les versements mensuels de votre propre épargne CPF peuvent commencer. Un employeur peut vous mettre à la retraite à 64 ans. Le plancher est de 760 SG$ de ComCare plus 430 SG$ par trimestre de Silver Support, pour une personne qui ne peut plus travailler et a peu de soutien familial.`,
+  },
+  'social.health': {
+    en: `All citizens have basic insurance for large hospital bills and get subsidies in public hospitals. The rest is paid from their own health savings account or in cash.`,
+    nl: `Alle burgers hebben een basisverzekering voor grote ziekenhuisrekeningen en krijgen subsidies in openbare ziekenhuizen. De rest betalen ze uit hun eigen gezondheidsspaarrekening of contant.`,
+    fr: `Tous les citoyens ont une assurance de base pour les grosses factures d'hôpital et des subventions dans les hôpitaux publics. Le reste est payé avec leur compte d'épargne santé ou en liquide.`,
+  },
 };

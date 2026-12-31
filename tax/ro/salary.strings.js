@@ -969,6 +969,43 @@ window.TAX_STRINGS = {
     nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
     fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The couple with two children gets 982.50 lei plus 372 lei of family aid, which is part of the same benefit. A 10% health contribution is taken off, and heating aid is separate.`,
+    nl: `Het koppel met twee kinderen krijgt 982,50 lei plus 372 lei gezinssteun, die deel is van dezelfde uitkering. Er gaat 10% zorgbijdrage af, en verwarmingssteun staat er los van.`,
+    fr: `Le couple avec deux enfants reçoit 982,50 lei plus 372 lei d'aide familiale, qui fait partie de la même prestation. Une cotisation santé de 10 % est retenue, et l'aide au chauffage est à part.`,
+  },
+  'social.unemployment': {
+    en: `A fixed 660 lei plus 5% of the former gross wage after 5 years of work, so the 12% shown is only true at the average wage. A 10% health contribution is taken off, which leaves about 1,026 lei.`,
+    nl: `Een vast bedrag van 660 lei plus 5% van het vroegere brutoloon na 5 jaar werk, dus de getoonde 12% klopt alleen bij het gemiddelde loon. Er gaat 10% zorgbijdrage af, zodat er ongeveer 1.026 lei overblijft.`,
+    fr: `Un montant fixe de 660 lei plus 5 % de l'ancien salaire brut après 5 ans de travail : les 12 % affichés ne valent donc qu'au salaire moyen. Une cotisation santé de 10 % est retenue, il reste environ 1 026 lei.`,
+  },
+  'social.child': {
+    en: `A child under 2 gets 772 lei instead. The amounts follow inflation again from January 2027 (7.3% more), after two years without a rise; the first higher payment comes in February.`,
+    nl: `Een kind jonger dan 2 krijgt 772 lei. De bedragen volgen vanaf januari 2027 opnieuw de inflatie (7,3% meer), na twee jaar zonder verhoging; de eerste hogere betaling komt in februari.`,
+    fr: `Un enfant de moins de 2 ans reçoit 772 lei. Les montants suivent de nouveau l'inflation dès janvier 2027 (7,3 % de plus), après deux ans sans hausse ; le premier versement plus élevé arrive en février.`,
+  },
+  'social.leave': {
+    en: `Shared part: child-raising leave until the child is 2, at 85% of the net wage, up to 8,500 lei a month. After the 10% health contribution, about 45% of gross is left. Two months of it are reserved for the other parent. The father gets 15 working days instead of 10 after a childcare course.`,
+    nl: `Gedeeld deel: opvoedingsverlof tot het kind 2 is, aan 85% van het nettoloon, tot 8.500 lei per maand. Na de zorgbijdrage van 10% blijft ongeveer 45% van bruto over. Twee maanden daarvan zijn voor de andere ouder. De vader krijgt 15 werkdagen in plaats van 10 na een cursus kinderverzorging.`,
+    fr: `Partie partagée : congé d'éducation jusqu'aux 2 ans de l'enfant, à 85 % du salaire net, jusqu'à 8 500 lei par mois. Après la cotisation santé de 10 %, il reste environ 45 % du brut. Deux mois sont réservés à l'autre parent. Le père a 15 jours ouvrables au lieu de 10 après un cours de puériculture.`,
+  },
+  'social.sick': {
+    en: `The rate depends on how long you are ill: 55% up to 7 days, 65% for 8 to 14 days, 75% from 15 days. The first day is unpaid from February 2026 to the end of 2027.`,
+    nl: `Het percentage hangt af van hoe lang je ziek bent: 55% tot 7 dagen, 65% voor 8 tot 14 dagen, 75% vanaf 15 dagen. De eerste dag is onbetaald van februari 2026 tot eind 2027.`,
+    fr: `Le taux dépend de la durée de la maladie : 55 % jusqu'à 7 jours, 65 % de 8 à 14 jours, 75 % à partir de 15 jours. Le premier jour n'est pas payé de février 2026 à fin 2027.`,
+  },
+  'social.pension': {
+    en: `Without 15 years of contributions there is no pension at all: the floor is social aid for someone living alone from 65. The minimum pension of 1,375 lei already applies after 15 years. Women retire at 62 years and 8 months in early 2027, rising to 65 by 2035.`,
+    nl: `Zonder 15 jaar bijdragen is er helemaal geen pensioen: het minimum is dan de sociale bijstand voor wie vanaf 65 alleen woont. Het minimumpensioen van 1.375 lei geldt al na 15 jaar. Vrouwen stoppen begin 2027 op 62 jaar en 8 maanden, dat stijgt tot 65 in 2035.`,
+    fr: `Sans 15 ans de cotisations, il n'y a aucune pension : le plancher est l'aide sociale pour une personne seule dès 65 ans. La pension minimale de 1 375 lei s'applique déjà après 15 ans. Les femmes partent à 62 ans et 8 mois début 2027, puis 65 ans en 2035.`,
+  },
+  'social.health': {
+    en: `People who pay the health contribution are covered; care is mostly free at the point of use, with 5 to 10 lei for a hospital stay and part of the price of medicines.`,
+    nl: `Wie de zorgbijdrage betaalt, is verzekerd; zorg is meestal gratis, met 5 tot 10 lei voor een ziekenhuisopname en een deel van de prijs van geneesmiddelen.`,
+    fr: `Les personnes qui paient la cotisation santé sont couvertes ; les soins sont en général gratuits, avec 5 à 10 lei pour une hospitalisation et une part du prix des médicaments.`,
+  },
 };
 
 // A freelancer can pass the limit twice, as net pay sometimes drops when turnover rises.

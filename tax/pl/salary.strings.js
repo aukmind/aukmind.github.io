@@ -855,4 +855,41 @@ window.TAX_STRINGS = {
     nl: `Burgerrechtelijke contracten, PPK-pensioensparen en verschillende belastingvoordelen worden niet berekend: zie "Wat niet is meegerekend" hierboven.`,
     fr: `Les contrats de droit civil, l'épargne retraite PPK et plusieurs avantages fiscaux ne sont pas calculés : voir « Ce qui n'est pas inclus » plus haut.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `These are the legal minimum: half of the gap up to the income limit (1,010 alone, 823 per person in a family). The town can pay up to the full gap. Help with rent (dodatek mieszkaniowy) depends on the real housing costs.`,
+    nl: `Dit is het wettelijke minimum: de helft van het verschil met de inkomensgrens (1.010 alleen, 823 per persoon in een gezin). De gemeente mag tot het volledige verschil betalen. Huurhulp (dodatek mieszkaniowy) hangt af van de echte woonkosten.`,
+    fr: `C'est le minimum légal : la moitié de l'écart avec le plafond de revenus (1 010 seul, 823 par personne en famille). La commune peut payer jusqu'à la totalité de l'écart. L'aide au logement (dodatek mieszkaniowy) dépend des frais réels.`,
+  },
+  'social.unemployment': {
+    en: `A fixed amount whatever you earned: 1,783.90 for 90 days, then 1,400.90, before tax. The percentages compare it with the median wage. After 20 years of work it is 20% higher.`,
+    nl: `Een vast bedrag, wat je ook verdiende: 1.783,90 gedurende 90 dagen, daarna 1.400,90, vóór belasting. De percentages vergelijken het met het mediaanloon. Na 20 jaar werk is het 20% hoger.`,
+    fr: `Un montant fixe, quel que soit l'ancien salaire : 1 783,90 pendant 90 jours, puis 1 400,90, avant impôt. Les pourcentages le comparent au salaire médian. Après 20 ans de travail, il est 20 % plus élevé.`,
+  },
+  'social.child': {
+    en: `800 per child for every family. Families with a very low income (674 per person) also get a family allowance of 95 to 135 per child.`,
+    nl: `800 per kind voor elk gezin. Gezinnen met een heel laag inkomen (674 per persoon) krijgen ook een gezinstoelage van 95 tot 135 per kind.`,
+    fr: `800 par enfant pour toutes les familles. Les familles à très bas revenu (674 par personne) reçoivent aussi une allocation de 95 à 135 par enfant.`,
+  },
+  'social.leave': {
+    en: `The benefit is 100% (parental leave: 70%) of pay after social contributions, which is 86% and 60% of gross. Each parent has 9 of the 41 parental weeks reserved. The mother can pass on 6 of her 20 weeks.`,
+    nl: `De uitkering is 100% (ouderschapsverlof: 70%) van het loon na sociale bijdragen, dus 86% en 60% van bruto. Van de 41 weken ouderschapsverlof zijn er 9 per ouder voorbehouden. De moeder kan 6 van haar 20 weken doorgeven.`,
+    fr: `L'indemnité vaut 100 % (congé parental : 70 %) du salaire après cotisations, soit 86 % et 60 % du brut. Sur les 41 semaines parentales, 9 sont réservées à chaque parent. La mère peut céder 6 de ses 20 semaines.`,
+  },
+  'social.sick': {
+    en: `80% of pay after social contributions, which is 69% of gross. The employer pays the first 33 days a year (14 from age 50). After 182 days a rehabilitation benefit can follow.`,
+    nl: `80% van het loon na sociale bijdragen, dus 69% van bruto. De werkgever betaalt de eerste 33 dagen per jaar (14 vanaf 50 jaar). Na 182 dagen kan een revalidatie-uitkering volgen.`,
+    fr: `80 % du salaire après cotisations, soit 69 % du brut. L'employeur paie les 33 premiers jours par an (14 dès 50 ans). Après 182 jours, une prestation de réadaptation peut suivre.`,
+  },
+  'social.pension': {
+    en: `The minimum pension needs 25 years of insurance for men and 20 for women. Without a pension, social assistance (zasiłek stały) pays at most 1,229.`,
+    nl: `Voor het minimumpensioen zijn 25 verzekeringsjaren nodig voor mannen en 20 voor vrouwen. Zonder pensioen betaalt de bijstand (zasiłek stały) hoogstens 1.229.`,
+    fr: `La pension minimale demande 25 ans d'assurance pour les hommes et 20 pour les femmes. Sans pension, l'aide sociale (zasiłek stały) verse au plus 1 229.`,
+  },
+  'social.health': {
+    en: `Workers, pensioners, the registered unemployed and their families are insured; doctor and hospital are free, medicines cost a fixed fee, 30%, 50% or the full price.`,
+    nl: `Werkenden, gepensioneerden, geregistreerde werklozen en hun gezin zijn verzekerd; arts en ziekenhuis zijn gratis, geneesmiddelen kosten een vast bedrag, 30%, 50% of de volle prijs.`,
+    fr: `Les travailleurs, retraités, chômeurs inscrits et leur famille sont assurés ; médecin et hôpital sont gratuits, les médicaments coûtent un forfait, 30 %, 50 % ou le prix plein.`,
+  },
 };

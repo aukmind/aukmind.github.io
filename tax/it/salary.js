@@ -590,7 +590,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return Z;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'assegno di inclusione (ADI)', single: 0, couple: 0, couple2: 704.17, housing: 'separate', housingSingle: null, from: '2026-01', src: ['https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-di-inclusione-adi.html', 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2023-05-04;48~art2', 'https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.supporto-per-la-formazione-e-il-lavoro-sfl-.html'] },
+    unemployment: { name: 'NASpI', rate: 75, base: 'gross', rateLater: 73, laterFrom: 6, min: null, max: 1584.7, atMedian: 1351, months: 24, needMonths: 3, needWithin: 48, from: '2026-01', src: ['https://www.informazionefiscale.it/limiti-naspi-indennita-disoccupazione-importo-massimo-2026', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'assegno unico e universale', one: P.auu.child[0], two: 2 * P.auu.child[0], tested: true, until: 21, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.informazionefiscale.it/IMG/pdf/16548_circolare-numero-7-del-30-01-2026.pdf'] },
+    leave: { motherWeeks: 21.7, motherPay: 80, fatherWeeks: 2, fatherPay: 100, sharedWeeks: 39, sharedPay: 52, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.incentivi.it/bonus-2027/', 'https://www.spazio50.org/legge-di-bilancio-2027-cosa-cambia-dal-1-gennaio/'], fatherReserved: 15 },
+    sick: { pay: 50.6, waitDays: 3, employerWeeks: 0, maxWeeks: 26, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 67.08, ageWomen: 67.08, floor: 610.7, minFull: 684.05, from: '2027-01', src: ['https://www.inps.it/it/it/dettaglio-scheda.it.schede-servizio-strumento.schede-servizi.assegno-sociale-50184.assegno-sociale.html', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.inps.it/content/dam/inps-site/it/scorporati/circolari-e-messaggi/2026/12/Circolare_16459/Allegati/18149_Circolare-numero-134-del-30-12-2026_Allegato-n-2.pdf', 'https://www.pmi.it/economia/lavoro/499384/rivalutazione-assegno-sociale-importo-requisiti.html'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     benefits: ['bonus', 'ben'], rents: RENTS,
     regions: [], sizes: SIZES, minRoles: MIN_ROLES, factors: [12, 13, 14], factorDigits: 0, vatStandard: 22,

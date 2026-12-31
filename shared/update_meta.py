@@ -43,12 +43,12 @@ PAGES = {
     'tax/inheritance.html': ('Inheritance Tax 🌍', f'What each heir pays in inheritance tax in {len(COUNTRY)} countries, by relationship and amount inherited, with the full calculation.'),
     'tax/compare/index.html': (
         'Compare Buying Power 🌍',
-        f'Net pay, employer cost and buying power after tax and VAT, side by side for up to {len(COUNTRY)} countries. '
+        f'Net pay, employer cost, buying power and social benefits, side by side for up to {len(COUNTRY)} countries. '
         f'Default view: {", ".join(flag(c) + " " + cap(COUNTRY[c]).removeprefix("The ") for c in COMPARE_DEFAULT)}.',
     ),
     'tax/compare/map/index.html': (
         'Tax Map 🌍',
-        f'A map of what you keep of a salary, inheritance tax, VAT and ministers\' pay in {len(COUNTRY)} countries, by region where the rules differ. Pick the salary, currency and household.',
+        f'A map of what you keep of a salary, inheritance tax, social help, VAT and ministers\' pay in {len(COUNTRY)} countries, by region where the rules differ. Pick the salary, currency and household.',
     ),
 }
 for p in ['privacy', 'terms']:

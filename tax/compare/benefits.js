@@ -1,5 +1,5 @@
-// The social benefits section of the compare page. Figures come from benefits.data.js.
-// `rows`: [{ cc, name, flag, wage }], wage being the monthly gross median (or average) wage in the country's own money.
+// The social benefits section of the compare page. Figures come from `social` in each country's salary.js.
+// `rows`: [{ cc, name, flag, L, wage }], L being the loaded country and wage the monthly gross median (or average) wage in the country's own money.
 window.TaxBenefits = ({ t, lang, num, eur, money }) => {
   const TOPICS = ['minIncome', 'unemployment', 'child', 'leave', 'sick', 'pension', 'health'];
   const KINDS = { minIncome: ['single', 'couple', 'couple2'], child: ['one', 'two'], leave: ['weeks', 'fullWeeks'] };
@@ -24,21 +24,22 @@ window.TaxBenefits = ({ t, lang, num, eur, money }) => {
 
       // One line per country: the bar, its number, and the two or three facts that change what the number means.
       function lineOf(row) {
-        const d = window.TAX_BENEFITS[row.cc], b = d && d[topic.value], T = topic.value, k = kind.value;
+        const d = row.L.C.social, cur = row.L.cur, b = d && d[topic.value], T = topic.value, k = kind.value;
         if (!b) return null;
-        const o = { ...row, d, b, v: null, parts: [], text: '', facts: [], unsure: false };
+        const o = { ...row, d, cur, b, v: null, parts: [], text: '', facts: [], unsure: false };
         const doubt = (...f) => { if (f.some(x => (d.unsure || []).includes(`${T}.${x}`))) o.unsure = true; };
         const val = (v, color = 'main') => { o.v = v; o.parts = [{ v, color }]; };
-        const cash = v => { const pct = row.wage > 0 ? v / row.wage * 100 : null; val(v == null ? null : unit.value === 'pct' ? pct : TaxI18n.fx(v, d.cur, 'EUR')); o.text = v == null ? t('ben.unknown') : v === 0 ? t('ben.none') : unit.value === 'pct' ? pc(pct) : show(v, d.cur); };
+        const cash = v => { const pct = row.wage > 0 ? v / row.wage * 100 : null; val(v == null ? null : unit.value === 'pct' ? pct : TaxI18n.fx(v, cur, 'EUR')); o.text = v == null ? t('ben.unknown') : v === 0 ? t('ben.none') : unit.value === 'pct' ? pc(pct) : show(v, cur); };
         if (T === 'minIncome') {
           cash(b[k]); doubt(k);
           if (b[k] && k === 'single' && b.housingSingle) {
-            const h = unit.value === 'pct' ? b.housingSingle / row.wage * 100 : TaxI18n.fx(b.housingSingle, d.cur, 'EUR');
+            const h = unit.value === 'pct' ? b.housingSingle / row.wage * 100 : TaxI18n.fx(b.housingSingle, cur, 'EUR');
             o.parts.push({ v: h, color: 'soft' }); doubt('housingSingle');
-            o.facts.push(t('ben.rentPlus', unit.value === 'pct' ? pc(b.housingSingle / row.wage * 100) : show(b.housingSingle, d.cur)));
+            o.facts.push(t('ben.rentPlus', unit.value === 'pct' ? pc(b.housingSingle / row.wage * 100) : show(b.housingSingle, cur)));
           } else if (b[k]) o.facts.push(t({ included: 'ben.rentIn', separate: 'ben.rentSep', none: 'ben.rentNone' }[b.housing]));
         } else if (T === 'unemployment') {
           cash(b.atMedian); doubt('atMedian', 'months');
+          if (b.atMedian === 0) o.facts.push(t(d.minIncome.single > 0 ? 'ben.onlyTested' : 'ben.noInsurance'));
           if (b.atMedian) o.facts.push(t('ben.upTo', long(b.months)), b.base === 'flat' ? t('ben.f.flat') : `${pc(b.rate)} ${t(b.base === 'net' ? 'ben.f.net' : 'ben.f.gross')}`);
         } else if (T === 'child') {
           cash(b[k]); doubt(k);
@@ -67,7 +68,7 @@ window.TaxBenefits = ({ t, lang, num, eur, money }) => {
 
       // The opened country: every figure we have on this topic.
       function details(l) {
-        const { b, d } = l, T = topic.value, out = [], cur = d.cur, un = f => (d.unsure || []).includes(`${T}.${f}`) ? '≈ ' : '';
+        const { b, d, cur } = l, T = topic.value, out = [], un = f => (d.unsure || []).includes(`${T}.${f}`) ? '≈ ' : '';
         const add = (label, v, f = '') => { if (v !== '' && v != null) out.push([label, un(f) + v]); };
         if (b.name) add(t('ben.f.name'), b.name);
         if (T === 'minIncome') { for (const k of KINDS.minIncome) add(t('ben.' + k), show(b[k], cur), k); add(t('ben.f.rent'), show(b.housingSingle, cur), 'housingSingle'); }
@@ -82,8 +83,8 @@ window.TaxBenefits = ({ t, lang, num, eur, money }) => {
         if (T === 'leave') for (const [k, w, p] of [['mother', b.motherWeeks, b.motherPay], ['father', b.fatherWeeks, b.fatherPay], ['shared', b.sharedWeeks, b.sharedPay]]) if (w) add(t('ben.' + k), `${t('ben.w', r1(w))}, ${pc(p)}`, k + 'Weeks');
         if (T === 'sick' && b.pay) { add(t('ben.f.first'), pc(b.pay), 'pay'); add(t('ben.f.employer'), b.employerWeeks ? t('ben.w', r1(b.employerWeeks)) : '', 'employerWeeks'); add(t('ben.f.months'), b.maxWeeks == null ? t('ben.noLimit') : t('ben.w', r1(b.maxWeeks)), 'maxWeeks'); }
         if (T === 'pension') { add(t('ben.f.floor'), show(b.floor, cur), 'floor'); add(t('ben.f.minFull'), show(b.minFull, cur), 'minFull'); add(t('ben.f.men'), age(b.ageMen), 'ageMen'); add(t('ben.f.women'), age(b.ageWomen), 'ageWomen'); }
-        const n = b.note, from = /^\d{4}(-\d{2})?/.exec(b.from || '');
-        return { rows: out, note: n ? n[lang.value] || n.en : '', since: from ? t('ben.since', from[0].length > 4 ? new Intl.DateTimeFormat(lang.value, { month: 'long', year: 'numeric' }).format(new Date(from[0] + '-15')) : from[0]) : '', src: (b.src || []).map(u => ({ u, host: u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] })) };
+        const key = 'social.' + T, note = l.L.t(key), from = /^\d{4}(-\d{2})?/.exec(b.from || '');
+        return { rows: out, note: note === key ? '' : note, since: from ? t('ben.since', from[0].length > 4 ? new Intl.DateTimeFormat(lang.value, { month: 'long', year: 'numeric' }).format(new Date(from[0] + '-15')) : from[0]) : '', src: (b.src || []).map(u => ({ u, host: u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0] })) };
       }
       watch([topic, kind, unit], () => {
         const p = new URLSearchParams(location.search), set = (k, v, d) => v && v !== d ? p.set(k, v) : p.delete(k);

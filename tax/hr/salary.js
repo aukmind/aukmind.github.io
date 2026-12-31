@@ -379,7 +379,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return L;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'zajamčena minimalna naknada', single: P.zmn.base, couple: 238, couple2: 561, housing: 'separate', housingSingle: 51, from: '2026-01', src: ['https://vlada.gov.hr/UserDocsImages/2016/Sjednice/2026/Sijecanj/138_sjednica_VRH/Povecanje_naknada_u_sustavu_socijalne_skrbi.pdf', 'https://www.zakon.hr/z/222/zakon-o-socijalnoj-skrbi', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'novčana naknada za nezaposlene', rate: 60, base: 'gross', rateLater: 35, laterFrom: 4, min: 429.38, max: 1014.3, atMedian: 1014.3, months: 7, needMonths: 9, needWithin: 24, from: '2026-01', src: ['https://hzz.hr/usluge/novcana-naknada-za-nezaposlene/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'doplatak za djecu', one: 30.9, two: 79.46, tested: true, until: 15, from: '2026-01', src: ['https://www.rrif.hr/pravo_na_doplatak_za_djecu_u_2026_godini-2495-vijest/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 30, motherPay: 69, fatherWeeks: 4, fatherPay: 69, sharedWeeks: 34.7, sharedPay: 69, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 12.7 },
+    sick: { pay: 70, waitDays: 0, employerWeeks: 6, maxWeeks: null, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://dnevnik.hr/vijesti/hrvatska/hzzo-objavio-nove-naknade-za-bolovanje---964978.html'] },
+    pension: { ageMen: 65, ageWomen: 64.25, floor: 221, minFull: 663.2, from: '2027-01', src: ['https://www.teb.hr/novosti/2026/odluka-o-najnizoj-mirovini-za-jednu-godinu-mirovinskog-staza-od-1-srpnja-2026-nar-nov-br-9526/', 'https://informator.hr/vijesti/uskladena-nacionalna-naknada-za-starije-osobe-od-1-sijecnja-iznosi-160-22-eura', 'https://www.zakon.hr/z/222/zakon-o-socijalnoj-skrbi', 'https://vlada.gov.hr/UserDocsImages/2016/Sjednice/2026/Sijecanj/138_sjednica_VRH/Povecanje_naknada_u_sustavu_socijalne_skrbi.pdf', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.housingSingle', 'sick.pay', 'pension.floor'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ zmn: r.ben && [r.ben, r.ben.wo, 12, { zmn: t('zmn.zmn'), home: t('zmn.home'), energy: t('zmn.energy') }] }),
     GAPS: ['next', 'seniority', 'polBase', 'areas', 'dz', 'zmn', 'zmnLone', 'zmnFl', 'zmnOut', 'kinder', 'hiRate', 'flScope', 'flCosts', 'flDz', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

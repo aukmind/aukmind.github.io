@@ -912,4 +912,41 @@ window.TAX_STRINGS = {
     fr: (z, from, top, low, step) => `Au-delà de ${from} de revenu familial, le taux de garde des plus jeunes baisse une deuxième fois : de ${top} à ${low}, 1 point par tranche de ${step}. Cela s'ajoute à la perte lente pour l'aîné.`,
   },
   'tip.careLost': { en: `Help lost, compared with the full rate`, nl: `Verloren toeslag, tegenover het volle tarief`, fr: `Aide perdue, par rapport au taux plein` },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The same national payment serves people who just lost a job and those who never worked; it depends on income and assets and no tax is due on it if it is your only income. Parents at home get Parenting Payment at the same rate; Rent Assistance is shown at its maximum.`,
+    nl: `Dezelfde nationale uitkering geldt voor wie net werkloos is en voor wie nooit werkte; ze hangt af van inkomen en bezit en is belastingvrij als het je enige inkomen is. Ouders thuis krijgen Parenting Payment aan hetzelfde bedrag; de huurhulp is het maximum.`,
+    fr: `La même allocation nationale sert à ceux qui viennent de perdre leur emploi et à ceux qui n'ont jamais travaillé ; elle dépend des revenus et du patrimoine et ne donne lieu à aucun impôt si c'est le seul revenu. Le parent au foyer reçoit Parenting Payment au même taux ; l'aide au loyer est le maximum.`,
+  },
+  'social.unemployment': {
+    en: `There is no unemployment insurance. Someone who loses a job gets the flat JobSeeker Payment, about $1,806 a month for a single person whatever the old wage, with no end date but subject to income and assets.`,
+    nl: `Er is geen werkloosheidsverzekering. Wie zijn baan verliest krijgt de vaste JobSeeker Payment, ongeveer $1.806 per maand voor een alleenstaande, wat het oude loon ook was, zonder einddatum maar afhankelijk van inkomen en bezit.`,
+    fr: `Il n'y a pas d'assurance chômage. Qui perd son emploi reçoit l'allocation fixe JobSeeker, environ 1 806 $ par mois pour une personne seule quel que soit l'ancien salaire, sans date de fin mais selon les revenus et le patrimoine.`,
+  },
+  'social.child': {
+    en: `For a couple living on one median wage; tax free. It includes the year-end supplements, paid as a lump sum after the tax return, and Part B, which goes to families with one main earner; it runs to 19 for pupils in secondary school.`,
+    nl: `Voor een koppel met één mediaan loon; belastingvrij. De eindejaarstoeslagen, in één keer betaald na de aangifte, zitten erin, net als deel B voor gezinnen met één hoofdverdiener; voor leerlingen in het secundair loopt het tot 19.`,
+    fr: `Pour un couple vivant d'un seul salaire médian ; non imposable. Il comprend les suppléments de fin d'année, versés en une fois après la déclaration, et la partie B, destinée aux familles à un seul revenu principal ; il va jusqu'à 19 ans pour les élèves du secondaire.`,
+  },
+  'social.leave': {
+    en: `One pot of 130 working days per family for births from July 2026, of which 20 (4 weeks) are reserved for the partner. The state pays the minimum wage, $1,004.70 a week and taxable, which is 70.5% of the median wage; many employers add to it.`,
+    nl: `Eén pot van 130 werkdagen per gezin voor geboorten vanaf juli 2026, waarvan 20 (4 weken) voorbehouden aan de partner. De staat betaalt het minimumloon, $1.004,70 per week en belastbaar, of 70,5% van het mediane loon; veel werkgevers vullen aan.`,
+    fr: `Une réserve de 130 jours ouvrables par famille pour les naissances dès juillet 2026, dont 20 (4 semaines) réservés au partenaire. L'État verse le salaire minimum, 1 004,70 $ par semaine et imposable, soit 70,5 % du salaire médian ; beaucoup d'employeurs complètent.`,
+  },
+  'social.sick': {
+    en: `The employer pays 10 days a year in full and there is no sickness insurance after that, only the income-tested JobSeeker Payment. Unused days carry over, so someone with years of service often has far more than 2 weeks.`,
+    nl: `De werkgever betaalt 10 dagen per jaar volledig en daarna is er geen ziekteverzekering, alleen de JobSeeker Payment die van het inkomen afhangt. Ongebruikte dagen schuiven door, dus wie al jaren werkt heeft vaak veel meer dan 2 weken.`,
+    fr: `L'employeur paie 10 jours par an en entier ; ensuite il n'y a pas d'assurance maladie, seulement l'allocation JobSeeker sous condition de revenus. Les jours non pris se reportent : après des années de service, on a souvent bien plus de 2 semaines.`,
+  },
+  'social.pension': {
+    en: `The Age Pension is paid from taxes and depends on residence, income and assets, not on contributions. Most workers also have their own compulsory savings (superannuation), which can be used earlier. No tax is due on it if it is your only income.`,
+    nl: `Het Age Pension komt uit belastingen en hangt af van verblijf, inkomen en bezit, niet van bijdragen. De meeste werknemers hebben ook eigen verplicht spaargeld (superannuation), dat vroeger opgenomen kan worden. Wie geen ander inkomen heeft, betaalt er geen belasting op.`,
+    fr: `L'Age Pension est financée par l'impôt et dépend de la résidence, des revenus et du patrimoine, pas des cotisations. La plupart des salariés ont aussi leur épargne obligatoire (superannuation), accessible plus tôt. Aucun impôt n'est dû si c'est le seul revenu.`,
+  },
+  'social.health': {
+    en: `Medicare covers all residents: public hospitals are free and it refunds a set amount per doctor visit, but many doctors charge more and the patient pays the gap.`,
+    nl: `Medicare dekt alle inwoners: openbare ziekenhuizen zijn gratis en per doktersbezoek is er een vaste terugbetaling, maar veel dokters rekenen meer en de patiënt betaalt het verschil.`,
+    fr: `Medicare couvre tous les résidents : l'hôpital public est gratuit et chaque visite chez le médecin est remboursée d'un montant fixe, mais beaucoup de médecins facturent plus et le patient paie l'écart.`,
+  },
 };

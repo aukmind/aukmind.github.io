@@ -313,7 +313,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return list;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'socialinė pašalpa', single: 343, couple: 512.05, couple2: 889.35, housing: 'separate', housingSingle: null, from: '2027-01', src: ['https://regionuzinios.lt/nuo-2027-m-sausio-dides-vaiko-pinigai-salpos-pensijos-ir-kitos-ismokos-bsi-kils-iki-78-euru/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'nedarbo išmoka', rate: 55, base: 'gross', rateLater: 45, laterFrom: 4, min: 390, max: 1765.51, atMedian: 1057.05, months: 9, needMonths: 12, needWithin: 24, from: '2027-01', src: ['https://madeinvilnius.lt/verslas/vilniaus-rinka/nuo-sausio-1-osios-dideja-sodros-ismoku-ribos-kas-gales-gauti-daugiau-pinigu/', 'https://www.lrt.lt/naujienos/verslas/4/2977094/nuo-liepos-naujos-sodros-ismoku-ribos-ir-svarbios-nedarbo-ismoku-naujoves', 'https://www.lrt.lt/naujienos/verslas/4/2956107/lrt-trumpai-nuo-liepos-svarbus-nedarbo-ismoku-pokyciai', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'vaiko pinigai (išmoka vaikui)', one: 136.5, two: 273, tested: false, until: 18, from: '2027-01', src: ['https://regionuzinios.lt/nuo-2027-m-sausio-dides-vaiko-pinigai-salpos-pensijos-ir-kitos-ismokos-bsi-kils-iki-78-euru/', 'https://www.lrt.lt/naujienos/verslas/4/3152283/2027-metu-biudzetas-kiek-i-rankas-gaus-pensininkas-mokytojas-prezidentas', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 18, motherPay: 78, fatherWeeks: 4.3, fatherPay: 78, sharedWeeks: 70, sharedPay: 64, from: '2026-01', src: ['https://www.cleiss.fr/docs/regimes/regime_lituanie.html', 'https://www.lrt.lt/naujienos/verslas/4/2977094/nuo-liepos-naujos-sodros-ismoku-ribos-ir-svarbios-nedarbo-ismoku-naujoves', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 13 },
+    sick: { pay: 62, waitDays: 0, employerWeeks: 0.3, maxWeeks: 17.4, from: '2027-01', src: ['https://madeinvilnius.lt/verslas/vilniaus-rinka/nuo-sausio-1-osios-dideja-sodros-ismoku-ribos-kas-gales-gauti-daugiau-pinigu/', 'https://www.cleiss.fr/docs/regimes/regime_lituanie.html', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 275, minFull: 488, from: '2027-01', src: ['https://sodra.lt/naujienos/mazu-pensiju-priemokos-ka-svarbu-zinoti', 'https://regionuzinios.lt/nuo-2027-m-sausio-dides-vaiko-pinigai-salpos-pensijos-ir-kitos-ismokos-bsi-kils-iki-78-euru/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['pension.floor', 'pension.minFull'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.help && r.help.det && [r.help.det, r.help.wo, 12, { social: t('benName.social'), help: t('benName.rent') }] }),
     GAPS: ['benSimple', 'benRent', 'benHeat', 'next', 'flCosts', 'flOther', 'flStart', 'floor', 'fam', 'accident', 'wages', 'polPay', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

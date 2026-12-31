@@ -935,4 +935,41 @@ window.TAX_STRINGS = {
   'gap.amf': { en: `AMF chair: €231 699 is the amount planned for 2025 in the budget document, not the pay actually received.`, nl: `Voorzitter van de AMF: € 231.699 is het bedrag dat voor 2025 gepland is in het begrotingsdocument, niet het loon dat echt ontvangen werd.`, fr: `Présidente de l'AMF : 231 699 € est le montant prévu pour 2025 dans le document budgétaire, pas la rémunération vraiment perçue.` },
   'gap.wages': { en: `Typical pay: INSEE private-sector figures for 2025, full time. The average is €3 693 before tax. INSEE gives the middle salary only after contributions (€2 238), so €2 955 is our estimate, with the same gross-to-net ratio as the average.`, nl: `Gangbare lonen: cijfers van INSEE voor de privésector in 2025, voltijds. Het gemiddelde is € 3.693 bruto. INSEE geeft het middenloon alleen na bijdragen (€ 2.238), dus € 2.955 is onze schatting, met dezelfde verhouding bruto-netto als bij het gemiddelde.`, fr: `Salaires courants : chiffres INSEE du secteur privé pour 2025, temps plein. La moyenne est de 3 693 € brut. L'INSEE ne donne la médiane qu'en net (2 238 €) : 2 955 € est notre estimation, avec le même rapport brut-net que la moyenne.` },
   'gap.notIncl': { en: `Health and death insurance (mutuelle, prévoyance), overseas departments and the monthly tax taken from your pay are left out: see What's not included below.`, nl: `Ziekte- en overlijdensverzekeringen (mutuelle, prévoyance), de overzeese departementen en de maandelijkse belasting op je loon zijn niet meegerekend: zie Wat niet is meegerekend hieronder.`, fr: `Mutuelle et prévoyance, départements d'outre-mer et prélèvement à la source mensuel ne sont pas inclus : voir Ce qui n'est pas inclus plus bas.` },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Only from age 25 or with a child. Family benefits count as income, so the amount for the family already includes them. With rent help, RSA drops by €78.20 for one person, €156.41 for two and €193.55 for three or more. The rent help shown is the maximum in Paris.`,
+    nl: `Pas vanaf 25 jaar, of met een kind. Kinderbijslag telt als inkomen, dus het bedrag voor het gezin bevat die al. Met huursteun daalt de RSA met € 78,20 voor één persoon, € 156,41 voor twee en € 193,55 vanaf drie. De getoonde huursteun is het maximum in Parijs.`,
+    fr: `Seulement à partir de 25 ans ou avec un enfant. Les allocations familiales comptent comme revenu : le montant de la famille les contient déjà. Avec une aide au logement, le RSA baisse de 78,20 € pour une personne, 156,41 € pour deux et 193,55 € dès trois. L'aide au loyer affichée est le maximum à Paris.`,
+  },
+  'social.unemployment': {
+    en: `Before tax, for 30 days a month. Low wages get more than 57%, up to 75%. After leaving by mutual agreement (rupture conventionnelle), it lasts 15 months at most since September 2026. High wages lose up to 30% from month 7. Amounts were not raised in July 2026.`,
+    nl: `Bruto, voor 30 dagen per maand. Lage lonen krijgen meer dan 57%, tot 75%. Na een vertrek in onderling akkoord (rupture conventionnelle) duurt het sinds september 2026 hoogstens 15 maanden. Hoge lonen verliezen vanaf maand 7 tot 30%. De bedragen stegen niet in juli 2026.`,
+    fr: `Brut, pour 30 jours par mois. Les bas salaires ont plus de 57%, jusqu'à 75%. Après une rupture conventionnelle, la durée est de 15 mois au plus depuis septembre 2026. Les hauts salaires perdent jusqu'à 30% dès le 7e mois. Pas de hausse en juillet 2026.`,
+  },
+  'social.child': {
+    en: `Nothing for a first child of this age: the benefit starts with the second. It is halved above €79,980 of yearly income and cut to a quarter above €106,604. The yearly back-to-school payment for children from 6 is not counted.`,
+    nl: `Niets voor een eerste kind van deze leeftijd: de bijslag begint bij het tweede. Boven € 79.980 inkomen per jaar wordt ze gehalveerd, boven € 106.604 blijft een kwart over. De jaarlijkse schoolpremie voor kinderen vanaf 6 telt niet mee.`,
+    fr: `Rien pour un premier enfant de cet âge : les allocations commencent au deuxième. Elles sont divisées par deux au-dessus de 79 980 € de revenus annuels et par quatre au-dessus de 106 604 €. L'allocation de rentrée scolaire, annuelle dès 6 ans, n'est pas comptée.`,
+  },
+  'social.leave': {
+    en: `Maternity pay is the gross wage minus 21%, up to €105.84 a day, so close to normal take-home pay. New since July 2026: 1 or 2 months of birth leave for each parent (17 weeks for both), at 70% then 60% of net pay. Longer parental leave pays a flat €459.70 a month, up to 6 months per parent for a first child.`,
+    nl: `De moederschapsuitkering is het brutoloon min 21%, tot € 105,84 per dag, dus dicht bij het gewone nettoloon. Nieuw sinds juli 2026: 1 of 2 maanden extra geboorteverlof per ouder (17 weken voor beiden), aan 70% en dan 60% van het nettoloon. Langer ouderschapsverlof betaalt een vast bedrag van € 459,70 per maand, tot 6 maanden per ouder voor een eerste kind.`,
+    fr: `L'indemnité de maternité est le salaire brut moins 21%, jusqu'à 105,84 € par jour, donc proche du net habituel. Nouveau depuis juillet 2026 : 1 ou 2 mois de congé supplémentaire de naissance par parent (17 semaines à deux), à 70% puis 60% du net. Le congé parental plus long paie un montant fixe de 459,70 € par mois, 6 mois au plus par parent pour un premier enfant.`,
+  },
+  'social.sick': {
+    en: `Legal minimum with 1 to 5 years in the job: nothing for 3 days, half pay from the state (at most €43.67 a day) until day 7, then 90% with the employer's part. Many sector agreements pay more. The state pays 12 months per 3 years, or 3 years for a serious long illness.`,
+    nl: `Wettelijk minimum met 1 tot 5 jaar dienst: 3 dagen niets, tot dag 7 half loon van de staat (hoogstens € 43,67 per dag), daarna 90% samen met de werkgever. Veel sectorakkoorden betalen meer. De staat betaalt 12 maanden per 3 jaar, of 3 jaar bij een zware langdurige ziekte.`,
+    fr: `Minimum légal avec 1 à 5 ans d'ancienneté : rien pendant 3 jours, moitié du salaire par la Sécu (43,67 € par jour au plus) jusqu'au 7e jour, puis 90% avec l'employeur. Beaucoup de conventions paient plus. La Sécu paie 12 mois par période de 3 ans, ou 3 ans en cas d'affection de longue durée.`,
+  },
+  'social.pension': {
+    en: `62 years and 9 months is the earliest age. A full pension also needs enough quarters, or waiting until 67. The floor (Aspa) is means-tested, normally from 65. The minimum after a full career is for the basic pension only, before tax, and is the 2026 amount: it rises in 2027 with the minimum wage. The complementary pension comes on top.`,
+    nl: `62 jaar en 9 maanden is de vroegste leeftijd. Voor een volledig pensioen heb je ook genoeg kwartalen nodig, of wacht je tot 67. De ondergrens (Aspa) hangt af van je middelen, normaal vanaf 65. Het minimum na een volledige loopbaan geldt alleen voor het basispensioen, bruto, en is het bedrag van 2026: het stijgt in 2027 met het minimumloon. Het aanvullend pensioen komt erbovenop.`,
+    fr: `62 ans et 9 mois est l'âge minimum. Une retraite à taux plein demande aussi assez de trimestres, ou d'attendre 67 ans. L'Aspa dépend des ressources, normalement dès 65 ans. Le minimum après une carrière complète ne vaut que pour la retraite de base, en brut, et c'est le montant de 2026 : il monte en 2027 avec le Smic. La complémentaire s'y ajoute.`,
+  },
+  'social.health': {
+    en: `Every resident is covered; the public insurance refunds about 70% of a doctor's visit and 80% of a hospital stay, and most people have a private top-up (mutuelle) for the rest.`,
+    nl: `Elke inwoner is gedekt; de openbare verzekering betaalt ongeveer 70% van een doktersbezoek en 80% van een ziekenhuisverblijf terug, en de meesten hebben een private aanvulling (mutuelle) voor de rest.`,
+    fr: `Chaque résident est couvert ; l'Assurance maladie rembourse environ 70% d'une consultation et 80% d'une hospitalisation, et la plupart ont une mutuelle pour le reste.`,
+  },
 };

@@ -357,7 +357,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Bolsa Família', single: P.bf.least, couple: P.bf.least, couple2: 922, housing: 'none', housingSingle: null, from: '2026-10', src: ['https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13120.htm'] },
+    unemployment: { name: 'seguro-desemprego', rate: 80, base: 'gross', rateLater: null, laterFrom: null, min: 1743, max: 2518.65, atMedian: 2376.65, months: 5, needMonths: 12, needWithin: 18, from: '2027-01', src: ['https://agenciagov.ebc.com.br/noticias/202601/mte-reajusta-valores-do-beneficio-seguro-desemprego', 'https://www.gov.br/trabalho-e-emprego/pt-br/servicos/trabalhador/seguro-desemprego/seguro-desemprego-formal', 'https://www.planalto.gov.br/ccivil_03/leis/l8036consol.htm', 'https://www.cnnbrasil.com.br/economia/governo-publica-decreto-e-novo-salario-minimo-passara-a-valer-a-partir-de-1o-de-janeiro-de-2027/'] },
+    child: { name: 'salário-família', one: 0, two: 0, tested: true, until: 14, from: '2026-01', src: ['https://www.gov.br/inss/pt-br/direitos-e-deveres/salario-familia/valor-limite-para-direito-ao-salario-familia', 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/decreto/D13120.htm'] },
+    leave: { motherWeeks: 17.1, motherPay: 100, fatherWeeks: 1.4, fatherPay: 100, sharedWeeks: 0, sharedPay: 0, fatherReserved: 1.4, from: '2027-01', src: ['https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2026/lei/L15371.htm', 'https://www12.senado.leg.br/noticias/materias/2026/04/01/sancionado-o-aumento-gradual-da-licenca-paternidade', 'https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm'] },
+    sick: { pay: 95.5, waitDays: 0, employerWeeks: 2.1, maxWeeks: null, from: '2026-01', src: ['https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm', 'https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal'] },
+    pension: { ageMen: 65, ageWomen: 62, floor: 1743, minFull: 1743, from: '2027-01', src: ['https://www.gov.br/inss/pt-br/direitos-e-deveres/aposentadorias/aposentadoria-por-idade-urbana', 'https://www.gov.br/pt-br/servicos/solicitar-beneficio-assistencial-ao-idoso', 'https://www.planalto.gov.br/ccivil_03/leis/l8213cons.htm', 'https://www.gov.br/inss/pt-br/direitos-e-deveres/inscricao-e-contribuicao/tabela-de-contribuicao-mensal', 'https://www.cnnbrasil.com.br/economia/governo-publica-decreto-e-novo-salario-minimo-passara-a-valer-a-partir-de-1o-de-janeiro-de-2027/'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['flMemory', 'check', 'rat', 'third', 'simples', 'couple', 'snDiv', 'snOut', 'auto', 'mei', 'consumption', 'pol', 'polCost', 'median', 'next', 'ab', 'bf', 'bfTime', 'bfAge', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'BRL', nextStep: 500,

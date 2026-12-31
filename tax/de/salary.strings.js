@@ -867,4 +867,41 @@ window.TAX_STRINGS = {
     nl: `Ongevallenverzekering, de betalingen U1 en U2, gratis kinderopvang voor lage inkomens en privéziekteverzekering zijn weggelaten: zie "Wat niet is meegerekend" hieronder.`,
     fr: `L'assurance accidents du travail, les versements U1 et U2, la garde gratuite pour les bas revenus et l'assurance santé privée sont laissés de côté : voir « Ce qui n'est pas inclus » plus bas.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Called Bürgergeld until mid-2026. Not raised in 2027. Rent and heating are paid on top, up to a local limit: €449 a month without heating for one person in Berlin. Child benefit is taken off, so the family amount already contains it (€50 of it is the extra for children).`,
+    nl: `Heette tot midden 2026 Bürgergeld. Stijgt niet in 2027. Huur en verwarming komen erbovenop, tot een lokale grens: € 449 per maand zonder verwarming voor één persoon in Berlijn. Kinderbijslag wordt afgetrokken, dus het bedrag voor het gezin bevat die al (€ 50 ervan is de toeslag voor kinderen).`,
+    fr: `Appelé Bürgergeld jusqu'à la mi-2026. Pas de hausse en 2027. Le loyer et le chauffage sont payés en plus, jusqu'à une limite locale : 449 € par mois hors chauffage pour une personne à Berlin. Les allocations familiales sont déduites : le montant de la famille les contient déjà (dont 50 € de supplément pour enfants).`,
+  },
+  'social.unemployment': {
+    en: `A share of net pay, and tax-free. 67% with a child. Amounts are for a single person without children. It lasts longer from age 50, up to 24 months at 58.`,
+    nl: `Een deel van het nettoloon, en belastingvrij. 67% met een kind. De bedragen gelden voor een alleenstaande zonder kinderen. Vanaf 50 jaar duurt het langer, tot 24 maanden op 58.`,
+    fr: `Une part du salaire net, non imposable. 67% avec un enfant. Les montants valent pour une personne seule sans enfant. La durée augmente dès 50 ans, jusqu'à 24 mois à 58 ans.`,
+  },
+  'social.child': {
+    en: `The same for every income and every child. A rise to €267 is planned for 2027 but is not law yet. Paid until 25 during studies or training. Families with low pay can get up to €297 more per child (Kinderzuschlag), not counted here.`,
+    nl: `Gelijk voor elk inkomen en elk kind. Een verhoging tot € 267 is gepland voor 2027 maar is nog geen wet. Loopt tot 25 jaar tijdens studie of opleiding. Gezinnen met een laag loon kunnen tot € 297 extra per kind krijgen (Kinderzuschlag), hier niet meegeteld.`,
+    fr: `Identiques pour tous les revenus et tous les enfants. Une hausse à 267 € est prévue pour 2027 mais n'est pas encore votée. Versées jusqu'à 25 ans pendant les études ou une formation. Les familles à bas salaire peuvent recevoir jusqu'à 297 € de plus par enfant (Kinderzuschlag), non comptés ici.`,
+  },
+  'social.leave': {
+    en: `Maternity pay is the full net wage, tax-free, which is about 64% of gross. There is no separate paternity leave. Parents share 14 months of Elterngeld, 2 of them only if both take part; the 8 weeks after birth use up 2 of the months. It pays about 65% of net, at most €1,800 a month.`,
+    nl: `De moederschapsuitkering is het volledige nettoloon, belastingvrij, ongeveer 64% van bruto. Er is geen apart vaderschapsverlof. Ouders delen 14 maanden Elterngeld, waarvan 2 alleen als beiden meedoen; de 8 weken na de geboorte verbruiken 2 van die maanden. Het betaalt ongeveer 65% van netto, hoogstens € 1.800 per maand.`,
+    fr: `L'indemnité de maternité est le salaire net complet, non imposé, soit environ 64% du brut. Il n'y a pas de congé de paternité séparé. Les parents partagent 14 mois d'Elterngeld, dont 2 seulement si les deux participent ; les 8 semaines après la naissance en consomment 2. Il paie environ 65% du net, 1 800 € par mois au plus.`,
+  },
+  'social.sick': {
+    en: `After 6 weeks the health fund pays 70% of gross, but no more than 90% of net. The 78 weeks are per illness, within 3 years. A new job counts only after 4 weeks.`,
+    nl: `Na 6 weken betaalt het ziekenfonds 70% van bruto, maar niet meer dan 90% van netto. De 78 weken gelden per ziekte, binnen 3 jaar. Een nieuwe job telt pas na 4 weken.`,
+    fr: `Après 6 semaines, la caisse maladie paie 70% du brut, sans dépasser 90% du net. Les 78 semaines valent par maladie, sur 3 ans. Un nouvel emploi ne compte qu'après 4 semaines.`,
+  },
+  'social.pension': {
+    en: `66 years and 4 months for people born in 1960; 67 for those born from 1964. The floor is means-tested, and rent and heating are paid on top (up to €449 rent in Berlin). The law sets no minimum pension; long careers on low pay get a supplement.`,
+    nl: `66 jaar en 4 maanden voor wie in 1960 geboren is; 67 voor wie vanaf 1964 geboren is. De ondergrens hangt af van je middelen, en huur en verwarming komen erbovenop (tot € 449 huur in Berlijn). De wet kent geen minimumpensioen; lange loopbanen met een laag loon krijgen een toeslag.`,
+    fr: `66 ans et 4 mois pour les personnes nées en 1960 ; 67 ans à partir de 1964. Le minimum dépend des ressources, et le loyer et le chauffage s'y ajoutent (jusqu'à 449 € de loyer à Berlin). La loi ne fixe pas de pension minimum ; les longues carrières à bas salaire ont un supplément.`,
+  },
+  'social.health': {
+    en: `Everyone must be insured, most in a public health fund; doctor's visits are free, with small fees for medicines and hospital days. High earners and the self-employed may choose private insurance.`,
+    nl: `Iedereen moet verzekerd zijn, de meesten in een openbaar ziekenfonds; een doktersbezoek is gratis, met kleine bijdragen voor medicijnen en ziekenhuisdagen. Wie veel verdient of zelfstandig is, mag privé verzekerd zijn.`,
+    fr: `Tout le monde doit être assuré, le plus souvent dans une caisse publique ; les visites chez le médecin sont gratuites, avec de petites participations pour les médicaments et l'hôpital. Les hauts revenus et les indépendants peuvent choisir une assurance privée.`,
+  },
 };

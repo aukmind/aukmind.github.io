@@ -53,7 +53,7 @@ const app = Vue.createApp({
     const nice = v => { if (!(v > 0)) return v; const p = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; };
     const defAmount = per => nice(money.toShown(per === 'month' ? 8000 : 100000)), defShare = () => nice(money.toShown(500000));
     const splitCcs = topic => topic === 'help' ? [] : Object.keys(topic === 'inh' ? INH_KEY : PAY_PLACE);
-    const topic0 = pickQ('topic', ['pay', 'inh', 'min', 'vat'], 'pay'), per0 = pickQ('per', ['year', 'month'], 'year');
+    const topic0 = pickQ('topic', Object.keys(METRICS), 'pay'), per0 = pickQ('per', ['year', 'month'], 'year');
     const sel = vref(ALL.includes((q.get('sel') || '').split('-')[0]) ? q.get('sel') : '');
     // A country without a zone, as the country pages link here, opens on the zone around it.
     const homeZone = sel.value ? zoneOf(sel.value.split('-')[0]) : 'europe';
@@ -170,9 +170,9 @@ const app = Vue.createApp({
       const m = E.measure(L, st, env, G, 'work'), r = m.r, e = v => TaxI18n.fx(v, L.cur, 'EUR') / perF.value;
       return { cost: e(r.cost), gross: e(G), net: e(r.net), real: e(r.net - (r.parts.vat || 0)), ben: e(E.benOf(L, r)), wedge: m.avg, next: m.next, local: G, st };
     }
-    // What the benefits section of the compare page shows, from the same file.
+    // The same figures as the benefits section of the compare page.
     function helpFigures(L) {
-      const d = window.TAX_BENEFITS[L.cc], e = v => v == null ? null : TaxI18n.fx(v, d.cur, 'EUR');
+      const d = L.C.social, e = v => v == null ? null : TaxI18n.fx(v, L.cur, 'EUR');
       const w = ref('med')(L) || ref('avg')(L), wage = w ? w.m * L.C.state.factor / 12 : 0;
       const at = { minIncome: s.who, unemployment: 'atMedian', child: s.young, pension: 'floor' }, out = { d };
       for (const k in at) { const v = d[k][at[k]]; out[k] = e(v); out[k + 'Pct'] = v == null || !wage ? null : v / wage; out[k + 'At'] = at[k]; }
@@ -359,12 +359,13 @@ const app = Vue.createApp({
         row('real', full(f.real)); row('wedge', p1(f.wedge)); row('next', p1(f.next));
       } else if (s.topic === 'inh') { row('share', full(f.share)); row('tax', full(f.tax)); row('inh', p1(f.inh), { label: t('row.rate') }); row('keep', full(f.keep)); }
       else if (s.topic === 'help') {
-        const no = (f.d.unsure || []), un = p => no.includes(p) ? '≈ ' : '', m = metric.value, sec = f.d[m];
+        const no = (f.d.unsure || []), un = p => no.includes(p) ? '≈ ' : '', L = got.sal[cc], key = 'social.' + metric.value;
+        roles.value;
         for (const k of METRICS.help) {
           const v = f[k];
           row(k, v == null ? '?' : (k === 'leave' ? un('leave.sharedWeeks') + weeks(v) : k === 'sick' ? un('sick.pay') + p0(v) : un(`${k}.${f[k + 'At']}`) + full(v)) + (k === 'minIncome' && v != null ? per1() : ''), { label: t('metric.' + k) });
         }
-        if (sec.note) d.notes.push(sec.note[lang.value] || sec.note.en);
+        if (L.named && L.t(key) !== key) d.notes.push(L.t(key));
       } else if (s.topic === 'min') {
         row('minG', full(f.minG) + per1()); row(f.usedAvg ? 'avgG' : 'medG', full(f.medG)); row('minSpend', full(f.minSpend)); row('medSpend', full(f.medSpend)); row('spendX', times(f.spendX)); row('taxGap', signed(f.taxGap));
         const L = got.sal[cc];
@@ -415,7 +416,7 @@ const app = Vue.createApp({
         else out.push(t('home.' + home.value).toLowerCase(), kids.value ? t('subKids', kids.value) : t('subNoKids'));
         if (s.topic === 'pay' && !s.ben) out.push(t('subNoBen'));
       }
-      out.push(t('rules'));
+      out.push(t(s.topic === 'help' ? 'rulesHelp' : 'rules'));
       return out.join(' · ');
     });
     const classes = computed(() => scale.value ? scale.value.classes : []);
@@ -430,7 +431,7 @@ const app = Vue.createApp({
     const picked = computed(() => describe(sel.value));
     watch([sel, () => s.topic, () => loadedN.value], () => {
       const L = got.sal[(sel.value || '').split('-')[0]];
-      if (s.topic === 'min' && L && !L.named) later(() => L.addStrings().then(() => { L.named = true; roles.value++; }, () => {}));
+      if (['min', 'help'].includes(s.topic) && L && !L.named) later(() => L.addStrings().then(() => { L.named = true; roles.value++; }, () => {}));
     }, { immediate: true });
 
     const compareHref = computed(() => { const p = new URLSearchParams({ lang: lang.value }); if (money.shown.value) p.set('currency', money.shown.value); return `../?${p}`; });

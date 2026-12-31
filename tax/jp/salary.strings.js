@@ -818,4 +818,41 @@ window.TAX_STRINGS = {
     nl: `Opvang voor kinderen onder 3 is niet meegeteld: elke stad bepaalt haar eigen tarieven, in stappen die je gemeentebelasting volgen. Ze is gratis voor gezinnen die geen inwonersbelasting betalen, en vanaf 3 jaar voor iedereen.`,
     fr: `La crèche avant 3 ans n'est pas comptée : chaque ville fixe ses tarifs, par paliers qui suivent votre taxe locale. Elle est gratuite pour les foyers qui ne paient pas la taxe de résidence, et pour tous dès 3 ans.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Tokyo's 23 wards, adults aged 40. The family amount includes 20,380 yen of child supplement and 3,400 yen for school, and child benefit is deducted from it instead of added. Winter heating money comes on top.`,
+    nl: `De 23 wijken van Tokio, volwassenen van 40 jaar. In het gezinsbedrag zitten 20.380 yen kindertoeslag en 3.400 yen voor school, en de kinderbijslag gaat ervan af in plaats van erbij. Stookgeld in de winter komt erbovenop.`,
+    fr: `Les 23 arrondissements de Tokyo, adultes de 40 ans. Le montant familial comprend 20 380 yens de supplément pour enfants et 3 400 yens pour l'école, et l'allocation familiale en est déduite au lieu de s'y ajouter. L'aide au chauffage d'hiver vient en plus.`,
+  },
+  'social.unemployment': {
+    en: `The rate runs from 80% for low wages to 50% for high ones: 63% is for the median wage. This is for someone laid off. Those who resign need 12 months of insurance in 24 and get 90 days.`,
+    nl: `Het percentage gaat van 80% bij lage lonen tot 50% bij hoge: 63% geldt voor het mediaanloon. Dit is voor wie ontslagen wordt. Wie zelf opstapt, heeft 12 verzekerde maanden in 24 nodig en krijgt 90 dagen.`,
+    fr: `Le taux va de 80 % pour les bas salaires à 50 % pour les hauts : 63 % vaut pour le salaire médian. C'est le cas d'un licenciement. En cas de démission, il faut 12 mois d'assurance sur 24 et la durée est de 90 jours.`,
+  },
+  'social.child': {
+    en: `15,000 yen under age 3, and 30,000 yen for a third child or later. Paid until the end of the school year in which the child turns 18.`,
+    nl: `15.000 yen onder 3 jaar, en 30.000 yen vanaf het derde kind. Betaald tot het einde van het schooljaar waarin het kind 18 wordt.`,
+    fr: `15 000 yens avant 3 ans, et 30 000 yens à partir du troisième enfant. Versée jusqu'à la fin de l'année scolaire des 18 ans.`,
+  },
+  'social.leave': {
+    en: `None of the parental leave can be passed on: 44 weeks are the mother's and 48 the father's, until the child is one. It pays 67% for 180 days, then 50%. If both take at least 14 days, 28 days are paid at 80%, as assumed here.`,
+    nl: `Het ouderschapsverlof is niet overdraagbaar: 44 weken zijn van de moeder en 48 van de vader, tot het kind één jaar is. Het betaalt 67% gedurende 180 dagen, daarna 50%. Nemen beiden minstens 14 dagen, dan worden 28 dagen aan 80% betaald, zoals hier aangenomen.`,
+    fr: `Le congé parental ne se transfère pas : 44 semaines sont à la mère et 48 au père, jusqu'au premier anniversaire. Il paie 67 % pendant 180 jours, puis 50 %. Si les deux prennent au moins 14 jours, 28 jours sont payés à 80 %, comme supposé ici.`,
+  },
+  'social.sick': {
+    en: `Health insurance pays two thirds of the usual wage from the fourth day, for 18 months in total. The employer owes nothing by law.`,
+    nl: `De ziekteverzekering betaalt twee derde van het gewone loon vanaf de vierde dag, samen 18 maanden. De werkgever moet wettelijk niets betalen.`,
+    fr: `L'assurance maladie paie deux tiers du salaire habituel dès le quatrième jour, pendant 18 mois au total. L'employeur ne doit rien selon la loi.`,
+  },
+  'social.pension': {
+    en: `There is no pension without contributions: the floor is public assistance for a 65-year-old in Tokyo, with rent help on top. The other figure is the flat basic pension after 40 years. Employees get an earnings-related pension on top of it.`,
+    nl: `Zonder bijdragen is er geen pensioen: de bodem is de bijstand voor een 65-jarige in Tokio, met huurhulp erbovenop. Het andere cijfer is het vaste basispensioen na 40 jaar. Werknemers krijgen daar een loongebonden pensioen bij.`,
+    fr: `Sans cotisations, pas de pension : le plancher est l'aide sociale pour une personne de 65 ans à Tokyo, avec l'aide au loyer en plus. L'autre chiffre est la pension de base forfaitaire après 40 ans. Les salariés touchent en plus une pension liée au salaire.`,
+  },
+  'social.health': {
+    en: `Everyone must be insured, through work or the municipality, and working-age patients pay 30% of the bill up to a monthly cap.`,
+    nl: `Iedereen is verplicht verzekerd, via het werk of de gemeente, en wie op werkende leeftijd is betaalt 30% van de rekening tot een maandelijks plafond.`,
+    fr: `Tout le monde est assuré obligatoirement, par le travail ou la commune, et un patient d'âge actif paie 30 % de la facture jusqu'à un plafond mensuel.`,
+  },
 };

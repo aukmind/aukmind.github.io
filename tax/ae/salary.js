@@ -237,7 +237,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'برنامج أبوظبي للدعم الاجتماعي (Abu Dhabi Social Support)', single: null, couple: 11175, couple2: 15645, housing: 'none', housingSingle: null, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/United%20Arab%20Emirates.pdf', 'https://www.emaratalyoum.com/local-section/other/2024-01-20-1.1818800', 'https://u.ae/en/information-and-services/social-affairs/social-welfare/social-welfare-programmes', 'https://nexala.ai/laws/federal-decree-law-on-social-support-and-empowerment', 'https://app.reallaw.ai/en/legal-table/doc/edition-18-11-2025-4206'] },
+    unemployment: { name: 'ILOE', rate: 60, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 10000, atMedian: 3600, months: 3, needMonths: 12, needWithin: 12, from: '2023-01', src: ['https://www.iloe.ae/', 'https://www.issa.int/sites/default/files/documents/2025-10/United%20Arab%20Emirates.pdf'] },
+    child: { name: 'Nafis', one: P.naf.child, two: 2 * P.naf.child, tested: true, until: 21, from: '2026-09', src: ['https://gulfnews.com/uae/nafis-sets-two-cases-for-emirati-women-in-private-sector-to-receive-child-allowance-1.500657039', 'https://gulfnews.com/uae/3-key-nafis-updates-for-emiratis-working-in-private-sector-from-september-1.500645863', 'https://nexala.ai/laws/cabinet-resolution-regarding-the-executive-regulations-of-federal-decree-by-law-regarding-social'] },
+    leave: { motherWeeks: 8.6, motherPay: 88, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 2, sharedPay: 100, from: '2026-12', src: ['https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/Types-of-leaves', 'https://thenationalnews.com/news/uae/2026/12/16/uae-updates-maternity-rules-and-introduces-marriage-leave-for-government-workers'], fatherReserved: 1 },
+    sick: { pay: 75, waitDays: 0, employerWeeks: 6.4, maxWeeks: 6.4, from: '2024-01', src: ['https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/Types-of-leaves', 'https://www.issa.int/sites/default/files/documents/2025-10/United%20Arab%20Emirates.pdf'] },
+    pension: { ageMen: 60, ageWomen: 60, floor: 7450, minFull: 10000, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/United%20Arab%20Emirates.pdf'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.single', 'unemployment.atMedian', 'child.one', 'child.two', 'pension.floor'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['law1999', 'cas', 'iloe', 'minWage', 'relief', 'permit', 'flPension', 'scale2012', 'fnc2015', 'noMinisters', 'nafis', 'nafisKids', 'nafisOld', 'welfare', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'AED', nextStep: 500,

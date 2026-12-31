@@ -895,4 +895,41 @@ window.TAX_STRINGS = {
     nl: `Optionele aftrekposten en andere belastingvrije bedragen (zie "Wat niet is meegerekend") blijven buiten beschouwing. De getoonde belasting is dus het maximum.`,
     fr: `Les déductions facultatives et autres montants exonérés (voir « Ce qui n'est pas inclus ») sont laissés de côté. L'impôt affiché est donc le maximum que vous paieriez.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Healthy adults under 60. The family amount counts one parent as carer at home. The rent help is a maximum. School extras come on top.`,
+    nl: `Gezonde volwassenen onder 60. In het gezinsbedrag telt één ouder als verzorger thuis. De huurhulp is een maximum. Extra's voor school komen erbovenop.`,
+    fr: `Adultes valides de moins de 60 ans. Dans le montant familial, un parent compte comme aidant au foyer. L'aide au loyer est un maximum. Les aides scolaires s'y ajoutent.`,
+  },
+  'social.unemployment': {
+    en: `There is no unemployment insurance. A worker made redundant after 2 years gets a one-off severance payment from the employer. After that there is only means-tested CSSA.`,
+    nl: `Er is geen werkloosheidsverzekering. Wie na 2 jaar om economische redenen ontslagen wordt, krijgt eenmalig een vergoeding van de werkgever. Daarna is er enkel CSSA, na een inkomenstoets.`,
+    fr: `Il n'y a pas d'assurance chômage. Un salarié licencié pour motif économique après 2 ans reçoit une indemnité unique de l'employeur. Ensuite, il n'y a que la CSSA, sous condition de ressources.`,
+  },
+  'social.child': {
+    en: `There is no general child benefit. This is an allowance for working families on low pay, and it includes the part for the parents (1,035 with one child, 1,380 with two). It assumes one full-time median wage and few savings, and must be applied for. Up to 21 for pupils in full-time school.`,
+    nl: `Er is geen algemene kinderbijslag. Dit is een toelage voor werkende gezinnen met een laag inkomen, met het deel voor de ouders erin (1.035 met één kind, 1.380 met twee). Ze gaat uit van één voltijds mediaanloon en weinig spaargeld, en moet aangevraagd worden. Tot 21 jaar voor voltijdse scholieren.`,
+    fr: `Il n'y a pas d'allocation familiale générale. C'est une aide aux familles qui travaillent avec un bas revenu, part des parents comprise (1 035 avec un enfant, 1 380 avec deux). Elle suppose un salaire médian à temps plein et peu d'épargne, et il faut la demander. Jusqu'à 21 ans pour les élèves à temps plein.`,
+  },
+  'social.leave': {
+    en: `The father gets 5 days. The law gives no parental leave.`,
+    nl: `De vader krijgt 5 dagen. De wet geeft geen ouderschapsverlof.`,
+    fr: `Le père a 5 jours. La loi ne prévoit pas de congé parental.`,
+  },
+  'social.sick': {
+    en: `Paid by the employer, and only for sick leave of at least 4 days in a row. Paid days are saved up, 2 a month in the first year and then 4, to a maximum of 120, so newcomers have few.`,
+    nl: `Betaald door de werkgever, en alleen bij minstens 4 ziektedagen na elkaar. Betaalde dagen worden opgespaard, 2 per maand in het eerste jaar en daarna 4, tot maximaal 120, dus nieuwkomers hebben er weinig.`,
+    fr: `Payé par l'employeur, et seulement pour un arrêt d'au moins 4 jours de suite. Les jours payés s'accumulent, 2 par mois la première année puis 4, jusqu'à 120 : un nouveau salarié en a donc peu.`,
+  },
+  'social.pension': {
+    en: `The floor is the Old Age Living Allowance for people of 65 and over with little income and savings. There is no state pension from work: employees save in their own MPF account, open at 65.`,
+    nl: `De bodem is de Old Age Living Allowance voor 65-plussers met weinig inkomen en spaargeld. Een staatspensioen uit werk bestaat niet: werknemers sparen op hun eigen MPF-rekening, vrij vanaf 65.`,
+    fr: `Le plancher est l'Old Age Living Allowance, pour les personnes de 65 ans et plus avec peu de revenus et d'épargne. Il n'y a pas de pension publique liée au travail : les salariés épargnent sur leur compte MPF, disponible à 65 ans.`,
+  },
+  'social.health': {
+    en: `Every resident can use public hospitals for a small fee: HK$300 a day in a ward, HK$400 in emergency and HK$150 at a family clinic. Private care is paid by the patient or a private insurance.`,
+    nl: `Elke inwoner kan voor een kleine bijdrage naar openbare ziekenhuizen: HK$ 300 per dag op zaal, HK$ 400 op spoed en HK$ 150 bij de huisartsenkliniek. Privézorg betaalt de patiënt of een privéverzekering.`,
+    fr: `Tout résident peut aller à l'hôpital public pour une petite somme : 300 HK$ par jour en salle commune, 400 HK$ aux urgences et 150 HK$ en consultation de médecine familiale. Les soins privés sont à la charge du patient ou d'une assurance privée.`,
+  },
 };

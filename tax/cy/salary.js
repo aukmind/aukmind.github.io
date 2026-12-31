@@ -383,7 +383,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Ελάχιστο Εγγυημένο Εισόδημα (guaranteed minimum income)', single: P.gmi.first, couple: 720, couple2: 1008, housing: 'separate', housingSingle: 223.3, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'επίδομα ανεργίας', rate: 60, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 1530.62, atMedian: 1072, months: 6, needMonths: 6, needWithin: null, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'επίδομα τέκνου', one: 46.92, two: 114.67, tested: true, until: 18, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://cyprus-mail.com/2026/09/10/cabinet-approves-e12-5-million-child-benefit-reform', 'https://cyprus-mail.com/2026/12/10/updated-law-makes-more-families-eligible-for-child-benefit', 'https://ink.com/articles/659002/neo-epidoma-teknoy-poioi-kerdizoyn-apo-tis-ayxiseis-kai-ta-nea-oria-pinakas'] },
+    leave: { motherWeeks: 22, motherPay: 72, fatherWeeks: 2, fatherPay: 72, sharedWeeks: 16, sharedPay: 66, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.mondaq.com/cyprus/employee-rights-labour-relations/1457304/extension-of-maternity-leave-from-the-first-childbirth'], fatherReserved: 10 },
+    sick: { pay: 48.6, waitDays: 3, employerWeeks: 0, maxWeeks: 52, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 728, minFull: 487.88, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.kiprinform.com/en/articles/pensions-and-social-insurance-in-cyprus/'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['child.one', 'child.two'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => { const f = d => d && { ...d, gmi: 12 * d.gmi }; return { ben: r.help && r.help.det && [f(r.help.det), f(r.help.wo), 1, { child: t('benName.child'), lone: t('benName.lone'), gmi: t('benName.gmi') }] }; },
     GAPS: ['benAmounts', 'benGmi', 'benYear', 'nursery', 'dedUse', 'familyIncome', 'flBase', 'flDeduct', 'ltd', 'si13', 'next', 'deductions', 'wages', 'minWage', 'official13', 'officialTax', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

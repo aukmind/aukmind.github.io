@@ -242,7 +242,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ].filter(z => z && (z.k === 'topup' || z.band[1] > topup));
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'økonomisk sosialhjelp', single: 9406, couple: 14760, couple2: 23294, housing: 'separate', housingSingle: 5751, from: '2026-01', src: ['https://www.oslo.kommune.no/bolig-og-sosiale-tjenester/sosiale-tjenester/okonomisk-sosialhjelp/', 'https://www.nav.no/okonomisk-sosialhjelp', 'https://www.regjeringen.no/contentassets/52a657991206416987d40d424e69450c/no/sved/vedl01.pdf', 'https://www.smartepenger.no/boligokonomi/1184-bostotte-boutgifter'] },
+    unemployment: { name: 'dagpenger', rate: 62.4, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 42603, atMedian: 34819, months: 24, needMonths: null, needWithin: 12, from: '2026-05', src: ['https://www.nav.no/dagpenger', 'https://www.nav.no/grunnbelopet', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'barnetrygd', one: 2012, two: 4024, tested: false, until: 18, from: '2026-02', src: ['https://www.nav.no/barnetrygd'] },
+    leave: { motherWeeks: 9, motherPay: 100, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 40, sharedPay: 100, from: '2026-05', src: ['https://www.nav.no/foreldrepenger', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 15 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 2.3, maxWeeks: 52, from: '2026-05', src: ['https://www.nav.no/sykepenger', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 22331, minFull: null, from: '2026-05', src: ['https://www.nav.no/minstepensjon', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.housingSingle'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.ben && r.ben.now && [r.ben.now, r.ben.wo, 12, { bo: t('ben.bo'), care: t('ben.care'), sh: t('ben.sh') }] }),
     GAPS: ['noCheck', 'maxRate', 'zone1a', 'freelance', 'youth', 'next', 'benWho', 'benRent', 'benWelfare', 'benCare', 'benLone', 'benYear', 'benOut', 'polYear', 'nbim', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

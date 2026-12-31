@@ -394,7 +394,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'pomoc v hmotnej núdzi', single: 93.2, couple: 162, couple2: 294.5, housing: 'separate', housingSingle: 104.5, from: '2027-01', src: ['https://static.slov-lex.sk/pdf/SK/ZZ/2025/365/ZZ_2025_365_20260101.pdf', 'https://static.slov-lex.sk/static/SK/ZZ/2013/417/20260101.html', 'https://static.slov-lex.sk/pdf/SK/ZZ/2026/309/ZZ_2026_309_20270101.pdf'] },
+    unemployment: { name: 'dávka v nezamestnanosti', rate: 50, base: 'gross', rateLater: 40, laterFrom: 4, min: null, max: 1620, atMedian: 810, months: 6, needMonths: 24, needWithin: 48, from: '2026-07', src: ['https://www.podnikajte.sk/socialne-a-zdravotne-odvody/davka-v-nezamestnanosti-od-1-7-2026', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'prídavok na dieťa', one: 60, two: 120, tested: false, until: 26, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.podnikajte.sk/socialne-a-zdravotne-odvody/rodinne-pridavky-2027-kolko-dostanu-rodicia-kto-ma-narok'] },
+    leave: { motherWeeks: 34, motherPay: 75, fatherWeeks: 2, fatherPay: 75, sharedWeeks: 128, sharedPay: 41, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.employment.gov.sk/sk/rodina-socialna-pomoc/podpora-rodinam-detmi/penazna-pomoc/rodicovsky-prispevok/', 'https://www.podnikajte.sk/socialne-a-zdravotne-odvody/materske-v-roku-2026', 'https://www.podnikajte.sk/socialne-a-zdravotne-odvody/otcovske-v-roku-2027-narok-vyska', 'https://www.podnikajte.sk/socialne-a-zdravotne-odvody/davky-prispevky-pre-rodicov-2027-sumy-podmienky-naroku'], fatherReserved: 28 },
+    sick: { pay: 52, waitDays: 0, employerWeeks: 2, maxWeeks: 52, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 63.5, ageWomen: 63.5, floor: 188.5, minFull: 503.4, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://static.slov-lex.sk/pdf/SK/ZZ/2025/365/ZZ_2025_365_20260101.pdf', 'https://static.slov-lex.sk/static/SK/ZZ/2013/417/20260101.html', 'https://www.podnikajte.sk/osobne-financie/minimalny-dochodok-2027', 'https://static.slov-lex.sk/pdf/SK/ZZ/2026/309/ZZ_2026_309_20270101.pdf', 'https://www.startitup.sk/stat-zverejnil-nove-minimalne-dochodky-na-rok-2027-zisti-kolko-dostanes-po-30-ci-40-rokoch-prace/'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['govPay', 'govAllow', 'pres', 'wages', 'spouse', 'flSteady', 'flVat', 'flSro', 'next', 'sick', 'help', 'helpSelf', 'energy', 'benOut', 'notIncl'],
     benefits: ['help'],
     P, HELP, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

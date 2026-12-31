@@ -469,7 +469,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Grundsicherungsgeld', single: P.gs.single, couple: 1012, couple2: 1809, housing: 'separate', housingSingle: 449, from: '2027-01', src: ['https://www.gesetze-im-internet.de/sgb_12/anlage.html', 'https://www.gesetze-im-internet.de/sgb_2/__19.html', 'https://www.gesetze-im-internet.de/sgb_2/__72.html', 'https://www.berlin.de/jobcenter-mitte/geld/weitere-leistungen/bdu_uebersicht_richtwerte.pdf', 'https://www.bundesregierung.de/breg-de/aktuelles/nullrunde-buergergeld-2383676'] },
+    unemployment: { name: 'Arbeitslosengeld', rate: 60, base: 'net', rateLater: null, laterFrom: null, min: null, max: 2900, atMedian: 1747, months: 12, needMonths: 12, needWithin: 30, from: '2027-01', src: ['https://www.arbeitsagentur.de/arbeitslos-arbeit-finden/arbeitslosengeld/finanzielle-hilfen/arbeitslosengeld-anspruch-hoehe-dauer', 'https://www.finanz.de/news/artikel-10553/', 'https://www.gesetze-im-internet.de/estg/__32a.html', 'https://www.finanz.de/news/alg-hoechstbetrag-2027-erhoehung-10951/'] },
+    child: { name: 'Kindergeld', one: P.kg, two: 2 * P.kg, tested: false, until: 18, from: '2027-01', src: ['https://www.gesetze-im-internet.de/estg/__66.html', 'https://www.echo24.de/welt/kindergeld-2027-im-januar-gibt-es-nur-259-euro-statt-267-euro-wann-das-geld-nachkommen-soll-zr-94650468.html'] },
+    leave: { motherWeeks: 14, motherPay: 64, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 52, sharedPay: 40, from: '2026-01', src: ['https://www.gesetze-im-internet.de/muschg_2018/__3.html', 'https://www.gesetze-im-internet.de/muschg_2018/__20.html', 'https://www.gesetze-im-internet.de/beeg/__2.html', 'https://www.gesetze-im-internet.de/beeg/__4.html'], fatherReserved: 9 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 6, maxWeeks: 78, from: '2026-01', src: ['https://www.gesetze-im-internet.de/entgfg/__3.html', 'https://www.gesetze-im-internet.de/sgb_5/__47.html', 'https://www.gesetze-im-internet.de/sgb_5/__48.html'] },
+    pension: { ageMen: 66.33, ageWomen: 66.33, floor: P.gs.single, minFull: null, from: '2027-01', src: ['https://www.gesetze-im-internet.de/sgb_6/__235.html', 'https://www.gesetze-im-internet.de/sgb_12/anlage.html', 'https://www.berlin.de/jobcenter-mitte/geld/weitere-leistungen/bdu_uebersicht_richtwerte.pdf'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['unemployment.max', 'unemployment.atMedian'],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: REGIONS, sizes: [], rents: RENTS, minRoles: MIN_ROLES, factors: [12, 13], factorDigits: 0, vatStandard: 19,
     benefits: ['ben'],

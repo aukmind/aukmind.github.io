@@ -544,4 +544,41 @@ window.TAX_STRINGS = {
     nl: `Er wordt geen steun meegeteld. De welzijnskaart van de staat (300 baht per maand voor boodschappen, plus hulp voor vervoer en rekeningen) is enkel voor wie tot 100.000 baht per jaar verdient, zo'n 8.300 baht per maand. Dat is minder dan een voltijds minimumloon. De kindertoelage is 600 baht per maand per kind jonger dan 6. Ze was voor gezinnen met hoogstens 100.000 baht per jaar per persoon. In juli 2026 besliste de nationale kinderraad om ze vanaf oktober 2026 voor elk kind te betalen, maar we vonden geen beslissing van de regering. Geldt de grens nog, dan verliest een gezin van vier met twee kleine kinderen 1.200 baht per maand bij een gezinsloon van ongeveer 33.300 baht.`,
     fr: `Aucune aide n'est comptée. La carte d'aide sociale (300 bahts par mois pour les courses, plus une aide au transport et aux factures) est réservée à ceux qui gagnent jusqu'à 100 000 bahts par an, environ 8 300 bahts par mois. C'est moins qu'un salaire minimum à temps plein. L'allocation pour enfant est de 600 bahts par mois et par enfant de moins de 6 ans. Elle était réservée aux foyers avec au plus 100 000 bahts par an et par personne. En juillet 2026, le conseil national de l'enfance a accepté de la verser pour chaque enfant dès octobre 2026, mais nous n'avons trouvé aucune décision du gouvernement. Si le plafond vaut toujours, une famille de quatre avec deux petits enfants perd 1 200 bahts par mois à un salaire du foyer d'environ 33 300 bahts.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Thailand has no minimum income in cash. A state welfare card gives each adult with up to 100,000 baht a year 300 baht a month to spend in listed shops, plus help with transport, electricity and gas.`,
+    nl: `Thailand heeft geen minimuminkomen in geld. Een welzijnskaart geeft elke volwassene met hoogstens 100.000 baht per jaar 300 baht per maand om uit te geven in erkende winkels, plus hulp voor vervoer, stroom en gas.`,
+    fr: `La Thaïlande n'a pas de revenu minimum en argent. Une carte sociale donne à chaque adulte gagnant jusqu'à 100 000 bahts par an 300 bahts par mois à dépenser dans des magasins agréés, plus une aide pour le transport, l'électricité et le gaz.`,
+  },
+  'social.unemployment': {
+    en: `For a dismissal, 60% of the insured wage (at most 17,500 baht) for up to 180 days a year. Someone who resigns gets 30% for at most 90 days.`,
+    nl: `Bij ontslag 60% van het verzekerde loon (hoogstens 17.500 baht), tot 180 dagen per jaar. Wie zelf ontslag neemt, krijgt 30% gedurende hoogstens 90 dagen.`,
+    fr: `En cas de licenciement, 60 % du salaire assuré (17 500 bahts au plus), jusqu'à 180 jours par an. En cas de démission, 30 % pendant 90 jours au plus.`,
+  },
+  'social.child': {
+    en: `Paid only until age 6, so the child of 8 adds nothing. 1,000 baht comes from social security for any insured parent, 600 baht from a grant for families with up to 100,000 baht a year per person. Opening that grant to every child was agreed by the child board in July 2026, but we found no cabinet decision.`,
+    nl: `Enkel tot 6 jaar, dus het kind van 8 levert niets op. 1.000 baht komt van de sociale zekerheid voor elke verzekerde ouder, 600 baht van een toelage voor gezinnen met hoogstens 100.000 baht per jaar per persoon. De kinderraad wilde die toelage in juli 2026 voor elk kind openen, maar we vonden geen regeringsbeslissing.`,
+    fr: `Versé seulement jusqu'à 6 ans, donc l'enfant de 8 ans n'ajoute rien. 1 000 bahts viennent de la sécurité sociale pour tout parent assuré, 600 bahts d'une aide aux familles ayant jusqu'à 100 000 bahts par an et par personne. Le conseil de l'enfance a voulu l'ouvrir à tous en juillet 2026, mais nous n'avons pas trouvé de décision du gouvernement.`,
+  },
+  'social.leave': {
+    en: `The mother has 120 days: the employer pays 60 days in full and social security adds 50% of the insured wage for 90 days. 88% is the average of both together. The father has 15 days, paid by the employer.`,
+    nl: `De moeder heeft 120 dagen: de werkgever betaalt 60 dagen volledig en de sociale zekerheid voegt 90 dagen lang 50% van het verzekerde loon toe. 88% is het gemiddelde van beide samen. De vader heeft 15 dagen, betaald door de werkgever.`,
+    fr: `La mère a 120 jours : l'employeur paie 60 jours en entier et la sécurité sociale ajoute 50 % du salaire assuré pendant 90 jours. 88 % est la moyenne des deux ensemble. Le père a 15 jours, payés par l'employeur.`,
+  },
+  'social.sick': {
+    en: `The employer pays 30 working days a year in full. After that social security pays 50% of the insured wage, at most 8,750 baht a month, for 90 days per illness and 180 days a year.`,
+    nl: `De werkgever betaalt 30 werkdagen per jaar volledig. Daarna betaalt de sociale zekerheid 50% van het verzekerde loon, hoogstens 8.750 baht per maand, 90 dagen per ziekte en 180 dagen per jaar.`,
+    fr: `L'employeur paie 30 jours ouvrables par an en entier. Ensuite la sécurité sociale verse 50 % du salaire assuré, 8 750 bahts par mois au plus, pendant 90 jours par maladie et 180 jours par an.`,
+  },
+  'social.pension': {
+    en: `55 is the age for the social security pension, after 15 years of contributions. The floor is the old age allowance from age 60: 600 baht, rising by age to 1,000 baht at 90.`,
+    nl: `55 is de leeftijd voor het pensioen van de sociale zekerheid, na 15 jaar bijdragen. De bodem is de ouderdomstoelage vanaf 60: 600 baht, oplopend met de leeftijd tot 1.000 baht op 90.`,
+    fr: `55 ans est l'âge de la pension de la sécurité sociale, après 15 ans de cotisations. Le plancher est l'allocation de vieillesse dès 60 ans : 600 bahts, jusqu'à 1 000 bahts à 90 ans.`,
+  },
+  'social.health': {
+    en: `Every citizen is covered: employees through social security, others through the tax-funded scheme with a fee of 30 baht at most per visit. Care is free at the hospital where you are registered.`,
+    nl: `Elke burger is gedekt: werknemers via de sociale zekerheid, anderen via het stelsel uit belastingen met hoogstens 30 baht per bezoek. Zorg is gratis in het ziekenhuis waar je ingeschreven bent.`,
+    fr: `Chaque citoyen est couvert : les salariés par la sécurité sociale, les autres par le régime financé par l'impôt, avec 30 bahts au plus par visite. Les soins sont gratuits à l'hôpital où l'on est inscrit.`,
+  },
 };

@@ -767,4 +767,41 @@ window.TAX_STRINGS = {
   'src.famRule': { en: `Cleiss: Andorran benefits (2024)`, nl: `Cleiss: Andorrese uitkeringen (2024)`, fr: `Cleiss : prestations andorranes (2024)` },
   'src.famIncome': { en: `Family benefit rules of 2009`, nl: `Regels gezinsbijslag van 2009`, fr: `Règles de l'allocation de 2009` },
   'tip.benWithout': { en: `What the household would get if you earned nothing`, nl: `Wat het gezin zou krijgen als jij niets verdiende`, fr: `Ce que le foyer toucherait si vous ne gagniez rien` },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `There is no fixed minimum income. Social services decide case by case on temporary help, for people below a threshold equal to the minimum wage (€1,641.47 for one person). Rent aid is a separate scheme.`,
+    nl: `Er is geen vast minimuminkomen. De sociale diensten beslissen per geval over tijdelijke hulp, voor wie onder een drempel zit die gelijk is aan het minimumloon (€ 1.641,47 voor één persoon). Huursteun is een aparte regeling.`,
+    fr: `Il n'y a pas de revenu minimum fixe. Les services sociaux décident au cas par cas d'une aide temporaire, pour les personnes sous un seuil égal au salaire minimum (1 641,47 € pour une personne). L'aide au loyer est un dispositif à part.`,
+  },
+  'social.unemployment': {
+    en: `Not an insurance: a social benefit equal to the minimum wage, only if the household's income is below a threshold. In 2025 just 31 requests were accepted. It can last 3 months longer for people over 50 or with dependants. The 72% is only true at the median wage.`,
+    nl: `Geen verzekering, maar een sociale uitkering gelijk aan het minimumloon, alleen als het gezinsinkomen onder een drempel ligt. In 2025 werden maar 31 aanvragen goedgekeurd. Voor 50-plussers of wie personen ten laste heeft, kan het 3 maanden langer duren. De 72% klopt alleen bij het mediaanloon.`,
+    fr: `Ce n'est pas une assurance mais une aide sociale égale au salaire minimum, seulement si le revenu du foyer est sous un seuil. En 2025, 31 demandes seulement ont été acceptées. Elle peut durer 3 mois de plus après 50 ans ou avec des personnes à charge. Les 72 % ne valent qu'au salaire médian.`,
+  },
+  'social.child': {
+    en: `10% of the minimum wage per child, only if the household earns less than a threshold: €3,611 a month for a couple with one young child, €4,432 with two. Needs 7 years of residence. Runs to 25 for students.`,
+    nl: `10% van het minimumloon per kind, alleen als het gezin minder verdient dan een drempel: € 3.611 per maand voor een koppel met één jong kind, € 4.432 met twee. Je moet er 7 jaar wonen. Loopt tot 25 voor studenten.`,
+    fr: `10 % du salaire minimum par enfant, seulement si le foyer gagne moins qu'un seuil : 3 611 € par mois pour un couple avec un jeune enfant, 4 432 € avec deux. Il faut 7 ans de résidence. Jusqu'à 25 ans pour les étudiants.`,
+  },
+  'social.leave': {
+    en: `The father's leave is 10 weeks for children born in 2027, up from 6 in 2026. It grows every year until it equals the mother's 20 weeks in 2030.`,
+    nl: `Het verlof van de vader is 10 weken voor kinderen geboren in 2027, tegen 6 in 2026. Het groeit elk jaar tot het in 2030 gelijk is aan de 20 weken van de moeder.`,
+    fr: `Le congé du père est de 10 semaines pour les enfants nés en 2027, contre 6 en 2026. Il augmente chaque année pour égaler en 2030 les 20 semaines de la mère.`,
+  },
+  'social.sick': {
+    en: `Social security pays 53% from the fourth day and 66% from day 31. It pays for 12 months, which can be extended up to 3 years.`,
+    nl: `De sociale zekerheid betaalt 53% vanaf de vierde dag en 66% vanaf dag 31. Ze betaalt 12 maanden, te verlengen tot 3 jaar.`,
+    fr: `La sécurité sociale verse 53 % dès le quatrième jour et 66 % à partir du 31e jour. Elle paie 12 mois, prolongeables jusqu'à 3 ans.`,
+  },
+  'social.pension': {
+    en: `The floor is the solidarity pension: it tops up your income to the minimum wage, so only someone with no other income gets it in full. It takes 10 years of residence and depends on your means and those of close family. An ordinary pension takes 15 years of contributions.`,
+    nl: `De bodem is het solidariteitspensioen: het vult je inkomen aan tot het minimumloon, dus alleen wie geen ander inkomen heeft, krijgt het volledig. Je moet er 10 jaar wonen en het hangt af van je middelen en die van naaste familie. Een gewoon pensioen vraagt 15 jaar bijdragen.`,
+    fr: `Le plancher est la pension de solidarité : elle complète le revenu jusqu'au salaire minimum, donc seule une personne sans autre revenu la touche en entier. Il faut 10 ans de résidence et elle dépend de vos moyens et de ceux de la famille proche. Une pension ordinaire demande 15 ans de cotisations.`,
+  },
+  'social.health': {
+    en: `Workers and their families are covered by the CASS, which pays back 75% of outpatient care and 90% of hospital costs; the patient or a private top-up pays the rest.`,
+    nl: `Werkenden en hun gezin zijn verzekerd bij de CASS, die 75% van zorg buiten het ziekenhuis en 90% van ziekenhuiskosten terugbetaalt; de patiënt of een aanvullende verzekering betaalt de rest.`,
+    fr: `Les travailleurs et leur famille sont couverts par la CASS, qui rembourse 75 % des soins ambulatoires et 90 % des frais d'hôpital ; le patient ou une complémentaire paie le reste.`,
+  },
 };

@@ -1322,4 +1322,41 @@ window.TAX_STRINGS = {
     nl: `Niet meegerekend: geld dat vóór belasting van het loon gaat, echte kosten opgeven in plaats van de standaardaftrek, de nieuwe aftrek voor fooien en overuren, de werkloosheidsbijdrage van de staat voor de werkgever (SUTA), en steun voor huur, kinderopvang en bijstand. Zie "Wat niet is meegerekend".`,
     fr: `Omis : les sommes retenues avant impôt, la déclaration des vrais frais à la place de la déduction forfaitaire, les nouvelles déductions pour pourboires et heures supplémentaires, la taxe chômage d'État de l'employeur (SUTA), et les aides au loyer, à la garde d'enfants et l'aide sociale en argent. Voir « Ce qui n'est pas inclus ».`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Los Angeles County: there is no national scheme, and adults who can work get this county aid for at most 9 months in 12. Food aid (SNAP) comes on top, up to $306 a month for one person; the family amount is CalWORKs, a different scheme.`,
+    nl: `Los Angeles County: er is geen nationale regeling, en wie kan werken krijgt deze hulp van de county hoogstens 9 maanden op 12. Voedselhulp (SNAP) komt erbovenop, tot $306 per maand voor één persoon; het gezinsbedrag is CalWORKs, een andere regeling.`,
+    fr: `Comté de Los Angeles : il n'existe pas de régime national, et un adulte apte au travail reçoit cette aide du comté au plus 9 mois sur 12. L'aide alimentaire (SNAP) s'y ajoute, jusqu'à 306 $ par mois pour une personne ; le montant familial relève de CalWORKs, un autre régime.`,
+  },
+  'social.unemployment': {
+    en: `California; every state sets its own rules. The cap of $450 a week is reached well below the median wage, and the work test is an amount earned ($1,300 in one quarter), not a number of months.`,
+    nl: `Californië; elke staat heeft eigen regels. Het maximum van $450 per week is al ver onder het mediane loon bereikt, en de voorwaarde is een verdiend bedrag ($1.300 in één kwartaal), geen aantal maanden.`,
+    fr: `Californie ; chaque État a ses règles. Le plafond de 450 $ par semaine est atteint bien en dessous du salaire médian, et la condition porte sur un montant gagné (1 300 $ en un trimestre), pas sur un nombre de mois.`,
+  },
+  'social.child': {
+    en: `There is no monthly child benefit. The tax credit of up to $2,200 per child mostly lowers income tax; only the part paid out in cash, once a year after the tax return, is counted here.`,
+    nl: `Er is geen maandelijkse kinderbijslag. Het belastingkrediet tot $2.200 per kind verlaagt vooral de inkomstenbelasting; hier telt alleen het deel dat in geld wordt uitbetaald, één keer per jaar na de aangifte.`,
+    fr: `Il n'y a pas d'allocation familiale mensuelle. Le crédit d'impôt, jusqu'à 2 200 $ par enfant, réduit surtout l'impôt ; seule la part versée en argent, une fois par an après la déclaration, est comptée ici.`,
+  },
+  'social.leave': {
+    en: `California; federal law gives no paid leave and most states have none. The mother gets disability pay for about 4 weeks before and 6 after the birth, the first week unpaid; then each parent has 8 weeks of their own, which cannot be transferred.`,
+    nl: `Californië; federaal is er geen betaald verlof en de meeste staten hebben er geen. De moeder krijgt een uitkering voor ongeveer 4 weken voor en 6 weken na de bevalling, de eerste week onbetaald; daarna heeft elke ouder 8 eigen weken, die niet overdraagbaar zijn.`,
+    fr: `Californie ; la loi fédérale ne prévoit aucun congé payé et la plupart des États n'en ont pas. La mère est indemnisée environ 4 semaines avant et 6 après la naissance, la première n'étant pas payée ; ensuite chaque parent a 8 semaines à lui, non transférables.`,
+  },
+  'social.sick': {
+    en: `California; there is no federal right to sick pay. The employer owes 5 paid sick days a year, which cover the 7 unpaid waiting days of the state insurance; after that the state pays 90% at the median wage, for up to 52 weeks.`,
+    nl: `Californië; federaal is er geen recht op loon bij ziekte. De werkgever betaalt 5 ziektedagen per jaar, die de 7 onbetaalde wachtdagen van de staatsverzekering opvangen; daarna betaalt de staat 90% bij een mediaan loon, tot 52 weken.`,
+    fr: `Californie ; aucun droit fédéral au salaire en cas de maladie. L'employeur doit 5 jours payés par an, qui couvrent les 7 jours de carence de l'assurance de l'État ; ensuite l'État verse 90 % au salaire médian, pendant 52 semaines au plus.`,
+  },
+  'social.pension': {
+    en: `Full pension at 67 for people born in 1960 or later; a reduced one from 62. The floor is SSI with the California supplement ($1,029 federal), from 65 and only with under $2,000 of savings; it is higher than the special minimum pension after 30 years of work.`,
+    nl: `Volledig pensioen op 67 voor wie in 1960 of later geboren is; verlaagd vanaf 62. De bodem is SSI met het Californische supplement ($1.029 federaal), vanaf 65 en alleen met minder dan $2.000 spaargeld; die is hoger dan het speciale minimumpensioen na 30 jaar werk.`,
+    fr: `Pension complète à 67 ans pour les personnes nées en 1960 ou après ; réduite dès 62 ans. Le plancher est le SSI avec le supplément californien (1 029 $ fédéraux), dès 65 ans et avec moins de 2 000 $ d'épargne ; il dépasse la pension minimale spéciale après 30 ans de travail.`,
+  },
+  'social.health': {
+    en: `Most workers are insured through their employer, people over 65 through Medicare and people on low incomes through Medicaid; patients usually pay part of each bill, and some people have no cover.`,
+    nl: `De meeste werknemers zijn verzekerd via hun werkgever, 65-plussers via Medicare en mensen met een laag inkomen via Medicaid; patiënten betalen meestal een deel van elke rekening, en sommigen zijn niet verzekerd.`,
+    fr: `La plupart des salariés sont assurés par leur employeur, les plus de 65 ans par Medicare et les personnes à bas revenu par Medicaid ; le patient paie en général une part de chaque facture, et certains n'ont aucune couverture.`,
+  },
 };

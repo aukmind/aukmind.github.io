@@ -476,7 +476,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return out;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Jobseeker\'s Allowance', single: 1144, couple: 1903.2, couple2: 2457.87, housing: 'separate', housingSingle: P.hap.rent.single[0], from: '2027-01', src: ['https://www.gov.ie/en/department-of-social-protection/services/jobseekers-allowance/', 'https://www.gov.ie/en/department-of-social-protection/services/basic-supplementary-welfare-allowance/', 'https://www.citizensinformationboard.ie/downloads/benefits_and_taxes/benefits_and_taxes_booklet_2026.pdf', 'https://www.citizensinformation.ie/en/housing/renting-a-home/help-with-renting/housing-assistance-payment/', 'https://www.citizensinformation.ie/en/social-welfare/social-welfare-payments/unemployed-people/jobseekers-allowance/', 'https://www.gov.ie/en/department-of-social-protection/publications/budget-2027/'] },
+    unemployment: { name: 'Jobseeker\'s Pay-Related Benefit', rate: 60, base: 'gross', rateLater: 55, laterFrom: 4, min: 541.67, max: 1950, atMedian: 1950, months: 9, needMonths: 24, needWithin: null, from: '2026-01', src: ['https://www.gov.ie/en/department-of-social-protection/services/jobseekers-pay-related-benefit/', 'https://www.citizensinformationboard.ie/downloads/benefits_and_taxes/benefits_and_taxes_booklet_2026.pdf'] },
+    child: { name: 'Child Benefit', one: 140, two: 280, tested: false, until: 16, from: '2026-01', src: ['https://www.gov.ie/en/department-of-social-protection/services/child-benefit/', 'https://www.citizensinformation.ie/en/social-welfare/social-welfare-payments/social-welfare-payments-to-families-and-children/child-benefit/'] },
+    leave: { motherWeeks: 26, motherPay: 41, fatherWeeks: 2, fatherPay: 41, sharedWeeks: 18, sharedPay: 41, from: '2027-01', src: ['https://www.gov.ie/en/department-of-social-protection/services/maternity-benefit/', 'https://www.gov.ie/en/department-of-social-protection/services/parents-benefit/', 'https://www.citizensinformation.ie/en/social-welfare/social-welfare-payments/social-welfare-payments-to-families-and-children/paternity-benefit/', 'https://www.citizensinformationboard.ie/downloads/benefits_and_taxes/benefits_and_taxes_booklet_2026.pdf', 'https://www.gov.ie/en/department-of-social-protection/publications/budget-2027/'], fatherReserved: 11 },
+    sick: { pay: 43, waitDays: 0, employerWeeks: 1, maxWeeks: 104, from: '2027-01', src: ['https://www.citizensinformation.ie/en/employment/employment-rights-and-conditions/leave-and-holidays/sick-leave/', 'https://www.gov.ie/en/department-of-social-protection/services/illness-benefit/', 'https://www.citizensinformation.ie/en/social-welfare/social-welfare-payments/disability-and-illness/disability-benefit/', 'https://www.gov.ie/en/department-of-social-protection/publications/budget-2027/'] },
+    pension: { ageMen: 66, ageWomen: 66, floor: 1291.33, minFull: 1340.3, from: '2027-01', src: ['https://www.gov.ie/en/department-of-social-protection/services/state-pension-non-contributory/', 'https://www.gov.ie/en/department-of-social-protection/services/state-pension-contributory/', 'https://www.citizensinformationboard.ie/downloads/benefits_and_taxes/benefits_and_taxes_booklet_2026.pdf', 'https://www.gov.ie/en/department-of-social-protection/publications/budget-2027/'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => { const f = d => d && { ofp: 52 * d.ofp, wfp: 52 * d.wfp, fuel: d.fuel }; return { wfp: r.tax && r.tax.det && [f(r.tax.det), f(r.tax.det.wo), 1, { ofp: 'One-Parent Family Payment', wfp: 'Working Family Payment', fuel: 'Fuel Allowance' }] }; },
     GAPS: ['benOut', 'wfpHours', 'wfpAssess', 'ofp', 'hap', 'care', 'otherHelp', 'self', 'selfWfp', 'ministerPension', 'cabinetReturn', 'tdRate', 'prsiSteady', 'autoEnrol', 'wages', 'publicCos', 'budget2027', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

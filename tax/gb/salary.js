@@ -497,7 +497,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Universal Credit', single: P.uc.single, couple: P.uc.couple, couple2: 1274.85, housing: 'separate', housingSingle: P.lha.mid[0] * 52 / 12, from: '2026-04', src: ['https://www.gov.uk/universal-credit/what-youll-get', 'https://www.gov.uk/government/publications/benefit-and-pension-rates-2026-to-2027/proposed-benefit-and-pension-rates-2026-to-2027', 'https://assets.publishing.service.gov.uk/media/697b8034f8f4a746d9572f47/2026-27_LHA_TABLES.xlsx'] },
+    unemployment: { name: 'New Style Jobseeker\'s Allowance', rate: 12, base: 'flat', rateLater: null, laterFrom: null, min: 414.05, max: 414.05, atMedian: 414.05, months: 6, needMonths: 6, needWithin: 24, from: '2026-04', src: ['https://www.gov.uk/jobseekers-allowance', 'https://www.gov.uk/guidance/new-style-jobseekers-allowance', 'https://www.legislation.gov.uk/ukpga/1995/18/section/2'] },
+    child: { name: 'Child Benefit', one: P.cb.first * 52 / 12, two: 194.78, tested: true, until: 16, from: '2026-04', src: ['https://www.gov.uk/child-benefit/what-youll-get', 'https://www.gov.uk/child-benefit/eligibility', 'https://www.gov.uk/child-benefit-tax-charge'] },
+    leave: { motherWeeks: 39, motherPay: 34, fatherWeeks: 2, fatherPay: 24, sharedWeeks: 0, sharedPay: 0, from: '2026-04', src: ['https://www.gov.uk/maternity-pay-leave/pay', 'https://www.gov.uk/maternity-pay-leave/leave', 'https://www.gov.uk/paternity-pay-leave/pay', 'https://www.gov.uk/shared-parental-leave-and-pay/what-youll-get'], fatherReserved: 2 },
+    sick: { pay: 15, waitDays: 0, employerWeeks: 28, maxWeeks: 28, from: '2026-04', src: ['https://www.gov.uk/statutory-sick-pay/what-youll-get', 'https://www.gov.uk/employers-sick-pay/entitlement'] },
+    pension: { ageMen: 66, ageWomen: 66, floor: 1031.33, minFull: 1045.63, from: '2026-04', src: ['https://www.gov.uk/pension-credit/what-youll-get', 'https://www.gov.uk/new-state-pension/what-youll-get', 'https://www.gov.uk/government/publications/state-pension-age-timetable/state-pension-age-timetable'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES,
     benParts: r => ({ uc: r.tax && r.tax.ucDet && [r.tax.ucDet, r.tax.ucWo, 12, { uc: 'Universal Credit', scp: 'Scottish Child Payment', ctr: 'Council Tax Reduction' }] }),
     GAPS: ['sole', 'ltd', 'ltdOut', 'ucOutOfWork', 'ucSimple', 'ucRent', 'ucFloor', 'ctr', 'childcare', 'otherHelp', 'ma', 'employer', 'nlwHours', 'ashe', 'mpPension', 'exchequerPension', 'ministerClaimed', 'networkRail', 'next', 'notIncl'],

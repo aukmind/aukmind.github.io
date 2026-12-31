@@ -1079,4 +1079,41 @@ window.TAX_STRINGS = {
     nl: (z, max, min) => `Een ouder die kinderen alleen opvoedt, heeft ${max} extra vrij van belasting, maar alleen met minstens ${min} netto-inkomen uit werk per jaar. Daaronder is er niets. De verhoging die deze grens overschrijdt, geeft je alles in één keer. Omdat je nog geen belasting betaalt, krijg je de waarde ervan uitbetaald.`,
     fr: (z, max, min) => `Un parent qui élève seul ses enfants a ${max} de plus sans impôt, mais seulement avec au moins ${min} de revenu net du travail par an. En dessous, il n'y a rien. La hausse qui franchit cette ligne donne tout d'un coup et, comme vous ne devez pas encore d'impôt, sa valeur vous est versée.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The amount has to cover rent too. Flanders adds a rent premium of up to €188 or €207 a month, but only after 4 years on the waiting list for social housing. Child benefit comes on top.`,
+    nl: `Het bedrag moet ook de huur dekken. Vlaanderen geeft een huurpremie tot € 188 of € 207 per maand, maar pas na 4 jaar op de wachtlijst voor een sociale woning. De kinderbijslag komt erbovenop.`,
+    fr: `Le montant doit aussi couvrir le loyer. La Flandre ajoute une prime au loyer de 188 ou 207 € par mois au maximum, mais seulement après 4 ans sur la liste d'attente d'un logement social. Les allocations familiales s'y ajoutent.`,
+  },
+  'social.unemployment': {
+    en: `New rules since March 2026: benefits stop after 24 months at most. The second year is a flat amount, €1,495.78 a month for someone living alone. Amounts are before tax and for a person living alone.`,
+    nl: `Nieuwe regels sinds maart 2026: de uitkering stopt na hoogstens 24 maanden. Het tweede jaar is een vast bedrag, € 1.495,78 per maand voor wie alleen woont. De bedragen zijn bruto en gelden voor een alleenwonende.`,
+    fr: `Nouvelles règles depuis mars 2026 : les allocations s'arrêtent après 24 mois au plus. La deuxième année est un montant fixe, 1 495,78 € par mois pour une personne isolée. Les montants sont bruts et valent pour une personne isolée.`,
+  },
+  'social.child': {
+    en: `Flanders. Every child gets the base amount; €38.53 per child is a supplement for a yearly taxable household income under €49,023.71, so a couple earning a bit more gets €190.66. A child of 8 was born before 2019 and still follows the old, lower scale. Two children born since 2019 would get €458.38. Paid longer while studying. The yearly school bonus is not counted.`,
+    nl: `Vlaanderen. Elk kind krijgt het basisbedrag; € 38,53 per kind is een toeslag bij een belastbaar gezinsinkomen onder € 49.023,71 per jaar; wie iets meer verdient krijgt € 190,66. Een kind van 8 is geboren voor 2019 en volgt nog de oude, lagere bedragen. Twee kinderen geboren sinds 2019 zouden € 458,38 krijgen. Loopt langer door bij studies. De jaarlijkse schoolbonus telt niet mee.`,
+    fr: `Flandre. Chaque enfant reçoit le montant de base ; 38,53 € par enfant est un supplément pour un revenu imposable du ménage sous 49 023,71 € par an ; un couple qui gagne un peu plus reçoit 190,66 €. Un enfant de 8 ans est né avant 2019 et suit encore l'ancien barème, plus bas. Deux enfants nés depuis 2019 recevraient 458,38 €. Versé plus longtemps en cas d'études. La prime scolaire annuelle n'est pas comptée.`,
+  },
+  'social.leave': {
+    en: `Parental leave is 4 months for each parent and can't be passed on, so 35 weeks only if both take it. It pays a flat €1,080.08 a month before tax (€1,840.08 for a single parent). It can be used until the child is 12.`,
+    nl: `Ouderschapsverlof is 4 maanden per ouder en niet overdraagbaar, dus 35 weken alleen als beide ouders het opnemen. Het betaalt een vast bedrag van € 1.080,08 bruto per maand (€ 1.840,08 voor een alleenstaande ouder). Het kan tot het kind 12 is.`,
+    fr: `Le congé parental est de 4 mois par parent et ne se transfère pas : 35 semaines seulement si les deux le prennent. Il paie un montant fixe de 1 080,08 € brut par mois (1 840,08 € pour un parent isolé). Il peut être pris jusqu'aux 12 ans de l'enfant.`,
+  },
+  'social.sick': {
+    en: `Full pay for the first month applies to office workers. Manual workers get 100% for 7 days, then about 86%. After that the health fund pays 60% up to a ceiling, for a year, then a disability benefit that can last until pension.`,
+    nl: `Het volle loon in de eerste maand geldt voor bedienden. Arbeiders krijgen 7 dagen 100%, daarna ongeveer 86%. Daarna betaalt het ziekenfonds een jaar lang 60% tot een plafond, en dan een invaliditeitsuitkering die tot het pensioen kan duren.`,
+    fr: `Le salaire complet du premier mois vaut pour les employés. Les ouvriers ont 100% pendant 7 jours, puis environ 86%. Ensuite la mutuelle paie 60% jusqu'à un plafond pendant un an, puis une indemnité d'invalidité qui peut durer jusqu'à la pension.`,
+  },
+  'social.pension': {
+    en: `The age becomes 67 for people born from 1964. The floor (IGO) is means-tested. The minimum pension is for a full career of 45 years, before tax.`,
+    nl: `De leeftijd wordt 67 voor wie vanaf 1964 geboren is. De ondergrens (IGO) hangt af van je middelen. Het minimumpensioen geldt voor een volledige loopbaan van 45 jaar, bruto.`,
+    fr: `L'âge passe à 67 ans pour les personnes nées à partir de 1964. Le minimum (GRAPA) dépend des ressources. La pension minimum vaut pour une carrière complète de 45 ans, en brut.`,
+  },
+  'social.health': {
+    en: `Nearly everyone is covered through a health fund; the patient pays part of each visit, medicine and hospital stay, with a yearly limit on the total.`,
+    nl: `Bijna iedereen is gedekt via een ziekenfonds; de patiënt betaalt een deel van elk bezoek, geneesmiddel en ziekenhuisverblijf, met een jaarlijkse grens op het totaal.`,
+    fr: `Presque tout le monde est couvert par une mutualité ; le patient paie une part de chaque visite, médicament et séjour à l'hôpital, avec un plafond annuel.`,
+  },
 };

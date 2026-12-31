@@ -651,4 +651,41 @@ window.TAX_STRINGS = {
     nl: `Extra's van een officieel statuut van laag inkomen, de gezinsbijslag van de staat, aftrekbare kosten, belastingvoordelen voor gepensioneerden en de risicobijdrage van € 0,36 per maand van de werkgever tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
     fr: `Les avantages liés au statut officiel de bas revenu, l'allocation familiale de l'État, les frais déductibles, les avantages des retraités et la taxe de risque de 0,36 € par mois de l'employeur ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `€207 for the first person and €145 for each other one. A separate housing benefit pays real rent and heating costs within limits, so there is no fixed amount, and it is often worth more than the GMI itself.`,
+    nl: `€ 207 voor de eerste persoon en € 145 voor elke andere. Een aparte woontoelage betaalt echte huur- en stookkosten binnen grenzen. Er is dus geen vast bedrag, en ze is vaak meer waard dan het GMI zelf.`,
+    fr: `207 € pour la première personne et 145 € pour chaque autre. Une allocation logement distincte paie le loyer et le chauffage réels dans certaines limites. Il n'y a donc pas de montant fixe, et elle vaut souvent plus que le GMI.`,
+  },
+  'social.unemployment': {
+    en: `50% is for 1 to 9 years of work, up to 65% from 30 years. It falls every two months: to three quarters, then half, then 45% of the first amount. If you quit yourself, it starts two months later.`,
+    nl: `50% geldt voor 1 tot 9 jaar werk, tot 65% vanaf 30 jaar. Het daalt om de twee maanden: tot drie vierde, dan de helft, dan 45% van het eerste bedrag. Wie zelf ontslag neemt, krijgt het twee maanden later.`,
+    fr: `50 % valent pour 1 à 9 ans de travail, jusqu'à 65 % dès 30 ans. Baisse tous les deux mois : aux trois quarts, puis à la moitié, puis à 45 % du premier montant. En cas de démission, il commence deux mois plus tard.`,
+  },
+  'social.child': {
+    en: `€25 for one child but €50 for each of two, €75 for each of three. Paid from the first birthday, and until 20 if the child is still studying.`,
+    nl: `€ 25 voor één kind, maar € 50 per kind bij twee en € 75 per kind bij drie. Betaald vanaf de eerste verjaardag, en tot 20 als het kind nog studeert.`,
+    fr: `25 € pour un enfant, mais 50 € par enfant pour deux et 75 € pour trois. Versé dès le premier anniversaire, et jusqu'à 20 ans si l'enfant étudie encore.`,
+  },
+  'social.leave': {
+    en: `Maternity leave is 16 weeks, 18 if you saw a doctor before week 12 of the pregnancy. Of the shared weeks, two months are reserved for each parent. The state adds €298 a month until the child is 18 months, not counted here. You can also choose a longer leave, 19 months in all, at 43.75%.`,
+    nl: `Het moederschapsverlof is 16 weken, 18 als je voor week 12 van de zwangerschap bij een arts was. Van de gedeelde weken zijn er twee maanden per ouder voorbehouden. De staat geeft er € 298 per maand bij tot het kind 18 maanden is, hier niet meegeteld. Je kan ook langer kiezen, 19 maanden in totaal, aan 43,75%.`,
+    fr: `Le congé maternité dure 16 semaines, 18 si le suivi médical a commencé avant la 12e semaine. Sur les semaines partagées, deux mois sont réservés à chaque parent. L'État ajoute 298 € par mois jusqu'aux 18 mois de l'enfant, non comptés ici. On peut aussi choisir plus long, 19 mois en tout, à 43,75 %.`,
+  },
+  'social.sick': {
+    en: `The first day is unpaid. The employer pays 75% on days 2 and 3 and 80% until day 9, then the state pays 80%. Doctors can extend it to 52 weeks.`,
+    nl: `De eerste dag is onbetaald. De werkgever betaalt 75% op dag 2 en 3 en 80% tot dag 9, daarna betaalt de staat 80%. Artsen kunnen het verlengen tot 52 weken.`,
+    fr: `Le premier jour n'est pas payé. L'employeur paie 75 % les jours 2 et 3 et 80 % jusqu'au 9e jour, puis l'État paie 80 %. Les médecins peuvent prolonger jusqu'à 52 semaines.`,
+  },
+  'social.pension': {
+    en: `A pension needs 20 years of contributions; without them you only get the €207 state benefit. The minimum after a career is for 40 years; with 20 years it is €283.20.`,
+    nl: `Voor een pensioen zijn 20 jaar bijdragen nodig; zonder krijg je alleen de staatsuitkering van € 207. Het minimum na een loopbaan geldt voor 40 jaar; met 20 jaar is het € 283,20.`,
+    fr: `Une pension demande 20 ans de cotisations ; sans elles, on ne reçoit que l'allocation d'État de 207 €. Le minimum après une carrière vaut pour 40 ans ; avec 20 ans, il est de 283,20 €.`,
+  },
+  'social.health': {
+    en: `All residents are covered. You pay small fees: €2 for a family doctor, €4 for a specialist, €10 a day in hospital.`,
+    nl: `Alle inwoners zijn gedekt. Je betaalt kleine bedragen: € 2 voor de huisarts, € 4 voor een specialist, € 10 per dag in het ziekenhuis.`,
+    fr: `Tous les résidents sont couverts. On paie de petites sommes : 2 € chez le généraliste, 4 € chez un spécialiste, 10 € par jour à l'hôpital.`,
+  },
 };

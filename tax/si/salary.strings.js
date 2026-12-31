@@ -1046,4 +1046,41 @@ window.TAX_STRINGS = {
     nl: `Schoolmaaltijden, studiebeurzen, belastingvoordelen voor studenten en mensen met een handicap, toeslag voor dienstjaren, en maaltijd- en reisgeld tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
     fr: `Les repas scolaires, les bourses, les avantages des étudiants et des personnes handicapées, la prime d'ancienneté, et les indemnités de repas et de transport ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Most of the child benefit counts as income, so it is mostly inside the family amount, not on top. Rent help is the maximum for one person renting privately in the Ljubljana region: 85% of a recognised rent of 8 per m² for 30 m².`,
+    nl: `De kinderbijslag telt grotendeels als inkomen en zit dus vooral in het gezinsbedrag, niet erbovenop. De huurhulp is het maximum voor één persoon met een private huur in de regio Ljubljana: 85% van een erkende huur van 8 per m² voor 30 m².`,
+    fr: `L'allocation familiale compte en grande partie comme revenu : elle est surtout dans le montant familial, pas en plus. L'aide au loyer est le maximum pour une personne en location privée dans la région de Ljubljana : 85 % d'un loyer reconnu de 8 par m² pour 30 m².`,
+  },
+  'social.unemployment': {
+    en: `Taxable. The cap also falls: from 130% of the minimum wage to 110% from month 4. With 15 years of insurance it lasts 9 months, with 25 years 12.`,
+    nl: `Belastbaar. Ook het maximum daalt: van 130% van het minimumloon naar 110% vanaf maand 4. Met 15 verzekeringsjaren duurt het 9 maanden, met 25 jaar 12.`,
+    fr: `Imposable. Le plafond baisse aussi : de 130 % du salaire minimum à 110 % dès le 4e mois. Avec 15 ans d'assurance, elle dure 9 mois, avec 25 ans 12.`,
+  },
+  'social.child': {
+    en: `Eight income steps, from 147.69 to 25.70 for a first child, and nothing above 1,328.28 per person a month. Two children give more than double because the income is shared by more people.`,
+    nl: `Acht inkomensschijven, van 147,69 tot 25,70 voor een eerste kind, en niets boven 1.328,28 per persoon per maand. Twee kinderen geven meer dan het dubbele, omdat het inkomen over meer mensen wordt verdeeld.`,
+    fr: `Huit tranches de revenu, de 147,69 à 25,70 pour un premier enfant, et rien au-delà de 1 328,28 par personne et par mois. Deux enfants donnent plus du double, car le revenu est partagé entre plus de personnes.`,
+  },
+  'social.leave': {
+    en: `Parental leave is 160 days for each parent. 60 of them are reserved for each and 100 can be passed on. Father and parental pay stop at 2.5 times the average wage.`,
+    nl: `Het ouderschapsverlof is 160 dagen per ouder. Daarvan zijn er 60 per ouder voorbehouden en 100 overdraagbaar. De uitkering voor vader en ouderschapsverlof stopt bij 2,5 keer het gemiddelde loon.`,
+    fr: `Le congé parental est de 160 jours par parent, dont 60 réservés à chacun et 100 cessibles. L'indemnité du père et du congé parental s'arrête à 2,5 fois le salaire moyen.`,
+  },
+  'social.sick': {
+    en: `80% for the first 90 days, then 90%. An injury outside work pays 10 points less. The employer pays the first 30 working days, and there is no time limit.`,
+    nl: `80% de eerste 90 dagen, daarna 90%. Een letsel buiten het werk betaalt 10 punten minder. De werkgever betaalt de eerste 30 werkdagen, en er is geen tijdslimiet.`,
+    fr: `80 % les 90 premiers jours, puis 90 %. Une blessure hors travail paie 10 points de moins. L'employeur paie les 30 premiers jours ouvrables, et il n'y a pas de limite de durée.`,
+  },
+  'social.pension': {
+    en: `With 40 years of work you can retire at 60. The floor is social assistance plus an old-age supplement (varstveni dodatek), only for people with almost no savings. The guaranteed pension needs a full career.`,
+    nl: `Met 40 jaar werk kan je op 60 met pensioen. De ondergrens is bijstand plus een ouderentoeslag (varstveni dodatek), alleen voor wie bijna geen spaargeld heeft. Het gegarandeerde pensioen vraagt een volledige loopbaan.`,
+    fr: `Avec 40 ans de travail, on peut partir à 60 ans. Le plancher est l'aide sociale plus un supplément (varstveni dodatek), réservé à qui n'a presque pas d'épargne. La pension garantie demande une carrière complète.`,
+  },
+  'social.health': {
+    en: `Every resident is insured and workers pay a fixed 39.36 a month on top of contributions; doctor and hospital are free, common medicines cost 30% or 90% of the price.`,
+    nl: `Elke inwoner is verzekerd en werkenden betalen een vast bedrag van 39,36 per maand boven op de bijdragen; arts en ziekenhuis zijn gratis, gewone geneesmiddelen kosten 30% of 90% van de prijs.`,
+    fr: `Tout résident est assuré et les travailleurs paient un forfait de 39,36 par mois en plus des cotisations ; médecin et hôpital sont gratuits, les médicaments courants coûtent 30 % ou 90 % du prix.`,
+  },
 };

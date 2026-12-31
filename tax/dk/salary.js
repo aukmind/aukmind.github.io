@@ -432,7 +432,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ].filter(z => z && (z.k === 'topup' || z.band[1] > topup));
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'kontanthjælp', single: 14507, couple: 26682, couple2: 32626, housing: 'separate', housingSingle: 1216, from: '2027-01', src: ['https://www.borger.dk/arbejde-dagpenge-ferie/Dagpenge-kontanthjaelp-og-sygedagpenge/Kontanthjaelp/kontanthjaelp', 'https://minberegner.dk/boligstoette', 'https://danskelove.dk/aktivloven/16', 'https://danskelove.dk/aktivloven/17', 'https://danskelove.dk/aktivloven/18', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'dagpenge', rate: 90, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 26761, atMedian: 26761, months: 24, needMonths: 12, needWithin: 36, from: '2027-01', src: ['https://www.a-kasser.dk/materiale/dagpenge/satser-2027.pdf', 'https://a-kasser.dk/dagpengeret/', 'https://www.ase.dk/faa-svar/dagpenge/optjening', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'børne- og ungeydelse', one: 1444, two: 2580, tested: true, until: 18, from: '2027-01', src: ['https://www.borger.dk/familie-og-boern/Familieydelser-oversigt/Boerne-ungeydelse'] },
+    leave: { motherWeeks: 14, motherPay: 53, fatherWeeks: 2, fatherPay: 53, sharedWeeks: 36, sharedPay: 53, from: '2027-01', src: ['https://www.danskindustri.dk/vi-radgiver-dig/personale/nyhedsarkiver---personaleforhold/nyheder-personalejura/2026/12/satser-for-sygedagpenge-g-dage-m.m.-2027', 'https://www.borger.dk/familie-og-boern/barsel-oversigt/barsel-loenmodtagere-ny-orlovsmodel', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 11 },
+    sick: { pay: 53, waitDays: 0, employerWeeks: 4, maxWeeks: 26, from: '2027-01', src: ['https://www.danskindustri.dk/vi-radgiver-dig/personale/nyhedsarkiver---personaleforhold/nyheder-personalejura/2026/12/satser-for-sygedagpenge-g-dage-m.m.-2027', 'https://www.borger.dk/arbejde-dagpenge-ferie/dagpenge-kontanthjaelp-og-sygedagpenge/sygedagpenge/sygedagpenge-hvis-du-er-loenmodtager', 'https://danskelove.dk/sygedagpengeloven/24', 'https://danskelove.dk/funktion%C3%A6rloven/5'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 16672, minFull: null, from: '2027-01', src: ['https://www.borger.dk/pension-og-efterloen/Folkepension-oversigt/Folkepension-aeldrecheck', 'https://www.borger.dk/pension-og-efterloen/Folkepension-oversigt/naar-du-er-paa-folkepension', 'https://www.borger.dk/pension-og-efterloen/folkepension-oversigt/foer-du-gaar-paa-folkepension', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS,
     benParts: r => { const f = d => d && { ...d, ka: d.ka - d.kaTax }; return { ben: r.ben && r.ben.now && [f(r.ben.now), f(r.ben.wo), 1, { ka: t('ben.ka'), boli: t('ben.boli'), care: t('ben.care') }] }; },
     GAPS: ['y2027', 'flBarsel', 'flVso', 'flCover', 'polAm', 'mpOld', 'minNew', 'nbSplit', 'orsted', 'wages', 'childAge', 'benWho', 'benRent', 'benCare', 'benKa', 'benOut', 'senior', 'erFunds', 'noCheck', 'notIncl'],

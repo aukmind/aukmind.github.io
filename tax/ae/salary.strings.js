@@ -629,4 +629,41 @@ window.TAX_STRINGS = {
     nl: `De federale bijstand is niet meegeteld. Die is voor Emirati-gezinnen met een inkomen onder een grens van AED 5.000 tot 13.000 per maand voor het gezinshoofd, volgens leeftijd, plus AED 3.500 voor een echtgenote, AED 2.400 voor het eerste kind en minder voor de volgende. Het is minstens AED 800 per maand. Waarschijnlijk vult ze het gezin aan tot die grens, dus daaronder kan opslag je bijna niets opleveren. We vonden die regel enkel voor Abu Dhabi uitgeschreven, en we weten niet of Nafis als inkomen telt. Daarom lieten we ze weg.`,
     fr: `L'aide sociale fédérale n'est pas comptée. Elle s'adresse aux familles émiriennes dont le revenu est sous un seuil de 5 000 à 13 000 AED par mois pour le chef de famille, selon l'âge, plus 3 500 AED pour une épouse, 2 400 AED pour le premier enfant et moins pour les suivants. Elle est d'au moins 800 AED par mois. Elle complète sans doute le revenu jusqu'à ce seuil : en dessous, une hausse pourrait donc ne presque rien vous rapporter. Nous n'avons trouvé cette règle écrite que pour Abou Dhabi, et nous ne savons pas si Nafis compte comme revenu. Nous l'avons donc laissée de côté.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `For Emirati families registered in Abu Dhabi, with a test on income and wealth, children included in the last amount. We found no rule that gives it to a single adult living alone. The federal scheme pays nothing to most jobless people of working age. Foreign workers, most of the residents, have no such help.`,
+    nl: `Voor Emiraatse gezinnen ingeschreven in Abu Dhabi, met een toets op inkomen en vermogen, kinderen inbegrepen in het laatste bedrag. We vonden geen regel die het geeft aan een alleenstaande zonder gezin. Het federale stelsel betaalt niets aan de meeste werklozen op werkende leeftijd. Buitenlandse werknemers, de meeste inwoners, hebben geen zulke hulp.`,
+    fr: `Pour les familles émiraties enregistrées à Abou Dhabi, sous condition de revenu et de patrimoine, enfants compris dans le dernier montant. Nous n'avons trouvé aucune règle qui l'accorde à un adulte seul sans famille. Le régime fédéral ne verse rien à la plupart des sans-emploi en âge de travailler. Les travailleurs étrangers, la majorité des habitants, n'ont pas cette aide.`,
+  },
+  'social.unemployment': {
+    en: `60% of the basic salary, without allowances. The ceiling is AED 20,000 for a basic salary above AED 16,000. Foreign workers are insured in the same way. The amount shown is for the AED 6,000 minimum wage of citizens, as no average is published.`,
+    nl: `60% van het basisloon, zonder toelagen. Het plafond is AED 20.000 voor een basisloon boven AED 16.000. Buitenlandse werknemers zijn op dezelfde manier verzekerd. Het bedrag geldt voor het minimumloon van burgers, AED 6.000, omdat er geen gemiddelde gepubliceerd is.`,
+    fr: `60 % du salaire de base, sans les primes. Le plafond est de 20 000 AED pour un salaire de base au-dessus de 16 000 AED. Les travailleurs étrangers sont assurés de la même façon. Le montant vaut pour le salaire minimum des citoyens, 6 000 AED, faute de moyenne publiée.`,
+  },
+  'social.child': {
+    en: `For citizens working in the private sector on up to AED 50,000 a month. Low-income citizen families can instead get federal support that counts AED 2,400 for the first child and AED 1,600 for the second. Foreign workers get no child benefit.`,
+    nl: `Voor burgers die in de privésector werken en tot AED 50.000 per maand verdienen. Burgergezinnen met een laag inkomen kunnen in plaats daarvan federale steun krijgen die AED 2.400 rekent voor het eerste kind en AED 1.600 voor het tweede. Buitenlandse werknemers krijgen geen kinderbijslag.`,
+    fr: `Pour les citoyens du secteur privé gagnant jusqu'à 50 000 AED par mois. Les familles de citoyens à bas revenu peuvent recevoir à la place une aide fédérale qui compte 2 400 AED pour le premier enfant et 1 600 AED pour le deuxième. Les travailleurs étrangers n'ont pas d'allocations familiales.`,
+  },
+  'social.leave': {
+    en: `Private sector, same for foreigners: 45 days in full and 15 days at half pay. The shared weeks are 5 working days for each parent, not transferable. Federal government mothers get 90 days in full.`,
+    nl: `Privésector, hetzelfde voor buitenlanders: 45 dagen volledig en 15 dagen half betaald. De gedeelde weken zijn 5 werkdagen voor elke ouder, niet overdraagbaar. Moeders bij de federale overheid krijgen 90 dagen volledig betaald.`,
+    fr: `Secteur privé, pareil pour les étrangers : 45 jours payés en entier et 15 jours à moitié. Les semaines partagées sont 5 jours ouvrables pour chaque parent, non transférables. Les mères de la fonction publique fédérale ont 90 jours payés en entier.`,
+  },
+  'social.sick': {
+    en: `Private sector, same for foreigners: 15 days in full, then 30 days at half pay, per year. The employer owes nothing during the trial period.`,
+    nl: `Privésector, hetzelfde voor buitenlanders: 15 dagen volledig, daarna 30 dagen half betaald, per jaar. Tijdens de proefperiode is de werkgever niets verschuldigd.`,
+    fr: `Secteur privé, pareil pour les étrangers : 15 jours payés en entier, puis 30 jours à moitié, par an. Pendant la période d'essai, l'employeur ne doit rien.`,
+  },
+  'social.pension': {
+    en: `Citizens only. The pension needs 15 years of contributions. The floor is the means-tested help of Abu Dhabi. Foreign workers get no pension, only a lump sum when they leave their job.`,
+    nl: `Enkel voor burgers. Het pensioen vraagt 15 jaar bijdragen. De bodem is de steun van Abu Dhabi, met inkomenstoets. Buitenlandse werknemers krijgen geen pensioen, enkel een eenmalig bedrag als ze hun baan verlaten.`,
+    fr: `Réservé aux citoyens. La pension exige 15 ans de cotisations. Le plancher est l'aide d'Abou Dhabi, sous condition de revenu. Les travailleurs étrangers n'ont pas de pension, seulement une somme unique à la fin de leur emploi.`,
+  },
+  'social.health': {
+    en: `Citizens are treated in public hospitals at the state's expense. Foreign workers rely on private insurance that the employer must provide, and pay part of each visit.`,
+    nl: `Burgers worden in openbare ziekenhuizen verzorgd op kosten van de staat. Buitenlandse werknemers hebben een private verzekering die de werkgever moet geven, en betalen een deel van elk bezoek.`,
+    fr: `Les citoyens sont soignés dans les hôpitaux publics aux frais de l'État. Les travailleurs étrangers ont une assurance privée que l'employeur doit fournir, et paient une part de chaque visite.`,
+  },
 };

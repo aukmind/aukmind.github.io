@@ -915,4 +915,41 @@ window.TAX_STRINGS = {
     nl: `Ziekteverzekering, andere verzekeringen, belasting op spaargeld en bezit, extra kosten en grensarbeiders vallen weg. Zie "Wat niet is meegerekend".`,
     fr: `L'assurance maladie, les autres assurances, l'impôt sur l'épargne et les biens, les frais en plus et les frontaliers sont omis. Voir « Ce qui n'est pas inclus ».`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Only the basic amount for living costs. Reasonable rent and health insurance are paid on top, with no fixed rent limit. Child allowances count as income, so the family amount already includes them.`,
+    nl: `Alleen het basisbedrag voor levensonderhoud. Een redelijke huur en de ziekteverzekering komen erbovenop, zonder vaste huurgrens. Kinderbijslag telt als inkomen, dus die zit al in het gezinsbedrag.`,
+    fr: `Seulement le montant de base pour vivre. Un loyer raisonnable et l'assurance maladie s'ajoutent, sans limite de loyer fixe. Les allocations familiales comptent comme revenu, donc le montant familial les comprend déjà.`,
+  },
+  'social.unemployment': {
+    en: `80% for someone with children. Pay above CHF 10,500 a month doesn't count. Payment starts after 10 working days for a median wage without children. It lasts 260 working days, or 400 from age 50.`,
+    nl: `80% voor wie kinderen heeft. Loon boven CHF 10.500 per maand telt niet mee. De uitkering begint na 10 werkdagen bij een mediaan loon zonder kinderen. Ze duurt 260 werkdagen, of 400 vanaf 50 jaar.`,
+    fr: `80 % pour qui a des enfants. Le salaire au-delà de 10 500 CHF par mois ne compte pas. Le versement commence après 10 jours ouvrables pour un salaire médian sans enfants. Il dure 260 jours ouvrables, ou 400 dès 50 ans.`,
+  },
+  'social.child': {
+    en: `CHF 360 per child from age 10, and also for twins or for three or more children. Each birth also gives CHF 2,520 once (CHF 3,070 per child for twins).`,
+    nl: `CHF 360 per kind vanaf 10 jaar, en ook bij een tweeling of bij drie of meer kinderen. Elke geboorte geeft ook één keer CHF 2.520 (CHF 3.070 per kind bij een tweeling).`,
+    fr: `360 CHF par enfant dès 10 ans, et aussi pour des jumeaux ou à partir de trois enfants. Chaque naissance donne aussi 2 520 CHF une fois (3 070 CHF par enfant pour des jumeaux).`,
+  },
+  'social.leave': {
+    en: `Paid parental leave is new since 2026: 2 months for each parent, not transferable, at the full wage up to CHF 4,980 a month (67% of a median wage). Each parent can take 2 more months unpaid.`,
+    nl: `Betaald ouderschapsverlof is nieuw sinds 2026: 2 maanden per ouder, niet overdraagbaar, aan het volle loon tot CHF 4.980 per maand (67% van een mediaan loon). Elke ouder kan nog 2 maanden onbetaald nemen.`,
+    fr: `Le congé parental payé est nouveau depuis 2026 : 2 mois par parent, non transférables, au salaire entier jusqu'à 4 980 CHF par mois (67% d'un salaire médian). Chaque parent peut prendre 2 mois de plus sans salaire.`,
+  },
+  'social.sick': {
+    en: `Every employee is insured for at least 80% of the wage, for 720 days within 900. The insurance starts on the 2nd day after falling ill, and until then the employer pays. An employer can agree to pay longer first.`,
+    nl: `Elke werknemer is verzekerd voor minstens 80% van het loon, 720 dagen binnen 900. De verzekering begint op de 2e dag na het ziek worden, en tot dan betaalt de werkgever. Een werkgever kan afspreken om eerst langer te betalen.`,
+    fr: `Chaque salarié est assuré pour au moins 80 % du salaire, 720 jours sur 900. L'assurance commence le 2e jour après le début de la maladie, et jusque-là l'employeur paie. Un employeur peut convenir de payer plus longtemps d'abord.`,
+  },
+  'social.pension': {
+    en: `The floor is the living costs in the means-tested supplement (EL). Rent and its charges up to about CHF 1,067 a month come on top. The minimum pension is lower, but it is paid 13 times a year. Most employees also have a company pension.`,
+    nl: `De bodem is het bedrag voor levensonderhoud in de aanvulling met inkomenstoets (EL). Huur en kosten tot ongeveer CHF 1.067 per maand komen erbovenop. Het minimumpensioen is lager, maar wordt 13 keer per jaar betaald. De meeste werknemers hebben ook een bedrijfspensioen.`,
+    fr: `Le plancher est le montant pour vivre du complément sous condition de ressources (EL). Le loyer et ses charges jusqu'à environ 1 067 CHF par mois s'ajoutent. La rente minimale est plus basse, mais versée 13 fois par an. La plupart des salariés ont aussi une pension d'entreprise.`,
+  },
+  'social.health': {
+    en: `Every resident must have health insurance, and the employer pays part of the premium. An adult pays the first CHF 500 a year, then a share of the costs. Children pay nothing.`,
+    nl: `Elke inwoner moet een ziekteverzekering hebben, en de werkgever betaalt een deel van de premie. Een volwassene betaalt de eerste CHF 500 per jaar, daarna een deel van de kosten. Kinderen betalen niets.`,
+    fr: `Chaque habitant doit avoir une assurance maladie, et l'employeur paie une partie de la prime. Un adulte paie les 500 premiers CHF par an, puis une part des coûts. Les enfants ne paient rien.`,
+  },
 };

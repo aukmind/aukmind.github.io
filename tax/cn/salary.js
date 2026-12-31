@@ -359,7 +359,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: '最低生活保障 (dibao)', single: 1510, couple: 3020, couple2: 6795, housing: 'separate', housingSingle: P.rentsub[0][2], from: '2026-07', src: ['https://mzj.beijing.gov.cn/art/2026/11/13/art_10688_3974.html', 'https://www.bjmy.gov.cn/zwgk/zcwj/202405/t20240516_419787.html', 'https://www.beijing.gov.cn/fwcj/jiage/zffw1/691d3fc5091e1a73984016b3.html'] },
+    unemployment: { name: '失业保险金 (shiye baoxianjin)', rate: 18, base: 'flat', rateLater: null, laterFrom: null, min: 2156, max: 2156, atMedian: 2156, months: 13, needMonths: 12, needWithin: null, from: '2025-09', src: ['https://www.beijing.gov.cn/zhengce/zhengcefagui/202509/t20250926_4211356.html', 'https://www.beijing.gov.cn/gongkai/zfxxgk/zc/gz/202112/W020211218433629356535.pdf'] },
+    child: { name: '育儿补贴 (yu\'er butie)', one: 0, two: 0, tested: false, until: 3, from: '2025-01', src: ['https://www.gov.cn/zhengce/202507/content_7034139.htm'] },
+    leave: { motherWeeks: 22.6, motherPay: 100, fatherWeeks: 2.1, fatherPay: 100, sharedWeeks: 6, sharedPay: 100, from: '2021-11', src: ['https://www.bjnews.com.cn/detail/163870267514634.html', 'https://www.chinanews.com.cn/gn/2021/11-26/9616727.shtml'], fatherReserved: 5.1 },
+    sick: { pay: 17, waitDays: 0, employerWeeks: 104, maxWeeks: 104, from: '2026-07', src: ['https://www.fadada.com/article/Basics-015829', 'https://www.gov.cn/zhengce/2022-08/31/content_5711269.htm'] },
+    pension: { ageMen: 60.4, ageWomen: 50.7, floor: 1888, minFull: null, from: '2027-01', src: ['https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm', 'https://mzj.beijing.gov.cn/art/2026/11/13/art_10688_3974.html', 'https://www.bjmy.gov.cn/zwgk/zcwj/202405/t20240516_419787.html', 'https://www.bjnews.com.cn/detail/1753330136129012.html'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['leave.motherPay', 'leave.sharedPay'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: (r, s) => ({ ben: r.b && r.b.aid && [r.b.aid, r.b.aidWo, 12, { total: programOf(s) === 'rentsub' ? t('ben.rentsub') : t('ben.dibao') }] }),
     GAPS: ['check', 'halfYear', 'inj', 'child', 'rent', 'flBase', 'flVat', 'flAssess', 'flHf', 'aid', 'dibao', 'rentsub', 'leaders', 'cmcc', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

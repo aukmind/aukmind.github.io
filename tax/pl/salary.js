@@ -458,7 +458,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return out.filter(Boolean).sort((a, b) => a.band[0] - b.band[0]);
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'zasiłek okresowy', single: 505, couple: 823, couple2: 1646, housing: 'separate', housingSingle: null, from: '2025-01', src: ['https://www.gov.pl/web/rodzina/zasilek-okresowy', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'zasiłek dla bezrobotnych', rate: 24, base: 'flat', rateLater: 18, laterFrom: 4, min: null, max: null, atMedian: 1783.9, months: 6, needMonths: 12, needWithin: 18, from: '2026-06', src: ['https://zielonalinia.gov.pl/zasilek-dla-bezrobotnych-wysokosc-swiadczenia-od-czerwca-2026-r/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'świadczenie wychowawcze (800 plus)', one: P.b800, two: 2 * P.b800, tested: false, until: 18, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 20, motherPay: 86, fatherWeeks: 2, fatherPay: 86, sharedWeeks: 41, sharedPay: 60, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://api.sejm.gov.pl/eli/acts/DU/2026/854/text.pdf'], fatherReserved: 11 },
+    sick: { pay: 69, waitDays: 0, employerWeeks: 4.7, maxWeeks: 26, from: '2026-01', src: ['https://api.sejm.gov.pl/eli/acts/DU/2026/854/text.pdf', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 60, floor: 1229, minFull: 1978.49, from: '2026-03', src: ['https://www.zus.pl/baza-wiedzy/skladki-wskazniki-odsetki/wskazniki/emerytury-i-renty', 'https://www.gov.pl/web/rodzina/zasilek-staly', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'PLN', nextStep: 500,
     regions: [], sizes: [], minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 23,

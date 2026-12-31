@@ -686,4 +686,41 @@ window.TAX_STRINGS = {
     nl: `De verzekering tegen arbeidsongevallen, de kinderbijslag en de andere punten onder "Niet meegerekend" blijven buiten beschouwing.`,
     fr: `L'assurance accidents du travail, les prestations familiales et les autres points de « Non inclus » sont laissés de côté.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Only for Monegasque nationals who are followed by social services; other residents of working age have no such right. The couple with two children includes €250 per child. Vouchers worth €168 a month come on top.`,
+    nl: `Alleen voor Monegasken die door de sociale dienst worden begeleid; andere inwoners op werkleeftijd hebben dit recht niet. Bij het koppel met twee kinderen zit € 250 per kind. Bonnen van € 168 per maand komen erbij.`,
+    fr: `Réservé aux Monégasques suivis par les services sociaux ; les autres résidents en âge de travailler n'y ont pas droit. Le couple avec deux enfants comprend 250 € par enfant. Des tickets services de 168 € par mois s'y ajoutent.`,
+  },
+  'social.unemployment': {
+    en: `Monaco uses the French unemployment insurance. Low wages get more than 57%, and high benefits (above about €2,777 a month) drop by up to 30% from the seventh month.`,
+    nl: `Monaco gebruikt de Franse werkloosheidsverzekering. Lage lonen krijgen meer dan 57%, en hoge uitkeringen (boven ongeveer € 2.777 per maand) dalen met hoogstens 30% vanaf de zevende maand.`,
+    fr: `Monaco applique l'assurance chômage française. Les bas salaires reçoivent plus de 57 %, et les allocations élevées (au-dessus d'environ 2 777 € par mois) baissent jusqu'à 30 % dès le septième mois.`,
+  },
+  'social.child': {
+    en: `Paid from the first child, whatever the income, and rising with age: €175.10 under 3, €262.70 from 3 to 6, €315.20 from 6 to 10, €367.80 after. It comes with the job, so the parent must work in Monaco.`,
+    nl: `Vanaf het eerste kind, ongeacht het inkomen, en stijgend met de leeftijd: € 175,10 onder 3, € 262,70 van 3 tot 6, € 315,20 van 6 tot 10, daarna € 367,80. Het hangt aan de job, dus de ouder moet in Monaco werken.`,
+    fr: `Dès le premier enfant, quel que soit le revenu, et croissantes avec l'âge : 175,10 € avant 3 ans, 262,70 € de 3 à 6 ans, 315,20 € de 6 à 10 ans, 367,80 € ensuite. Elles sont liées à l'emploi : le parent doit travailler à Monaco.`,
+  },
+  'social.leave': {
+    en: `The daily pay is based on wages up to the contribution ceiling of €10,000 a month. From the third child the mother gets 26 weeks and the father 28 days.`,
+    nl: `De daguitkering telt lonen tot het bijdrageplafond van € 10.000 per maand. Vanaf het derde kind krijgt de moeder 26 weken en de vader 28 dagen.`,
+    fr: `L'indemnité se calcule sur le salaire jusqu'au plafond de cotisation de 10 000 € par mois. Dès le troisième enfant, la mère a 26 semaines et le père 28 jours.`,
+  },
+  'social.sick': {
+    en: `Social security pays 50% from the fourth day, at most €166.67 a day, for up to 3 years with one possible extra year.`,
+    nl: `De sociale zekerheid betaalt 50% vanaf de vierde dag, hoogstens € 166,67 per dag, tot 3 jaar met één mogelijk extra jaar.`,
+    fr: `La caisse verse 50 % dès le quatrième jour, au plus 166,67 € par jour, jusqu'à 3 ans avec une année de plus possible.`,
+  },
+  'social.pension': {
+    en: `The floor is the allowance for foreign residents of 65 and over who have lived in Monaco for 5 years. Monegasques get their own allowance from the city hall from age 60; we could not find its amount. The minimum pension is a means-tested top-up after 37.5 years of work in Monaco.`,
+    nl: `Het minimum is de toelage voor buitenlandse inwoners vanaf 65 die 5 jaar in Monaco wonen. Monegasken krijgen vanaf 60 een eigen toelage van het stadhuis; het bedrag daarvan vonden we niet. Het minimumpensioen is een aanvulling volgens inkomen na 37,5 jaar werk in Monaco.`,
+    fr: `Le plancher est l'allocation des résidents étrangers de 65 ans et plus qui vivent à Monaco depuis 5 ans. Les Monégasques ont leur propre allocation, versée par la mairie dès 60 ans ; nous n'avons pas trouvé son montant. La pension minimale est un complément sous conditions de ressources après 37,5 ans de travail à Monaco.`,
+  },
+  'social.health': {
+    en: `Workers and their families are covered by the Monaco social funds, which pay back 80% of the official rate; patients with a pink card can be charged 20% more than that rate.`,
+    nl: `Werkenden en hun gezin zijn verzekerd bij de sociale kassen van Monaco, die 80% van het officiële tarief terugbetalen; patiënten met een roze kaart kunnen 20% meer dan dat tarief betalen.`,
+    fr: `Les travailleurs et leur famille sont couverts par les caisses sociales, qui remboursent 80 % du tarif officiel ; les patients à carte rose peuvent payer 20 % de plus que ce tarif.`,
+  },
 };

@@ -673,7 +673,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Ontario Works', single: 733, couple: 1136, couple2: 1250, housing: 'included', housingSingle: null, from: '2018-10', src: ['https://www.ontario.ca/document/ontario-works-policy-directives/62-basic-needs', 'https://www.ontario.ca/document/ontario-works-policy-directives/63-shelter', 'https://www.toronto.ca/wp-content/uploads/2026/10/9914-OW-Rates-2018-Updated-June-2025.pdf'] },
+    unemployment: { name: 'Employment Insurance (EI)', rate: 55, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 3245.67, atMedian: 3245.67, months: 9.2, needMonths: 4, needWithin: 12, from: '2027-01', src: ['https://www.canada.ca/en/services/benefits/ei/ei-regular-benefit/benefit-amount.html', 'https://srv129.services.gc.ca/eiregions/eng/toronto.aspx', 'https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors203-eng.html', 'https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/ei-employers/premium-reduction-program/2027-maximum-insurable-earnings.html'] },
+    child: { name: 'Canada Child Benefit / Allocation canadienne pour enfants', one: 476.02, two: 860.42, tested: true, until: 18, from: '2026-07', src: ['https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview/canada-child-benefit-we-calculate-your-ccb.html'] },
+    leave: { motherWeeks: 15, motherPay: 52.7, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 40, sharedPay: 52.7, fatherReserved: 5, from: '2027-01', src: ['https://www.canada.ca/en/services/benefits/ei/ei-maternity-parental/benefit-amount.html', 'https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors203-eng.html', 'https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/ei-employers/premium-reduction-program/2027-maximum-insurable-earnings.html'] },
+    sick: { pay: 52.7, waitDays: 0, employerWeeks: 0, maxWeeks: 26, from: '2027-01', src: ['https://www.canada.ca/en/services/benefits/ei/ei-sickness/benefit-amount.html', 'https://www.ontario.ca/document/your-guide-employment-standards-act-0/sick-leave', 'https://gazette.gc.ca/rp-pr/p2/2026/2026-10-07/html/sor-dors203-eng.html', 'https://www.canada.ca/en/employment-social-development/programs/ei/ei-list/ei-employers/premium-reduction-program/2027-maximum-insurable-earnings.html'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 2001.01, minFull: null, from: '2027-01', src: ['https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2027-quarterly-january-march.html', 'https://www.canada.ca/en/services/benefits/publicpensions/old-age-security/payments.html', 'https://www.ontario.ca/page/guaranteed-annual-income-system-payments-seniors'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     benParts: (r, s) => { const h = r.tax && r.tax.hh && r.tax.hh.ben, name = k => t(k === 'child' || k === 'credit' || k === 'social' ? `ben.${k}.${s.region}` : 'ben.' + k); return { ben: h && [h, s.household === 'joint' && s.partnerGross > 0 ? r.tax.wo.ben : null, 1, Object.fromEntries(['cgeb', 'child', 'credit', 'prime', 'solid', 'shelter', 'assist', 'social'].filter(k => h[k] > .5 || (r.tax.wo.ben || h)[k] > .5).map(k => [k, name(k)]))] }; },
     GAPS: ['noCheck', 'freelance', 'payrollTax', 'nunavut', 'cwbProv', 'lowRed', 'ccbYear', 'benSimple', 'benAmounts', 'benRent', 'benAsk', 'benOut', 'next', 'minWage', 'avgWage', 'mpPension', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

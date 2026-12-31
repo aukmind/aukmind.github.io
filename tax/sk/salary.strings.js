@@ -701,4 +701,41 @@ window.TAX_STRINGS = {
     nl: `Kinderbijslag, de korting op de ziekteverzekering voor deeltijders, tarieven bij handicap en andere belastingvoordelen tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
     fr: `Les allocations familiales, la réduction santé des temps partiels, les taux handicap et les autres avantages fiscaux ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `People who take part in job schemes or find work get up to 190.40 more. The family amount includes 26.10 for each child in kindergarten or school. The housing part is a fixed amount for people who pay their rent.`,
+    nl: `Wie aan een werktraject deelneemt of werk vindt, krijgt tot 190,40 extra. In het gezinsbedrag zit 26,10 per kind op de kleuterschool of school. Het woondeel is een vast bedrag voor wie de huur betaalt.`,
+    fr: `Qui suit un parcours vers l'emploi ou trouve du travail reçoit jusqu'à 190,40 de plus. Le montant familial comprend 26,10 par enfant à la maternelle ou à l'école. La part logement est un forfait pour qui paie son loyer.`,
+  },
+  'social.unemployment': {
+    en: `Since 2026 it falls fast: 50% for 3 months, then 40%, 30% and 20% in the sixth. No tax or contributions are due on it. The amount shown is for the average wage.`,
+    nl: `Sinds 2026 daalt ze snel: 50% gedurende 3 maanden, dan 40%, 30% en 20% in de zesde. Er gaat geen belasting of bijdrage af. Het getoonde bedrag geldt voor het gemiddelde loon.`,
+    fr: `Depuis 2026, elle baisse vite : 50 % pendant 3 mois, puis 40 %, 30 % et 20 % le sixième. Ni impôt ni cotisation dessus. Le montant affiché vaut pour le salaire moyen.`,
+  },
+  'social.child': {
+    en: `Paid until school ends, at most until 26. Working parents also get a child tax bonus of up to 100 a month per child, which is not counted here.`,
+    nl: `Betaald tot het einde van de studie, hoogstens tot 26 jaar. Werkende ouders krijgen ook een belastingbonus tot 100 per maand per kind, die hier niet meetelt.`,
+    fr: `Versée jusqu'à la fin des études, au plus tard à 26 ans. Les parents qui travaillent ont aussi un bonus fiscal jusqu'à 100 par mois et par enfant, non compté ici.`,
+  },
+  'social.leave': {
+    en: `Shared weeks: 26 more weeks at 75% that only the father can take, then a parental allowance of 519.60 a month until the child is 3 (about 32% of the average wage).`,
+    nl: `Gedeelde weken: nog 26 weken aan 75% die alleen de vader kan opnemen, daarna een ouderschapsuitkering van 519,60 per maand tot het kind 3 is (ongeveer 32% van het gemiddelde loon).`,
+    fr: `Semaines partagées : encore 26 semaines à 75 % que seul le père peut prendre, puis une allocation parentale de 519,60 par mois jusqu'aux 3 ans (environ 32 % du salaire moyen).`,
+  },
+  'social.sick': {
+    en: `25% of gross for the first 3 days, then 55%. The employer pays the first 14 days. No tax or contributions are due on it.`,
+    nl: `25% van bruto de eerste 3 dagen, daarna 55%. De werkgever betaalt de eerste 14 dagen. Er gaat geen belasting of bijdrage af.`,
+    fr: `25 % du brut les 3 premiers jours, puis 55 %. L'employeur paie les 14 premiers jours. Ni impôt ni cotisation dessus.`,
+  },
+  'social.pension': {
+    en: `The age depends on the year of birth and is moving to 64; each child raised takes off half a year, up to a year and a half. The minimum pension is for 40 years of insurance (428.10 for 30 years). Without a pension there is only social assistance, plus 104.50 for housing.`,
+    nl: `De leeftijd hangt af van het geboortejaar en gaat naar 64; elk opgevoed kind scheelt een half jaar, tot anderhalf jaar. Het minimumpensioen geldt voor 40 verzekeringsjaren (428,10 voor 30 jaar). Zonder pensioen is er alleen bijstand, plus 104,50 voor wonen.`,
+    fr: `L'âge dépend de l'année de naissance et va vers 64 ans ; chaque enfant élevé retire six mois, jusqu'à un an et demi. La pension minimale vaut pour 40 ans d'assurance (428,10 pour 30 ans). Sans pension, il n'y a que l'aide sociale, plus 104,50 pour le logement.`,
+  },
+  'social.health': {
+    en: `Every resident is insured; doctor and hospital are free, an emergency visit costs up to 10, and patients pay part of some medicines.`,
+    nl: `Elke inwoner is verzekerd; arts en ziekenhuis zijn gratis, een spoedbezoek kost tot 10, en patiënten betalen een deel van sommige geneesmiddelen.`,
+    fr: `Tout résident est assuré ; médecin et hôpital sont gratuits, une visite aux urgences coûte jusqu'à 10, et les patients paient une partie de certains médicaments.`,
+  },
 };

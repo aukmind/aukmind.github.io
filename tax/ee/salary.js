@@ -269,7 +269,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'toimetulekutoetus', single: 231, couple: 415.8, couple2: 970.2, housing: 'separate', housingSingle: null, from: '2027-01', src: ['https://api.riigikogu.ee/api/files/8ec3df52-8023-4b86-80ba-8ee67baa702c/download', 'https://www.riigiteataja.ee/public-api/api/v1/akt/130122025029/blob-html', 'https://www.sm.ee/sites/default/files/documents/2025-12/Infop%C3%A4ev%20sotsiaalhoolekande%20seaduse%20muudatustest%20toimetulekutoetuse%20vaatest%209.12.2025.pdf', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'töötuskindlustushüvitis', rate: 60, base: 'gross', rateLater: 40, laterFrom: 4, min: 473, max: null, atMedian: 1093, months: 7, needMonths: 12, needWithin: 36, from: '2027-01', src: ['https://www.riigiteataja.ee/public-api/api/v1/akt/111122026007/blob-html', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'lapsetoetus', one: 80, two: 160, tested: false, until: 19, from: '2027-01', src: ['https://www.riigiteataja.ee/public-api/api/v1/akt/111072026058/blob-html', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 14.3, motherPay: 100, fatherWeeks: 4.3, fatherPay: 100, sharedWeeks: 67.9, sharedPay: 100, from: '2027-01', src: ['https://sotsiaalkindlustusamet.ee/en/family-benefits-and-allowances/family-benefits-overview/child-and-family-benefits-rates', 'https://www.riigiteataja.ee/public-api/api/v1/akt/111072026058/blob-html', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 4.3 },
+    sick: { pay: 63, waitDays: 3, employerWeeks: 0.7, maxWeeks: 26, from: '2027-01', src: ['https://tervisekassa.ee/en/people/benefits-provided-health-insurance-fund/sickness-benefit', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65.08, ageWomen: 65.08, floor: 414.1, minFull: null, from: '2027-01', src: ['https://sotsiaalkindlustusamet.ee/en/pension-and-benefits/pension-amount/pension-and-allowances-rates', 'https://news.err.ee/1609774161/estonia-s-retirement-age-to-rise-to-65-years-and-1-month-for-2027', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['unemployment.min'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['benSimple', 'benHousing', 'fieMax', 'ouPay', 'ouOut', 'ek', 'fie', 'next', 'polApr', 'pension', 'wages', 'check', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

@@ -376,7 +376,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return out.filter(z => z.band[1] >= 100);
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'għajnuna soċjali (social assistance)', single: 623.09, couple: 658.41, couple2: 729.04, housing: 'separate', housingSingle: P.hb.max[0] / 12, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'benefiċċju għad-diżimpjieg', rate: 60, base: 'gross', rateLater: 50, laterFrom: 5, min: 1039.35, max: 1818.86, atMedian: 1040, months: 6, needMonths: 12, needWithin: null, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.myrent.mt/guides/minimum-wage-malta'] },
+    child: { name: 'allowance tat-tfal (children\'s allowance)', one: 136.93, two: 273.87, tested: true, until: 16, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 18, motherPay: 91, fatherWeeks: 2, fatherPay: 100, sharedWeeks: 16, sharedPay: 31, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.myrent.mt/guides/minimum-wage-malta'], fatherReserved: 10 },
+    sick: { pay: 60, waitDays: 0, employerWeeks: 2, maxWeeks: 78, from: '2026-01', src: ['https://legislation.mt/eli/sl/452.101/eng/pdf', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 722.76, minFull: 884.43, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://assets.kpmg.com/content/dam/kpmgsites/mt/pdf/2026/10/kpmg-malta-budget-2027-highlights.pdf.coredownload.inline.pdf'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.tax && r.tax.det && [r.tax.det, r.tax.detWo, 1, { ca: 'Children\'s Allowance', sup: 'Supplementary Allowance', hb: t('ben.hb') }] }),
     GAPS: ['y2027', 'selfMain', 'selfPart', 'soleParent', 'childRates', 'iwbBands', 'iwbSteps', 'iwbYear', 'benKids', 'benBase', 'supRates', 'hbRule', 'hbTaper', 'benOut', 'acol', 'bonuses', 'born1962', 'wages', 'govPay', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

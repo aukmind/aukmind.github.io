@@ -982,4 +982,41 @@ window.TAX_STRINGS = {
     nl: ` In de piek hier zit ook steun die je bij dezelfde opslag verliest.`,
     fr: ` Le pic compte aussi des aides que vous perdez sur la même hausse.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `From age 25, before health and care contributions (about 4%). The family amount has a part for each child; child benefit comes on top. The rent subsidy depends on income and rent; €200 is the most for a single person. A cost-of-living supplement is also paid every 3 months.`,
+    nl: `Vanaf 25 jaar, voor aftrek van bijdragen voor ziekte en zorg (ongeveer 4%). Het gezinsbedrag bevat een deel per kind; de kinderbijslag komt erbovenop. De huursubsidie hangt af van inkomen en huur; € 200 is het maximum voor een alleenstaande. Elk kwartaal komt er ook een toeslag voor de levensduurte bij.`,
+    fr: `À partir de 25 ans, avant cotisations maladie et dépendance (environ 4%). Le montant de la famille contient une part par enfant ; les allocations familiales s'y ajoutent. La subvention de loyer dépend du revenu et du loyer ; 200 € est le maximum pour une personne seule. Un complément vie chère est aussi versé chaque trimestre.`,
+  },
+  'social.unemployment': {
+    en: `85% with a dependent child. Taxable. The ceiling is 2.5 times the minimum wage and drops to 2 times after 6 months. People over 50 with a long career can get it longer.`,
+    nl: `85% met een kind ten laste. Belastbaar. Het plafond is 2,5 keer het minimumloon en zakt na 6 maanden naar 2 keer. Vijftigplussers met een lange loopbaan kunnen het langer krijgen.`,
+    fr: `85% avec un enfant à charge. Imposable. Le plafond est de 2,5 fois le salaire minimum, puis 2 fois après 6 mois. Les plus de 50 ans avec une longue carrière peuvent le toucher plus longtemps.`,
+  },
+  'social.child': {
+    en: `Raised by €46 per child in January 2027. The same for every income, with €23.81 more from age 6. Paid longer while at school. The yearly back-to-school payment is not counted.`,
+    nl: `In januari 2027 verhoogd met € 46 per kind. Voor elk inkomen gelijk, met € 23,81 extra vanaf 6 jaar. Loopt langer door voor scholieren. De jaarlijkse schooltoelage telt niet mee.`,
+    fr: `Relevée de 46 € par enfant en janvier 2027. Identique pour tous les revenus, avec 23,81 € de plus dès 6 ans. Versée plus longtemps pendant la scolarité. L'allocation de rentrée scolaire annuelle n'est pas comptée.`,
+  },
+  'social.leave': {
+    en: `Parental leave is 6 months (or 4) for each parent and can't be passed on, so 52 weeks only if both take it. It replaces full pay between €2,876.60 and €4,794.33 a month. One parent must take it right after maternity leave.`,
+    nl: `Ouderschapsverlof is 6 maanden (of 4) per ouder en niet overdraagbaar, dus 52 weken alleen als beide ouders het opnemen. Het vervangt het volledige loon tussen € 2.876,60 en € 4.794,33 per maand. Eén ouder moet het meteen na het moederschapsverlof opnemen.`,
+    fr: `Le congé parental est de 6 mois (ou 4) par parent et ne se transfère pas : 52 semaines seulement si les deux le prennent. Il remplace tout le salaire entre 2 876,60 € et 4 794,33 € par mois. Un parent doit le prendre juste après le congé de maternité.`,
+  },
+  'social.sick': {
+    en: `The employer pays until the end of the month with the 77th sick day in 18 months, so 11 to 15 weeks. Then the health fund pays, for 78 weeks in total over 2 years.`,
+    nl: `De werkgever betaalt tot het einde van de maand met de 77e ziektedag in 18 maanden, dus 11 tot 15 weken. Daarna betaalt het ziekenfonds, in totaal 78 weken over 2 jaar.`,
+    fr: `L'employeur paie jusqu'à la fin du mois du 77e jour de maladie sur 18 mois, soit 11 à 15 semaines. Ensuite la CNS paie, 78 semaines au total sur 2 ans.`,
+  },
+  'social.pension': {
+    en: `Many people retire from 60 with about 40 years of insurance. The floor is REVIS, the general minimum income, not a pension. The minimum pension is for 40 years of insurance, before tax.`,
+    nl: `Veel mensen gaan met pensioen vanaf 60 met ongeveer 40 verzekerde jaren. De ondergrens is REVIS, het algemene minimuminkomen, geen pensioen. Het minimumpensioen geldt voor 40 verzekerde jaren, bruto.`,
+    fr: `Beaucoup partent dès 60 ans avec environ 40 années d'assurance. Le minimum est le REVIS, le revenu minimum général, pas une pension. La pension minimum vaut pour 40 années d'assurance, en brut.`,
+  },
+  'social.health': {
+    en: `Workers, pensioners and their families are covered; the insurance refunds about 80% to 88% of doctor's fees, and all of it for children.`,
+    nl: `Werknemers, gepensioneerden en hun gezin zijn gedekt; de verzekering betaalt ongeveer 80% tot 88% van de dokterskosten terug, en alles voor kinderen.`,
+    fr: `Les travailleurs, les retraités et leur famille sont couverts ; l'assurance rembourse environ 80% à 88% des frais de médecin, et tout pour les enfants.`,
+  },
 };

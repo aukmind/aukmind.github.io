@@ -949,4 +949,41 @@ window.TAX_STRINGS = {
     nl: `Kleinere gezinssteun, premies met een vast tarief, aftrekbare uitgaven en meer zijn weggelaten: zie "Wat niet is meegerekend" hierboven.`,
     fr: `Les petites aides aux familles, les primes à taux fixe, les dépenses déductibles et d'autres éléments sont omis : voir « Ce qui n'est pas inclus » plus haut.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Only for households with a child, a disabled person or someone of 60 or older. Other adults can get €500 a month (SFL), but only while they follow training or a work programme, for 12 months, at most 24. A tenant family gets up to €303.33 a month more for rent.`,
+    nl: `Alleen voor gezinnen met een kind, iemand met een handicap of iemand van 60 of ouder. Andere volwassenen kunnen € 500 per maand krijgen (SFL), maar alleen zolang ze een opleiding of werktraject volgen, 12 maanden, hoogstens 24. Een gezin dat huurt krijgt tot € 303,33 per maand extra voor de huur.`,
+    fr: `Seulement pour les foyers avec un enfant, une personne handicapée ou une personne de 60 ans ou plus. Les autres adultes peuvent recevoir 500 € par mois (SFL), mais seulement pendant une formation ou un parcours vers l'emploi, 12 mois, 24 au maximum. Une famille locataire reçoit jusqu'à 303,33 € de plus par mois pour le loyer.`,
+  },
+  'social.unemployment': {
+    en: `75% counts only up to €1,456.72 of the former wage, above that it is 25%. From the 6th month the amount drops 3% every month. It lasts half the weeks worked in the last 4 years. Taxable.`,
+    nl: `De 75% geldt maar tot € 1.456,72 van het vroegere loon, daarboven is het 25%. Vanaf de 6e maand daalt het bedrag elke maand met 3%. Het duurt half zo lang als de gewerkte weken in de laatste 4 jaar. Belastbaar.`,
+    fr: `Les 75 % ne valent que jusqu'à 1 456,72 € de l'ancien salaire, au-dessus c'est 25 %. À partir du 6e mois, le montant baisse de 3 % chaque mois. La durée est la moitié des semaines travaillées sur les 4 dernières années. Imposable.`,
+  },
+  'social.child': {
+    en: `Full amount, for a family without savings or property. Every family gets at least €58.30 per child, whatever its income. From 18 to 20 the amount is about half, and only for those who study, train or look for work.`,
+    nl: `Het volle bedrag, voor een gezin zonder spaargeld of vastgoed. Elk gezin krijgt minstens € 58,30 per kind, wat het inkomen ook is. Van 18 tot 20 is het ongeveer de helft, en alleen voor wie studeert, een opleiding volgt of werk zoekt.`,
+    fr: `Montant plein, pour une famille sans épargne ni bien immobilier. Chaque famille reçoit au moins 58,30 € par enfant, quel que soit son revenu. De 18 à 20 ans, c'est environ la moitié, et seulement pour ceux qui étudient, se forment ou cherchent un emploi.`,
+  },
+  'social.leave': {
+    en: `Shared part: for a first child, 4 months at 80% (one more than in 2026) and 5 months at 30%. The 80% is only until the child is 6, the rest until 14. Three months are reserved for each parent.`,
+    nl: `Gedeeld deel: voor een eerste kind 4 maanden aan 80% (één meer dan in 2026) en 5 maanden aan 30%. De 80% geldt alleen tot het kind 6 is, de rest tot 14. Drie maanden zijn voorbehouden aan elke ouder.`,
+    fr: `Partie partagée : pour un premier enfant, 4 mois à 80 % (un de plus qu'en 2026) et 5 mois à 30 %. Les 80 % ne valent que jusqu'à 6 ans, le reste jusqu'à 14 ans. Trois mois sont réservés à chaque parent.`,
+  },
+  'social.sick': {
+    en: `This is the legal minimum: nothing for 3 days, 50% up to day 20, then 66.66%. Most employment contracts make the employer top it up.`,
+    nl: `Dit is het wettelijke minimum: niets gedurende 3 dagen, 50% tot dag 20, daarna 66,66%. De meeste arbeidscontracten verplichten de werkgever om aan te vullen.`,
+    fr: `C'est le minimum légal : rien pendant 3 jours, 50 % jusqu'au 20e jour, puis 66,66 %. La plupart des contrats de travail obligent l'employeur à compléter.`,
+  },
+  'social.pension': {
+    en: `The age is 67 years and 1 month in 2027. Both amounts are paid 13 times, spread here over 12 months. The minimum pension is only for people insured before 1996 with a low income. Those who started later have no guaranteed minimum.`,
+    nl: `De leeftijd is 67 jaar en 1 maand in 2027. Beide bedragen worden 13 keer betaald, hier gespreid over 12 maanden. Het minimumpensioen is alleen voor wie voor 1996 verzekerd was en een laag inkomen heeft. Wie later begon, heeft geen gegarandeerd minimum.`,
+    fr: `L'âge est de 67 ans et 1 mois en 2027. Les deux montants sont versés 13 fois, répartis ici sur 12 mois. La pension minimum ne vaut que pour les personnes assurées avant 1996 avec un faible revenu. Ceux qui ont commencé après n'ont pas de minimum garanti.`,
+  },
+  'social.health': {
+    en: `Every resident is covered; the family doctor and hospital are free, and a specialist or test costs up to €36.15 per prescription, more or less by region.`,
+    nl: `Elke inwoner is gedekt; huisarts en ziekenhuis zijn gratis, een specialist of onderzoek kost tot € 36,15 per voorschrift, met verschillen per regio.`,
+    fr: `Tous les résidents sont couverts ; le médecin de famille et l'hôpital sont gratuits, un spécialiste ou un examen coûte jusqu'à 36,15 € par ordonnance, avec des écarts selon la région.`,
+  },
 };

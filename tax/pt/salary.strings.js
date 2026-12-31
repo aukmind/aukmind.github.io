@@ -829,4 +829,41 @@ window.TAX_STRINGS = {
     nl: `Maaltijdvergoeding, aftrekken voor gezondheid, school en woning, en kinderen van 3 tot 6 die als ouder meetellen: zie Wat niet is meegerekend.`,
     fr: `Indemnité repas, déductions santé, école et logement, et enfants de 3 à 6 ans comptés comme plus âgés : voir Ce qui n'est pas inclus.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `New benefit that replaced the RSI on 31 December 2026: half of the reference amount IAS, plus 70% per extra adult and 50% per child. People already on the RSI move over without asking. Shown with the 2026 IAS (€537.13); the 2027 figure should bring a single person to about €278. Someone whose unemployment benefit has run out can get €429.70 for the first six months.`,
+    nl: `Nieuwe uitkering die op 31 december 2026 de RSI verving: de helft van het referentiebedrag IAS, plus 70% per extra volwassene en 50% per kind. Wie de RSI al kreeg, gaat vanzelf over. Berekend met de IAS van 2026 (€ 537,13); met het cijfer van 2027 komt een alleenstaande op ongeveer € 278. Wie geen werkloosheidsuitkering meer krijgt, kan de eerste zes maanden € 429,70 krijgen.`,
+    fr: `Nouvelle aide qui a remplacé le RSI le 31 décembre 2026 : la moitié du montant de référence IAS, plus 70 % par adulte supplémentaire et 50 % par enfant. Les bénéficiaires du RSI y passent sans demande. Calculé avec l'IAS de 2026 (537,13 €) ; celui de 2027 devrait porter une personne seule à environ 278 €. Une personne en fin de droits au chômage peut recevoir 429,70 € les six premiers mois.`,
+  },
+  'social.unemployment': {
+    en: `The benefit can never exceed 75% of the former net wage, and that is what limits it at the median wage. Not taxed. The minimum does not apply if the former net wage was lower.`,
+    nl: `De uitkering is nooit hoger dan 75% van het vroegere nettoloon, en dat is de grens bij het mediaanloon. Niet belast. Het minimum geldt niet als het vroegere nettoloon lager was.`,
+    fr: `L'allocation ne dépasse jamais 75 % de l'ancien salaire net, et c'est cette limite qui joue au salaire médian. Non imposée. Le minimum ne s'applique pas si l'ancien salaire net était plus bas.`,
+  },
+  'social.child': {
+    en: `Two children bring much more than twice one child, because income is divided by the number of children plus one. Paid up to 18, 21 or 24 for those still studying. Above the fourth income step there is nothing.`,
+    nl: `Twee kinderen geven veel meer dan het dubbele van één kind, omdat het inkomen gedeeld wordt door het aantal kinderen plus één. Loopt tot 18, 21 of 24 voor wie nog studeert. Boven de vierde inkomensschijf krijg je niets.`,
+    fr: `Deux enfants donnent bien plus que le double d'un seul, car le revenu est divisé par le nombre d'enfants plus un. Versé jusqu'à 18, 21 ou 24 ans pour ceux qui étudient. Au-dessus de la quatrième tranche de revenu, il n'y a rien.`,
+  },
+  'social.leave': {
+    en: `For leave that starts from 2027. Shared part: the rest of a 180-day leave at 100% if each parent takes at least 30 days alone, then 3 months for each parent at 40% if both take them fully (30% otherwise). Without sharing, 150 days are paid at 100%.`,
+    nl: `Voor verlof dat vanaf 2027 begint. Gedeeld deel: de rest van een verlof van 180 dagen aan 100% als elke ouder minstens 30 dagen alleen opneemt, daarna 3 maanden per ouder aan 40% als beiden ze volledig nemen (anders 30%). Zonder verdeling zijn 150 dagen aan 100% betaald.`,
+    fr: `Pour les congés qui débutent à partir de 2027. Partie partagée : le reste d'un congé de 180 jours à 100 % si chaque parent prend au moins 30 jours seul, puis 3 mois par parent à 40 % si les deux les prennent en entier (30 % sinon). Sans partage, 150 jours sont payés à 100 %.`,
+  },
+  'social.sick': {
+    en: `Nothing for 3 days, then 55% of gross in the first month. It rises to 60%, 70% after 90 days and 75% after a year. The employer pays nothing by law.`,
+    nl: `Niets gedurende 3 dagen, daarna 55% van bruto in de eerste maand. Het stijgt naar 60%, 70% na 90 dagen en 75% na een jaar. De werkgever hoeft wettelijk niets te betalen.`,
+    fr: `Rien pendant 3 jours, puis 55 % du brut le premier mois. Le taux monte à 60 %, 70 % après 90 jours et 75 % après un an. La loi n'oblige pas l'employeur à payer.`,
+  },
+  'social.pension': {
+    en: `The age is 66 years and 11 months, lower after more than 40 years of contributions. The €670 is a means-tested top-up (CSI) at its 2026 level; the government announced €720 for 2027. It also lifts the minimum pension (€439.52 in 2026, paid 14 times) for people with little else.`,
+    nl: `De leeftijd is 66 jaar en 11 maanden, lager na meer dan 40 jaar bijdragen. De € 670 is een aanvulling (CSI) die van je inkomen afhangt, op het niveau van 2026; de regering kondigde € 720 aan voor 2027. Ze trekt ook het minimumpensioen (€ 439,52 in 2026, 14 keer betaald) op voor wie weinig anders heeft.`,
+    fr: `L'âge est de 66 ans et 11 mois, moins après plus de 40 ans de cotisations. Les 670 € sont un complément sous condition de ressources (CSI), au niveau de 2026 ; le gouvernement a annoncé 720 € pour 2027. Il relève aussi la pension minimum (439,52 € en 2026, versée 14 fois) de ceux qui ont peu d'autres revenus.`,
+  },
+  'social.health': {
+    en: `Every resident is covered by the national health service and pays almost nothing, except €14 to €18 for going to the emergency room without being referred.`,
+    nl: `Elke inwoner is gedekt door de nationale gezondheidsdienst en betaalt bijna niets, behalve € 14 tot € 18 voor de spoeddienst zonder verwijzing.`,
+    fr: `Tous les résidents sont couverts par le service national de santé et ne paient presque rien, sauf 14 à 18 € aux urgences sans y être envoyés.`,
+  },
 };

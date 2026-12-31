@@ -848,4 +848,41 @@ window.TAX_STRINGS = {
     nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt. De steun volgt het loon van dit jaar, gelijk verdeeld over 12 maanden.`,
     fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est. Les aides suivent le salaire de cette année, réparti également sur 12 mois.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `From age 30, for someone who lived in Denmark for 9 of the last 10 years and worked about 2.5 years. Others get much less: 7,248 kr. per adult. Taxable. The family amount has 5,944 kr. for the children, without child benefit. Rent help is the maximum for a tenant without children. Couples get almost none.`,
+    nl: `Vanaf 30 jaar, voor wie 9 van de laatste 10 jaar in Denemarken woonde en ongeveer 2,5 jaar werkte. Anderen krijgen veel minder: 7.248 kr. per volwassene. Belastbaar. Het gezinsbedrag bevat 5.944 kr. voor de kinderen, zonder kinderbijslag. De huurhulp is het maximum voor een huurder zonder kinderen. Koppels krijgen bijna niets.`,
+    fr: `Dès 30 ans, pour qui a vécu au Danemark 9 des 10 dernières années et travaillé environ 2,5 ans. Les autres reçoivent bien moins : 7 248 kr. par adulte. Imposable. Le montant familial comprend 5 944 kr. pour les enfants, sans allocations familiales. L'aide au loyer est le maximum pour un locataire sans enfants. Les couples n'ont presque rien.`,
+  },
+  'social.unemployment': {
+    en: `Only for members of an unemployment fund (a-kasse), which you join and pay yourself. 90% is of pay after the 8% labour contribution, but the ceiling is low. From the 4th month at most 22,515 kr. The higher ceiling at the start needs 4 years of membership. Taxable.`,
+    nl: `Alleen voor leden van een werkloosheidskas (a-kasse), waar je zelf lid van wordt en voor betaalt. De 90% geldt op het loon na de arbeidsmarktbijdrage van 8%, maar het maximum is laag. Vanaf de 4e maand hoogstens 22.515 kr. Voor het hogere maximum in het begin moet je 4 jaar lid zijn. Belastbaar.`,
+    fr: `Seulement pour les membres d'une caisse de chômage (a-kasse), à laquelle on adhère et cotise soi-même. Les 90 % portent sur le salaire après la contribution de 8 %, mais le plafond est bas. Dès le 4e mois, au plus 22 515 kr. Le plafond plus élevé du début demande 4 ans d'adhésion. Imposable.`,
+  },
+  'social.child': {
+    en: `The amount falls with age: 5,478 kr. a quarter until 2 years, 4,332 kr. from 3 to 6 and 3,408 kr. from 7 to 14. It is cut only for a parent who earns over 989,100 kr. a year. Not taxed.`,
+    nl: `Het bedrag daalt met de leeftijd: 5.478 kr. per kwartaal tot 2 jaar, 4.332 kr. van 3 tot 6 en 3.408 kr. van 7 tot 14. Het daalt alleen voor een ouder die meer dan 989.100 kr. per jaar verdient. Niet belast.`,
+    fr: `Le montant baisse avec l'âge : 5 478 kr. par trimestre jusqu'à 2 ans, 4 332 kr. de 3 à 6 ans et 3 408 kr. de 7 à 14 ans. Il n'est réduit que pour un parent qui gagne plus de 989 100 kr. par an. Non imposé.`,
+  },
+  'social.leave': {
+    en: `The State pays the full wage up to 5,195 kr. a week, so 53% of a median wage. Many employers pay the full wage for part of it. Of the shared weeks, 9 are reserved for each parent. The mother has 4 weeks before the birth and 10 after.`,
+    nl: `De staat betaalt het volle loon tot 5.195 kr. per week, dus 53% van een mediaan loon. Veel werkgevers betalen een deel van de tijd het volle loon. Van de gedeelde weken zijn er 9 voorbehouden per ouder. De moeder heeft 4 weken voor de geboorte en 10 erna.`,
+    fr: `L'État paie le salaire entier jusqu'à 5 195 kr. par semaine, soit 53 % d'un salaire médian. Beaucoup d'employeurs paient le salaire entier une partie du temps. Sur les semaines partagées, 9 sont réservées à chaque parent. La mère a 4 semaines avant la naissance et 10 après.`,
+  },
+  'social.sick': {
+    en: `This is the legal minimum, at most 5,195 kr. a week. Office staff keep their full wage by law, and many others by collective agreement. The employer pays the first 30 days. After 22 more weeks the municipality decides if it goes on.`,
+    nl: `Dit is het wettelijke minimum, hoogstens 5.195 kr. per week. Bedienden houden wettelijk hun volle loon, en veel anderen via een cao. De werkgever betaalt de eerste 30 dagen. Na nog 22 weken beslist de gemeente of het doorloopt.`,
+    fr: `C'est le minimum légal, au plus 5 195 kr. par semaine. Les employés de bureau gardent leur salaire entier par la loi, et beaucoup d'autres par convention collective. L'employeur paie les 30 premiers jours. Après 22 semaines de plus, la commune décide si cela continue.`,
+  },
+  'social.pension': {
+    en: `The State pension depends on years lived in Denmark, not on contributions. This is the full amount, for 40 years. Taxable. Someone with little savings also gets up to 27,700 kr. a year. A further supplement of up to 1,656 kr. a month was agreed in December 2026, to be paid from June 2027.`,
+    nl: `Het staatspensioen hangt af van de jaren die je in Denemarken woonde, niet van bijdragen. Dit is het volle bedrag, voor 40 jaar. Belastbaar. Wie weinig spaargeld heeft, krijgt ook tot 27.700 kr. per jaar. In december 2026 is een extra toeslag tot 1.656 kr. per maand afgesproken, uit te betalen vanaf juni 2027.`,
+    fr: `La pension d'État dépend des années vécues au Danemark, pas des cotisations. C'est le montant complet, pour 40 ans. Imposable. Une personne avec peu d'épargne reçoit aussi jusqu'à 27 700 kr. par an. Un autre supplément, jusqu'à 1 656 kr. par mois, a été convenu en décembre 2026, à verser dès juin 2027.`,
+  },
+  'social.health': {
+    en: `Every resident is covered, paid by taxes. Doctor and hospital are free, medicines cost a little under 5,000 kr. a year at most.`,
+    nl: `Elke inwoner is gedekt, betaald met belastingen. Dokter en ziekenhuis zijn gratis, geneesmiddelen kosten hoogstens iets minder dan 5.000 kr. per jaar.`,
+    fr: `Chaque habitant est couvert, par les impôts. Médecin et hôpital sont gratuits, les médicaments coûtent au plus un peu moins de 5 000 kr. par an.`,
+  },
 };

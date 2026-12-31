@@ -976,4 +976,41 @@ window.TAX_STRINGS = {
     nl: `Hulp van je gemeente is niet meegerekend, want elke gemeente heeft eigen regels: een jaarlijkse toeslag voor wie lang een laag inkomen heeft, kwijtschelding van lokale belastingen, een stadspas. Vaak stopt die bij een vast inkomen, dus een kleine opslag kan je enkele honderden euro's per jaar kosten.`,
     fr: `Les aides de votre commune ne sont pas comptées, car chacune fixe ses règles : une prime annuelle pour les bas revenus de longue durée, l'exonération des taxes locales, un pass ville. Beaucoup s'arrêtent à un revenu fixe : une petite hausse peut vous coûter quelques centaines d'euros par an.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `After tax, holiday pay included. Children don't raise it: child benefit and the child budget come on top. Rent allowance is separate; €537 is the most for a single person, at the highest rent that counts (€959.71). A health allowance also comes on top.`,
+    nl: `Netto, inclusief vakantiegeld. Kinderen verhogen het niet: kinderbijslag en kindgebonden budget komen erbovenop. Huurtoeslag is apart; € 537 is het maximum voor een alleenstaande, bij de hoogste huur die meetelt (€ 959,71). Ook zorgtoeslag komt erbovenop.`,
+    fr: `Net, pécule de vacances compris. Les enfants ne l'augmentent pas : les allocations familiales et le budget enfant s'y ajoutent. L'aide au loyer est à part ; 537 € est le maximum pour une personne seule, au loyer le plus élevé pris en compte (959,71 €). Une aide pour l'assurance santé s'ajoute aussi.`,
+  },
+  'social.unemployment': {
+    en: `Before tax and without the 8% holiday pay; with it, the ceiling is about €5,159. You get one month per year worked for the first 10 years, so 5 months here; the longest is 24. The exact rule is 26 weeks of work in the last 36.`,
+    nl: `Bruto en zonder de 8% vakantiegeld; daarmee is het plafond ongeveer € 5.159. Je krijgt één maand per gewerkt jaar voor de eerste 10 jaar, dus hier 5 maanden; het langste is 24. De precieze regel is 26 weken werk in de laatste 36.`,
+    fr: `Brut et sans les 8% de pécule de vacances ; avec, le plafond est d'environ 5 159 €. On reçoit un mois par année travaillée pour les 10 premières années, donc 5 mois ici ; le maximum est de 24. La règle exacte est 26 semaines de travail sur les 36 dernières.`,
+  },
+  'social.child': {
+    en: `Child benefit is the same for everyone and paid every 3 months: €101.63 a month at age 5, €123.40 at 8. The rest is the child budget, which shrinks with income above €40,560 for a couple.`,
+    nl: `Kinderbijslag is voor iedereen gelijk en komt per kwartaal: € 101,63 per maand op 5 jaar, € 123,40 op 8 jaar. De rest is het kindgebonden budget, dat daalt met het inkomen boven € 40.560 voor een koppel.`,
+    fr: `Les allocations familiales sont les mêmes pour tous et versées chaque trimestre : 101,63 € par mois à 5 ans, 123,40 € à 8 ans. Le reste est le budget enfant, qui baisse avec le revenu au-dessus de 40 560 € pour un couple.`,
+  },
+  'social.leave': {
+    en: `The partner gets 1 week at full pay and 5 weeks at 70%. Paid parental leave is 9 weeks for each parent and can't be passed on, to take in the baby's first year. The benefits count pay up to €316.26 a day.`,
+    nl: `De partner krijgt 1 week volledig loon en 5 weken aan 70%. Betaald ouderschapsverlof is 9 weken per ouder en niet overdraagbaar, op te nemen in het eerste levensjaar. De uitkeringen tellen loon tot € 316,26 per dag.`,
+    fr: `Le partenaire a 1 semaine à plein salaire et 5 semaines à 70%. Le congé parental payé est de 9 semaines par parent, sans transfert, à prendre pendant la première année du bébé. Les indemnités comptent le salaire jusqu'à 316,26 € par jour.`,
+  },
+  'social.sick': {
+    en: `70% is the legal minimum, and at least the minimum wage in the first year. Many collective agreements pay 100% in the first year. A contract may add up to 2 unpaid days.`,
+    nl: `70% is het wettelijke minimum, en in het eerste jaar minstens het minimumloon. Veel cao's betalen het eerste jaar 100%. Een contract mag tot 2 onbetaalde wachtdagen toevoegen.`,
+    fr: `70% est le minimum légal, et au moins le salaire minimum la première année. Beaucoup de conventions paient 100% la première année. Un contrat peut ajouter jusqu'à 2 jours non payés.`,
+  },
+  'social.pension': {
+    en: `AOW, the state pension, depends on years living in the country, not on work: 2% per year, full after 50 years. Before tax, with €111.81 holiday pay included. No separate minimum exists for a full career; most workers also have a company pension.`,
+    nl: `De AOW hangt af van het aantal jaren dat je in het land woont, niet van werk: 2% per jaar, volledig na 50 jaar. Bruto, inclusief € 111,81 vakantiegeld. Er is geen apart minimum voor een volledige loopbaan; de meeste werknemers hebben ook een pensioen via het werk.`,
+    fr: `L'AOW dépend des années de résidence, pas du travail : 2% par an, complète après 50 ans. Brut, avec 111,81 € de pécule de vacances. Il n'y a pas de minimum séparé pour une carrière complète ; la plupart des salariés ont aussi une pension d'entreprise.`,
+  },
+  'social.health': {
+    en: `Everyone must buy a basic policy from a private insurer, and adults pay the first €385 of care each year themselves, except for the family doctor.`,
+    nl: `Iedereen moet een basisverzekering nemen bij een private verzekeraar, en volwassenen betalen elk jaar de eerste € 385 aan zorg zelf, behalve bij de huisarts.`,
+    fr: `Chacun doit prendre une assurance de base chez un assureur privé, et les adultes paient eux-mêmes les 385 premiers euros de soins par an, sauf chez le médecin de famille.`,
+  },
 };

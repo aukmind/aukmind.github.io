@@ -823,4 +823,41 @@ window.TAX_STRINGS = {
     nl: `De bijzondere belastingregels voor sommige groepen, enkele belastingverminderingen en een paar kleinere vormen van steun zijn weggelaten. Zie "Wat niet meegerekend is".`,
     fr: `Les règles fiscales spéciales de certains groupes, quelques réductions d'impôt et des aides plus petites sont omises. Voir « Ce qui n'est pas inclus ».`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The 2026 weekly amounts turned into months; the 2027 rates were not published yet. Two yearly bonuses add about €36 a month, not counted here. The rent help is the maximum for one person and must be asked for separately.`,
+    nl: `Weekbedragen van 2026 omgerekend naar maanden; de tarieven van 2027 waren nog niet gepubliceerd. Twee jaarlijkse bonussen geven nog ongeveer € 36 per maand, hier niet meegeteld. De huurhulp is het maximum voor één persoon en moet je apart aanvragen.`,
+    fr: `Montants hebdomadaires de 2026 convertis en mois ; ceux de 2027 n'étaient pas encore publiés. Deux primes annuelles ajoutent environ 36 € par mois, non comptés ici. L'aide au loyer est le maximum pour une personne et se demande à part.`,
+  },
+  'social.unemployment': {
+    en: `60% of basic pay for 6 weeks, 55% for the next 10 weeks, 50% for the last 10. Never less than the minimum wage. You need 50 weeks of contributions in all, 20 of them in the last two calendar years.`,
+    nl: `60% van het basisloon gedurende 6 weken, 55% de volgende 10 weken, 50% de laatste 10. Nooit minder dan het minimumloon. Je hebt in totaal 50 weken bijdragen nodig, waarvan 20 in de laatste twee kalenderjaren.`,
+    fr: `60 % du salaire de base pendant 6 semaines, 55 % les 10 suivantes, 50 % les 10 dernières. Jamais moins que le salaire minimum. Il faut 50 semaines de cotisations en tout, dont 20 dans les deux dernières années civiles.`,
+  },
+  'social.child': {
+    en: `6.5% of the gap between the family income after contributions and €30,000, plus a supplement of €910 a year per child. Richer families still get at least a fixed amount. Continues up to 21 for students, at a lower rate.`,
+    nl: `6,5% van het verschil tussen het gezinsinkomen na bijdragen en € 30.000, plus een supplement van € 910 per jaar per kind. Rijkere gezinnen krijgen nog altijd een vast bedrag. Loopt tot 21 voor studenten, aan een lager bedrag.`,
+    fr: `6,5 % de l'écart entre le revenu familial après cotisations et 30 000 €, plus un supplément de 910 € par an et par enfant. Les familles plus aisées gardent un montant fixe. Continue jusqu'à 21 ans pour les étudiants, à un taux plus bas.`,
+  },
+  'social.leave': {
+    en: `The mother gets full pay for 14 weeks, then the minimum wage (€239.85 a week in 2027) for 4 weeks. The shared part is 8 weeks for each parent, not transferable, at a flat €25.19 a working day (2026 rate), of which only 4 before the child is 4.`,
+    nl: `De moeder krijgt 14 weken haar volle loon, daarna 4 weken het minimumloon (€ 239,85 per week in 2027). Het gedeelde deel is 8 weken per ouder, niet overdraagbaar, aan een vast bedrag van € 25,19 per werkdag (tarief 2026), waarvan maar 4 voor het kind 4 is.`,
+    fr: `La mère reçoit son salaire plein pendant 14 semaines, puis le salaire minimum (239,85 € par semaine en 2027) pendant 4 semaines. La partie partagée est de 8 semaines par parent, non cessibles, à 25,19 € fixes par jour ouvrable (taux 2026), dont 4 seulement avant les 4 ans de l'enfant.`,
+  },
+  'social.sick': {
+    en: `By law the employer pays 2 weeks a year in full, more in many sectors (20 days in offices). After that there is only a flat €17.21 a day for a single person, €25.81 if you support a partner. The average assumes the legal minimum at the median wage.`,
+    nl: `Wettelijk betaalt de werkgever 2 weken per jaar volledig, in veel sectoren meer (20 dagen op kantoor). Daarna is er alleen een vast bedrag van € 17,21 per dag voor een alleenstaande, € 25,81 als je een partner onderhoudt. Het gemiddelde gaat uit van het wettelijke minimum bij het mediaanloon.`,
+    fr: `La loi impose à l'employeur 2 semaines par an à plein salaire, plus dans beaucoup de secteurs (20 jours dans les bureaux). Ensuite, il n'y a que 17,21 € fixes par jour pour une personne seule, 25,81 € avec un partenaire à charge. La moyenne suppose le minimum légal au salaire médian.`,
+  },
+  'social.pension': {
+    en: `Age 65 is for people born from 1962 on. The 2026 weekly amounts turned into months; the 2027 budget adds €10 a week, but the new rates were not published yet. The age pension depends on income and starts at 60, the minimum pension needs a full contribution record.`,
+    nl: `De leeftijd van 65 geldt voor wie vanaf 1962 geboren is. Weekbedragen van 2026 omgerekend naar maanden; de begroting van 2027 geeft € 10 per week extra, maar de nieuwe tarieven waren nog niet gepubliceerd. Het ouderdomspensioen zonder bijdragen hangt af van je inkomen en start op 60, het minimumpensioen vraagt een volledige loopbaan.`,
+    fr: `L'âge de 65 ans vaut pour les personnes nées à partir de 1962. Montants hebdomadaires de 2026 convertis en mois ; le budget 2027 ajoute 10 € par semaine, mais les nouveaux taux n'étaient pas encore publiés. La pension sans cotisations dépend des revenus et commence à 60 ans, la pension minimum demande une carrière complète.`,
+  },
+  'social.health': {
+    en: `Residents get free care at public doctors and hospitals; many also pay for private doctors.`,
+    nl: `Inwoners krijgen gratis zorg bij openbare artsen en ziekenhuizen; velen betalen daarnaast voor privéartsen.`,
+    fr: `Les résidents sont soignés gratuitement par les médecins et hôpitaux publics ; beaucoup paient aussi des médecins privés.`,
+  },
 };

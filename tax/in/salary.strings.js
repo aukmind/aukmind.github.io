@@ -726,4 +726,41 @@ window.TAX_STRINGS = {
     nl: `Rantsoenkaarten (goedkoop of gratis graan) tellen niet mee. In Maharashtra ligt de inkomensgrens rond ₹ 59.000 per jaar in steden, en ₹ 100.000 voor de saffraankleurige kaart. Dat is minder dan ₹ 8.500 per maand, ver onder een voltijds loon.`,
     fr: `Les cartes de rationnement (céréales gratuites ou à bas prix) ne sont pas comptées. Au Maharashtra, le plafond de revenu est d'environ 59 000 ₹ par an en ville, et de 100 000 ₹ pour la carte safran. C'est moins de 8 500 ₹ par mois, bien en dessous d'un salaire à temps plein.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `India has no minimum income for adults who can work. Not counted: since September 2026 Delhi's Lakshmi Yojana gives ₹2,500 a month to one woman aged 21 to 60 per family with up to ₹2.5 lakh a year, locked in a deposit until January 2027.`,
+    nl: `India heeft geen minimuminkomen voor volwassenen die kunnen werken. Niet meegeteld: sinds september 2026 geeft de Lakshmi Yojana van Delhi ₹ 2.500 per maand aan één vrouw van 21 tot 60 per gezin met hoogstens ₹ 2,5 lakh per jaar, vastgezet op een deposito tot januari 2027.`,
+    fr: `L'Inde n'a pas de revenu minimum pour les adultes capables de travailler. Non compté : depuis septembre 2026, la Lakshmi Yojana de Delhi donne 2 500 ₹ par mois à une femme de 21 à 60 ans par famille ayant jusqu'à 2,5 lakhs ₹ par an, bloqués sur un dépôt jusqu'en janvier 2027.`,
+  },
+  'social.unemployment': {
+    en: `Only for workers in the ESI state insurance (insured wage up to ₹21,000) laid off by a closure or job cuts, for 24 months in a lifetime. Other job losses give 50% for at most 90 days. The amount assumes that half of the average pay is insured wage.`,
+    nl: `Enkel voor werknemers in de staatsverzekering ESI (verzekerd loon tot ₹ 21.000) die hun baan verliezen door een sluiting of afvloeiing, samen 24 maanden in een heel leven. Bij ander baanverlies is het 50% gedurende hoogstens 90 dagen. Het bedrag gaat ervan uit dat de helft van het gemiddelde loon verzekerd is.`,
+    fr: `Seulement pour les salariés de l'assurance publique ESI (salaire assuré jusqu'à 21 000 ₹) licenciés lors d'une fermeture ou d'une suppression de postes, 24 mois au total dans une vie. Les autres pertes d'emploi donnent 50 % pendant 90 jours au plus. Le montant suppose que la moitié du salaire moyen est assurée.`,
+  },
+  'social.child': {
+    en: `India has no general child benefit. Some states and schemes pay small sums to poor families or for girls.`,
+    nl: `India heeft geen algemene kinderbijslag. Sommige staten en programma's betalen kleine bedragen aan arme gezinnen of voor meisjes.`,
+    fr: `L'Inde n'a pas d'allocations familiales générales. Certains États et programmes versent de petites sommes aux familles pauvres ou pour les filles.`,
+  },
+  'social.leave': {
+    en: `26 weeks for the first two children, 12 weeks from the third. The insured wage is paid in full, by the ESI insurance for its members, otherwise by the employer. 50% assumes that this wage is half of total pay, the legal minimum share: often it is more. The law gives private sector fathers no paid leave.`,
+    nl: `26 weken voor de eerste twee kinderen, 12 weken vanaf het derde. Het verzekerde loon wordt volledig betaald, door de verzekering ESI voor haar leden, anders door de werkgever. 50% gaat ervan uit dat dit loon de helft van de totale beloning is, het wettelijke minimum: vaak is het meer. De wet geeft vaders in de privésector geen betaald verlof.`,
+    fr: `26 semaines pour les deux premiers enfants, 12 à partir du troisième. Le salaire assuré est payé en entier, par l'assurance ESI pour ses membres, sinon par l'employeur. 50 % suppose que ce salaire est la moitié de la paie totale, la part légale minimale : c'est souvent plus. La loi ne donne aucun congé payé aux pères du secteur privé.`,
+  },
+  'social.sick': {
+    en: `This is the ESI insurance: 70% of the insured wage after 2 days, for up to 91 days a year. 33% assumes that the insured wage is half of total pay. In Delhi, shops and offices owe at least 12 paid days a year of sick or casual leave, and staff above the ESI limit often have only that.`,
+    nl: `Dit is de verzekering ESI: 70% van het verzekerde loon na 2 dagen, hoogstens 91 dagen per jaar. 33% gaat ervan uit dat het verzekerde loon de helft van de totale beloning is. In Delhi moeten winkels en kantoren minstens 12 betaalde ziekte- of verlofdagen per jaar geven, en wie boven de ESI-grens verdient, heeft vaak alleen dat.`,
+    fr: `Il s'agit de l'assurance ESI : 70 % du salaire assuré après 2 jours, jusqu'à 91 jours par an. 33 % suppose que le salaire assuré est la moitié de la paie totale. À Delhi, commerces et bureaux doivent au moins 12 jours payés par an pour maladie ou convenance, et au-dessus du plafond ESI on n'a souvent que cela.`,
+  },
+  'social.pension': {
+    en: `58 is the age for the private sector pension (EPS). The floor is Delhi's aid for people aged 60 to 69 with a family income below ₹1 lakh a year, ₹2,500 from age 70. The central scheme alone pays only ₹200, and places in Delhi are limited.`,
+    nl: `58 is de leeftijd voor het pensioen van de privésector (EPS). De bodem is de steun van Delhi voor wie 60 tot 69 is met een gezinsinkomen onder ₹ 1 lakh per jaar, ₹ 2.500 vanaf 70. Het nationale stelsel alleen betaalt maar ₹ 200, en de plaatsen in Delhi zijn beperkt.`,
+    fr: `58 ans est l'âge de la pension du secteur privé (EPS). Le plancher est l'aide de Delhi pour les 60 à 69 ans dont le revenu familial est sous 1 lakh ₹ par an, 2 500 ₹ dès 70 ans. Le régime national seul ne verse que 200 ₹, et les places à Delhi sont limitées.`,
+  },
+  'social.health': {
+    en: `Public hospitals are open to everyone at little or no cost, but many people pay private care themselves. ESI members and their families are treated free of charge in the ESI network.`,
+    nl: `Openbare ziekenhuizen staan open voor iedereen en kosten weinig of niets, maar velen betalen zelf voor private zorg. Leden van ESI en hun gezin worden gratis behandeld in het ESI-netwerk.`,
+    fr: `Les hôpitaux publics sont ouverts à tous pour peu ou rien, mais beaucoup paient eux-mêmes des soins privés. Les membres de l'ESI et leur famille sont soignés gratuitement dans le réseau ESI.`,
+  },
 };

@@ -757,7 +757,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return [...Zb, ...Z.filter(z => !z || z.band[1] >= Math.max(risEnd, kidRisEnd))];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'leefloon / revenu d\'intégration', single: P.ris.max[1], couple: 2 * P.ris.max[0], couple2: P.ris.max[2], housing: 'included', housingSingle: null, from: '2026-09', src: ['https://www.uvcw.be/aide-sociale/etudes/art-3768', 'https://www.vlaanderen.be/huurpremie'] },
+    unemployment: { name: 'werkloosheidsuitkering / allocation de chômage', rate: 65, base: 'gross', rateLater: 60, laterFrom: 4, min: 1645.54, max: 2812.94, atMedian: 2423.2, months: 24, needMonths: 12, needWithin: 36, from: '2026-09', src: ['https://www.rva.be/documentatie/bedragen/volledige-werkloosheid-nieuwe-reglementering', 'https://www.onem.be/burgers/volledige-werkloosheid/hervorming-van-de-werkloosheidsreglementering/hoeveel-bedraagt-uw-werkloosheidsuitkering-na-een-tewerkstelling-situatie-vanaf-01.03.2026', 'https://www.onem.be/burgers/volledige-werkloosheid/hervorming-van-de-werkloosheidsreglementering/ik-heb-werkloosheidsuitkeringen-gevraagd-na-28.02.2026.-worden-mijn-uitkeringen-beperkt-in-de-tijd'] },
+    child: { name: 'Groeipakket', one: 229.19, two: 411.99, tested: true, until: 18, from: '2026-09', src: ['https://www.vlaanderen.be/vlaams-groeipakket/basisbedrag', 'https://www.vlaanderen.be/vlaams-groeipakket/toeslagen/sociale-toeslag'] },
+    leave: { motherWeeks: 15, motherPay: 77, fatherWeeks: 4, fatherPay: 85, sharedWeeks: 35, sharedPay: 29, from: '2026-09', src: ['https://werk.belgie.be/nl/themas/feestdagen-en-verloven/moederschapsverlof', 'https://www.inami.fgov.be/nl/thema-s/zwangerschap-en-geboorte/bedragen-en-loonplafonds/werknemers-werklozen/maximumbedrag-van-uw-uitkering-tijdens-uw-moederschapsrust-werkneemster', 'https://werk.belgie.be/nl/themas/feestdagen-en-verloven/geboorteverlof', 'https://werk.belgie.be/nl/themas/feestdagen-en-verloven/ouderschapsverlof', 'https://www.rva.be/documentatie/bedragen/loopbaanonderbreking-tijdskrediet/thematische-verloven'], fatherReserved: 21 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 4.3, maxWeeks: null, from: '2026-09', src: ['https://werk.belgie.be/nl/themas/arbeidsovereenkomsten/schorsing-van-de-arbeidsovereenkomst/oorzaken-van-schorsing-hoofde-6'] },
+    pension: { ageMen: 66, ageWomen: 66, floor: 1644.28, minFull: 1881.92, from: '2026-09', src: ['https://www.sfpd.fgov.be/nl/recht-op-pensioen/igo', 'https://www.sfpd.fgov.be/media/files/3254/20241105_persbericht_verhoging-wettelijke-pensioenleeftijd.pdf', 'https://www.synova.be/nl/node/2388', 'https://www.missoc.org/missoc-database/comparative-tables/'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['child.one', 'child.two', 'pension.minFull'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: (r, s) => ({ ben: r.own && r.own.hh && [r.own.hh, r.own.wo, 12, { ris: t('benName.ris'), kidRis: t('benName.kidRis', adults(s)), kid: t('benName.kid') }] }),
     fixedBenefits: s => s.children ? [[t('benName.base'), 12 * (minors(s) * P.kidBase[s.region] + adults(s) * P.kidBase18[s.region])]] : [],
     GAPS: ['next', 'communeRates', 'bbsz', 'workBonus', 'partTime', 'jobbonus', 'employer', 'cent', 'couple', 'flSole', 'flFund', 'flBv', 'flDividend', 'company', 'minister', 'mp', 'cumuleo', 'wages', 'benSimple', 'benBase', 'benRis', 'benAdult', 'benCouple', 'benTiming', 'benSelf', 'benCare', 'benOut', 'benOther', 'notIncl'],

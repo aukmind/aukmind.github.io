@@ -466,4 +466,41 @@ window.TAX_STRINGS = {
     nl: `Er wordt geen steun meegeteld, omdat we er geen vonden die krimpt als je loon stijgt. De sociale bijstand is voor Qatarezen die niet kunnen werken of hun steun verloren, zoals ouderen, mensen met een handicap, weduwen en wezen. Ze is niet voor wie een job heeft. Voor huisvesting, water en stroom voor burgers vonden we geen loongrens, maar ook geen bron die er een uitsluit.`,
     fr: `Aucune aide n'est comptée, car nous n'en avons trouvé aucune qui baisse quand votre salaire monte. L'aide sociale est pour les Qatariens qui ne peuvent pas travailler ou ont perdu leur soutien, comme les personnes âgées ou handicapées, les veuves et les orphelins. Elle n'est pas pour ceux qui ont un emploi. Pour le logement, l'eau et l'électricité des citoyens, nous n'avons trouvé aucun plafond de salaire, mais aucune source ne l'exclut non plus.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `No help for a citizen who can work. Social security pays QAR 6,000 a month to citizens over 60, widows, divorced women and people unable to work, plus QAR 2,000 for a wife and QAR 1,000 per child. Foreign workers, most of the residents, get nothing.`,
+    nl: `Geen hulp voor een burger die kan werken. De sociale bijstand betaalt QAR 6.000 per maand aan burgers boven 60, weduwen, gescheiden vrouwen en wie niet kan werken, plus QAR 2.000 voor een echtgenote en QAR 1.000 per kind. Buitenlandse werknemers, de meeste inwoners, krijgen niets.`,
+    fr: `Aucune aide pour un citoyen capable de travailler. L'aide sociale verse 6 000 QAR par mois aux citoyens de plus de 60 ans, aux veuves, aux divorcées et à ceux qui ne peuvent pas travailler, plus 2 000 QAR pour une épouse et 1 000 QAR par enfant. Les travailleurs étrangers, la majorité des habitants, ne reçoivent rien.`,
+  },
+  'social.unemployment': {
+    en: `Qatar has no unemployment insurance, for citizens or for foreign workers.`,
+    nl: `Qatar heeft geen werkloosheidsverzekering, niet voor burgers en niet voor buitenlandse werknemers.`,
+    fr: `Le Qatar n'a pas d'assurance chômage, ni pour les citoyens ni pour les travailleurs étrangers.`,
+  },
+  'social.child': {
+    en: `No child benefit for a working couple. Citizens on social security get QAR 1,000 a month per child, and school vouchers exist for citizens. Foreign workers get nothing.`,
+    nl: `Geen kinderbijslag voor een werkend koppel. Burgers met sociale bijstand krijgen QAR 1.000 per maand per kind, en er zijn schoolcheques voor burgers. Buitenlandse werknemers krijgen niets.`,
+    fr: `Pas d'allocations familiales pour un couple qui travaille. Les citoyens à l'aide sociale reçoivent 1 000 QAR par mois et par enfant, et des chèques scolaires existent pour les citoyens. Les travailleurs étrangers ne reçoivent rien.`,
+  },
+  'social.leave': {
+    en: `Private sector, same for foreigners: 50 days paid by the employer after a year in the job. Government staff, where many citizens work, have longer leave under a separate law.`,
+    nl: `Privésector, hetzelfde voor buitenlanders: 50 dagen betaald door de werkgever na een jaar in dienst. Overheidspersoneel, waar veel burgers werken, heeft langer verlof volgens een aparte wet.`,
+    fr: `Secteur privé, pareil pour les étrangers : 50 jours payés par l'employeur après un an de service. Le personnel de l'État, où travaillent beaucoup de citoyens, a un congé plus long selon une autre loi.`,
+  },
+  'social.sick': {
+    en: `Private sector, same for foreigners: 2 weeks in full, then 4 weeks at half pay, after 3 months in the job.`,
+    nl: `Privésector, hetzelfde voor buitenlanders: 2 weken volledig, daarna 4 weken half betaald, na 3 maanden in dienst.`,
+    fr: `Secteur privé, pareil pour les étrangers : 2 semaines payées en entier, puis 4 semaines à moitié, après 3 mois de service.`,
+  },
+  'social.pension': {
+    en: `Citizens only, after 25 years of contributions. The QAR 15,000 minimum is guaranteed to government retirees. The floor is income-tested. A woman who resigns at 55 keeps her full pension. Foreign workers get no pension.`,
+    nl: `Enkel voor burgers, na 25 jaar bijdragen. Het minimum van QAR 15.000 is gewaarborgd voor gepensioneerden van de overheid. De bodem hangt af van het inkomen. Een vrouw die op 55 ontslag neemt, houdt haar volledige pensioen. Buitenlandse werknemers krijgen geen pensioen.`,
+    fr: `Réservé aux citoyens, après 25 ans de cotisations. Le minimum de 15 000 QAR est garanti aux retraités de l'État. Le plancher dépend du revenu. Une femme qui démissionne à 55 ans garde sa pension entière. Les travailleurs étrangers n'ont pas de pension.`,
+  },
+  'social.health': {
+    en: `The state pays for care of citizens in public hospitals and health centres. Foreigners also have access to public care or need private insurance, and usually pay a fee.`,
+    nl: `De staat betaalt de zorg van burgers in openbare ziekenhuizen en gezondheidscentra. Buitenlanders hebben ook toegang tot openbare zorg of hebben een private verzekering nodig, en betalen meestal een bijdrage.`,
+    fr: `L'État paie les soins des citoyens dans les hôpitaux et centres de santé publics. Les étrangers ont aussi accès aux soins publics ou doivent avoir une assurance privée, et paient en général une contribution.`,
+  },
 };

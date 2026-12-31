@@ -963,4 +963,41 @@ window.TAX_STRINGS = {
     nl: `Kredieten voor huur en hypotheekrente, medische kosten, andere pensioenen, kinderbijslag en de lagere USC-tarieven: zie Wat niet is meegerekend.`,
     fr: `Crédits pour loyer et intérêts d'emprunt, frais médicaux, autres retraites, allocations familiales et taux réduits d'USC : voir Ce qui n'est pas inclus.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `For someone looking for work, from age 25. Others get Supplementary Welfare Allowance, €2 a week less. The family amount has €128 a week for the children, without Child Benefit. The rent help is the Dublin limit (HAP), which can go up by 35%. The tenant pays part of it back each week.`,
+    nl: `Voor wie werk zoekt, vanaf 25 jaar. Anderen krijgen Supplementary Welfare Allowance, € 2 per week minder. Het gezinsbedrag bevat € 128 per week voor de kinderen, zonder kinderbijslag. De huurhulp is de grens voor Dublin (HAP), die 35% hoger kan. De huurder betaalt er elke week een deel van terug.`,
+    fr: `Pour qui cherche un emploi, dès 25 ans. Les autres reçoivent la Supplementary Welfare Allowance, 2 € de moins par semaine. Le montant familial comprend 128 € par semaine pour les enfants, sans allocations familiales. L'aide au loyer est la limite de Dublin (HAP), qui peut monter de 35 %. Le locataire en rembourse une partie chaque semaine.`,
+  },
+  'social.unemployment': {
+    en: `At most €450 a week for the first 3 months, €375 for the next 3 and €300 (50% of pay) for the last 3. You need 104 weeks of contributions in your whole career, 26 of them in the last year. With less than 5 years of contributions it is 50% for 6 months. Taxable.`,
+    nl: `Hoogstens € 450 per week de eerste 3 maanden, € 375 de volgende 3 en € 300 (50% van het loon) de laatste 3. Je hebt 104 weken bijdragen nodig in je hele loopbaan, waarvan 26 in het laatste jaar. Met minder dan 5 jaar bijdragen is het 50% gedurende 6 maanden. Belastbaar.`,
+    fr: `Au plus 450 € par semaine les 3 premiers mois, 375 € les 3 suivants et 300 € (50 % du salaire) les 3 derniers. Il faut 104 semaines de cotisations sur toute la carrière, dont 26 la dernière année. Avec moins de 5 ans de cotisations, c'est 50 % pendant 6 mois. Imposable.`,
+  },
+  'social.child': {
+    en: `It goes on until the 19th birthday for a child in full-time education. Low-paid families can also get the Working Family Payment, not counted here.`,
+    nl: `Het loopt door tot de 19e verjaardag voor een kind in voltijds onderwijs. Gezinnen met een laag loon kunnen ook de Working Family Payment krijgen, hier niet meegeteld.`,
+    fr: `Elles continuent jusqu'au 19e anniversaire pour un enfant en études à temps plein. Les familles à bas salaire peuvent aussi recevoir la Working Family Payment, non comptée ici.`,
+  },
+  'social.leave': {
+    en: `Everything is paid at a fixed €309 a week, 41% of a median wage. Many employers add to it. The parental weeks are 9 for each parent and can't be passed on. The mother can take 16 more weeks unpaid.`,
+    nl: `Alles wordt betaald aan een vast bedrag van € 309 per week, 41% van een mediaan loon. Veel werkgevers vullen aan. Het ouderschapsverlof is 9 weken per ouder en kan niet worden doorgegeven. De moeder kan nog 16 weken onbetaald nemen.`,
+    fr: `Tout est payé au montant fixe de 309 € par semaine, 41% d'un salaire médian. Beaucoup d'employeurs complètent. Le congé parental est de 9 semaines par parent et ne peut pas être cédé. La mère peut prendre 16 semaines de plus sans salaire.`,
+  },
+  'social.sick': {
+    en: `The employer pays 70% of the wage (at most €110 a day) for only 5 days a year. After that the State pays a fixed €264 a week, a third of a median wage. Once those 5 days are used up, the first 3 days of a new illness are unpaid.`,
+    nl: `De werkgever betaalt maar 5 dagen per jaar 70% van het loon (hoogstens € 110 per dag). Daarna betaalt de staat een vast bedrag van € 264 per week, een derde van een mediaan loon. Zijn die 5 dagen op, dan zijn de eerste 3 dagen van een nieuwe ziekte onbetaald.`,
+    fr: `L'employeur paie 70 % du salaire (au plus 110 € par jour) pendant 5 jours par an seulement. Ensuite, l'État verse un montant fixe de 264 € par semaine, un tiers d'un salaire médian. Une fois ces 5 jours épuisés, les 3 premiers jours d'une nouvelle maladie ne sont pas payés.`,
+  },
+  'social.pension': {
+    en: `The State Pension is one fixed amount for everyone with 40 years of contributions. The floor is the means-tested pension. Someone living alone gets €25 a week more.`,
+    nl: `Het staatspensioen is één vast bedrag voor iedereen met 40 jaar bijdragen. De bodem is het pensioen met inkomenstoets. Wie alleen woont, krijgt € 25 per week extra.`,
+    fr: `La pension d'État est un montant fixe pour tous ceux qui ont 40 ans de cotisations. Le plancher est la pension sous condition de ressources. Une personne vivant seule reçoit 25 € de plus par semaine.`,
+  },
+  'social.health': {
+    en: `Every resident can use the public system, and public hospital stays are free. Without a medical card (low income) you pay the family doctor yourself, €100 at an emergency department and up to €80 a month for medicines.`,
+    nl: `Elke inwoner kan het openbare systeem gebruiken, en een verblijf in een openbaar ziekenhuis is gratis. Zonder medische kaart (laag inkomen) betaal je de huisarts zelf, € 100 op de spoed en tot € 80 per maand voor geneesmiddelen.`,
+    fr: `Chaque habitant peut utiliser le système public, et le séjour à l'hôpital public est gratuit. Sans carte médicale (bas revenus), on paie soi-même le médecin de famille, 100 € aux urgences et jusqu'à 80 € par mois de médicaments.`,
+  },
 };

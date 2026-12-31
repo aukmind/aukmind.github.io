@@ -20,6 +20,7 @@ How the country pages are built and how to add more. 52 countries were built thi
 
 ## Compare page
 
+- Social benefits are `social` in each `salary.js` (contract below), shown by `compare/benefits.js` and the map's "Social help" topic. `node tax/tests/benefits.js [cc ...]` checks them. To recheck in early 2027: Czech unemployment (Senate vote in January), Icelandic unemployment and Reykjavík's basic amount, Oslo's rates, the Estonian pension (April), Lithuanian parental leave (July), the French old-age and minimum pension amounts, the Greek pension floor, and Brazil's unemployment scale.
 - `tax/compare/map/` shows the same figures on a world map: `map.js` (what to show, figures), `draw.js` (canvas drawing with d3, no tax logic), `geo.js` (shapes, built by `update_map.py`). It and the compare page load countries through `compare/engine.js`. A new country needs its code in a `ZONE` list of `map.js`; one with regional rules also needs an entry in `PAY_PLACE` or `INH_KEY`, and its regions in `update_map.py`. `node run.js map` checks that every figure on the map is the one on the country's own page.
 - `tax/compare/` (`compare/index.html`, strings in `compare/compare.strings.js`) charts and tabulates the selected countries (`?c=be,fr,...`, all by default). The last entry of the flag menu links there, carrying `lang` and `currency`.
 - It loads each country's `salary.strings.js`, `salary.js` and `communes.js` one after the other and calls the module as-is: `state`, `env`, `compute`, `ROW_DEFS`, `REF_WAGES`, `minSalary`, `nextStep`, `currency`, `parseCommunes`. A module must not read page globals or the DOM beyond the factory arguments, and must not run code at load time other than setting `window.TAX_COUNTRY` / `TAX_STRINGS`.
@@ -157,6 +158,13 @@ Politicians and public pay:
 - `own(p, plain, env)` returns `{ net, allow }` under the person's own rules.
 - `minSalary(role)` gives the yearly pay used in minister mode.
 - `polNote(p)`, `polTipNote(p)`, `polSrc(p)` and `polNoteLink` give string keys or labels for the tooltips.
+
+Social benefits, `social` (a month, local money, figures of 1 January 2027):
+- `minIncome`, `unemployment`, `child`, `leave`, `sick`, `pension`, `health`, each with `from` and `src`; fields as in `tests/benefits.js`. The person is a resident who meets every condition; `atMedian` is for the median wage, else the average one.
+- Point to `P` when the model already has the amount (`P.ris.max[1]`), so a yearly update changes both. A literal is for what the model doesn't use.
+- `null` means no fixed or known figure, `0` that it doesn't exist. Percentages are of the gross median wage, after ceilings and averaged over the weeks; "full net pay" is not 100.
+- `leave`: `motherWeeks` and `fatherWeeks` are birth leave only, `sharedWeeks` all paid parental leave of both parents, `fatherReserved` the weeks only the second parent can take.
+- `unsure` lists figures without a recent official source: the pages mark them "≈". What a reader must know goes in the `social.<section>` strings.
 
 Reference data:
 - `REF_WAGES`: `[{ key: 'min'|'med'|'avg', m, year, color }]`, monthly gross.

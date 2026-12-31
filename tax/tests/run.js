@@ -267,6 +267,15 @@ async function comparePage(browser, base) {
     for (const [i, ch] of info.charts.entries()) if (!ch.w) problems.push(`chart ${i + 1}: no width`);
     if (info.charts.filter(ch => ch.sets >= CC.length).length < 2) problems.push(`fewer than 2 charts with a series per country: ${info.charts.map(ch => ch.sets).join(', ')}`);
     if (SHOTS) await o.page.screenshot({ path: path.join(SHOTS, 'compare.png'), fullPage: true });
+    // The benefits section: each topic lists every country, and an opened one shows a source.
+    for (let i = 0, n = await o.page.locator('.ben-topics button').count(); i < n; i++) {
+      await o.page.locator('.ben-topics button').nth(i).click();
+      if (await o.page.locator('.ben-list li').count() !== CC.length) problems.push(`benefits topic ${i}: rows missing`);
+      await o.page.locator('.ben-row').first().click();
+      const more = await o.page.locator('.ben-more').innerText(), links = await o.page.locator('.ben-more a').count();
+      if (!more.trim() || (i < n - 1 && !links)) problems.push(`benefits topic ${i}: no details or source`);
+      problems.push(...(await checkContent(o.page.mainFrame())).bad.map(b => `benefits topic ${i}: ${b}`));
+    }
     // At an employer-cost reference, every country's cost column lands on the typed amount.
     await o.page.goto(`${base}/tax/compare/?lang=en&c=${CC.join(',')}&basis=cost&amount=5000`, { waitUntil: 'load', timeout: 30000 });
     await o.page.waitForFunction(n => document.querySelector('table.cmp').querySelectorAll('tbody tr').length === n, CC.length, { timeout: 30000 });

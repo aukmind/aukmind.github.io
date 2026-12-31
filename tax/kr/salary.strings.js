@@ -845,4 +845,41 @@ window.TAX_STRINGS = {
     nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
     fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `32% of the official median income. The rent help is the Seoul maximum for one person.`,
+    nl: `32% van het officiële mediaaninkomen. De huurhulp is het maximum voor één persoon in Seoel.`,
+    fr: `32 % du revenu médian officiel. L'aide au loyer est le maximum pour une personne à Séoul.`,
+  },
+  'social.unemployment': {
+    en: `Floor and ceiling are so close (68,480 and about 70,530 won a day) that almost everyone full-time gets about 2.1 million won a month. The condition is 180 insured days in 18 months, about 7 months of work. The government plans to pay six days a week instead of seven, for longer.`,
+    nl: `Bodem en plafond liggen zo dicht bij elkaar (68.480 en ongeveer 70.530 won per dag) dat bijna elke voltijdse werknemer ongeveer 2,1 miljoen won per maand krijgt. De voorwaarde is 180 verzekerde dagen in 18 maanden, zowat 7 maanden werk. De regering wil zes in plaats van zeven dagen per week betalen, maar langer.`,
+    fr: `Le plancher et le plafond sont si proches (68 480 et environ 70 530 wons par jour) que presque tout salarié à temps plein touche environ 2,1 millions de wons par mois. Il faut 180 jours assurés sur 18 mois, soit environ 7 mois de travail. Le gouvernement prévoit de payer six jours par semaine au lieu de sept, mais plus longtemps.`,
+  },
+  'social.child': {
+    en: `Seoul amount, for children born before 2027. A new scheme replaces it for later births. Outside the capital region it is 5,000 to 20,000 won more per child. The age limit rises by one year each year, to 13 in 2030.`,
+    nl: `Bedrag voor Seoel, voor kinderen geboren vóór 2027. Voor latere geboortes komt er een nieuwe regeling. Buiten de hoofdstadregio is het 5.000 tot 20.000 won meer per kind. De leeftijdsgrens stijgt elk jaar met één jaar, tot 13 in 2030.`,
+    fr: `Montant pour Séoul, pour les enfants nés avant 2027. Un nouveau régime le remplace pour les naissances suivantes. Hors de la région capitale, c'est 5 000 à 20 000 wons de plus par enfant. La limite d'âge monte d'un an chaque année, jusqu'à 13 ans en 2030.`,
+  },
+  'social.leave': {
+    en: `Parental leave is one year for each parent, or a year and a half each if both take at least 3 months, as assumed here. It can't be passed on. Low ceilings bring it to about 69% of the median wage. The mother's last 30 days are paid by the state up to 2.2 million won, the 2026 ceiling.`,
+    nl: `Het ouderschapsverlof is één jaar per ouder, of anderhalf jaar elk als beiden minstens 3 maanden nemen, zoals hier aangenomen. Het is niet overdraagbaar. Door lage plafonds komt het op zowat 69% van het mediaanloon. De laatste 30 dagen van de moeder betaalt de staat tot 2,2 miljoen won, het plafond van 2026.`,
+    fr: `Le congé parental est d'un an par parent, ou d'un an et demi chacun si les deux prennent au moins 3 mois, comme supposé ici. Il ne se transfère pas. Des plafonds bas le ramènent à environ 69 % du salaire médian. Les 30 derniers jours de la mère sont payés par l'État jusqu'à 2,2 millions de wons, le plafond de 2026.`,
+  },
+  'social.sick': {
+    en: `There is no legal sick pay for ordinary illness, only what the employer's own rules give. A trial in some areas pays 49,540 to 68,100 won a day.`,
+    nl: `Er is geen wettelijk ziekengeld bij gewone ziekte, enkel wat het eigen reglement van de werkgever geeft. Een proefproject in sommige gebieden betaalt 49.540 tot 68.100 won per dag.`,
+    fr: `Il n'y a pas d'indemnité légale pour une maladie ordinaire, seulement ce que prévoit le règlement de l'employeur. Un essai dans certaines zones paie de 49 540 à 68 100 wons par jour.`,
+  },
+  'social.pension': {
+    en: `The floor starts at 65: a basic pension (349,700 won in 2026), topped up to 875,533 won by minimum income support, plus rent help. The pension age rises to 65 for people born from 1969.`,
+    nl: `De bodem begint op 65: een basispensioen (349.700 won in 2026), door de bijstand aangevuld tot 875.533 won, plus huurhulp. De pensioenleeftijd stijgt tot 65 voor wie vanaf 1969 geboren is.`,
+    fr: `Le plancher commence à 65 ans : une pension de base (349 700 wons en 2026), complétée jusqu'à 875 533 wons par le revenu minimum, plus l'aide au loyer. L'âge de la pension monte à 65 ans pour les personnes nées à partir de 1969.`,
+  },
+  'social.health': {
+    en: `Residents are covered by one national insurance. Patients pay about 20% of a hospital stay and 30% to 60% of a visit, up to a yearly cap.`,
+    nl: `Inwoners vallen onder één nationale verzekering. Patiënten betalen ongeveer 20% van een ziekenhuisopname en 30% tot 60% van een consultatie, tot een jaarlijks plafond.`,
+    fr: `Les résidents sont couverts par une seule assurance nationale. Le patient paie environ 20 % d'un séjour à l'hôpital et 30 % à 60 % d'une consultation, jusqu'à un plafond annuel.`,
+  },
 };

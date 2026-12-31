@@ -516,7 +516,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return Z;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'JobSeeker Payment', single: 1806.35, couple: P.is.couple * 52 / 12, couple2: P.is.couple * 52 / 12, housing: 'separate', housingSingle: 484.9, from: '2026-09', src: ['https://www.dss.gov.au/system/files/documents/2026-08/rates-list-20-september-2026.pdf', 'https://www.servicesaustralia.gov.au/who-can-get-jobseeker-payment', 'https://www.servicesaustralia.gov.au/sites/default/files/2026-09/co029-2609.pdf'] },
+    unemployment: { name: null, rate: 0, base: 'flat', rateLater: null, laterFrom: null, min: null, max: null, atMedian: 0, months: 0, needMonths: 0, needWithin: 0, from: '2026-09', src: ['https://www.servicesaustralia.gov.au/who-can-get-jobseeker-payment', 'https://www.dss.gov.au/system/files/documents/2026-08/rates-list-20-september-2026.pdf'] },
+    child: { name: 'Family Tax Benefit A + B', one: 853.41, two: 1445.93, tested: true, until: 16, from: '2026-07', src: ['https://www.dss.gov.au/system/files/documents/2026-05/rates-list-1-july-2026.pdf', 'https://www.servicesaustralia.gov.au/income-test-for-family-tax-benefit-part', 'https://www.servicesaustralia.gov.au/income-test-for-family-tax-benefit-part-b', 'https://www.servicesaustralia.gov.au/sites/default/files/2026-07/fa088-2607en-f.pdf', 'https://www.servicesaustralia.gov.au/sites/default/files/2026-09/co029-2609.pdf'] },
+    leave: { motherWeeks: 0, motherPay: 0, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 26, sharedPay: 70.5, fatherReserved: 4, from: '2026-07', src: ['https://www.servicesaustralia.gov.au/how-much-parental-leave-pay-you-can-get', 'https://www.servicesaustralia.gov.au/sites/default/files/2026-06/factsheet-parental-leave-pay.pdf'] },
+    sick: { pay: 46, waitDays: 0, employerWeeks: 2, maxWeeks: 2, from: '2026-07', src: ['https://www.fairwork.gov.au/leave/sick-and-carers-leave/paid-sick-and-carers-leave', 'https://www.servicesaustralia.gov.au/who-can-get-jobseeker-payment'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 2681.68, minFull: null, from: '2026-09', src: ['https://www.dss.gov.au/system/files/documents/2026-08/rates-list-20-september-2026.pdf', 'https://www.servicesaustralia.gov.au/how-much-age-pension-you-can-get', 'https://www.servicesaustralia.gov.au/who-can-get-age-pension', 'https://www.servicesaustralia.gov.au/sites/default/files/2026-09/co029-2609.pdf'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['noCheck', 'ml', 'next', 'freelance', 'psi', 'ben', 'benTax', 'ftb', 'care', 'cards', 'ftbShare', 'ptax', 'ptaxFlat', 'mpSuper', 'office', 'mpCover', 'ceo', 'median', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'AUD', nextStep: 150,

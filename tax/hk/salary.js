@@ -465,7 +465,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return Z;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'CSSA (綜援)', single: P.cssa.single, couple: 5450, couple2: 9720, housing: 'separate', housingSingle: P.cssa.rent[0], from: '2026-02', src: ['https://gia.info.gov.hk/general/202603/18/P2026031800220_536231_1_1773815604484.pdf', 'https://gia.info.gov.hk/general/202603/18/P2026031800220_536232_1_1773815604494.pdf'] },
+    unemployment: { name: null, rate: 0, base: 'flat', rateLater: null, laterFrom: null, min: null, max: null, atMedian: 0, months: 0, needMonths: 0, needWithin: 0, from: '2026-12', src: ['https://www.labour.gov.hk/eng/public/wcp/ConciseGuide/EO_guide_full.pdf'] },
+    child: { name: 'Working Family Allowance (在職家庭津貼)', one: 2243, two: 4600, tested: true, until: 15, from: '2026-04', src: ['https://www.wfsfaa.gov.hk/en/wfao/wfas/eligibility.php', 'https://www.wfsfaa.gov.hk/wfao/pdf/WFA100B.pdf'] },
+    leave: { motherWeeks: 14, motherPay: 80, fatherWeeks: 0.7, fatherPay: 80, sharedWeeks: 0, sharedPay: 0, from: '2020-12', src: ['https://www.labour.gov.hk/eng/public/wcp/ConciseGuide/06.pdf', 'https://www.labour.gov.hk/eng/public/wcp/ConciseGuide/07.pdf'], fatherReserved: 0.7 },
+    sick: { pay: 80, waitDays: 0, employerWeeks: 17, maxWeeks: 17, from: '2026-12', src: ['https://www.labour.gov.hk/eng/public/wcp/ConciseGuide/05.pdf'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 4345, minFull: null, from: '2026-02', src: ['https://gia.info.gov.hk/general/202603/18/P2026031800220_536231_1_1773815604484.pdf', 'https://swd.gov.hk/en/pubsvc/socsecu/ssallowance/ssa_amt/ssa_amt_all', 'https://www.mpfa.org.hk/en/mpf-system/withdrawal-of-mpf/withdrawal-of-mpf-upon-retirement'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.tax && r.tax.benDet && [r.tax.benDet, r.tax.benWo, 12, { total: r.tax.benDet.cssa ? t('ben.cssa') : t('ben.wfa') }] }),
     GAPS: ['check', 'sole', 'soleOut', 'oneOff', 'child2', 'mpfNext', 'kids', 'wfaHours', 'wfaLimits', 'wfaYear', 'cssa', 'cssaRules', 'prh', 'doublePay', 'wages', 'paoPay', 'legco', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

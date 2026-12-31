@@ -342,7 +342,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return out.filter(z => fl !== 'pres' || z.band[0] * mo < P.pres.max);
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: null, single: 0, couple: 0, couple2: 0, housing: 'none', housingSingle: null, from: '2026-08', src: ['https://wcd.delhi.gov.in/sites/default/files/WCD/marquee-files/delhi_lakshmi_yojana_eligibility_and_documents.pdf', 'https://newsonair.gov.in/delhi-government-approves-lakshmi-yojana-to-provide-%E2%82%B92500-monthly-assistance-to-eligible-women/', 'https://www.issa.int/sites/default/files/documents/2025-10/India.pdf', 'https://www.angelone.in/news/government-schemes/delhi-lakshmi-yojana-government-shifts-2-500-monthly-assistance-to-fds-till-january-2027'] },
+    unemployment: { name: 'Rajiv Gandhi Shramik Kalyan Yojana (ESI)', rate: 50, base: 'gross', rateLater: 25, laterFrom: 13, min: null, max: 10500, atMedian: 5675, months: 24, needMonths: 24, needWithin: 24, from: '2026-12', src: ['https://www.issa.int/sites/default/files/documents/2025-10/India.pdf', 'https://www.corplawupdates.in/updates/esic-rajiv-gandhi-shramik-kalyan-yojana-claim-24-months', 'https://www.hrkatha.com/news/compensation-benefits/rgsky-provides-unemployment-insurance-for-24-months/', 'https://www.angelone.in/news/government-schemes/esic-extends-atal-beemit-vyakti-kalyan-yojana-till-june-2027-who-can-claim-unemployment-benefits', 'https://www.sgcms.com/regulatory-updates/esic-wage-ceiling-and-exempted-employee-re-notified-under-the-social-security-code/'] },
+    child: { name: null, one: 0, two: 0, tested: false, until: null, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/India.pdf'] },
+    leave: { motherWeeks: 26, motherPay: 50, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 0, sharedPay: 0, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/India.pdf'], fatherReserved: 0 },
+    sick: { pay: 33, waitDays: 2, employerWeeks: 0, maxWeeks: 13, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/India.pdf', 'https://labour.delhi.gov.in/labour/delhi-shops-act-1954'] },
+    pension: { ageMen: 58, ageWomen: 58, floor: 2000, minFull: 1000, from: '2026-12', src: ['https://www.issa.int/sites/default/files/documents/2025-10/India.pdf', 'https://www.staffnews.in/wp-content/uploads/2026/12/eps-95-minimum-higher-pension-lok-sabha-105-21-12-2026.pdf', 'https://www.policybazaar.com/life-insurance/pension-plans/delhi-pension-scheme', 'https://www.patrika.com/en/national-news/rekha-gupta-unveils-plan-to-help-6-lakh-delhi-residents-19628578'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['unemployment.atMedian', 'unemployment.needMonths', 'leave.motherPay', 'sick.pay', 'pension.floor'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['check', 'act2025', 'pfYear', 'pt', 'basic', 'esi', 'mp', 'da', 'wages', 'oldRegime', 'flExp', 'flSocial', 'lb', 'lbOther', 'ration'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'INR', nextStep: 10000,

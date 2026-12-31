@@ -810,4 +810,41 @@ window.TAX_STRINGS = {
     nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
     fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The national norm, without rent. Child benefit counts as income, so the family amount already includes it. Reasonable rent and electricity are paid on top. The rent shown is the average the social insurance agency uses for greater Stockholm, a guide and not a fixed limit.`,
+    nl: `De nationale norm, zonder huur. Kinderbijslag telt als inkomen, dus die zit al in het gezinsbedrag. Een redelijke huur en elektriciteit komen erbovenop. De huur hier is het gemiddelde dat de sociale verzekering voor Groot-Stockholm gebruikt, een richtbedrag en geen vaste grens.`,
+    fr: `La norme nationale, sans loyer. Les allocations familiales comptent comme revenu, donc le montant familial les comprend déjà. Un loyer raisonnable et l'électricité s'ajoutent. Le loyer indiqué est la moyenne que l'assurance sociale utilise pour le Grand Stockholm, un repère et pas une limite fixe.`,
+  },
+  'social.unemployment': {
+    en: `80% only if you joined an unemployment fund (a-kassa) at least 12 months ago, otherwise 60% or 50%. Pay above 34,000 kr. a month doesn't count. 70% after 100 days, 65% after 200. The full 300 days need 11 months of work in the last year. Taxable.`,
+    nl: `80% alleen als je minstens 12 maanden lid bent van een werkloosheidskas (a-kassa), anders 60% of 50%. Loon boven 34.000 kr. per maand telt niet mee. 70% na 100 dagen, 65% na 200. Voor de volle 300 dagen moet je 11 maanden gewerkt hebben in het laatste jaar. Belastbaar.`,
+    fr: `80 % seulement si l'on est membre d'une caisse de chômage (a-kassa) depuis au moins 12 mois, sinon 60 % ou 50 %. Le salaire au-delà de 34 000 kr. par mois ne compte pas. 70 % après 100 jours, 65 % après 200. Les 300 jours complets demandent 11 mois de travail la dernière année. Imposable.`,
+  },
+  'social.child': {
+    en: `Two children get 150 kr. extra. After 16, pupils get a study grant instead. Families with a low income can also get housing help, not counted here.`,
+    nl: `Voor twee kinderen komt er 150 kr. bij. Na 16 jaar krijgen leerlingen in de plaats een studietoelage. Gezinnen met een laag inkomen kunnen ook woonhulp krijgen, hier niet meegeteld.`,
+    fr: `Pour deux enfants, il y a 150 kr. de plus. Après 16 ans, les élèves reçoivent une aide aux études à la place. Les familles à bas revenus peuvent aussi recevoir une aide au logement, non comptée ici.`,
+  },
+  'social.leave': {
+    en: `There is no separate paid maternity leave: parents share 480 days, 90 of them reserved for each. The mother can start 60 days before the birth. 390 days pay almost 78% of the wage, 90 days only 180 kr. a day. The 2 weeks at birth are for the other parent.`,
+    nl: `Er is geen apart betaald moederschapsverlof: de ouders delen 480 dagen, waarvan 90 voorbehouden per ouder. De moeder kan 60 dagen voor de geboorte beginnen. 390 dagen geven bijna 78% van het loon, 90 dagen maar 180 kr. per dag. De 2 weken bij de geboorte zijn voor de andere ouder.`,
+    fr: `Il n'y a pas de congé de maternité payé à part : les parents se partagent 480 jours, dont 90 réservés à chacun. La mère peut commencer 60 jours avant la naissance. 390 jours donnent près de 78 % du salaire, 90 jours seulement 180 kr. par jour. Les 2 semaines à la naissance sont pour l'autre parent.`,
+  },
+  'social.sick': {
+    en: `The employer pays 80% for 14 days, minus one deduction of a fifth of a week's sick pay, about one day. Then the State pays almost 78%, at most 1,267 kr. a day. After 364 days it falls to about 73%, with no end date.`,
+    nl: `De werkgever betaalt 14 dagen 80%, min één aftrek van een vijfde van een week ziekengeld, ongeveer één dag. Daarna betaalt de staat bijna 78%, hoogstens 1.267 kr. per dag. Na 364 dagen daalt het tot ongeveer 73%, zonder einddatum.`,
+    fr: `L'employeur paie 80 % pendant 14 jours, moins une retenue d'un cinquième d'une semaine d'indemnité, environ un jour. Ensuite l'État paie près de 78 %, au plus 1 267 kr. par jour. Après 364 jours, cela tombe à environ 73 %, sans date de fin.`,
+  },
+  'social.pension': {
+    en: `67 is the age for the guaranteed pension since 2026. The pension from your own pay can start earlier, at a lower amount. The floor is the full guarantee for a single person with 40 years in Sweden, and a housing supplement can come on top. Taxable.`,
+    nl: `67 is sinds 2026 de leeftijd voor het gewaarborgde pensioen. Het pensioen uit je eigen loon kan vroeger beginnen, met een lager bedrag. De bodem is de volle garantie voor een alleenstaande met 40 jaar in Zweden, en daar kan een woontoeslag bij komen. Belastbaar.`,
+    fr: `67 ans est l'âge de la pension garantie depuis 2026. La pension tirée de son propre salaire peut commencer plus tôt, pour un montant plus bas. Le plancher est la garantie complète pour une personne seule avec 40 ans en Suède, et une aide au logement peut s'ajouter. Imposable.`,
+  },
+  'social.health': {
+    en: `Every resident is covered, paid by taxes. A visit costs up to about 460 kr., with a maximum of 1,450 kr. a year, and hospital up to 130 kr. a day.`,
+    nl: `Elke inwoner is gedekt, betaald met belastingen. Een bezoek kost tot ongeveer 460 kr., met een maximum van 1.450 kr. per jaar, en het ziekenhuis tot 130 kr. per dag.`,
+    fr: `Chaque habitant est couvert, par les impôts. Une visite coûte jusqu'à environ 460 kr., avec un maximum de 1 450 kr. par an, et l'hôpital jusqu'à 130 kr. par jour.`,
+  },
 };

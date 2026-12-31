@@ -981,4 +981,41 @@ window.TAX_STRINGS = {
   'src.asHow': { en: `MSD: how the supplement is calculated`, nl: `MSD: hoe het supplement berekend wordt`, fr: `MSD : calcul du supplément` },
   'src.mftc': { en: `Inland Revenue: minimum family tax credit`, nl: `Inland Revenue: minimum family tax credit`, fr: `Inland Revenue : minimum family tax credit` },
   'src.boost': { en: `Inland Revenue: FamilyBoost`, nl: `Inland Revenue: FamilyBoost`, fr: `Inland Revenue : FamilyBoost` },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Amounts after tax, for people of 25 and over. The rent help shown is the maximum in Wellington (area 2); in central Auckland it goes up to $165 a week.`,
+    nl: `Bedragen na belasting, voor wie 25 of ouder is. De getoonde huurhulp is het maximum in Wellington (zone 2); in het centrum van Auckland loopt ze op tot $165 per week.`,
+    fr: `Montants après impôt, pour les 25 ans et plus. L'aide au loyer indiquée est le maximum à Wellington (zone 2) ; dans le centre d'Auckland elle va jusqu'à 165 $ par semaine.`,
+  },
+  'social.unemployment': {
+    en: `There is no unemployment insurance. Someone who loses a job gets the flat Jobseeker Support, about $1,614 a month after tax for a single person whatever the old wage, and a partner's pay counts against it.`,
+    nl: `Er is geen werkloosheidsverzekering. Wie zijn baan verliest krijgt de vaste Jobseeker Support, ongeveer $1.614 per maand na belasting voor een alleenstaande, wat het oude loon ook was, en het loon van een partner gaat ervan af.`,
+    fr: `Il n'y a pas d'assurance chômage. Qui perd son emploi reçoit l'aide fixe Jobseeker Support, environ 1 614 $ par mois après impôt pour une personne seule quel que soit l'ancien salaire, et le salaire du partenaire vient en déduction.`,
+  },
+  'social.child': {
+    en: `For a couple living on one median wage; paid in cash, tax free. It includes a temporary $50 a week for working families that ends by 31 March 2027, or sooner if petrol stays under $3 a litre for four weeks.`,
+    nl: `Voor een koppel met één mediaan loon; in geld betaald, belastingvrij. Er zit een tijdelijke $50 per week voor werkende gezinnen in, die uiterlijk 31 maart 2027 stopt, of eerder als benzine vier weken onder $3 per liter blijft.`,
+    fr: `Pour un couple vivant d'un seul salaire médian ; versé en argent, non imposable. Il comprend 50 $ par semaine temporaires pour les familles qui travaillent, jusqu'au 31 mars 2027 au plus tard, ou avant si l'essence reste sous 3 $ le litre pendant quatre semaines.`,
+  },
+  'social.leave': {
+    en: `The 26 paid weeks start with the mother, who can pass all or part of them to the partner once; no part is reserved. Pay is the full wage up to $811.05 a week, 53% of the median wage; the partner also has 2 unpaid weeks, not counted here.`,
+    nl: `De 26 betaalde weken beginnen bij de moeder, die ze één keer geheel of deels aan de partner kan doorgeven; niets is voorbehouden. De uitkering is het volle loon tot $811,05 per week, 53% van het mediane loon; de partner heeft ook 2 onbetaalde weken, die hier niet meetellen.`,
+    fr: `Les 26 semaines payées reviennent d'abord à la mère, qui peut en céder tout ou partie au partenaire, une seule fois ; rien n'est réservé. L'indemnité est le salaire entier jusqu'à 811,05 $ par semaine, soit 53 % du salaire médian ; le partenaire a aussi 2 semaines non payées, non comptées ici.`,
+  },
+  'social.sick': {
+    en: `The employer pays 10 days a year in full; after that there is no sickness insurance, only the income-tested Jobseeker Support. Accidents are different: a separate public insurer (ACC) covers them.`,
+    nl: `De werkgever betaalt 10 dagen per jaar volledig; daarna is er geen ziekteverzekering, alleen de Jobseeker Support die van het inkomen afhangt. Ongevallen vallen onder een aparte openbare verzekeraar (ACC).`,
+    fr: `L'employeur paie 10 jours par an en entier ; ensuite il n'y a pas d'assurance maladie, seulement l'aide Jobseeker Support sous condition de revenus. Les accidents relèvent d'un assureur public distinct (ACC).`,
+  },
+  'social.pension': {
+    en: `NZ Super is the same for everyone over 65 who has lived in the country long enough, rich or poor and with or without a career. The amount is after tax, for a single person living alone ($2,805 before tax).`,
+    nl: `NZ Super is gelijk voor elke 65-plusser die lang genoeg in het land woonde, rijk of arm en met of zonder loopbaan. Het bedrag is na belasting, voor een alleenstaande die alleen woont ($2.805 voor belasting).`,
+    fr: `NZ Super est identique pour toute personne de plus de 65 ans ayant vécu assez longtemps dans le pays, riche ou pauvre, avec ou sans carrière. Le montant est après impôt, pour une personne vivant seule (2 805 $ avant impôt).`,
+  },
+  'social.health': {
+    en: `All residents get free public hospital care; adults usually pay a fee to see their family doctor and a small charge for some medicines.`,
+    nl: `Alle inwoners krijgen gratis zorg in openbare ziekenhuizen; volwassenen betalen meestal voor een bezoek aan de huisarts en een kleine bijdrage voor sommige medicijnen.`,
+    fr: `Tous les résidents sont soignés gratuitement à l'hôpital public ; les adultes paient en général la visite chez le médecin de famille et une petite somme pour certains médicaments.`,
+  },
 };

@@ -757,4 +757,41 @@ window.TAX_STRINGS = {
     nl: `Het Citizen Account volgt het inkomen van je gezin uit de maanden ervoor. Wij nemen het loon van dit jaar. Voor een zelfstandige tellen we de hele omzet als inkomen. De betalingen zijn verlengd tot eind 2027.`,
     fr: `Le Citizen Account suit le revenu de votre foyer des mois précédents. Nous prenons le salaire de cette année. Pour un indépendant, tout le chiffre d'affaires compte comme revenu. Les versements sont prolongés jusqu'à fin 2027.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Citizens only: SAR 1,320 plus 660 per other family member, children included, minus income, plus SAR 500 per home from January 2027 for dearer power and water. Ministry documents disagree on whether the Citizen Account comes on top. Foreign workers get nothing.`,
+    nl: `Enkel voor burgers: SAR 1.320 plus 660 per ander gezinslid, kinderen inbegrepen, min het inkomen, plus SAR 500 per gezin vanaf januari 2027 voor duurdere stroom en water. Documenten van het ministerie spreken elkaar tegen over de vraag of het Citizen Account erbovenop komt. Buitenlandse werknemers krijgen niets.`,
+    fr: `Réservé aux citoyens : 1 320 SAR plus 660 par autre membre de la famille, enfants compris, moins les revenus, plus 500 SAR par foyer dès janvier 2027 pour l'électricité et l'eau plus chères. Les documents du ministère se contredisent sur le cumul avec le Citizen Account. Les travailleurs étrangers ne reçoivent rien.`,
+  },
+  'social.unemployment': {
+    en: `Citizens only. The ceiling drops to SAR 7,500 from the fourth month. Foreign workers do not pay in and get nothing.`,
+    nl: `Enkel voor burgers. Het plafond zakt naar SAR 7.500 vanaf de vierde maand. Buitenlandse werknemers betalen geen bijdrage en krijgen niets.`,
+    fr: `Réservé aux citoyens. Le plafond baisse à 7 500 SAR dès le quatrième mois. Les travailleurs étrangers ne cotisent pas et ne reçoivent rien.`,
+  },
+  'social.child': {
+    en: `Not a child benefit but the family's Citizen Account, which this couple would not get without children. A poorer family gets SAR 216 per child, and the aid stops at about SAR 12,300 of income with one child. Foreign workers get nothing.`,
+    nl: `Geen kinderbijslag maar het Citizen Account van het gezin, dat dit koppel zonder kinderen niet zou krijgen. Een armer gezin krijgt SAR 216 per kind, en met één kind stopt de steun rond SAR 12.300 inkomen. Buitenlandse werknemers krijgen niets.`,
+    fr: `Pas des allocations familiales mais le Citizen Account du foyer, que ce couple n'aurait pas sans enfants. Une famille plus pauvre reçoit 216 SAR par enfant, et avec un enfant l'aide s'arrête vers 12 300 SAR de revenu. Les travailleurs étrangers ne reçoivent rien.`,
+  },
+  'social.leave': {
+    en: `Private sector, same for foreigners. The mother has 12 weeks. Since July 2025 social insurance (GOSI) pays three months of insured wage if she has 12 months of contributions, otherwise the employer pays. The father has 3 days.`,
+    nl: `Privésector, hetzelfde voor buitenlanders. De moeder heeft 12 weken. Sinds juli 2025 betaalt de sociale verzekering (GOSI) drie maanden verzekerd loon als ze 12 maanden bijdragen heeft, anders betaalt de werkgever. De vader heeft 3 dagen.`,
+    fr: `Secteur privé, pareil pour les étrangers. La mère a 12 semaines. Depuis juillet 2025, l'assurance sociale (GOSI) verse trois mois de salaire assuré si elle a cotisé 12 mois, sinon l'employeur paie. Le père a 3 jours.`,
+  },
+  'social.sick': {
+    en: `The employer pays 30 days in full and the next 60 days at 75%, per year. The same rule holds for foreign workers.`,
+    nl: `De werkgever betaalt 30 dagen volledig en de volgende 60 dagen aan 75%, per jaar. Dezelfde regel geldt voor buitenlandse werknemers.`,
+    fr: `L'employeur paie 30 jours en entier et les 60 jours suivants à 75 %, par an. La même règle vaut pour les travailleurs étrangers.`,
+  },
+  'social.pension': {
+    en: `Citizens only. 58 holds for people retiring now, it rises step by step to 65 for younger workers. New entrants are promised at least SAR 4,000 after 40 years. The floor is means-tested aid, with the SAR 500 added from January 2027. Foreign workers get no pension.`,
+    nl: `Enkel voor burgers. 58 geldt voor wie nu met pensioen gaat, voor jongere werknemers stijgt de leeftijd stap voor stap tot 65. Nieuwe werknemers krijgen na 40 jaar minstens SAR 4.000. De bodem is bijstand met inkomenstoets, met de SAR 500 die er in januari 2027 bij komt. Buitenlandse werknemers krijgen geen pensioen.`,
+    fr: `Réservé aux citoyens. 58 ans vaut pour ceux qui partent maintenant, l'âge monte peu à peu à 65 ans pour les plus jeunes. Les nouveaux assurés auront au moins 4 000 SAR après 40 ans. Le plancher est une aide sous condition de revenu, avec les 500 SAR ajoutés en janvier 2027. Les travailleurs étrangers n'ont pas de pension.`,
+  },
+  'social.health': {
+    en: `Citizens are treated free of charge in public hospitals. Foreign workers have private insurance paid by the employer and can pay up to 20% of the cost.`,
+    nl: `Burgers worden gratis verzorgd in openbare ziekenhuizen. Buitenlandse werknemers hebben een private verzekering die de werkgever betaalt, en betalen zelf tot 20% van de kosten.`,
+    fr: `Les citoyens sont soignés gratuitement dans les hôpitaux publics. Les travailleurs étrangers ont une assurance privée payée par l'employeur et peuvent payer jusqu'à 20 % du coût.`,
+  },
 };

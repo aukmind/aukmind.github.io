@@ -146,7 +146,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return [{ k: 'cap', kind: 'relief', band: [at, at], args: [eur(P.si.max), eur(P.si.max * P.si.ee), eur(P.si.max * P.si.er)] }];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: null, single: 0, couple: 0, couple2: 0, housing: 'none', housingSingle: null, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Qatar.pdf'] },
+    unemployment: { name: null, rate: 0, base: 'gross', rateLater: null, laterFrom: null, min: null, max: null, atMedian: 0, months: 0, needMonths: 0, needWithin: 0, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Qatar.pdf'] },
+    child: { name: null, one: 0, two: 0, tested: false, until: null, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Qatar.pdf'] },
+    leave: { motherWeeks: 7.1, motherPay: 100, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 0, sharedPay: 0, from: '2025-10', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Qatar.pdf', 'https://www.clydeco.com/en/insights/2025/11/amended-qatar-civil-human-resources-law', 'https://www.clydeco.com/en/insights/2026/07/qatar-updates-the-labour-law-what-employers-need'], fatherReserved: 0 },
+    sick: { pay: 73, waitDays: 0, employerWeeks: 6, maxWeeks: 6, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Qatar.pdf'] },
+    pension: { ageMen: 60, ageWomen: 60, floor: 6000, minFull: P.minPension, from: '2023-01', src: ['https://www.daman.gov.qa/Regulations%20and%20Policies/Law-1-2022.pdf', 'https://www.issa.int/sites/default/files/documents/2025-10/Qatar.pdf'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['pension.minFull'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['noCheck', 'flPermit', 'flBasis', 'flNat', 'gcc', 'noPolPay', 'casBase', 'treasury', 'ceiling', 'wages', 'vat', 'noBen', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'QAR', nextStep: 400,

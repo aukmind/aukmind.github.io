@@ -408,7 +408,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
   }
 
   const FACTORS = [12, 12.96, 13.96];
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'bijstand', single: 1448.05, couple: 2068.63, couple2: 2068.63, housing: 'separate', housingSingle: 537, from: '2027-01', src: ['https://www.rijksoverheid.nl/onderwerpen/bijstand/vraag-en-antwoord/hoe-hoog-is-mijn-bijstandsuitkering', 'https://www.rijksoverheid.nl/actueel/nieuws/2025/11/25/indexering-inkomensgrenzen-woningcorporaties-maximale-huurprijsgrenzen-en-huurtoeslagparameters-2026', 'https://www.volkshuisvestingnederland.nl/onderwerpen/huren-en-wonen/inkomensgrenzen-huurprijsgrenzen-en-huurtoeslagparameters/huurtoeslagparameters'] },
+    unemployment: { name: 'WW-uitkering', rate: 75, base: 'gross', rateLater: 70, laterFrom: 3, min: null, max: 4777, atMedian: 2778, months: 5, needMonths: 6, needWithin: 8, from: '2027-01', src: ['https://www.rijksoverheid.nl/vraag-en-antwoord/ww-uitkering/hoe-kan-ik-de-hoogte-van-mijn-ww-uitkering-berekenen', 'https://www.juridischloket.nl/werk-en-inkomen/werkloosheid-en-bijstand/duur-ww-uitkering/', 'https://www.uwv.nl/nl/maximumdagloon', 'https://www.missoc.org/missoc-database/comparative-tables/', 'https://www.awvn.nl/app/uploads/2026/12/Rekenregels-januari-2027-1.pdf'] },
+    child: { name: 'kinderbijslag + kindgebonden budget', one: 278.05, two: 627.79, tested: true, until: 18, from: '2027-01', src: ['https://www.svb.nl/nl/kinderbijslag/bedragen-betaaldagen/bedragen-kinderbijslag', 'https://bieb.knab.nl/knab/bieb/privefinancien/inkomsten-uitgaven/kindgebonden-budget-wanneer-recht-op', 'https://zoek.officielebekendmakingen.nl/stcrt-2026-45674.html', 'https://zoek.officielebekendmakingen.nl/stcrt-2026-43045.html', 'https://www.rijksoverheid.nl/actueel/nieuws/2026/12/16/szw-wat-verandert-er-op-1-januari-2027'] },
+    leave: { motherWeeks: 16, motherPay: 100, fatherWeeks: 6, fatherPay: 75, sharedWeeks: 18, sharedPay: 70, from: '2027-01', src: ['https://www.rijksoverheid.nl/themas/werk/geboorteverlof-en-partnerverlof/geboorteverlof-voor-partners', 'https://www.rijksoverheid.nl/themas/werk/geboorteverlof-en-partnerverlof/geboorteverlof-voor-partners/vraag-en-antwoord/zwangerschap-en-geboorte/wanneer-heb-ik-recht-op-betaald-ouderschapsverlof', 'https://www.uwv.nl/nl/maximumdagloon', 'https://www.missoc.org/missoc-database/comparative-tables/'], fatherReserved: 15 },
+    sick: { pay: 70, waitDays: 0, employerWeeks: 104, maxWeeks: 104, from: '2026-01', src: ['https://rijksoverheid.nl/onderwerpen/ziekteverzuim-van-het-werk/vraag-en-antwoord/hoeveel-loon-krijg-ik-doorbetaald-als-ik-ziek-ben', 'https://www.missoc.org/missoc-database/comparative-tables/'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 1809.6, minFull: null, from: '2027-01', src: ['https://bieb.knab.nl/knab/bieb/privefinancien/pensioen/aow-dit-zijn-de-regels-en-de-bedragen', 'https://www.svb.nl/nl/aow/bedragen-aow/aow-bedragen'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES,
     GAPS: ['bijstand', 'bijSelf', 'rent', 'care', 'council', 'freelance', 'flInsurance', 'payout', 'kidsUnder12', 'toeslagenTest', 'whkAverage', 'awfLow', 'minWageYear', 'meanWage', 'mpPay', 'politicianExtras', 'dnbPay', 'next2027', 'notIncl'], POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: [], sizes: SIZES, minRoles: MIN_ROLES, factors: FACTORS, factorDigits: 2, vatStandard: 21,

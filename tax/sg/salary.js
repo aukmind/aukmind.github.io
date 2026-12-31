@@ -426,7 +426,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return Z;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'ComCare Short-to-Medium-Term Assistance', single: null, couple: null, couple2: null, housing: 'separate', housingSingle: null, from: '2025-04', src: ['https://ask.gov.sg/msf/questions/cm7itoel70155yb4uyejmqsbn', 'https://www.msf.gov.sg/media-room/article/lower-income-households-to-receive-enhanced-temporary-financial-assistance', 'https://www.msf.gov.sg/media-room/article/ComCare-Short-to-Medium-Term-Assistance'] },
+    unemployment: { name: 'SkillsFuture Jobseeker Support', rate: 30, base: 'flat', rateLater: null, laterFrom: null, min: null, max: 1500, atMedian: 1500, months: 6, needMonths: 6, needWithin: 12, from: '2025-04', src: ['https://wsg.gov.sg/home/individuals/skillsfuture-jobseeker-support', 'https://www.mom.gov.sg/newsroom/press-releases/2024/0827-skillsfuture-jobseeker-support'] },
+    child: { name: 'Baby Bonus Cash Gift', one: 67, two: 67, tested: false, until: 6.5, from: '2023-02', src: ['https://www.cpf.gov.sg/member/infohub/educational-resources/baby-bonus-benefits-and-support-for-new-parents', 'https://www.msf.gov.sg/media-room/article/eligible-families-to-receive--500-child-lifesg-credits-from-14-july-2026'] },
+    leave: { motherWeeks: 16, motherPay: 100, fatherWeeks: 4, fatherPay: 100, sharedWeeks: 10, sharedPay: 100, from: '2026-04', src: ['https://www.mom.gov.sg/employment-practices/leave/maternity-leave/eligibility-and-entitlement', 'https://www.mom.gov.sg/employment-practices/leave/paternity-leave', 'https://www.mom.gov.sg/employment-practices/leave/shared-parental-leave'], fatherReserved: 4 },
+    sick: { pay: 64, waitDays: 0, employerWeeks: 12, maxWeeks: 12, from: '2026-12', src: ['https://www.mom.gov.sg/employment-practices/leave/sick-leave/eligibility-and-entitlement'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 903, minFull: null, from: '2025-04', src: ['https://www.cpf.gov.sg/member/retirement-income/government-support/silver-support-scheme', 'https://ask.gov.sg/msf/questions/cm7itoel70155yb4uyejmqsbn', 'https://www.cpf.gov.sg/member/retirement-income/monthly-payouts', 'https://www.mom.gov.sg/employment-practices/retirement'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['sick.pay'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.b && [r.b, null, 1, { wis: 'Workfare', gstv: 'GST Voucher' }] }),
     GAPS: ['flTiming', 'flExpenses', 'flOther', 'mothers', 'workfare', 'gstv', 'care', 'rebate', 'next', 'polPay', 'polCpf', 'partner', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

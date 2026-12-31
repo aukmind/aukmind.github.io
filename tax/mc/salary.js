@@ -447,7 +447,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return Z;
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'revenu minimum', single: 1145.15, couple: 2099.45, couple2: 2599.45, housing: 'separate', housingSingle: null, from: '2026-06', src: ['https://legimonaco.mc/tnc/arrete-ministeriel/2021/02-18-2021-149/', 'https://legimonaco.mc/tnc/ordonnance/2020/12-18-8.435/', 'https://monservicepublic.gouv.mc/en/themes/housing/aid-loans-and-subsidies/housing-aid/general-information-regarding-housing-benefits-and-allowances'] },
+    unemployment: { name: 'allocation d\'aide au retour à l\'emploi (ARE)', rate: 57, base: 'gross', rateLater: null, laterFrom: null, min: 963.9, max: 9006, atMedian: 1954, months: 18, needMonths: 6, needWithin: 24, from: '2025-07', src: ['https://www.francetravail.fr/candidat/mes-droits-aux-aides-et-allocati/allocations-et-aides--les-repons/jhabite-a-monaco-quels-sont-mes.html', 'https://s3.eusc-de-east-1.amazonaws.eu/unedic-eks-prod-cms/2026/07/15/unedic_parametres_utiles_juillet2026-vf_uid_6a5757953d941.pdf', 'https://www.cleiss.fr/docs/regimes/regime_monaco_s.html'] },
+    child: { name: 'allocations familiales', one: 262.7, two: 577.9, tested: false, until: 21, from: '2026-10', src: ['https://www.cleiss.fr/docs/regimes/regime_monaco_s.html', 'https://www.en.caisses-sociales.mc/home/disabled/disabled/family-benefits/residence-in-monaco/family-allowances'] },
+    leave: { motherWeeks: 18, motherPay: 90, fatherWeeks: 3, fatherPay: 90, sharedWeeks: 0, sharedPay: 0, fatherReserved: 3, from: '2026-10', src: ['https://www.cleiss.fr/docs/regimes/regime_monaco_s.html'] },
+    sick: { pay: 45, waitDays: 3, employerWeeks: 0, maxWeeks: 156, from: '2026-10', src: ['https://www.cleiss.fr/docs/regimes/regime_monaco_s.html'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 1622.3, minFull: 1438.27, from: '2026-10', src: ['https://legimonaco.mc/tnc/arrete-ministeriel/2026/09-30-2026-551/', 'https://legimonaco.mc/tnc/ordonnance/2019/03-15-7.398/', 'https://monservicepublic.gouv.mc/en/themes/social-health-and-families/aid/retired-and-elderly-people/how-to-apply-for-a-monthly-retirement-allowance', 'https://www.cleiss.fr/docs/regimes/regime_monaco_s.html'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['pension.floor'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => r.tax && r.tax.ben ? { pa: [r.tax.ben, r.tax.wo, 12, { rsa: 'RSA', pa: 'Prime d\'activité' }] } : {},
     GAPS: ['noCheck', 'octRates', 'cgcs', 'frBill', 'frRule', 'benFr', 'benFam', 'benMc', 'flBase', 'flFr', 'flIsb', 'msPay', 'msPension', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

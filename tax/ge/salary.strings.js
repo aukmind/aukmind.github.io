@@ -527,4 +527,41 @@ window.TAX_STRINGS = {
     nl: `Er wordt geen steun meegeteld. Hulp voor arme gezinnen (₾ 30 tot ₾ 60 per maand per persoon, ₾ 200 per kind jonger dan 16) volgt een score na een huisbezoek, niet enkel je loon, dus we kunnen ze niet berekenen. Er is één loongrens: een ingeschreven gezin wordt geschrapt als het belaste loon over drie maanden ₾ 1.250 per maand per persoon bereikt. Een gezin van vier verliest die hulp dus bij ₾ 5.000 per maand. Ook de staatsdekking voor gezondheidszorg stopt boven een inkomen van ₾ 40.000 per jaar. Daar staat hier geen bedrag tegenover.`,
     fr: `Aucune aide n'est comptée. L'aide aux familles pauvres (30 à 60 ₾ par mois et par personne, 200 ₾ par enfant de moins de 16 ans) suit un score donné après une visite à domicile, pas seulement votre salaire : nous ne pouvons donc pas la calculer. Il existe un plafond de salaire : une famille inscrite est radiée quand son salaire imposable atteint 1 250 ₾ par mois et par personne sur trois mois. Une famille de quatre perd donc cette aide à 5 000 ₾ par mois. La couverture santé de l'État s'arrête aussi au-delà d'un revenu de 40 000 ₾ par an. Elle n'a pas de montant ici.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The highest rate, for the poorest score after a home visit: other families get ₾50, ₾40 or ₾30 per person, or nothing. Each child under 16 brings ₾200, which is in the amount for the couple with two children.`,
+    nl: `Het hoogste bedrag, voor de armste score na een huisbezoek: andere gezinnen krijgen ₾50, ₾40 of ₾30 per persoon, of niets. Elk kind onder 16 brengt ₾200 op, en dat zit in het bedrag voor het koppel met twee kinderen.`,
+    fr: `Le taux le plus haut, pour le score le plus pauvre après une visite à domicile : d'autres familles reçoivent 50, 40 ou 30 ₾ par personne, ou rien. Chaque enfant de moins de 16 ans apporte 200 ₾, inclus dans le montant du couple avec deux enfants.`,
+  },
+  'social.unemployment': {
+    en: `There is no unemployment benefit. The employer must pay at least one month's wage when it ends the contract for business reasons, two months if it gives only 3 days' notice.`,
+    nl: `Er is geen werkloosheidsuitkering. De werkgever moet minstens één maandloon betalen als hij het contract om bedrijfsredenen beëindigt, twee maanden als hij maar 3 dagen vooraf opzegt.`,
+    fr: `Il n'y a pas d'allocation de chômage. L'employeur doit verser au moins un mois de salaire quand il met fin au contrat pour des raisons économiques, deux mois s'il ne prévient que 3 jours avant.`,
+  },
+  'social.child': {
+    en: `A family with a median wage gets nothing. Only families with a low enough poverty score get ₾200 a month per child under 16. Mountain villages have their own child allowance.`,
+    nl: `Een gezin met een mediaanloon krijgt niets. Alleen gezinnen met een armoedescore die laag genoeg is, krijgen ₾200 per maand per kind onder 16. Bergdorpen hebben een eigen kinderbijslag.`,
+    fr: `Une famille au salaire médian ne reçoit rien. Seules les familles dont le score de pauvreté est assez bas reçoivent 200 ₾ par mois et par enfant de moins de 16 ans. Les villages de montagne ont leur propre allocation.`,
+  },
+  'social.leave': {
+    en: `The state pays at most ₾2,000 in total for the 183 paid days, about 22% of the median wage. The employer may add to it. Unpaid leave can follow, up to 730 days in all.`,
+    nl: `De staat betaalt hoogstens ₾2.000 in totaal voor de 183 betaalde dagen, ongeveer 22% van het mediaanloon. De werkgever mag dat aanvullen. Daarna kan onbetaald verlof volgen, tot 730 dagen in totaal.`,
+    fr: `L'État verse au plus 2 000 ₾ au total pour les 183 jours payés, environ 22 % du salaire médian. L'employeur peut compléter. Un congé non payé peut suivre, jusqu'à 730 jours en tout.`,
+  },
+  'social.sick': {
+    en: `The employer pays the full wage from the first day; the state pays nothing. After 30 days a medical board must extend the leave, and after 40 days in a row the employer may end the contract.`,
+    nl: `De werkgever betaalt het volle loon vanaf de eerste dag; de staat betaalt niets. Na 30 dagen moet een medische commissie het verlof verlengen, en na 40 dagen op rij mag de werkgever het contract beëindigen.`,
+    fr: `L'employeur paie le salaire entier dès le premier jour ; l'État ne paie rien. Après 30 jours, une commission médicale doit prolonger l'arrêt, et après 40 jours de suite l'employeur peut mettre fin au contrat.`,
+  },
+  'social.pension': {
+    en: `Everyone gets the same state pension, with no contributions needed: ₾415, or ₾555 from age 70. Savings in the funded pension scheme come on top.`,
+    nl: `Iedereen krijgt hetzelfde staatspensioen, zonder bijdragen: ₾415, of ₾555 vanaf 70 jaar. Het spaargeld uit het pensioenfonds komt erbij.`,
+    fr: `Tout le monde reçoit la même pension d'État, sans cotisations : 415 ₾, ou 555 ₾ dès 70 ans. L'épargne du régime par capitalisation s'y ajoute.`,
+  },
+  'social.health': {
+    en: `A state programme covers residents with a yearly income up to ₾40,000; patients pay part of the cost, such as 30% of expensive planned hospital care for middle incomes.`,
+    nl: `Een staatsprogramma dekt inwoners met een jaarinkomen tot ₾40.000; patiënten betalen een deel van de kosten, zoals 30% van dure geplande ziekenhuiszorg bij een middeninkomen.`,
+    fr: `Un programme d'État couvre les résidents dont le revenu annuel ne dépasse pas 40 000 ₾ ; les patients paient une part des frais, par exemple 30 % des soins hospitaliers programmés coûteux pour un revenu moyen.`,
+  },
 };

@@ -558,4 +558,41 @@ window.TAX_STRINGS = {
     nl: `De kortingen en uitkeringen onder "Wat niet is meegerekend" zijn weggelaten.`,
     fr: `Les réductions et aides listées sous « Ce qui n'est pas inclus » sont laissées de côté.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `A fixed amount for one person per family, whatever its size. You first have to use up unemployment benefit or work with the job centre for a time. Rent help exists only if the town offers it.`,
+    nl: `Een vast bedrag voor één persoon per gezin, hoe groot het ook is. Je moet eerst je werkloosheidsuitkering opgebruiken of een tijd met het arbeidsbureau samenwerken. Huurhulp is er alleen als de gemeente ze aanbiedt.`,
+    fr: `Un montant fixe pour une seule personne par famille, quelle que soit sa taille. Il faut d'abord épuiser le chômage ou coopérer un temps avec le service de l'emploi. L'aide au loyer n'existe que si la commune la propose.`,
+  },
+  'social.unemployment': {
+    en: `One of the shortest in Europe: one day of benefit per 10 days worked, at most 90 days. It is capped at the minimum wage, so the median wage already hits the cap.`,
+    nl: `Een van de kortste in Europa: één dag uitkering per 10 gewerkte dagen, hoogstens 90 dagen. Het maximum is het minimumloon, dus het mediaanloon zit al aan dat plafond.`,
+    fr: `L'une des plus courtes d'Europe : un jour d'allocation par 10 jours travaillés, 90 jours au plus. Elle est plafonnée au salaire minimum, donc le salaire médian atteint déjà le plafond.`,
+  },
+  'social.child': {
+    en: `Paid until school ends, at most until 20. The amounts doubled in January 2027, after almost twenty years without a rise. Most family support comes as a tax cut, not counted here.`,
+    nl: `Betaald tot het einde van de school, hoogstens tot 20 jaar. De bedragen zijn in januari 2027 verdubbeld, na bijna twintig jaar zonder verhoging. De meeste gezinssteun is een belastingverlaging, die hier niet meetelt.`,
+    fr: `Versée jusqu'à la fin de l'école, au plus tard à 20 ans. Les montants ont doublé en janvier 2027, après presque vingt ans sans hausse. L'essentiel de l'aide passe par une baisse d'impôt, non comptée ici.`,
+  },
+  'social.leave': {
+    en: `Shared weeks are the child care fee (GYED) until age 2, capped at 485,800 a month; none are reserved. After that, one parent can get 28,500 a month until age 3. The father gets full pay for 5 working days and 40% for the next 5.`,
+    nl: `De gedeelde weken zijn de kinderopvanguitkering (GYED) tot 2 jaar, hoogstens 485.800 per maand; niets is voorbehouden. Daarna kan één ouder 28.500 per maand krijgen tot 3 jaar. De vader krijgt 5 werkdagen vol loon en 40% voor de volgende 5.`,
+    fr: `Les semaines partagées sont l'allocation de garde (GYED) jusqu'à 2 ans, plafonnée à 485 800 par mois ; aucune n'est réservée. Ensuite, un parent peut toucher 28 500 par mois jusqu'à 3 ans. Le père reçoit son plein salaire 5 jours ouvrables et 40 % les 5 suivants.`,
+  },
+  'social.sick': {
+    en: `The employer pays 70% for 15 working days a year. After that sickness benefit is 60%, or 50% in hospital or with less than 2 years of insurance, for at most a year and at most 23,133 a day.`,
+    nl: `De werkgever betaalt 70% gedurende 15 werkdagen per jaar. Daarna is de ziekte-uitkering 60%, of 50% in het ziekenhuis of met minder dan 2 jaar verzekering, hoogstens een jaar en 23.133 per dag.`,
+    fr: `L'employeur paie 70 % pendant 15 jours ouvrables par an. Ensuite l'indemnité est de 60 %, ou 50 % à l'hôpital ou avec moins de 2 ans d'assurance, pendant un an au plus et 23 133 par jour au plus.`,
+  },
+  'social.pension': {
+    en: `The minimum pension needs 20 years of insurance; it rose from 28,500 to 120,000 in January 2027. The floor is the old-age allowance for someone alone without a pension; it is 118,000 from age 75. Women can retire at any age after 40 years of work.`,
+    nl: `Het minimumpensioen vraagt 20 verzekeringsjaren; het steeg in januari 2027 van 28.500 naar 120.000. De ondergrens is de ouderdomsuitkering voor een alleenstaande zonder pensioen; ze is 118.000 vanaf 75 jaar. Vrouwen kunnen na 40 jaar werk op elke leeftijd met pensioen.`,
+    fr: `La pension minimale demande 20 ans d'assurance ; elle est passée de 28 500 à 120 000 en janvier 2027. Le plancher est l'allocation de vieillesse d'une personne seule sans pension ; elle est de 118 000 dès 75 ans. Les femmes peuvent partir à tout âge après 40 ans de travail.`,
+  },
+  'social.health': {
+    en: `Workers and pensioners are insured; doctor and hospital are free, and patients pay 0 to 75% of covered medicines and the full price of simple painkillers.`,
+    nl: `Werkenden en gepensioneerden zijn verzekerd; arts en ziekenhuis zijn gratis, en patiënten betalen 0 tot 75% van vergoede geneesmiddelen en de volle prijs van gewone pijnstillers.`,
+    fr: `Les travailleurs et retraités sont assurés ; médecin et hôpital sont gratuits, et les patients paient de 0 à 75 % des médicaments remboursés et le prix plein des antidouleurs simples.`,
+  },
 };

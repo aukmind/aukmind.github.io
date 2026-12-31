@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tax Map</title>
 <link rel="canonical" href="https://aukmind.com/tax/compare/map/">
-<meta name="description" content="A map of what you keep of a salary, inheritance tax, VAT and ministers&#x27; pay in 52 countries, by region where the rules differ. Pick the salary, currency and household.">
+<meta name="description" content="A map of what you keep of a salary, inheritance tax, social help, VAT and ministers&#x27; pay in 52 countries, by region where the rules differ. Pick the salary, currency and household.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aukmind">
 <meta property="og:title" content="Tax Map 🌍">
-<meta property="og:description" content="A map of what you keep of a salary, inheritance tax, VAT and ministers&#x27; pay in 52 countries, by region where the rules differ. Pick the salary, currency and household.">
+<meta property="og:description" content="A map of what you keep of a salary, inheritance tax, social help, VAT and ministers&#x27; pay in 52 countries, by region where the rules differ. Pick the salary, currency and household.">
 <meta property="og:url" content="https://aukmind.com/tax/compare/map/">
 <meta property="og:image" content="https://aukmind.com/android-chrome-512x512.png">
 <meta name="twitter:card" content="summary">
@@ -172,7 +172,7 @@ a.share{text-decoration:none}
   <section class="panel">
     <div class="row">
       <div class="ctl"><span class="lbl">{{ t('topicPick') }}</span>
-        <div class="seg topics"><button v-for="k in ['pay', 'inh', 'min', 'vat']" :key="k" type="button" :class="{on: s.topic === k}" :aria-pressed="s.topic === k" @click="setTopic(k)">{{ t('topic.' + k) }}</button></div>
+        <div class="seg topics"><button v-for="k in ['pay', 'inh', 'help', 'min', 'vat']" :key="k" type="button" :class="{on: s.topic === k}" :aria-pressed="s.topic === k" @click="setTopic(k)">{{ t('topic.' + k) }}</button></div>
       </div>
       <div class="ctl" v-if="metrics.length > 1"><span class="lbl">{{ t('metricPick') }}</span>
         <div class="seg"><button v-for="k in metrics" :key="k" type="button" :class="{on: metric === k}" :aria-pressed="metric === k" @click="s.metric = k" :data-tip="t('metricTip.' + k)">{{ t('metric.' + k) }}</button></div>

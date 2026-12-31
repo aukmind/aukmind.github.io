@@ -513,7 +513,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ].filter(z => z && (z.k === 'sh' || !hidden(z)));
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: '生活保護 (seikatsu hogo)', single: 77220, couple: 124720, couple2: 206200, housing: 'separate', housingSingle: P.sh.rent[0], from: '2026-10', src: ['https://www.mhlw.go.jp/content/001152601.pdf', 'https://www.mhlw.go.jp/content/12002000/001662704.pdf'] },
+    unemployment: { name: '雇用保険 基本手当 (kihon teate)', rate: 63, base: 'gross', rateLater: null, laterFrom: null, min: 76860, max: 248100, atMedian: 188310, months: 6, needMonths: 6, needWithin: 12, from: '2026-08', src: ['https://www.mhlw.go.jp/content/11607000/001729233.pdf', 'https://jsite.mhlw.go.jp/tokyo-roudoukyoku/content/contents/002758635.pdf'] },
+    child: { name: '児童手当 (jidō teate)', one: 10000, two: 20000, tested: false, until: 18, from: '2024-10', src: ['https://www.cfa.go.jp/policies/kokoseido/jidouteate/annai'] },
+    leave: { motherWeeks: 14, motherPay: 67, fatherWeeks: 4, fatherPay: 80, sharedWeeks: 92, sharedPay: 59, from: '2025-04', src: ['https://www.kyoukaikenpo.or.jp/assets/GUIDEBOOK2601Re.pdf', 'https://www.mhlw.go.jp/content/11900000/001599643.pdf'], fatherReserved: 52 },
+    sick: { pay: 60, waitDays: 3, employerWeeks: 0, maxWeeks: 78, from: '2026-01', src: ['https://www.kyoukaikenpo.or.jp/assets/GUIDEBOOK2601Re.pdf'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 76880, minFull: 70608, from: '2026-10', src: ['https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202604/0401.html', 'https://www.nenkin.go.jp/service/jukyu/roureinenkin/jukyu-yoken/20150401-01.html', 'https://www.mhlw.go.jp/content/12002000/001662704.pdf'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.couple', 'minIncome.couple2'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => { const f = d => d && { cra: d.cra ? d.cra.v : 0, sh: d.sh }; return { ben: r.ben && r.ben.now && [f(r.ben.now), f(r.ben.wo), 12, { cra: t('ben.cra'), sh: t('ben.sh') }] }; },
     GAPS: ['basicReform', 'next', 'insRates', 'bonusSplit', 'minWage', 'census', 'termEnd', 'dietNhi', 'dietAllow', 'flNhi', 'flNp', 'flBiz', 'flVat', 'flCompany', 'soloCredit', 'wall', 'cra', 'sh', 'shOut', 'nursery', 'check', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

@@ -517,7 +517,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return list.filter(z => z && (mine.test(z.k) || (seen(z) && (z.kind === 'cliff' || !hidden(z.band[1])))) && (z.kind === 'cliff' || drawn(z)));
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'denarna socialna pomoč', single: P.dsp.base, couple: 796.67, couple2: 1395.43, housing: 'separate', housingSingle: 204, from: '2026-04', src: ['https://www.gov.si/teme/denarna-socialna-pomoc/', 'https://www.gov.si/teme/subvencija-najemnine/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'denarno nadomestilo za primer brezposelnosti', rate: 80, base: 'gross', rateLater: 60, laterFrom: 4, min: 1037.32, max: 1926.44, atMedian: 1866.4, months: 6, needMonths: 10, needWithin: 24, from: '2026-01', src: ['https://www.gov.si/novice/2026-02-05-po-dvigu-minimalne-place-visje-minimalne-urne-postavke-in-nadomestilo-za-brezposelnost/', 'https://www.racunovodstvo.net/zakonodaja/zutd/60-clen', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'otroški dodatek', one: P.cb[3][1], two: 203.8, tested: true, until: 18, from: '2026-03', src: ['https://www.gov.si/teme/otroski-dodatek/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 15, motherPay: 100, fatherWeeks: 2.1, fatherPay: 100, sharedWeeks: 45.7, sharedPay: 100, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 10.7 },
+    sick: { pay: 80, waitDays: 0, employerWeeks: 6, maxWeeks: null, from: '2026-01', src: ['https://www.racunovodstvo.net/zakonodaja/zzvzz/31-clen', 'https://api.zzzs.si/zzzs/info/egradiva.nsf/0/204cd87fe006471dc1257528004955f4/$FILE/Zlo%C5%BEenka%20Pravica%20do%20nadomestila%20pla%C4%8De%20januar%202024.pdf', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 745.92, minFull: 826.15, from: '2026-04', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.gov.si/teme/varstveni-dodatek/', 'https://www.gov.si/novice/2026-02-17-pokojnine-bodo-visje-za-42-odstotka/'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.housingSingle'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.tax && r.tax.bend && [r.tax.bend, r.tax.bend.without, 12, { dsp: t('ben.dsp'), rent: t('ben.rent'), care: t('ben.care') }] }),
     GAPS: ['next', 'norm', 'flBase', 'flStart', 'cb', 'benHours', 'benIncome', 'benSimple', 'benRent', 'benCare', 'benSp', 'benOut', 'dep', 'polStep', 'polSrc', 'wages', 'bonus', 'young', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

@@ -248,7 +248,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: null, single: 0, couple: 0, couple2: 0, housing: 'none', housingSingle: null, from: '2027-01', src: ['https://www.pptvhd36.com/news/Wealth/289483', 'https://en.thairath.co.th/news/society/2937250', 'https://en.thairath.co.th/news/society/2938054'] },
+    unemployment: { name: 'ประกันสังคม กรณีว่างงาน (Social Security Fund)', rate: 60, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 10500, atMedian: 9512, months: 6, needMonths: 6, needWithin: 15, from: '2026-01', src: ['https://www.tilleke.com/insights/thailand-increases-unemployment-benefits/', 'https://kpmg.com/th/en/insights/2026/01/th-tax-news-flash-issue-157.html', 'https://www.issa.int/sites/default/files/documents/2025-10/Thailand.pdf'] },
+    child: { name: 'เงินสงเคราะห์บุตร + เงินอุดหนุนเด็กแรกเกิด', one: 1600, two: 1600, tested: true, until: 6, from: '2025-01', src: ['https://en.thairath.co.th/news/politic/2944141', 'https://www.thansettakij.com/general-news/664050', 'https://prd.go.th/main/article/f858fbd3-8b8f-4e3c-9a01-a2aa05720552'] },
+    leave: { motherWeeks: 17.1, motherPay: 88, fatherWeeks: 2.1, fatherPay: 100, sharedWeeks: 0, sharedPay: 0, from: '2025-12', src: ['https://www.tilleke.com/insights/thailand-expands-family-leave-rights-and-strengthens-worker-protections', 'https://www.issa.int/sites/default/files/documents/2025-10/Thailand.pdf', 'https://en.thairath.co.th/scoop/interview/2905383'], fatherReserved: 2.1 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 6, maxWeeks: 19, from: '2026-01', src: ['https://www.leavebalance.com/blog/sick-leave-thailand/', 'https://www.issa.int/sites/default/files/documents/2025-10/Thailand.pdf', 'https://en.thairath.co.th/scoop/interview/2905383'] },
+    pension: { ageMen: 55, ageWomen: 55, floor: 600, minFull: 720, from: '2026-05', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Thailand.pdf', 'https://en.thairath.co.th/news/society/2935583'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['unemployment.max', 'child.one', 'child.two', 'leave.motherPay', 'leave.fatherWeeks'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['noCheck', 'flKind', 'flNone', 'joint', 'children', 'wcf', 'next', 'wages', 'polPay', 'polSso', 'noBen', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'THB', nextStep: 4000,

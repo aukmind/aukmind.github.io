@@ -468,7 +468,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'toimeentulotuki', single: 591.56, couple: 1017.48, couple2: 1756.93, housing: 'separate', housingSingle: P.rent.metro[0], from: '2027-01', src: ['https://www.kela.fi/documents/d/guest/etuuksien-euromaaria-ja-tulorajoja-1-1-2027-fi-pdf', 'https://www.kela.fi/ajankohtaista/toimeentulotuen-asumismenojen-enimmaismaarat-muuttuvat-vuonna-2027-katso-muutokset-kunnittain', 'https://www.kela.fi/toimeentulotuki-perusosan-maara', 'https://www.kela.fi/toimeentulotuki-mihin-menoihin', 'https://www.kela.fi/toimeentulotuki-tulot-ja-varat', 'https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/965', 'https://www.kela.fi/tyottomyys-yleistuki'] },
+    unemployment: { name: 'ansiopäiväraha', rate: 55, base: 'gross', rateLater: 44, laterFrom: 3, min: 800, max: null, atMedian: 2043, months: 18.6, needMonths: 12, needWithin: 28, from: '2026-01', src: ['https://www.tyj.fi/ansiopaivaraha/ansiopaivarahan-maara/', 'https://www.tyj.fi/ansiopaivaraha/ansiopaivarahan-kesto/', 'https://www.tyj.fi/ansiopaivaraha/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    child: { name: 'lapsilisä', one: P.kidPay.by[0], two: 199.72, tested: false, until: 17, from: '2027-01', src: ['https://www.kela.fi/documents/d/guest/etuuksien-euromaaria-ja-tulorajoja-1-1-2027-fi-pdf', 'https://www.kela.fi/lapsilisa'] },
+    leave: { motherWeeks: 6.7, motherPay: 82, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 53.3, sharedPay: 65, from: '2026-01', src: ['https://www.kela.fi/raskausaikana', 'https://www.kela.fi/vanhempainvapaalla', 'https://www.kela.fi/vuositulot', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 16.2 },
+    sick: { pay: 69, waitDays: 0, employerWeeks: 1.7, maxWeeks: 52, from: '2026-01', src: ['https://www.kela.fi/sairauspaivaraha', 'https://www.kela.fi/vuositulot-laskukaavat', 'https://www.finlex.fi/fi/lainsaadanto/2001/55', 'https://www.kela.fi/tyonantajat-sairauspaivaraha', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 1013.39, minFull: null, from: '2027-01', src: ['https://www.kela.fi/documents/d/guest/etuuksien-euromaaria-ja-tulorajoja-1-1-2027-fi-pdf', 'https://www.sttinfo.fi/tiedote/72595397/nain-tyoelakkeet-muuttuvat-vuonna-2027?lang=fi', 'https://www.kela.fi/takuuelake', 'https://www.kela.fi/vanhuuselake', 'https://www.etk.fi/tyoelakejarjestelma/elake-etuudet/vanhuuselake/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.housingSingle'],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     benParts: r => ({ ben: r.ben && r.ben.now && [r.ben.now, r.ben.wo, 12, { at: t('ben.at'), tt: t('ben.tt') }] }),
     GAPS: ['benTenant', 'benRent', 'benPartner', 'benKids', 'benYear', 'benAland', 'careYear', 'next', 'flYel', 'flSimple', 'flCheck', 'alandBase', 'erPension', 'erInsurance', 'erUnemp', 'church', 'holiday', 'onlyWage', 'check', 'notIncl', 'wages', 'govPay', 'ministerMp', 'govSocial', 'mpAllow', 'ceoPay'],

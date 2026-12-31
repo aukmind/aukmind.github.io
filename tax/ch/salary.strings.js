@@ -1102,4 +1102,41 @@ window.TAX_STRINGS = {
   'gap.reform': { en: `Married couples will be taxed one by one from 1 January 2032, for federal, cantonal and communal tax. Voters agreed on 8 March 2026. Until then the joint rules shown here apply.`, nl: `Gehuwden worden vanaf 1 januari 2032 elk apart belast, voor de federale, kantonnale en gemeentelijke belasting. De kiezers stemden daarmee in op 8 maart 2026. Tot dan gelden de gezamenlijke regels van deze pagina.`, fr: `Les couples mariés seront imposés séparément dès le 1er janvier 2032, pour l'impôt fédéral, cantonal et communal. Le peuple a accepté le 8 mars 2026. D'ici là, les règles communes affichées ici s'appliquent.` },
   'gap.y2027': { en: `Set for 2027, not counted here: pension fund entry at CHF 23,040, deduction CHF 26,880, limit CHF 92,160; full freelance AHV rate from CHF 61,500, minimum CHF 541; federal brackets up 0.47%.`, nl: `Vastgelegd voor 2027, hier niet meegerekend: pensioenfonds vanaf CHF 23.040, aftrek CHF 26.880, grens CHF 92.160; vol AHV-tarief voor zelfstandigen vanaf CHF 61.500, minimum CHF 541; federale schijven 0,47% hoger.`, fr: `Fixé pour 2027, non compté ici : caisse de pension dès 23 040 CHF, déduction 26 880 CHF, plafond 92 160 CHF ; taux AVS plein des indépendants dès 61 500 CHF, minimum 541 CHF ; tranches fédérales relevées de 0,47%.` },
   'gap.notIncl': { en: `Health insurance, pension fund payments above the minimum, private pension savings, the tax on wealth and other things are left out. See "What's not included".`, nl: `Ziekteverzekering, pensioenfondsstortingen boven het minimum, privé-pensioensparen, de vermogensbelasting en andere zaken zijn weggelaten. Zie "Wat niet is meegerekend".`, fr: `Assurance maladie, versements de caisse de pension au-delà du minimum, épargne retraite privée, impôt sur la fortune et d'autres éléments sont laissés de côté. Voir « Ce qui n'est pas inclus ».` },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Only the basic amount for living costs, in the city of Zürich. Rent (up to CHF 1,400 without charges for one person, the city limit since July 2024) and health insurance are paid on top, so the real help is more than twice as high for a single person. Child allowances count as income, so the family amount already includes them. Other cantons differ a little.`,
+    nl: `Alleen het basisbedrag voor levensonderhoud, in de stad Zürich. Huur (tot CHF 1.400 zonder kosten voor één persoon, de grens van de stad sinds juli 2024) en ziekteverzekering komen erbovenop, dus de echte hulp is meer dan dubbel zo hoog voor een alleenstaande. Kinderbijslag telt als inkomen, dus die zit al in het gezinsbedrag. Andere kantons wijken wat af.`,
+    fr: `Seulement le montant de base pour vivre, en ville de Zurich. Le loyer (jusqu'à 1 400 CHF sans charges pour une personne, limite de la ville depuis juillet 2024) et l'assurance maladie s'ajoutent, donc l'aide réelle est plus de deux fois plus élevée pour une personne seule. Les allocations familiales comptent comme revenu, donc le montant familial les comprend déjà. Les autres cantons diffèrent un peu.`,
+  },
+  'social.unemployment': {
+    en: `80% for someone with children or with pay under CHF 3,797 a month. Pay above CHF 12,350 a month doesn't count. Payment starts after 10 working days for a median wage without children. It lasts 400 working days after 18 months of contributions, 260 with less. Taxable.`,
+    nl: `80% voor wie kinderen heeft of minder dan CHF 3.797 per maand verdiende. Loon boven CHF 12.350 per maand telt niet mee. De uitkering begint na 10 werkdagen bij een mediaan loon zonder kinderen. Ze duurt 400 werkdagen na 18 maanden bijdragen, 260 met minder. Belastbaar.`,
+    fr: `80 % pour qui a des enfants ou gagnait moins de 3 797 CHF par mois. Le salaire au-delà de 12 350 CHF par mois ne compte pas. Le versement commence après 10 jours ouvrables pour un salaire médian sans enfants. Il dure 400 jours ouvrables après 18 mois de cotisations, 260 avec moins. Imposable.`,
+  },
+  'social.child': {
+    en: `Canton of Zürich. Each canton sets its own amount, and some pay much more. It becomes CHF 268 from age 12, and goes on until 25 for a child in education. Taxable.`,
+    nl: `Kanton Zürich. Elk kanton bepaalt zijn eigen bedrag, en sommige betalen veel meer. Het wordt CHF 268 vanaf 12 jaar, en loopt door tot 25 jaar voor een kind in opleiding. Belastbaar.`,
+    fr: `Canton de Zurich. Chaque canton fixe son montant, et certains paient beaucoup plus. Il passe à 268 CHF dès 12 ans, et continue jusqu'à 25 ans pour un enfant en formation. Imposable.`,
+  },
+  'social.leave': {
+    en: `At most CHF 220 a day, reached at a wage of CHF 8,250 a month. The mother's 14 weeks all come after the birth. There is no paid parental leave.`,
+    nl: `Hoogstens CHF 220 per dag, bereikt bij een loon van CHF 8.250 per maand. De 14 weken van de moeder vallen allemaal na de geboorte. Er is geen betaald ouderschapsverlof.`,
+    fr: `Au plus 220 CHF par jour, atteint avec un salaire de 8 250 CHF par mois. Les 14 semaines de la mère viennent toutes après la naissance. Il n'y a pas de congé parental payé.`,
+  },
+  'social.sick': {
+    en: `There is no compulsory sickness insurance for pay. By law the employer pays the wage for 3 weeks in the first year and longer after that: 11 weeks in the 5th year in Zürich. Many employers insure their staff instead, which usually gives 80% for up to 2 years.`,
+    nl: `Er is geen verplichte verzekering voor loon bij ziekte. Volgens de wet betaalt de werkgever het loon 3 weken in het eerste jaar en daarna langer: 11 weken in het 5e jaar in Zürich. Veel werkgevers verzekeren hun personeel, wat meestal 80% geeft gedurende hoogstens 2 jaar.`,
+    fr: `Il n'y a pas d'assurance obligatoire du salaire en cas de maladie. La loi oblige l'employeur à payer le salaire 3 semaines la première année, puis plus longtemps : 11 semaines la 5e année à Zurich. Beaucoup d'employeurs assurent plutôt leur personnel, ce qui donne en général 80 % pendant 2 ans au plus.`,
+  },
+  'social.pension': {
+    en: `The floor is the living costs in the means-tested supplement (EL). Rent up to CHF 1,605 a month in Zürich and health insurance come on top. The minimum pension is lower, but it is paid 13 times since 2026. Most employees also have a company pension. For women the age reaches 65 in 2028.`,
+    nl: `De bodem is het bedrag voor levensonderhoud in de aanvulling met inkomenstoets (EL). Huur tot CHF 1.605 per maand in Zürich en de ziekteverzekering komen erbovenop. Het minimumpensioen is lager, maar wordt sinds 2026 13 keer betaald. De meeste werknemers hebben ook een bedrijfspensioen. Voor vrouwen wordt de leeftijd 65 in 2028.`,
+    fr: `Le plancher est le montant pour vivre du complément sous condition de ressources (PC). Le loyer jusqu'à 1 605 CHF par mois à Zurich et l'assurance maladie s'ajoutent. La rente minimale est plus basse, mais versée 13 fois depuis 2026. La plupart des salariés ont aussi une pension d'entreprise. Pour les femmes, l'âge atteint 65 ans en 2028.`,
+  },
+  'social.health': {
+    en: `Every resident must buy private health insurance, at the same price whatever the income. An adult pays the first CHF 300 a year, then 10% up to CHF 700, plus CHF 15 a day in hospital.`,
+    nl: `Elke inwoner moet een private ziekteverzekering kopen, aan dezelfde prijs wat het inkomen ook is. Een volwassene betaalt de eerste CHF 300 per jaar, daarna 10% tot CHF 700, plus CHF 15 per dag in het ziekenhuis.`,
+    fr: `Chaque habitant doit acheter une assurance maladie privée, au même prix quel que soit le revenu. Un adulte paie les 300 premiers CHF par an, puis 10 % jusqu'à 700 CHF, plus 15 CHF par jour à l'hôpital.`,
+  },
 };

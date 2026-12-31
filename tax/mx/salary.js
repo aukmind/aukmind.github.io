@@ -303,7 +303,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: null, single: 0, couple: 0, couple2: 0, housing: 'none', housingSingle: null, from: '2026-01', src: ['https://www.issa.int/sites/default/files/documents/2026-09/Mexico.pdf', 'https://www.gob.mx/bienestar/prensa/en-2026-mas-de-42-8-millones-de-personas-reciben-los-programas-de-bienestar-con-inversion-social-de-un-billon-de-pesos-leticia-ramirez'] },
+    unemployment: { name: null, rate: 0, base: 'flat', rateLater: null, laterFrom: null, min: null, max: null, atMedian: 0, months: 0, needMonths: 0, needWithin: 0, from: '2026-01', src: ['https://www.issa.int/sites/default/files/documents/2026-09/Mexico.pdf', 'https://www.elimparcial.com/mexico/2026/09/22/seguro-de-desempleo-cdmx-requisitos-y-como-solicitarlo/'] },
+    child: { name: null, one: 0, two: 0, tested: false, until: null, from: '2026-01', src: ['https://www.nmas.com.mx/nacional/confirman-montos-beca-rita-cetina-primaria-2026-que-alumnos-cobran-2500-y-quienes-7500/', 'https://www.issa.int/sites/default/files/documents/2026-09/Mexico.pdf'] },
+    leave: { motherWeeks: 12, motherPay: 100, fatherWeeks: 1, fatherPay: 100, sharedWeeks: 0, sharedPay: 0, fatherReserved: 1, from: '2026-06', src: ['https://www.issa.int/sites/default/files/documents/2026-09/Mexico.pdf', 'https://imco.org.mx/wp-content/uploads/2026/06/Permisos-de-paternidad_2026.pdf'] },
+    sick: { pay: 54, waitDays: 3, employerWeeks: 0, maxWeeks: 52, from: '2025-07', src: ['https://www.issa.int/sites/default/files/documents/2026-09/Mexico.pdf'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 3200, minFull: 10636.54, from: '2026-01', src: ['https://www.gob.mx/bienestar/prensa/del-5-al-28-de-enero-se-realiza-el-pago-del-bimestre-enero-febrero-de-pensiones-y-programas-de-bienestar-ariadna-montiel', 'https://www.programasparaelbienestar.gob.mx/programas/adultos-mayores/pension-para-personas-adultas-mayores/', 'https://www.issa.int/sites/default/files/documents/2026-09/Mexico.pdf', 'https://expansion.mx/finanzas-personales/2026/12/08/cuanto-aumenta-pension-minima-garantizada-imss-salario-minimo-2027'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['pension.minFull'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['check', 'isn', 'rt', 'jan', 'issste', 'pef', 'polBonus', 'avg', 'fl', 'next', 'noBen', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'MXN', nextStep: 2000,

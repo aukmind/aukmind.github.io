@@ -938,4 +938,41 @@ window.TAX_STRINGS = {
     nl: `Gezamenlijke aangifte: we geven het koppel één aftrek voor lage lonen, op beide brutolonen samen, zoals de wet voor alle bedragen zegt. We vonden daar geen voorbeeld van de belastingdienst voor.`,
     fr: `Déclaration commune : nous donnons au couple une seule déduction pour bas salaires, sur les deux bruts additionnés, comme la loi le prévoit pour tous les montants. Nous n'avons pas trouvé d'exemple de l'agence fiscale.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `A single person must usually be at least 23. A family also gets a child supplement, €138 a month for children of 5 and 8, not counted here. The law announces extra money for high rents, but no amount was found.`,
+    nl: `Een alleenstaande moet meestal minstens 23 zijn. Een gezin krijgt ook een kindersupplement, € 138 per maand voor kinderen van 5 en 8, hier niet meegeteld. De wet kondigt extra geld aan bij een hoge huur, maar we vonden geen bedrag.`,
+    fr: `Une personne seule doit en général avoir au moins 23 ans. Une famille reçoit aussi un complément pour enfants, 138 € par mois pour des enfants de 5 et 8 ans, non compté ici. La loi annonce un supplément en cas de loyer élevé, mais nous n'avons trouvé aucun montant.`,
+  },
+  'social.unemployment': {
+    en: `The limits are for someone without children. The maximum is €1,400 with one child and €1,575 with two or more. The median wage already reaches the maximum. Taxable.`,
+    nl: `De grenzen gelden voor iemand zonder kinderen. Het maximum is € 1.400 met één kind en € 1.575 met twee of meer. Het mediaanloon zit al aan het maximum. Belastbaar.`,
+    fr: `Les limites valent pour une personne sans enfant. Le maximum est de 1 400 € avec un enfant et de 1 575 € avec deux ou plus. Le salaire médian atteint déjà le maximum. Imposable.`,
+  },
+  'social.child': {
+    en: `Spain has no child benefit for everyone. This supplement stops at three times the minimum income of the household and also looks at wealth. A child under 3 gets €115, from 6 it is €57.50.`,
+    nl: `Spanje heeft geen kinderbijslag voor iedereen. Dit supplement stopt bij drie keer het minimuminkomen van het gezin en kijkt ook naar het vermogen. Een kind onder 3 krijgt € 115, vanaf 6 is het € 57,50.`,
+    fr: `L'Espagne n'a pas d'allocations familiales pour tous. Ce complément s'arrête à trois fois le revenu minimum du foyer et tient aussi compte du patrimoine. Un enfant de moins de 3 ans donne droit à 115 €, à partir de 6 ans c'est 57,50 €.`,
+  },
+  'social.leave': {
+    en: `Each parent has their own 19 weeks and cannot give them away. Six come right after the birth, and two can be kept until the child is 8. In 2026 pay counted up to €5,101.20 a month, a little more in 2027.`,
+    nl: `Elke ouder heeft eigen 19 weken en kan ze niet doorgeven. Zes weken volgen meteen na de geboorte, twee kunnen wachten tot het kind 8 is. In 2026 telde loon mee tot € 5.101,20 per maand, in 2027 iets meer.`,
+    fr: `Chaque parent a ses propres 19 semaines et ne peut pas les céder. Six suivent directement la naissance, deux peuvent attendre les 8 ans de l'enfant. En 2026, le salaire comptait jusqu'à 5 101,20 € par mois, un peu plus en 2027.`,
+  },
+  'social.sick': {
+    en: `Nothing for 3 days, 60% up to day 20, then 75%. Many collective agreements top this up. The employer pays days 4 to 15 itself.`,
+    nl: `Niets gedurende 3 dagen, 60% tot dag 20, daarna 75%. Veel cao's vullen dit aan. De werkgever betaalt dag 4 tot 15 zelf.`,
+    fr: `Rien pendant 3 jours, 60 % jusqu'au 20e jour, puis 75 %. Beaucoup de conventions collectives complètent. L'employeur paie lui-même les jours 4 à 15.`,
+  },
+  'social.pension': {
+    en: `The age is 67, or 65 with at least 38 years and 6 months of contributions. Both amounts are paid in 14 parts, spread here over 12 months. The basic amount needs 10 years of residence. The minimum pension depends on other income.`,
+    nl: `De leeftijd is 67, of 65 met minstens 38 jaar en 6 maanden bijdragen. Beide bedragen worden in 14 delen betaald, hier gespreid over 12 maanden. Voor het basisbedrag moet je 10 jaar in het land gewoond hebben. Het minimumpensioen hangt af van andere inkomsten.`,
+    fr: `L'âge est de 67 ans, ou 65 ans avec au moins 38 ans et 6 mois de cotisations. Les deux montants sont versés en 14 fois, répartis ici sur 12 mois. Le montant de base demande 10 ans de résidence. La pension minimum dépend des autres revenus.`,
+  },
+  'social.health': {
+    en: `Nearly every resident is covered and pays nothing for the doctor or hospital, but workers pay 40% to 60% of the price of medicines.`,
+    nl: `Bijna elke inwoner is gedekt en betaalt niets voor dokter of ziekenhuis, maar wie werkt betaalt 40% tot 60% van de prijs van medicijnen.`,
+    fr: `Presque tous les résidents sont couverts et ne paient rien chez le médecin ou à l'hôpital, mais les actifs paient 40 % à 60 % du prix des médicaments.`,
+  },
 };

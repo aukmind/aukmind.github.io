@@ -712,7 +712,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return Z.filter(z => z.band[0] < max).map(z => ({ ...z, band: [z.band[0], Math.min(max, z.band[1])] }));
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'revenu de solidarité active (RSA)', single: P.rsa.mf, couple: 977.54, couple2: 1368.55, housing: 'separate', housingSingle: 351, from: '2026-04', src: ['https://www.service-public.gouv.fr/particuliers/vosdroits/F19778', 'https://calculexact.fr/apl/'] },
+    unemployment: { name: 'allocation d\'aide au retour à l\'emploi (ARE)', rate: 57, base: 'gross', rateLater: null, laterFrom: null, min: 963.9, max: 9009, atMedian: 1661, months: 18, needMonths: 6, needWithin: 24, from: '2025-07', src: ['https://www.service-public.gouv.fr/particuliers/vosdroits/F14860', 'https://www.unedic.org/actualites/assurance-chomage-ce-qui-change-le-1er-septembre-2026', 'https://www.francetravail.org/files/live/sites/peorg/files/documents/Publications/DAC%20Allocaides%20_V1er%20juin%202026.pdf'] },
+    child: { name: 'allocations familiales', one: 0, two: P.af.two, tested: true, until: 20, from: '2026-04', src: ['https://www.service-public.gouv.fr/particuliers/vosdroits/F13213'] },
+    leave: { motherWeeks: 16, motherPay: 79, fatherWeeks: 4, fatherPay: 81, sharedWeeks: 17, sharedPay: 49, from: '2027-01', src: ['https://www.service-public.gouv.fr/particuliers/vosdroits/F2265', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F207', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F583', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F3156', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F39685', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F32485', 'https://www.legisocial.fr/reperes-sociaux/montant-plafond-securite-sociale-2027.html'], fatherReserved: 13 },
+    sick: { pay: 75, waitDays: 3, employerWeeks: 8.6, maxWeeks: 52, from: '2027-01', src: ['https://www.service-public.gouv.fr/particuliers/vosdroits/F3053'] },
+    pension: { ageMen: 62.75, ageWomen: 62.75, floor: 1062.37, minFull: 903.93, from: '2027-01', src: ['https://www.service-public.gouv.fr/particuliers/vosdroits/F14043', 'https://www.service-public.gouv.fr/particuliers/vosdroits/F16871', 'https://legislation.lassuranceretraite.fr/Pdf/circulaire_cnav_2025_33_23122025.pdf', 'https://www.lassuranceretraite.fr/portail-info/hors-menu/actualites-nationales/retraite/2026/votre-retraite-en-2027-revaloris.html'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.housingSingle', 'unemployment.max', 'leave.sharedPay', 'pension.floor', 'pension.minFull'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => r.tax && r.tax.ben ? { pa: [r.tax.ben, r.tax.wo, 12, { rsa: 'RSA', pa: 'Prime d\'activité' }], fam: [r.tax.ben, r.tax.wo, 12, { af: t('ben.af'), cf: t('ben.cf'), ars: t('benName.ars') }] } : {},
     GAPS: ['lf', 'next', 'rgdu', 'atmp', 'vm', 'pa', 'rsa', 'al', 'alZone', 'fam', 'benYear', 'benCouple', 'css', 'care', 'paFl', 'kids', 'cehr', 'micro', 'ei', 'sasu', 'flOther', 'ministers', 'parl', 'companies', 'amf', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

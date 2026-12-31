@@ -420,7 +420,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return [...Z, ...points.filter(seen)].filter(z => z.band[0] < top);
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: '생계급여 (saenggye geubyeo)', single: 875533, couple: 1433806, couple2: 2217563, housing: 'separate', housingSingle: P.wel.rent.mid[3], from: '2027-01', src: ['https://www.newsis.com/view/NISX20260728_0003726285', 'https://studygov.kr/blog/20170-2027-saenggyegeubyeo-geumaek-gaguwonsu/', 'https://govgrant.kr/housing-benefit-2027-amount/', 'https://mohw.go.kr/menu.es?mid=a10708010300'] },
+    unemployment: { name: '구직급여 (gujik geubyeo)', rate: 60, base: 'gross', rateLater: null, laterFrom: null, min: 2054400, max: 2116000, atMedian: 2054400, months: 7, needMonths: 7, needWithin: 18, from: '2027-01', src: ['https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-3-1-9/parsed/content.view.html', 'https://www.easylaw.go.kr/CSA/template/hwp/csm/722/2-1-1-14/parsed/content.view.html', 'https://eiec.kdi.re.kr/policy/materialView.do?num=292249', 'https://www.etoday.co.kr/news/view/2666241'] },
+    child: { name: '아동수당 (adong sudang)', one: 100000, two: 200000, tested: false, until: 10, from: '2027-01', src: ['https://www.bokjiro.go.kr/ssis-tbu/cms/pc/news/news/1309692_1114.html', 'https://www.korea.kr/news/policyNewsView.do?newsId=148961693', 'https://kbthink.com/investment/issues/2027-policy-changes.html'] },
+    leave: { motherWeeks: 13, motherPay: 92, fatherWeeks: 4, fatherPay: 100, sharedWeeks: 156, sharedPay: 69, from: '2026-01', src: ['https://m.easylaw.go.kr/MOB/CsmInfoRetrieve.laf?csmSeq=2604&ccfNo=2&cciNo=3&cnpClsNo=1', 'https://www.easylaw.go.kr/CSA/template/hwp/csm/1380/2-1-2-9/parsed/content.view.html'], fatherReserved: 82 },
+    sick: { pay: 0, waitDays: 0, employerWeeks: 0, maxWeeks: 0, from: '2026-01', src: ['https://www.nhis.or.kr/renewal_popup/poster/20260204_poster_longdesc_1.html', 'https://www.mohw.go.kr/menu.es?mid=a10705020300'] },
+    pension: { ageMen: 63, ageWomen: 63, floor: 875533, minFull: null, from: '2027-01', src: ['https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0056M0.do?utm', 'https://www.easylaw.go.kr/CSA/template/hwp/csm/1963/3-2-1-6/parsed/content.view.html', 'https://mohw.go.kr/menu.es?mid=a10708010300', 'https://www.newsis.com/view/NISX20260728_0003726285'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['leave.motherPay'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.u.ben && [r.u.ben, r.u.ben.wo, 1, { work: t('tip.benWork'), child: t('benName.child') }], wel: r.u.wel && [r.u.wel, r.u.wel.wo, 12, { live: t('wel.live'), house: t('wel.house'), edu: t('wel.edu'), solo: t('wel.solo') }] }),
     GAPS: ['check', 'yearEnd', 'ben', 'wel', 'welCount', 'welAid', 'welYoung', 'welDuru', 'welOut', 'flRate', 'flBooks', 'flHealth', 'flIns', 'flPension', 'flVat', 'next', 'acc', 'wages', 'mp', 'polPen', 'childShare', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

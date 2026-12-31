@@ -891,4 +891,41 @@ window.TAX_STRINGS = {
     nl: `Belastingvrije premies, de belastingkorting voor terugkerende Kroaten, belastingvoordelen bij handicap en de jaarlijkse aangifte tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
     fr: `Les primes non imposées, la baisse d'impôt pour les Croates de retour, les avantages liés au handicap et la déclaration annuelle ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The town adds housing help of at least 30% of this amount (51 for one person). An energy allowance comes on top.`,
+    nl: `De gemeente voegt woonhulp toe van minstens 30% van dit bedrag (51 voor één persoon). Daar komt een energietoelage bij.`,
+    fr: `La commune ajoute une aide au logement d'au moins 30 % de ce montant (51 pour une personne). Une aide à l'énergie s'y ajoute.`,
+  },
+  'social.unemployment': {
+    en: `60% of gross for 90 days, 35% for the next 90, then 30%. The cap is low, so the median wage already hits it. Duration grows with years worked, up to 450 days.`,
+    nl: `60% van bruto gedurende 90 dagen, 35% de volgende 90, daarna 30%. Het maximum is laag, dus het mediaanloon zit er al aan. De duur groeit met de gewerkte jaren, tot 450 dagen.`,
+    fr: `60 % du brut pendant 90 jours, 35 % les 90 suivants, puis 30 %. Le plafond est bas : le salaire médian l'atteint déjà. La durée augmente avec les années travaillées, jusqu'à 450 jours.`,
+  },
+  'social.child': {
+    en: `Between 30.90 and 61.80 per child, and nothing above 618.02 net per person a month. Paid until 19 for pupils in secondary school. A tax cut for children is separate.`,
+    nl: `Tussen 30,90 en 61,80 per kind, en niets boven 618,02 netto per persoon per maand. Betaald tot 19 jaar voor leerlingen in het secundair. Een belastingvoordeel voor kinderen staat daar los van.`,
+    fr: `Entre 30,90 et 61,80 par enfant, et rien au-delà de 618,02 net par personne et par mois. Versé jusqu'à 19 ans pour les élèves du secondaire. Une réduction d'impôt pour enfants existe à part.`,
+  },
+  'social.leave': {
+    en: `The benefit is 100% of net pay, which is about 69% of gross at the median wage. Parental leave is 4 months for each parent and only 6 in total if one parent takes it all, so 2 months are reserved. Parental pay stops at 3,001.79 a month.`,
+    nl: `De uitkering is 100% van het nettoloon, ongeveer 69% van bruto bij het mediaanloon. Het ouderschapsverlof is 4 maanden per ouder en samen maar 6 als één ouder alles neemt, dus 2 maanden zijn voorbehouden. De ouderschapsuitkering stopt bij 3.001,79 per maand.`,
+    fr: `L'indemnité vaut 100 % du salaire net, soit environ 69 % du brut au salaire médian. Le congé parental est de 4 mois par parent, mais 6 au total si un seul le prend, donc 2 mois sont réservés. L'indemnité parentale s'arrête à 3 001,79 par mois.`,
+  },
+  'social.sick': {
+    en: `At least 70% of the average pay of the last 6 months; collective agreements often give more. After 42 days the health fund pays, at most 995.45 a month. After 18 months the benefit is halved.`,
+    nl: `Minstens 70% van het gemiddelde loon van de laatste 6 maanden; cao's geven vaak meer. Na 42 dagen betaalt het ziekenfonds, hoogstens 995,45 per maand. Na 18 maanden wordt de uitkering gehalveerd.`,
+    fr: `Au moins 70 % du salaire moyen des 6 derniers mois ; les conventions collectives donnent souvent plus. Après 42 jours, la caisse de santé paie, au plus 995,45 par mois. Après 18 mois, l'indemnité est réduite de moitié.`,
+  },
+  'social.pension': {
+    en: `The minimum pension is 16.58 per year worked, shown here for 40 years. People over 65 without a pension can get a national allowance of 160.22 (2026), and social assistance fills it up to 221. The age for women is 64 years and 3 months in 2027 and reaches 65 in 2030.`,
+    nl: `Het minimumpensioen is 16,58 per gewerkt jaar, hier voor 40 jaar. Wie boven 65 geen pensioen heeft, kan een nationale uitkering van 160,22 krijgen (2026), en de bijstand vult aan tot 221. De leeftijd voor vrouwen is 64 jaar en 3 maanden in 2027 en wordt 65 in 2030.`,
+    fr: `La pension minimale est de 16,58 par année travaillée, ici pour 40 ans. Après 65 ans sans pension, on peut recevoir une allocation nationale de 160,22 (2026), que l'aide sociale complète jusqu'à 221. L'âge des femmes est de 64 ans et 3 mois en 2027 et atteindra 65 ans en 2030.`,
+  },
+  'social.health': {
+    en: `Every resident is insured; patients pay 1.32 for a family doctor visit or a prescription and 20% of specialist and hospital costs, at most 530.88 per bill.`,
+    nl: `Elke inwoner is verzekerd; patiënten betalen 1,32 voor een huisartsbezoek of voorschrift en 20% van specialist en ziekenhuis, hoogstens 530,88 per rekening.`,
+    fr: `Tout résident est assuré ; les patients paient 1,32 par visite chez le généraliste ou ordonnance et 20 % des frais de spécialiste et d'hôpital, au plus 530,88 par facture.`,
+  },
 };

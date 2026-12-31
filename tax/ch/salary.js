@@ -803,7 +803,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return rates.length ? [Math.min(...rates), Math.max(...rates)] : [0, 200];
   };
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Sozialhilfe', single: 1078, couple: 1650, couple2: 2307, housing: 'separate', housingSingle: 1400, from: '2027-01', src: ['https://www.ag.ch/de/themen/soziales-gesellschaft/soziale-sicherheit/handbuch-soziales/7-materielle-grundsicherung/7-1-grundbedarf/7-1-1-grundbedarf', 'https://www.zh.ch/content/dam/zhweb/newsletter/regierungskommunikation/2025/10/851.11_27.8.25_Aenderung.pdf', 'https://www.zh.ch/de/soziales/sozialhilfe/sozialhilfehandbuch/flexdata-definition/7-materielle-grundsicherung-wsh/7-1-grundbedarf-gbl/7-1-05-betraege-fuer-den-grundbedarf-fuer-den-lebensunterhalt.html', 'https://wipkinger-zeitung.ch/hoehere-maximalbeitraege-fuer-wohnkosten-in-der-sozialhilfe/'] },
+    unemployment: { name: 'Arbeitslosenentschädigung', rate: 70, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 8645, atMedian: 4916.8, months: 18, needMonths: 12, needWithin: 24, from: '2026-01', src: ['https://www.fr.ch/de/arbeit-und-unternehmen/arbeitslosigkeit/arbeitslosenentschaedigung', 'https://sozialberatung-zuerich.heilsarmee.ch/wp-content/uploads/sites/151/2026/03/1.-Arbeitslosenversicherung.pdf'] },
+    child: { name: 'Kinderzulage', one: 215, two: 430, tested: false, until: 16, from: '2026-01', src: ['https://www.zh.ch/de/soziales/familienzulagen.html'] },
+    leave: { motherWeeks: 14, motherPay: 80, fatherWeeks: 2, fatherPay: 80, sharedWeeks: 0, sharedPay: 0, from: '2026-01', src: ['https://www.ahv-iv.ch/p/6.02.e', 'https://www.ahv-iv.ch/p/6.04.e'], fatherReserved: 2 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 11, maxWeeks: 11, from: '2026-01', src: ['https://www.gerichte-zh.ch/themen/arbeit/waehrend-arbeitsverhaeltnis/arbeitsverhinderung/krankheit-und-unfall.html', 'https://law.ch/lawinfo/arbeitsverhinderung-lohnfortzahlung/rechtsfolge/lohnfortzahlungsskalen/zuercher-skala/', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 64.5, floor: 1750, minFull: 1280, from: '2027-01', src: ['https://www.ahv-iv.ch/p/3.01.e', 'https://www.ahv-iv.ch/p/5.01.d', 'https://www.ahv-iv.ch/p/5.02.d', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.admin.ch/de/newnsb/BqB41FVYi5FB'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.housingSingle', 'sick.pay'],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     benParts: r => ({ ben: r.ben && r.ben.w && [r.ben.w, r.ben.wo, 1, { aid: t('ben.aid'), fam: t('ben.fam'), ipv: t('ben.ipv') }] }),
     GAPS: ['president', 'fcPension', 'parl', 'companies', 'genevaMin', 'nbu', 'fak', 'estvFit', 'premiums', 'rent', 'benSimple', 'benIncome', 'benRegion', 'benRent', 'benAid', 'benOut', 'benNone', 'benLeft', 'perHead', 'church', 'flBase', 'flScale', 'flLeft', 'reform', 'y2027', 'notIncl'],

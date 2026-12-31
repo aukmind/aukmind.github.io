@@ -701,4 +701,41 @@ window.TAX_STRINGS = {
     nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
     fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Set at 30% of the poverty line (€443 in 2027), times 165% for someone living alone and 100% for each partner and child. A heating aid for the winter comes on top.`,
+    nl: `Vastgelegd op 30% van de armoedegrens (€ 443 in 2027), maal 165% voor wie alleen woont en 100% per partner en per kind. Verwarmingssteun voor de winter komt erbij.`,
+    fr: `Fixée à 30 % du seuil de pauvreté (443 € en 2027), fois 165 % pour une personne seule et 100 % par partenaire et par enfant. Une aide au chauffage pour l'hiver s'y ajoute.`,
+  },
+  'social.unemployment': {
+    en: `Paid per working day, from €13 to €60.76; the monthly figures count 21 working days. Someone who resigned gets only the minimum. Not taxed.`,
+    nl: `Betaald per werkdag, van € 13 tot € 60,76; de maandbedragen tellen 21 werkdagen. Wie zelf ontslag nam, krijgt alleen het minimum. Niet belast.`,
+    fr: `Payée par jour ouvrable, de 13 € à 60,76 € ; les montants mensuels comptent 21 jours ouvrables. Une personne qui a démissionné ne reçoit que le minimum. Non imposée.`,
+  },
+  'social.child': {
+    en: `Depends on gross income per family member: the full amount up to €450 a month, 80% of it up to €500, nothing above. With one average wage a family of three gets the 80%, a family of four the full amount. Runs to 20 for those still in secondary school.`,
+    nl: `Hangt af van het bruto-inkomen per gezinslid: het volle bedrag tot € 450 per maand, 80% ervan tot € 500, niets daarboven. Met één gemiddeld loon krijgt een gezin van drie die 80%, een gezin van vier het volle bedrag. Loopt tot 20 voor wie nog op de middelbare school zit.`,
+    fr: `Dépend du revenu brut par membre du foyer : le montant plein jusqu'à 450 € par mois, 80 % jusqu'à 500 €, rien au-delà. Avec un salaire moyen, une famille de trois reçoit ces 80 %, une famille de quatre le montant plein. Jusqu'à 20 ans pour les élèves du secondaire.`,
+  },
+  'social.leave': {
+    en: `Maternity pay is 90% of gross but never more than the former net wage, about 78% of gross. From the sixth month the mother can pass the rest of her 410 days to the father. Shared part: the second year at €450 a month, plus two months at the same amount for a father who used none of the other leave.`,
+    nl: `De moederschapsuitkering is 90% van bruto, maar nooit meer dan het vroegere nettoloon, ongeveer 78% van bruto. Vanaf de zesde maand kan de moeder de rest van haar 410 dagen aan de vader geven. Gedeeld deel: het tweede jaar aan € 450 per maand, plus twee maanden aan hetzelfde bedrag voor een vader die geen ander verlof opnam.`,
+    fr: `L'indemnité de maternité est de 90 % du brut mais jamais plus que l'ancien salaire net, environ 78 % du brut. Dès le sixième mois, la mère peut céder le reste de ses 410 jours au père. Partie partagée : la deuxième année à 450 € par mois, plus deux mois au même montant pour un père qui n'a pas pris d'autre congé.`,
+  },
+  'social.sick': {
+    en: `The employer pays 70% for the first two working days, then social security pays 80%, but never more than the former net wage. Paid until you recover or are declared disabled.`,
+    nl: `De werkgever betaalt 70% voor de eerste twee werkdagen, daarna betaalt de sociale zekerheid 80%, maar nooit meer dan het vroegere nettoloon. Loopt tot je hersteld bent of invalide verklaard wordt.`,
+    fr: `L'employeur paie 70 % les deux premiers jours ouvrables, puis la sécurité sociale verse 80 %, mais jamais plus que l'ancien salaire net. Versée jusqu'à la guérison ou la reconnaissance d'une invalidité.`,
+  },
+  'social.pension': {
+    en: `The floor is the social pension, which starts only at 70 and depends on income. The ages shown need 40 years of insurance for men, 37 years for women; with 15 years you retire at 67.`,
+    nl: `Het minimum is het sociaal pensioen, dat pas op 70 begint en van het inkomen afhangt. De getoonde leeftijden vragen 40 jaar verzekering voor mannen, 37 jaar voor vrouwen; met 15 jaar stop je op 67.`,
+    fr: `Le plancher est la pension sociale, qui ne commence qu'à 70 ans et dépend du revenu. Les âges affichés demandent 40 ans d'assurance pour les hommes, 37 ans pour les femmes ; avec 15 ans, on part à 67 ans.`,
+  },
+  'social.health': {
+    en: `People whose health contributions are paid are covered; they pay a small fee per doctor visit and €0.51 per hospital day for up to 10 days a year, plus part of the price of medicines.`,
+    nl: `Wie zorgbijdragen betaalt, is verzekerd; je betaalt een klein bedrag per doktersbezoek en € 0,51 per ziekenhuisdag voor hoogstens 10 dagen per jaar, plus een deel van de prijs van geneesmiddelen.`,
+    fr: `Les personnes à jour de cotisations santé sont couvertes ; elles paient une petite somme par visite chez le médecin et 0,51 € par jour d'hôpital, 10 jours par an au plus, plus une part du prix des médicaments.`,
+  },
 };

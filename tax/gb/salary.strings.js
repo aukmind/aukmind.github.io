@@ -990,4 +990,41 @@ window.TAX_STRINGS = {
     fr: `Network Rail : la rémunération 2025/26 de Jeremy Westlake couvre ses mois comme directeur financier puis, depuis le 18 octobre 2025, comme directeur général. Une année complète à ce poste n'est pas encore publiée.`,
   },
   'gap.notIncl': { en: `Work pensions, salary sacrifice, student loans, employer perks and other tax codes are left out. See "What's not included".`, nl: `Bedrijfspensioen, salary sacrifice, studieleningen, extraatjes van de werkgever en andere belastingcodes zijn weggelaten. Zie "Wat niet is meegerekend".`, fr: `Retraite d'entreprise, salary sacrifice, prêts étudiants, avantages de l'employeur et autres codes fiscaux sont laissés de côté. Voir « Ce qui n'est pas inclus ».` },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Amounts for adults of 25 or older. The family amount includes £607.88 for the children, but not Child Benefit. The rent help is the limit for one bedroom in a middle-priced English area. Under 35 you usually get only the price of a room, and a benefit cap limits the total.`,
+    nl: `Bedragen voor volwassenen vanaf 25 jaar. Het gezinsbedrag bevat £ 607,88 voor de kinderen, maar niet Child Benefit. De huurhulp is de grens voor één slaapkamer in een Engelse regio met middelhoge huren. Onder de 35 krijg je meestal alleen de prijs van een kamer, en een maximum begrenst het totaal.`,
+    fr: `Montants pour adultes de 25 ans ou plus. Le montant familial comprend 607,88 £ pour les enfants, mais pas Child Benefit. L'aide au loyer est la limite pour une chambre à coucher dans une zone anglaise de prix moyen. Avant 35 ans, on reçoit en général seulement le prix d'une chambre, et un plafond limite le total.`,
+  },
+  'social.unemployment': {
+    en: `A fixed £95.55 a week from age 25, whatever the former wage. 12% is what it comes to for a median wage. You need contributions in both of the last two tax years, 26 weeks' worth in one of them. Taxable. Universal Credit can top it up.`,
+    nl: `Een vast bedrag van £ 95,55 per week vanaf 25 jaar, wat het vroegere loon ook was. 12% is waar het op neerkomt bij een mediaan loon. Je hebt bijdragen nodig in de laatste twee belastingjaren, waarvan 26 weken in één ervan. Belastbaar. Universal Credit kan het aanvullen.`,
+    fr: `Un montant fixe de 95,55 £ par semaine dès 25 ans, quel que soit l'ancien salaire. 12 %, c'est ce que cela représente pour un salaire médian. Il faut des cotisations sur les deux dernières années fiscales, dont 26 semaines sur l'une d'elles. Imposable. Universal Credit peut compléter.`,
+  },
+  'social.child': {
+    en: `Paid in full while neither parent earns over £60,000 a year. Above that it is taken back step by step, and all of it from £80,000. It goes on until 20 for a child in approved education.`,
+    nl: `Volledig zolang geen van beide ouders meer dan £ 60.000 per jaar verdient. Daarboven wordt het stap voor stap teruggevorderd, en helemaal vanaf £ 80.000. Het loopt door tot 20 jaar voor een kind in een erkende opleiding.`,
+    fr: `Versé en entier tant qu'aucun des parents ne gagne plus de 60 000 £ par an. Au-delà, il est repris peu à peu, et entièrement à partir de 80 000 £. Il continue jusqu'à 20 ans pour un enfant en formation reconnue.`,
+  },
+  'social.leave': {
+    en: `The mother gets 90% of pay for 6 weeks, then £194.32 a week for 33 weeks (24% of a median wage). Another 13 weeks are unpaid. She can pass up to 37 paid weeks to the other parent.`,
+    nl: `De moeder krijgt 6 weken 90% van het loon, daarna 33 weken £ 194,32 per week (24% van een mediaan loon). Nog 13 weken zijn onbetaald. Ze kan tot 37 betaalde weken doorgeven aan de andere ouder.`,
+    fr: `La mère reçoit 90 % du salaire pendant 6 semaines, puis 194,32 £ par semaine pendant 33 semaines (24 % d'un salaire médian). 13 autres semaines ne sont pas payées. Elle peut céder jusqu'à 37 semaines payées à l'autre parent.`,
+  },
+  'social.sick': {
+    en: `The legal minimum is £123.25 a week, or 80% of pay if that is lower. Paid from the first day since April 2026. Many employers pay more by contract.`,
+    nl: `Het wettelijke minimum is £ 123,25 per week, of 80% van het loon als dat lager is. Sinds april 2026 vanaf de eerste dag. Veel werkgevers betalen meer volgens het contract.`,
+    fr: `Le minimum légal est de 123,25 £ par semaine, ou 80 % du salaire si c'est moins. Payé dès le premier jour depuis avril 2026. Beaucoup d'employeurs paient plus par contrat.`,
+  },
+  'social.pension': {
+    en: `The age is rising from 66 to 67 between 2026 and 2028. The floor is Pension Credit, which you must claim. The full State Pension is the same for everyone with 35 years of contributions.`,
+    nl: `De leeftijd stijgt tussen 2026 en 2028 van 66 naar 67. De bodem is Pension Credit, dat je zelf moet aanvragen. Het volle staatspensioen is gelijk voor iedereen met 35 jaar bijdragen.`,
+    fr: `L'âge passe de 66 à 67 ans entre 2026 et 2028. Le plancher est Pension Credit, qu'il faut demander. La pension d'État complète est la même pour tous avec 35 ans de cotisations.`,
+  },
+  'social.health': {
+    en: `Every resident is covered by the NHS, paid by taxes. Doctor and hospital are free, a prescription costs £9.90 per item in England.`,
+    nl: `Elke inwoner is gedekt door de NHS, betaald met belastingen. Dokter en ziekenhuis zijn gratis, een voorschrift kost £ 9,90 per geneesmiddel in Engeland.`,
+    fr: `Chaque habitant est couvert par le NHS, payé par les impôts. Médecin et hôpital sont gratuits, une ordonnance coûte 9,90 £ par médicament en Angleterre.`,
+  },
 };

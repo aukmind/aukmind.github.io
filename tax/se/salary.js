@@ -405,7 +405,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ].filter(z => z && (z.k === 'topup' || z.band[1] > topup));
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'försörjningsstöd', single: 5170, couple: 9260, couple2: 15730, housing: 'separate', housingSingle: 9250, from: '2027-01', src: ['https://socialstyrelsen.se/globalassets/sharepoint-dokument/dokument-webb/ovrigt/riksnormen-for-forsorjningsstod-2027.pdf', 'https://www.forsakringskassan.se/download/18.368b99071a1b96c16ec528/1795188958324/genomsnittlig-och-hogsta-godtagbara-boendekostnad-avseende-ar-2027.pdf', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'arbetslöshetsersättning (a-kassa)', rate: 80, base: 'gross', rateLater: 70, laterFrom: 5, min: null, max: 27200, atMedian: 27200, months: 14, needMonths: 4, needWithin: 12, from: '2025-10', src: ['https://www.akademikernasakassa.se/en/benefits/new-law-on-october-1-2025/how-days-and-benefit-levels-are-calculated', 'https://www.lo.se/media/lmmd0mbq/sa_funkar_den_nya_a-kassan.pdf'] },
+    child: { name: 'barnbidrag', one: P.bb.child, two: 2650, tested: false, until: 16, from: '2027-01', src: ['https://www.forsakringskassan.se/privatperson/e-tjanster-blanketter-och-informationsmaterial/aktuella-belopp'] },
+    leave: { motherWeeks: 0, motherPay: 0, fatherWeeks: 2, fatherPay: 75, sharedWeeks: 69, sharedPay: 66, from: '2027-01', src: ['https://www.forsakringskassan.se/privatperson/foralder/foraldrapenning', 'https://www.forsakringskassan.se/privatperson/e-tjanster-blanketter-och-informationsmaterial/aktuella-belopp', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 14.9 },
+    sick: { pay: 75, waitDays: 1, employerWeeks: 2, maxWeeks: null, from: '2027-01', src: ['https://www.forsakringskassan.se/privatperson/e-tjanster-blanketter-och-informationsmaterial/aktuella-belopp', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.forsakringskassan.se/download/18.59f869491a22ee3dc7d18a/1796711441625/privatekonomi-vid-langvarig-sjukfranvaro-korta-analyser-2026-7.pdf'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 12069, minFull: null, from: '2027-01', src: ['https://www.forsakringskassan.se/privatperson/e-tjanster-blanketter-och-informationsmaterial/aktuella-belopp', 'https://www.pensionsmyndigheten.se/content/dam/pensionsmyndigheten/blanketter---broschyrer---faktablad/broschyrer-och-faktablad/faktablad/2025/PM-7615-Garantipension-26-01.pdf', 'https://www.pensionsmyndigheten.se/ga-i-pension/planera-din-pension/hojd-pensionsalder', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS,
     benParts: r => ({ ben: r.ben && r.ben.now && [r.ben.now, r.ben.wo, 12, { bo: t('ben.bo'), care: t('ben.care'), fs: t('ben.fs') }] }),
     GAPS: ['next', 'schablon', 'flLeft', 'creditOrder', 'rounding', 'youth', 'age', 'church', 'vatFood', 'bb', 'benWho', 'benRent', 'benWelfare', 'benCare', 'benYouth', 'benYear', 'benOut', 'wages', 'minYear', 'minFees', 'corpPay', 'notIncl'], ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

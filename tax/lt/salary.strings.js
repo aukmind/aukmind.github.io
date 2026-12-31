@@ -731,4 +731,41 @@ window.TAX_STRINGS = {
     nl: `Steun voor verwarming en schoolkosten, het grotere belastingvrije bedrag bij handicap, belastingvoordelen voor vrijwillige pensioenen en levensverzekering, en ander inkomen tellen niet mee. Zie "Wat niet is meegerekend" hieronder.`,
     fr: `L'aide pour le chauffage et l'école, le montant libre d'impôt plus grand pour handicap, les avantages pour retraites volontaires et assurance vie, et les autres revenus ne sont pas comptés. Voir « Ce qui n'est pas inclus » plus bas.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The single amount is for the first six months; it falls to €294, and after a year to €269.50. Child benefit comes on top. Rent help exists, but only with a registered lease of at least a year, and the state also pays part of the heating.`,
+    nl: `Het bedrag voor een alleenstaande geldt de eerste zes maanden; het daalt naar € 294 en na een jaar naar € 269,50. Kinderbijslag komt erbovenop. Er is huurhulp, maar alleen met een geregistreerd huurcontract van minstens een jaar, en de staat betaalt ook een deel van de verwarming.`,
+    fr: `Le montant pour une personne seule vaut les six premiers mois ; il passe à 294 €, puis à 269,50 € après un an. Les allocations familiales s'ajoutent. Une aide au loyer existe, mais seulement avec un bail enregistré d'au moins un an, et l'État paie aussi une partie du chauffage.`,
+  },
+  'social.unemployment': {
+    en: `Made of a fixed €186.75 plus 45% of the former wage, then 35% from month 4 and 25% from month 7. The percentages shown are for the median wage; a low wage gets more. New rules since 1 July 2026.`,
+    nl: `Bestaat uit een vast bedrag van € 186,75 plus 45% van het vroegere loon, daarna 35% vanaf maand 4 en 25% vanaf maand 7. De percentages gelden voor het mediaanloon; een laag loon krijgt meer. Nieuwe regels sinds 1 juli 2026.`,
+    fr: `Composé d'un fixe de 186,75 € plus 45 % de l'ancien salaire, puis 35 % dès le 4e mois et 25 % dès le 7e. Les pourcentages valent pour le salaire médian ; un bas salaire reçoit plus. Nouvelles règles depuis le 1er juillet 2026.`,
+  },
+  'social.child': {
+    en: `Every child gets it. Low-income families and families with three or more children get about €80 more per child. Paid until 23 for a child still at school.`,
+    nl: `Elk kind krijgt het. Gezinnen met een laag inkomen en gezinnen met drie of meer kinderen krijgen ongeveer € 80 extra per kind. Tot 23 voor een kind dat nog op school zit.`,
+    fr: `Chaque enfant y a droit. Les familles modestes et celles de trois enfants ou plus reçoivent environ 80 € de plus par enfant. Jusqu'à 23 ans si l'enfant est encore à l'école.`,
+  },
+  'social.leave': {
+    en: `The shared part runs until the child is 18 months. Two months are reserved for each parent, at 78% of pay; the rest pays 60%. The law changes in July 2027. You can also stretch it to 24 months at 45%, then 30%.`,
+    nl: `Het gedeelde deel loopt tot het kind 18 maanden is. Twee maanden zijn voorbehouden aan elke ouder, aan 78% van het loon; de rest betaalt 60%. De wet verandert in juli 2027. Je kan het ook uitsmeren over 24 maanden aan 45%, daarna 30%.`,
+    fr: `La partie partagée court jusqu'aux 18 mois de l'enfant. Deux mois sont réservés à chaque parent, à 78 % du salaire ; le reste paie 60 %. La loi change en juillet 2027. On peut aussi l'étaler sur 24 mois à 45 %, puis 30 %.`,
+  },
+  'social.sick': {
+    en: `The employer pays the first two working days, at least 62.06% and up to full pay. The state pays 62.06% from day 3, normally for up to 122 days in a row.`,
+    nl: `De werkgever betaalt de eerste twee werkdagen, minstens 62,06% en tot het volle loon. De staat betaalt 62,06% vanaf dag 3, normaal tot 122 dagen na elkaar.`,
+    fr: `L'employeur paie les deux premiers jours ouvrables, au moins 62,06 % et jusqu'au plein salaire. L'État paie 62,06 % dès le 3e jour, en général pour 122 jours d'affilée au plus.`,
+  },
+  'social.pension': {
+    en: `The floor is the social pension for someone with less than 15 years of contributions. A supplement lifts a small pension to €488 after a full career, which is 35 years in 2027. With fewer years the supplement is smaller.`,
+    nl: `De bodem is het sociaal pensioen voor wie minder dan 15 jaar bijdroeg. Een toeslag trekt een klein pensioen op tot € 488 na een volledige loopbaan, in 2027 is dat 35 jaar. Met minder jaren is de toeslag kleiner.`,
+    fr: `Le plancher est la pension sociale pour qui a cotisé moins de 15 ans. Un complément porte une petite pension à 488 € après une carrière complète, soit 35 ans en 2027. Avec moins d'années, le complément est plus petit.`,
+  },
+  'social.health': {
+    en: `Workers are insured through contributions; children, students and pensioners are covered by the state, and others pay about €87 a month themselves. Public care is mostly free, medicines cost part of the price.`,
+    nl: `Werknemers zijn verzekerd via bijdragen; kinderen, studenten en gepensioneerden via de staat, en anderen betalen zelf ongeveer € 87 per maand. Openbare zorg is meestal gratis, bij geneesmiddelen betaal je een deel.`,
+    fr: `Les salariés sont assurés par leurs cotisations ; l'État couvre enfants, étudiants et retraités, et les autres paient eux-mêmes environ 87 € par mois. Les soins publics sont presque tous gratuits, les médicaments en partie à charge.`,
+  },
 };

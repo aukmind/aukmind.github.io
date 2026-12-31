@@ -671,7 +671,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     });
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'General Relief / CalWORKs', single: 221, couple: 375, couple2: 1441, housing: 'none', housingSingle: null, from: '2026-10', src: ['https://dpss.lacounty.gov/en/cash/gr.html', 'https://dpss.lacounty.gov/en/cash/gr/eligibility.html', 'https://my.dpss.lacounty.gov/public/en/home/epolicy/program/calworks/payments/calworks-maximum-aid-payment.html', 'https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf'] },
+    unemployment: { name: 'Unemployment Insurance (California)', rate: 50, base: 'gross', rateLater: null, laterFrom: null, min: 173.33, max: 1950, atMedian: 1950, months: 6, needMonths: null, needWithin: 12, from: '2026-10', src: ['https://edd.ca.gov/en/unemployment/ui-calculator/', 'https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de1101bt5.pdf', 'https://edd.ca.gov/siteassets/files/pdf_pub_ctr/de8714ab.pdf', 'https://edd.ca.gov/siteassets/files/unemployment/pdf/unemployment-benefits-chart.pdf'] },
+    child: { name: 'Child Tax Credit / EITC', one: 0, two: 121.56, tested: true, until: 17, from: '2026-01', src: ['https://www.irs.gov/credits-deductions/individuals/child-tax-credit', 'https://www.irs.gov/pub/irs-drop/rp-25-32.pdf'] },
+    leave: { motherWeeks: 10, motherPay: 81, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 16, sharedPay: 90, fatherReserved: 8, from: '2026-01', src: ['https://www.edd.ca.gov/Disability/FAQ_DI_Pregnancy.htm', 'https://edd.ca.gov/en/disability/paid-family-leave/', 'https://edd.ca.gov/en/disability/Calculating_DI_Benefit_Payment_Amounts/', 'https://edd.ca.gov/en/disability/di_claim_process/'] },
+    sick: { pay: 92, waitDays: 0, employerWeeks: 1, maxWeeks: 53, from: '2026-01', src: ['https://www.dir.ca.gov/dlse/paid_sick_leave.htm', 'https://edd.ca.gov/en/disability/di_claim_process/', 'https://edd.ca.gov/en/disability/Am_I_Eligible_for_DI_Benefits/', 'https://edd.ca.gov/en/disability/Calculating_DI_Benefit_Payment_Amounts/'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 1268.94, minFull: 1164.1, from: '2027-01', src: ['https://secure.ssa.gov/poms.NSF/LNX/0501415059', 'https://public-inspection.federalregister.gov/2026-21796.pdf', 'https://www.ssa.gov/benefits/retirement/planner/agereduction.html', 'https://www.ssa.gov/pubs/EN-05-11125.pdf'] },
+    health: { kind: 'private' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['snap', 'snapUtil', 'rent', 'health', 'hcCredit', 'hcState', 'stCredits', 'stKids', 'benOut', 'fl', 'flState', 'statePayroll', 'hohState', 'stateRules', 'stateLate', 'localTax', 'salesTax', 'minWage', 'wages', 'fers', 'fedChair', 'next', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'USD', nextStep: 100,

@@ -247,7 +247,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'foglalkoztatást helyettesítő támogatás (FHT)', single: 22800, couple: 22800, couple2: 22800, housing: 'none', housingSingle: null, from: '2026-01', src: ['https://kormanyhivatalok.hu/sites/default/files/2026-02/mennyi-is-2026-ban.pdf', 'https://njt.jog.gov.hu/jogszabaly/1993-3-00-00', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'álláskeresési járadék', rate: 60, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 347000, atMedian: 347000, months: 3, needMonths: 12, needWithin: 36, from: '2027-01', src: ['https://kormanyhivatalok.hu/sites/default/files/2026-02/mennyi-is-2026-ban.pdf', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.portfolio.hu/gazdasag/20261228/megjelent-a-szabaly-itt-van-minden-a-2027-es-minimalberrol-es-garantalt-berminimumrol-886013'] },
+    child: { name: 'családi pótlék', one: 24400, two: 53200, tested: false, until: 20, from: '2027-01', src: ['https://kormanyhivatalok.hu/sites/default/files/2026-02/mennyi-is-2026-ban.pdf', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://njt.jog.gov.hu/jogszabaly/2026-77-00-00'] },
+    leave: { motherWeeks: 24, motherPay: 100, fatherWeeks: 2, fatherPay: 70, sharedWeeks: 84, sharedPay: 70, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://kormanyhivatalok.hu/sites/default/files/2026-02/mennyi-is-2026-ban.pdf', 'https://www.portfolio.hu/gazdasag/20261228/megjelent-a-szabaly-itt-van-minden-a-2027-es-minimalberrol-es-garantalt-berminimumrol-886013'], fatherReserved: 2 },
+    sick: { pay: 67, waitDays: 0, employerWeeks: 3, maxWeeks: 55, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://kormanyhivatalok.hu/sites/default/files/2026-02/mennyi-is-2026-ban.pdf', 'https://www.portfolio.hu/gazdasag/20261228/megjelent-a-szabaly-itt-van-minden-a-2027-es-minimalberrol-es-garantalt-berminimumrol-886013'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 88000, minFull: 120000, from: '2027-01', src: ['https://kormanyhivatalok.hu/sites/default/files/2026-02/mennyi-is-2026-ban.pdf', 'https://njt.jog.gov.hu/jogszabaly/1993-3-00-00', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://njt.jog.gov.hu/jogszabaly/2026-78-00-00'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'HUF', nextStep: 40000,
     regions: REGIONS, sizes: WED, minRoles: MIN_ROLES, factors: [12], factorDigits: 0, vatStandard: 27,

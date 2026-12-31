@@ -759,4 +759,41 @@ window.TAX_STRINGS = {
     nl: `Vakantie- en decemberpremie, vakbondsbijdragen, extra pensioensparen en de rest van "Wat niet is meegerekend" ontbreken.`,
     fr: `Primes de vacances et de décembre, cotisations syndicales, épargne retraite en plus et le reste de « Ce qui n'est pas inclus » sont laissés de côté.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `These are the highest amounts in Reykjavík; each town sets its own. The couple's amount does not rise with children, but child benefit comes on top. The rent help is the national one; Reykjavík can raise it to 110,000 in total for people in a hard social situation.`,
+    nl: `Dit zijn de hoogste bedragen in Reykjavik; elke gemeente kiest haar eigen bedragen. Het bedrag voor een koppel stijgt niet met kinderen, maar kinderbijslag komt erbovenop. De huurhulp is de nationale; Reykjavik kan ze optrekken tot 110.000 in totaal voor mensen in een moeilijke sociale situatie.`,
+    fr: `Ce sont les montants maximaux à Reykjavik ; chaque commune fixe les siens. Le montant du couple n'augmente pas avec les enfants, mais les allocations familiales s'ajoutent. L'aide au loyer est nationale ; Reykjavik peut la porter à 110 000 au total pour les situations sociales difficiles.`,
+  },
+  'social.unemployment': {
+    en: `The first two weeks and everything after the next three months are a flat 383,870 a month. The median wage hits the maximum in between. That needs 12 months of full-time work; 7 months gives a smaller share. Each child under 18 adds 15,355. Taxable.`,
+    nl: `De eerste twee weken en alles na de drie maanden daarna zijn een vast bedrag van 383.870 per maand. Daartussen zit het mediaanloon aan het maximum. Daarvoor zijn 12 maanden voltijds werk nodig; 7 maanden geeft een kleiner deel. Elk kind onder 18 telt voor 15.355 extra. Belastbaar.`,
+    fr: `Les deux premières semaines, puis tout ce qui suit les trois mois suivants, sont un forfait de 383 870 par mois. Entre les deux, le salaire médian atteint le maximum. Il faut 12 mois à temps plein ; 7 mois donnent une part réduite. Chaque enfant de moins de 18 ans ajoute 15 355. Imposable.`,
+  },
+  'social.child': {
+    en: `The yearly amount divided by 12; it is paid in a few instalments. It includes 130,000 a year for a child under 7. It shrinks once a couple earns more than 12,214,000 a year.`,
+    nl: `Het jaarbedrag gedeeld door 12; het wordt in enkele keren betaald. Er zit 130.000 per jaar in voor een kind onder 7. Het daalt zodra een koppel meer dan 12.214.000 per jaar verdient.`,
+    fr: `Montant annuel divisé par 12 ; il est versé en quelques fois. Il comprend 130 000 par an pour un enfant de moins de 7 ans. Il baisse dès qu'un couple gagne plus de 12 214 000 par an.`,
+  },
+  'social.leave': {
+    en: `One leave of 12 months, six for each parent; each can give six weeks to the other. So about 20 weeks are reserved for each parent. The mother must take the first two weeks after the birth. Paid up to 900,000 a month.`,
+    nl: `Eén verlof van 12 maanden, zes per ouder; elk kan zes weken aan de ander geven. Dus ongeveer 20 weken zijn voorbehouden aan elke ouder. De moeder moet de eerste twee weken na de geboorte nemen. Betaald tot 900.000 per maand.`,
+    fr: `Un seul congé de 12 mois, six par parent ; chacun peut céder six semaines à l'autre. Environ 20 semaines sont donc réservées à chacun. La mère doit prendre les deux premières semaines après la naissance. Payé jusqu'à 900 000 par mois.`,
+  },
+  'social.sick': {
+    en: `For someone with a year at the same employer. In the first year you only earn two paid days per month worked; after five years it is three months. Then the state pays just 2,667 a day; most people also get money from their union's sickness fund.`,
+    nl: `Voor wie een jaar bij dezelfde werkgever werkt. In het eerste jaar bouw je maar twee betaalde dagen per gewerkte maand op; na vijf jaar is het drie maanden. Daarna betaalt de staat slechts 2.667 per dag; de meesten krijgen ook geld uit het ziekenfonds van hun vakbond.`,
+    fr: `Pour un an chez le même employeur. La première année ne donne que deux jours payés par mois travaillé ; après cinq ans, c'est trois mois. Ensuite l'État ne verse que 2 667 par jour ; la plupart reçoivent aussi une aide de la caisse maladie de leur syndicat.`,
+  },
+  'social.pension': {
+    en: `For someone living alone, with 40 years of living in Iceland; with fewer years it is lower. It is the 2026 amount (365,592, plus 92,384 for living alone) raised by the 7.0% announced for January 2027. Other income reduces it. Taxable.`,
+    nl: `Voor iemand die alleen woont en 40 jaar in IJsland woonde; met minder jaren is het lager. Het is het bedrag van 2026 (365.592, plus 92.384 voor wie alleen woont) verhoogd met de 7,0% die voor januari 2027 is aangekondigd. Ander inkomen verlaagt het. Belastbaar.`,
+    fr: `Pour une personne vivant seule, avec 40 ans de résidence en Islande ; moins d'années, montant plus bas. C'est le montant de 2026 (365 592, plus 92 384 pour qui vit seul) relevé des 7,0 % annoncés pour janvier 2027. Les autres revenus le réduisent. Imposable.`,
+  },
+  'social.health': {
+    en: `All residents are covered after six months. You pay part of each visit, at most 37,794 kr. in a month; a hospital stay is free.`,
+    nl: `Alle inwoners zijn gedekt na zes maanden. Je betaalt een deel van elk bezoek, hoogstens 37.794 kr. in een maand; een ziekenhuisopname is gratis.`,
+    fr: `Tous les résidents sont couverts après six mois. On paie une part de chaque visite, au plus 37 794 kr. en un mois ; l'hospitalisation est gratuite.`,
+  },
 };

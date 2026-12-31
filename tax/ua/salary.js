@@ -251,7 +251,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'базова соціальна допомога', single: P.bsd.base, couple: 7650, couple2: 16650, housing: 'separate', housingSingle: null, from: '2025-07', src: ['https://buhgalter.com.ua/upload/news/2025/7/%D0%9F%D0%BE%D1%81%D1%82%20371.doc', 'https://sud.ua/uk/news/obshchestvo/351349-bazovaya-sotsialnaya-pomosch-dlya-semey-usloviya-summy-i-primery-rascheta'] },
+    unemployment: { name: 'допомога по безробіттю', rate: 55, base: 'gross', rateLater: 27.5, laterFrom: 2, min: 3900, max: 9546, atMedian: 9546, months: 3, needMonths: 7, needWithin: 12, from: '2027-01', src: ['https://kodeksy.com.ua/articles/umovy-pryznachennia-tryvalist-ta-rozmir-vyplaty-dopomohy-po-bezrobittiu.html', 'https://news.finance.ua/ua/dopomoha-po-bezrobittyu-v-2026-roci-vid-choho-zalezhyt-rozmir-vyplaty-sumy', 'https://novyny.live/ekonomi/dopomoga-po-bezrobittiu-u-zhovtni-khto-maie-pravo-na-maksimalnu-sumu-349459.html/amp', 'https://news.dtkt.ua/society/community/116816-osnovni-pokazniki-ta-minimumi-derzbiudzetu-2027-zakon-5119-oficiino-opublikovano'] },
+    child: { name: null, one: 0, two: 0, tested: false, until: null, from: '2026-01', src: ['https://news.dtkt.ua/labor/social-protection/107913-iak-praciuje-sistema-derzavnoyi-dopomogi-simiam-z-ditmi-u-2026-roci'] },
+    leave: { motherWeeks: 18, motherPay: 100, fatherWeeks: 2, fatherPay: 100, sharedWeeks: 44, sharedPay: 21, fatherReserved: 2, from: '2026-01', src: ['https://7eminar.ua/news/25868-dopomoga-po-vagitnosti-ta-pologax-u-2026-roci-yak-oformiti', 'https://news.dtkt.ua/labor/labor-relations/103057-vidpustka-pri-narodzenni-ditini-u-2026-roci-dokumentalne-oformlennia-ta-oplata', 'https://zn.ua/ukr/UKRAINE/viplati-na-ditej-shcho-zminilosja-u-2026-rotsi.html'] },
+    sick: { pay: 70, waitDays: 0, employerWeeks: 0.7, maxWeeks: null, from: '2026-01', src: ['https://news.dtkt.ua/labor/social-protection/106174-likarniani-i-dekretni-u-2026-roci-prakticni-poradi-pokrokovii-algoritm-ta-11-prikladiv-rozraxunku'] },
+    pension: { ageMen: 60, ageWomen: 60, floor: 863.4, minFull: 4213, from: '2027-01', src: ['https://fakty.com.ua/ua/ukraine/20261121-vik-vyhodu-na-pensiyu-v-ukrayini-dlya-cholovikiv-ta-zhinok-u-2026-rotsi-yakyj-stazh-potriben/', 'https://7eminar.ua/news/10416-derzavna-socialna-dopomoga-osobam-yaki-ne-mayut-prava-na-pensiyu', 'https://novyny.live/ekonomi/bez-prava-na-pensiiu-iaku-dopomogu-garantuiut-65-richnim-357453.html/amp', 'https://news.dtkt.ua/labor/pensions/116910-minimalna-pensiia-4213-grn-pislia-65-rokiv-u-2026-roci-umovi-vid-pfu', 'https://news.dtkt.ua/society/community/116816-osnovni-pokazniki-ta-minimumi-derzbiudzetu-2027-zakon-5119-oficiino-opublikovano', 'https://www.kmu.gov.ua/news/biudzhet-2027-sotsialnyi-zakhyst-i-pidtrymka-hromadian', 'https://news.dtkt.ua/society/community/117333-bazova-socialna-dopomoga-u-2026-2027-rokax-xto-moze-otrimati-viplatu-ta-iak-yiyi-oformiti'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['pension.floor', 'pension.minFull', 'unemployment.max', 'unemployment.atMedian', 'sick.pay', 'leave.fatherPay'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.b && r.b.benDet && [r.b.benDet, r.b.benWo, 12, { bsd: t('ben.bsd'), sub: t('ben.sub') }] }),
     GAPS: ['wartime', 'next', 'psp2', 'pspMonth', 'bsd', 'bsdRules', 'sub', 'subRules', 'fop', 'avgWage', 'pmPay', 'minPay', 'mpPay', 'declared', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

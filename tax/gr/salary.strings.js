@@ -898,6 +898,43 @@ window.TAX_STRINGS = {
     nl: `Wat een gezin zou krijgen als niemand werkte, telt niet als iets wat je job afneemt. Alleen het verschil tussen twee werksituaties telt.`,
     fr: `Ce qu'un foyer toucherait si personne ne travaillait n'est pas compté comme repris par votre emploi. Seul l'écart entre deux situations de travail l'est.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `The government has announced a rise, but these amounts were still in force in late 2026. The housing benefit is for tenants and needs a separate request.`,
+    nl: `De regering kondigde een verhoging aan, maar eind 2026 golden deze bedragen nog. De woontoelage is voor huurders en moet apart aangevraagd worden.`,
+    fr: `Le gouvernement a annoncé une hausse, mais ces montants étaient encore en vigueur fin 2026. L'aide au logement est pour les locataires et se demande à part.`,
+  },
+  'social.unemployment': {
+    en: `A flat amount: everyone who worked full time gets €565, which is 37% of the average wage. Each dependant adds 10%. There is also a bonus at Christmas and Easter. If you already had benefit before, 5 months of work in 14 are enough. A new benefit based on the former wage is planned for 2027, but no law was found.`,
+    nl: `Een vast bedrag: wie voltijds werkte krijgt € 565, dat is 37% van het gemiddelde loon. Elke persoon ten laste geeft 10% extra. Er is ook een premie met Kerstmis en Pasen. Wie al eerder een uitkering had, heeft genoeg aan 5 maanden werk in 14 maanden. Een nieuwe uitkering op basis van het vroegere loon is gepland voor 2027, maar we vonden geen wet.`,
+    fr: `Un montant fixe : toute personne qui travaillait à temps plein reçoit 565 €, soit 37 % du salaire moyen. Chaque personne à charge ajoute 10 %. Il y a aussi une prime à Noël et à Pâques. Si vous avez déjà touché le chômage, 5 mois de travail sur 14 suffisent. Une nouvelle allocation basée sur l'ancien salaire est prévue pour 2027, mais nous n'avons trouvé aucune loi.`,
+  },
+  'social.child': {
+    en: `For one average wage. Two children bring three times as much as one, because a larger family falls in a better income step. The highest amount is €70 per child, and above the third step there is nothing.`,
+    nl: `Voor één gemiddeld loon. Twee kinderen geven drie keer zoveel als één, omdat een groter gezin in een gunstiger inkomensschijf valt. Het hoogste bedrag is € 70 per kind, en boven de derde schijf krijg je niets.`,
+    fr: `Pour un seul salaire moyen. Deux enfants donnent trois fois plus qu'un, car une famille plus grande tombe dans une tranche de revenu plus favorable. Le montant le plus élevé est de 70 € par enfant, et au-dessus de la troisième tranche il n'y a rien.`,
+  },
+  'social.leave': {
+    en: `After 17 weeks on full pay the mother can take 9 months at the minimum wage (€920). She can give 7 of those to the father, counted here as shared. The shared part also has 2 months for each parent at the minimum wage.`,
+    nl: `Na 17 weken aan het volle loon kan de moeder 9 maanden opnemen aan het minimumloon (€ 920). Ze kan er 7 aan de vader geven, hier als gedeeld geteld. Het gedeelde deel bevat ook 2 maanden per ouder aan het minimumloon.`,
+    fr: `Après 17 semaines à plein salaire, la mère peut prendre 9 mois au salaire minimum (920 €). Elle peut en donner 7 au père, comptés ici comme partagés. La partie partagée comprend aussi 2 mois par parent au salaire minimum.`,
+  },
+  'social.sick': {
+    en: `Half pay for 3 days, then full pay for the rest of the first month, because the employer tops up the insurance. After a month only the insurance is left, at most €34.20 a day including family extras. In your first year with an employer the top-up lasts half a month.`,
+    nl: `Half loon gedurende 3 dagen, daarna het volle loon voor de rest van de eerste maand, omdat de werkgever de verzekering aanvult. Na een maand blijft alleen de verzekering over, hoogstens € 34,20 per dag met gezinstoeslag. In je eerste jaar bij een werkgever duurt de aanvulling een halve maand.`,
+    fr: `Demi-salaire pendant 3 jours, puis salaire plein le reste du premier mois, car l'employeur complète l'assurance. Après un mois, il ne reste que l'assurance, au plus 34,20 € par jour avec les suppléments familiaux. La première année chez un employeur, le complément dure un demi-mois.`,
+  },
+  'social.pension': {
+    en: `Age 62 after 40 years of insurance. The basic amount needs 15 years of residence for a part and 35 for all of it; it should reach about €431 in 2027. There is no minimum pension, but with 20 years of insurance everyone gets a national pension of €459.83 in 2027 plus a part based on contributions.`,
+    nl: `62 jaar na 40 jaar verzekering. Het basisbedrag vraagt 15 jaar in het land voor een deel en 35 jaar voor het geheel; in 2027 zou het ongeveer € 431 worden. Er is geen minimumpensioen, maar met 20 jaar verzekering krijgt iedereen in 2027 een nationaal pensioen van € 459,83 plus een deel op basis van de bijdragen.`,
+    fr: `62 ans après 40 ans d'assurance. Le montant de base demande 15 ans de résidence pour une partie et 35 pour le tout ; il devrait atteindre environ 431 € en 2027. Il n'y a pas de pension minimum, mais avec 20 ans d'assurance chacun reçoit en 2027 une pension nationale de 459,83 € plus une part selon les cotisations.`,
+  },
+  'social.health': {
+    en: `Residents are covered through work or for free if uninsured; public doctors and hospitals are free, tests cost 15% and contracted private clinics 10% to 30%.`,
+    nl: `Inwoners zijn gedekt via hun werk, of gratis als ze niet verzekerd zijn; openbare artsen en ziekenhuizen zijn gratis, onderzoeken kosten 15% en privéklinieken met een contract 10% tot 30%.`,
+    fr: `Les résidents sont couverts par leur travail, ou gratuitement s'ils ne sont pas assurés ; médecins et hôpitaux publics sont gratuits, les examens coûtent 15 % et les cliniques privées sous contrat 10 % à 30 %.`,
+  },
 };
 
 // The three steps of child benefit read the same.

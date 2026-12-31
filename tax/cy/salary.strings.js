@@ -901,6 +901,43 @@ window.TAX_STRINGS = {
     nl: `De opvangsubsidie, het vakantiefonds, voorzorgsfondsen en de belastingvoordelen voor een eerste job zijn weggelaten. Zie "Wat niet is meegerekend".`,
     fr: `L'aide à la crèche, le fonds de congés, les caisses de prévoyance et les avantages fiscaux du premier emploi sont laissés de côté. Voir « Ce qui n'est pas inclus ».`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `A single person must be 28 or older, and everyone needs 5 years of legal residence. The rent help is the Nicosia rate for a flat of 55 m² and only goes to people on the minimum income.`,
+    nl: `Een alleenstaande moet 28 of ouder zijn, en iedereen moet 5 jaar legaal in het land wonen. De huurhulp is het tarief van Nicosia voor een woning van 55 m² en is alleen voor wie het minimuminkomen krijgt.`,
+    fr: `Une personne seule doit avoir au moins 28 ans, et il faut 5 ans de résidence légale. L'aide au loyer est le tarif de Nicosie pour un logement de 55 m² et ne va qu'aux bénéficiaires du revenu minimum.`,
+  },
+  'social.unemployment': {
+    en: `60% only on the first €220.76 of weekly pay, 50% above that, so the median wage gets about 55%. Amounts are for someone without dependants. The first 3 days are not paid.`,
+    nl: `60% alleen op de eerste € 220,76 weekloon, daarboven 50%, dus bij het mediaanloon ongeveer 55%. De bedragen gelden voor iemand zonder personen ten laste. De eerste 3 dagen worden niet betaald.`,
+    fr: `60 % seulement sur les premiers 220,76 € de salaire hebdomadaire, 50 % au-dessus, donc environ 55 % au salaire médian. Montants pour une personne sans charge de famille. Les 3 premiers jours ne sont pas payés.`,
+  },
+  'social.child': {
+    en: `Paid once a year for one or two children, spread here over 12 months. These are the amounts voted in December 2026. It stops above €69,000 of family income with one child, €74,000 with two.`,
+    nl: `Voor een of twee kinderen eenmaal per jaar betaald, hier gespreid over 12 maanden. Dit zijn de bedragen die in december 2026 goedgekeurd zijn. Het stopt boven € 69.000 gezinsinkomen met één kind, € 74.000 met twee.`,
+    fr: `Versé une fois par an pour un ou deux enfants, réparti ici sur 12 mois. Ce sont les montants votés en décembre 2026. Il s'arrête au-dessus de 69 000 € de revenu familial avec un enfant, 74 000 € avec deux.`,
+  },
+  'social.leave': {
+    en: `Paid by social insurance, not the employer. The shared part is 8 paid weeks for each parent, at most 5 weeks a year, until the child is 15.`,
+    nl: `Betaald door de sociale verzekering, niet door de werkgever. Het gedeelde deel is 8 betaalde weken per ouder, hoogstens 5 weken per jaar, tot het kind 15 is.`,
+    fr: `Payé par l'assurance sociale, pas par l'employeur. La partie partagée est de 8 semaines payées par parent, au plus 5 par an, jusqu'aux 15 ans de l'enfant.`,
+  },
+  'social.sick': {
+    en: `About 55% of the median wage after 3 unpaid days, paid by social insurance. The law does not make the employer pay, but many contracts do. Paid for 26 weeks, or 52 if you are still expected to recover.`,
+    nl: `Ongeveer 55% van het mediaanloon na 3 onbetaalde dagen, betaald door de sociale verzekering. De wet verplicht de werkgever niet om te betalen, veel contracten wel. Loopt 26 weken, of 52 als herstel nog verwacht wordt.`,
+    fr: `Environ 55 % du salaire médian après 3 jours non payés, versés par l'assurance sociale. La loi n'oblige pas l'employeur à payer, beaucoup de contrats si. Versé 26 semaines, ou 52 si une guérison reste attendue.`,
+  },
+  'social.pension': {
+    en: `Someone without contributions gets a social pension of €429.15, paid 13 times, and a top-up for poor pensioners that brings it to about €728. The minimum pension is €450.35, also paid 13 times and spread here over 12 months, and can get the same top-up. Pensions rise again in January 2027, but the new amounts were not announced yet.`,
+    nl: `Wie nooit bijdroeg krijgt een sociaal pensioen van € 429,15, 13 keer betaald, en een aanvulling voor arme gepensioneerden tot ongeveer € 728. Het minimumpensioen is € 450,35, ook 13 keer betaald en hier gespreid over 12 maanden, en kan dezelfde aanvulling krijgen. De pensioenen stijgen opnieuw in januari 2027, maar de nieuwe bedragen waren nog niet bekend.`,
+    fr: `Une personne sans cotisations reçoit une pension sociale de 429,15 €, versée 13 fois, et un complément pour retraités pauvres qui la porte à environ 728 €. La pension minimum est de 450,35 €, aussi versée 13 fois et répartie ici sur 12 mois, et peut recevoir le même complément. Les pensions augmentent encore en janvier 2027, mais les nouveaux montants n'étaient pas annoncés.`,
+  },
+  'social.health': {
+    en: `Every legal resident is covered by the general health system; hospital is free, a specialist visit costs €6 and the emergency room €10, up to a yearly limit.`,
+    nl: `Elke legale inwoner is gedekt door het algemene zorgstelsel; het ziekenhuis is gratis, een specialist kost € 6 en de spoeddienst € 10, tot een jaarlijks maximum.`,
+    fr: `Tous les résidents en règle sont couverts par le système général de santé ; l'hôpital est gratuit, un spécialiste coûte 6 € et les urgences 10 €, jusqu'à un plafond annuel.`,
+  },
 };
 
 // The steps of the child benefit share their text.

@@ -472,7 +472,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return list.filter(z => z && seen(z));
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'prestação social única (PSU)', single: 268.57, couple: 456.56, couple2: 725.13, housing: 'none', housingSingle: null, from: '2026-12', src: ['https://files.diariodarepublica.pt/1s/2026/08/15600/0001100041.pdf', 'https://portugal.gov.pt/gc25/comunicacao/noticias/prestacao-social-unica-aumenta-valor-de-referencia-e-reune-13-apoios-sociais', 'https://www.gov.pt/noticias/prestacao-social-unica-reune-13-apoios-sociais-a-partir-de-31-de-dezembro'] },
+    unemployment: { name: 'subsídio de desemprego', rate: 65, base: 'gross', rateLater: null, laterFrom: null, min: 617.7, max: 1342.83, atMedian: 821, months: 19.5, needMonths: 12, needWithin: 24, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://at.madeira.gov.pt/ficheiros/Despacho-233-A-2026.pdf'] },
+    child: { name: 'abono de família', one: 59.33, two: 150.26, tested: true, until: 16, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 6, motherPay: 100, fatherWeeks: 6, fatherPay: 100, sharedWeeks: 45.7, sharedPay: 66, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.gov.pt/guias/licencas-de-parentalidade', 'https://europesimple.com/portugal/pt/news/2026-12-30-parental-leave-extension-law/', 'https://www.tofadvogados.com/post/a-lei-n-%C2%BA-71-c-2026-de-30-de-dezembro-e-o-alargamento-da-licen%C3%A7a-parental-inicial-e-a-jornada-cont'], fatherReserved: 23.3 },
+    sick: { pay: 49.5, waitDays: 3, employerWeeks: 0, maxWeeks: 156, from: '2026-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 66.92, ageWomen: 66.92, floor: 670, minFull: 512.77, from: '2027-01', src: ['https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en', 'https://www.cgd.pt/Site/Saldo-Positivo/protecao/Pages/complemento-solidario-para-idosos.aspx', 'https://www.dn.pt/sociedade/idade-de-acesso-reforma-passa-mesmo-para-os-66-anos-e-11-meses-em-2027', 'https://portugal.gov.pt/gc25/comunicacao/noticias/complemento-solidario-para-idosos-aumenta-50-euros-a-partir-de-janeiro'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['unemployment.atMedian'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['next', 'freelance', 'flStart', 'flSocial', 'flClient', 'azores', 'fgct', 'familyExp', 'abono', 'abonoYear', 'garantia', 'rsi', 'rsiNew', 'benOut', 'benOther', 'municipal', 'wages', 'repAllowance', 'publicPay', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     regions: REGIONS, sizes: SIZES, minRoles: MIN_ROLES, factors: [14, 12], factorDigits: 0, vatStandard: r => ({ mad: 22, acor: 16 })[r] ?? 23,

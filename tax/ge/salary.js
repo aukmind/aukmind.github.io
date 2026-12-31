@@ -156,7 +156,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return [{ k: 'taxStart', kind: 'step', band: [at, at], args: [eur(ex)] }];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'საარსებო შემწეობა', single: 60, couple: 120, couple2: 520, housing: 'none', housingSingle: null, from: '2026-11', src: ['https://jam-news.net/social-benefits-in-georgia/', 'https://matsne.gov.ge/ka/document/view/2845846', 'https://www.issa.int/sites/default/files/documents/2025-10/Georgia.pdf'] },
+    unemployment: { name: null, rate: 0, base: 'flat', rateLater: null, laterFrom: null, min: null, max: null, atMedian: 0, months: 0, needMonths: 0, needWithin: 0, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Georgia.pdf', 'https://matsne.gov.ge/en/document/view/1155567'] },
+    child: { name: null, one: 0, two: 0, tested: true, until: 16, from: '2026-11', src: ['https://jam-news.net/social-benefits-in-georgia/', 'https://www.issa.int/sites/default/files/documents/2025-10/Georgia.pdf'] },
+    leave: { motherWeeks: 18, motherPay: 22, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 8.1, sharedPay: 22, fatherReserved: 0, from: '2023-01', src: ['https://matsne.gov.ge/en/document/view/1155567', 'https://www.sakartvelosambebi.ge/en/news/maternity-allowance-increased-and-set-at-2000-gel-instead-of-1000-gel', 'https://www.issa.int/sites/default/files/documents/2025-10/Georgia.pdf'] },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 4.3, maxWeeks: null, from: '2024-01', src: ['https://www.issa.int/sites/default/files/documents/2025-10/Georgia.pdf', 'https://matsne.gov.ge/ka/document/view/82384', 'https://matsne.gov.ge/en/document/view/1155567'] },
+    pension: { ageMen: 65, ageWomen: 60, floor: 415, minFull: null, from: '2027-01', src: ['https://georgiatoday.ge/georgia-to-raise-pensions-for-people-under-70-to-gel-415-from-january-1/', 'https://jam-news.net/georgia-to-raise-pensions-for-under-70s-by-45-lari-instead-of-20/', 'https://www.issa.int/sites/default/files/documents/2025-10/Georgia.pdf'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['pension.floor'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['pensionBase', 'fl3', 'flList', 'flOut', 'exempt', 'wages', 'next', 'noBen', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'GEL', nextStep: 300,

@@ -35,6 +35,8 @@ window.TAX_BENEFIT_STRINGS = {
   'ben.months': { en: n => n === 1 ? '1 month' : `${n} months`, nl: n => n === 1 ? '1 maand' : `${n} maanden`, fr: n => `${n} mois` },
   'ben.upTo': { en: d => `up to ${d}`, nl: d => `tot ${d}`, fr: d => `jusqu’à ${d}` },
   'ben.noLimit': { en: 'no time limit', nl: 'geen tijdslimiet', fr: 'sans limite de durée' },
+  'ben.onlyTested': { en: 'no insurance, only help for low incomes', nl: 'geen verzekering, enkel steun bij een laag inkomen', fr: 'pas d’assurance, seulement une aide aux bas revenus' },
+  'ben.noInsurance': { en: 'no unemployment insurance', nl: 'geen werkloosheidsverzekering', fr: 'pas d’assurance chômage' },
   'ben.tested': { en: 'depends on income', nl: 'hangt af van het inkomen', fr: 'selon le revenu' },
   'ben.all': { en: 'whatever the income', nl: 'ongeacht het inkomen', fr: 'quel que soit le revenu' },
   'ben.until': { en: a => `until ${a}`, nl: a => `tot ${a} jaar`, fr: a => `jusqu’à ${a} ans` },

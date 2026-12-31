@@ -374,7 +374,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Jobseeker Support', single: P.ben.single * 52 / 12, couple: P.ben.couple * 52 / 12, couple2: P.ben.family * 52 / 12, housing: 'separate', housingSingle: P.as.single.max.high * 52 / 12, from: '2026-04', src: ['https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026', 'https://www.workandincome.govt.nz/map/deskfile/extra-help-information/accommodation-supplement-tables/definitions-of-areas.html'] },
+    unemployment: { name: null, rate: 0, base: 'flat', rateLater: null, laterFrom: null, min: null, max: null, atMedian: 0, months: 0, needMonths: 0, needWithin: 0, from: '2026-04', src: ['https://www.workandincome.govt.nz/products/a-z-benefits/jobseeker-support.html', 'https://www.workandincome.govt.nz/products/benefit-rates/benefit-rates-april-2026'] },
+    child: { name: 'Working for Families', one: 516.88, two: 1054.71, tested: true, until: 18, from: '2026-04', src: ['https://www.ird.govt.nz/working-for-families/types/family-tax-credit', 'https://www.ird.govt.nz/working-for-families/types/in-work-tax-credit', 'https://www.ird.govt.nz/about-us/tax-statistics/working-for-families-statistics/temporary-increase-to-the-in-work-tax-credit'] },
+    leave: { motherWeeks: 0, motherPay: 0, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 26, sharedPay: 53.36, fatherReserved: 0, from: '2026-07', src: ['https://ird.govt.nz/paid-parental-leave/working-out-your-entitlement/employees', 'https://www.ird.govt.nz/paid-parental-leave/overview', 'https://ird.govt.nz/paid-parental-leave/transfers/transfer-rules', 'https://www.employment.govt.nz/leave-and-holidays/parental-leave/types-of-parental-leave'] },
+    sick: { pay: 46, waitDays: 0, employerWeeks: 2, maxWeeks: 2, from: '2026-04', src: ['https://www.employment.govt.nz/leave-and-holidays/sick-leave'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 2405.65, minFull: null, from: '2026-04', src: ['https://www.workandincome.govt.nz/map/deskfile/nz-superannuation-and-veterans-pension-tables/new-zealand-superannuation-and-veterans-pension-ra.html', 'https://www.workandincome.govt.nz/products/a-z-benefits/nz-superannuation.html'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     benParts: (r, s) => { const f = h => h && { main: h.main - h.tax, as: h.as }; return { ben: r.cr && r.cr.hh && [f(r.cr.hh), f(r.cr.wo), 1, { main: s.household !== 'joint' && s.children ? t('tip.benSole') : t('tip.benJob'), as: t('tip.benRent') }] }; },
     GAPS: ['noCheck', 'esct', 'kiwiSaver', 'iwtc', 'ben', 'as', 'mftc', 'wff', 'best', 'care', 'boost', 'cards', 'flAcc', 'flDeduct', 'flOther', 'next', 'polPay', 'polSuper', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

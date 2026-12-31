@@ -827,4 +827,41 @@ window.TAX_STRINGS = {
     nl: `De topmensen van Posti, Finnair, VR, Veikkaus en Alko staan op hun belast inkomen van 2024 uit de openbare belastinggegevens, niet op hun contractloon. Fortum is het vaste loon plus bonus van 2025. Patria kreeg in april 2026 een nieuwe CEO, Panu Routila, en we vonden dat loon niet. Ook het loon van de gouverneur van de Bank of Finland vonden we niet. Beide ontbreken.`,
     fr: `Les dirigeants de Posti, Finnair, VR, Veikkaus et Alko sont placés à leur revenu imposé 2024 tiré des données fiscales publiques, pas à leur salaire contractuel. Fortum : fixe 2025 plus bonus. Patria a changé de PDG en avril 2026 et nous n'avons pas trouvé la paie de Panu Routila. Celle du gouverneur de la Banque de Finlande non plus. Les deux manquent.`,
   },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Someone who can work must register as a jobseeker and then usually gets yleistuki first: about €800 a month before tax, with no time limit. The family amount includes child benefit, which counts as income. The rent shown is the Helsinki limit.`,
+    nl: `Wie kan werken, moet zich inschrijven als werkzoekende en krijgt dan meestal eerst yleistuki: ongeveer € 800 per maand voor belasting, zonder tijdslimiet. In het gezinsbedrag zit de kinderbijslag, die als inkomen telt. De huur is de grens voor Helsinki.`,
+    fr: `Une personne apte au travail doit s'inscrire comme demandeur d'emploi et reçoit alors d'abord le yleistuki : environ 800 € par mois avant impôt, sans limite de durée. Le montant familial comprend les allocations familiales, comptées comme revenu. Le loyer est le plafond d'Helsinki.`,
+  },
+  'social.unemployment': {
+    en: `Only for members of an unemployment fund; others get about €800 a month. The percentage is for the median wage: a high wage gets less. It falls by 20% after about two months and by 25% after about eight. Taxable.`,
+    nl: `Alleen voor leden van een werkloosheidskas; anderen krijgen ongeveer € 800 per maand. Het percentage geldt voor het mediaanloon: bij een hoog loon is het lager. Het daalt met 20% na ongeveer twee maanden en met 25% na ongeveer acht. Belastbaar.`,
+    fr: `Réservé aux membres d'une caisse de chômage ; les autres reçoivent environ 800 € par mois. Le pourcentage vaut pour le salaire médian : il est plus bas pour un haut salaire. Baisse de 20 % après environ deux mois et de 25 % après environ huit. Imposable.`,
+  },
+  'social.child': {
+    en: `It stops when the child turns 17. A child under 3 gets €26 more, a child of a single parent €73.30 more.`,
+    nl: `Het stopt wanneer het kind 17 wordt. Een kind onder 3 krijgt € 26 extra, een kind van een alleenstaande ouder € 73,30.`,
+    fr: `Le versement s'arrête aux 17 ans de l'enfant. 26 € de plus avant 3 ans, 73,30 € de plus pour un parent seul.`,
+  },
+  'social.leave': {
+    en: `The shared leave is 320 days, Sundays not counted, 160 for each parent. Each can give away 63 of them, so about 16 weeks are reserved for each parent. The percentages are for the median wage.`,
+    nl: `Het gedeelde verlof is 320 dagen, zondagen niet meegeteld, 160 per ouder. Elk kan er 63 weggeven, dus ongeveer 16 weken zijn voorbehouden aan elke ouder. De percentages gelden voor het mediaanloon.`,
+    fr: `Le congé partagé dure 320 jours, dimanches exclus, soit 160 par parent. Chacun peut en céder 63, donc environ 16 semaines sont réservées à chaque parent. Les pourcentages valent pour le salaire médian.`,
+  },
+  'social.sick': {
+    en: `By law the employer pays full wages for the first day and the nine working days after it (Saturday counts). Then the state pays about half of a median wage. Most collective agreements give full pay for longer.`,
+    nl: `Volgens de wet betaalt de werkgever het volle loon op de eerste dag en de negen werkdagen erna (zaterdag telt mee). Daarna betaalt de staat ongeveer de helft van een mediaanloon. De meeste cao's geven langer vol loon.`,
+    fr: `La loi oblige l'employeur à payer le plein salaire le premier jour et les neuf jours ouvrables suivants (samedi compris). Ensuite l'État verse environ la moitié d'un salaire médian. La plupart des conventions collectives prolongent le plein salaire.`,
+  },
+  'social.pension': {
+    en: `The age is 65 for people born in 1962, who reach it in 2027; it depends on the year of birth. The floor (guarantee pension) needs three years of living in Finland.`,
+    nl: `De leeftijd is 65 voor wie in 1962 geboren is en die in 2027 bereikt; hij hangt af van het geboortejaar. De bodem (garantiepensioen) vraagt drie jaar wonen in Finland.`,
+    fr: `L'âge est de 65 ans pour les personnes nées en 1962, qui l'atteignent en 2027 ; il dépend de l'année de naissance. Le plancher (pension de garantie) demande trois ans de résidence en Finlande.`,
+  },
+  'social.health': {
+    en: `All residents are covered. Public care has small fees, up to €815 a year; employers also offer occupational health care.`,
+    nl: `Alle inwoners zijn gedekt. Openbare zorg kost kleine bedragen, tot € 815 per jaar; werkgevers bieden ook bedrijfsgezondheidszorg.`,
+    fr: `Tous les résidents sont couverts. Les soins publics coûtent de petites sommes, jusqu'à 815 € par an ; les employeurs proposent aussi une médecine du travail.`,
+  },
 };

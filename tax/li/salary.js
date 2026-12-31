@@ -350,7 +350,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ].map(shown)];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'Sozialhilfe', single: P.sh.need[0], couple: P.sh.need[1], couple2: P.sh.need[3], housing: 'separate', housingSingle: null, from: '2026-10', src: ['https://www.gesetze.li/konso/pdf/1987018000', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    unemployment: { name: 'Arbeitslosenentschädigung', rate: 70, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 7350, atMedian: 5180.7, months: 12, needMonths: 12, needWithin: 24, from: '2026-01', src: ['https://www.gesetze.li/konso/pdf/2010452000', 'https://www.llv.li/en/individuals/job-and-workplace/job-loss-and-search/unemployment-compensation'] },
+    child: { name: 'Kinderzulage', one: P.kz.child, two: 2 * P.kz.child, tested: false, until: 18, from: '2026-01', src: ['https://www.gesetze.li/konso/pdf/1986028000'] },
+    leave: { motherWeeks: 20, motherPay: 80, fatherWeeks: 2, fatherPay: 80, sharedWeeks: 17, sharedPay: 67, from: '2027-01', src: ['https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/4.3_Merkblatt_-_Mutterschaftsgeld.pdf', 'https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/4.4_Merkblatt_-_Vaterschaftsgeld.pdf', 'https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/4.2_Merkblatt_-_Elterngeld.pdf', 'https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/4.2_Merkblatt_-_Elterngeld_-_Geburten_ab_2027.pdf'], fatherReserved: 11 },
+    sick: { pay: 80, waitDays: 0, employerWeeks: 0, maxWeeks: 103, from: '2026-01', src: ['https://www.gesetze.li/konso/pdf/1971050000', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 1786, minFull: 1245, from: '2027-01', src: ['https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/AHV-IV-FAK-MB-5-01--EL_AHV-IV.pdf', 'https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/AHV-IV-FAK-MB-2-04--Berechnung_Renten.pdf', 'https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/AHV-IV-FAK-MB-2-01--Leistungen_AHV.pdf', 'https://www.ahv.li/leistungen/ahv/rentenalter', 'https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/5.1_Merkblatt_%C3%BCber_die_Erg%C3%A4nzungsleistungen_zur_AHV_und_IV_20270101.pdf', 'https://www.ahv.li/fileadmin/user_upload/Dokumente/Online-Schalter/MB/2.4_Merkblatt_Berechnung_der_Renten_20270101.pdf'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: [],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.ben && r.ben.w && [r.ben.w, r.ben.wo, 1, { mb: t('ben.mb'), pv: t('ben.pv'), sh: t('ben.sh') }] }),
     GAPS: ['communes2026', 'noCheck', 'freelance', 'freelanceCover', 'spouse', 'kidAge', 'kzSplit', 'benSimple', 'benRent', 'benPv', 'benSh', 'benOut', 'benCare', 'pension', 'healthEr', 'insDed', 'median', 'govPay', 'noLandtag', 'next', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,

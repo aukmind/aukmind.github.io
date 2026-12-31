@@ -1131,4 +1131,41 @@ window.TAX_STRINGS = {
   'src.aidV': { en: `Vorarlberg: Wohnbeihilfe 2026`, nl: `Vorarlberg: Wohnbeihilfe 2026`, fr: `Vorarlberg : Wohnbeihilfe 2026` },
   'src.aidW': { en: `Wien: Wohnbeihilfegesetz`, nl: `Wien: Wohnbeihilfegesetz`, fr: `Wien : Wohnbeihilfegesetz` },
   'tip.benWithout': { en: `What the household would get if you earned nothing`, nl: `Wat het gezin zou krijgen als jij niets verdiende`, fr: `Ce que le foyer toucherait si vous ne gagniez rien` },
+
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Vienna; each region has its own amounts. A quarter of it (€317.62 for one person) is meant for rent. If the rent is higher, Vienna adds up to €360.47 more. Child benefit comes on top.`,
+    nl: `Wenen; elke deelstaat heeft eigen bedragen. Een kwart ervan (€ 317,62 voor één persoon) is bedoeld voor huur. Is de huur hoger, dan geeft Wenen tot € 360,47 extra. De kinderbijslag komt erbovenop.`,
+    fr: `Vienne ; chaque Land a ses propres montants. Un quart (317,62 € pour une personne) est prévu pour le loyer. Si le loyer est plus élevé, Vienne ajoute jusqu'à 360,47 €. Les allocations familiales s'y ajoutent.`,
+  },
+  'social.unemployment': {
+    en: `A share of net pay, tax-free, 12 times a year; the 13th and 14th month are already counted in. Low pay gets up to 60%, or 80% with children. It lasts 30 weeks here; after that comes Notstandshilfe, about 92% of it, with no time limit.`,
+    nl: `Een deel van het nettoloon, belastingvrij, 12 keer per jaar; de 13e en 14e maand zitten er al in. Lage lonen krijgen tot 60%, of 80% met kinderen. Het duurt hier 30 weken; daarna volgt Notstandshilfe, ongeveer 92% ervan, zonder tijdslimiet.`,
+    fr: `Une part du salaire net, non imposable, 12 fois par an ; les 13e et 14e mois sont déjà comptés. Les bas salaires ont jusqu'à 60%, ou 80% avec des enfants. La durée est ici de 30 semaines ; ensuite vient la Notstandshilfe, environ 92% du montant, sans limite de temps.`,
+  },
+  'social.child': {
+    en: `The same for every income. €70.90 per child of it is a tax credit paid out in cash. Frozen since 2025. Paid until 24 during studies. The yearly back-to-school payment (€121.40 from age 6) is not counted.`,
+    nl: `Gelijk voor elk inkomen. € 70,90 per kind ervan is een belastingkrediet dat als geld wordt uitbetaald. Bevroren sinds 2025. Loopt tot 24 jaar tijdens studies. Het jaarlijkse schoolgeld (€ 121,40 vanaf 6 jaar) telt niet mee.`,
+    fr: `Identiques pour tous les revenus. Dont 70,90 € par enfant de crédit d'impôt versé en argent. Gelées depuis 2025. Versées jusqu'à 24 ans pendant les études. La prime de rentrée annuelle (121,40 € dès 6 ans) n'est pas comptée.`,
+  },
+  'social.leave': {
+    en: `Maternity pay replaces the full net wage, about 69% of gross. The father's month pays a flat €54.87 a day. Childcare pay runs until day 426 after birth if both parents take part, else day 365: 61 days are reserved for each. It pays 80% of earlier income, at most €80.12 a day. A longer, lower flat version exists.`,
+    nl: `De moederschapsuitkering vervangt het volledige nettoloon, ongeveer 69% van bruto. De vadermaand betaalt € 54,87 per dag. Het kinderzorggeld loopt tot dag 426 na de geboorte als beide ouders meedoen, anders tot dag 365: 61 dagen zijn voor elk gereserveerd. Het betaalt 80% van het vroegere inkomen, hoogstens € 80,12 per dag. Er bestaat ook een langere, lagere forfaitaire versie.`,
+    fr: `L'indemnité de maternité remplace tout le salaire net, environ 69% du brut. Le mois du père paie 54,87 € par jour. L'allocation de garde court jusqu'au jour 426 après la naissance si les deux parents participent, sinon 365 : 61 jours sont réservés à chacun. Elle paie 80% du revenu antérieur, 80,12 € par jour au plus. Une version forfaitaire plus longue et plus basse existe.`,
+  },
+  'social.sick': {
+    en: `8 weeks of full pay after one year in the job (6 before), then 4 weeks at half pay. The health fund then pays 50%, or 60% from day 43, for up to 52 weeks, in some cases 78.`,
+    nl: `8 weken volledig loon na één jaar dienst (daarvoor 6), dan 4 weken half loon. Daarna betaalt het ziekenfonds 50%, of 60% vanaf dag 43, tot 52 weken, in sommige gevallen 78.`,
+    fr: `8 semaines de plein salaire après un an dans l'emploi (6 avant), puis 4 semaines à moitié. La caisse maladie paie ensuite 50%, ou 60% dès le 43e jour, jusqu'à 52 semaines, parfois 78.`,
+  },
+  'social.pension': {
+    en: `The age for women rises by 6 months a year, to 65 in 2033. Without any pension, the floor is Vienna's social assistance. Whoever has a pension, even a small one, is topped up to €1,351.57, or €1,750.93 after 40 years of work. Pensions are paid 14 times a year.`,
+    nl: `De leeftijd voor vrouwen stijgt met 6 maanden per jaar, tot 65 in 2033. Zonder pensioen is de ondergrens de bijstand van Wenen. Wie een pensioen heeft, ook een klein, wordt aangevuld tot € 1.351,57, of € 1.750,93 na 40 jaar werk. Pensioenen worden 14 keer per jaar betaald.`,
+    fr: `L'âge des femmes augmente de 6 mois par an, jusqu'à 65 ans en 2033. Sans aucune pension, le minimum est l'aide sociale de Vienne. Toute pension, même petite, est complétée jusqu'à 1 351,57 €, ou 1 750,93 € après 40 ans de travail. Les pensions sont versées 14 fois par an.`,
+  },
+  'social.health': {
+    en: `Workers, pensioners and their families are covered; visits to contracted doctors are free, with small fees for medicines, hospital days and the yearly card.`,
+    nl: `Werknemers, gepensioneerden en hun gezin zijn gedekt; een bezoek aan een aangesloten dokter is gratis, met kleine bijdragen voor medicijnen, ziekenhuisdagen en de jaarlijkse kaart.`,
+    fr: `Les travailleurs, les retraités et leur famille sont couverts ; les visites chez un médecin conventionné sont gratuites, avec de petites participations pour les médicaments, l'hôpital et la carte annuelle.`,
+  },
 };

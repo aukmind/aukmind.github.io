@@ -1136,4 +1136,40 @@ window.TAX_STRINGS = {
     fr: `Non comptés : l'épargne-retraite (REER), les cotisations syndicales, les subventions de garde d'enfants, et l'aide sociale hors de l'Ontario, de la C.-B. et du Québec. Voir « Ce qui n'est pas inclus ».`,
   },
 
+  // Notes of the social benefits
+  'social.minIncome': {
+    en: `Ontario; every province sets its own amount, and this one has not changed since 2018. It includes up to $390 for rent for a single person ($642 for two, $756 for four), paid only up to the real housing cost.`,
+    nl: `Ontario; elke provincie bepaalt haar eigen bedrag, en dit is sinds 2018 niet veranderd. Er zit tot $390 huur in voor een alleenstaande ($642 voor twee, $756 voor vier), alleen betaald tot de echte woonkosten.`,
+    fr: `Ontario ; chaque province fixe son montant, et celui-ci n'a pas changé depuis 2018. Il comprend jusqu'à 390 $ de loyer pour une personne seule (642 $ à deux, 756 $ à quatre), versés dans la limite du coût réel du logement.`,
+  },
+  'social.unemployment': {
+    en: `Duration and work test follow local unemployment: in Toronto in December 2026, 630 hours worked and at most 40 weeks. The amount is for the average wage and is taxable; the usual unpaid first week is waived until October 2027.`,
+    nl: `Duur en voorwaarden volgen de lokale werkloosheid: in Toronto in december 2026 630 gewerkte uren en hoogstens 40 weken. Het bedrag geldt voor het gemiddelde loon en is belastbaar; de gewone onbetaalde eerste week is geschrapt tot oktober 2027.`,
+    fr: `La durée et la condition de travail suivent le chômage local : à Toronto en décembre 2026, 630 heures travaillées et 40 semaines au plus. Le montant vaut pour le salaire moyen et est imposable ; la semaine de carence habituelle est supprimée jusqu'en octobre 2027.`,
+  },
+  'social.child': {
+    en: `For a couple living on one average wage; tax free. The full amount is $679.75 a month under 6 and $573.58 from 6, and it shrinks above a family income of $38,237 a year; the Ontario supplement has already run out at this income.`,
+    nl: `Voor een koppel met één gemiddeld loon; belastingvrij. Het volle bedrag is $679,75 per maand onder 6 jaar en $573,58 vanaf 6, en het daalt boven een gezinsinkomen van $38.237 per jaar; de toeslag van Ontario is bij dit inkomen al op nul.`,
+    fr: `Pour un couple vivant d'un seul salaire moyen ; non imposable. Le montant plein est de 679,75 $ par mois avant 6 ans et de 573,58 $ ensuite, et il baisse au-delà de 38 237 $ de revenu familial par an ; le supplément de l'Ontario est déjà nul à ce revenu.`,
+  },
+  'social.leave': {
+    en: `The legal rate is 55%, but pay is capped at $749 a week, which is 52.7% of the average wage. One parent can take at most 35 of the 40 shared weeks, so 5 are lost if the other takes none; 69 weeks at 33% is also possible. Quebec has its own, more generous scheme.`,
+    nl: `Het wettelijke tarief is 55%, maar de uitkering is begrensd op $749 per week, 52,7% van het gemiddelde loon. Eén ouder kan hoogstens 35 van de 40 gedeelde weken nemen, dus 5 vervallen als de andere er geen neemt; 69 weken aan 33% kan ook. Québec heeft een eigen, gullere regeling.`,
+    fr: `Le taux légal est de 55 %, mais l'indemnité est plafonnée à 749 $ par semaine, soit 52,7 % du salaire moyen. Un parent peut prendre au plus 35 des 40 semaines partagées : 5 sont perdues si l'autre n'en prend aucune ; 69 semaines à 33 % sont aussi possibles. Le Québec a son propre régime, plus généreux.`,
+  },
+  'social.sick': {
+    en: `Ontario employers owe only 3 unpaid sick days a year; federal insurance pays 55% from the start, up to $749 a week, so 52.7% of the average wage. Its usual unpaid first week is waived for claims until October 2027.`,
+    nl: `Werkgevers in Ontario moeten alleen 3 onbetaalde ziektedagen per jaar geven; de federale verzekering betaalt 55% vanaf het begin, tot $749 per week, dus 52,7% van het gemiddelde loon. De gewone onbetaalde eerste week is geschrapt voor aanvragen tot oktober 2027.`,
+    fr: `En Ontario, l'employeur ne doit que 3 jours de maladie non payés par an ; l'assurance fédérale paie 55 % dès le début, jusqu'à 749 $ par semaine, soit 52,7 % du salaire moyen. La semaine de carence habituelle est supprimée pour les demandes déposées jusqu'en octobre 2027.`,
+  },
+  'social.pension': {
+    en: `The floor adds the Old Age Security pension ($765.55), the income supplement ($1,143.46) and the Ontario top-up ($92). It needs 40 years of residence after age 18 for the full pension, not contributions.`,
+    nl: `De bodem telt het ouderdomspensioen ($765,55), het inkomenssupplement ($1.143,46) en de toeslag van Ontario ($92) op. Voor het volle pensioen zijn 40 jaar verblijf na 18 jaar nodig, geen bijdragen.`,
+    fr: `Le plancher additionne la pension de la Sécurité de la vieillesse (765,55 $), le supplément de revenu (1 143,46 $) et le complément de l'Ontario (92 $). La pension pleine exige 40 ans de résidence après 18 ans, pas des cotisations.`,
+  },
+  'social.health': {
+    en: `Every resident is covered by the plan of their province and pays nothing for doctors and hospitals; medicines, dentists and glasses are often paid privately or through an employer plan.`,
+    nl: `Elke inwoner valt onder het plan van zijn provincie en betaalt niets voor dokters en ziekenhuizen; medicijnen, tandarts en brillen betaal je vaak zelf of via een plan van de werkgever.`,
+    fr: `Chaque résident est couvert par le régime de sa province et ne paie rien chez le médecin ni à l'hôpital ; les médicaments, le dentiste et les lunettes sont souvent à sa charge ou à celle d'un régime d'employeur.`,
+  },
 };

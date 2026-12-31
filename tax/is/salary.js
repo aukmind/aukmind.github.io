@@ -304,7 +304,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     ];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'fjárhagsaðstoð', single: 259951, couple: 415922, couple2: 415922, housing: 'separate', housingSingle: P.hb.base[0] / 12, from: '2026-01', src: ['https://reykjavik.is/fjarhagsadstod', 'https://reykjavik.is/fjarhagsadstod/spurt-og-svarad', 'https://island.is/umsokn-um-husnaedisbaetur/upphaed', 'https://reykjavik.is/thjonusta/serstakur-husnaedisstudningur'] },
+    unemployment: { name: 'atvinnuleysisbætur', rate: 70, base: 'gross', rateLater: 40, laterFrom: 4, min: 383870, max: 605159, atMedian: 605159, months: 24, needMonths: 7, needWithin: 12, from: '2026-09', src: ['https://island.is/atvinnuleysisbaetur/upphaedir-og-utreikningur', 'https://island.is/atvinnuleysisbaetur/rettur-til-atvinnuleysisbota', 'https://island.is/s/vinnumalastofnun/frett/lagabreytingar-fra-1-juli-2026', 'https://island.is/s/vinnumalastofnun/frett/breytingar-a-loegum-um-atvinnuleysistryggingar-nyjar-avinnslureglur'] },
+    child: { name: 'barnabætur', one: 42667, two: 74500, tested: true, until: 18, from: '2027-01', src: ['https://island.is/barnabaetur/fjarhaedir-barnabota', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    leave: { motherWeeks: 2, motherPay: 80, fatherWeeks: 0, fatherPay: 0, sharedWeeks: 50, sharedPay: 80, from: '2026-01', src: ['https://island.is/faedingarorlof', 'https://island.is/umsokn-um-faedingarorlof/upphaedir-og-utreikningur', 'https://island.is/umsokn-um-faedingarorlof/timabil-faedingarorlofs', 'https://island.is/umsokn-um-faedingarorlof/rettur-til-faedingarorlofs', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'], fatherReserved: 20 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 4.3, maxWeeks: 52, from: '2026-01', src: ['https://vinnurettur.asi.is/vinnurettarvefur/vinnurettur/icelandic-labour-law/sickness-and-accidents/', 'https://island.is/reglugerdir/nr/1025-2008', 'https://island.is/reglugerdir/nr/1526-2025', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    pension: { ageMen: 67, ageWomen: 67, floor: 490034, minFull: null, from: '2027-01', src: ['https://island.is/s/tryggingastofnun/frett/greidsluaaetlanir-2027-birtar-og-greitt-a-nyarsdag', 'https://island.is/umsokn-um-ellilifeyri/fjarhaedir', 'https://island.is/reglugerdir/nr/1491-2025', 'https://island.is/ellilifeyrir', 'https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/eu-mutual-information-system-social-protection-missoc_en'] },
+    health: { kind: 'tax' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.couple2', 'pension.floor'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['hbTenant', 'hbPay', 'local', 'care', 'loan', 'check', 'polPay', 'polYear', 'famYear', 'under7', 'pension', 'wages', 'flRef', 'flOut', 'next', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'ISK', nextStep: 15000,

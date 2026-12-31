@@ -135,6 +135,7 @@ window.TAX_STRINGS = {
   subNoBen: { en: 'benefits left out', nl: 'zonder steun', fr: 'hors aides' },
   subInh: { en: 'one heir, money or shares, no home, no earlier gifts', nl: 'één erfgenaam, geld of aandelen, geen woning, geen eerdere schenkingen', fr: 'un seul héritier, argent ou titres, pas de logement ni de dons antérieurs' },
   subMin: { en: 'median worker: employee with this household', nl: 'mediane werknemer met dit gezin', fr: 'salarié médian avec ce ménage' },
+  rulesHelp: { en: 'rules of 1 January 2027', nl: 'regels van 1 januari 2027', fr: 'règles au 1er janvier 2027' },
   rules: { en: '2026 rules', nl: 'regels van 2026', fr: 'règles 2026' },
 
   kept: { en: v => `keeps ${v}`, nl: v => `houdt ${v}`, fr: v => `garde ${v}` },

@@ -341,7 +341,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     return [...list, ...steps.map(z => ({ k: z.k, kind: 'step', band: [at(z.N), at(z.N)], args: z.args }))];
   }
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'ajuts econòmics ocasionals', single: null, couple: null, couple2: null, housing: 'separate', housingSingle: null, from: '2027-01', src: ['https://www.consellgeneral.ad/ca/arxiu/arxiu-de-lleis-i-textos-aprovats-en-legislatures-anteriors/vi-legislatura-2011-2015/copy_of_lleis-aprovades/llei-6-2014-del-24-d2019abril-de-serveis-socials-i-sociosanitaris/at_download/PDF', 'https://www.alto.ad/business/rental-assistance-drops-affordable-housing--260521', 'https://immigrantinvest.com/insider/andorra-minimum-wage-rise-2027/'] },
+    unemployment: { name: 'prestació per desocupació involuntària', rate: 72, base: 'flat', rateLater: null, laterFrom: null, min: null, max: null, atMedian: 1641.47, months: 6, needMonths: 36, needWithin: 60, from: '2027-01', src: ['https://www.cleiss.fr/docs/regimes/regime_andorre.html', 'https://www.issa.int/sites/default/files/documents/2024-12/Andorra.pdf', 'https://www.cass.ad/sites/default/files/arxius/Circular%20informativa%20salari%20m%C3%ADnim%20a%20partir%20de%20l%271%20de%20juliol%20del%202026.pdf', 'https://immigrantinvest.com/insider/andorra-minimum-wage-rise-2027/'] },
+    child: { name: 'prestació familiar per fill a càrrec', one: 164.15, two: 328.29, tested: true, until: 18, from: '2027-01', src: ['https://www.consellgeneral.ad/ca/arxiu/arxiu-de-lleis-i-textos-aprovats-en-legislatures-anteriors/vi-legislatura-2011-2015/copy_of_lleis-aprovades/llei-6-2014-del-24-d2019abril-de-serveis-socials-i-sociosanitaris/at_download/PDF', 'https://www.cleiss.fr/docs/regimes/regime_andorre.html', 'https://www.cass.ad/sites/default/files/arxius/Circular%20informativa%20salari%20m%C3%ADnim%20a%20partir%20de%20l%271%20de%20juliol%20del%202026.pdf', 'https://immigrantinvest.com/insider/andorra-minimum-wage-rise-2027/'] },
+    leave: { motherWeeks: 20, motherPay: 100, fatherWeeks: 10, fatherPay: 100, sharedWeeks: 0, sharedPay: 0, fatherReserved: 10, from: '2027-01', src: ['https://www.cass.ad/sites/default/files/arxius/CASS_prestaci%C3%B3%20econ%C3%B2mica%20per%20paternitat_persona%20assalariada_fitxa%2004-08-2026_0.pdf', 'https://www.cleiss.fr/docs/regimes/regime_andorre.html', 'https://www.issa.int/sites/default/files/documents/2024-12/Andorra.pdf'] },
+    sick: { pay: 47.7, waitDays: 3, employerWeeks: 0, maxWeeks: 156, from: '2024-01', src: ['https://www.cleiss.fr/docs/regimes/regime_andorre.html', 'https://www.issa.int/sites/default/files/documents/2024-12/Andorra.pdf'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 1641.47, minFull: null, from: '2027-01', src: ['https://www.consellgeneral.ad/ca/arxiu/arxiu-de-lleis-i-textos-aprovats-en-legislatures-anteriors/vi-legislatura-2011-2015/copy_of_lleis-aprovades/llei-6-2014-del-24-d2019abril-de-serveis-socials-i-sociosanitaris/at_download/PDF', 'https://www.issa.int/sites/default/files/documents/2024-12/Andorra.pdf', 'https://www.cass.ad/sites/default/files/arxius/20260720_WEB_Presentaci%C3%B3_Jubilaci%C3%B3.pdf', 'https://www.cass.ad/sites/default/files/arxius/Circular%20informativa%20salari%20m%C3%ADnim%20a%20partir%20de%20l%271%20de%20juliol%20del%202026.pdf', 'https://immigrantinvest.com/insider/andorra-minimum-wage-rise-2027/'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['pension.floor', 'unemployment.atMedian', 'unemployment.months', 'child.one', 'child.two', 'sick.pay'],
+  };
+
   return {
+    social: SOCIAL,
     GAPS: ['rules2025', 'next', 'flYear', 'flFlat', 'flLeft', 'singleParent', 'kidsAge', 'benRule', 'benRent', 'minWage', 'wages', 'govPay', 'mpPay', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
     currency: 'EUR', nextStep: 100,

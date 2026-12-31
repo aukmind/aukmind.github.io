@@ -462,7 +462,21 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const classOf = s => s.household === 'joint' ? 2 : s.children > 0 ? '1a' : 1;
 
+  // Social benefits a month on 1 January 2027, for the compare page and the map: see `social` in add_country.md.
+  const SOCIAL = {
+    minIncome: { name: 'revenu d\'inclusion sociale (REVIS)', single: 2018.22, couple: 3027.32, couple2: 3805.44, housing: 'separate', housingSingle: P.sl.single[0], from: '2027-01', src: ['https://fns.public.lu/dam-assets/baremes/2026/20260601-revis-ni-99224-barme-revis.pdf', 'https://igss.gouvernement.lu/dam-assets/publications/param%C3%A8tres-sociaux/2026/par-soc-202606.pdf', 'https://guichet.public.lu/fr/citoyens/aides/famille-education/revenus-modestes/revenu-inclusion-sociale-revis.html', 'https://guichet.public.lu/fr/citoyens/aides/logement-construction/aides-logement/subvention-loyer.html', 'https://www.cc.lu/fileadmin/user_upload/tx_ccavis/7296_PL_Texte.pdf', 'https://paperjam.lu/article/salaires-pensions-aides-ce-qui-change-au-1er-janvier'] },
+    unemployment: { name: 'indemnité de chômage complet', rate: 80, base: 'gross', rateLater: null, laterFrom: null, min: null, max: 7191.5, atMedian: 3875.07, months: 12, needMonths: 6, needWithin: 12, from: '2027-01', src: ['https://guichet.public.lu/fr/citoyens/aides/travail/indemnites-chomage/residents/salarie.html', 'https://igss.gouvernement.lu/dam-assets/publications/param%C3%A8tres-sociaux/2026/par-soc-202606.pdf', 'https://www.missoc.org/missoc-database/comparative-tables/'] },
+    child: { name: 'allocation pour l\'avenir des enfants', one: 361.18, two: 746.17, tested: false, until: 18, from: '2027-01', src: ['https://igss.gouvernement.lu/dam-assets/publications/param%C3%A8tres-sociaux/2026/par-soc-202606.pdf', 'https://cae.public.lu/fr/actualites/2026/reform-alloc-fam.html'] },
+    leave: { motherWeeks: 20, motherPay: 100, fatherWeeks: 2, fatherPay: 100, sharedWeeks: 52, sharedPay: 99, from: '2027-01', src: ['https://guichet.public.lu/fr/entreprises/ressources-humaines/conges/situation-perso/conge-maternite.html', 'https://guichet.public.lu/fr/entreprises/ressources-humaines/conges/situation-perso/conge-paternite.html', 'https://guichet.public.lu/fr/entreprises/ressources-humaines/conges/situation-perso/conge-parental.html', 'https://igss.gouvernement.lu/dam-assets/publications/param%C3%A8tres-sociaux/2026/par-soc-202606.pdf', 'https://www.missoc.org/missoc-database/comparative-tables/'], fatherReserved: 28 },
+    sick: { pay: 100, waitDays: 0, employerWeeks: 11, maxWeeks: 78, from: '2026-01', src: ['https://guichet.public.lu/fr/entreprises/ressources-humaines/sante/incapacite-travail/continuation-salaire.html', 'https://cns.public.lu/en/assure/droits-demarches/dossiers-thematiques/salaries-independants/indemnite-maladie-salaries.html'] },
+    pension: { ageMen: 65, ageWomen: 65, floor: 2018.22, minFull: 2492.07, from: '2027-01', src: ['https://santesecu.public.lu/en/campagnes/2025/adaptations-regime-pension-janvier-2026.html', 'https://igss.gouvernement.lu/dam-assets/publications/param%C3%A8tres-sociaux/2026/par-soc-202606.pdf', 'https://www.missoc.org/missoc-database/comparative-tables/', 'https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/22-augmentation-pensions.html'] },
+    health: { kind: 'insurance' },
+    // No recent official source confirms these.
+    unsure: ['minIncome.housingSingle', 'pension.minFull'],
+  };
+
   return {
+    social: SOCIAL,
     benParts: r => ({ ben: r.tax && r.tax.benDet && [r.tax.benDet, r.tax.benWo, 12, { revis: t('ben.revis'), avc: t('ben.avc'), energy: t('ben.energy'), sl: t('ben.sl') }] }),
     GAPS: ['next', 'reform', 'govPoints', 'mpPoints', 'govSocial', 'bank', 'mutual', 'accident', 'yearAvg', 'cic', 'class1a', 'flLow', 'flIcc', 'flVat', 'flPlan', 'benSimple', 'benIndex', 'benRevis', 'benRent', 'benNoPay', 'wages', 'notIncl'],
     P, SRC, REF_WAGES, POLITICIANS, ROW_DEFS, COMP_KEYS, COMP_COLORS, BASE_TIP,
