@@ -945,8 +945,8 @@ const app = Vue.createApp({
       q.set('c', [...new Set([country, 'be', 'fr', 'es', 'ch'])].join(','));
       const G = annualGross.value;
       // The compare page reads amounts in its display currency: the one shown here, or euros.
-      const A = G > 0 && s.regime !== 'minister' ? TaxI18n.fx(G / 12, money.local(), money.shown.value || 'EUR') : null;
-      if (A) q.set('amount', Math.round(A));
+      const A = G > 0 && s.regime !== 'minister' ? TaxI18n.fx(compute(G, s, env.value).cost / 12, money.local(), money.shown.value || 'EUR') : null;
+      if (A) { q.set('amount', Math.round(A)); q.set('basis', 'cost'); }
       return `compare/?${q}`;
     });
     function setBasis(b) {

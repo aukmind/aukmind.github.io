@@ -53,6 +53,10 @@ window.TAX_STRINGS = {
   yAxis: { en: 'Vertical axis', nl: 'Verticale as', fr: 'Axe vertical' },
   axisNet: { en: 'Net', nl: 'Netto', fr: 'Net' },
   axisGross: { en: 'Gross', nl: 'Bruto', fr: 'Brut' },
+  colNet: { en: 'Net in hand', nl: 'Netto in handen', fr: 'Net en poche' },
+  'pctOf.next': { en: b => `%: out of every extra 100 € of ${b}, how much goes to taxes and contributions.`, nl: b => `%: hoeveel van elke extra 100 € ${b} naar belastingen en bijdragen gaat.`, fr: b => `% : sur chaque 100 € de ${b} en plus, combien part en impôts et cotisations.` },
+  'pctOf.avg': { en: b => `%: out of every 100 € of ${b}, how much goes to taxes and contributions.`, nl: b => `%: hoeveel van elke 100 € ${b} naar belastingen en bijdragen gaat.`, fr: b => `% : sur chaque 100 € de ${b}, combien part en impôts et cotisations.` },
+  'pctOf.power': { en: b => `%: out of every 100 € of ${b}, how much you can really spend after taxes and VAT.`, nl: b => `%: hoeveel je van elke 100 € ${b} echt kunt uitgeven na belastingen en btw.`, fr: b => `% : sur chaque 100 € de ${b}, combien vous pouvez vraiment dépenser après impôts et TVA.` },
   axisCost: { en: 'Employer cost', nl: 'Loonkost', fr: 'Coût employeur' },
 
   tableTitle: { en: 'Side by side at one salary', nl: 'Naast elkaar bij één loon', fr: 'Côte à côte pour un salaire' },
@@ -104,8 +108,6 @@ window.TAX_STRINGS = {
   thSpendX: { en: 'Buying power gap', nl: 'Koopkrachtkloof', fr: "Écart de pouvoir d'achat" },
   tipGrossX: { en: "How many times the middle salary a minister earns, before tax.", nl: "Hoeveel keer het middelste loon een minister verdient, voor belastingen.", fr: "Combien de fois le salaire du milieu un ministre gagne, avant impôts." },
   tipSpendX: { en: "How many times more a minister can spend than an employee on the middle salary, once taxes and VAT are paid.", nl: "Hoeveel keer meer een minister kan uitgeven dan een werknemer met het middelste loon, als belastingen en btw betaald zijn.", fr: "Combien de fois plus un ministre peut dépenser qu'un salarié au salaire du milieu, une fois impôts et TVA payés." },
-  refLine: { en: v => `Reference salary ${v}`, nl: v => `Referentieloon ${v}`, fr: v => `Salaire de référence ${v}` },
-  netShort: { en: v => `net ${v}`, nl: v => `netto ${v}`, fr: v => `net ${v}` },
   moreCost: { en: p => `Employer pays ${p} more than net pay`, nl: p => `Werkgever betaalt ${p} meer dan het nettoloon`, fr: p => `L'employeur paie ${p} de plus que le net` },
   moreGross: { en: p => `Gross is ${p} more than net pay`, nl: p => `Bruto is ${p} meer dan het nettoloon`, fr: p => `Le brut dépasse le net de ${p}` },
   thTaxGap: { en: 'Tax advantage', nl: 'Belastingvoordeel', fr: 'Avantage fiscal' },
@@ -181,5 +183,4 @@ window.TAX_STRINGS = {
   'f.bucketTip.ee': { en: `What you pay yourself for pension, health care and the like.`, nl: `Wat je zelf betaalt voor pensioen, ziekteverzekering en dergelijke.`, fr: `Ce que vous payez vous-même pour la retraite, la santé, etc.` },
   'f.bucket.ir': { en: `Income and company tax`, nl: `Inkomsten- en vennootschapsbelasting`, fr: `Impôt sur le revenu et les sociétés` },
   'f.caveat': { en: `Each country page lists what its calculation leaves out; open a country to see it. Figures are for 2026, for a freelancer in the country page's default scheme.`, nl: `Elke landenpagina vermeldt wat haar berekening weglaat; open een land om het te zien. De cijfers gelden voor 2026, voor een zelfstandige in het standaardstelsel van de landenpagina.`, fr: `Chaque page pays indique ce que son calcul laisse de côté ; ouvrez un pays pour le voir. Les chiffres valent pour 2026, pour un indépendant dans le régime par défaut de la page pays.` },
-  'f.refLine': { en: v => `Reference turnover ${v}`, nl: v => `Referentieomzet ${v}`, fr: v => `CA de référence ${v}` },
 };

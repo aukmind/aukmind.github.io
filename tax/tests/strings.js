@@ -104,7 +104,7 @@ function check(cc) {
 
 // The compare page: literal keys, plus keys built from its v-for lists, MARKERS and COLS.
 // A 'prefix.' + x it can't trace back to a list is reported, so a new one isn't silently skipped.
-const PREFIX_ALIAS = { 'metric.': 'metricTip.' };
+const PREFIX_ALIAS = { 'metric.': 'metricTip.', 'pctOf.': 'metricTip.' };
 function checkCompare() {
   const page = 'compare/index.html';
   const src = read(page);
