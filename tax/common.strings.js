@@ -72,6 +72,7 @@ window.TAX_COMMON = {
   'basisTip.cost': { en: 'Everything your employer spends to pay you: your gross salary plus the contributions and taxes the employer pays on top of it (sometimes called "super gross"). Type it in and the page finds the gross salary that fits.', nl: 'Alles wat je werkgever uitgeeft om jou te betalen: je brutoloon plus de bijdragen en belastingen die de werkgever er nog bovenop betaalt (soms "superbruto" genoemd). Vul het in en de pagina zoekt het brutoloon dat erin past.', fr: 'Tout ce que votre employeur dépense pour vous payer : votre salaire brut, plus les cotisations et taxes qu\'il paie en plus (on parle parfois de « super-brut »). Saisissez-le et la page retrouve le salaire brut qui rentre dedans.' },
   countryFilter: { en: 'Filter countries', nl: 'Landen filteren', fr: 'Filtrer les pays' },
   countryNone: { en: 'No country found', nl: 'Geen land gevonden', fr: 'Aucun pays trouvé' },
+  mapLink: { en: '🗺 See it on a map', nl: '🗺 Bekijk op de kaart', fr: '🗺 Voir sur la carte' },
   compareLink: { en: 'Compare countries', nl: 'Landen vergelijken', fr: 'Comparer les pays' },
   currencyFilter: { en: 'Filter currencies', nl: 'Munten filteren', fr: 'Filtrer les devises' },
   currencyNone: { en: 'No currency found', nl: 'Geen munt gevonden', fr: 'Aucune devise trouvée' },

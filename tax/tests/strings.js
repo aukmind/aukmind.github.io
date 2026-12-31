@@ -157,6 +157,21 @@ for (const cc of countries) {
   console.log(`${cc}: ${problems.length ? problems.length + ' missing' : 'ok'}`);
   for (const p of problems) console.log('  ' + p);
 }
+// The map: literal keys, and at least one string behind each prefix it builds keys from.
+function checkMap() {
+  const src = ['compare/map/index.html', 'compare/map/map.js'].map(read).join('\n');
+  const own = load(['compare/map/map.strings.js'], 'TAX_STRINGS'), dict = { ...load(['common.strings.js'], 'TAX_COMMON'), ...own };
+  const problems = [...new Set(literalKeys(src))].filter(k => !(k in dict)).map(k => `missing '${k}'`);
+  for (const [, prefix] of src.matchAll(/(?<![.\w])t\(\s*'([\w.]+\.)'\s*\+/g)) if (!Object.keys(dict).some(k => k.startsWith(prefix))) problems.push(`no string starts with '${prefix}'`);
+  for (const [k, e] of Object.entries(own)) { const gaps = LANGS.filter(l => !e[l]); if (gaps.length) problems.push(`'${k}' has no ${gaps.join('/')}`); }
+  return problems;
+}
+{
+  const problems = checkMap();
+  bad += problems.length;
+  console.log(`map: ${problems.length ? problems.length + ' missing' : 'ok'}`);
+  for (const p of problems) console.log('  ' + p);
+}
 if (fs.existsSync(path.join(TAX, 'compare/index.html'))) {
   let problems;
   try { problems = checkCompare(); } catch (e) { problems = [`crashed: ${e.message}`]; }

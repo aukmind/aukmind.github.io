@@ -76,7 +76,9 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
 
   const pos = v => Math.max(0, v);
   let FEES = {};
-  const feesOf = s => FEES[s.commune] || { begr: P.begrAvg, kyrka: P.kyrkaAvg };
+  // The fees arrive after the first render: reading this makes the page compute again.
+  const loaded = Vue.ref(0);
+  const feesOf = s => (loaded.value, FEES[s.commune]) || { begr: P.begrAvg, kyrka: P.kyrkaAvg };
 
   // Grundavdrag on fastställd förvärvsinkomst; the tax office rounds it up to the next 100 kr, smoothed out here.
   function grund(f) {
@@ -420,6 +422,7 @@ window.TAX_COUNTRY = ({ t, eur, eur2, num, pct, int, vr, esc, link, sources }) =
     local: { label: 'komLabel', tip: 'komRule', digits: 2, step: .01, range: list => list.length ? [Math.min(...list.map(c => c.rate)), Math.max(...list.map(c => c.rate))] : [28.93, 35.65], notDue: () => false, hideInMinister: false },
     parseCommunes: list => {
       FEES = Object.fromEntries(list.map(([, , begr, kyrka, code]) => [code, { begr, kyrka }]));
+      loaded.value++;
       return list.map(([name, rate, begr, kyrka, code, lan]) => ({ name, rate, begr, kyrka, region: '', sub: lan, id: code }));
     },
     communeLabel: c => c.name,

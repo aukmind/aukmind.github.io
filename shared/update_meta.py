@@ -46,6 +46,10 @@ PAGES = {
         f'Net pay, employer cost and buying power after tax and VAT, side by side for up to {len(COUNTRY)} countries. '
         f'Default view: {", ".join(flag(c) + " " + cap(COUNTRY[c]).removeprefix("The ") for c in COMPARE_DEFAULT)}.',
     ),
+    'tax/compare/map/index.html': (
+        'Tax Map 🌍',
+        f'A map of what you keep of a salary, inheritance tax, VAT and ministers\' pay in {len(COUNTRY)} countries, by region where the rules differ. Pick the salary, currency and household.',
+    ),
 }
 for p in ['privacy', 'terms']:
     for f in sorted((ROOT / p).glob('*.html')):

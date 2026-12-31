@@ -25,7 +25,7 @@ const allCountries = () => {
 };
 const named = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--only' && args[i - 1] !== '--jobs');
 const EXTRAS = named.includes('compare') || (!named.length && !only);
-const picked = named.filter(a => a !== 'compare');
+const picked = named.filter(a => a !== 'compare' && a !== 'map');
 const countries = picked.length ? picked : named.length ? [] : allCountries().filter(cc => fs.existsSync(path.join(TAX, cc, 'salary.js')));
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png' };
@@ -290,6 +290,102 @@ async function fileUrl(browser, cc) {
   }
 }
 
+// The map: every topic and figure draws without errors or raw keys, and what a place shows is what its own page shows.
+async function mapPage(browser, base) {
+  const URL0 = `${base}/tax/compare/map/`;
+  const load = async q => {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } }), page = await ctx.newPage(), errors = [];
+    page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+    page.on('console', m => { if (m.type() === 'error' && !/ERR_NETWORK_CHANGED|ERR_CONNECTION|favicon/.test(m.text())) errors.push('console: ' + m.text()); });
+    await page.goto(URL0 + q, { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(() => document.querySelector('.rank') && !document.querySelector('.busy'), null, { timeout: 40000 });
+    await page.waitForTimeout(250);
+    return { ctx, page, errors };
+  };
+  const views = async () => {
+    const o = await load('?lang=en'), bad = [];
+    for (const lang of LANGS) {
+      await o.page.click(`.lang button[lang=${lang}]`);
+      for (let i = 0, all = await o.page.locator('.topics button').count(); i < all; i++) {
+        await o.page.locator('.topics button').nth(i).click();
+        await o.page.waitForFunction(() => !document.querySelector('.busy'), null, { timeout: 40000 });
+        const n = await o.page.locator('.panel .seg').nth(1).locator('button[data-tip]').count();
+        for (let k = 0; k < Math.max(1, n); k++) {
+          if (n) await o.page.locator('.panel .seg').nth(1).locator('button').nth(k).click();
+          await o.page.waitForTimeout(120);
+          const c = await checkContent(o.page.mainFrame()), where = `${lang} topic ${i} figure ${k}`;
+          const seen = await o.page.evaluate(() => ({ rows: document.querySelectorAll('.rank tbody tr').length, labels: +document.querySelector('.map-box canvas').dataset.labels, legend: document.querySelectorAll('.legend button').length }));
+          bad.push(...c.bad.map(b => `${where}: ${b}`));
+          if (seen.rows < 20 || seen.labels < 20 || seen.legend < 3) bad.push(`${where}: ${JSON.stringify(seen)}`);
+        }
+      }
+    }
+    bad.push(...o.errors);
+    bad.length ? fail('map', 'map views', bad.slice(0, 5).join(' | ')) : pass('map', 'map views');
+    await o.ctx.close();
+  };
+  // [what, URL, the figure to find on the country's page]
+  const same = async (what, q, label) => {
+    const o = await load(q), list = [], bad = [...o.errors];
+    const rows = o.page.locator('.rank tbody tr'), n = await rows.count();
+    for (let i = 0; i < n; i++) {
+      await rows.nth(i).click();
+      list.push(await o.page.evaluate(l => { const c = document.querySelector('.card'); return { name: c.querySelector('h3').innerText, href: c.querySelector('a').href, v: [...c.querySelectorAll('.facts tr')].find(r => r.cells[0].innerText === l)?.cells[1].innerText.replace(/[^\d]/g, '') }; }, label));
+      await rows.nth(i).click();
+    }
+    await o.ctx.close();
+    const queue = [...list];
+    await Promise.all(Array.from({ length: 5 }, async () => {
+      for (let u; (u = queue.shift());) {
+        try {
+          const p = await open(browser, u.href + '&currency=EUR');
+          const found = await p.frame.waitForFunction(v => document.body.innerText.match(/\d[\d\s.,\u00a0\u202f]*/g).some(x => Math.abs(+x.trim().replace(/[.,]\d{1,2}$/, '').replace(/[^\d]/g, '') - v) <= 2), +u.v, { timeout: 4000 }).then(() => true, () => false);
+          if (!found) bad.push(`${u.name}: ${u.v} not on ${u.href.replace(base, '')}`);
+          await p.ctx.close();
+        } catch (e) { bad.push(`${u.name}: ${e.message.split('\n')[0]}`); }
+      }
+    }));
+    bad.length ? fail('map', what, `${bad.length}/${n} differ: ` + bad.slice(0, opt('--jobs') ? 60 : 6).join(' | ')) : pass('map', `${what} (${n} places)`);
+  };
+  // A phone, coming from Belgium's page: opens on Europe with Belgium picked, a finger moves the map, a tap picks another place.
+  const phone = async () => {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), bad = [];
+    page.on('pageerror', e => bad.push('pageerror: ' + e.message));
+    await page.goto(URL0 + '?lang=en&sel=be', { waitUntil: 'load', timeout: 30000 });
+    await page.waitForFunction(() => document.querySelector('.rank') && !document.querySelector('.busy'), null, { timeout: 40000 });
+    const title = () => page.locator('.sheet h3').innerText({ timeout: 3000 }).catch(() => '');
+    if (!/Belgium/.test(await title())) bad.push('Belgium not picked');
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) bad.push('page wider than the phone');
+    await page.locator('.map-box').scrollIntoViewIfNeeded();
+    const cdp = await ctx.newCDPSession(page), r = await page.locator('canvas').boundingBox(), y = r.y + 90;
+    const touch = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts });
+    const view = () => page.evaluate(() => { const z = document.querySelector('canvas').__zoom; return [z.x, z.k]; });
+    const v0 = await view();
+    await touch('touchStart', [{ x: r.x + 200, y }]);
+    for (let i = 1; i <= 8; i++) await touch('touchMove', [{ x: r.x + 200 - i * 10, y }]);
+    await touch('touchEnd', []);
+    const v1 = await view();
+    if (Math.abs(v1[0] - v0[0] + 80) > 25) bad.push(`dragged ${v1[0] - v0[0]} px instead of -80`);
+    await touch('touchStart', [{ x: r.x + 150, y, id: 0 }, { x: r.x + 190, y, id: 1 }]);
+    for (let i = 1; i <= 8; i++) await touch('touchMove', [{ x: r.x + 150 - i * 5, y, id: 0 }, { x: r.x + 190 + i * 5, y, id: 1 }]);
+    await touch('touchEnd', []);
+    if (!((await view())[1] > v1[1] * 1.8)) bad.push('pinch did not zoom');
+    await page.locator('.zoom button').last().tap();
+    await page.waitForTimeout(900);
+    const pt = await page.evaluate(() => { const z = document.querySelector('canvas').__zoom, p = d3.geoMercator().scale(1000 / (2 * Math.PI)).translate([500, 500]).rotate([-11, 0])([26, 63.5]); return [p[0] * z.k + z.x, p[1] * z.k + z.y]; });
+    const q = await page.locator('canvas').boundingBox();
+    await page.touchscreen.tap(q.x + pt[0], q.y + pt[1]);
+    await page.waitForTimeout(300);
+    if (!/Finland/.test(await title())) bad.push(`tapped Finland, got '${await title()}'`);
+    bad.length ? fail('map', 'map on a phone', bad.join(' | ')) : pass('map', 'map on a phone');
+    await ctx.close();
+  };
+  const all = [['map = pages, pay', '?lang=en&zone=world', 'Take-home pay'], ['map = pages, inheritance', '?lang=en&topic=inh&zone=world&heir=other&regions=0', 'Kept'],
+    ...['be', 'ch', 'es', 'ca'].map(z => [`map = pages, pay ${z}`, `?lang=en&zone=${z}&basis=gross&amount=60000`, 'Take-home pay']),
+    ...['be', 'es'].map(z => [`map = pages, inheritance ${z}`, `?lang=en&topic=inh&zone=${z}&heir=sibling`, 'Kept'])];
+  await Promise.all([views(), phone(), (async () => { for (const a of all) await same(...a); })()].map(p => p.catch(e => fail('map', 'map', e.message.split('\n')[0]))));
+}
+
 (async () => {
   if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
   const server = await serve();
@@ -308,6 +404,10 @@ async function fileUrl(browser, cc) {
     }
   };
   await Promise.all(Array.from({ length: Math.min(+opt('--jobs') || 4, countries.length) }, worker));
+  if (EXTRAS || named.includes('map')) {
+    await mapPage(browser, base);
+    for (const r of results.filter(r => r.cc === 'map')) console.log(`${r.ok ? 'ok  ' : 'FAIL'} ${r.what}${r.ok ? '' : ': ' + r.msg}`);
+  }
   if (EXTRAS) {
     await comparePage(browser, base);
     for (const cc of ['be', 'gb']) await basisSwitch(browser, base, cc);

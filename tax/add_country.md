@@ -20,6 +20,7 @@ How the country pages are built and how to add more. 52 countries were built thi
 
 ## Compare page
 
+- `tax/compare/map/` shows the same figures on a world map: `map.js` (what to show, figures), `draw.js` (canvas drawing with d3, no tax logic), `geo.js` (shapes, built by `update_map.py`). It and the compare page load countries through `compare/engine.js`. A new country needs its code in a `ZONE` list of `map.js`; one with regional rules also needs an entry in `PAY_PLACE` or `INH_KEY`, and its regions in `update_map.py`. `node run.js map` checks that every figure on the map is the one on the country's own page.
 - `tax/compare/` (`compare/index.html`, strings in `compare/compare.strings.js`) charts and tabulates the selected countries (`?c=be,fr,...`, all by default). The last entry of the flag menu links there, carrying `lang` and `currency`.
 - It loads each country's `salary.strings.js`, `salary.js` and `communes.js` one after the other and calls the module as-is: `state`, `env`, `compute`, `ROW_DEFS`, `REF_WAGES`, `minSalary`, `nextStep`, `currency`, `parseCommunes`. A module must not read page globals or the DOM beyond the factory arguments, and must not run code at load time other than setting `window.TAX_COUNTRY` / `TAX_STRINGS`.
 - Its amounts are in euros, converted to each country's currency with `TaxI18n.fx`, so every currency needs a rate in `currencies.js`.
