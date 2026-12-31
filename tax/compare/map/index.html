@@ -23,6 +23,7 @@
 <script src="../../common.strings.js"></script>
 <script src="../engine.js"></script>
 <script src="map.strings.js"></script>
+<script src="../benefits.strings.js"></script>
 <script src="geo.js"></script>
 <script src="draw.js"></script>
 <style>
@@ -107,6 +108,8 @@ a.share{text-decoration:none}
 .map-box canvas:active{cursor:grabbing}
 .map-box canvas:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 .map-box.whole{position:fixed;inset:0;z-index:100;margin:0;border-radius:0}
+.back{position:absolute;left:10px;top:10px;padding:9px 13px;background:var(--surface)}
+.whole .back{left:max(10px,env(safe-area-inset-left));top:max(10px,env(safe-area-inset-top))}
 .zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px}
 .zoom.up{bottom:auto;top:10px}
 .whole .zoom{right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom))}.whole .zoom.up{bottom:auto;top:max(10px,env(safe-area-inset-top))}
@@ -192,21 +195,22 @@ a.share{text-decoration:none}
       <div class="ctl" v-if="s.topic === 'inh'"><span class="lbl">{{ t('heirPick') }}</span>
         <div class="seg"><button v-for="k in ['child', 'partner', 'sibling', 'other']" :key="k" type="button" :class="{on: s.heir === k}" :aria-pressed="s.heir === k" @click="s.heir = k">{{ t('heir.' + k) }}</button></div>
       </div>
-      <div class="ctl" v-if="metric === 'gain'"><span class="lbl">{{ t('jobPick') }}</span>
-        <div class="seg"><button v-for="k in ['min', 'med', 'avg']" :key="k" type="button" :class="{on: s.job === k}" :aria-pressed="s.job === k" @click="s.job = k">{{ t('pay.' + k) }}</button></div>
+      <div class="ctl" v-if="metric === 'minIncome' || metric === 'child'"><span class="lbl">{{ t('household') }}</span>
+        <div class="seg" v-if="metric === 'minIncome'"><button v-for="k in ['single', 'couple', 'couple2']" :key="k" type="button" :class="{on: s.who === k}" :aria-pressed="s.who === k" @click="s.who = k">{{ t('ben.' + k) }}</button></div>
+        <div class="seg" v-else><button v-for="k in ['one', 'two']" :key="k" type="button" :class="{on: s.young === k}" :aria-pressed="s.young === k" @click="s.young = k">{{ t('ben.' + k) }}</button></div>
       </div>
       <div class="ctl" v-if="s.topic === 'inh' || s.topic === 'pay' && !ref"><label class="lbl" for="amt">{{ t('amount') }}</label>
-        <div class="money"><input v-if="s.topic === 'inh'" id="amt" class="num" type="number" min="0" step="10000" v-model.number="s.share"><input v-else id="amt" class="num" type="number" min="0" :step="s.per === 'month' ? 100 : 1000" v-model.number="s.amount"></div>
+        <div class="money"><amount v-if="s.topic === 'inh'" id="amt" v-model="s.share"></amount><amount v-else id="amt" v-model="s.amount"></amount></div>
       </div>
       <div class="ctl"><label class="lbl" for="cur">{{ t('currency') }}</label>
         <select id="cur" :value="money.cur()" @change="money.setShown($event.target.value)"><option v-for="c in currencyList" :key="c" :value="c">{{ c }}</option></select>
       </div>
-      <div class="ctl" v-if="s.topic !== 'inh'"><span class="lbl">{{ t('per') }}</span>
+      <div class="ctl" v-if="s.topic !== 'inh' && s.topic !== 'help'"><span class="lbl">{{ t('per') }}</span>
         <div class="seg"><button v-for="k in ['year', 'month']" :key="k" type="button" :class="{on: s.per === k}" :aria-pressed="s.per === k" @click="setPer(k)">{{ t('unit.' + k) }}</button></div>
       </div>
-      <template v-if="s.topic !== 'inh'">
+      <template v-if="s.topic !== 'inh' && s.topic !== 'help'">
         <div class="ctl"><span class="lbl">{{ t('household') }}</span>
-          <div class="seg"><button v-for="k in (s.topic === 'help' ? ['single', 'one'] : ['single', 'one', 'two'])" :key="k" type="button" :class="{on: home === k}" :aria-pressed="home === k" @click="s.home = k">{{ t('home.' + k) }}</button></div>
+          <div class="seg"><button v-for="k in ['single', 'one', 'two']" :key="k" type="button" :class="{on: home === k}" :aria-pressed="home === k" @click="s.home = k">{{ t('home.' + k) }}</button></div>
         </div>
         <div class="ctl"><label class="lbl" for="kids">{{ t('kids') }}</label><input id="kids" class="num" style="width:5em" type="number" min="0" max="6" v-model.number="s.kids"></div>
       </template>
@@ -220,7 +224,7 @@ a.share{text-decoration:none}
         <div class="ctl"><span class="lbl">{{ t('zonePick') }}</span>
           <div class="row" style="gap:8px">
             <div class="seg"><button v-for="k in ['europe', 'world', 'americas', 'asia']" :key="k" type="button" :class="{on: s.zone === k}" :aria-pressed="s.zone === k" @click="setZone(k)">{{ t('zone.' + k) }}</button></div>
-            <select :value="oneCountry ? s.zone : ''" @change="setZone($event.target.value || lastZone)" :aria-label="t('oneCountry')"><option value="">{{ t('oneCountry') }}</option><option v-for="c in splittable" :key="c.cc" :value="c.cc">{{ FLAGS[c.cc] }} {{ c.name }}</option></select>
+            <select v-if="splittable.length" :value="oneCountry ? s.zone : ''" @change="setZone($event.target.value || lastZone)" :aria-label="t('oneCountry')"><option value="">{{ t('oneCountry') }}</option><option v-for="c in splittable" :key="c.cc" :value="c.cc">{{ FLAGS[c.cc] }} {{ c.name }}</option></select>
           </div>
         </div>
         <div class="row" style="gap:8px 16px">
@@ -236,12 +240,13 @@ a.share{text-decoration:none}
       <div class="map-box" :class="{whole}" ref="box">
         <canvas ref="canvas" role="img" tabindex="0" :aria-label="t('mapAria', headline)"></canvas>
         <div class="busy" v-if="loadedN < needed.length" role="status">{{ t('loading', loadedN, needed.length) }}</div>
+        <button class="btn back" type="button" v-if="oneCountry" @click="setZone(lastZone)">{{ t('backTo', t('zone.' + lastZone)) }}</button>
         <div class="zoom" :class="{up: picked && (narrow || whole)}">
           <button type="button" @click="whole = !whole" :aria-label="t(whole ? 'close' : 'fullScreen')" :data-tip="t(whole ? 'close' : 'fullScreen')">{{ whole ? '✕' : '⛶' }}</button>
           <button type="button" @click="zoomBy(1.7)" :aria-label="t('zoomIn')" :data-tip="t('zoomIn')">+</button><button type="button" @click="zoomBy(1 / 1.7)" :aria-label="t('zoomOut')" :data-tip="t('zoomOut')">−</button>
           <button type="button" v-if="moved" @click="recentre" :aria-label="t('zoomReset')" :data-tip="t('zoomReset')">⌖</button>
         </div>
-        <div class="sheet card" ref="sheet" v-if="picked && (narrow || whole)"><place-card :d="picked" :folded="!open" :metric="metric" @unfold="open = true" :regions="!oneCountry && s.topic !== 'min' && regionsFor(picked.cc)" @close="sel = ''" @split="setZone(picked.cc)"></place-card></div>
+        <div class="sheet card" ref="sheet" v-if="picked && (narrow || whole)"><place-card :link="s.topic === 'help' ? 'openHelp' : 'openSalary'" :d="picked" :folded="!open" :metric="metric" @unfold="open = true" :regions="!oneCountry && s.topic !== 'min' && regionsFor(picked.cc)" @close="sel = ''" @split="setZone(picked.cc)"></place-card></div>
       </div>
       <div class="row" style="justify-content:space-between;margin-top:10px">
         <span class="hint" style="flex:1 1 300px">{{ t(narrow ? 'mapHintTouch' : 'mapHint') }}</span>
@@ -252,9 +257,9 @@ a.share{text-decoration:none}
 
     <aside class="side">
       <section class="panel card">
-        <place-card v-if="picked && !narrow" :d="picked" :regions="!oneCountry && s.topic !== 'min' && regionsFor(picked.cc)" @close="sel = ''" @split="setZone(picked.cc)"></place-card>
+        <place-card :link="s.topic === 'help' ? 'openHelp' : 'openSalary'" v-if="picked && !narrow" :d="picked" :regions="!oneCountry && s.topic !== 'min' && regionsFor(picked.cc)" @close="sel = ''" @split="setZone(picked.cc)"></place-card>
         <template v-else>
-          <table class="facts ends" v-if="ends.length"><tbody v-for="(list, i) in ends" :key="i"><tr v-for="u in list" :key="u.id" @pointerenter="markId(u.id)" @pointerleave="markId('')" @click="pick(u.id)"><td><i :style="{background: u.fill}"></i>{{ u.flag }} {{ u.full }}</td><td>{{ u.exact }}</td></tr></tbody></table>
+          <table class="facts ends" v-if="ends.length"><tbody v-for="(list, i) in ends" :key="i"><tr v-for="u in list" :key="u.id" @pointerenter="markId(u.id)" @pointerleave="markId('')" @click="choose(u.id)"><td><i :style="{background: u.fill}"></i>{{ u.flag }} {{ u.full }}</td><td>{{ u.exact }}</td></tr></tbody></table>
           <p class="hint" style="margin:0">{{ t('detailHint') }}</p>
         </template>
       </section>
@@ -271,13 +276,13 @@ a.share{text-decoration:none}
     <p class="lead2">{{ t('rankLead') }} {{ t('middle', middle) }}.</p>
     <table class="rank">
       <thead><tr><th class="no"></th><th>{{ t('thPlace') }}</th><th class="bar"></th><th class="n">{{ t('metric.' + metric) }}</th><th></th></tr></thead>
-      <tbody><tr v-for="(u, i) in ranked" :key="u.id" @pointerenter="markId(u.id)" @pointerleave="markId('')" @click="pick(u.id)">
+      <tbody><tr v-for="(u, i) in ranked" :key="u.id" @pointerenter="markId(u.id)" @pointerleave="markId('')" @click="choose(u.id)">
         <td class="no">{{ i + 1 }}</td><td>{{ u.flag }} {{ u.full }}</td><td class="bar"><i :style="{width: u.bar + '%', background: u.fill}"></i></td><td class="n">{{ u.exact }}</td><td><small>{{ u.sub }}</small></td>
       </tr></tbody>
     </table>
   </section>
 
-  <footer>{{ t('metricTip.' + metric) }} {{ t('note.' + s.topic) }} {{ t('disclaimer') }} {{ t('mapCredit') }}</footer>
+  <footer>{{ t('metricTip.' + metric) }} {{ s.topic === 'help' ? t('ben.unsure') + '. ' + t('ben.foot') : t('note.' + s.topic) }} {{ t('disclaimer') }} {{ t('mapCredit') }}</footer>
 </div>
 <div class="ttip" v-if="hover" :style="hoverAt"><h4>{{ hover.flag }} {{ hover.full }}</h4><facts :rows="hover.rows"></facts><p class="m" v-for="n in hover.notes" :key="n">{{ n }}</p></div>
 <div class="tip-pop" role="tooltip" v-show="pop.on" :style="pop.style">{{ pop.text }}</div>

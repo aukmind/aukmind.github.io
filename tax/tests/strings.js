@@ -109,7 +109,7 @@ function checkCompare() {
   const page = 'compare/index.html';
   const src = read(page);
   const own = load(['compare/compare.strings.js'], 'TAX_STRINGS');
-  const dict = { ...load(['common.strings.js'], 'TAX_COMMON'), ...own };
+  const dict = { ...load(['common.strings.js', 'compare/benefits.strings.js'], 'TAX_COMMON'), ...own };
   const want = new Map();
   const need = (k, from) => { if (!want.has(k)) want.set(k, from); };
   for (const k of literalKeys(src)) need(k, page);
@@ -159,11 +159,11 @@ for (const cc of countries) {
 }
 // The map: literal keys, and at least one string behind each prefix it builds keys from.
 function checkMap() {
-  const src = ['compare/map/index.html', 'compare/map/map.js'].map(read).join('\n');
-  const own = load(['compare/map/map.strings.js'], 'TAX_STRINGS'), dict = { ...load(['common.strings.js'], 'TAX_COMMON'), ...own };
+  const src = ['compare/map/index.html', 'compare/map/map.js', 'compare/benefits.js'].map(read).join('\n');
+  const own = load(['compare/map/map.strings.js'], 'TAX_STRINGS'), dict = { ...load(['common.strings.js', 'compare/benefits.strings.js'], 'TAX_COMMON'), ...own };
   const problems = [...new Set(literalKeys(src))].filter(k => !(k in dict)).map(k => `missing '${k}'`);
   for (const [, prefix] of src.matchAll(/(?<![.\w])t\(\s*'([\w.]+\.)'\s*\+/g)) if (!Object.keys(dict).some(k => k.startsWith(prefix))) problems.push(`no string starts with '${prefix}'`);
-  for (const [k, e] of Object.entries(own)) { const gaps = LANGS.filter(l => !e[l]); if (gaps.length) problems.push(`'${k}' has no ${gaps.join('/')}`); }
+  for (const [k, e] of Object.entries({ ...own, ...load(['common.strings.js', 'compare/benefits.strings.js'], 'TAX_BENEFIT_STRINGS') })) { const gaps = LANGS.filter(l => !e[l]); if (gaps.length) problems.push(`'${k}' has no ${gaps.join('/')}`); }
   return problems;
 }
 {

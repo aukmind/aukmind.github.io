@@ -347,6 +347,29 @@ async function mapPage(browser, base) {
     }));
     bad.length ? fail('map', what, `${bad.length}/${n} differ: ` + bad.slice(0, opt('--jobs') ? 60 : 6).join(' | ')) : pass('map', `${what} (${n} places)`);
   };
+  // A click on a country with regional rules opens its regions, and the button on the map goes back.
+  const clicks = async () => {
+    const o = await load('?lang=en&topic=inh&regions=0'), bad = o.errors, zone = () => new URL(o.page.url()).searchParams.get('zone') || 'europe';
+    const at = (lon, lat) => o.page.evaluate(([a, b]) => { const c = document.querySelector('canvas'), z = c.__zoom, r = c.getBoundingClientRect(), p = d3.geoMercator().scale(1000 / (2 * Math.PI)).translate([500, 500]).rotate([-11, 0])([a, b]); return [r.x + p[0] * z.k + z.x, r.y + p[1] * z.k + z.y]; }, [lon, lat]);
+    await o.page.locator('.map-box').scrollIntoViewIfNeeded();
+    await o.page.mouse.click(...await at(4.4, 50.2));
+    await o.page.waitForTimeout(900);
+    if (zone() !== 'be' || await o.page.locator('.rank tbody tr').count() !== 3) bad.push(`clicking Belgium shows zone ${zone()}`);
+    await o.page.mouse.click(...await at(5, 50.3));
+    await o.page.waitForTimeout(200);
+    if (!/Wallonia/.test(await o.page.locator('.card h3').first().innerText())) bad.push('clicking Wallonia does not show it');
+    // 86,625 up to 500,000, then 30%, less 3% of the 12,500 that is free: worked out by hand from the law's table.
+    await o.page.fill('#amt', '500000000');
+    await o.page.waitForTimeout(200);
+    const tax = (await o.page.locator('.card .facts').first().innerText()).match(/Tax\s+€([\d,]+)/);
+    if (!tax || tax[1] !== '149,936,250') bad.push(`500 million in Wallonia: tax ${tax && tax[1]}`);
+    if (await o.page.inputValue('#amt') !== '500,000,000') bad.push('amount not grouped: ' + await o.page.inputValue('#amt'));
+    await o.page.click('.back');
+    await o.page.waitForTimeout(900);
+    if (zone() !== 'europe') bad.push('back button stays on ' + zone());
+    bad.length ? fail('map', 'map clicks', bad.join(' | ')) : pass('map', 'map clicks');
+    await o.ctx.close();
+  };
   // A phone, coming from Belgium's page: opens on Europe with Belgium picked, a finger moves the map, a tap picks another place.
   const phone = async () => {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), page = await ctx.newPage(), bad = [];
@@ -383,7 +406,7 @@ async function mapPage(browser, base) {
   const all = [['map = pages, pay', '?lang=en&zone=world', 'Take-home pay'], ['map = pages, inheritance', '?lang=en&topic=inh&zone=world&heir=other&regions=0', 'Kept'],
     ...['be', 'ch', 'es', 'ca'].map(z => [`map = pages, pay ${z}`, `?lang=en&zone=${z}&basis=gross&amount=60000`, 'Take-home pay']),
     ...['be', 'es'].map(z => [`map = pages, inheritance ${z}`, `?lang=en&topic=inh&zone=${z}&heir=sibling`, 'Kept'])];
-  await Promise.all([views(), phone(), (async () => { for (const a of all) await same(...a); })()].map(p => p.catch(e => fail('map', 'map', e.message.split('\n')[0]))));
+  await Promise.all([views(), phone(), clicks(), (async () => { for (const a of all) await same(...a); })()].map(p => p.catch(e => fail('map', 'map', e.message.split('\n')[0]))));
 }
 
 (async () => {
