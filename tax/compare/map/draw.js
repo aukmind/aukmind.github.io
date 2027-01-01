@@ -107,18 +107,16 @@ window.TaxMap = (canvas, { onHover, onTap, onMove }) => {
   }
 
   // Bottom right, clear of the zoom buttons on screen; the saved picture has none.
-  const MARK = ['aukmind.com/tax', 15, 700], CREDIT = ['Natural Earth', 10, 500], BUTTONS = 62;
-  function credit(c, right) {
-    c.globalAlpha = 1; c.textAlign = 'right'; c.strokeStyle = theme.sea; c.lineWidth = 3; c.fillStyle = theme.muted;
-    for (const [[text, size, weight], up] of [[MARK, 24], [CREDIT, 11]]) {
-      c.font = `${weight} ${size}px ${SANS}`;
-      c.strokeText(text, W - right, H - up); c.fillText(text, W - right, H - up);
-    }
+  const MARK = ['aukmind.com/tax', 13, 600], BUTTONS = 62;
+  function mark(c, right) {
+    const [text, size, weight] = MARK;
+    c.globalAlpha = 1; c.textAlign = 'right'; c.fillStyle = theme.ink; c.font = `${weight} ${size}px ${SANS}`;
+    c.fillText(text, W - right, H - 12);
   }
 
   // Where every label goes at this zoom. Positions are kept in world units, so they follow the map while it moves.
   function place() {
-    const k = view.k, cw = (widthOf(...MARK) + BUTTONS) / 2, taken = [{ x: W - cw, y: H - 22, w: cw, h: 18 }], out = [], tiny = [], toWorld = (x, y) => view.invert([x, y]);
+    const k = view.k, cw = (widthOf(...MARK) + BUTTONS) / 2, taken = [{ x: W - cw, y: H - 16, w: cw, h: 10 }], out = [], tiny = [], toWorld = (x, y) => view.invert([x, y]);
     const free = (x, y, w, h) => x - w > 2 && x + w < W - 2 && y - h > 2 && y + h < H - 2 && !taken.some(b => Math.abs(b.x - x) < b.w + w + 1 && Math.abs(b.y - y) < b.h + h + 1);
     const put = (u, s, x, y, extra) => { taken.push({ x, y, w: s.w, h: s.h }); out.push({ u, s, at: toWorld(x, y), ...extra }); };
     const spot = u => { const a = anchor(u.id); return { u, x: a.x * k + view.x, y: a.y * k + view.y, r: a.r * k, area: shapes[u.id].area * k * k }; };
@@ -214,7 +212,7 @@ window.TaxMap = (canvas, { onHover, onTap, onMove }) => {
         c.fillText(text, lx, y1 - size * .2);
       }
     }
-    credit(c, right);
+    mark(c, right);
     c.restore();
   }
 
