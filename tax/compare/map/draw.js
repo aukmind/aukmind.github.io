@@ -106,9 +106,22 @@ window.TaxMap = (canvas, { onHover, onTap, onMove }) => {
     return (x, y) => data[(Math.min(h - 1, Math.max(0, Math.floor(y / COARSE))) * w + Math.min(w - 1, Math.max(0, Math.floor(x / COARSE)))) * 4 + 3] > 90;
   }
 
+  const MARK = 'aukmind.com', CREDIT = 'aukmind.com/tax · Natural Earth', CREDIT_SIZE = 11;
+  function watermark(c) {
+    const size = Math.min(W * .13, H * .26, 130);
+    c.globalAlpha = .055; c.fillStyle = theme.ink; c.font = `700 ${size}px ${SANS}`;
+    c.fillText(MARK, W / 2, H / 2 + size * .35);
+    c.globalAlpha = 1;
+  }
+  function credit(c) {
+    c.globalAlpha = 1; c.textAlign = 'left'; c.font = `500 ${CREDIT_SIZE}px ${SANS}`;
+    c.strokeStyle = theme.sea; c.lineWidth = 3; c.strokeText(CREDIT, 10, H - 10);
+    c.fillStyle = theme.muted; c.fillText(CREDIT, 10, H - 10);
+  }
+
   // Where every label goes at this zoom. Positions are kept in world units, so they follow the map while it moves.
   function place() {
-    const k = view.k, taken = [], out = [], tiny = [], toWorld = (x, y) => view.invert([x, y]);
+    const k = view.k, cw = widthOf(CREDIT, CREDIT_SIZE, 500) / 2, taken = [{ x: 10 + cw, y: H - 14, w: cw, h: 8 }], out = [], tiny = [], toWorld = (x, y) => view.invert([x, y]);
     const free = (x, y, w, h) => x - w > 2 && x + w < W - 2 && y - h > 2 && y + h < H - 2 && !taken.some(b => Math.abs(b.x - x) < b.w + w + 1 && Math.abs(b.y - y) < b.h + h + 1);
     const put = (u, s, x, y, extra) => { taken.push({ x, y, w: s.w, h: s.h }); out.push({ u, s, at: toWorld(x, y), ...extra }); };
     const spot = u => { const a = anchor(u.id); return { u, x: a.x * k + view.x, y: a.y * k + view.y, r: a.r * k, area: shapes[u.id].area * k * k }; };
@@ -186,6 +199,7 @@ window.TaxMap = (canvas, { onHover, onTap, onMove }) => {
       c.fillStyle = u.fill || theme.none; c.fill(); c.strokeStyle = theme.ink; c.lineWidth = u.id === picked ? 2 : .9; c.stroke();
     }
     c.textAlign = 'center'; c.textBaseline = 'alphabetic';
+    watermark(c);
     for (const { u, s, at: [wx, wy], from, over } of laid) {
       const lx = wx * k + view.x, ly = wy * k + view.y;
       if (lx < -90 || lx > W + 90 || ly < -40 || ly > H + 40) continue;
@@ -204,6 +218,7 @@ window.TaxMap = (canvas, { onHover, onTap, onMove }) => {
         c.fillText(text, lx, y1 - size * .2);
       }
     }
+    credit(c);
     c.restore();
   }
 
